@@ -170,7 +170,10 @@ def build_index():
   <p>Fixture simulation summary: {fmt_money(perf.get("pnl_usd"))} simulated P&amp;L over
   {perf.get("n_settled", "?")} simulator-resolved rows
   (simulated stake ROI {fmt_pct(perf.get("roi"))}); not account activity or market evidence.
-  <a href="performance.html">Report →</a></p></div>
+  <a href="performance.html">Report →</a></p>
+  <p class="small"><b>Why these numbers cannot show skill:</b> the fixture hands the model the
+  latent probability, so a positive result is built in.
+  <a href="../docs/falsification.html">Falsification audit →</a></p></div>
  <div class="card"><h3>Flagged</h3>
   <p><span class="flag">{len(LIMS.get('incidents', []))}</span> incidents + unverified
   data rows are published, not hidden.
@@ -287,7 +290,10 @@ def build_performance():
 The source rows are marked SIMULATED and use synthetic inputs. No Kalshi demo-account orders,
 exchange fills, official game results, or sportsbook quotes are verified by this report. The
 values below are simulator accounting diagnostics only; they are not evidence of a profitable
-strategy. <a href="{REPO}/blob/main/reports/performance.json">Raw report</a> ·
+strategy. The generator itself supplies the model with the latent probability
+({REPO}/blob/main/src/data/fixtures.py), and the same gates were re-run against a calibrated null
+and a planted edge — see <a href="../docs/falsification.html">the falsification audit</a> and flag F-14.
+<a href="{REPO}/blob/main/reports/performance.json">Raw report</a> ·
 <a href="{REPO}/blob/main/reports/trades.jsonl">Source rows</a></div>
 <div class="cards">
  <div class="card"><h3>Simulated P&amp;L (fixture)</h3><p>{fmt_money(ov.get('pnl_usd'))}</p></div>

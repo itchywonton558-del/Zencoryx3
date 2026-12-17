@@ -1,0 +1,88 @@
+{
+  "dataset": "nba_injury_report_pdfs",
+  "league": "NBA",
+  "season": "2026-27",
+  "data_class": "OBSERVED",
+  "publisher": "NBA",
+  "hub_url": "https://official.nba.com/nba-injury-report-2026-27-season",
+  "resolved_hub_url": "https://www.nba.com/players/injury-report",
+  "retrieved_at": "2026-12-17T03:31:00Z",
+  "reports": [
+    {
+      "revision_et": "2026-12-16 05:00 PM ET",
+      "retrieved_at": "2026-12-17T03:33:00Z",
+      "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf"
+    },
+    {
+      "revision_et": "2026-12-16 10:00 PM ET",
+      "retrieved_at": "2026-12-17T03:31:00Z",
+      "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_00PM.pdf"
+    },
+    {
+      "revision_et": "2026-12-16 10:15 PM ET",
+      "retrieved_at": "2026-12-17T03:31:00Z",
+      "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"
+    }
+  ],
+  "diff_1000pm_to_1015pm": {
+    "from_revision": "2026-12-16 10:00 PM ET",
+    "to_revision": "2026-12-16 10:15 PM ET",
+    "changes_count": 0,
+    "changes": [],
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"
+  },
+  "diff_0500pm_to_1015pm": {
+    "from_revision": "2026-12-16 05:00 PM ET",
+    "to_revision": "2026-12-16 10:15 PM ET",
+    "changes": [
+      {"game_date": "2026-12-16", "matchup": "GSW@IND", "team": "Golden State Warriors", "player": "Green, Draymond", "prev_status": "Questionable", "new_status": "Available", "reason": "Injury/Illness - Right Shoulder Impingement", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "GSW@IND", "team": "Golden State Warriors", "player": "Melton, De'Anthony", "prev_status": "Not Listed", "new_status": "Out", "reason": "Injury/Illness - Left Knee Soreness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "GSW@IND", "team": "Indiana Pacers", "player": "Haliburton, Tyrese", "prev_status": "Questionable", "new_status": "Available", "reason": "Injury/Illness - Right Calf Tightness / Soreness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "GSW@IND", "team": "Indiana Pacers", "player": "Brown, Kobe", "prev_status": "Not Listed", "new_status": "Out", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "GSW@IND", "team": "Indiana Pacers", "player": "Smith, Braden", "prev_status": "Not Listed", "new_status": "Out", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "LAC@CHA", "team": "LA Clippers", "player": "Christie, Cam", "prev_status": "Out", "new_status": "Available", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "LAC@CHA", "team": "LA Clippers", "player": "Martinelli, Nick", "prev_status": "Out", "new_status": "Available", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "PHX@DET", "team": "Phoenix Suns", "player": "Kennard, Luke", "prev_status": "Doubtful", "new_status": "Out", "reason": "Injury/Illness - Cervical Thoracic Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "PHX@DET", "team": "Phoenix Suns", "player": "Timme, Drew", "prev_status": "Not Listed", "new_status": "Out", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "PHX@DET", "team": "Detroit Pistons", "player": "Duren, Jalen", "prev_status": "Questionable", "new_status": "Available", "reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "PHX@DET", "team": "Detroit Pistons", "player": "Joe, Isaiah", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Illness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "WAS@BOS", "team": "Boston Celtics", "player": "George, Paul", "prev_status": "Not Listed", "new_status": "Out", "reason": "Injury/Illness - Left Knee Stiffness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "SAS@TOR", "team": "San Antonio Spurs", "player": "Harper, Dylan", "prev_status": "Questionable", "new_status": "Available", "reason": "Cleared from Right Ankle Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "SAS@TOR", "team": "San Antonio Spurs", "player": "Wembanyama, Victor", "prev_status": "Questionable", "new_status": "Available", "reason": "Cleared from Right Glute Contusion", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "SAS@TOR", "team": "Toronto Raptors", "player": "Battle, Jamison", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Low Back Tightness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "SAS@TOR", "team": "Toronto Raptors", "player": "Murray-Boyles, Collin", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Left Shin / Tibia Contusion", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "SAS@TOR", "team": "Toronto Raptors", "player": "Smith, Malachi", "prev_status": "Questionable", "new_status": "Available", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "MIA@MEM", "team": "Memphis Grizzlies", "player": "Post, Quinten", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Left Ankle Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "SAC@OKC", "team": "Oklahoma City Thunder", "player": "Hartenstein, Isaiah", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Low Back Spasms", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "MIL@HOU", "team": "Milwaukee Bucks", "player": "Kuzma, Kyle", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Right Adductor Injury Management", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "MIL@HOU", "team": "Houston Rockets", "player": "Sengun, Alperen", "prev_status": "Questionable", "new_status": "Available", "reason": "Injury/Illness - Illness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "LAL@MIN", "team": "Los Angeles Lakers", "player": "Doncic, Luka", "prev_status": "Questionable", "new_status": "Available", "reason": "Injury/Illness - Right Calf Contusion", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "LAL@MIN", "team": "Los Angeles Lakers", "player": "Carr, Cameron", "prev_status": "Not Listed", "new_status": "Out", "reason": "Injury/Illness - Illness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "LAL@MIN", "team": "Minnesota Timberwolves", "player": "Clark, Jaylen", "prev_status": "Questionable", "new_status": "Available", "reason": "Injury/Illness - Right Hamstring Strain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+      {"game_date": "2026-12-16", "matchup": "LAL@MIN", "team": "Minnesota Timberwolves", "player": "Hyland, Bones", "prev_status": "Questionable", "new_status": "Out", "reason": "Injury/Illness - Right Shin / Tibia Contusion", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"}
+    ]
+  },
+  "slate_2026_12_17_injuries": [
+    {"matchup": "DAL@PHI", "team": "Dallas Mavericks", "abbr": "DAL", "player": null, "status": "NOT YET SUBMITTED", "reason": "Back-to-back game (played 12/16 at BKN; NBA rule allows report by 1 p.m. local time on game day)", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "DAL@PHI", "team": "Philadelphia 76ers", "abbr": "PHI", "player": "Brown, Jaylen", "status": "Questionable", "reason": "Injury/Illness - Left Hamstring Injury Management", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "DAL@PHI", "team": "Philadelphia 76ers", "abbr": "PHI", "player": "Hukporti, Ariel", "status": "Out", "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "DAL@PHI", "team": "Philadelphia 76ers", "abbr": "PHI", "player": "Philon Jr., Labaron", "status": "Questionable", "reason": "Injury/Illness - Illness", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "DAL@PHI", "team": "Philadelphia 76ers", "abbr": "PHI", "player": "Wade, Dean", "status": "Questionable", "reason": "Injury/Illness - Left Hamstring Injury Management", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "POR@IND", "team": "Portland Trail Blazers", "abbr": "POR", "player": "Holiday, Jrue", "status": "Doubtful", "reason": "Injury/Illness - Left Shoulder Strain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "POR@IND", "team": "Portland Trail Blazers", "abbr": "POR", "player": "Krejci, Vit", "status": "Out", "reason": "Injury/Illness - Left Ankle Fracture", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "POR@IND", "team": "Portland Trail Blazers", "abbr": "POR", "player": "Lillard, Damian", "status": "Out", "reason": "Injury/Illness - Right Calf Injury Management", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "POR@IND", "team": "Portland Trail Blazers", "abbr": "POR", "player": "Sharpe, Shaedon", "status": "Out", "reason": "Injury/Illness - Right Meniscus Surgery", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "POR@IND", "team": "Portland Trail Blazers", "abbr": "POR", "player": "Yang, Hansen", "status": "Out", "reason": "Injury/Illness - Left Ankle Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "POR@IND", "team": "Indiana Pacers", "abbr": "IND", "player": null, "status": "NOT YET SUBMITTED", "reason": "Back-to-back game (played 12/16 vs GSW; NBA rule allows report by 1 p.m. local time on game day)", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Atlanta Hawks", "abbr": "ATL", "player": "Castro, Rafael", "status": "Doubtful", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Atlanta Hawks", "abbr": "ATL", "player": "Gueye, Mouhamed", "status": "Out", "reason": "Injury/Illness - Left Foot Fracture", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Atlanta Hawks", "abbr": "ATL", "player": "Johnson, Jalen", "status": "Out", "reason": "Injury/Illness - Left Ankle Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Atlanta Hawks", "abbr": "ATL", "player": "McCollum, CJ", "status": "Out", "reason": "Injury/Illness - Left Calf Strain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Atlanta Hawks", "abbr": "ATL", "player": "Newell, Asa", "status": "Out", "reason": "Injury/Illness - Left Great toe surgery", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Atlanta Hawks", "abbr": "ATL", "player": "Veesaar, Henri", "status": "Out", "reason": "Injury/Illness - Right ACL Repair / Surgery", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Denver Nuggets", "abbr": "DEN", "player": "Holmes II, DaRon", "status": "Out", "reason": "G League - On Assignment", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Denver Nuggets", "abbr": "DEN", "player": "Hopkins, Bryce", "status": "Out", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Denver Nuggets", "abbr": "DEN", "player": "Jones, Spencer", "status": "Out", "reason": "Injury/Illness - Left Thumb Sprain", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"},
+    {"matchup": "ATL@DEN", "team": "Denver Nuggets", "abbr": "DEN", "player": "Whitmore, Cam", "status": "Out", "reason": "G League - Two-Way", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf"}
+  ]
+}

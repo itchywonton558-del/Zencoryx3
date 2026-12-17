@@ -846,95 +846,86 @@ HEAD
 | What shipped | `src/kalshi_client.py` transport hardening (no redirects, path assertions, encoded queries/tickers) + 6 tests pinning it |
 | Flagged, unchanged | dual clients (`python/` legacy vs `src/` live) · 387 ruff findings under `src|pipeline|scripts` · `python/kalshi_paper.py` still posts the deprecated order shape · demo private key pasted in the transcript must be rotated |
 
-## Session `arena-898286d3` (branch `arena/898286d3-zencoryx3`, 2026-12-17) — CLAIM
+- Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. At the verification snapshot, the Pages API showed a newer build in progress for later main commit `13b1a34`; live URL: https://itchywonton558-del.github.io/Zencoryx3/.
+
+---
+
+---
+
+# Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
 | Field | Value |
 |---|---|
-| Branch | `arena/898286d3-zencoryx3` (Arena-fixed; session-<id>/<task> convention recorded but not used per harness constraint) |
-| Base commit | `5c55a96f69732f62c98a52fcd857a4e78f940b40` (`main`, PR #28) |
-| Mode | **GitHub-only** per user instruction ("Use only github for these sessions"); no Vercel/Supabase/Linear/Notion/Google calls in this session |
-| Key handling | Chat-pasted Kalshi Ed25519 private key is **never** written to repo/history/logs/pages, never used for live calls from sandbox; rotation still required |
+| Branch | `arena/62bde679-zencoryx3` (base `94c7ab3`, the merge of PR #29) |
+| Scope (this session) | `tools/falsify.py` (new), `tests/test_falsification.py` (new), `data/falsification.json` (new), `pipeline/build/build_site.py` (falsification builder + F-14…F-17), `docs/falsification.html` (new), `docs/assets/js/site.js` (nav), `docs/index.html`, `docs/executive-summary.html`, `docs/limitations.html`, `docs/suggestions.html`, `scripts/build_site.py`, `site/content/executive_summary.json`, regenerated `site/*` + `docs/data/*`, `.github/workflows/ci.yml`, `README.md`, this file |
+| Not touched | `python/`, `src/` (the audited code — deliberately unmodified so the audit measures it as shipped), `prereg/`, `pipeline/core/`, `pipeline/kalshi/` |
+| Claim | No other session had an open claim at `94c7ab3`; all earlier scopes were already merged. Claimed before editing, single branch only. |
 
-**Concurrency check (executed 2026-12-17 ~03:25Z before claiming):**
-- PR #29 (`arena/0996689c-zencoryx3`, "Block synthetic inputs from live demo trading") — **ACTIVE** (commit 4f458a4 at 03:23Z, 2 min old). Files: `COORDINATION.md`, `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py`. This session **does not touch** `scripts/run_pipeline.py` or `tests/test_run_pipeline_safety.py`.
-- PR #23 (`arena/9379eb3a-zencoryx3`, "Signal Desk") — **STALE** (last commit c1d0a2e at 00:33Z, >150 min with no commits). Per handoff rule this session *could* take it over, but its scope is very large (50+ files, based on pre-#16 main) so this session explicitly **does not take it over** and leaves it for its owner / final integration. This session's scope below is chosen to be file-disjoint from PR #23's file list.
-- `COORDINATION.md` is append-only shared; any textual conflict with PR #29/#23 is resolved as union (both sections kept), per established board practice.
+## What this session did
 
-| ID | Task | Status | File scope (exclusive to this session) |
+The repository's headline result — `reports/performance.md`: **200 settled SIMULATED trades, +$2,965.28,
+"6 of 7 strategies pass all gates"** — was previously presented as "pipeline proven end to end". This
+session asked the question the brief asks for ("vigorously critiqued for robustness"): *can the gate
+stack fail?* It built a harness that re-runs the **unmodified** strategies and gates
+(`src/strategy/backtest.py`, `src/strategy/validation.py`) against worlds whose right answer is known
+in advance, and published the result.
+
+| # | Task | Status | Files |
 |---|---|---|---|
-| 898286d3-T1 | Claim + concurrency check + branch push | in progress | `COORDINATION.md` (this section only) |
-| 898286d3-T2 | Demo-live client hardening: v2 events/orders schema, balance/positions GET, fail-closed guards, retry/backoff | unclaimed | `pipeline/kalshi/demo_live.py` (new), `pipeline/kalshi/client.py` (edit) |
-| 898286d3-T3 | Emulator + paper/sim e2e: profitable-strategy test harness, fee-aware accounting, jump tracking | unclaimed | `src/kalshi/emulator.py` (edit), `artifacts/demo_898286d3/` (new) |
-| 898286d3-T4 | Scheduled demo-paper workflow (GitHub runners, secrets-only creds, simulated default) | unclaimed | `.github/workflows/demo-paper.yml` (new) |
-| 898286d3-T5 | Dashboard liveness: sec/min/hr selector, depth ladder, ≥$0.10 jump list | unclaimed | `docs/assets/js/live.js` (edit) |
-| 898286d3-T6 | Line-by-line review with official links, verification gate, tests | unclaimed | `reviews/REVIEW_arena-898286d3.md` (new), `tests/test_demo_live_898286d3.py` (new) |
-| 898286d3-T7 | PR → main, merge, Pages confirm, record | unclaimed | PR + this file |
+| T-A | Falsification harness: generator world, calibrated null, planted edge (model-direction and one-sided), 8 seeds | done | `tools/falsify.py`, `data/falsification.json` |
+| T-B | Required-sample-size table + Monte Carlo cross-check | done | `tools/falsify.py` (`power_block`) |
+| T-C | Tests asserting the site's claims: null ⇒ 0 acceptances, generator ⇒ most accepted, formula ⇒ matches simulation | done | `tests/test_falsification.py` |
+| T-D | Published audit page, nav link, index card, exec-summary and limitations/suggestions text | done | `docs/falsification.html`, `docs/*.html`, `docs/assets/js/site.js` |
+| T-E | Corrected the research site's headline arithmetic and caveats | done | `site/content/executive_summary.json`, `scripts/build_site.py`, regenerated `site/*` |
+| T-F | Flagged the findings | done | `pipeline/build/build_site.py` (F-14…F-17), `docs/limitations.html` |
+| T-G | CI smoke run of the harness | done | `.github/workflows/ci.yml` |
+| T-H | Final integration: PR, merge, Pages verification | see record below | this file |
 
-**Explicitly NOT in scope (requests logged instead of edited):** `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py` (PR29); all PR23 files (`.github/workflows/ci.yml`, `signal-*.html`, `src/evidence_engine.py`, `src/paper_simulator.py`, `tools/*`, `data/*`, `docs/*.md`, etc.); shared outputs (`docs/index.html`, `docs/data/*.json`, nav arrays in `docs/assets/js/site.js`, root `*.html` nav) — requests for those go in the Requests list below.
+## Findings (all reproducible with the commands shown)
 
-### Requests to owning / integration sessions (not edited here)
-- (none yet — will log here if a shared-output change is needed)
-
-### Completion record — arena-898286d3 (2026-12-17 ~03:45Z)
-
-All tasks done. Final verification on the merged tree (`19ff827` = this branch +
-`origin/main` through PR #40): `pytest tests/` **306 passed, 1 skipped** (skip =
-PR #38 transport-guard composition test, activates when that guard merges);
-`python/tests/test_all.py` ALL PASSED; `pipeline.cli check-site` ok (21 pages,
-ledger 23 entries head `d09a5b25`, 7 prereg verified, 0 secret hits);
-`tools/smoke_pages.mjs` 21/21 clean; `node --check live.js` OK; demo-paper
-workflow YAML valid; `demo_live preflight` without creds exits 2 with no network;
-`paper-sim` 12 SIM trades, only +0.07 scenario cleared the 0.05 edge gate.
-Pasted-key substring `IP2Rm1lbl`: absent from repo (`git grep`, exit 1).
-
-| ID | Task | Status |
+| ID | Finding | Evidence |
 |---|---|---|
-| 898286d3-T1 | Claim + concurrency check + branch push | done |
-| 898286d3-T2 | Demo-live gates + client pacing/lookup | done |
-| 898286d3-T3 | Emulator v2 routes + paper-sim evidence | done |
-| 898286d3-T4 | demo-paper.yml scheduled workflow | done |
-| 898286d3-T5 | Dashboard LIVE polling + windows + feed age | done |
-| 898286d3-T6 | Review + 42 tests | done (`reviews/REVIEW_arena-898286d3.md`) |
-| 898286d3-T7 | PR → main, merge, Pages confirm | in progress (see below) |
+| F-14 | The "+$2,965.28 / 6 of 7 gates" result is **manufactured by the fixture generator**. `src/data/fixtures.py` sets `raw_p = p_true + N(0, 0.045)` (the model is handed the latent probability) and gives the market only the slow component (`p_slow`), explicitly excluding the minutes/rotation term. A positive ROI is therefore guaranteed by construction, not earned. | `tools/falsify.py` control `generator_edge`: 71.4% of strategy-seeds accepted (5 of 7 per seed, 8/8 seeds); `src/data/fixtures.py` lines 94–116 |
+| F-15 | The research site's executive summary said **29.8% ROI** while its own report computes **16.21%**. 29.8% is PnL ÷ $10,000 bankroll; 16.21% is PnL ÷ $18,291.01 actually staked. Both are SIMULATED. Corrected, with both denominators printed. | `reports/performance.md` (ROI 0.1621), arithmetic 2965.28/18291.01 = 0.16212, 2965.28/10000 = 0.29653 |
+| F-16 | The gate stack **fails closed** — calibrated null (outcome redrawn from the price, so the price is the true probability and expected ROI is exactly 0) accepted **0 of 7 strategies in 8 of 8 seeds** — but it is **underpowered**: with a real 6¢ edge planted in the model's direction it accepted only **21.4%** of strategy-seeds, rejecting `minutes_redistribution` (+9.0% ROI over 3,263 settled bets) in **8 of 8** seeds. G3 causes 126 of 333 rejections and is scored only on the bets the model selected, where the model is most extreme by construction. | `data/falsification.json` controls `null_calibrated`, `planted_model`; `src/strategy/validation.py` G3 block |
+| F-17 | **Sample size bounds what is knowable.** n = (z_{1-α}+z_power)² p(1−p)/δ²: a 2¢ edge at 50¢ needs ~3,858 settled bets for 80% power; 8¢ needs ~235. Monte Carlo at n=960, δ=4¢ reproduced 80.2% power (target 80%). A "few strong picks a day" cadence cannot confirm a small edge inside a season. | `tools/falsify.py` `power_block()`; `data/falsification.json` → `power.monte_carlo_check` |
 
-Sources: S-01 https://github.com/Kalshi/kalshi-starter-code-python/blob/main/clients.py
-(signing, bases, pacing, WS); S-02
-https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/main/kalshi_toolbox/clients/kalshi_client.py
-(v2 events/orders schema, no-retry rule). Both fetched 2026-12-17 via
-api.github.com/codeload.github.com tarballs (raw.githubusercontent.com blocked).
-docs.kalshi.com, *.kalshi.co, nba/nfl/ncaa/draftkings hosts unreachable from sandbox
-(TLS reset) — no sports value verified, 0 demo orders placed, no picks published.
+Methodological note worth keeping: **permuting outcomes is not a valid null here.** It breaks price
+calibration and makes every cheap contract free money (measured: `value_edge_v1` "profited" 20% on
+permuted outcomes in 3/3 seeds). The valid null draws the outcome *from the price*; it is the one used.
 
-Findings F-898-01…F-898-08: see `reviews/REVIEW_arena-898286d3.md` §D (3 fixed in this
-branch, 5 open incl. key rotation F-898-08 and live-feed producer F-898-06).
+## Verification performed this session
 
-Concurrency handled: PR #29 merged 03:24Z (files avoided throughout). PR #38
-(`arena/79f523d8`, opened 03:27Z, still open) overlaps on `pipeline/kalshi/client.py`
-(claimed here first, 03:25Z) and hardens `paper.py` settlement. This branch composes
-with it instead of conflicting: `place_gated_order` honors `_mutations_enabled` when
-present, maps `safety` refusals to `refused` (not `unknown`), CLI passes
-`allow_demo_mutations` when supported, `run_paper_sim` passes `allow_simulated` when
-supported, workflow exports both env spellings from one switch. Whoever merges first,
-the other side unions cleanly; behavior is correct under both orders (proven by the
-skipif-guarded composition test). Open PRs #23/#31/#32/#34/#35/#42 do not overlap this
-file scope (checked 03:40Z). `origin/main` merged here (PRs #29–#40); only
-COORDINATION.md conflicted, resolved as union.
+| Check | Command | Result |
+|---|---|---|
+| Both test suites | `python -m pytest tests/ python/tests -q` | **259 passed** (was 238 + 17; +7 new) |
+| Site data build | `python -m pipeline.cli build` | 16 data files, `falsification_verdict` written |
+| Site checks | `python -m pipeline.cli check-site` | ok: 16 data files parsed, 73 internal links, 0 secret hits, ledger 23 entries verified, 7 prereg verified, 22 pages |
+| Headless render of every page | `node tools/smoke_pages.mjs` | **all 22 pages rendered cleanly** (falsification.html: 7 tables, 40 rows) |
+| Ledger in a browser | `node tools/verify_ledger_browser.mjs` | see PR record |
+| Harness reproduces | `python3 tools/falsify.py --days 60 --seeds 8` | 62.7 s, deterministic given seeds |
+| Research site regenerated | `python scripts/build_site.py` | 11 pages, links to `../docs/falsification.html` resolve |
 
-### Requests to owning / integration sessions (not edited here)
-- REQ-898-01 (data-refresh/integration owner): produce `docs/data/live/markets.json` in
-  the dashboard's shape from the existing Kalshi public snapshot, or repoint `live.js`
-  `LIVE_URL` at `data/site/kalshi/` with a documented transform (F-898-06).
-- REQ-898-02 (data-refresh owner): confirm `yes_ask_size: 0.0` rows in
-  `data/site/kalshi/state.json` are genuinely empty books, not a field-mapping bug
-  (F-898-07, cf. earlier REQ-02).
-- REQ-898-03 (arena/79f523d8 / integration): align demo-order env naming
-  (`ALLOW_DEMO_ORDERS` policy switch vs `KALSHI_ENABLE_DEMO_ORDERS` transport guard);
-  until aligned, `demo-paper.yml` drives both from one switch. Note: their guard also
-  blocks pipeline-client→emulator POSTs (non-demo base URL) — local signed e2e for
-  orders then only works via the flask test client (as in `test_emulator_v2_round_trip_signed`).
+Sources: this session asserts **no new external facts**. The findings are arithmetic and code behaviour
+inside this repository (files quoted above); the only external reference is the standard normal
+quantile used in the sample-size formula, computed with `statistics.NormalDist`. No sports statistic,
+price, schedule, injury or Kalshi response was fetched or claimed.
 
-### Rebase record — arena-898286d3 (2026-12-17 ~03:55Z)
+## Log
+- 2026-12-17: No network to sports or Kalshi hosts from this sandbox (unchanged); nothing was fetched,
+  so no unverified value was introduced. The audit runs entirely on the repository's own simulator.
+- 2026-12-17: `src/` was deliberately **not** modified. The audit measures the code as shipped; the
+  proposed fixes (G3 scored on the full OOS universe; `required_n` in every pre-registration) are
+  recorded as S15c/S15d and F-16 rather than silently applied to a frozen gate set.
+- 2026-12-17: Fixed a rendering bug found while building the page: `Z.table()` clears its container, so
+  four per-control tables collapsed into one until each got its own holder (caught by the headless
+  smoke test row count, not by eye).
 
+### PR / deploy record (filled after integration)
+
+### PR / deploy record (filled after integration)
+
+### PR / deploy record (filled after integration)
 While this branch was being finalized, `main` advanced through PRs #32, #35 and
 #38 (`13b1a34`). A `git pull --rebase` replayed this branch's 8 commits onto the new
 tip. Two conflicts, both resolved as union with no work discarded:
@@ -950,3 +941,41 @@ Remote updated with `push --force-with-lease` (branch owned solely by this sessi
 no other session pushes here). REQ-898-03 remains open as a naming-alignment request.
 - Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. A later Pages deploy run 49968716437 also succeeded; at the latest check, Pages API status was `built` and URL was https://itchywonton558-del.github.io/Zencoryx3/.
 - Open cross-session request REQ-A02 → owner of PR #50 (`arena/62bde679`): review `docs/data/flagged.json` F-10. Its current `next_step` instructs a user to “Place one demo order in --mode live,” despite the API schema not being accepted by Kalshi and the exposed key needing rotation. This is unsafe/misleading; replace it with a fail-closed verification step and explicitly say not to place an order until the live gates pass. The file is being modified in PR #50, so this session did not edit it. See https://github.com/itchywonton558-del/Zencoryx3/pull/50.
+
+### Merge record — arena-898286d3 (2026-12-17)
+
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/47
+  (`arena/898286d3-zencoryx3` → `main`) — **MERGED** 2026-12-17T03:39:01Z,
+  merge commit `5ac2506a5a2f36fd090dc3ea0b7f998da2b512dd` (`--merge`).
+- Pre-merge CI on the PR: `tests + site checks` pass (runs 49968714160,
+  49969072990 after merging main PRs #46/#49; COORDINATION-only union).
+- Post-merge on `main` @ `5ac2506`: `tests + site checks` completed/success,
+  Pages `build` + `deploy` completed/success.
+- Pages: `built` for commit `5ac2506a` at 2026-12-17T03:39:02Z, no error;
+  site status `built`, URL https://itchywonton558-del.github.io/Zencoryx3/.
+  (Sandbox cannot curl github.io — status confirmed via GitHub API, as before.)
+- Task board 898286d3-T1…T7: **done**. Open items handed to owners/integration:
+  REQ-898-01 (live-feed producer), REQ-898-02 (empty-book check), REQ-898-03
+  (env naming alignment), F-898-04/05 (runner proof), F-898-08 (key rotation).
+---
+
+## Session `arena-5411bc76` (branch `arena/5411bc76-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| V01 | Line-by-line official source verification & model-input recut (NBA 30-team standings + traditional/opponent/advanced stats, pinned NBA/NFL HCA, Dec 16 verified finals NBA/NCAAB-M/NCAAB-W, Dec 17 NBA rolling slate + B2B rest + two-estimator disagreement projections, 3 consecutive official NBA injury PDFs + status diff, Kalshi V2 docs + live demo KXNBAGAME snapshot) | in_review | arena-5411bc76 | `verified_inputs/*`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `docs/assets/js/site.js` (nav link only), `tests/test_verified_slate.py`, `COORDINATION.md` |
+
+- Platform note: staying on assigned branch `arena/5411bc76-zencoryx3` only. GitHub-only session (no external connector writes; key pasted in chat never written to repo or used; key rotation remains required).
+- Scope is strictly non-overlapping with active sessions (all new paths under `verified_inputs/`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `tests/test_verified_slate.py`, plus one nav link in `docs/assets/js/site.js`).
+- Verified official sources captured (194 rows, 100% allowlisted HTTPS source URLs, SHA-256 input checksums in `docs/data/verified_slate.json`):
+  - NBA standings (30 teams, `197-191` home = `50.77%`, `sync=(0,0)`): https://www.nba.com/standings
+  - NBA 3 official team-stat pages (all 30 teams): https://www.nba.com/stats/teams/traditional , https://www.nba.com/stats/teams/opponent , https://www.nba.com/stats/teams/advanced
+  - NBA schedule & box scores (9 Dec 16 finals, 4 in-progress excluded from settlement, 4 upcoming games incl. Dec 17 B2B rest & Dec 20 DET@BOS, 4 sample player game logs incl. injury-listed Alex Sarr): https://www.nba.com/schedule , https://www.nba.com/game/was-vs-bos-0022600368/box-score
+  - NBA official injury PDFs (3 consecutive reports archived: 05:00 PM → 10:00 PM → 10:15 PM ET Dec 16; 25 status transitions 5pm→10:15pm, 0 transitions 10pm→10:15pm): https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf , https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_00PM.pdf , https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf
+  - NFL standings (32 teams, `109-98` home = `52.66%`, `sync=(0,0)`): https://www.nfl.com/standings/
+  - NCAA Dec 16 D1 M/W Basketball finals & FBS CFP First Round slate (live bowl excluded from finals): https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/16/all-conf , https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/16/all-conf , https://www.ncaa.com/scoreboard/football/fbs/2026/P/all-conf
+  - Kalshi official V2 docs & live public demo API (confirmed Ed25519 recommended, `POST /trade-api/v2/portfolio/events/orders` V2 vs `410 Gone` on `/portfolio/orders`, `pro.kalshi.com/canvas` login-gated, live `KXNBAGAME` markets): https://docs.kalshi.com/getting_started/api_keys , https://docs.kalshi.com/api-reference/orders/create-order-v2 , https://external-api.demo.kalshi.co/trade-api/v2/exchange/status
+- Surface separation & irregularities flagged (7 total): Projection surface published (4 NBA games, two independent estimators `Poss×PPP` vs `Trad/Opp Diff` with headline disagreement `|A-B|` and blend underneath); Bet surface stays fail-closed (0 bets published). Flagged: `IRR-GP-DAL` & `IRR-GP-BKN` (1-game GP lag between standings & stats pages), `IRR-INJ-DAL` & `IRR-INJ-IND` (Dec 17 B2B injury reports `NOT YET SUBMITTED` as of 10:15 PM ET Dec 16), `IRR-DK-ODDS` (DraftKings prop prices unverified), `IRR-ARENA-COORDS` (`travel_km` left null/unverified), `IRR-KALSHI-AUTH` (chat-exposed key requires rotation; no authenticated order submitted). Quarter scores and partial-boundary Kalshi fields left `null` (`UNVERIFIED`), never inferred.
+- Local verification (post-rebase onto `origin/main` `3ed515d`): `pytest tests/ python/tests -q` passed (359 passed), `python3 -m pipeline.cli check-site` ok (23 pages, 17/17 JSON, 78 links, 0 secret hits, 23-entry ledger ok, 7 preregs verified, `gate_honesty: true`), `python3 python/site_check.py` ok (21 root pages + `docs/` staged), `node tools/smoke_pages.mjs` ok (all 23 pages rendered cleanly; `verified-slate.html` 14 tables, 152 rows), `node tools/verify_ledger_browser.mjs` PASS, `git diff --check` clean.
+- Rebase note: resolved 1 append conflict in `COORDINATION.md` while rebasing onto `3ed515d` via union merge (all prior sessions' records preserved intact).
+

@@ -1,0 +1,2993 @@
+{
+ "tool": "tools/falsify.py",
+ "generated_at": "2026-12-17T03:29:57Z",
+ "data_class": "SIMULATED",
+ "publishable": false,
+ "note": "SIMULATED controls. Nothing here is sports data and nothing here is a track record. The point is to find out whether the gate stack can fail.",
+ "params": {
+  "days": 60,
+  "seeds": 8,
+  "delta": 0.06,
+  "rows": 21000
+ },
+ "controls": {
+  "generator_edge": {
+   "label": "rows as generated (edge built in by construction)",
+   "expected": "positive ROI by construction; measures the generator, not skill",
+   "per_seed": [
+    {
+     "seed": 0,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5012,
+       "roi": 0.2046,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 279,
+       "roi": 0.2799,
+       "hit_rate": 0.5806,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 3552,
+       "roi": 0.1856,
+       "hit_rate": 0.5648,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.5998,
+       "hit_rate": 0.6954,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "home_court_pinned": {
+       "n_bets": 1679,
+       "roi": 0.0015,
+       "hit_rate": 0.4544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6825,
+       "roi": 0.1726,
+       "hit_rate": 0.5613,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "minutes_redistribution": {
+       "n_bets": 3237,
+       "roi": 0.1486,
+       "hit_rate": 0.5771,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    }
+   ],
+   "summary": {
+    "strategies": {
+     "home_court_pinned": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.0015,
+      "roi_min": 0.0015,
+      "roi_max": 0.0015,
+      "n_bets_median": 1679,
+      "gate_failures": {
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 8
+      }
+     },
+     "market_anchored_blend": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 8,
+      "pass_rate": 1.0,
+      "roi_mean": 0.1856,
+      "roi_min": 0.1856,
+      "roi_max": 0.1856,
+      "n_bets_median": 3552,
+      "gate_failures": {}
+     },
+     "minutes_redistribution": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.1486,
+      "roi_min": 0.1486,
+      "roi_max": 0.1486,
+      "n_bets_median": 3237,
+      "gate_failures": {
+       "G4_luck_z_band": 8
+      }
+     },
+     "rest_travel": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 8,
+      "pass_rate": 1.0,
+      "roi_mean": 0.1726,
+      "roi_min": 0.1726,
+      "roi_max": 0.1726,
+      "n_bets_median": 6825,
+      "gate_failures": {}
+     },
+     "streak_9of10": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 8,
+      "pass_rate": 1.0,
+      "roi_mean": 0.2799,
+      "roi_min": 0.2799,
+      "roi_max": 0.2799,
+      "n_bets_median": 279,
+      "gate_failures": {}
+     },
+     "totals_ppp": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 8,
+      "pass_rate": 1.0,
+      "roi_mean": 0.5998,
+      "roi_min": 0.5998,
+      "roi_max": 0.5998,
+      "n_bets_median": 197,
+      "gate_failures": {}
+     },
+     "value_edge_v1": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 8,
+      "pass_rate": 1.0,
+      "roi_mean": 0.2046,
+      "roi_min": 0.2046,
+      "roi_max": 0.2046,
+      "n_bets_median": 5012,
+      "gate_failures": {}
+     }
+    },
+    "accepted_per_seed": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "accepted_mean": 5.0,
+    "acceptance_rate": 0.7143,
+    "false_positive_rate": null
+   }
+  },
+  "null_calibrated": {
+   "label": "outcome ~ Bernoulli(price): calibrated price, model has no private info",
+   "expected": "expected ROI 0 for every rule; any acceptance is a false positive",
+   "per_seed": [
+    {
+     "seed": 0,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1509,
+       "roi": 0.0286,
+       "hit_rate": 0.4705,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 178,
+       "roi": 0.05,
+       "hit_rate": 0.5056,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 2,
+       "roi": 1.0278,
+       "hit_rate": 1.0,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.1585,
+       "hit_rate": 0.4772,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1692,
+       "roi": 0.03,
+       "hit_rate": 0.4681,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6793,
+       "roi": -0.0033,
+       "hit_rate": 0.4824,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2362,
+       "roi": -0.0214,
+       "hit_rate": 0.4979,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1485,
+       "roi": -0.0481,
+       "hit_rate": 0.4418,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 152,
+       "roi": -0.0158,
+       "hit_rate": 0.4539,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.1029,
+       "hit_rate": 0.4822,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1596,
+       "roi": 0.0023,
+       "hit_rate": 0.4505,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6692,
+       "roi": 0.0017,
+       "hit_rate": 0.4846,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2175,
+       "roi": -0.0098,
+       "hit_rate": 0.5085,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1788,
+       "roi": -0.0073,
+       "hit_rate": 0.4631,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 203,
+       "roi": -0.0059,
+       "hit_rate": 0.4877,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.1233,
+       "hit_rate": 0.4772,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1600,
+       "roi": -0.0054,
+       "hit_rate": 0.4462,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6729,
+       "roi": -0.0021,
+       "hit_rate": 0.4833,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2400,
+       "roi": 0.0185,
+       "hit_rate": 0.52,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1329,
+       "roi": 0.0248,
+       "hit_rate": 0.4643,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 164,
+       "roi": 0.095,
+       "hit_rate": 0.5,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0083,
+       "hit_rate": 0.5127,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1589,
+       "roi": 0.024,
+       "hit_rate": 0.4594,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6775,
+       "roi": -0.0175,
+       "hit_rate": 0.4747,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2511,
+       "roi": -0.0056,
+       "hit_rate": 0.507,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1888,
+       "roi": 0.0009,
+       "hit_rate": 0.456,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 169,
+       "roi": 0.13,
+       "hit_rate": 0.5089,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0727,
+       "hit_rate": 0.5431,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1635,
+       "roi": -0.0239,
+       "hit_rate": 0.4398,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6796,
+       "roi": 0.0025,
+       "hit_rate": 0.4835,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2694,
+       "roi": 0.0131,
+       "hit_rate": 0.5145,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1597,
+       "roi": -0.0064,
+       "hit_rate": 0.4596,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 174,
+       "roi": -0.1608,
+       "hit_rate": 0.4023,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0484,
+       "hit_rate": 0.5127,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1600,
+       "roi": -0.0566,
+       "hit_rate": 0.4225,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6775,
+       "roi": 0.0139,
+       "hit_rate": 0.4908,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2190,
+       "roi": -0.023,
+       "hit_rate": 0.4986,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1694,
+       "roi": 0.073,
+       "hit_rate": 0.4959,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 178,
+       "roi": 0.0228,
+       "hit_rate": 0.4551,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.038,
+       "hit_rate": 0.4975,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1623,
+       "roi": -0.0302,
+       "hit_rate": 0.4375,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6718,
+       "roi": 0.0255,
+       "hit_rate": 0.4951,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2403,
+       "roi": 0.0064,
+       "hit_rate": 0.5139,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 1834,
+       "roi": -0.027,
+       "hit_rate": 0.4537,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 205,
+       "roi": -0.022,
+       "hit_rate": 0.4732,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0198,
+       "hit_rate": 0.5533,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1687,
+       "roi": -0.0162,
+       "hit_rate": 0.4469,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6770,
+       "roi": -0.005,
+       "hit_rate": 0.4826,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2376,
+       "roi": 0.004,
+       "hit_rate": 0.5126,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    }
+   ],
+   "summary": {
+    "strategies": {
+     "home_court_pinned": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": -0.0095,
+      "roi_min": -0.0566,
+      "roi_max": 0.03,
+      "n_bets_median": 1623,
+      "gate_failures": {
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 3
+      }
+     },
+     "market_anchored_blend": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 1.0278,
+      "roi_min": 1.0278,
+      "roi_max": 1.0278,
+      "n_bets_median": 0,
+      "gate_failures": {
+       "G1_sample_size": 8,
+       "G2_oos_roi_ci": 7,
+       "G3_beats_market_logloss": 7
+      }
+     },
+     "minutes_redistribution": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": -0.0022,
+      "roi_min": -0.023,
+      "roi_max": 0.0185,
+      "n_bets_median": 2400,
+      "gate_failures": {
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     },
+     "rest_travel": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.002,
+      "roi_min": -0.0175,
+      "roi_max": 0.0255,
+      "n_bets_median": 6775,
+      "gate_failures": {
+       "G2_oos_roi_ci": 6,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     },
+     "streak_9of10": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.0117,
+      "roi_min": -0.1608,
+      "roi_max": 0.13,
+      "n_bets_median": 178,
+      "gate_failures": {
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 7
+      }
+     },
+     "totals_ppp": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": -0.0533,
+      "roi_min": -0.1585,
+      "roi_max": 0.0727,
+      "n_bets_median": 197,
+      "gate_failures": {
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     },
+     "value_edge_v1": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.0048,
+      "roi_min": -0.0481,
+      "roi_max": 0.073,
+      "n_bets_median": 1694,
+      "gate_failures": {
+       "G2_oos_roi_ci": 7,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     }
+    },
+    "accepted_per_seed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "accepted_mean": 0.0,
+    "acceptance_rate": 0.0,
+    "false_positive_rate": 0.0
+   }
+  },
+  "planted_model": {
+   "label": "outcome ~ Bernoulli(price +/- delta) in the model's own direction",
+   "expected": "real edge of about delta/price per bet in the model's direction; gates should detect it",
+   "per_seed": [
+    {
+     "seed": 0,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 5070,
+       "roi": 0.1429,
+       "hit_rate": 0.543,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 324,
+       "roi": 0.1417,
+       "hit_rate": 0.5617,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 2116,
+       "roi": 0.14,
+       "hit_rate": 0.5444,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.201,
+       "hit_rate": 0.5635,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1609,
+       "roi": 0.0348,
+       "hit_rate": 0.4624,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6872,
+       "roi": 0.1371,
+       "hit_rate": 0.5469,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3306,
+       "roi": 0.1149,
+       "hit_rate": 0.5611,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4874,
+       "roi": 0.1224,
+       "hit_rate": 0.5371,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 342,
+       "roi": 0.2111,
+       "hit_rate": 0.5877,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 2043,
+       "roi": 0.0967,
+       "hit_rate": 0.5277,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.2464,
+       "hit_rate": 0.5787,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1701,
+       "roi": -0.0415,
+       "hit_rate": 0.4374,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6777,
+       "roi": 0.1237,
+       "hit_rate": 0.5421,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3245,
+       "roi": 0.1073,
+       "hit_rate": 0.5584,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4729,
+       "roi": 0.1227,
+       "hit_rate": 0.5358,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 337,
+       "roi": 0.1234,
+       "hit_rate": 0.549,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 1990,
+       "roi": 0.1157,
+       "hit_rate": 0.5327,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.1918,
+       "hit_rate": 0.5939,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1615,
+       "roi": -0.02,
+       "hit_rate": 0.4396,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6760,
+       "roi": 0.1244,
+       "hit_rate": 0.5414,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3211,
+       "roi": 0.0661,
+       "hit_rate": 0.5372,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4871,
+       "roi": 0.1429,
+       "hit_rate": 0.5463,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 322,
+       "roi": 0.115,
+       "hit_rate": 0.5497,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 1727,
+       "roi": 0.1555,
+       "hit_rate": 0.5541,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0261,
+       "hit_rate": 0.5482,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1599,
+       "roi": -0.0363,
+       "hit_rate": 0.4328,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6831,
+       "roi": 0.1272,
+       "hit_rate": 0.5446,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3263,
+       "roi": 0.1125,
+       "hit_rate": 0.5605,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4271,
+       "roi": 0.1392,
+       "hit_rate": 0.539,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 310,
+       "roi": 0.1046,
+       "hit_rate": 0.5323,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 1325,
+       "roi": 0.1144,
+       "hit_rate": 0.5328,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.1345,
+       "hit_rate": 0.5787,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1589,
+       "roi": -0.0112,
+       "hit_rate": 0.4424,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6793,
+       "roi": 0.1278,
+       "hit_rate": 0.5428,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3122,
+       "roi": 0.0972,
+       "hit_rate": 0.5522,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4660,
+       "roi": 0.14,
+       "hit_rate": 0.544,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 319,
+       "roi": 0.1305,
+       "hit_rate": 0.558,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 2042,
+       "roi": 0.1388,
+       "hit_rate": 0.546,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0683,
+       "hit_rate": 0.5635,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1688,
+       "roi": -0.0095,
+       "hit_rate": 0.4514,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6804,
+       "roi": 0.1384,
+       "hit_rate": 0.5495,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3266,
+       "roi": 0.1,
+       "hit_rate": 0.5539,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4297,
+       "roi": 0.1133,
+       "hit_rate": 0.5297,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 321,
+       "roi": 0.0201,
+       "hit_rate": 0.4984,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 1009,
+       "roi": 0.0947,
+       "hit_rate": 0.5233,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0233,
+       "hit_rate": 0.5127,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1628,
+       "roi": -0.0211,
+       "hit_rate": 0.4416,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6777,
+       "roi": 0.1095,
+       "hit_rate": 0.5345,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3024,
+       "roi": 0.037,
+       "hit_rate": 0.5238,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 4834,
+       "roi": 0.1304,
+       "hit_rate": 0.5389,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 312,
+       "roi": 0.1932,
+       "hit_rate": 0.5833,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 2051,
+       "roi": 0.1253,
+       "hit_rate": 0.5388,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0886,
+       "hit_rate": 0.5584,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 1615,
+       "roi": -0.0302,
+       "hit_rate": 0.4365,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6829,
+       "roi": 0.1326,
+       "hit_rate": 0.5466,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 3298,
+       "roi": 0.083,
+       "hit_rate": 0.5446,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    }
+   ],
+   "summary": {
+    "strategies": {
+     "home_court_pinned": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": -0.0169,
+      "roi_min": -0.0415,
+      "roi_max": 0.0348,
+      "n_bets_median": 1615,
+      "gate_failures": {
+       "G2_oos_roi_ci": 7,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 3
+      }
+     },
+     "market_anchored_blend": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 8,
+      "pass_rate": 1.0,
+      "roi_mean": 0.1226,
+      "roi_min": 0.0947,
+      "roi_max": 0.1555,
+      "n_bets_median": 2042,
+      "gate_failures": {}
+     },
+     "minutes_redistribution": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.0897,
+      "roi_min": 0.037,
+      "roi_max": 0.1149,
+      "n_bets_median": 3263,
+      "gate_failures": {
+       "G3_beats_market_logloss": 6,
+       "G4_luck_z_band": 6
+      }
+     },
+     "rest_travel": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.1276,
+      "roi_min": 0.1095,
+      "roi_max": 0.1384,
+      "n_bets_median": 6804,
+      "gate_failures": {
+       "G3_beats_market_logloss": 1,
+       "G4_luck_z_band": 8
+      }
+     },
+     "streak_9of10": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 3,
+      "pass_rate": 0.375,
+      "roi_mean": 0.13,
+      "roi_min": 0.0201,
+      "roi_max": 0.2111,
+      "n_bets_median": 322,
+      "gate_failures": {
+       "G2_oos_roi_ci": 1,
+       "G3_beats_market_logloss": 5,
+       "G4_luck_z_band": 2
+      }
+     },
+     "totals_ppp": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.1225,
+      "roi_min": 0.0233,
+      "roi_max": 0.2464,
+      "n_bets_median": 197,
+      "gate_failures": {
+       "G2_oos_roi_ci": 5,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     },
+     "value_edge_v1": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 1,
+      "pass_rate": 0.125,
+      "roi_mean": 0.1317,
+      "roi_min": 0.1133,
+      "roi_max": 0.1429,
+      "n_bets_median": 4834,
+      "gate_failures": {
+       "G3_beats_market_logloss": 1,
+       "G4_luck_z_band": 7
+      }
+     }
+    },
+    "accepted_per_seed": [
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "accepted_mean": 1.5,
+    "acceptance_rate": 0.2143,
+    "false_positive_rate": null
+   }
+  },
+  "planted_side": {
+   "label": "outcome ~ Bernoulli(price + delta): known one-sided mispricing on YES",
+   "expected": "real edge on YES only; NO-side rules are paid the wrong way, so detection here is asymmetric",
+   "per_seed": [
+    {
+     "seed": 0,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3623,
+       "roi": 0.1396,
+       "hit_rate": 0.5636,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 287,
+       "roi": 0.1728,
+       "hit_rate": 0.561,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 1,
+       "roi": -1.0,
+       "hit_rate": 0.0,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.1438,
+       "hit_rate": 0.5685,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2378,
+       "roi": 0.144,
+       "hit_rate": 0.5534,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6630,
+       "roi": 0.0194,
+       "hit_rate": 0.4983,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2121,
+       "roi": 0.0926,
+       "hit_rate": 0.5634,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3604,
+       "roi": 0.1468,
+       "hit_rate": 0.568,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 286,
+       "roi": 0.1659,
+       "hit_rate": 0.5839,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 42,
+       "roi": -0.1516,
+       "hit_rate": 0.4048,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0158,
+       "hit_rate": 0.5076,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2286,
+       "roi": 0.1253,
+       "hit_rate": 0.5437,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6640,
+       "roi": 0.0134,
+       "hit_rate": 0.4977,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2172,
+       "roi": 0.0941,
+       "hit_rate": 0.5645,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3393,
+       "roi": 0.1077,
+       "hit_rate": 0.5461,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 271,
+       "roi": 0.2165,
+       "hit_rate": 0.5978,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0107,
+       "hit_rate": 0.5076,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2465,
+       "roi": 0.1208,
+       "hit_rate": 0.544,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6620,
+       "roi": 0.0038,
+       "hit_rate": 0.4923,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2113,
+       "roi": 0.0752,
+       "hit_rate": 0.5551,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3347,
+       "roi": 0.1194,
+       "hit_rate": 0.5488,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 251,
+       "roi": 0.0794,
+       "hit_rate": 0.5259,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0527,
+       "hit_rate": 0.4873,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2525,
+       "roi": 0.1507,
+       "hit_rate": 0.562,
+       "gates_run": 7,
+       "gates_failed": [
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "rest_travel": {
+       "n_bets": 6640,
+       "roi": 0.0002,
+       "hit_rate": 0.4905,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2102,
+       "roi": 0.0657,
+       "hit_rate": 0.5504,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3340,
+       "roi": 0.1362,
+       "hit_rate": 0.5605,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 235,
+       "roi": 0.0818,
+       "hit_rate": 0.5404,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0038,
+       "hit_rate": 0.5127,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2088,
+       "roi": 0.114,
+       "hit_rate": 0.5311,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6643,
+       "roi": 0.012,
+       "hit_rate": 0.4966,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2090,
+       "roi": 0.076,
+       "hit_rate": 0.556,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3776,
+       "roi": 0.1647,
+       "hit_rate": 0.5779,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 295,
+       "roi": 0.1272,
+       "hit_rate": 0.5525,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 41,
+       "roi": -0.2355,
+       "hit_rate": 0.3659,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0115,
+       "hit_rate": 0.5127,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2535,
+       "roi": 0.1645,
+       "hit_rate": 0.5692,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6660,
+       "roi": 0.0467,
+       "hit_rate": 0.5141,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2156,
+       "roi": 0.0906,
+       "hit_rate": 0.5631,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3457,
+       "roi": 0.1041,
+       "hit_rate": 0.5473,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "streak_9of10": {
+       "n_bets": 284,
+       "roi": 0.0333,
+       "hit_rate": 0.5211,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "market_anchored_blend": {
+       "n_bets": 0,
+       "roi": null,
+       "hit_rate": null,
+       "gates_run": 7,
+       "gates_failed": [
+        "G1_sample_size",
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": -0.0567,
+       "hit_rate": 0.533,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2174,
+       "roi": 0.1368,
+       "hit_rate": 0.5437,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6619,
+       "roi": 0.0086,
+       "hit_rate": 0.4949,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2098,
+       "roi": 0.0559,
+       "hit_rate": 0.5458,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "results": {
+      "value_edge_v1": {
+       "n_bets": 3759,
+       "roi": 0.1521,
+       "hit_rate": 0.5722,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "streak_9of10": {
+       "n_bets": 291,
+       "roi": 0.2168,
+       "hit_rate": 0.6117,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "market_anchored_blend": {
+       "n_bets": 43,
+       "roi": 0.1181,
+       "hit_rate": 0.5349,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci"
+       ],
+       "passed_all": false
+      },
+      "totals_ppp": {
+       "n_bets": 197,
+       "roi": 0.0646,
+       "hit_rate": 0.5736,
+       "gates_run": 7,
+       "gates_failed": [
+        "G2_oos_roi_ci",
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "home_court_pinned": {
+       "n_bets": 2541,
+       "roi": 0.1657,
+       "hit_rate": 0.5706,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      },
+      "rest_travel": {
+       "n_bets": 6643,
+       "roi": 0.0406,
+       "hit_rate": 0.5111,
+       "gates_run": 7,
+       "gates_failed": [
+        "G3_beats_market_logloss",
+        "G4_luck_z_band"
+       ],
+       "passed_all": false
+      },
+      "minutes_redistribution": {
+       "n_bets": 2147,
+       "roi": 0.1006,
+       "hit_rate": 0.5673,
+       "gates_run": 7,
+       "gates_failed": [],
+       "passed_all": true
+      }
+     }
+    }
+   ],
+   "summary": {
+    "strategies": {
+     "home_court_pinned": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 7,
+      "pass_rate": 0.875,
+      "roi_mean": 0.1402,
+      "roi_min": 0.114,
+      "roi_max": 0.1657,
+      "n_bets_median": 2465,
+      "gate_failures": {
+       "G4_luck_z_band": 1
+      }
+     },
+     "market_anchored_blend": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": -0.3172,
+      "roi_min": -1.0,
+      "roi_max": 0.1181,
+      "n_bets_median": 1,
+      "gate_failures": {
+       "G1_sample_size": 5,
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 7
+      }
+     },
+     "minutes_redistribution": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 1,
+      "pass_rate": 0.125,
+      "roi_mean": 0.0813,
+      "roi_min": 0.0559,
+      "roi_max": 0.1006,
+      "n_bets_median": 2121,
+      "gate_failures": {
+       "G3_beats_market_logloss": 7,
+       "G4_luck_z_band": 3
+      }
+     },
+     "rest_travel": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.0181,
+      "roi_min": 0.0002,
+      "roi_max": 0.0467,
+      "n_bets_median": 6640,
+      "gate_failures": {
+       "G2_oos_roi_ci": 2,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     },
+     "streak_9of10": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 4,
+      "pass_rate": 0.5,
+      "roi_mean": 0.1367,
+      "roi_min": 0.0333,
+      "roi_max": 0.2168,
+      "n_bets_median": 286,
+      "gate_failures": {
+       "G2_oos_roi_ci": 3,
+       "G3_beats_market_logloss": 4
+      }
+     },
+     "totals_ppp": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 0,
+      "pass_rate": 0.0,
+      "roi_mean": 0.0081,
+      "roi_min": -0.0567,
+      "roi_max": 0.1438,
+      "n_bets_median": 197,
+      "gate_failures": {
+       "G2_oos_roi_ci": 8,
+       "G3_beats_market_logloss": 8,
+       "G4_luck_z_band": 8
+      }
+     },
+     "value_edge_v1": {
+      "seeds": 8,
+      "seeds_passed_all_gates": 5,
+      "pass_rate": 0.625,
+      "roi_mean": 0.1338,
+      "roi_min": 0.1041,
+      "roi_max": 0.1647,
+      "n_bets_median": 3604,
+      "gate_failures": {
+       "G3_beats_market_logloss": 1,
+       "G4_luck_z_band": 3
+      }
+     }
+    },
+    "accepted_per_seed": [
+     2,
+     1,
+     3,
+     1,
+     2,
+     3,
+     1,
+     4
+    ],
+    "accepted_mean": 2.12,
+    "acceptance_rate": 0.3036,
+    "false_positive_rate": null
+   }
+  }
+ },
+ "power": {
+  "alpha": 0.05,
+  "power": 0.8,
+  "one_sided": true,
+  "formula": "n = (z_{1-alpha} + z_{power})^2 * p(1-p) / delta^2, p = price + delta",
+  "table": [
+   {
+    "delta": 0.02,
+    "price": 0.4,
+    "roi_per_bet": 0.05,
+    "required_n": 3765
+   },
+   {
+    "delta": 0.02,
+    "price": 0.5,
+    "roi_per_bet": 0.04,
+    "required_n": 3858
+   },
+   {
+    "delta": 0.02,
+    "price": 0.6,
+    "roi_per_bet": 0.0333,
+    "required_n": 3642
+   },
+   {
+    "delta": 0.04,
+    "price": 0.4,
+    "roi_per_bet": 0.1,
+    "required_n": 952
+   },
+   {
+    "delta": 0.04,
+    "price": 0.5,
+    "roi_per_bet": 0.08,
+    "required_n": 960
+   },
+   {
+    "delta": 0.04,
+    "price": 0.6,
+    "roi_per_bet": 0.0667,
+    "required_n": 890
+   },
+   {
+    "delta": 0.06,
+    "price": 0.4,
+    "roi_per_bet": 0.15,
+    "required_n": 427
+   },
+   {
+    "delta": 0.06,
+    "price": 0.5,
+    "roi_per_bet": 0.12,
+    "required_n": 423
+   },
+   {
+    "delta": 0.06,
+    "price": 0.6,
+    "roi_per_bet": 0.1,
+    "required_n": 385
+   },
+   {
+    "delta": 0.08,
+    "price": 0.4,
+    "roi_per_bet": 0.2,
+    "required_n": 241
+   },
+   {
+    "delta": 0.08,
+    "price": 0.5,
+    "roi_per_bet": 0.16,
+    "required_n": 235
+   },
+   {
+    "delta": 0.08,
+    "price": 0.6,
+    "roi_per_bet": 0.1333,
+    "required_n": 210
+   }
+  ],
+  "monte_carlo_check": {
+   "delta": 0.04,
+   "price": 0.5,
+   "n": 960,
+   "monte_carlo_power": 0.802,
+   "target_power": 0.8,
+   "trials": 4000
+  },
+  "read_this": "A 2-cent edge at 50 cents needs ~3.9k settled bets for 80% power. A 'few strong picks a day' cadence (~1k bets a year, if that) cannot confirm an edge that small inside a season; only large edges are detectable quickly."
+ },
+ "duration_ms": 62686
+}

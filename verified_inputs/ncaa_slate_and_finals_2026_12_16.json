@@ -1,0 +1,48 @@
+{
+  "dataset": "ncaa_official_scores_and_slate",
+  "data_class": "OBSERVED",
+  "publisher": "NCAA",
+  "retrieved_at": "2026-12-17T03:27:00Z",
+  "sources": {
+    "ncaab_m": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/16/all-conf",
+    "ncaab_w": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/16/all-conf",
+    "ncaaf": "https://www.ncaa.com/scoreboard/football/fbs/2026/P/all-conf"
+  },
+  "ncaab_men_finals_2026_12_16": [
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Alcorn", "home": "#19 Miami (FL)", "away_score": 56, "home_score": 119, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6650264"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Northern Ariz.", "home": "#22 West Virginia", "away_score": 65, "home_score": 82, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6652467"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Morehead St.", "home": "#25 Tennessee", "away_score": 41, "home_score": 82, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6653108"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Reinhardt", "home": "Jacksonville St.", "away_score": 50, "home_score": 93, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6653804"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Biblical Stud. (TX)", "home": "Rice", "away_score": 64, "home_score": 74, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6655640"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Ecclesia", "home": "Ark.-Pine Bluff", "away_score": 70, "home_score": 128, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6656361"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Norfolk St.", "home": "Columbia", "away_score": 77, "home_score": 89, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6652782"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "West Ga.", "home": "Georgia", "away_score": 71, "home_score": 90, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6654469"},
+    {"date": "2026-12-16", "league": "NCAAB-M", "away": "Fisher", "home": "UMass Lowell", "away_score": 56, "home_score": 133, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6660599"}
+  ],
+  "ncaab_women_finals_2026_12_16": [
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "UAlbany", "home": "#1 South Carolina", "away_score": 50, "home_score": 111, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6646609"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Little Rock", "home": "#3 Texas", "away_score": 49, "home_score": 99, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6647674"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "#10 UCLA", "home": "#16 Duke", "away_score": 56, "home_score": 65, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6650550"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Creighton", "home": "#11 UConn", "away_score": 52, "home_score": 85, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6647166"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Miami (OH)", "home": "#17 Ohio St.", "away_score": 68, "home_score": 79, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6647527"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "App State", "home": "Marshall", "away_score": 59, "home_score": 70, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6645840"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Tennessee Tech", "home": "Gardner-Webb", "away_score": 69, "home_score": 34, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6647147"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Kennesaw St.", "home": "USC Upstate", "away_score": 56, "home_score": 67, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6647937"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Winthrop", "home": "Charlotte", "away_score": 34, "home_score": 63, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6651571"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Northwestern", "home": "Loyola Chicago", "away_score": 61, "home_score": 48, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6651106"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Ark. Baptist", "home": "Grambling", "away_score": 48, "home_score": 83, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6665474"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "North Florida", "home": "Texas Tech", "away_score": 62, "home_score": 87, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6649114"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "LaGrange", "home": "West Ga.", "away_score": 44, "home_score": 102, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6679647"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "Radford", "home": "Chattanooga", "away_score": 51, "home_score": 53, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6646587"},
+    {"date": "2026-12-16", "league": "NCAAB-W", "away": "UNC Asheville", "home": "Wake Forest", "away_score": 65, "home_score": 102, "status": "FINAL", "source_url": "https://www.ncaa.com/game/6646644"}
+  ],
+  "ncaaf_postseason_slate": [
+    {"date": "2026-12-16", "league": "NCAAF", "away": "South Alabama", "home": "Fresno St.", "status": "IN_PROGRESS (08:08 4TH at retrieval — excluded from settlement)", "source_url": "https://www.ncaa.com/game/6679717"},
+    {"date": "2026-12-18", "league": "NCAAF", "away": "#9 Indiana", "home": "#8 BYU", "status": "SCHEDULED (CFP First Round, 8:00 PM EST)", "source_url": "https://www.ncaa.com/game/6677591"},
+    {"date": "2026-12-18", "league": "NCAAF", "away": "Cincinnati", "home": "#13 Alabama", "status": "SCHEDULED (2:30 PM EST)", "source_url": "https://www.ncaa.com/game/6679719"},
+    {"date": "2026-12-18", "league": "NCAAF", "away": "UConn", "home": "Fla. Atlantic", "status": "SCHEDULED (11:00 AM EST)", "source_url": "https://www.ncaa.com/game/6679718"},
+    {"date": "2026-12-19", "league": "NCAAF", "away": "#11 Iowa", "home": "#6 Tennessee", "status": "SCHEDULED (CFP First Round, 12:00 PM EST)", "source_url": "https://www.ncaa.com/game/6677592"},
+    {"date": "2026-12-19", "league": "NCAAF", "away": "#12 Boise St.", "home": "#5 Texas", "status": "SCHEDULED (CFP First Round, 3:30 PM EST)", "source_url": "https://www.ncaa.com/game/6677588"},
+    {"date": "2026-12-19", "league": "NCAAF", "away": "#10 Texas Tech", "home": "#7 Miami (FL)", "status": "SCHEDULED (CFP First Round, 7:30 PM EST)", "source_url": "https://www.ncaa.com/game/6677595"}
+  ]
+}

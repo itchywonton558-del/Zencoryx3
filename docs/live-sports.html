@@ -41,12 +41,21 @@
   <h2>Topics</h2>
   <div class="pill-row" id="league-chips" style="margin-bottom:12px"></div>
 
-  <h2>Markets on the board</h2>
+  <h2>Game markets</h2>
   <p class="small muted">
-    Sorted by 24-hour volume. “Ask size” is the number of contracts offered at the best YES ask;
-    “OI” is open interest. Click a row to chart it.
+    Winner markets, sorted by 24-hour volume. “Ask size” is the number of contracts offered at the
+    best YES ask; “OI” is open interest. Click <em>chart</em> to plot it below.
   </p>
   <div id="market-table"></div>
+
+  <h2>Player props</h2>
+  <p class="small muted">
+    A prop is a line, so the line is shown verbatim as the exchange states it (<code>floor_strike</code>
+    with <code>strike_type=greater</code>). These are published as their own group because
+    game-winner volume would otherwise push every prop off the board. No prop <em>pick</em> is
+    published — the 9-of-10 gate needs per-player game logs that are not ingested (see K-F6).
+  </p>
+  <div id="prop-table"></div>
 
   <div class="grid cols-2" style="margin-top:16px">
     <div class="card">
@@ -105,6 +114,27 @@
       comparison column is absent rather than filled with a guess.</li>
     <li>Demo-exchange liquidity is thin and not real money. A size on the book is not a fill you
       would get.</li>
+  </ul>
+
+  <h2 id="flagged">Flagged for review (this board)</h2>
+  <p class="small muted">
+    Each item is a gap in what this page can prove, with the source it would need. None of them
+    blocks publication, because none of them is filled with a guess.
+  </p>
+  <div id="flag-table"></div>
+
+  <h2>Questions that have to be answered before this board drives a decision</h2>
+  <div id="question-table"></div>
+
+  <h2>How this page is produced</h2>
+  <ul class="prose">
+    <li><code>scripts/kalshi_sports.py</code> captures the data on a GitHub runner (the sandbox
+      cannot reach the exchange), writing <code>docs/data/kalshi_sports.json</code>.</li>
+    <li><code>.github/workflows/kalshi_sports.yml</code> runs it every 30 minutes, commits the
+      document only when it changed, and asks for a Pages deploy so this page is current.</li>
+    <li>The chart is <code>assets/js/chart.js</code>; no chart library, no build step.</li>
+    <li>A field the exchange did not return renders as “—” and appears in that row's
+      <code>missing_fields</code>. Nothing is back-filled.</li>
   </ul>
 </main>
 

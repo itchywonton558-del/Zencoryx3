@@ -40,6 +40,20 @@
     return d.toISOString().replace("T", " ").replace(".000Z", "Z").replace("Z", " UTC");
   }
 
+  /* A player prop is a line, not a ticker: "15+ PRA" arrives as floor_strike 14.5 with
+     strike_type "greater". Printed verbatim, never rounded into a claim. */
+  function lineOf(row) {
+    const floor = row.floor_strike;
+    const cap = row.cap_strike;
+    if (floor !== null && floor !== undefined) {
+      return (row.strike_type === "greater" ? "over " : "") + floor;
+    }
+    if (cap !== null && cap !== undefined) {
+      return (row.strike_type === "less" ? "under " : "") + cap;
+    }
+    return "—";
+  }
+
   function extLink(url, label) {
     return Z.el("a", { href: url, target: "_blank", rel: "noopener", text: label || url });
   }
@@ -132,7 +146,8 @@
       button.addEventListener("click", () => {
         state.league = key;
         renderChips(state.doc);
-        renderMarkets(state.doc);
+        renderMarkets(state.doc, "game", "market-table");
+        renderMarkets(state.doc, "prop", "prop-table");
       });
       host.appendChild(button);
     };
@@ -141,9 +156,11 @@
     leagues.forEach((l) => make(l.key, l.label, l.markets || 0));
   }
 
-  function visibleMarkets(doc) {
+  function visibleMarkets(doc, kind) {
     const markets = (doc && doc.markets) || [];
-    return state.league === "all" ? markets : markets.filter((m) => m.league === state.league);
+    return markets
+      .filter((m) => (kind ? (m.kind || "game") === kind : true))
+      .filter((m) => state.league === "all" || m.league === state.league);
   }
 
   function leagueLabel(doc, key) {
@@ -151,11 +168,13 @@
     return league ? league.label : key || "—";
   }
 
-  function renderMarkets(doc) {
-    const rows = visibleMarkets(doc);
+  function renderMarkets(doc, kind, hostId) {
+    const rows = visibleMarkets(doc, kind);
     const labelFor = (key) => leagueLabel(doc, key);
-    Z.table(Z.q("market-table"), {
-      empty: "No open markets in this topic in the current capture.",
+    Z.table(Z.q(hostId), {
+      empty: kind === "prop"
+        ? "No quoted player-prop market in this topic in the current capture."
+        : "No quoted game market in this topic in the current capture.",
       rowClass: (row) => (row.ticker === state.ticker ? "is-selected" : ""),
       columns: [
         { label: "Market", render: (row) => {
@@ -171,6 +190,7 @@
             return wrap;
           }, sub: (row) => row.title || "" },
         { label: "Topic", render: (row) => labelFor(row.league) },
+        { label: "Line", num: true, render: (row) => lineOf(row) },
         { label: "YES bid / ask", num: true, render: (row) => money(row.yes_bid) + " / " + money(row.yes_ask) },
         { label: "Spread", num: true, render: (row) => (row.spread === null || row.spread === undefined ? "—" : cents(row.spread)) },
         { label: "Ask size", num: true, render: (row) => size(row.yes_ask_size) },
@@ -186,7 +206,8 @@
 
   function selectMarket(ticker) {
     state.ticker = ticker;
-    renderMarkets(state.doc);
+    renderMarkets(state.doc, "game", "market-table");
+    renderMarkets(state.doc, "prop", "prop-table");
     renderChart();
     renderLadder();
   }
@@ -325,6 +346,7 @@
         { label: "Event", render: (row) => row.event_ticker },
         { label: "Market", render: (row) => row.title || row.ticker, sub: (row) => row.ticker },
         { label: "Topic", render: (row) => leagueLabel(doc, row.league) },
+        { label: "Line", num: true, render: (row) => lineOf(row) },
         { label: "Resolved", render: (row) => {
             const result = String(row.result || "").toLowerCase();
             const cls = result === "yes" ? "verified" : result === "no" ? "danger" : "unverified";
@@ -402,17 +424,130 @@
     }
   }
 
+  /* Static, hand-reviewed review items. They are text + links only: no number here is fetched,
+     so nothing here can drift out of sync with a source. */
+  const FLAGS = [
+    {
+      id: "K-F1",
+      item: "DraftKings price comparison is absent",
+      detail: "No sportsbook price has been verified, so the “beats the price” column does not exist. The board shows the exchange's own quote and nothing else.",
+      needs: "A reachable, permitted DraftKings feed (or a licensed odds vendor) plus a capture that records its URL and payload hash.",
+      source: ["DraftKings NBA", "https://sportsbook.draftkings.com/leagues/basketball/nba"],
+    },
+    {
+      id: "K-F2",
+      item: "Only API record links are published, not kalshi.com page links",
+      detail: "The human-facing web URL for a market or event was not verified from here, so every “API” link points at the documented Trade API host instead of a guessed page path.",
+      needs: "A verified example of the public market-page URL pattern.",
+      source: ["Kalshi Trade API (servers)", "https://docs.kalshi.com/openapi.yaml"],
+    },
+    {
+      id: "K-F3",
+      item: "A jump has no published cause",
+      detail: "Moves of $0.10 or more are measured from the captured series. No news item is attached, because attaching one would be an inference dressed as a fact.",
+      needs: "A timestamped news feed with stable URLs that can be matched to a jump by time, then human review per match.",
+      source: ["Kalshi Trade API — candlesticks", "https://docs.kalshi.com/openapi.yaml"],
+    },
+    {
+      id: "K-F4",
+      item: "Demo liquidity is not real liquidity",
+      detail: "Sizes and open interest come from the demo exchange. They show the book's shape, not what a real order would fill at.",
+      needs: "Production market data, or a documented statement from the exchange that demo books mirror production.",
+      source: ["Exchange status (demo)", "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"],
+    },
+    {
+      id: "K-F5",
+      item: "Five candidate series answered 404 and are shown as absent",
+      detail: "On the 2026-12-17T03:41Z capture: KXNBATHREES, KXNFLRUSHYDS, KXNFLRECEPTIONS, KXNCAABPTS and KXNCAAWBPTS did not exist. They are recorded as absent rather than as an empty board.",
+      needs: "An authoritative series list from the exchange instead of a candidate list.",
+      source: ["Series record (example)", "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS"],
+    },
+    {
+      id: "K-F6",
+      item: "No player-prop pick is published",
+      detail: "The 9-of-10 gate needs per-player game logs and an official line to compare against. Neither is ingested, so prop rows show quotes and resolutions but no pick.",
+      needs: "Official box scores (per-game player logs) and a verified sportsbook line, both hash-stamped per capture.",
+      source: ["NBA stats", "https://www.nba.com/stats/players/traditional"],
+    },
+    {
+      id: "K-F7",
+      item: "Paper P&L on this board is not settled from official finals",
+      detail: "Resolutions here are the exchange's own result field. A paper trade booked at a capture price is not the same as a verified settlement against an official box score.",
+      needs: "The verified-finals feed already specified in the project plan, matched to each market's settlement source.",
+      source: ["NBA official site", "https://www.nba.com"],
+    },
+  ];
+
+  const QUESTIONS = [
+    {
+      id: "Q-K1",
+      question: "Which prop series does the exchange actually list, and per player?",
+      why: "Five candidate tickers 404'd. Without an authoritative list, the board can only show the series it happened to find.",
+      resolution: "Enumerate series from the exchange itself, or ask the exchange for the list.",
+    },
+    {
+      id: "Q-K2",
+      question: "Is demo liquidity representative enough to test a strategy?",
+      why: "If demo sizes are synthetic, a fill assumption built on them is a simulation of a simulation.",
+      resolution: "A statement from the exchange, or a side-by-side capture against production data.",
+    },
+    {
+      id: "Q-K3",
+      question: "Which source settles a prop when the league and the exchange disagree?",
+      why: "The series record names the league and ESPN; a stat correction between those two is a real edge case.",
+      resolution: "Adopt the settlement source named in the series record as authoritative and record it per market.",
+    },
+    {
+      id: "Q-K4",
+      question: "Do we have permission to read sportsbook prices at all?",
+      why: "The whole “beats the price” premise needs a legally usable price feed.",
+      resolution: "Written terms-of-use review, or a licensed odds vendor.",
+    },
+  ];
+
+  function renderFlags() {
+    const host = Z.q("flag-table");
+    if (!host) return;
+    Z.table(host, {
+      columns: [
+        { label: "ID", mono: true, render: (row) => row.id },
+        { label: "Item", render: (row) => row.item },
+        { label: "Why it is flagged", render: (row) => row.detail },
+        { label: "What would clear it", render: (row) => row.needs },
+        { label: "Source", render: (row) => extLink(row.source[1], row.source[0]) },
+      ],
+      rows: FLAGS,
+    });
+  }
+
+  function renderQuestions() {
+    const host = Z.q("question-table");
+    if (!host) return;
+    Z.table(host, {
+      columns: [
+        { label: "ID", mono: true, render: (row) => row.id },
+        { label: "Question", render: (row) => row.question },
+        { label: "Why it blocks a decision", render: (row) => row.why },
+        { label: "What would answer it", render: (row) => row.resolution },
+      ],
+      rows: QUESTIONS,
+    });
+  }
+
   function renderAll(doc) {
     renderBadge(doc);
     renderStats(doc);
     renderChips(doc);
-    renderMarkets(doc);
+    renderMarkets(doc, "game", "market-table");
+    renderMarkets(doc, "prop", "prop-table");
     renderWindowButtons();
     renderChart();
     renderLadder();
     renderJumps(doc);
     renderResolutions(doc);
     renderProvenance(doc);
+    renderFlags();
+    renderQuestions();
   }
 
   function renderEmpty(error) {
@@ -432,6 +567,8 @@
     renderJumps(null);
     renderResolutions(null);
     renderProvenance(null);
+    renderFlags();
+    renderQuestions();
     renderWindowButtons();
   }
 
