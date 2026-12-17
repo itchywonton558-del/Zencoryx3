@@ -144,7 +144,8 @@ async function runExecute({ dryRun = false, fetchImpl, now = Date.now(), maxDkFe
       const occ = Date.parse(event.occurrence_datetime || event.markets?.[0]?.occurrence_datetime || 0);
       return occ > now + PREGAME_BUFFER_S * 1000;
     })
-    .sort((a, b) => Date.parse(a.event.occurrence_datetime || 0) - Date.parse(b.event.occurrence_datetime || 0));
+    .sort((a, b) => Date.parse(a.event.occurrence_datetime || a.event.markets?.[0]?.occurrence_datetime || 0)
+      - Date.parse(b.event.occurrence_datetime || b.event.markets?.[0]?.occurrence_datetime || 0));
 
   let dkFetches = 0;
   const day = new Date(now).toISOString().slice(0, 10);

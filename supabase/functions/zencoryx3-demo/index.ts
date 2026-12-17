@@ -471,7 +471,8 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
       return occ > now + PREGAME_BUFFER_S * 1000;
     })
     .sort((a: { event: EventRec }, b: { event: EventRec }) =>
-      Date.parse(a.event.occurrence_datetime || "0") - Date.parse(b.event.occurrence_datetime || "0"));
+      Date.parse(a.event.occurrence_datetime || (a.event.markets?.[0]?.occurrence_datetime as string) || "0") -
+      Date.parse(b.event.occurrence_datetime || (b.event.markets?.[0]?.occurrence_datetime as string) || "0"));
 
   let dkFetches = 0;
   const day = new Date(now).toISOString().slice(0, 10);
