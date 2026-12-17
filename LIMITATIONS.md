@@ -146,3 +146,31 @@ executed in *this* session and says so.
 **Manual review needed:** add the two repository secrets (one time, by a token with
 `actions: write`), then trigger `Live demo trading (v2, fail-closed)` manually. The first run's
 `reports/live_demo/run.json` is the acceptance test for the signed request.
+
+
+## 10. Session `arena-0beb8db7` — props pipeline review, cadence, paper strategy (2026-12-17)
+
+Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a368d`).
+
+- **L-19 — No scheduler.** GitHub has never fired a `schedule` event for this repository
+  (Actions run API: 431 runs, 0 schedule, as of 2026-12-17T04:03Z). All cron-based promises in
+  `data_refresh.yml` (`*/30`), `daily.yml` (`0 5,17`) and `refresh.yml` (`0 11,21`) are therefore
+  unfulfilled. The repository-settings API returns 403 to this token, so the cause (a disabled
+  scheduled-workflow setting vs. a GitHub-side issue) cannot be diagnosed from here.
+  Mitigation: `snapshot_watchdog.yml` runs on push to `main` and refreshes the public Kalshi
+  snapshot when the newest one is older than 45 minutes. Overnight, when merges stop, cadence
+  stops again — the owner must fix the scheduler or add an external trigger.
+- **L-20 — Jump-reversion sample accrual is slow.** The frozen v2 spec needs consecutive
+  snapshots ≤35 min apart with a ≥10¢ `last`-price move. Observed so far: 3 snapshots, 1 valid
+  pair, max |Δ| 6¢, 0 entries, 0 settled (gate: 200). Real-market testing of this strategy is
+  months of cadence away at the current rate, and no threshold may be relaxed post-hoc without a
+  new pre-registration (see SUGGESTIONS).
+- **L-21 — Demo execution is out of this session's reach.** Sandbox egress to both demo hosts
+  fails (TLS reset) and the integration token cannot read or write Actions secrets (HTTP 403).
+  The Ed25519 key from chat remains uncompromised-in-repo only because it was never written;
+  it is still exposed in chat history and must be rotated. No demo order was placed by this
+  session; execution is claimed by `arena-ad1e66d8` (D1–D4).
+- **L-22 — Official ingestion still absent for the `python/` props path.** After the B01 review
+  the runner is correct and fail-closed, but `data/inputs/` has no adapter feeding it, so the
+  published picks surface stays empty (F-22). The 9-of-10 / rho-parlay maths is unit-tested
+  against synthetic fixtures only.

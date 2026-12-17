@@ -86,3 +86,26 @@ Approve live-mode run in GitHub Actions (secrets via env), 30-day paper-trade
 evaluation against pre-registered gates, then review Flagged for Review page
 before any real-money discussion. No manual input is required from the owner
 beyond rotating the Kalshi key and reviewing flagged items.
+
+## Session update — 2026-12-17 04:10–05:05Z (`arena-0beb8db7`)
+
+- **Picks: still 0, by design.** `python/run_daily.py` now runs in every scheduled refresh and
+  publishes `publication: blocked` with the exact missing artifacts (schedule, standings, stats,
+  injuries, results). No value is inferred; the props maths (9-of-10, ρ-priced parlays, luck-z)
+  is unit-tested against synthetic fixtures only.
+- **Kalshi paper strategy v2: 7 real snapshots → 10 paper entries, 1 settled, −99.07¢.**
+  Spec-frozen signals only (fades on ≥10¢ jumps within ≤35 min). The one settled trade
+  (demo-BTC hourly, YES@99¢) resolved **no** and lost 99.07¢ including fee; 9 game-prop
+  entries are open with server-owned close times (8 on 2026-12-19, 1 on 2026-12-24;
+  MTM −6¢ at last bid).
+  Gate: insufficient sample (1/200). Full table: `reports/b03_paper_strategy_status.md`.
+  **No profitability claim — the only settled trade lost.**
+- **The repository's scheduler is dead.** 431 Actions runs, **0** `schedule` events (F-19).
+  A push-triggered snapshot watchdog keeps data fresh while merges are active; fixing the
+  scheduler is an owner action (QUESTIONS Q11).
+- **No demo order was placed by this session.** Demo hosts are TLS-blocked from the sandbox and
+  the token cannot write Actions secrets (F-21). Execution is claimed by session `arena-ad1e66d8`.
+  The chat-exposed key is still not in the repo and still needs rotation.
+- **Code review (tasks 4/5 takeover) shipped 9 fixes** with regression tests: one-row-per-game
+  results, fail-closed gates on malformed trades, estimator divisor, ledger outcome validation,
+  legacy snapshot removal (REQ-A), backtest trades-path argument. Test suites: 266 + 24 passing.

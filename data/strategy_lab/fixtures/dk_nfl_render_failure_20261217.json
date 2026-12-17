@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-12-17T04:02:00Z",
+  "captured_by": "arena-561458a0 via page-fetch channel",
+  "method": "GET https://r.jina.ai/https://sportsbook.draftkings.com/event/sf-49ers-%40-la-chargers/34118234?category=odds&subcategory=game-lines&cb=2 (fresh render, cache-busted)",
+  "dk_event_url": "https://sportsbook.draftkings.com/event/sf-49ers-%40-la-chargers/34118234?category=odds&subcategory=game-lines",
+  "dk_server_time": "12/16/2026 11:04:00 PM",
+  "render_status": "PARTIAL - page hydrated (server time ticking, full tab structure present) but Game Lines value cells EMPTY (no spread/total/moneyline numbers rendered)",
+  "observed_block": "Spread\n\nTotal\n\nMoneyline\n\nSF 49ers\n\nat\n\nLA Chargers\n\nSpread Alternate\n\nTotal Alternate",
+  "interpretation": {},
+  "failure_history": [
+    {"at": "2026-12-17T03:55Z", "url": ".../sea-seahawks-%40-phi-eagles/34118079?category=odds&subcategory=game-lines", "result": "no hydration (server time --:--)"},
+    {"at": "2026-12-17T03:58Z", "url": ".../sea-seahawks-%40-phi-eagles/34118079?category=odds&subcategory=game-lines", "result": "hydrated, odds cells empty"},
+    {"at": "2026-12-17T03:59Z", "url": ".../chi-bears-%40-buf-bills/34118217?category=odds&subcategory=game-lines", "result": "no hydration"},
+    {"at": "2026-12-17T04:00Z", "url": ".../sf-49ers-%40-la-chargers/34118234?category=odds&subcategory=game-lines", "result": "no hydration"},
+    {"at": "2026-12-17T04:02Z", "url": ".../sf-49ers-%40-la-chargers/34118234?...&cb=2", "result": "hydrated, odds cells empty"}
+  ],
+  "conclusion": "NFL event-page moneyline values did not render in any attempt this session while NBA event pages rendered values in 2/2 attempts. The engine must treat a missing moneyline block as NO SIGNAL (fail closed) and retry with cache-busting on later cycles."
+}

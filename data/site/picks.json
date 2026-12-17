@@ -1,1 +1,21 @@
-{"generated_at":"2026-12-17T00:00:00Z","projection":[],"bets":[],"unverified":[]}
+{
+  "projection": [],
+  "bets": [],
+  "unverified": [
+    {
+      "flag": "official ingestion/provenance gates unavailable",
+      "count": 0
+    }
+  ],
+  "generated_at": "2026-12-17T06:20:41Z",
+  "gates": {
+    "pass": false,
+    "failures": [
+      "missing required artifact: injuries",
+      "missing required artifact: results",
+      "missing required artifact: schedule",
+      "missing required artifact: standings",
+      "missing required artifact: stats"
+    ]
+  }
+}

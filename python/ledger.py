@@ -26,7 +26,14 @@ def append_pick(pick: dict, path: str = LEDGER_PATH) -> str:
 
 
 def settle(hash_: str, outcome: str, official_source: str, path: str = LEDGER_PATH) -> bool:
-    """Settle from official finals. outcome: 'won'|'lost'|'push'. Returns True if hash matched."""
+    """Settle from official finals. outcome: 'won'|'lost'|'push'. Returns True if hash matched.
+
+    The outcome vocabulary is validated so a typo ('win') can never be
+    recorded as a settlement, and the official source must be present."""
+    if outcome not in ("won", "lost", "push"):
+        raise ValueError(f"invalid outcome {outcome!r}: expected 'won', 'lost' or 'push'")
+    if not isinstance(official_source, str) or not official_source.strip():
+        raise ValueError("settlement requires a non-empty official source")
     rows = [json.loads(l) for l in open(path)] if os.path.exists(path) else []
     for r in rows:
         if r["hash"] == hash_:

@@ -1,0 +1,205 @@
+/* XVENUE_ML_v1 — gated cross-venue demo execution engine (Zencoryx3).
+ *
+ * Pre-registration: strategies/demo_lab/xvenue_ml_v1.json (frozen 2026-12-17,
+ * sha256 5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1).
+ * The caller cannot steer ticker/side/size: the engine evaluates the frozen
+ * signal against live prices and applies hard caps server-side.
+ *
+ * Fee model (official): https://kalshi.com/docs/kalshi-fee-schedule.pdf
+ *   taker fee = round_up(M * 0.07 * C * P * (1-P)), M = 1 for game series.
+ * Sources: Kalshi demo REST (live), DraftKings event pages via reader proxy.
+ */
+'use strict';
+const { call, configured, tradesEnabled, env } = require('./api/_lib');
+const { deVig, fetchDkMoneyline } = require('./api/dk');
+
+const STRATEGY_ID = 'XVENUE_ML_v1';
+const PREREG = 'strategies/demo_lab/xvenue_ml_v1.json @ sha256:5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1';
+const NET_THRESHOLD = 0.05;      // prereg: net edge after fees
+const MAX_ORDER_USD = 10.0;      // prereg
+const MAX_CONTRACTS = 10;        // prereg
+const MAX_OPEN_CONTRACTS = 30;   // prereg account-level cap for this strategy
+const MIN_BOOK = 10;             // prereg min_book_size
+const PRICE_BAND = [0.05, 0.95];
+const PREGAME_BUFFER_S = 120;
+const MAX_DK_FETCHES_PER_CYCLE = 4;
+
+function takerFeePerContract(p) {
+  // Unrounded per-contract fee; the 0.05 threshold absorbs cent rounding.
+  return 0.07 * p * (1 - p);
+}
+
+function ceilCents(x) { return Math.ceil(Math.round(x * 10000) / 100) / 100; }
+
+function sizeFor(price, askSize, maxUsd = MAX_ORDER_USD, maxC = MAX_CONTRACTS) {
+  const byUsd = Math.floor(maxUsd / price);
+  const bySize = Math.floor(Number(askSize) || 0);
+  return Math.min(maxC, byUsd, bySize);
+}
+
+function feeForOrder(c, p) { return ceilCents(0.07 * c * p * (1 - p)); }
+
+function orderId(strategy, eventTicker, team, side, day) {
+  return `${strategy === STRATEGY_ID ? 'xv1' : 'xv'}:${eventTicker}:${team}:${side}:${day}`;
+}
+
+function marketForTeam(eventTicker, team, markets) {
+  return (markets || []).find((m) => m.ticker === `${eventTicker}-${team}`) || null;
+}
+
+function evaluateCandidates({ event, row, dk, markets, now }) {
+  const out = { event_ticker: event.event_ticker, candidates: [], notes: [] };
+  const occ = Date.parse(event.occurrence_datetime || (markets[0] && markets[0].occurrence_datetime) || 0);
+  if (!(occ > now + PREGAME_BUFFER_S * 1000)) {
+    out.notes.push('in_play_or_started');
+    return out;
+  }
+  const pm = deVig(dk.away_ml, dk.home_ml);
+  if (!pm) { out.notes.push('devig_failed'); return out; }
+  out.devig = pm;
+  out.dk = { away_ml: dk.away_ml, home_ml: dk.home_ml, source_url: dk.source_url, layout: dk.layout };
+
+  for (const side of ['away', 'home']) {
+    const team = side === 'away' ? row.away : row.home;
+    const m = marketForTeam(event.event_ticker, team, markets);
+    if (!m || m.status !== 'active') { out.notes.push(`no_market:${team}`); continue; }
+    const yesAsk = Number(m.yes_ask_dollars);
+    const noAsk = Number(m.no_ask_dollars);
+    const yesSize = Number(m.yes_ask_size_fp || 0);
+    if (!(yesAsk >= PRICE_BAND[0] && yesAsk <= PRICE_BAND[1])) { out.notes.push(`band:${team}`); continue; }
+    const p = pm[side];
+
+    // YES buy at ask
+    const edgeYes = p - yesAsk - takerFeePerContract(yesAsk);
+    if (edgeYes >= NET_THRESHOLD) {
+      const c = sizeFor(yesAsk, yesSize);
+      if (c >= 1 && yesSize >= MIN_BOOK) {
+        out.candidates.push({ kind: 'YES', team, ticker: m.ticker, price: yesAsk, size: c,
+          p_dk: p, edge_net: Number(edgeYes.toFixed(4)), side: 'bid', limit: yesAsk });
+      } else out.notes.push(`size_yes:${team}:${c}`);
+    }
+    // NO buy at no_ask (equivalent sell-YES at 1-no_ask)
+    const edgeNo = (1 - p) - noAsk - takerFeePerContract(noAsk);
+    if (edgeNo >= NET_THRESHOLD) {
+      const c = sizeFor(noAsk, yesSize);
+      if (c >= 1 && yesSize >= MIN_BOOK) {
+        out.candidates.push({ kind: 'NO', team, ticker: m.ticker, price: noAsk, size: c,
+          p_dk: p, edge_net: Number(edgeNo.toFixed(4)), side: 'ask', limit: Number((1 - noAsk).toFixed(4)) });
+      } else out.notes.push(`size_no:${team}:${c}`);
+    }
+  }
+  return out;
+}
+
+async function runExecute({ dryRun = false, fetchImpl, now = Date.now(), maxDkFetches = MAX_DK_FETCHES_PER_CYCLE } = {}) {
+  const report = {
+    ok: false, mode: 'kalshi-demo-signed', dry_run: Boolean(dryRun),
+    executed_at: new Date(now).toISOString(),
+    strategy: { id: STRATEGY_ID, preregistration: PREREG,
+      demo_rule: 'net edge >= 0.05 after taker fee, <= 10 contracts, <= $10, pre-game only, one order per market per day' },
+    gates: {}, candidates: [], refusals: [], dk: [], ordered: null,
+  };
+
+  report.gates.trades_enabled = tradesEnabled();
+  report.gates.credentials_configured = configured();
+  if (!report.gates.trades_enabled || !report.gates.credentials_configured) {
+    report.refusals.push('gate_trades_or_credentials');
+    return report;
+  }
+
+  // Signed reads: balance, positions, orders (idempotency).
+  const bal = await call('GET', '/portfolio/balance', undefined, { fetchImpl });
+  report.gates.balance_http = bal.status;
+  const balance = Number(bal.json && (bal.json.available_balance ?? bal.json.balance));
+  report.gates.balance_ok = bal.status === 200 && Number.isFinite(balance) && balance >= MAX_ORDER_USD;
+  if (!report.gates.balance_ok) report.refusals.push(`balance:${bal.status}:${Number.isFinite(balance) ? balance : 'na'}`);
+
+  const pos = await call('GET', '/portfolio/positions?limit=200', undefined, { fetchImpl });
+  const positions = (pos.json && pos.json.positions) || [];
+  const openContracts = positions.reduce((s, p) => s + Number(p.position?.open_count ?? p.open_count ?? 0), 0);
+  report.gates.positions_http = pos.status;
+  report.gates.open_contracts = openContracts;
+  report.gates.positions_cap_ok = pos.status === 200 && openContracts < MAX_OPEN_CONTRACTS;
+  if (!report.gates.positions_cap_ok) report.refusals.push(`positions_cap:${openContracts}`);
+
+  const ord = await call('GET', '/portfolio/orders?limit=200', undefined, { fetchImpl });
+  const existingIds = new Set(((ord.json && ord.json.orders) || []).map((o) => o.client_order_id));
+  report.gates.orders_http = ord.status;
+
+  // Universe from the public demo API.
+  const map = require('./api/dk_event_map.json');
+  const series = ['KXNBAGAME', 'KXNFLGAME', 'KXNCAAFGAME'];
+  const eventsByTicker = {};
+  for (const s of series) {
+    const r = await call('GET', `/events?series_ticker=${s}&status=open&with_nested_markets=true&limit=100`, undefined, { auth: false, fetchImpl });
+    for (const e of (r.json && r.json.events) || []) eventsByTicker[e.event_ticker] = e;
+    report.gates[`universe_${s}`] = r.status;
+  }
+
+  // Soonest-first evaluation, bounded DK fetch count per cycle.
+  const rows = map.rows
+    .filter((r) => eventsByTicker[r.kalshi_event])
+    .map((r) => ({ row: r, event: eventsByTicker[r.kalshi_event] }))
+    .filter(({ event }) => {
+      const occ = Date.parse(event.occurrence_datetime || event.markets?.[0]?.occurrence_datetime || 0);
+      return occ > now + PREGAME_BUFFER_S * 1000;
+    })
+    .sort((a, b) => Date.parse(a.event.occurrence_datetime || 0) - Date.parse(b.event.occurrence_datetime || 0));
+
+  let dkFetches = 0;
+  const day = new Date(now).toISOString().slice(0, 10);
+  for (const { row, event } of rows) {
+    if (dkFetches >= maxDkFetches) break;
+    const alreadyOrdered = [...existingIds].some((id) => typeof id === 'string' && id.startsWith(`xv1:${event.event_ticker}:`));
+    if (alreadyOrdered) {
+      report.refusals.push(`already_ordered_today:${event.event_ticker}`);
+      continue;
+    }
+    dkFetches++;
+    const dk = await fetchDkMoneyline(
+      { slug: row.dk_slug, eventId: row.dk_event_id, awayAnchor: row.dk_away_anchor, homeAnchor: row.dk_home_anchor },
+      { fetchImpl },
+    );
+    report.dk.push({ event: event.event_ticker, dk_event: row.dk_event_id,
+      result: dk.null ? 'no_signal' : dk.layout, attempts: dk.attempts });
+    if (dk.null) { report.refusals.push(`dk_render:${event.event_ticker}`); continue; }
+
+    const ev = evaluateCandidates({ event, row, dk, markets: event.markets || [], now });
+    report.candidates.push(ev);
+  }
+
+  // Choose the single best candidate (YES preferred on near-ties).
+  const all = report.candidates.flatMap((c) => c.candidates.map((x) => ({ ...x, event_ticker: c.event_ticker })));
+  all.sort((a, b) => (b.edge_net - a.edge_net) || (a.kind === 'YES' ? -1 : 1));
+  const pick = all[0] || null;
+  report.gates.signal_present = Boolean(pick);
+  if (!pick) { report.refusals.push('no_qualifying_signal'); report.ok = true; return report; }
+  if (!report.gates.balance_ok || !report.gates.positions_cap_ok) { report.ok = true; return report; }
+
+  const cid = orderId(STRATEGY_ID, pick.event_ticker, pick.team, pick.kind, day);
+  const body = {
+    ticker: pick.ticker,
+    client_order_id: cid,
+    side: pick.side,
+    count: pick.size.toFixed(2),
+    price: pick.limit.toFixed(4),
+    time_in_force: 'good_till_canceled',
+    self_trade_prevention_type: 'taker_at_cross',
+    post_only: false,
+    cancel_order_on_pause: false,
+    reduce_only: false,
+    subaccount: 0,
+    exchange_index: 0,
+  };
+  report.ordered = { ...pick, client_order_id: cid, request: body };
+
+  if (dryRun) { report.ok = true; report.mode = 'dry-run'; return report; }
+
+  const placed = await call('POST', '/portfolio/events/orders', body, { fetchImpl });
+  report.order_response = { status: placed.status, body: placed.json || placed.text };
+  report.ok = placed.status === 201;
+  if (!report.ok) report.refusals.push(`order_rejected:${placed.status}`);
+  return report;
+}
+
+module.exports = { runExecute, takerFeePerContract, sizeFor, feeForOrder, orderId, evaluateCandidates, deVigExport: deVig };

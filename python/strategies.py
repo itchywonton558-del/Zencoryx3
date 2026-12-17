@@ -6,7 +6,7 @@ can be waived by hand.
 """
 from __future__ import annotations
 import hashlib, json, math, os, time
-from typing import Optional
+from typing import Any, Optional
 
 STRATEGY_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "strategies")
 REGISTRY_PATH = os.path.join(STRATEGY_DIR, "registry.json")
@@ -55,8 +55,15 @@ def _log_loss(probs: list, outcomes: list) -> float:
 
 def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
     """Return gate results. All must pass for the strategy to trade."""
-    s = load_strategy(strategy_id)
     trades = trades if trades is not None else load_trades(strategy_id)
+    try:
+        s = load_strategy(strategy_id)
+    except (OSError, ValueError) as e:
+        # Unknown or unreadable spec: fail closed with the reason visible,
+        # never raise (a report must not crash the daily job) and never pass.
+        return {"all_pass": False, "spec_error": f"{type(e).__name__}: {e}",
+                "settled_bets": len([t for t in trades if t.get("settled")]),
+                "net_pnl_cents": 0.0}
     settled = [t for t in trades if t.get("settled")]
     n = len(settled)
     gates = {}
@@ -71,8 +78,22 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
         and (first_bet is None or s["frozen_at"] <= first_bet)
     )
 
+    def _all_have(rows: list, *keys: str) -> bool:
+        """Every row must carry the field with the right type; a gap fails the
+        gate instead of raising — missing evidence never becomes a pass."""
+        return all(all(isinstance(t.get(k), (int, float)) if k in ("pnl_cents", "model_prob",
+                                                                  "market_prob", "luck_z", "disagreement")
+                       else t.get(k) is not None for k in keys) for t in rows)
+
+    # Thresholds are read fail-closed: a spec that does not define them
+    # (e.g. a jump-reversion spec without a disagreement cap) can never pass
+    # the gate that depends on them, instead of raising KeyError.
+    min_settled = s.get("gates", {}).get("min_settled_bets")
+    max_dis = s.get("thresholds", {}).get("max_disagreement")
+
     # G2 out-of-sample log-loss vs market prior
-    if n >= s["gates"]["min_settled_bets"]:
+    if (isinstance(min_settled, int) and n >= min_settled
+            and _all_have(settled, "model_prob", "market_prob", "outcome")):
         probs = [t["model_prob"] for t in settled]
         outs = [1 if t["outcome"] == "YES" else 0 for t in settled]
         mkt = [t["market_prob"] for t in settled]
@@ -81,8 +102,9 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
         gates["oos_log_loss"] = False
 
     # G3 chronological walk-forward evidence; interleaved/shuffled folds are invalid.
-    ordered = sorted(settled, key=lambda t: t.get("ts", ""))
-    if n >= 40 and all(t.get("out_of_sample") is True for t in ordered):
+    ordered = sorted(settled, key=lambda t: t.get("ts") or "")
+    if n >= 40 and all(t.get("out_of_sample") is True for t in ordered) \
+            and _all_have(ordered, "pnl_cents"):
         folds = [ordered[i * n // 4:(i + 1) * n // 4] for i in range(4)]
         fold_pnl = [sum(t["pnl_cents"] for t in fold) for fold in folds]
         total = sum(fold_pnl) or 1
@@ -97,17 +119,19 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
     # G5/G6 fail when required evidence is absent; unknown is not treated as zero.
     gates["luck_band"] = bool(settled) and all(
         isinstance(t.get("luck_z"), (int, float)) and abs(t["luck_z"]) < 2 for t in settled)
-    gates["disagreement"] = bool(settled) and all(
+    gates["disagreement"] = (bool(settled) and isinstance(max_dis, (int, float)) and all(
         isinstance(t.get("disagreement"), (int, float))
-        and t["disagreement"] <= s["thresholds"]["max_disagreement"] for t in settled)
+        and t["disagreement"] <= max_dis for t in settled))
 
     # G7 paper-trade probation: at least 30 reconciled trades with costs represented.
     gates["probation"] = (n >= 30 and all(t.get("costs_included") is True for t in settled)
+                          and _all_have(settled, "pnl_cents")
                           and sum(t["pnl_cents"] for t in settled) > 0)
 
     gates["all_pass"] = all(gates.values())
     gates["settled_bets"] = n
-    gates["net_pnl_cents"] = sum(t["pnl_cents"] for t in settled)
+    gates["net_pnl_cents"] = sum(t["pnl_cents"] for t in settled
+                                 if isinstance(t.get("pnl_cents"), (int, float)))
     return gates
 
 
