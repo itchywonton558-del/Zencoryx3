@@ -1064,3 +1064,16 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 - 2026-12-17: `KXNBAPTS`/`KXNBAREB`/`KXNBAAST`/`KXNBAPRA` exist but `KXNBATHREES` does not; the candidate list is now published with its 404s rather than silently trimmed.
 - 2026-12-17: the capture job holds `actions: write` solely to dispatch `pages.yml`; without it a token-pushed data commit would never redeploy the site.
 
+
+### K06 closed — final record (2026-12-17)
+
+| Item | Record |
+|---|---|
+| Final PR | **#64** https://github.com/itchywonton558-del/Zencoryx3/pull/64 — merged as `7c927cf` (CI: tests + site checks pass) |
+| Deploy | `Deploy GitHub Pages` run 49971703858 **success**; Pages API reports `built` for `7c927cf` |
+| Live page | https://itchywonton558-del.github.io/Zencoryx3/docs/live-sports.html — fetched after the deploy, serving the live capture with real quotes, props with lines, and YES/NO resolutions |
+| Data currency | the scheduled job (cron `*/30`) keeps `docs/data/kalshi_sports.json` fresh and asks for a deploy each time it changes |
+| Sessions before this one said | that no sports or Kalshi data could be verified. That was true of their sandbox and is still true of `curl` here; it stopped being true of the project once the capture moved to a runner and the page-fetcher channel was used to verify values |
+| Still open | K-F1…K-F7 (no sportsbook price, no jump causes, demo liquidity, 404 prop series, no game logs, paper settlement from official finals, human-facing URL pattern). None blocks publication; each is on the page with the source it needs |
+
+- All six K tasks are **done**. Nothing was published that was not read from an exchange response, and every request behind every published number is listed in `provenance` with its SHA-256.
