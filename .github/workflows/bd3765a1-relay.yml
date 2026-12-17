@@ -1,0 +1,53 @@
+# BD01-BD04 (arena-bd3765a1): call the live Supabase demo relay execute endpoint
+# from a GitHub-hosted runner (open egress + long timeout). NO credentials here:
+# the relay holds the Kalshi key in Supabase XV3_* secrets; this workflow only
+# hits the public execute URL. Scope: new file only (see COORDINATION.md BD claim).
+name: bd3765a1 relay execute
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = dry_run report only; live = place order if signal"
+        required: true
+        default: dry
+        type: choice
+        options: [dry, live]
+      max:
+        description: "max DK fetches for this cycle (1-3)"
+        required: false
+        default: "1"
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Call relay execute
+        env:
+          MODE: ${{ inputs.mode }}
+          MAXF: ${{ inputs.max }}
+        run: |
+          set -euo pipefail
+          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          if [ "$MODE" = "dry" ]; then
+            URL="${BASE}?action=execute&max=${MAXF}&dry_run=1"
+          else
+            URL="${BASE}?action=execute&max=${MAXF}"
+          fi
+          echo "GET $URL"
+          curl -sS --max-time 240 -o relay_result.json -w "http_code=%{http_code}\n" "$URL"
+          echo "--- result ---"
+          cat relay_result.json
+          echo ""
+          {
+            echo "### bd3765a1 relay execute (mode=$MODE max=$MAXF)"
+            echo '```json'
+            cat relay_result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bd3765a1-relay-execute
+          path: relay_result.json

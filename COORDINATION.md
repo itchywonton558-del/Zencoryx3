@@ -1918,3 +1918,9 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   inspect any run input values, and flags the workaround for operator/security review.
 - Status of this extension: in progress (map edit + tests + PR pending GitHub connectivity,
   which was failing with TLS/EOF errors from this sandbox at 16:20–16:38Z).
+- 2026-12-17 (bd3765a1, continued): GitHub/sandbox connectivity restored after a ~75-min
+  outage (16:20-17:35Z). Rebased onto `origin/main` `5086b88` (union-resolved COORDINATION
+  conflict, kept both sections; kept main's `artifacts/site_check.json`). Added ONE new file
+  `.github/workflows/bd3765a1-relay.yml` (credential-free `workflow_dispatch` that curls the
+  public relay execute endpoint with a long runner timeout — needed because the page-fetch
+  channel times out while the DK reader hangs). No existing workflow touched; no secrets.
