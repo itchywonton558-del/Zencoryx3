@@ -139,9 +139,11 @@ executed in *this* session and says so.
 | Orders refused on a non-demo host | **added** | `src/kalshi/client.py::_check_demo`; test `test_client_refuses_a_non_demo_host` |
 | Emulator accepts the same v2 routes | **added** | `POST /portfolio/events/orders`, `DELETE /portfolio/events/orders/{id}`, `GET /markets/{ticker}/orderbook` |
 | `LIVE_DEMO` on synthetic fixture signals | **fail-closed** | refused unless `--allow-synthetic-signals`; every pick/trade stamped `signal_source=SIMULATED_FIXTURE` |
-| Scheduled demo-live workflow | **added** | `.github/workflows/demo_live.yml`; writes `blocked` evidence when secrets are absent, never prints key material |
+| `LIVE_DEMO` without a real-market intent file | **fail-closed** | fixture rows carry `SIG-…` tickers that exist nowhere on the exchange; the pass is refused rather than reporting a clean no-op. Intents are remapped onto real tickers only when `player` / `stat` / `side` / `line` match exactly (`src/paper/trader.py::attach_intent_tickers`), and `intent_loaded` / `intent_remap` rows are written to the ledger. |
+| `--fast-forward` / `--settle` on the real exchange | **refused** | the real exchange has no time control; settling early would assert an outcome that is not yet known. The trader records a `settle_skipped` ledger row instead. |
+| Scheduled demo-live workflow | **added** | `.github/workflows/demo_live.yml`; writes `blocked` evidence when secrets **or** the intent file are absent, never prints key material |
 | **Still open:** repo secrets cannot be set from this session | **blocked** | `gh secret set` → `403 Resource not accessible by integration` (token lacks `actions: write`). Until the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, the workflow records `blocked` and no demo order is placed. |
-| **Still open:** Kalshi acceptance of a signed request | **unproven** | the demo hosts are unreachable from the sandbox (curl `35`); the v2 schema is confirmed by a third-party reference, not by Kalshi's own docs or the demo host (F-10). |
+| **Still open:** Kalshi acceptance of a signed request | **unproven** | the demo hosts are unreachable from the sandbox (curl `35`). The v2 schema itself is now confirmed by Kalshi's own docs — `verified_inputs/kalshi_v2_verification_2026_12_17.json` KV-02 cites `https://docs.kalshi.com/api-reference/orders/create-order-v2` — so F-10's documentation half is closed; only authenticated order acceptance remains unproven. |
 
 **Manual review needed:** add the two repository secrets (one time, by a token with
 `actions: write`), then trigger `Live demo trading (v2, fail-closed)` manually. The first run's

@@ -187,19 +187,94 @@ def test_emulator_v2_rejects_bad_side(server):
 
 
 # ------------------------------------------------- live-demo provenance gate
-def test_live_demo_refuses_synthetic_signals_by_default():
+def test_live_demo_refuses_synthetic_signals_by_default(monkeypatch, tmp_path):
     from src.paper import trader
+    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
     out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
                           data_mode="LIVE_DEMO")
     assert out.get("blocked") is True
     assert "SIMULATED_FIXTURE" in out["error"]
 
 
-def test_live_demo_allow_flag_is_explicit_and_labelled(monkeypatch):
+def test_live_demo_allow_flag_is_explicit_and_labelled(monkeypatch, tmp_path):
     from src.paper import trader
+    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
     monkeypatch.setattr(trader, "load_passing_strategies", lambda: [])
     out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
                           data_mode="LIVE_DEMO", allow_synthetic_signals=True)
     assert "blocked" not in out
     assert out["signal_source"] == "SIMULATED_FIXTURE"
     assert "SIMULATED_FIXTURE" in out["warning"]
+
+
+# ------------------------------------------- live-demo real-market gate
+def test_live_demo_blocks_without_intents(monkeypatch, tmp_path):
+    """Synthetic SIG- tickers do not exist on the exchange: refuse rather than
+    run a pass that places nothing while reporting success."""
+    from src.paper import trader
+    monkeypatch.setenv("INTENTS_PATH", str(tmp_path / "absent.jsonl"))
+    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
+    monkeypatch.setenv("TRADES_PATH", str(tmp_path / "trades.jsonl"))
+    monkeypatch.setattr(trader, "load_passing_strategies",
+                        lambda: [{"strategy_id": "streak_9of10"}])
+    out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
+                          data_mode="LIVE_DEMO", allow_synthetic_signals=True)
+    assert out.get("blocked") is True
+    assert "intents" in out["error"]
+
+
+def test_attach_intent_tickers_remaps_only_matching_rows():
+    from src.paper import trader
+    bets = [
+        {"row": {"game_id": "g1", "stat": "points", "line": 24.5,
+                 "player": "Kevin Durant", "league": "NBA"},
+         "side": "over", "strategy_id": "streak_9of10", "model_p": 0.6,
+         "price": 0.5, "edge": 0.1},
+        {"row": {"game_id": "g2", "stat": "points", "line": 14.5,
+                 "player": "Someone Else", "league": "NBA"},
+         "side": "over", "strategy_id": "streak_9of10", "model_p": 0.6,
+         "price": 0.5, "edge": 0.1},
+    ]
+    intents = [{"ticker": "KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15",
+                "player": "Kevin Durant", "stat": "points",
+                "side": "over", "line": 14.5}]
+    out = trader.attach_intent_tickers(bets, intents)
+    # the fixture line (24.5) differs from the exchange line (14.5): the
+    # identity must match exactly, so nothing is silently remapped
+    assert out == []
+
+
+def test_attach_intent_tickers_sets_order_ticker():
+    from src.paper import trader
+    bets = [{"row": {"game_id": "g1", "stat": "points", "line": 14.5,
+                     "player": "Kevin Durant"},
+             "side": "over", "strategy_id": "streak_9of10"}]
+    intents = [{"market_ticker": "KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15",
+                "player": "Kevin Durant", "stat": "points",
+                "side": "over", "line": 14.5}]
+    out = trader.attach_intent_tickers(bets, intents)
+    assert len(out) == 1
+    assert out[0]["order_ticker"] == "KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15"
+    assert out[0]["intent_market"] == out[0]["order_ticker"]
+
+
+def test_live_demo_blocks_when_no_signal_matches_intents(monkeypatch, tmp_path):
+    from src.paper import trader
+    monkeypatch.setenv("INTENTS_PATH", str(tmp_path / "intents.jsonl"))
+    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
+    monkeypatch.setenv("TRADES_PATH", str(tmp_path / "trades.jsonl"))
+    (tmp_path / "intents.jsonl").write_text(
+        '{"ticker": "KXNFLGAME-26DEC20JACHOU-JAC", "player": "Nobody", '
+        '"stat": "points", "side": "over", "line": 99.5}\n')
+    monkeypatch.setattr(trader, "load_passing_strategies",
+                        lambda: [{"strategy_id": "streak_9of10"}])
+    monkeypatch.setattr(trader, "build_signals", lambda past, today, allowed: [
+        {"row": {"game_id": "g1", "stat": "points", "line": 14.5,
+                 "player": "Kevin Durant"},
+         "side": "over", "strategy_id": "streak_9of10", "model_p": 0.6,
+         "price": 0.5, "edge": 0.1}])
+    out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
+                          data_mode="LIVE_DEMO", allow_synthetic_signals=True)
+    assert out.get("blocked") is True
+    assert "match" in out["error"]
+    assert out["signals"] == 1
