@@ -1749,6 +1749,27 @@ and this section; requests for other scopes are logged below.
   default page rolls to those games (capture + pair + add rows, both sides observed).
   Probe evidence: `data/demo_exec/dk_date_probe_2026-12-17T164*.md`.
 
+### arena-06b99bf5 completion record (tasks 40–44) — 2026-12-17
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| 40 | Demo cycles + performance read-out | **done** | `demo_cycle.yml` (dispatch-keyed, documented deviation); **2 real demo orders filled** (`KXDEMOFUTHOURLY-26DEC17H18-UP` @95¢, `KXINXU-26DEC17H1600-T7169.9999` @44¢, 17:09/17:16Z); balance 498606→498467¢ matches the two fills exactly; **58 lost-run orders adopted** after fixing unsigned portfolio GETs (401 → `signed=True` in `reconcile_account`/`portfolio_snapshot`); ledger 141 entries verifies head `cd6651fd`; 3 rejections `insufficient_shard_balance` (KXBTC1M shard, A-2) |
+| 41 | Strategy profitability analysis | **done** | `reports/STRATEGY_ANALYSIS_2026-12-17.md` — 4 strategies/836 trades/218 graded/−1422.92¢/−10.06%; 0 promoted; longshot_fade only positive but G3/G4 fail; XVENUE thesis + channel risk; no strategy frozen or unfrozen by this doc |
+| 42 | Dashboard interactivity | **done** | `dashboard.html` + `assets/kalshi.js`: 30s–7d windows, all-market ≥10¢ jump board with market+news links, live portfolio card from `data/demo/summary.json`, stale "no orders placed" copy fixed |
+| 43 | Verification pass | **done** | `reports/VERIFICATION_2026-12-17_06b99bf5.md` — pytest **477**+**24**+node **15** pass; check-site 28 pages `gate_honesty:true` 7/7 prereg; check-site.mjs PASS; links OK; falsify power 0.802; no-hallucination audit of every quoted number |
+| 44 | Final integration | **done** | **PR #104 MERGED** (after PR #92 `4c8f2c5`, PR #102); post-merge CI runs 50116880146 + 50116847192 **success**; **Pages built 2026-12-17T17:42:14Z** → https://itchywonton558-del.github.io/Zencoryx3/ ; PR #79 NOT reverted (main's `demo_trades.yml` intact); Vercel PR check fail = external free-tier rate limit (non-blocking, established) |
+
+- XVENUE channel end state: `week_page_v1` parses all evaluated NFL rows (SEAPHI/CHIBUF/
+  CLENYG/CINCAR observed at 17:24–17:29Z), all account gates 200, refusal =
+  `no_qualifying_signal` (offline devig: best net edge −0.23¢ — books aligned; the ≥5¢
+  frozen threshold is untouched and correctly unmet). Map at **18 rows** (+IND-TEN 34118230,
+  +NE-KC 34118257, both sides observed, paired by `scripts/dk_map_pair.py`).
+- Open follow-ups (non-blocking, flagged): Supabase relay v9 diagnostic (rollback =
+  redeploy `supabase/functions/zencoryx3-demo/bundle.ts` via connector); NBA Dec-18 DK ids
+  pending a same-day capture; owner should set `KALSHI_*` Actions secrets (403 for
+  integrations) so signed cycles survive after sessions end (P14); key rotation remains
+  F-03 owner action.
+
 - **16:00Z PR/merge record (L5 final):** PR https://github.com/itchywonton558-del/Zencoryx3/pull/90 — **MERGED** to `main` 2026-12-17T15:59Z, merge commit `1de71178a42ff617087e5ee67c9aeced5286c927`. Pre-merge verification on the merged tree: `pytest tests/ python/tests` **453 passed**; `pipeline.cli check-site` ok (26 pages, 104 links, 0 secret hits, ledger 23 ok, 7 prereg); jsdom smoke all 26 pages clean. This session's `Deploy GitHub Pages` run 50093675057 was superseded (cancelled by concurrency) by the newer deploy for PR #87's merge, whose tree includes PR #90; run 50093809239 **success**, Pages API `built` at https://itchywonton558-del.github.io/Zencoryx3/ (checked 15:59–16:00Z). Keyless demo settle run 50092921214 **success** (public API only, no credentials). Flagged non-blocking: F-06 (no DK feed → bet table intentionally empty), M17 (game logs empty → 9-of-10 club not computable), F-03 (key rotation remains an owner action).
 - 2026-12-17 (861e46b5, backfill): added `--backfill <start> <end>` (`backfill_results`) + workflow_dispatch inputs `backfill_start`/`backfill_end`; fixed two bugs found while backfilling — game-log files were *overwritten* per date (now merged by `(game_id, person_id)`), and a backfill run blanked `upcoming` (now carried over for pages not fetched). Dispatch run **50095585449 success**: 54 new finals → **67 two-source-verified finals across 11 dates (2026-12-05…2026-12-16)**, 0 flags, 3 upcoming preserved; game logs **1,433 rows / 436 players** in `data/game_logs/nba/<date>.jsonl` (11 files). `build_injuries` now matches injury PDF "Last, First" to box-score "First Last": **5 of 19 named players have game logs**, 14 `players_missing_logs` published honestly (not yet played in the window). Site rebuilt: `slate.result_feed.rows_verified = 67`; checks ok.
 
