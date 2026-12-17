@@ -98,7 +98,8 @@ jobs:
               EXTRA="$EXTRA --poll-minutes ${{ inputs.poll_minutes || '14' }} --interval-s ${{ inputs.interval_s || '180' }}"
             fi
           fi
-          python scripts/demo_trade_run.py --mode "$MODE" --base "$BASE" $EXTRA
+          python scripts/demo_trade_run.py --mode "$MODE" --base "$BASE" $EXTRA | tee /tmp/pass_out.json
+          echo "::notice title=demo-pass::mode=$MODE $(tr -d '\n' < /tmp/pass_out.json | head -c 480)"
           # persist for the commit step (retry/regeneration path)
           {
             echo "DEMO_MODE=$MODE"
@@ -113,31 +114,36 @@ jobs:
           git config user.name "zencoryx-demo-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           REF="${GITHUB_REF_NAME}"
+          note() { echo "::notice title=demo-commit::$1"; echo "demo-commit: $1"; }
           commit_push() {
             git add data/demo/ reports/demo/ || true
-            if git diff --cached --quiet; then echo "no demo output changes"; return 0; fi
+            local staged
+            staged="$(git diff --cached --name-only | tr '\n' ' ')"
+            if git diff --cached --quiet; then note "outcome=no-changes staged=[${staged}] mode=${DEMO_MODE:-?} had_key=${DEMO_HAD_KEY:-?}"; return 0; fi
             git commit -m "demo trades: $(date -u +%Y-%m-%dT%H:%MZ) pass [skip ci]"
             if git pull --rebase origin "$REF" && git push origin "HEAD:$REF"; then
-              echo "pushed"; return 0
+              note "outcome=pushed files=[${staged}]"
+              return 0
             fi
+            note "outcome=push-failed files=[${staged}] pull_state=$(git status --porcelain | head -3 | tr '\n' ';')"
             return 1
           }
           if commit_push; then exit 0; fi
           # Another run advanced the branch while this one worked: resync to the
           # tip and regenerate outputs there (generated artifacts are idempotent).
           for attempt in 1 2; do
-            echo "push conflict — resync + regenerate (attempt $attempt)"
+            note "retry=$attempt resync+regenerate mode=${DEMO_MODE:-unset} had_key=${DEMO_HAD_KEY:-unset}"
             git rebase --abort 2>/dev/null || true
             git fetch origin "$REF" || exit 1
             git reset --hard "origin/$REF" || exit 1
             if [ "${DEMO_HAD_KEY:-0}" = "1" ] && [ "${DEMO_MODE:-settle}" = "cycle" ]; then
               export KALSHI_ENABLE_DEMO_ORDERS=1
               # shellcheck disable=SC2086
-              python scripts/demo_trade_run.py --mode cycle --base "${DEMO_BASE}" $DEMO_EXTRA || true
+              python scripts/demo_trade_run.py --mode cycle --base "${DEMO_BASE}" $DEMO_EXTRA || note "regen-cycle-failed rc=$?"
             else
-              python scripts/demo_trade_run.py --mode settle --base "${DEMO_BASE}" || true
+              python scripts/demo_trade_run.py --mode settle --base "${DEMO_BASE}" || note "regen-settle-failed rc=$?"
             fi
             if commit_push; then exit 0; fi
           done
-          echo "failed to push demo outputs after retries"
+          note "outcome=failed-after-retries"
           exit 1
