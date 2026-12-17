@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T04:05:33Z",
+ "generated_at": "2026-12-17T16:11:16Z",
  "count": 23,
  "validated": 0,
  "datasets": [
@@ -42,7 +42,7 @@
    "url_validated": false,
    "note": "Fetch, hash, and confirm the page lists the current season's games before use.",
    "probe": {
-    "elapsed_ms": 33,
+    "elapsed_ms": 38,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -183,7 +183,7 @@
    "url_validated": false,
    "note": "Confirm the week/slate that is actually upcoming before use.",
    "probe": {
-    "elapsed_ms": 20,
+    "elapsed_ms": 39,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -305,7 +305,7 @@
    "url_validated": false,
    "note": "Settlement source for NCAAB men's markets.",
    "probe": {
-    "elapsed_ms": 27,
+    "elapsed_ms": 169,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -431,7 +431,7 @@
    "url_validated": false,
    "note": "Operator-supplied host. Unreachable from this sandbox (curl 000).",
    "probe": {
-    "elapsed_ms": 50,
+    "elapsed_ms": 63,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -485,7 +485,7 @@
    "url_validated": false,
    "note": "Signing convention implemented but never accepted/rejected by the API here.",
    "probe": {
-    "elapsed_ms": 43,
+    "elapsed_ms": 84,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -519,7 +519,7 @@
   }
  ],
  "probe": {
-  "checked_at": "2026-12-17T00:15:02Z",
+  "checked_at": "2026-12-17T15:36:59Z",
   "env": {
    "note": "sandbox egress allowlist: github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org",
    "python": "3.11.2"
@@ -529,7 +529,7 @@
   "reachable": 1,
   "results": [
    {
-    "elapsed_ms": 50,
+    "elapsed_ms": 63,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -538,7 +538,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
    },
    {
-    "elapsed_ms": 30,
+    "elapsed_ms": 39,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -547,7 +547,7 @@
     "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
    },
    {
-    "elapsed_ms": 43,
+    "elapsed_ms": 84,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -556,7 +556,7 @@
     "url": "https://docs.kalshi.com/"
    },
    {
-    "elapsed_ms": 33,
+    "elapsed_ms": 38,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -565,7 +565,7 @@
     "url": "https://www.nba.com/schedule"
    },
    {
-    "elapsed_ms": 20,
+    "elapsed_ms": 39,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -574,7 +574,7 @@
     "url": "https://www.nfl.com/schedules/"
    },
    {
-    "elapsed_ms": 27,
+    "elapsed_ms": 169,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "error_kind": "network",
     "http_status": null,
@@ -583,12 +583,12 @@
     "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
    },
    {
-    "elapsed_ms": 633,
+    "elapsed_ms": 729,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "554f121d725a3400d4b038b816533911e5ee97399e50159a3d39cffcdb183d46",
+    "sha256": "a1c0a337d6796dfa93ec8d0bf9992607dee8a8626b455a8247c4367b16042d86",
     "url": "https://github.com/itchywonton558-del/Zencoryx3"
    }
   ]

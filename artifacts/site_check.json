@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-17T15:51:41Z",
+  "checked_at": "2026-12-17T16:12:08Z",
   "checks": {
-    "data_files": 19,
-    "data_files_parsed": 19,
+    "data_files": 20,
+    "data_files_parsed": 20,
     "data_links": 18,
     "gate_honesty": true,
-    "internal_links": 96,
+    "internal_links": 107,
     "ledger": {
       "entries": 23,
       "head": "d09a5b2589e1ac58",
@@ -16,5 +16,5 @@
   },
   "failures": [],
   "ok": true,
-  "pages": 26
+  "pages": 27
 }
