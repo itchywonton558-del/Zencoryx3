@@ -1,0 +1,21 @@
+{
+ "generated_at": null,
+ "schema": "kalshi_sports/1",
+ "environment": "demo",
+ "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+ "data_class": "NONE",
+ "readme": "Placeholder committed so the page renders before the first scheduled capture. It deliberately contains no market, price, order book or resolution: those are written only by scripts/kalshi_sports.py from an HTTP response it records in 'provenance'. If this file still reads data_class=NONE, the capture has not run yet.",
+ "note": "No capture has been published yet. The scheduled workflow '.github/workflows/kalshi_sports.yml' writes this file from a GitHub runner; until it runs, the board is empty by design rather than filled with an estimate.",
+ "exchange": null,
+ "leagues": [],
+ "markets": [],
+ "history": {},
+ "liquidity": {},
+ "jumps": [],
+ "resolutions": [],
+ "series_status": [],
+ "provenance": [],
+ "errors": [],
+ "counts": {},
+ "truncation": {}
+}
