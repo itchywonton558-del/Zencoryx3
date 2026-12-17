@@ -1,44 +1,51 @@
-# Session review — residual demo-trading path
+# Session review — direct legacy demo-trading path
 
 **Date:** 2026-12-17 (UTC)  
 **Branch:** `arena/99c01f94-zencoryx3`  
-**Scope:** scheduled workflow and legacy `src/paper/trader` path. This is a code-path audit, not an external sports-data or Kalshi API verification.
+**Scope:** direct execution guard in `src/paper/trader.py` and regression tests. No external sports, DraftKings, or Kalshi API verification was performed.
 
 ## Executive summary
 
-A merged safety change blocks `scripts/run_pipeline.py --mode live` from using its synthetic player data (PR [#29](https://github.com/itchywonton558-del/Zencoryx3/pull/29)). A separate path remained: `src.paper.trader.run_pass` constructed its slate using `src.data.fixtures` in every mode, while `execute` could call the API client's order method. The scheduled `daily.yml` supplied secrets and invoked that trader. I made the residual path fail closed and changed the schedule to a credential-free local rehearsal. No real Kalshi request or order was made in this session.
+PR [#29](https://github.com/itchywonton558-del/Zencoryx3/pull/29) already blocked `scripts/run_pipeline.py --mode live` from using its synthetic player data. While this session was active, PR [#33](https://github.com/itchywonton558-del/Zencoryx3/pull/33) independently replaced the credential-bearing scheduled workflow with read-only research checks. Those upstream changes are retained; this session did not re-edit `.github/workflows/daily.yml`.
+
+A separate direct path remained in `src.paper.trader`: `run_pass` creates its slate using `src.data.fixtures` in every mode, and `execute` can call the client's order method. I added a fail-closed execution boundary for that legacy path. No real Kalshi request or order was made in this session.
 
 ## Findings and evidence
 
 | Finding | Verified observation | Source |
 |---|---|---|
 | Synthetic inputs were not mode-separated in the legacy trader | At the audited base commit, `run_pass` created both historical and current rows with `fixtures.generate`; it did not switch to an official feed for `LIVE_DEMO`. | [Trader at audited base `94c7ab3`](https://github.com/itchywonton558-del/Zencoryx3/blob/94c7ab3/src/paper/trader.py) |
-| Order placement was reachable from that path | Before this change, `execute` reached `client.place_order` after reading a market and book; the data-mode label did not itself prevent the call. | [Trader at audited base `94c7ab3`](https://github.com/itchywonton558-del/Zencoryx3/blob/94c7ab3/src/paper/trader.py) |
-| Scheduled workflow carried credentials into the fixture-backed command | The prior `daily.yml` bound repository secrets and invoked `python -m src.paper.trader`; its key-id variable name did not match the trader's `KALSHI_KEY_ID` lookup. It also referred to absent `scripts/run_backtest.py`. This audit did not claim that the scheduled workflow had run successfully or sent orders. | [Daily workflow at audited base `94c7ab3`](https://github.com/itchywonton558-del/Zencoryx3/blob/94c7ab3/.github/workflows/daily.yml) · [scripts directory at audited base `94c7ab3`](https://github.com/itchywonton558-del/Zencoryx3/tree/94c7ab3/scripts) |
-| Live-demo evidence is still missing | No official sports payload, verified DraftKings quote, Kalshi API acceptance, or account fill was tested in this session. | [Project limitations](https://github.com/itchywonton558-del/Zencoryx3/blob/main/LIMITATIONS.md) |
-| Credential rotation remains outstanding | A private key was disclosed in the conversation history. It is not copied into this report or the code change; rotate/revoke it before future credentialed use. | [Flagged-for-review source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/build/build_site.py) |
+| Order placement was reachable from that path | Before this change, `execute` reached `client.place_order` after reading a market and book; the data-mode label did not itself prevent that call. | [Trader at audited base `94c7ab3`](https://github.com/itchywonton558-del/Zencoryx3/blob/94c7ab3/src/paper/trader.py) |
+| Scheduled workflow risk was addressed upstream | PR #33 removed workflow secrets, the order-capable legacy trader, write permission, and direct pushes. This session preserved that version and added no workflow edits. | [Merged PR #33](https://github.com/itchywonton558-del/Zencoryx3/pull/33) · [Current daily workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/daily.yml) |
+| Legacy injury collector does not preserve the raw payload | In `fetch_injury_report`, the response bytes are written to the timestamped path and then `write_dataset` writes JSON to that same path. The raw PDF/report is therefore overwritten. This old collector is not used by the current daily workflow; do not rely on it for the requested PDF archive. | [Legacy fetcher at `6d29aae`](https://github.com/itchywonton558-del/Zencoryx3/blob/6d29aae/src/data/fetchers.py) |
+| Legacy source-tier / cross-check metadata is inconsistent | `data/sources.json` labels several ESPN API endpoints `official`; `fetch_espn_scoreboard` labels them partner, while `refresh_slate` writes the registry tier. `verify_finals` also cross-checks against an ESPN endpoint, not the official landing page described in its comment. This is a code-level provenance issue, not an externally verified source claim. | [Source registry at `6d29aae`](https://github.com/itchywonton558-del/Zencoryx3/blob/6d29aae/data/sources.json) · [Legacy fetcher at `6d29aae`](https://github.com/itchywonton558-del/Zencoryx3/blob/6d29aae/src/data/fetchers.py) |
+| Live-demo evidence and key rotation remain outstanding | No official sports payload, verified DraftKings quote, Kalshi API acceptance, or account fill was tested in this session. The private key disclosed in conversation history must be revoked/rotated before future credentialed use; it is not repeated here. | [Project limitations](https://github.com/itchywonton558-del/Zencoryx3/blob/main/LIMITATIONS.md) · [Existing key flag](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/build/build_site.py) |
 
-## Changes made
+## Changes made in this session
 
-- `src/paper/trader.py` rejects `LIVE_DEMO` before client construction or key reads because this code path still uses synthetic fixtures.
-- `SIMULATED` execution is restricted to literal loopback targets (`localhost`, `127.0.0.1`, or `::1`). The guard also runs inside `execute`, protecting direct callers that bypass `run_pass`.
-- `.github/workflows/daily.yml` now runs preregistration checks, the local simulated lab/paper rehearsal, and site checks only. It has read-only repository permissions, receives no exchange secrets, does not call the order-capable legacy trader, and uploads evidence as a GitHub Actions artifact instead of pushing directly to `main`.
-- Regression tests cover live-mode refusal before client creation/key reads, remote-target refusal in simulated mode, the direct-execution guard, loopback parsing, and the workflow's no-secrets/no-remote-trader contract.
+- `src/paper/trader.py` rejects `LIVE_DEMO` before client construction, data reads, or key-file reads because that path still uses synthetic fixtures.
+- `SIMULATED` execution is restricted to explicit loopback URLs (`localhost`, `127.0.0.1`, or `::1`). The guard is repeated in `execute` so direct callers cannot bypass the check and send fixture-derived orders to a remote target.
+- Regression tests cover the refusal before client construction, refusal before key-file access, remote-target refusal, the direct-execution guard, and literal loopback parsing.
+- No workflow or generated site data was edited. PR #33 already fixed the scheduled credential-bearing workflow; this session's remaining contribution is the direct code-level guard.
 
 ## Verification performed
 
 | Check | Result | Source / evidence |
 |---|---|---|
-| Focused trader/safety tests | 9 passed, including the workflow static-contract test. | [Tests](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) |
-| Full Python suite (`pytest tests/ python/tests -q`) | 258 passed. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/.github/workflows/ci.yml) |
-| CLI remote-target refusal (`SIMULATED` with the demo host as target) | Exited 2 with the explicit loopback-only error; no API call. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
-| Workflow YAML + static safety assertions | YAML parsed; no `secrets.*`, `src.paper.trader`, `scripts/run_backtest.py`, or `git push`. A permanent test enforces the contract. | [Daily workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/.github/workflows/daily.yml) · [Test](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) |
-| Pipeline rehearsal | preregistration check, simulated lab, simulated paper run, evidence-gated build, `check-site`, `python/site_check.py`, and `python/tests/test_all.py` passed. Rehearsal outputs were restored rather than committed as fresh sports data. | [CLI](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/pipeline/cli.py) · [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/python/site_check.py) |
-| External verification / demo trading | Not performed. No external data is claimed verified; no Kalshi request or order was sent. | [Limitations record](https://github.com/itchywonton558-del/Zencoryx3/blob/main/LIMITATIONS.md) |
+| Focused trader/workflow/legacy-runner tests | 10 passed. | [Trader tests](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) · [Upstream workflow tests](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py) · [PR #29 regression test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_run_pipeline_safety.py) |
+| Full Python suite (`pytest tests/ python/tests -q`) | 284 passed. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
+| CLI `LIVE_DEMO` refusal | Exited 2 before key-file access. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
+| CLI remote-target refusal in `SIMULATED` mode | Exited 2 with the loopback-only error before client construction. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
+| Site contract and preregistration integrity | `check-site`: 21 pages, 70 internal links, 15/15 JSON files parse, zero secret-scan hits, 23-entry ledger verifies, 7 preregistrations verify, gate honesty passes. | [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/cli.py) |
+| External verification / demo trading | Not performed. No external data is claimed verified; no Kalshi request or order was sent. | [Project limitations](https://github.com/itchywonton558-del/Zencoryx3/blob/main/LIMITATIONS.md) |
+
+## Data-source and connector limitations
+
+Following the explicit GitHub-only constraint, this review used repository files and GitHub PR/workflow metadata only. No connected-app connector or non-GitHub endpoint was queried. The implementation findings below are code-level observations, not live verification of schedules, injuries, finals, DraftKings prices, or Kalshi market/API behavior. In particular, the legacy ESPN/NFL/NCAA final-score path is not independently verified; its registry tier and same-provider cross-check must be corrected before its results can be called verified.
 
 ## Manual review / remaining gates
 
-1. Revoke/rotate the exposed demo key and store any replacement only in GitHub Actions secrets or another approved secret store. Do not restore it to the legacy daily workflow.
-2. Implement an official-source adapter that supplies fresh schedules, injury reports, player logs, finals, and licensed DraftKings prices with retrieval time, payload hash, and provenance. Keep picks empty until the gates pass.
-3. Keep `LIVE_DEMO` disabled in this legacy trader until the input source is verified end-to-end, settlement rules are checked, and a separately reviewed demo-only execution path is accepted by Kalshi.
-4. The current site already records missing verified sources, the disclosed-key issue, and parallel implementations. The final integration session should add a direct flag for this specific legacy execution path if it remains useful after the fail-closed fix; this session did not edit shared generated site data or navigation.
+1. Revoke/rotate the exposed demo key before future credentialed use. Do not put the old key in the repo or restore it to a scheduled workflow.
+2. Keep the direct legacy trader disabled for `LIVE_DEMO` until fresh official sources, licensed DraftKings prices, settlement rules, and independent validation gates are implemented and verified.
+3. The old `src/data` fetcher has two issues documented above: it overwrites raw injury bytes and can overstate source independence/tier. The current scheduled workflow does not call it. The final integration session should either fix those parts with tests or retire the old path; do not treat its outputs as official results.
+4. The current Flagged-for-Review surface already includes missing verified sources, the disclosed-key issue, and parallel implementations. A final integration change may add a specific legacy-trader flag; this session did not edit generated site data or navigation under the shared-output rule.

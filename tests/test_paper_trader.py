@@ -170,17 +170,3 @@ def test_loopback_url_check_is_literal():
     assert trader.is_loopback_base_url("http://localhost:8099/trade-api/v2")
     assert not trader.is_loopback_base_url("https://external-api.demo.kalshi.co/trade-api/v2")
     assert not trader.is_loopback_base_url("http://localhost.example/trade-api/v2")
-
-
-def test_daily_workflow_never_injects_credentials_or_calls_remote_trader():
-    from pathlib import Path
-
-    workflow = (Path(__file__).resolve().parents[1]
-                / ".github" / "workflows" / "daily.yml").read_text(encoding="utf-8")
-    assert "secrets." not in workflow
-    assert "KALSHI_PRIVATE_KEY" not in workflow
-    assert "src.paper.trader" not in workflow
-    assert "scripts/run_backtest.py" not in workflow
-    assert "git push" not in workflow
-    assert "python -m pipeline.cli paper" in workflow
-    assert "SIMULATED" in workflow
