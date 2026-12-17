@@ -126,5 +126,5 @@ executed in *this* session and says so.
   request, or order was made in this audit. Demo execution remains disabled pending verified live
   inputs, a vetted execution path, and end-to-end account acceptance. See `COORDINATION.md`.
 - Verification on the rebased checkout: `.venv/bin/python -m pytest -q tests python/tests` →
-  **254 passed**, including the upstream workflow regression test. `python -m pipeline.cli prereg`
+  **255 passed**, including the upstream workflow regression test. `python -m pipeline.cli prereg`
   and `check-site` also passed (7 frozen registrations, 70 internal links, zero secret-scan hits).
