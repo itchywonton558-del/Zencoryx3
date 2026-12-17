@@ -43,18 +43,25 @@ ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
 <header><h1>Zencoryx3 — Player-Prop Research &amp; Trading</h1><nav><a href="index.html">Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="performance.html" style=color:var(--text)>Performance</a><a href="data.html">Data &amp; Verification</a><a href="flagged.html">Flagged for Review</a><a href="executive-summary.html">Executive Summary</a><a href="suggestions.html">Suggestions</a><a href="qa.html">Q&amp;A</a><a href="limitations.html">Limitations</a></nav></header>
 <main>
 
-<div class="note"><span class="sim">SIMULATED trading</span> —
-Kalshi demo API path, fixture prices. <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/reports/performance.json">raw report</a></div>
+<div class="note"><b class="sim">SIMULATED FIXTURE OUTPUT — NOT DEMO-ACCOUNT PERFORMANCE</b><br>
+The source rows are marked SIMULATED and use synthetic inputs. No Kalshi demo-account orders,
+exchange fills, official game results, or sportsbook quotes are verified by this report. The
+values below are simulator accounting diagnostics only; they are not evidence of a profitable
+strategy. <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/reports/performance.json">Raw report</a> ·
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/reports/trades.jsonl">Source rows</a></div>
 <div class="cards">
- <div class="card"><h3>Realized PnL</h3><p class="ok">$2,965.28</p></div>
- <div class="card"><h3>ROI</h3><p class="ok">16.21%</p></div>
- <div class="card"><h3>Trades</h3><p>200 settled · 167 open</p></div>
- <div class="card"><h3>Max drawdown</h3><p class="bad">$312.06</p></div>
- <div class="card"><h3>Hit rate</h3><p>64.00% (128 wins)</p></div>
- <div class="card"><h3>Avg fill edge</h3><p>7.29%</p></div>
+ <div class="card"><h3>Simulated P&amp;L (fixture)</h3><p>$2,965.28</p></div>
+ <div class="card"><h3>Simulated ROI on stake</h3><p>16.21%</p></div>
+ <div class="card"><h3>Simulator rows</h3><p>200 simulated resolutions · 167 unresolved rows</p></div>
+ <div class="card"><h3>Simulated drawdown</h3><p>$312.06</p></div>
+ <div class="card"><h3>Simulated hit rate</h3><p>64.00% (128 simulator wins)</p></div>
+ <div class="card"><h3>Modelled edge (synthetic)</h3><p>7.29%</p></div>
 </div>
-<h2>By strategy</h2>
-<table><tr><th>Strategy</th><th>Settled</th><th>PnL</th><th>ROI</th><th>Hit</th><th>Max DD</th><th>Data mode</th></tr>
+<p>Nothing on this page is a live or demo-account portfolio record. Do not use these generated
+fixture outcomes to estimate future returns, select stakes, or infer an edge against DraftKings
+or Kalshi prices. Real-world performance remains unmeasured.</p>
+<h2>By strategy · synthetic fixture diagnostics</h2>
+<table><tr><th>Strategy</th><th>Simulator resolutions</th><th>Simulated P&amp;L</th><th>Simulated ROI</th><th>Simulated hit rate</th><th>Simulated DD</th><th>Data mode</th></tr>
 <tr><td><b>market_anchored_blend</b></td><td>28</td><td>$782.54</td><td>30.77%</td><td>75.00%</td><td>$53.82</td><td><span class='sim'>SIMULATED</span></td></tr><tr><td><b>minutes_redistribution</b></td><td>57</td><td>$449.33</td><td>8.51%</td><td>59.65%</td><td>$312.06</td><td><span class='sim'>SIMULATED</span></td></tr><tr><td><b>rest_travel</b></td><td>115</td><td>$1,733.41</td><td>17.05%</td><td>63.48%</td><td>$198.90</td><td><span class='sim'>SIMULATED</span></td></tr><tr><td><b>value_edge_v1</b></td><td>0</td><td>$0.00</td><td>0.00%</td><td>—</td><td>$0.00</td><td><span class='sim'>SIMULATED</span></td></tr></table>
 
 </main>

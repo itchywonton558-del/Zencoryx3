@@ -486,6 +486,7 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
 
+HEAD
 ### Session `arena/7ad861f5-zencoryx3` — client transport hardening (2026-12-17)
 
 **Claim:** `src/kalshi_client.py`, `tests/test_kalshi_client.py`, this board section.
@@ -545,3 +546,78 @@ document that states them.
    rewired to it (not done here — `python/` is outside this session's claim).
 4. The private key pasted into the session transcript remains compromised and
    must be rotated in the Kalshi demo account regardless of this merge.
+
+## Safety follow-up — arena/0996689c-zencoryx3 (2026-12-17)
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| Prevent synthetic legacy runner inputs from reaching Kalshi demo account | done | arena/0996689c | `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py`, `COORDINATION.md` |
+
+- Finding: `scripts/run_pipeline.py --mode live` previously selected `simulated_players()` and generated synthetic odds/books, but still constructed a live Kalshi client and could submit resulting orders. This violates the provenance boundary and could contaminate the demo ledger.
+- Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
+- Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
+- Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.
+
+---
+
+## Session arena-0a40a9d1 (branch `arena/0a40a9d1-zencoryx3`, base `5c55a96`) — 2026-12-17
+
+| Field | Value |
+|---|---|
+| Scope (exclusive) | this section of `COORDINATION.md` only. No code, data, page, or workflow changed. |
+| Status | status-and-blocker log. Nothing claimed from other sessions' scopes. |
+
+### Baseline verification (executed this session)
+- `pytest tests/` in a fresh venv (`requirements.txt` + pytest): **237 passed**.
+- `python -m pipeline.cli check-site`: 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok (23 entries, head `d09a5b2589e1ac58`), 7 prereg verified, gate honesty ok.
+- Egress probe (`artifacts/probe_latest.json`): Kalshi demo, NBA, NFL, DraftKings hosts fail with TLS EOF. Sandbox allowlist is GitHub, npm, PyPI only.
+
+### What the request asks for vs. what this sandbox can do
+| Request item | Status in this sandbox | Why |
+|---|---|---|
+| Daily official slate, schedule, standings, stats, injuries | **Blocked** | NBA/NFL/NCAA hosts unreachable. No official value can be verified, so none is published. |
+| DraftKings price comparison / "beats the price" picks | **Blocked** | `draftkings.com` unreachable. No odds can be verified, so no pick qualifies. |
+| Kalshi demo trades / portfolio tracking | **Blocked** | Demo hosts unreachable. Legacy order endpoint returns 410 (REQ-01, still open). |
+| Placing demo or paper profit-seeking trades | **Not done** | Without verified inputs and a passing gate, any trade would be unsupported. The published strategy gates currently pass nothing. |
+| Connector writes (Supabase, Vercel, Linear, Notion, Google Docs/Sheets) | **Not attempted here** | The repo's own instruction says "GitHub only" for these sessions, which conflicts with the connector request. Needs owner decision (see Questions). |
+| Private key | **Not used, not stored.** | Key pasted in chat is compromised by exposure and must be rotated (REQ-08 / X24-37). |
+
+### Questions for the owner (answers needed before any decision)
+1. Rotate the Kalshi demo key now. The pasted key is in chat history.
+2. Confirm "GitHub only" versus the connector list. Which side wins for Supabase/Vercel/Linear/Notion/Google writes?
+3. Confirm you accept that the sandbox cannot reach sports, odds, or Kalshi hosts. Should the daily refresh run in GitHub Actions instead, where those hosts may be reachable? Its egress is not verified here.
+4. Confirm the sportsbook-use intent and jurisdiction. Betting-line analysis carries legal and responsible-gambling constraints.
+
+### Log
+- 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
+
+---
+
+## Current session claim — `arena/6052904a-zencoryx3` (2026-12-17)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | done | arena/6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
+
+Scope is limited to the credential-bearing daily workflow plus a test that prevents the unsafe route from returning. Current branch fixed by Arena; no alternate branch/worktree used. No Kalshi key is used or copied into files.
+
+### S01 findings and verification
+
+- `daily.yml` previously supplied Kalshi credential secrets to a scheduled job and called `src.paper.trader`; it also referenced absent `scripts/run_backtest.py` and swallowed errors with `|| true`. That made the advertised daily cycle misleading and created an unnecessary credential-bearing order-capable path.
+- Replaced it with read-only scheduled research checks: tests, public-source reachability probe, frozen preregistration verification, gated build/check, and evidence artifact upload. Removed all key references, account access, order execution, write permissions, and direct pushes.
+- Added `tests/test_workflow_safety.py` to prevent reintroducing credential references, order runner invocations, or write permissions, and to assert the probes/gates remain in the scheduled workflow.
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` → 253 passed; `node scripts/check-site.mjs` → 21 pages and credentials scan pass; `python -m pipeline.cli check-site` → 21 pages, 70 local links, 23-entry ledger verified, 7 preregistrations verified, 0 secret hits; `python/site_check.py` → 21 pages. `git diff --check` and JS syntax checks passed.
+- `python -m pipeline.cli build` produced 0 publishable datasets, 0 picks, and 0 projections; these generated timestamped artifacts were reverted after checking, so this work does not alter published data. No external sports/Kalshi fetch or trade was attempted. The key supplied in chat remains an exposure concern; rotate it outside this code change before future use.
+- Manual source review links: GitHub Actions workflow syntax/permissions reference https://docs.github.com/actions/writing-workflows/workflow-syntax-for-github-actions ; official Kalshi demo API documentation https://docs.kalshi.com/ (no authenticated endpoint was contacted).
+## Session `arena-189d969e` — publication integrity correction
+
+| Task | Status | Owner | File scope |
+|---|---|---|---|
+| P01 | done — removed misleading demo-account claims from generated publication and added regression coverage | arena-189d969e | `scripts/build_site.py`, `site/index.html`, `site/executive-summary.html`, `site/performance.html`, `site/content/executive_summary.json`, `tests/test_site_simulated_copy.py`, `COORDINATION.md` |
+
+Scope was intentionally limited to the secondary `site/` publication surfaces, their generator, a copy regression test, and this board. It did not touch trading code, feeds, or workflows. Initial audit: `reports/performance.json` groups source records as SIMULATED, `reports/trades.jsonl` records carry `data_mode: SIMULATED`, and `data/fixtures/props_simulated.jsonl.meta.json` states the input is synthetic, not real sports results. Despite this, the former `site/` summary called the sample “settled demo trades” and claimed a “signed order”; the former performance page said “Kalshi demo API path” and described fixture aggregates as realized PnL. This was a material presentation inconsistency.
+
+- Fix: replaced generated copy with explicit synthetic-fixture accounting labels; removed unsupported demo-account/signed-order assertions and the inconsistent `$10k` / `29.8%` claim. The report's stated $2,965.28 / $18,291.01 = 16.21% is now described only as simulated ROI on synthetic stake. Added `tests/test_site_simulated_copy.py` to prevent recurrence.
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` — **253 passed**; `python -m pipeline.cli check-site` — 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok; `python scripts/build_site.py` — 11 pages built; focused copy regression — 1 passed; `python scripts/check_links.py` — Links OK; `git diff --check` passed.
+- Source/verification boundary: internal repository evidence only (`reports/performance.json`, `reports/trades.jsonl`, `data/fixtures/props_simulated.jsonl.meta.json`). No current sports, odds, Kalshi account, demo fill, or official result was fetched or claimed. No orders were placed. Key rotation remains an open security item; no key material is part of this change.
+- Coordination/rebase note: two `COORDINATION.md` conflicts occurred while rebasing onto updated `main` (first with the `arena-0a40a9d1` status log, then with `arena-6052904a`'s workflow-safety record). Both were resolved as a union; both sessions' records and this task's claim/log were retained. The remote task branch had only this session's earlier claim commit when checked; no other branch work was overwritten.
