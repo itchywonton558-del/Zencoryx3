@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T01:30:01Z",
+ "generated_at": "2026-12-17T04:01:09Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -30,8 +30,10 @@
   }
  },
  "kalshi": {
-  "reachable": null,
-  "note": "see sources.json probe block"
+  "reachable": false,
+  "markets_quoted": null,
+  "jumps_detected": null,
+  "note": "see sources.json probe block + artifacts/kalshi_live.json"
  },
  "paper_headline": {
   "equity": 979.92,
@@ -45,20 +47,23 @@
  },
  "data_files": {
   "events.json": 443008,
-  "flagged.json": 10722,
+  "falsification.json": 15427,
+  "flagged.json": 14493,
   "injuries.json": 965,
+  "kalshi_sports.json": 573688,
   "ledger.json": 14178,
   "markets.json": 236873,
-  "paper.json": 15108,
+  "paper.json": 16607,
   "picks.json": 3435,
   "projections.json": 635,
   "rotations.json": 7223,
-  "slate.json": 15564,
+  "slate.json": 15585,
   "sources.json": 18368,
-  "status.json": 1442,
+  "status.json": 1650,
   "strategies.json": 37959,
   "validation.json": 10822,
-  "verification.json": 10316
+  "verification.json": 10316,
+  "verified_slate.json": 69076
  },
- "build_hash": "e2266053fe3f7451e031e1070d543cfe2400876b962c2069a2274966168044f6"
+ "build_hash": "478cc6c22f918baf0acec6eaa5957053165f2deb7d6717d380467dfa2ecaf208"
 }

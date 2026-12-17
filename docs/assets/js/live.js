@@ -10,14 +10,19 @@
   "use strict";
 
   const WINDOWS = [
-    ["30s", 30 * 1000], ["5m", 5 * 60 * 1000], ["1h", 60 * 60 * 1000],
+    ["30s", 30 * 1000], ["1m", 60 * 1000], ["5m", 5 * 60 * 1000],
+    ["15m", 15 * 60 * 1000], ["1h", 60 * 60 * 1000],
     ["6h", 6 * 60 * 60 * 1000], ["24h", 24 * 60 * 60 * 1000], ["all", Infinity],
   ];
+
+  const LIVE_URL = "data/live/markets.json";
+  const LIVE_POLL_MS = 30 * 1000;
 
   const S = {
     markets: [], current: null, chart: null, history: [], feed: [],
     windowMs: 5 * 60 * 1000, paused: false, mode: "SIMULATED", rng: null,
     x: 0, last: null, book: null, events: [], jumps: 0,
+    liveFailures: 0, lastLiveTs: null, pollTick: 0,
   };
 
   function mulberry32(a) {
@@ -41,7 +46,7 @@
   async function load() {
     let live = null;
     try {
-      const r = await fetch("data/live/markets.json", { cache: "no-store" });
+      const r = await fetch(LIVE_URL, { cache: "no-store" });
       if (r.ok) live = await r.json();
     } catch (e) { /* no live feed deployed: fall through to the simulated one */ }
 
@@ -185,6 +190,17 @@
 
   function tick() {
     if (S.paused || !S.current) return;
+    if (S.mode === "LIVE") {
+      // Real feed: poll the snapshot file, never invent points. The file is
+      // rewritten by the refresh workflow; between polls the chart holds.
+      S.pollTick += 1;
+      if (S.pollTick * 1000 >= LIVE_POLL_MS) {
+        S.pollTick = 0;
+        pollLive();
+      }
+      renderFeedAge();
+      return;
+    }
     const rng = S.rng;
     S.x += gauss(rng) * 0.0075;
     if (rng() < 0.0018) S.x += (rng() < 0.5 ? -1 : 1) * (0.3 + rng() * 0.7);
@@ -318,6 +334,61 @@
       d.appendChild(head); d.appendChild(meta); d.appendChild(cause);
       host.appendChild(d);
     });
+  }
+
+  async function pollLive() {
+    if (!S.current) return;
+    try {
+      const r = await fetch(LIVE_URL, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const live = await r.json();
+      const m = (live.markets || []).find(
+        (x) => x.market_ticker === S.current.market_ticker);
+      if (!m) return;
+      S.liveFailures = 0;
+      const pts = (m.prices || []).map((pp) => ({
+        t: new Date(pp.ts).getTime(), v: pp.yes_price,
+      })).filter((pp) => Number.isFinite(pp.t) && typeof pp.v === "number");
+      if (!pts.length) return;
+      const lastT = S.history.length ? S.history[S.history.length - 1].t : -Infinity;
+      const fresh = pts.filter((pp) => pp.t > lastT);
+      if (!fresh.length) { S.lastLiveTs = pts[pts.length - 1].t; renderFeedAge(); return; }
+      fresh.forEach((pp) => {
+        const prev = S.last;
+        S.history.push(pp);
+        if (S.history.length > 5000) S.history.shift();
+        S.last = pp.v;
+        if (S.chart) {
+          S.chart.push(pp);
+          if (prev !== null && Math.abs(pp.v - prev) >= 0.1) {
+            S.chart.setMarkers(S.chart.markers.concat([{ t: pp.t, delta: pp.v - prev }]));
+            S.chart.draw();
+            S.jumps += 1;
+            addFeed({ t: pp.t, from: prev, to: pp.v, delta: pp.v - prev,
+              cause: "cause unverified — no public source attached" }, true);
+          }
+        }
+      });
+      if (m.book && m.book.levels) S.book = m.book;
+      S.lastLiveTs = fresh[fresh.length - 1].t;
+      renderViewStats();
+      renderBook();
+      renderFeedAge();
+    } catch (e) {
+      S.liveFailures += 1;
+      renderFeedAge();
+    }
+  }
+
+  function renderFeedAge() {
+    const host = Z.q("session-note");
+    if (!host || S.mode !== "LIVE") return;
+    const age = S.lastLiveTs
+      ? Math.max(0, Math.round((Date.now() - S.lastLiveTs) / 1000)) + "s ago"
+      : "no live points yet";
+    host.textContent = "Live demo feed connected · last point " + age +
+      (S.liveFailures ? " · " + S.liveFailures + " failed poll(s) — holding last data" : "") +
+      " · polls " + LIVE_URL + " every 30s";
   }
 
   function buildFeedFromHistory() {

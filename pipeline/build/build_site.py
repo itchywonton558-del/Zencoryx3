@@ -779,6 +779,135 @@ def build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json) -> 
 
 
 # --------------------------------------------------------------------------------------
+# 9b. falsification harness — can the gates fail?
+# --------------------------------------------------------------------------------------
+
+FALSIFY_PATH = os.path.join(ROOT, "data", "falsification.json")
+
+
+def _falsify_control_rows(control: dict[str, Any]) -> list[dict[str, Any]]:
+    summary = control.get("summary") or {}
+    rows = []
+    for sid, row in (summary.get("strategies") or {}).items():
+        rows.append({
+            "strategy_id": sid,
+            "seeds_passed": row.get("seeds_passed_all_gates"),
+            "seeds": row.get("seeds"),
+            "roi_mean": row.get("roi_mean"),
+            "roi_min": row.get("roi_min"),
+            "roi_max": row.get("roi_max"),
+            "n_bets_median": row.get("n_bets_median"),
+            "gate_failures": [{"gate": g, "seeds": n}
+                              for g, n in (row.get("gate_failures") or {}).items()],
+        })
+    rows.sort(key=lambda r: (r["roi_mean"] is None, -(r["roi_mean"] or 0)))
+    return rows
+
+
+def build_falsification() -> dict[str, Any]:
+    """Copy the falsification harness output into the site, with the derived
+    verdicts computed here rather than typed into the page."""
+    raw = None
+    if os.path.exists(FALSIFY_PATH):
+        with open(FALSIFY_PATH, encoding="utf-8") as fh:
+            raw = json.load(fh)
+
+    base = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "surface": "research",
+        "source_tool": "tools/falsify.py",
+        "command": "python3 tools/falsify.py --days 60 --seeds 8",
+    }
+
+    if not raw:
+        out = {**base, "status": "not_run",
+               "note": ("data/falsification.json is missing, so this page shows nothing. "
+                        "Run the harness; it is deliberately not summarised from memory."),
+               "controls": [], "headline": None, "power": None}
+        _write("falsification.json", out)
+        return out
+
+    controls = []
+    for key, block in (raw.get("controls") or {}).items():
+        summary = block.get("summary") or {}
+        controls.append({
+            "key": key,
+            "label": block.get("label"),
+            "expected": block.get("expected"),
+            "accepted_per_seed": summary.get("accepted_per_seed"),
+            "acceptance_rate": summary.get("acceptance_rate"),
+            "false_positive_rate": summary.get("false_positive_rate"),
+            "rows": _falsify_control_rows(block),
+        })
+
+    by_key = {c["key"]: c for c in controls}
+    null_c = by_key.get("null_calibrated") or {}
+    plant_c = by_key.get("planted_model") or {}
+    gen_c = by_key.get("generator_edge") or {}
+    seeds = (raw.get("params") or {}).get("seeds")
+
+    gate_totals: dict[str, int] = {}
+    for c in controls:
+        for row in c["rows"]:
+            for gf in row["gate_failures"]:
+                gate_totals[gf["gate"]] = gate_totals.get(gf["gate"], 0) + gf["seeds"]
+    gate_totals = dict(sorted(gate_totals.items(), key=lambda kv: -kv[1]))
+
+    null_fp = null_c.get("false_positive_rate") or 0.0
+    plant_rate = plant_c.get("acceptance_rate")
+    gen_rate = gen_c.get("acceptance_rate")
+    if plant_rate is None:
+        verdict = "not_run"
+    elif null_fp == 0 and plant_rate < 0.5:
+        verdict = ("fails_closed_underpowered: the gates invented nothing on a calibrated null, "
+                   "but they detect a real planted edge less than half the time")
+    elif null_fp == 0 and plant_rate >= 0.5:
+        verdict = "fails_closed, adequate power"
+    elif null_fp > 0:
+        verdict = "false_positives_observed"
+    else:
+        verdict = "inconclusive"
+
+    out = {
+        **base,
+        "status": "run",
+        "params": raw.get("params"),
+        "controls": controls,
+        "headline": {
+            "verdict": verdict,
+            "null_false_positive_rate": null_fp,
+            "null_accepted_per_seed": null_c.get("accepted_per_seed"),
+            "planted_detection_rate": plant_rate,
+            "planted_accepted_per_seed": plant_c.get("accepted_per_seed"),
+            "generator_acceptance_rate": gen_rate,
+            "generator_accepted_per_seed": gen_c.get("accepted_per_seed"),
+            "seeds": seeds,
+        },
+        "gate_failure_totals": [{"gate": g, "seeds": n} for g, n in gate_totals.items()],
+        "power": raw.get("power"),
+        "note": raw.get("note"),
+        "interpretation": {
+            "generator": ("src/data/fixtures.py hands the model the latent probability "
+                          "(raw_p = p_true + noise) and makes the market blind to the minutes "
+                          "component. A positive ROI in that world is guaranteed by the "
+                          "generator, so the published +$2,965.28 / 6-of-7-gates headline is a "
+                          "plumbing test, not evidence of an edge."),
+            "null": ("Redrawing the outcome from the price makes the price perfectly calibrated "
+                     "and the model uninformative. Expected ROI is then exactly zero for every "
+                     "rule, so any acceptance would be a false positive. Permuting outcomes "
+                     "instead would NOT be a valid null here: it destroys calibration and makes "
+                     "every cheap contract free money."),
+            "planted": ("Redrawing the outcome `delta` away from the price in the model's own "
+                        "direction creates a real edge that a rule following the model can "
+                        "harvest. Rejections here are power failures, not prudence."),
+        },
+    }
+    _write("falsification.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
 # 10. flagged for review
 # --------------------------------------------------------------------------------------
 
@@ -870,6 +999,62 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                    "pages, so the landing page can lag the dashboard.",
          "next_step": "Point the root index.html at docs/index.html or consolidate the trees.",
          "link": "index.html", "blocks_merge": False},
+        {"id": "F-14", "severity": "high", "area": "research",
+         "item": "The published +$2,965.28 and 6-of-7-gates result is manufactured by the "
+                 "fixture generator",
+         "detail": "src/data/fixtures.py sets the model's input to the latent probability "
+                   "(raw_p = p_true + noise) and makes the market blind to the minutes/rotation "
+                   "component. A positive ROI is therefore guaranteed by construction, so the "
+                   "figure measures the generator, not skill. Re-running the same strategy and "
+                   "gate code against a calibrated null and a planted-edge control is on "
+                   "docs/falsification.html.",
+         "next_step": "Read falsification.html before quoting any figure from reports/ or "
+                      "site/. Replace the fixture with verified official data and re-run; do not "
+                      "stake on a number produced by a generator with the edge built in.",
+         "link": "docs/falsification.html", "blocks_merge": False},
+        {"id": "F-15", "severity": "medium", "area": "research",
+         "item": "The research site's executive summary stated a ROI that contradicts its own "
+                 "performance report (29.8% vs 16.21%)",
+         "detail": "reports/performance.md computes 2,965.28 / 18,291.01 = 16.21% on staked "
+                   "contracts; site/content/executive_summary.json said 29.8% (which is "
+                   "2,965.28 / 10,000, i.e. PnL over bankroll, not over amount staked). Both "
+                   "are SIMULATED. The wording is corrected in this session and the arithmetic "
+                   "is stated explicitly.",
+         "next_step": "Quote ROI only with its denominator. The site now prints 'staked' and "
+                      "'bankroll' separately.",
+         "link": "site/performance.html", "blocks_merge": False},
+        {"id": "F-16", "severity": "medium", "area": "gates",
+         "item": "G3 compares model and market log-loss only on the bets the model selected",
+         "detail": "On the selected subset the model is more extreme than the market by "
+                   "construction, so G3 systematically penalises exactly the bets a strategy "
+                   "chose. In the falsification harness a rule with a real planted edge and a "
+                   "positive, significant ROI was still rejected by G3 in every seed. G3 is "
+                   "neither necessary nor sufficient for profitability.",
+         "next_step": "Score calibration over the whole out-of-sample universe, not the "
+                      "selected subset, and keep G2 (ROI confidence interval) as the primary "
+                      "profitability gate. Any change is a new pre-registration.",
+         "link": "docs/falsification.html", "blocks_merge": False},
+        {"id": "F-17", "severity": "medium", "area": "research",
+         "item": "A 2-cent edge needs ~3,858 settled bets to detect at 80% power",
+         "detail": "n = (z_{1-a} + z_power)^2 p(1-p) / delta^2, cross-checked by Monte Carlo on "
+                   "docs/falsification.html. At 2 cents and 50 cents that is about 3.9k settled "
+                   "bets; the brief's 'a few strong picks a day' cadence cannot confirm an edge "
+                   "that small inside a season.",
+         "next_step": "Pre-commit to a sample size per strategy before judging it, or focus on "
+                      "the subset of markets where the modelled edge is large enough (>8c) to be "
+                      "detectable in months.",
+         "link": "docs/falsification.html", "blocks_merge": False},
+        {"id": "F-18", "severity": "low", "area": "site",
+         "item": "Flagged rows linked to docs/docs/... (404) on the live site — fixed",
+         "detail": "flagged.html renders its Link column in the browser from flagged.json, so a bad "
+                   "target is invisible to the static href scan and still renders as a link. The "
+                   "builder wrote repository-root paths ('docs/limitations.html') while the page "
+                   "resolves them relative to docs/. Every flagged row 404'd. The builder now "
+                   "normalises the prefix, check-site validates JSON-rendered links, and "
+                   "tests/test_flagged_links.py pins it.",
+         "next_step": "Watch for the same pattern in any new page that builds links from data; the "
+                      "check-site 'data_links' counter covers flagged.json today.",
+         "link": "falsification.html", "blocks_merge": False},
         {"id": "F-13", "severity": "medium", "area": "ci",
          "item": "Scheduled refresh writes data straight to main",
          "detail": "refresh.yml commits and pushes refreshed docs/data on a cron, bypassing pull "
@@ -880,6 +1065,15 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
          "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
          "blocks_merge": False},
     ]
+    # Links are rendered from docs/*.html, so a "docs/" prefix would resolve to
+    # docs/docs/... (a 404). Normalise here, where the link is written, rather
+    # than in each page that renders it.
+    for item in items:
+        link = item.get("link") or ""
+        if link.startswith("docs/"):
+            item["link"] = link[len("docs/"):]
+        elif link.startswith("site/"):
+            item["link"] = "../" + link
     for s in unvalidated[:12]:
         items.append({
             "id": f"F-URL-{s['id']}", "severity": "medium", "area": "source-url",
@@ -934,6 +1128,7 @@ def build_all() -> dict[str, Any]:
     status = build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json)
     status["counts"]["strategies_preregistered"] = strategies["prereg_count"]
     _write("status.json", status)
+    falsification = build_falsification()
     flagged = build_flagged(sources_reg)
 
     report = {
@@ -950,6 +1145,7 @@ def build_all() -> dict[str, Any]:
             "lab_rows": len(lab["ranked"]),
             "rotations_rows": len(rotations["rows"]),
             "validation_sections": len(validation),
+            "falsification_verdict": (falsification.get("headline") or {}).get("verdict"),
         },
     }
     json.dump(report, open(os.path.join(ART_DIR, "build_report.json"), "w", encoding="utf-8"),

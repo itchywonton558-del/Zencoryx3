@@ -84,7 +84,9 @@ class KalshiClient:
         return self.get(f"/markets/{ticker}")
 
     def order_book(self, ticker: str) -> Any:
-        return self.get(f"/orderbooks/{ticker}")
+        # Real v2 route is /markets/{ticker}/orderbook. The emulator exposes the
+        # same payload at /orderbooks/{ticker} as a legacy alias.
+        return self.get(f"/markets/{ticker}/orderbook")
 
     def events(self, status: str = "open", limit: int = 100, **extra) -> Any:
         p = {"status": status, "limit": limit}
@@ -107,23 +109,62 @@ class KalshiClient:
     def trades(self, **params) -> Any:
         return self.get("/portfolio/trades", **params)
 
+    def _check_demo(self) -> None:
+        """Refuse to place or cancel orders on anything that is not a demo host.
+
+        The demo and production hosts differ only by subdomain; a typo must not
+        turn a research order into a real-money order.
+        """
+        host = urlparse(self.base_url).netloc.lower()
+        local = host in ("127.0.0.1", "localhost", "::1") or host.startswith("127.")
+        if "demo" not in host and not local:
+            raise KalshiAPIError(400, {
+                "error": f"refusing to trade: {host} is not a demo endpoint",
+                "code": "not_a_demo_host"})
+
     def place_order(self, ticker: str, action: str, side: str, price: int,
                     count: int, order_type: str = "limit",
                     client_order_id: str | None = None) -> Any:
-        """POST /orders. price is integer cents (1..99). action=buy|sell, side=yes|no."""
+        """Place an order on the real v2 unified order book.
+
+        ``price`` is the price of the requested leg in integer cents (1..99);
+        ``action`` is ``buy``/``sell`` and ``side`` is ``yes``/``no``. The wire
+        payload is the current v2 schema (``POST /portfolio/events/orders``):
+        ``side`` is ``bid``/``ask``, ``price`` is always the YES-leg price in
+        dollars as a 4-decimal string, and ``count`` is a 2-decimal string.
+
+        The deprecated ``POST /orders`` (and the legacy ``/portfolio/orders``
+        cents payload) is not used; see src/kalshi_client.py for the same
+        mapping and the reference that documents the 410.
+        """
+        self._check_demo()
+        action_l, side_l = action.lower(), side.lower()
+        if side_l not in ("yes", "no"):
+            raise KalshiAPIError(400, {"error": f"side must be 'yes' or 'no', got {side!r}"})
+        if action_l not in ("buy", "sell"):
+            raise KalshiAPIError(400, {"error": f"action must be 'buy' or 'sell', got {action!r}"})
+        if not 1 <= int(price) <= 99:
+            raise KalshiAPIError(400, {"error": f"price must be 1..99 cents, got {price!r}"})
+        if int(count) <= 0:
+            raise KalshiAPIError(400, {"error": "count must be positive"})
+        yes_leg_cents = int(price) if side_l == "yes" else 100 - int(price)
+        is_bid = (action_l == "buy" and side_l == "yes") or \
+                 (action_l == "sell" and side_l == "no")
+        tif = "immediate_or_cancel" if order_type == "market" else "good_till_canceled"
         body = {
             "ticker": ticker,
-            "action": action,
-            "side": side,
-            "type": order_type,
-            "price": int(price),
-            "count": int(count),
+            "side": "bid" if is_bid else "ask",
+            "count": f"{float(count):.2f}",
+            "price": f"{yes_leg_cents / 100:.4f}",
+            "time_in_force": tif,
+            "self_trade_prevention_type": "taker_at_cross",
             "client_order_id": client_order_id or f"c{int(time.time()*1000)}",
         }
-        return self.request("POST", "/orders", json_body=body)
+        return self.request("POST", "/portfolio/events/orders", json_body=body)
 
     def cancel_order(self, order_id: str) -> Any:
-        return self.request("DELETE", f"/orders/{order_id}")
+        self._check_demo()
+        return self.request("DELETE", f"/portfolio/events/orders/{order_id}")
 
     def settlements(self, **params) -> Any:
         return self.get("/settlements", **params)

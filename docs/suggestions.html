@@ -89,6 +89,24 @@
           <td>When a pick appears you need the receipts fast: recent minutes, role, opponent, and any status change.</td>
           <td>medium — needs verified game logs</td>
           <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-ok"><td class="mono">S15a</td>
+          <td>Publish a <strong>falsification audit</strong>: run the unchanged gates against a calibrated null and a planted edge</td>
+          <td>A pass only means something if the same code can say no. The null measures false positives; the planted edge measures power. <a href="falsification.html">Live here.</a></td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S15b</td>
+          <td>Print the <strong>settled-bets needed</strong> next to every strategy's claimed edge</td>
+          <td>It converts "is this real?" into arithmetic: 2¢ at 50¢ needs ~3,858 settled bets for 80% power. A strategy judged at 200 bets is a coin flip dressed as a conclusion.</td>
+          <td>done — table on <a href="falsification.html">Falsification</a></td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-warn"><td class="mono">S15c</td>
+          <td>Score G3 calibration on the <strong>whole out-of-sample universe</strong>, not only the selected bets</td>
+          <td>Today G3 compares model and market log-loss only where the model chose to bet, which is exactly where it is most extreme. It rejected a rule with +9% ROI over 3,263 bets in 8 of 8 seeds (F-16).</td>
+          <td>medium — changes a gate; needs a new pre-registration</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S15d</td>
+          <td>Pre-commit a <strong>sample size</strong> per strategy before the first bet, and refuse to grade before it is reached</td>
+          <td>Stopping when a result looks good is how false discoveries are manufactured. The sample size is knowable in advance from the edge being claimed.</td>
+          <td>small — add `required_n` to each pre-registration file</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
         <tr class="row-warn"><td class="mono">S15</td>
           <td>Publish a weekly calibration report (predicted vs realised, by league and market type)</td>
           <td>Calibration drifts silently. A weekly table makes drift visible before it costs money.</td>

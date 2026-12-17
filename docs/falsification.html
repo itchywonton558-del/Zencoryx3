@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falsification audit · Zencoryx3</title>
+<meta name="description" content="Do the validation gates have power, or do they only look good on a simulator with the edge built in? Three controls, measured.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Robustness audit</p>
+    <h1>Can the gates fail?</h1>
+    <p class="lede">
+      A gate stack that has never been asked to reject anything is decoration. This page runs the
+      <em>unmodified</em> strategy and gate code against four worlds where the right answer is
+      known in advance — one where profit is guaranteed by the generator, one where the price is
+      perfectly calibrated, and two where a real edge is planted. What comes back is the honest
+      answer to "is the headline number evidence of skill?"
+    </p>
+  </section>
+
+  <div id="fal-banner"></div>
+
+  <div class="grid cols-4" id="fal-stats" style="margin-bottom:16px"></div>
+
+  <h2>1 · Why the published result cannot be evidence</h2>
+  <p class="prose" id="why"></p>
+
+  <h2>2 · The four controls</h2>
+  <p class="prose">
+    Each control takes the same generated rows and re-draws one thing. The strategies, the
+    backtest folds and the nine gates are untouched; only the world changes.
+  </p>
+  <div id="control-table"></div>
+
+  <h2>3 · Per-strategy results</h2>
+  <p class="prose">
+    "Seeds passed" is out of the number of independent re-draws. In the two planted worlds a pass
+    is a true detection; in the calibrated null a pass would be a false positive.
+  </p>
+  <div id="per-control"></div>
+
+  <h2>4 · Which gate does the blocking</h2>
+  <p class="prose">
+    Failure counts are summed over every control and seed, so a gate that fires constantly is
+    visible even when it is right. A gate that fires on <em>everything</em> is not conservative,
+    it is simply the only one with teeth — and it may be firing for the wrong reason.
+  </p>
+  <div id="gate-table"></div>
+
+  <h2>5 · How many settled bets before luck is ruled out</h2>
+  <p class="prose" id="power-text"></p>
+  <div id="power-table"></div>
+  <p class="small muted" id="power-check"></p>
+
+  <h2>6 · What this changes</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>What it does not change</h3>
+      <p class="card-sub">
+        The machinery is real: strategies run walk-forward, the ledger hashes before the bet, the
+        paper account fills at quoted size, and the calibrated null produced no acceptance. Those
+        are properties of the code, and the audit confirms them.
+      </p>
+    </div>
+    <div class="card">
+      <h3>What it does change</h3>
+      <p class="card-sub">
+        No number produced by the fixture generator may be quoted as evidence of an edge — not the
+        P&amp;L, not the ROI, not the "6 of 7 strategies pass". On a world where the model is right
+        and the price is wrong, the gates also reject honest winners, so a rejection is not proof
+        of failure either. Both errors are logged on
+        <a href="flagged.html">Flagged for review</a>.
+      </p>
+    </div>
+  </div>
+
+  <h2>7 · Reproduce it</h2>
+  <pre class="prose"><code>python3 tools/falsify.py --days 60 --seeds 8     # writes data/falsification.json
+python3 -m pytest tests/test_falsification.py -q  # the same claims, asserted
+python3 -m pipeline.cli build                     # copies it into docs/data/</code></pre>
+  <p class="small muted" id="run-meta"></p>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const f = await Z.data("falsification.json");
+
+    Z.banner(Z.q("fal-banner"), {
+      tone: "sim",
+      title: "SIMULATED — four synthetic controls, no sports data, no track record",
+      text: "Nothing on this page is a market observation. It is an audit of the strategy and gate " +
+            "code using worlds whose right answer is known by construction.",
+    });
+
+    if (f.status !== "run") {
+      Z.banner(Z.q("fal-banner"), {
+        tone: "warn",
+        title: "The harness has not been run in this build",
+        text: f.note || "data/falsification.json is missing.",
+      });
+      Z.q("why").textContent = "No results to show. The page deliberately does not summarise a run that did not happen.";
+      return;
+    }
+
+    const h = f.headline || {};
+    const pct = (v) => Z.fmt.pct(v, 1);
+    Z.stats(Z.q("fal-stats"), [
+      { label: "Accepted on the generator world", value: pct(h.generator_acceptance_rate),
+        sub: "of strategies, per seed", tone: "bad" },
+      { label: "False positives on the calibrated null", value: pct(h.null_false_positive_rate),
+        sub: "expected ROI was exactly zero", tone: (h.null_false_positive_rate ? "bad" : "ok") },
+      { label: "Detection of a real planted edge", value: pct(h.planted_detection_rate),
+        sub: "should be high; it is the point of a gate", tone: "warn" },
+      { label: "Seeds per control", value: h.seeds ?? "—",
+        sub: "independent re-draws", tone: "neutral" },
+    ]);
+
+    const gen = (f.controls || []).find((c) => c.key === "generator_edge") || {};
+    const nul = (f.controls || []).find((c) => c.key === "null_calibrated") || {};
+    const pl = (f.controls || []).find((c) => c.key === "planted_model") || {};
+    Z.q("why").textContent =
+      "src/data/fixtures.py sets the model's input to the latent probability (raw_p = p_true + noise) " +
+      "and makes the market blind to the minutes/rotation component. On the generated world the gates " +
+      "accepted " + pct(gen.acceptance_rate) + " of strategies — but that world cannot reject anyone, " +
+      "because the edge is built into the generator. The same code on a calibrated null accepted " +
+      pct(nul.acceptance_rate) + " (expected: 0). On a world with a real edge planted in the model's " +
+      "own direction it accepted " + pct(pl.acceptance_rate) + ". So the headline \"" +
+      "profit\" measures the generator, and a rejection is not evidence of failure either.";
+
+    Z.table(Z.q("control-table"), {
+      rows: f.controls,
+      rowClass: (r) => r.key === "null_calibrated" ? "row-ok" : (r.key === "generator_edge" ? "row-warn" : ""),
+      columns: [
+        { key: "key", label: "Control", mono: true },
+        { key: "label", label: "What is re-drawn" },
+        { key: "expected", label: "Right answer in advance" },
+        { key: "accepted_per_seed", label: "Accepted per seed", num: true,
+          render: (r) => (r.accepted_per_seed || []).join(", ") },
+        { key: "acceptance_rate", label: "Acceptance rate", num: true, render: (r) => pct(r.acceptance_rate) },
+      ],
+    });
+
+    const per = Z.q("per-control");
+    per.textContent = "";
+    (f.controls || []).forEach((c) => {
+      // Z.table() clears its container, so each control gets its own holder;
+      // without this every table overwrites the one before it.
+      const section = Z.el("section", { style: "margin-top:18px" });
+      const holder = Z.el("div");
+      section.appendChild(Z.el("h3", { text: c.key + " — " + (c.label || "") }));
+      section.appendChild(holder);
+      per.appendChild(section);
+      Z.table(holder, {
+        rows: c.rows,
+        rowClass: (r) => (r.seeds_passed ? "row-ok" : "row-warn"),
+        empty: "no strategies reported",
+        columns: [
+          { key: "strategy_id", label: "Strategy", mono: true },
+          { key: "seeds_passed", label: "Seeds passed", num: true,
+            render: (r) => r.seeds_passed + " / " + r.seeds },
+          { key: "roi_mean", label: "Mean ROI", num: true, render: (r) => Z.fmt.signed(r.roi_mean, 3) },
+          { key: "roi_range", label: "ROI range across seeds", num: true,
+            render: (r) => (r.roi_min === null || r.roi_max === null) ? "—"
+              : Z.fmt.signed(r.roi_min, 3) + " … " + Z.fmt.signed(r.roi_max, 3) },
+          { key: "n_bets_median", label: "Settled bets (median)", num: true, render: (r) => Z.fmt.int(r.n_bets_median) },
+          { key: "gate_failures", label: "Gates that blocked",
+            render: (r) => (r.gate_failures.length
+              ? r.gate_failures.map((g) => g.gate.replace(/_/g, " ") + " ×" + g.seeds).join(" · ")
+              : "none") },
+        ],
+      });
+    });
+
+    Z.table(Z.q("gate-table"), {
+      rows: f.gate_failure_totals,
+      empty: "no gate failures recorded",
+      columns: [
+        { key: "gate", label: "Gate", mono: true },
+        { key: "seeds", label: "Strategy-seed rejections", num: true },
+        { key: "share", label: "Share of all rejections", num: true,
+          render: (r) => {
+            const total = (f.gate_failure_totals || []).reduce((a, x) => a + x.seeds, 0) || 1;
+            return pct(r.seeds / total);
+          } },
+      ],
+    });
+
+    const p = f.power || {};
+    Z.q("power-text").textContent =
+      "An edge is only knowable at a sample size. For a contract bought at price q whose true win " +
+      "probability is p = q + delta, per-bet ROI has mean delta/q and variance p(1-p)/q², so the " +
+      "sample needed for a one-sided test at alpha with power 1-beta is n = (z + z)² p(1-p) / delta². " +
+      "The table is that formula; the check underneath is a simulation, so the arithmetic is not taken " +
+      "on trust. " + (p.read_this || "");
+
+    const rows = (p.table || []).map((r) => ({ ...r }));
+    const deltas = [...new Set(rows.map((r) => r.delta))];
+    const prices = [...new Set(rows.map((r) => r.price))];
+    const grid = deltas.map((d) => {
+      const row = { delta: d };
+      prices.forEach((q) => {
+        const cell = rows.find((r) => r.delta === d && r.price === q);
+        row["p" + q] = cell ? cell.required_n : null;
+      });
+      return row;
+    });
+    Z.table(Z.q("power-table"), {
+      rows: grid,
+      columns: [
+        { key: "delta", label: "Edge per contract", num: true, render: (r) => (r.delta * 100).toFixed(0) + "¢" },
+        ...prices.map((q) => ({
+          key: "p" + q, label: "At " + (q * 100).toFixed(0) + "¢ — settled bets needed", num: true,
+          render: (r) => (r["p" + q] === null ? "—" : Number(r["p" + q]).toLocaleString()),
+        })),
+      ],
+    });
+
+    const chk = p.monte_carlo_check || {};
+    Z.q("power-check").textContent =
+      "Monte Carlo check: " + Number(chk.n || 0).toLocaleString() + " bets at a " +
+      ((chk.delta || 0) * 100).toFixed(0) + "¢ edge and a " + ((chk.price || 0) * 100).toFixed(0) +
+      "¢ price detected the edge in " + pct(chk.monte_carlo_power) + " of " +
+      (chk.trials || 0).toLocaleString() + " simulated experiments (target " + pct(chk.target_power) + ").";
+
+    Z.q("run-meta").textContent =
+      "Harness: " + (f.source_tool || "—") + " · rows " + ((f.params || {}).rows || "—") +
+      " · seeds " + ((f.params || {}).seeds || "—") + " · delta " +
+      ((f.params || {}).delta ?? "—") + " · generated " + Z.fmt.ts(f.generated_at);
+  } catch (err) {
+    Z.fail(err);
+  }
+})();
+</script>
+</body>
+</html>

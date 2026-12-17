@@ -70,7 +70,8 @@ class KalshiClient:
     def __init__(self, env: str = "demo", *, signer: Signer | None = None,
                  base_url: str | None = None, timeout: float = 15.0,
                  key_id_value: str | None = None,
-                 allow_demo_mutations: bool = False):
+                 allow_demo_mutations: bool = False,
+                 min_interval: float = 0.1):
         self.env = env
         self.base_url = (base_url or BASES.get(env, BASES["demo"])).rstrip("/")
         self.timeout = timeout
@@ -79,6 +80,10 @@ class KalshiClient:
         # Mutations are disabled by default and require two explicit opt-ins. There is no
         # live-account path: both checks must pass and the environment must be `demo`.
         self.allow_demo_mutations = bool(allow_demo_mutations)
+        # Pacing between calls (seconds). The official starter sleeps 100 ms
+        # between API calls; pass min_interval=0 to disable (tests).
+        self.min_interval = min_interval
+        self._last_call_ts: float | None = None
 
     def _mutations_enabled(self) -> bool:
         parsed = urllib.parse.urlsplit(self.base_url)
@@ -105,9 +110,18 @@ class KalshiClient:
         query = ("?" + urllib.parse.urlencode(params)) if params else ""
         return self.base_url + full + query, full
 
+    def _pace(self) -> None:
+        """Sleep so consecutive calls are at least min_interval apart."""
+        if self.min_interval and self._last_call_ts is not None:
+            wait = self.min_interval - (time.monotonic() - self._last_call_ts)
+            if wait > 0:
+                time.sleep(wait)
+        self._last_call_ts = time.monotonic()
+
     def request(self, method: str, path: str, *, params: dict[str, Any] | None = None,
                 body: dict[str, Any] | None = None, signed: bool = False,
                 extra_headers: dict[str, str] | None = None) -> Response:
+        self._pace()
         url, signed_path = self._url(path, params)
         method = method.upper()
         if method not in {"GET", "HEAD", "OPTIONS"} and not self._mutations_enabled():
@@ -191,6 +205,23 @@ class KalshiClient:
 
     def orders(self, status: str | None = None) -> Response:
         return self.request("GET", "/portfolio/orders", params={"status": status}, signed=True)
+
+    def get_order(self, order_id: str) -> Response:
+        return self.request("GET", f"/portfolio/orders/{order_id}", signed=True)
+
+    def find_order_by_client_id(self, client_order_id: str,
+                                status: str | None = None
+                                ) -> dict[str, Any] | None:
+        """GET-only lookup used to reconcile an order whose POST outcome is
+        unknown. Returns the order dict or None. Safe to retry."""
+        r = self.orders(status=status)
+        if not r.ok or not r.data:
+            return None
+        orders = r.data.get("orders", r.data.get("portfolio_orders", []))
+        for o in orders if isinstance(orders, list) else []:
+            if isinstance(o, dict) and o.get("client_order_id") == client_order_id:
+                return o
+        return None
 
     def fills(self, limit: int = 100) -> Response:
         return self.request("GET", "/portfolio/fills", params={"limit": limit}, signed=True)
