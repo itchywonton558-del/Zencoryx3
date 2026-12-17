@@ -1,13 +1,13 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-17T11:56:21Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-17T15:51:59Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
 | Item | Value | Source |
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
-| Auth (signed balance) | False | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
+| Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
 | Balance | — (—¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
 | Portfolio value | —¢ | same |
 
@@ -24,8 +24,10 @@ Generated: 2026-12-17T11:56:21Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 7 | 2026-12-17T04:35:25Z | KXNBAPTS | `KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5` | -12.0¢/25.7min | yes | 52.0¢ | 01a28248-96c8-77cd-bf95-26bb7b63227c | settled | no | -0.54 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5) |
 | 8 | 2026-12-17T04:38:14Z | KXNBAPTS | `KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5` | -12.0¢/2.83min | yes | 89.0¢ | 01a2824b-2af0-702b-a563-9ea7b878cc08 | settled | yes | 0.1 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5) |
 | 9 | 2026-12-17T04:41:03Z | KXITFWMATCH | `KXITFWMATCH-26DEC16LINAPI-LIN` | -13.0¢/2.82min | yes | 48.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16LINAPI-LIN) |
+| 10 | 2026-12-17T15:44:00Z | KXINDSLTOTAL | `KXINDSLTOTAL-26DEC17BFCEB-8` | -12.0¢/2.65min | yes | 9.0¢ | 01a284ac-b5e8-79cd-8ce2-9661ea2833be | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINDSLTOTAL-26DEC17BFCEB-8) |
+| 11 | 2026-12-17T15:44:01Z | KXINDSLTOTAL | `KXINDSLTOTAL-26DEC17BFCEB-7` | -15.0¢/2.65min | yes | 46.0¢ | 01a284ac-b5e8-72d1-8c20-c5188a4ff782 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINDSLTOTAL-26DEC17BFCEB-7) |
 
-Settled: 2 · won: 1 · net PnL: **$-0.44** · fees: $0.03 · open: 0 · rejected: 7
+Settled: 2 · won: 1 · net PnL: **$-0.44** · fees: $0.06 · open: 2 · rejected: 7
 
 ### By topic
 
@@ -35,7 +37,7 @@ Settled: 2 · won: 1 · net PnL: **$-0.44** · fees: $0.03 · open: 0 · rejecte
 
 ## Tamper-evident ledger
 
-- entries: 20 · head `d617bcd4ada5b783465503991d81105ffd67bd3d34ba9a31dd483c03b28e5f25` · recomputed locally: **VERIFIED**
+- entries: 24 · head `07edf724b5d5e02ac7d3c57cebe7fca9846a8998384495062bbb8f32f64dd99b` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
