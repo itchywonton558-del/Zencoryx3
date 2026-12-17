@@ -78,6 +78,27 @@ def build_sources() -> dict[str, Any]:
             s["http_status"] = p.get("http_status")
             s["sha256"] = p.get("sha256")
             s["url_validated"] = bool(p.get("reachable") and p.get("http_status") == 200)
+    # Collector evidence upgrades candidates to validated when a real fetch succeeded.
+    # NBA CDN schedule (two-source verified results feed)
+    nba = _load_artifact("nba_results.json")
+    if nba and nba.get("schedule_http_status") == 200 and nba.get("schedule_sha256"):
+        for s in reg["sources"]:
+            if s["id"] in ("nba_schedule", "nba_player_gamelogs"):
+                s["retrieved_at"] = nba.get("schedule_retrieved_at") or nba.get("generated_at")
+                s["http_status"] = nba.get("schedule_http_status")
+                s["sha256"] = nba.get("schedule_sha256")
+                s["url_validated"] = True
+                s["collector"] = "pipeline/collectors/nba_cdn.py"
+    # Kalshi demo live markets (public snapshot)
+    kl = _load_artifact("kalshi_live.json")
+    if kl and kl.get("fetch", {}).get("ok") and kl.get("fetch", {}).get("http_status") == 200:
+        for s in reg["sources"]:
+            if s["id"] in ("kalshi_demo_markets", "kalshi_demo_status"):
+                s["retrieved_at"] = kl.get("fetch", {}).get("retrieved_at") or kl.get("generated_at")
+                s["http_status"] = kl.get("fetch", {}).get("http_status")
+                s["sha256"] = kl.get("fetch", {}).get("sha256")
+                s["url_validated"] = True
+                s["collector"] = "pipeline/collectors/kalshi_live.py"
     reg["validated"] = sum(1 for s in reg["sources"] if s["url_validated"])
     _write("sources.json", reg)
     return reg
@@ -104,10 +125,62 @@ RESULT_FEED_COLUMNS = ["date", "league", "away_team", "home_team", "away_final",
 
 def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
     srcs = load_sources(sources_reg["sources"])
+    # NBA results feed from collector (two-source verified). Only rows that passed
+    # schedule+boxscore agreement and period-sum checks are in the artifact.
+    nba = _load_artifact("nba_results.json") or {}
+    nba_rows = nba.get("rows", []) if isinstance(nba, dict) else []
+    # Map to the slate result_feed contract: date, league, away/home, finals, quarters, ot, source
+    feed_rows = []
+    for r in nba_rows:
+        ap = str(r.get("away_periods", "")).split("-") if r.get("away_periods") else []
+        hp = str(r.get("home_periods", "")).split("-") if r.get("home_periods") else []
+        def _q(parts, i):
+            try:
+                return int(parts[i]) if len(parts) > i else None
+            except (ValueError, IndexError):
+                return None
+        feed_rows.append({
+            "date": r.get("date_et"),
+            "league": "NBA",
+            "away_team": r.get("away_team"),
+            "home_team": r.get("home_team"),
+            "away_final": r.get("away_score"),
+            "home_final": r.get("home_score"),
+            "q1": _q(ap, 0), "q2": _q(ap, 1), "q3": _q(ap, 2), "q4": _q(ap, 3),
+            "ot": r.get("ot_periods"),
+            "verified_source": r.get("boxscore_source") or r.get("schedule_source"),
+            "schedule_sha256": r.get("schedule_sha256"),
+            "boxscore_sha256": r.get("boxscore_sha256"),
+            "retrieved_at": r.get("retrieved_at"),
+            "verification": r.get("verification", "two-source verified"),
+        })
+    feed_rows.sort(key=lambda x: (x.get("date") or "", x.get("away_team") or ""), reverse=True)
+    has_feed = len(feed_rows) > 0
     rows = []
     for dataset, purpose, sid in DATASETS:
         src = srcs.get(sid)
         g = freshness_gate(dataset, src)
+        # game_results is publishable when the NBA feed has verified rows and the
+        # schedule source is live (collector evidence). Other datasets stay gated
+        # until their own collectors land — never infer them from the results feed.
+        if dataset == "game_results" and has_feed and src is not None and src.is_live:
+            cell = Cell(value=len(feed_rows), status=VERIFIED, source_id=sid,
+                        reason="two-source verified NBA finals from collector")
+            prov = provenance_gate({dataset: cell}, srcs)
+            rows.append({
+                "dataset": dataset,
+                "purpose": purpose,
+                "window_hours": FRESHNESS_HOURS.get(dataset),
+                "source_id": sid,
+                "source_url": src.url if src else None,
+                "freshness_gate": g.to_dict(),
+                "provenance_gate": prov.to_dict(),
+                "publishable": g.passed and prov.passed,
+                "value": len(feed_rows),
+                "status": VERIFIED if (g.passed and prov.passed) else UNVERIFIED,
+                "reason": "" if (g.passed and prov.passed) else "; ".join(g.reasons + prov.reasons),
+            })
+            continue
         cell = Cell(value=None, status=UNVERIFIED, source_id=sid,
                     reason="; ".join(g.reasons) or "no payload parsed")
         prov = provenance_gate({dataset: cell}, srcs)
@@ -133,15 +206,22 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
         "publishability": pub,
         "result_feed": {
             "columns": RESULT_FEED_COLUMNS,
-            "rows": [],
+            "rows": feed_rows,
             "row_contract": ("one row per game: date, teams, final score, quarter scores; "
                              "a row is written only after the final score is VERIFIED"),
-            "rows_verified": 0,
-            "status": UNVERIFIED,
-            "reason": "no official final-score payload was fetched in this environment",
+            "rows_verified": len(feed_rows),
+            "status": VERIFIED if has_feed else UNVERIFIED,
+            "reason": (f"{len(feed_rows)} two-source verified NBA finals "
+                       f"(schedule {nba.get('schedule_sha256', '')[:12]}…)" if has_feed
+                       else "no official final-score payload was fetched in this environment"),
+            "collector": "pipeline/collectors/nba_cdn.py" if has_feed else None,
         },
         "hca": home_court_advantage(0, 0, 0, 0),
-        "note": ("Every gate above fails for the same reason: no official payload was fetched. "
+        "note": (f"{len(feed_rows)} verified result rows from the NBA CDN collector; "
+                 "all other gates still fail until their own collectors land. "
+                 "The gate engine is exercised, the values stay blank where unverified."
+                 if has_feed else
+                 "Every gate above fails for the same reason: no official payload was fetched. "
                  "The gate engine is exercised, the values stay blank."),
     }
     _write("slate.json", out)
@@ -624,6 +704,8 @@ def build_paper() -> dict[str, Any]:
         if e.get("prices"):
             marks[e["market_ticker"]] = e["prices"][-1]["yes_price"]
     rep = acct.report(marks)
+    # Live paper account (simulated fills on live demo quotes), if present
+    live = _load_artifact("paper_live.json")
     out = {
         "generated_at": _now(),
         "data_class": "SIMULATED",
@@ -636,6 +718,10 @@ def build_paper() -> dict[str, Any]:
                           "partial", "seal_hash"],
         "note": ("Paper account, simulated fills, simulated resolutions. No demo order was sent: "
                  "the demo API host is unreachable from the build environment."),
+        "live": live,
+        "live_note": ("Live-quote paper account (simulated fills at displayed ask on real demo "
+                      "quotes). See paper_live.json for equity, by-topic P&L and trades."
+                      if live else "No live-quote paper run yet: run `collect-kalshi` then `paper-live` on a host with egress."),
     }
     _write("paper.json", out)
     return out
@@ -670,7 +756,12 @@ def build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json) -> 
             "bet": {"publishable": False,
                     "reason": "no verified inputs, no measured rho, no priced edge"},
         },
-        "kalshi": {"reachable": None, "note": "see sources.json probe block"},
+        "kalshi": (lambda kl: {
+            "reachable": bool(kl and kl.get("fetch", {}).get("ok")),
+            "markets_quoted": kl.get("markets_quoted") if kl else None,
+            "jumps_detected": kl.get("jumps_detected") if kl else None,
+            "note": "see sources.json probe block + artifacts/kalshi_live.json",
+        })(_load_artifact("kalshi_live.json")),
         "paper_headline": {
             "equity": paper_json["report"]["equity"],
             "roi": paper_json["report"]["roi"],

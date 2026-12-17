@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T03:30:12Z",
+ "generated_at": "2026-12-17T03:35:40Z",
  "data_class": "SIMULATED",
  "environment": "paper",
  "kalshi_env": "demo",
@@ -160,6 +160,20 @@
     "win_rate": 0.5
    }
   ],
+  "by_settlement_data_class": [
+   {
+    "settlement_data_class": "None",
+    "trades": 17,
+    "graded": 8,
+    "wins": 4,
+    "staked": 241.3,
+    "returned": 95.0,
+    "fees": 6.93,
+    "pnl": -16.15,
+    "roi": -0.6063,
+    "win_rate": 0.5
+   }
+  ],
   "by_market_type": [
    {
     "market_type": "parlay",
@@ -266,6 +280,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.9172910696836284,
    "seal_hash": "f69cb6e614a8db3ad985771beb23df8b0ac2603a62eb0c9b7245cb035a500b90",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 21.5,
    "pnl": -21.72
@@ -290,6 +306,8 @@
    "settled_at": null,
    "model_prob": 0.476962961188708,
    "seal_hash": "64e5d4be36b7f61e3c0f797fd36556d5e05477656aeff037aa7cdb6eb3476619",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 10.0,
    "pnl": 0.0
@@ -314,6 +332,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.7121895155841726,
    "seal_hash": "1edc2ea828defcf44d485424fdcd36446e24c19c8d155dac6d74672bb5eba1b9",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 28.4,
    "pnl": 11.02
@@ -338,6 +358,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.31025150278081604,
    "seal_hash": "c16bf11926ef270f2120a37b84413f6f295d93f55af462e76c9c4a297c99fcf4",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 12.4,
    "pnl": -13.0
@@ -362,6 +384,8 @@
    "settled_at": null,
    "model_prob": 0.6431992556603495,
    "seal_hash": "6730cca71364673a1402e688bebf50040b98568c2bb2c6c1121b00344a08e747",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 23.6,
    "pnl": 0.0
@@ -386,6 +410,8 @@
    "settled_at": null,
    "model_prob": 0.6272383973362227,
    "seal_hash": "ca6e7a81c213d886c69a0a3cd4d7780c97586001bd4bf26ecdfef14fea4cb662",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 23.6,
    "pnl": 0.0
@@ -410,6 +436,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.42933754568734983,
    "seal_hash": "5b01b911755710f76e424e826c205ed57bc501e36d6d57ed3952e2a6424d41d7",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 7.2,
    "pnl": 12.47
@@ -434,6 +462,8 @@
    "settled_at": null,
    "model_prob": 0.4202514236776228,
    "seal_hash": "060fabdb761c65a08bf3e29e03ff41ef4187ee9330213499a1f1d3416faa4700",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 10.75,
    "pnl": 0.0
@@ -458,6 +488,8 @@
    "settled_at": null,
    "model_prob": 0.42282279784319476,
    "seal_hash": "61b219461435e69540503096bed46e25b2bebfed8b8748ea3d7bb2074bb69c84",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 17.2,
    "pnl": 0.0
@@ -482,6 +514,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.23247067309458758,
    "seal_hash": "f407ad1dc7f5c46096a4ce042c79241d61c03614c8185e50535af81729bd0840",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 6.25,
    "pnl": -6.58
@@ -506,6 +540,8 @@
    "settled_at": null,
    "model_prob": 0.5226152821362294,
    "seal_hash": "b88a2e70b6cb208b474b441be1518e19f766fa1f7eaf84280c9aa196e8a10a48",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 10.8,
    "pnl": 0.0
@@ -530,6 +566,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.5890569595081799,
    "seal_hash": "10ddda8f29dbaeff808c1f98198793945e2e570757ce0e3a12dde85219a10224",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 11.4,
    "pnl": -11.75
@@ -554,6 +592,8 @@
    "settled_at": null,
    "model_prob": 0.6736516311288706,
    "seal_hash": "bbebaad9893036aa5c649b557d3b40cf9f98e3fb574c462d05a2f90d2d8a5186",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 6.8,
    "pnl": 0.0
@@ -578,6 +618,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.6823535109495938,
    "seal_hash": "d6d92f3649b4a9ead1ac0a37876474d1bd49ed23752e844025c3b174d5271609",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 15.0,
    "pnl": 9.58
@@ -602,6 +644,8 @@
    "settled_at": "2026-12-17T00:15:57Z",
    "model_prob": 0.5966994728258779,
    "seal_hash": "aff2ccc0d829e0817642cabcf066650a2c99469e48da5bef92366e3e70d65a68",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 6.0,
    "pnl": 3.83
@@ -626,6 +670,8 @@
    "settled_at": null,
    "model_prob": 0.7847656446074531,
    "seal_hash": "5573b4dad3371cf2da454151d1c9584b5ad1fbd6108dbbf7fc70c35cf0bbc11b",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 15.2,
    "pnl": 0.0
@@ -650,6 +696,8 @@
    "settled_at": null,
    "model_prob": 0.8328019938549491,
    "seal_hash": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
+   "settlement_data_class": null,
+   "settlement_evidence": null,
    "notes": "",
    "cost": 15.2,
    "pnl": 0.0
@@ -672,5 +720,7 @@
   "partial",
   "seal_hash"
  ],
- "note": "Paper account, simulated fills, simulated resolutions. No demo order was sent: the demo API host is unreachable from the build environment."
+ "note": "Paper account, simulated fills, simulated resolutions. No demo order was sent: the demo API host is unreachable from the build environment.",
+ "live": null,
+ "live_note": "No live-quote paper run yet: run `collect-kalshi` then `paper-live` on a host with egress."
 }
