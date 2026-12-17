@@ -3,8 +3,16 @@
   "name": "Kalshi jump reversion (H2)",
   "frozen_at": "2026-12-17T00:00:00Z",
   "signal": "Price jump >= $0.10 within 5 min with no verifiable news event -> fade the jump, expect reversion within 24h",
-  "thresholds": {"min_edge": 0.05, "max_disagreement": 0.10, "jump_cents": 10, "jump_window_min": 5},
+  "thresholds": {
+    "min_edge": 0.05,
+    "max_disagreement": 0.1,
+    "jump_cents": 10,
+    "jump_window_min": 5
+  },
   "universe": "All open Kalshi demo markets, grouped by topic",
   "settlement_rule": "Settle at market resolution (YES/NO) or 24h after entry, whichever first; P&L net of fees",
-  "gates": {"min_settled_bets": 200}
+  "gates": {
+    "min_settled_bets": 200
+  },
+  "status": "superseded by kalshi_jump_reversion_v2 before any trade (see v2 file)"
 }

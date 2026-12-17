@@ -1,8 +1,15 @@
-name: Daily props + Kalshi snapshot
+name: Scheduled data refresh (NBA results, Kalshi snapshot + paper trades, props)
+# GitHub-hosted runners have public internet access; the Arena sandbox does not.
+# Every step fails closed: a gate failure writes a flag file and keeps the previous data.
 on:
   schedule:
-    - cron: "0 12 * * *"  # 12:00 UTC daily
+    - cron: "*/30 * * * *"   # every 30 min (GitHub may delay scheduled runs)
   workflow_dispatch:
+concurrency:
+  group: data-refresh-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -12,11 +19,33 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r python/requirements.txt
-      - run: python python/tests/test_all.py
-      - run: python python/run_daily.py
+      - name: Unit tests (offline)
+        run: python python/tests/test_all.py
+      - name: NBA official results (two-source verified, one row per game)
+        run: python python/nba_official.py
+      - name: Kalshi demo snapshot + paper trades (public data; demo orders only if enabled)
+        run: python python/kalshi_paper.py
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_DEMO_TRADING: "0"
+      - name: Props scan (no inputs = no picks)
+        run: python python/run_daily.py
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      - name: Commit refreshed data to this branch
+        run: |
+          git config user.name "zencoryx-data-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "data: scheduled refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: site-data

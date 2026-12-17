@@ -126,7 +126,46 @@ def test_pipeline_gates():
     print("PASS pipeline gates")
 
 
+def test_nba_verify_two_source():
+    import nba_official as nb
+    g = {"game_id": "001", "date_et": "2026-12-16", "season": "2026-27", "label": "Regular Season",
+         "away_team": "MIA", "home_team": "TOR", "away_score": 129, "home_score": 105}
+    box = {"game": {"gameStatus": 3,
+                    "homeTeam": {"teamTricode": "TOR", "score": 105, "periods": [
+                        {"period": 1, "periodType": "REGULAR", "score": 23}, {"period": 2, "periodType": "REGULAR", "score": 32},
+                        {"period": 3, "periodType": "REGULAR", "score": 25}, {"period": 4, "periodType": "REGULAR", "score": 25}]},
+                    "awayTeam": {"teamTricode": "MIA", "score": 129, "periods": [
+                        {"period": 1, "periodType": "REGULAR", "score": 30}, {"period": 2, "periodType": "REGULAR", "score": 33},
+                        {"period": 3, "periodType": "REGULAR", "score": 34}, {"period": 4, "periodType": "REGULAR", "score": 32}]}}}
+    ok, extra, reason = nb.verify_box(g, box)
+    assert ok and extra["home_periods"] == "23-32-25-25" and extra["away_periods"] == "30-33-34-32", reason
+    bad = dict(g, home_score=106)  # schedule disagrees with boxscore -> must not verify
+    assert nb.verify_box(bad, box)[0] is False
+    box2 = {"game": {"gameStatus": 3, "homeTeam": dict(box["game"]["homeTeam"], score=105, periods=[{"score": 100}]),
+                     "awayTeam": box["game"]["awayTeam"]}}
+    assert nb.verify_box(g, box2)[0] is False  # periods don't sum
+    print("PASS nba two-source verification")
+
+
+def test_paper_math():
+    import kalshi_paper as kp
+    assert abs(kp.taker_fee_cents(50) - 1.75) < 1e-9       # 0.07*0.25 = 0.0175 $ = 1.75c
+    assert abs(kp.taker_fee_cents(10) - 0.63) < 1e-9       # 0.07*0.1*0.9 = 0.0063 $
+    assert kp.dollars_to_cents("0.0000") is None and kp.dollars_to_cents("0.5600") == 56.0
+    prev = {"ts": "2026-12-17T00:00:00Z", "last": 40.0}
+    cur = {"ts": "2026-12-17T00:30:00Z", "last": 52.0, "no_ask": 49.0, "no_ask_size": 10, "yes_ask": 53.0, "yes_ask_size": 5}
+    j = kp.detect_jump(prev, cur)
+    assert j and j["delta_c"] == 12.0
+    assert kp.detect_jump(prev, dict(cur, ts="2026-12-17T02:00:00Z")) is None  # gap too long
+    e = kp.fade_entry(cur, j["delta_c"])
+    assert e["side"] == "no" and e["price_cents"] == 49.0  # jump up -> fade by buying NO
+    assert kp.settle_pnl_cents("no", 49.0, 1.75, "no") == 100 - 49 - 1.75
+    assert kp.settle_pnl_cents("no", 49.0, 1.75, "yes") == -49 - 1.75
+    print("PASS paper math")
+
+
 if __name__ == "__main__":
     test_signing_roundtrip(); test_place_order_demo_only(); test_ledger_tamper_evident()
     test_props_scan(); test_gates_fail_closed(); test_pipeline_gates()
+    test_nba_verify_two_source(); test_paper_math()
     print("ALL TESTS PASSED")

@@ -1,0 +1,15 @@
+{
+  "strategy_id": "kalshi_jump_reversion_v2",
+  "name": "Kalshi jump fade (H2, v2)",
+  "supersedes": "kalshi_jump_reversion (v1). v1 was never traded; its 5-minute window cannot be observed at the 30-minute job cadence, so it was replaced before any bet.",
+  "frozen_at": "2026-12-17T00:08:37Z",
+  "signal": "Last traded price of an open demo market moved by >= 10 cents between two consecutive snapshots at most 35 minutes apart -> fade the move",
+  "entry": "Jump up: buy NO at the displayed no_ask. Jump down: buy YES at the displayed yes_ask. 1 contract. Only if the ask exists with size >= 1. One open position per ticker.",
+  "exit": "Hold to settlement. Settled when the market reports result yes/no. Open positions are marked to the current bid for reporting only and never closed early.",
+  "costs": "Taker fee = round_up_centicent(0.07 * C * P * (1-P)) per Kalshi fee schedule effective 2026-07-07, https://kalshi.com/docs/kalshi-fee-schedule.pdf . Fill assumed at displayed ask (no slippage beyond the displayed size).",
+  "thresholds": {"jump_cents": 10, "max_gap_min": 35, "min_ask_size": 1},
+  "universe": "All open markets on the Kalshi demo API that have a quote, grouped by topic (event-ticker series prefix)",
+  "settlement_rule": "Market result field from GET /markets/{ticker} (yes/no). Payoff 100c if the held side equals result, else 0c. P&L = payoff - entry price - entry fee.",
+  "gates": {"min_settled_bets": 200},
+  "pre_registration_note": "Frozen before first paper entry. Any change requires a new strategy_id."
+}
