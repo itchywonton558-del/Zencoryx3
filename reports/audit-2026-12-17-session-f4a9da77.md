@@ -12,18 +12,16 @@ The repository has a substantial research/dashboard scaffold and its local integ
 
 ## Findings requiring review
 
-### A-01 — The `daily.yml` pipeline does not line up with the checked-in scripts and paper-trader CLI (high)
+### A-01 — The baseline `daily.yml` was not runnable as described (high; mitigated on current main)
 
-This is a code-path finding, not a claim about a live workflow run.
+This code-path finding was verified against the audit baseline commit `f78ab0c4babf42ff7c5890c5255615f7e5647152`; it was not a claim about a live workflow run.
 
-- `.github/workflows/daily.yml` invokes `python scripts/run_backtest.py`, but that path is absent from the checked-in `scripts/` directory (which contains `run_pipeline.py`, `refresh_slate.py`, `build_site.py`, and others, but no `run_backtest.py`). As written, that step fails and prevents the later trading and site steps from running.
-- The workflow passes `--allow-stale` to `scripts/refresh_slate.py`; the checked-in `refresh_slate.py` defines no command-line parser or `--allow-stale` argument. The shell suffix `|| true` hides that failure from the workflow status.
-- The workflow exports `KALSHI_ACCESS_KEY_ID`, while `src/paper/trader.py` reads `KALSHI_KEY_ID`. The trader’s default mode is `SIMULATED`, and its default API base is `http://127.0.0.1:8099/trade-api/v2`; the workflow neither opts into `LIVE_DEMO` nor supplies a demo base URL. Its invocation also uses `|| true`, masking errors. Thus this workflow is not evidence of an automated Kalshi demo trade.
-- The workflow’s “backtest (7 gates)” label is not verifiable from a runnable checked-in command at the referenced path.
+- At that baseline, `.github/workflows/daily.yml` invoked `python scripts/run_backtest.py`, but that path was absent from the checked-in `scripts/` directory. It also passed `--allow-stale` to `scripts/refresh_slate.py`, which defines no such argument and has no CLI parser; the shell suffix `|| true` hid that failure.
+- At that baseline, the workflow exported `KALSHI_ACCESS_KEY_ID`, while `src/paper/trader.py` reads `KALSHI_KEY_ID`. The trader defaults to `SIMULATED` and `http://127.0.0.1:8099/trade-api/v2`; the workflow did not opt into `LIVE_DEMO` or provide a demo URL. Consequently, the workflow was not evidence of an automated Kalshi demo trade.
 
-**Requested follow-up:** assign an implementation task to reconcile the workflow, existing entry points, credential variable names, explicit demo URL/mode, and an emulator-vs-demo safety gate. Add a CI test that checks workflow commands exist and dry-runs the CLI without credentials. Do not simply remove `|| true` until failures have been made safe and observable.
+**Resolution on the current combined branch:** while this PR was being prepared, `main` advanced with the independent `arena-6052904a` safety follow-up. The current `.github/workflows/daily.yml` is now read-only, provides no account credentials, performs checks/probes, and does not execute trades. `tests/test_workflow_safety.py` guards against restoring the order-capable path. The follow-up reports 253 passing tests; this PR merge preserves that change. This session did not edit those files.
 
-Source code for manual review: [daily.yml](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/daily.yml), [refresh_slate.py](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/refresh_slate.py), [`src/paper/trader.py`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/src/paper/trader.py), and [`scripts/`](https://github.com/itchywonton558-del/Zencoryx3/tree/main/scripts).
+Manual review of the baseline: [daily.yml at audit base](https://github.com/itchywonton558-del/Zencoryx3/blob/f78ab0c4babf42ff7c5890c5255615f7e5647152/.github/workflows/daily.yml), [refresh_slate.py at audit base](https://github.com/itchywonton558-del/Zencoryx3/blob/f78ab0c4babf42ff7c5890c5255615f7e5647152/scripts/refresh_slate.py), and [`src/paper/trader.py` at audit base](https://github.com/itchywonton558-del/Zencoryx3/blob/f78ab0c4babf42ff7c5890c5255615f7e5647152/src/paper/trader.py). Current safety implementation: [daily.yml](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/daily.yml) and [workflow guard tests](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py).
 
 ### A-02 — The stored portfolio and paper summary are distinct simulated outputs (medium)
 
