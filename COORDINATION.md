@@ -485,3 +485,21 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+---
+
+## Session `arena-01bf323f` (branch `arena/01bf323f-zencoryx3`, 2026-12-17)
+
+### Task board (this session)
+
+| ID | Task | Status | File scope |
+|---|---|---|---|
+| U01 | Claim + secret scan (private key absent from repo) | in progress | COORDINATION.md |
+| U02 | Full verification: both test suites, pipeline all, check-site, site_check, research-site build | unclaimed | — |
+| U03 | Live source validation via fetch (Kalshi docs + official sports hubs) | unclaimed | docs/data/sources.json (probe evidence only) |
+| U04 | Fix daily.yml: rebuild published docs/data + commit it (currently only src/ site/ refreshed) | unclaimed | .github/workflows/daily.yml |
+| U05 | Connector inventory (Supabase/Vercel/Linear/Notion/Google) → data/connections.json + limitations log | unclaimed | data/connections.json, LIMITATIONS.md, docs/limitations.html |
+| U06 | Final integration: PR → main, merge, confirm Pages deploy, record link | unclaimed | COORDINATION.md |
+
+### Log
+- 2026-12-17 (01bf323f): Claimed U01–U06. Secret scan: pasted Ed25519 key fragment NOT found in tracked files (grep exit 1); `BEGIN PRIVATE KEY` hits are code strings + test fixtures only. Key must still be rotated (F-03) — it was pasted in chat again this session.
