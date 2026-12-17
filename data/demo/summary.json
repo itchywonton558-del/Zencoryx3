@@ -6,38 +6,27 @@
  "filled_or_open": 0,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (0/200)",
- "generated_at": "2026-12-17T04:10:00Z",
+ "generated_at": "2026-12-17T04:12:58Z",
  "ledger": {
   "entries": 12,
-  "head": "0fc2c95d2c314be678ddcb65f665ffa3025e895090315a2dcf4f4e3cb70c220b",
-  "verifies": true
+  "head": "break at seq 1 (body)",
+  "verifies": false
  },
  "net_pnl_usd_settled": 0,
  "open_total": 0,
- "portfolio": {
-  "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
-  "ts": "2026-12-17T04:10:00Z"
- },
+ "portfolio": null,
  "probe": {
-  "auth_error": null,
-  "auth_ok": true,
-  "auth_status": 200,
-  "balance_cents": 499595,
+  "auth_ok": false,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T03:53:52Z"
+  "ts": "2026-12-17T04:12:57Z"
  },
  "rejected": 6,
  "run": {
-  "dry_run": false,
-  "errors": [],
-  "observations": 6,
-  "orders_placed": 0,
-  "settled_this_run": 0,
-  "signals": 6
+  "settled_this_run": 0
  },
  "settled_total": 0,
  "sources": {

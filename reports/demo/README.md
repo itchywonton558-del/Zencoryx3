@@ -1,13 +1,13 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-17T04:10:00Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-17T04:12:58Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
 | Item | Value | Source |
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
-| Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
+| Auth (signed balance) | False | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
 | Balance | — (—¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
 | Portfolio value | —¢ | same |
 
@@ -26,7 +26,7 @@ Settled: 0 · won: 0 · net PnL: **$0** · fees: $0 · open: 0 · rejected: 6
 
 ## Tamper-evident ledger
 
-- entries: 12 · head `0fc2c95d2c314be678ddcb65f665ffa3025e895090315a2dcf4f4e3cb70c220b` · recomputed locally: **VERIFIED**
+- entries: 12 · head `break at seq 1 (body)` · recomputed locally: **BREAK**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
