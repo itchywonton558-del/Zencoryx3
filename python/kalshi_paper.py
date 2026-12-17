@@ -80,6 +80,10 @@ def taker_fee_cents(price_cents: float, contracts: int = 1) -> float:
     return math.ceil(fee_dollars * 10000 - 1e-9) / 100.0  # cents with 4 decimals
 
 
+def is_combo(m: dict) -> bool:
+    return bool(m.get("mve_collection_ticker")) or str(m.get("event_ticker", "")).startswith("KXMVE")
+
+
 def tick_row(m: dict, ts: str) -> dict:
     return {
         "ts": ts, "ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
@@ -197,6 +201,8 @@ def run(session=None, client=None, now: Optional[datetime] = None, base: str = D
     state = json.load(open(STATE_PATH)) if os.path.exists(STATE_PATH) else {}
     cur_rows = []
     for m in markets:
+        if is_combo(m):
+            continue  # universe excludes multivariate combos (KXMVE parlays), see v2 spec
         row = tick_row(m, ts)
         if row["yes_bid"] is None and row["yes_ask"] is None and row["last"] is None:
             continue  # no quote at all; skip
