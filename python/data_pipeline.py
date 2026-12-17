@@ -69,23 +69,62 @@ def check_gates(manifest_entries: list) -> dict:
 
 def record_result(game: dict) -> dict:
     """One row per game: date, teams, final score, quarter scores. Only stored
-    after final scores are verified (two-source agreement upstream)."""
+    after final scores are verified (two-source agreement upstream).
+
+    Upsert by (date, home_team, away_team): re-running a refresh replaces the
+    row instead of appending a duplicate, so the feed keeps exactly one row
+    per game as required. A later retrieval timestamp wins."""
     required = ["date", "home_team", "away_team", "home_score", "away_score", "quarters", "source_url"]
     missing = [k for k in required if k not in game]
     if missing:
         raise ValueError(f"result missing fields: {missing}")
     d = os.path.join(DATA_DIR, "results")
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "results.jsonl"), "a") as f:
-        f.write(json.dumps(game) + "\n")
+    path = os.path.join(d, "results.jsonl")
+    rows = []
+    if os.path.exists(path):
+        with open(path) as f:
+            rows = [json.loads(l) for l in f if l.strip()]
+    key = (game["date"], game["home_team"], game["away_team"])
+    out, replaced = [], False
+    for r in rows:
+        if (r.get("date"), r.get("home_team"), r.get("away_team")) == key:
+            if not replaced:
+                out.append(game)  # latest verified retrieval replaces the old row
+                replaced = True
+        else:
+            out.append(r)
+    if not replaced:
+        out.append(game)
+    with open(path, "w") as f:
+        for r in out:
+            f.write(json.dumps(r) + "\n")
     return game
 
 
 def record_game_log(player: str, league: str, games: list, source_url: str) -> None:
-    """Per-player game logs: minutes, points, rebounds, assists, opponent."""
+    """Per-player game logs: minutes, points, rebounds, assists, opponent.
+
+    Games carrying a date are upserted by (date, opponent) so a re-fetched
+    log never duplicates a game; undated entries append as before."""
     d = os.path.join(DATA_DIR, "game_logs")
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, f"{league}_{player}.jsonl"), "a") as f:
-        for g in games:
-            f.write(json.dumps({"player": player, "league": league, "source_url": source_url,
-                                "retrieved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **g}) + "\n")
+    path = os.path.join(d, f"{league}_{player}.jsonl")
+    rows = []
+    if os.path.exists(path):
+        with open(path) as f:
+            rows = [json.loads(l) for l in f if l.strip()]
+    seen = set()
+    for g in games:
+        entry = {"player": player, "league": league, "source_url": source_url,
+                 "retrieved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **g}
+        if "date" in g:
+            k = (g.get("date"), g.get("opponent"))
+            if k in seen:
+                continue  # same game already staged in this batch
+            seen.add(k)
+            rows = [r for r in rows if not (r.get("date"), r.get("opponent")) == k]
+        rows.append(entry)
+    with open(path, "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
