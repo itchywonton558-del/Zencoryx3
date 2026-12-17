@@ -567,6 +567,15 @@ Scope was intentionally limited to the secondary `site/` publication surfaces, t
 
 | Task | Status | Owner | Files touched |
 |---|---|---|---|
-| A-01 Review scheduled workflows for credential exposure and unsafe demo-order invocation; harden execution path and document resulting blockers | in progress | arena/075a2528 | `.github/workflows/daily.yml`, `LIMITATIONS.md`, `COORDINATION.md` |
+| A-01 Review scheduled workflows for credential exposure and unsafe demo-order invocation; harden execution path and document resulting blockers | done | arena/075a2528 | `.github/workflows/daily.yml`, `LIMITATIONS.md`, `COORDINATION.md` |
 
 Claim recorded before edits. This scope does not change data/model inputs, published tables, navigation, or the site index. Existing parallel-session work is retained; no branch switch or worktree created.
+
+### A-01 completion log
+
+- Static-review evidence: `.github/workflows/daily.yml` previously passed two secret values into `src.paper.trader`, though `README.md` calls `src/` unvalidated; the trader's signal generator uses `src.data.fixtures` and the default CLI mode is `SIMULATED`. Workflow secret names also differed from the trader's expected names, and its command referenced absent `scripts/run_backtest.py`. Source files: `.github/workflows/daily.yml`, `src/paper/trader.py` (`run_pass`, `main`), `src/strategy/registry.py`, `README.md`.
+- Hardening: daily workflow is now credential-free, removes the unvalidated trader and missing script invocations, and runs tests, frozen preregistration verification, the pipeline's `SIMULATED` paper lab, and site validation only. Successful changed outputs commit without `[skip ci]`, allowing the Pages workflow to deploy them. No Kalshi account call/order is performed or claimed.
+- Verification: `.venv/bin/python -m pytest -q tests python/tests` → **251 passed**; `python -m pipeline.cli prereg`, `build`, and `check-site` passed (7 preregistrations; 70 internal links; zero secret scan hits); `python -m pipeline.cli paper` returned `data_class: SIMULATED`, local ledger valid, and declined unverified-score settlement; `scripts/build_site.py` built 11 pages; `git diff --check` passed. Generated build outputs were restored and not included in this scoped change.
+- Source/verification boundary: no external facts were added and no sports/Kalshi official source was fetched in this restricted pass. Findings are derived from the checked-in code paths listed above; any live-source or exchange claim remains unverified.
+- Irregularity for manual review: the public demo key disclosed in chat remains compromised and must be revoked/rotated by the account owner before any future demo integration. The local audit does not hold or reuse its private-key material.
+- Push handling: the requested pre-push pull/rebase was attempted, but the remote feature ref did not yet exist; the initial claim commit was then pushed to the assigned branch. Future pushes must pull/rebase that remote ref first.

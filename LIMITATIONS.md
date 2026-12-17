@@ -105,3 +105,23 @@ field-name mismatch). That content is preserved verbatim under
 than being deleted or silently folded into this file. Their findings remain open where they are
 still open; where this document contradicts one of theirs, this document describes what was
 executed in *this* session and says so.
+
+## 8. Session `arena/075a2528-zencoryx3` — scheduled execution safety audit (2026-12-17)
+
+- **High-severity workflow irregularity found and contained:** the previous `.github/workflows/daily.yml`
+  passed exchange credentials to `src.paper.trader` even though `README.md` describes `src/` as
+  unvalidated and the trader builds its daily signal set from generated fixtures. It also called
+  `scripts/run_backtest.py`, which is absent from the repository, and passed secret names that do not
+  match the trader's expected environment variable names. That combination could not prove safe,
+  verified demo execution and could fail at runtime. The daily workflow now passes no exchange
+  credentials and runs the explicitly labeled `SIMULATED` pipeline lab only. No order was placed by
+  this audit.
+- The automated schedule is therefore a validation/simulation cycle, **not** an automated Kalshi
+  demo-account trading system. Strategy performance from the synthetic lab is not evidence of
+  profitability. Demo order execution remains disabled until verified live inputs, a vetted order
+  path, and end-to-end account acceptance are demonstrated.
+- Verification: installed the repository's declared dependencies in the ignored local `.venv` and
+  ran `.venv/bin/python -m pytest -q tests python/tests` → **251 passed**. Also ran the safe
+  `pipeline.cli paper` simulator, which reported `data_class: SIMULATED`, a valid local ledger, and
+  refused settlement when final-score cells were unverified. This confirms simulator behavior only;
+  no network call, demo account request, or order was made. See `COORDINATION.md` for the audit log.
