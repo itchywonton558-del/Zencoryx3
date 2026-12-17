@@ -529,3 +529,44 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 
 ### Log
 - 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
+
+---
+
+## Session `arena-5275780a` (branch `arena/5275780a-zencoryx3`, base `f78ab0c`) — 2026-12-17
+
+**Scope (exclusive):** the live Kalshi demo execution path in the `src/` tree plus its tests and a
+fail-closed scheduled workflow. Files: `src/kalshi/client.py`, `src/kalshi/emulator.py`,
+`src/paper/trader.py`, `tests/test_kalshi_v2_schema.py` (new),
+`.github/workflows/demo_live.yml` (new), and this section of `COORDINATION.md`.
+**Not touched:** `pipeline/`, `docs/`, `site/`, `scripts/`, `python/`, `data/`, root `*.html`.
+
+**Claim:** no other session's files. The `src/` tree was built by `arena-1936f527` (merged) and is
+not claimed by any currently active session; this session only edits the files listed above.
+
+### Tasks
+| # | Task | Status | Files |
+|---|---|---|---|
+| U01 | Verify the user-supplied Ed25519 key loads and derives the published public key | done | none (in-memory only) |
+| U02 | Align `src/kalshi/client.py` with the real v2 order schema (`/portfolio/events/orders`, unified book) and `/markets/{ticker}/orderbook` | in progress | `src/kalshi/client.py` |
+| U03 | Teach the emulator the same v2 endpoints (aliases) so the signed HTTP path stays testable | in progress | `src/kalshi/emulator.py` |
+| U04 | Make `LIVE_DEMO` signal provenance explicit and fail closed; never mix synthetic signals into verified reports | in progress | `src/paper/trader.py` |
+| U05 | Regression tests asserting the exact v2 request payload and emulator aliases | pending | `tests/test_kalshi_v2_schema.py` |
+| U06 | Scheduled fail-closed demo-live workflow (uses repo secrets; records evidence, never commits key material) | pending | `.github/workflows/demo_live.yml` |
+| U07 | Final integration: PR to `main`, merge, confirm Pages, record | pending | this file |
+
+### Findings so far
+- The supplied key is valid Ed25519 PKCS#8; derived public key
+  `3d9e7741cf73ab58eaf31f7205b427b3962a505089a2347570185dda9236bfc5` matches
+  `artifacts/signing_selfcheck.json`. Key used in memory only; never written to the repo.
+- **Real bug:** `src/kalshi/client.py::place_order` POSTs `/orders` and `order_book` GETs
+  `/orderbooks/{ticker}` — both are emulator-only paths. Against the real demo host these are not
+  the documented v2 routes (`POST /portfolio/events/orders`, `GET /markets/{ticker}/orderbook`),
+  so the dashboard/paper trader cannot trade live even when credentials exist. The separate
+  top-level `src/kalshi_client.py` already implements the v2 schema; this session aligns the
+  client the dashboard and trader actually use.
+- Sandbox egress still blocks `external-api.demo.kalshi.co` (curl 35), so live calls can only be
+  exercised from a GitHub-hosted runner.
+- Repo secret scope: `gh secret set` fails with `403 Resource not accessible by integration`
+  (token lacks `actions: write`), so no secret can be stored from this session. The workflow is
+  written to run when the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, and to record a
+  `blocked` evidence file instead of failing when they are absent.
