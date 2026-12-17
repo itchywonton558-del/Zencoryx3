@@ -14,6 +14,9 @@ No numeric values below have been inferred. A blank/unknown field is not consent
 | Q8 | Has the exposed Kalshi key been rotated/revoked? | Request included key material; it was not used or stored in repo. | Rotate/revoke in Kalshi and confirm safe server-side credential handling. | OPEN · urgent |
 | Q9 | Which Kalshi demo host and API request schema are approved for orders? | User supplied candidate hosts. | Verify official docs and live demo behavior; confirm demo-only account, market mapping, idempotency and risk controls. | OPEN · order method disabled |
 | Q10 | Which project systems should be connected beyond GitHub? | User asked for connections, but also said GitHub-only. | Decide if/when Vercel, Supabase, Linear, Notion and Google apps may be used; establish least-privilege scopes. | OPEN · not accessed in this pass |
+| Q11 | Add Kalshi demo credentials as GitHub Actions secrets (so demo orders can run)? | Without them the account is not used. | Owner: repo Settings → Secrets → Actions. Then set `KALSHI_DEMO_TRADING=1` after the order shape is verified (F-12). | OPEN — ACTION REQUIRED |
+| Q12 | Which route can the NBA results feed use from GitHub runners (cdn.nba.com returns 403)? | Settlement of NBA results is blocked. | Owner decision: self-hosted runner from an allowed network, or an alternative official source approved by owner. | OPEN |
+| Q13 | Is a 30-min snapshot cadence acceptable for a jump strategy? | Shorter windows cannot be observed at this cadence. | Default: 30 min. Owner may request a faster cadence (costs repo growth; see L-14). | OPEN (default) |
 
 ## Information known vs. missing
 

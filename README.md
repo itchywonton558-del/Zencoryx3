@@ -204,3 +204,6 @@ independently re-fetched; treat them as a lead, not as verified input.
   rotated (Linear X24-37).
 - Local mock tests and synthetic paper accounting are never evidence of exchange authentication or
   of profitable performance.
+
+## Scheduled data refresh (session arena-745a368d)
+`.github/workflows/data_refresh.yml` runs every 30 min on GitHub-hosted runners with **no exchange credentials**: NBA official results feed (two-source verified; currently blocked by the NBA CDN, see Flagged F-13), Kalshi public snapshot (`data/site/kalshi/`), and simulated paper trades (`python/kalshi_paper.py`, pre-registered spec `data/strategies/kalshi_jump_reversion_v2.json`). Commits use `[skip ci]`; the public site picks up new data on the next Pages deploy.

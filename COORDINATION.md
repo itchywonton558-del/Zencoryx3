@@ -270,3 +270,29 @@ Workspace instruction fixes this session to the named branch; no alternate branc
 - PR #4 merged with merge commit `9e0b263b439074570416dc22491d8f4f1056e7fe` at 2026-12-17T00:17:36Z.
 - Pages workflow run 49939907438 completed successfully; Pages build run 49939905341 succeeded. GitHub Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx3/.
 - The Pages settings API reports legacy build type; changing the source was not requested/available in this session. Public URL/deployment status is confirmed through GitHub's API, not by direct external curl from the restricted sandbox.
+
+---
+
+## Session arena-745a368d (branch `arena/745a368d-zencoryx3`) — 2026-12-17
+
+Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/workflows/data_refresh.yml` (new), `python/nba_official.py` (new), `python/kalshi_paper.py` (new), `data/results/`, `data/kalshi`→`data/site/kalshi/`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion*.json`, `assets/kalshi.js`, `dashboard.html` (paper card + copy only), `results.html` (feed reader), and my own F-/L-/Q- rows.
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 20 | NBA official results feed: schedule + boxscore two-source verification, one row per game (date, teams, final, quarters), fail-closed | needs review (code tested offline; cdn.nba.com returned HTTP 403 to the runner — F-13) | arena-745a368d | `python/nba_official.py`, `data/results/`, `results.html` |
+| 21 | Kalshi public snapshot + tick history + pre-registered paper strategy v2 (official fee formula), simulated fills and settlement from market result | done (runs on schedule; 0 paper entries yet) | arena-745a368d | `python/kalshi_paper.py`, `data/site/kalshi/`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion_v2.json` |
+| 22 | Scheduled data refresh on GitHub runners (no credentials; commits `[skip ci]`) | done (runs 49938543092, 49938720030, 49939006651 succeeded) | arena-745a368d | `.github/workflows/data_refresh.yml` |
+| 23 | Kalshi dashboard: snapshot-based markets, recorded-tick chart, ≥10¢ move list, top-of-book liquidity, paper-trade card | done (JS syntax-checked; not browser-tested) | arena-745a368d | `assets/kalshi.js`, `dashboard.html` |
+| 24 | Docs/flags: limitations L-11…L-18, questions Q11–Q13, flagged F-10…F-18 | done | arena-745a368d | `docs/LIMITATIONS.md`, `docs/QUESTIONS.md`, `flagged.html` |
+
+**Requests to other owners (not edited by this session):**
+- REQ-A (integration owner of `python/run_daily.py`): the legacy `snapshot_for_dashboard` step still writes `data/site/kalshi_snapshot.json` with null prices (old schema). Remove it; `kalshi_paper.py` now owns the Kalshi snapshot.
+- REQ-B (owner of `src/paper_trader.py`, `python/paper.py`, `python/kalshi_paper.py`): three paper-trading implementations now exist. Consolidate into one before any demo execution.
+- REQ-C (owner of `python/kalshi_paper.py` demo path — this session): `place_demo_order` posts to `/portfolio/orders` with an UNVERIFIED body. REQ-01 from arena-4fcedff8 says the legacy order endpoint returns 410. Treat this path as broken until verified. It is off (no credentials passed to any workflow).
+
+**Log**
+- 2026-12-17: Merged `origin/main` into this branch (not rebased). Conflicts resolved: main's `daily.yml`, `run_daily.py`, `dashboard.html` base, `flagged.html`, `docs/LIMITATIONS.md`, `COORDINATION.md`, `README.md` kept as the base; this session's additions appended with renumbered IDs (F-10…F-18, L-11…L-18). My scheduled job moved to `data_refresh.yml` (no credentials; `[skip ci]`) so main's PR-validation `daily.yml` is unchanged.
+- 2026-12-17: Workflow runs on GitHub runners: Kalshi public snapshot OK (2,024 quoted non-combo markets, 20,000 raw). NBA step HTTP 403 → flagged, nothing written to the results table.
+- 2026-12-17: Sources fetched this session: NBA schedule https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json ; boxscore spot check https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0012600009.json ; Kalshi fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07) ; Kalshi Get Market docs https://docs.kalshi.com/api-reference/market/get-market ; demo status https://demo-api.kalshi.co/trade-api/v2/exchange/status.
+- 2026-12-17: Kalshi key: not written to the repo, not stored as a secret (integration token 403). Still must be rotated (F-11, Q8).
+- 2026-12-17: PR https://github.com/itchywonton558-del/Zencoryx3/pull/15 opened from this branch to `main`. First merge attempt conflicted (main advanced via PRs #12–#14); conflicts resolved as described above and the PR merged afterwards (see the next entry).
