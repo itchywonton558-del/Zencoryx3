@@ -12,10 +12,26 @@ Endpoints implemented (see docs.kalshi.com for the authoritative schema):
     GET  /markets                      GET /markets/{ticker}
     GET  /markets/{ticker}/orderbook    GET /markets/{ticker}/trades
     GET  /portfolio/balance             GET /portfolio/positions
-    GET  /portfolio/orders              POST /portfolio/orders
-    DELETE /portfolio/orders/{order_id} GET /portfolio/fills
+    GET  /portfolio/orders              POST /portfolio/events/orders
+    DELETE /portfolio/events/orders/{order_id}   GET /portfolio/fills
 
 Everything market-data is unauthenticated; portfolio calls are Ed25519-signed.
+
+Order creation — verified against GitHub-hosted references (2026-12-17):
+  * ``Kalshi/kalshi-starter-code-python`` (official starter) confirms the signature
+    message is ``timestamp_ms + METHOD + path`` (query excluded, body unsigned).
+  * ``ryanfrigo/kalshi-ai-trading-bot`` @ 2026-12-13 documents that the legacy
+    ``POST /trade-api/v2/portfolio/orders`` (``side`` yes/no, ``action`` buy/sell,
+    ``yes_price``/``no_price`` cents) is deprecated and answers **HTTP 410**. The
+    current endpoint is ``POST /trade-api/v2/portfolio/events/orders`` with a
+    unified-book payload: ``side`` is ``bid``/``ask``, ``price`` is the YES-leg
+    price in dollars (4 dp string) and ``count`` is a 2 dp string.
+
+Mapping used here: buy YES -> bid, sell NO -> bid, sell YES -> ask, buy NO -> ask.
+A NO leg priced at ``p`` cents is the YES leg ``100 - p`` cents.
+
+None of this has been accepted by the live demo host from this sandbox (egress is
+restricted), so ``probe()`` records the transport result rather than asserting success.
 """
 
 from __future__ import annotations
@@ -156,10 +172,57 @@ class KalshiClient:
     def fills(self, limit: int = 100) -> Response:
         return self.request("GET", "/portfolio/fills", params={"limit": limit}, signed=True)
 
+    # -- order creation -----------------------------------------------------------------
+    @staticmethod
+    def _yes_price_dollars(cents: int) -> str:
+        return f"{int(cents) / 100:.4f}"
+
+    def _event_order_body(self, *, ticker: str, side: str, action: str, count: int,
+                          yes_price: int | None, no_price: int | None,
+                          client_order_id: str | None) -> dict[str, Any]:
+        """Map the legacy (side, action, yes/no cents) call onto the v2 unified book.
+
+        buy YES / sell NO rest on the bid; sell YES / buy NO rest on the ask. The NO
+        leg is expressed as its YES complement (``100 - p`` cents).
+        """
+        side, action = side.lower(), action.lower()
+        if side not in ("yes", "no"):
+            raise ValueError(f"side must be 'yes' or 'no', got {side!r}")
+        if action not in ("buy", "sell"):
+            raise ValueError(f"action must be 'buy' or 'sell', got {action!r}")
+        cents = yes_price if side == "yes" else no_price
+        if cents is None:
+            raise ValueError(f"missing {'yes_price' if side == 'yes' else 'no_price'}")
+        if not 1 <= int(cents) <= 99:
+            raise ValueError(f"price must be 1..99 cents, got {cents!r}")
+        if side == "no":
+            cents = 100 - int(cents)
+        book_side = "bid" if (action == "buy") == (side == "yes") else "ask"
+        return {
+            "ticker": ticker,
+            "side": book_side,
+            "count": f"{float(count):.2f}",
+            "price": self._yes_price_dollars(cents),
+            "time_in_force": "good_till_canceled",
+            "self_trade_prevention_type": "taker_at_cross",
+            "client_order_id": client_order_id or f"zen-{int(time.time()*1000)}",
+        }
+
     def create_order(self, *, ticker: str, side: str, action: str, count: int,
                      yes_price: int | None = None, no_price: int | None = None,
-                     order_type: str = "limit", client_order_id: str | None = None) -> Response:
-        body: dict[str, Any] = {
+                     order_type: str = "limit", client_order_id: str | None = None,
+                     schema: str = "v2") -> Response:
+        """Place an order. ``schema='v2'`` (default) uses the current events endpoint;
+        ``schema='legacy'`` reproduces the deprecated pre-410 payload for reference."""
+        if schema == "v2":
+            body = self._event_order_body(ticker=ticker, side=side, action=action,
+                                          count=count, yes_price=yes_price,
+                                          no_price=no_price,
+                                          client_order_id=client_order_id)
+            return self.request("POST", "/portfolio/events/orders", body=body, signed=True)
+        if schema != "legacy":
+            raise ValueError(f"unknown order schema {schema!r}")
+        body = {
             "ticker": ticker, "client_order_id": client_order_id or f"zen-{int(time.time()*1000)}",
             "side": side.lower(), "action": action.lower(), "count": int(count),
             "type": order_type,
@@ -170,8 +233,16 @@ class KalshiClient:
             body["no_price"] = int(no_price)
         return self.request("POST", "/portfolio/orders", body=body, signed=True)
 
-    def cancel_order(self, order_id: str) -> Response:
-        return self.request("DELETE", f"/portfolio/orders/{order_id}", signed=True)
+    def cancel_order(self, order_id: str, schema: str = "v2") -> Response:
+        path = (f"/portfolio/events/orders/{order_id}" if schema == "v2"
+                else f"/portfolio/orders/{order_id}")
+        return self.request("DELETE", path, signed=True)
+
+    def resolved_markets(self, **params: Any) -> Response:
+        """Markets that already carry a YES/NO result — the resolution feed."""
+        return self.request("GET", "/markets",
+                            params={k: v for k, v in {**params, "status": "resolved"}.items()
+                                    if v is not None})
 
     # -- evidence -----------------------------------------------------------------------
     def probe(self) -> dict[str, Any]:
