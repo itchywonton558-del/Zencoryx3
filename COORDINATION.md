@@ -716,3 +716,31 @@ Claim recorded before edits. This scope does not change data/model inputs, publi
 - Source/verification boundary: this audit made no new official sports/Kalshi claim and fetched no external source. Findings are from repository code; any live-source or exchange claim remains unverified. No network call, demo account request, or order was made.
 - Irregularity for manual review: the public demo key disclosed in chat remains compromised and must be revoked/rotated by the account owner before any future demo integration. This session did not reuse or store private-key material.
 - Rebase/conflict log: main advanced twice during the PR. Both `COORDINATION.md` conflicts were resolved as a union, retaining `arena/0a40a9d1`, `arena/6052904a` and this session's entries. The previously pushed simulated-workflow changes were intentionally removed in favor of the already merged read-only workflow. The branch was updated with `--force-with-lease` only after fetching its feature ref and confirming its commits were this session's own; no concurrent session work was lost.
+## Session `arena-898286d3` (branch `arena/898286d3-zencoryx3`, 2026-12-17) — CLAIM
+
+| Field | Value |
+|---|---|
+| Branch | `arena/898286d3-zencoryx3` (Arena-fixed; session-<id>/<task> convention recorded but not used per harness constraint) |
+| Base commit | `5c55a96f69732f62c98a52fcd857a4e78f940b40` (`main`, PR #28) |
+| Mode | **GitHub-only** per user instruction ("Use only github for these sessions"); no Vercel/Supabase/Linear/Notion/Google calls in this session |
+| Key handling | Chat-pasted Kalshi Ed25519 private key is **never** written to repo/history/logs/pages, never used for live calls from sandbox; rotation still required |
+
+**Concurrency check (executed 2026-12-17 ~03:25Z before claiming):**
+- PR #29 (`arena/0996689c-zencoryx3`, "Block synthetic inputs from live demo trading") — **ACTIVE** (commit 4f458a4 at 03:23Z, 2 min old). Files: `COORDINATION.md`, `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py`. This session **does not touch** `scripts/run_pipeline.py` or `tests/test_run_pipeline_safety.py`.
+- PR #23 (`arena/9379eb3a-zencoryx3`, "Signal Desk") — **STALE** (last commit c1d0a2e at 00:33Z, >150 min with no commits). Per handoff rule this session *could* take it over, but its scope is very large (50+ files, based on pre-#16 main) so this session explicitly **does not take it over** and leaves it for its owner / final integration. This session's scope below is chosen to be file-disjoint from PR #23's file list.
+- `COORDINATION.md` is append-only shared; any textual conflict with PR #29/#23 is resolved as union (both sections kept), per established board practice.
+
+| ID | Task | Status | File scope (exclusive to this session) |
+|---|---|---|---|
+| 898286d3-T1 | Claim + concurrency check + branch push | in progress | `COORDINATION.md` (this section only) |
+| 898286d3-T2 | Demo-live client hardening: v2 events/orders schema, balance/positions GET, fail-closed guards, retry/backoff | unclaimed | `pipeline/kalshi/demo_live.py` (new), `pipeline/kalshi/client.py` (edit) |
+| 898286d3-T3 | Emulator + paper/sim e2e: profitable-strategy test harness, fee-aware accounting, jump tracking | unclaimed | `src/kalshi/emulator.py` (edit), `artifacts/demo_898286d3/` (new) |
+| 898286d3-T4 | Scheduled demo-paper workflow (GitHub runners, secrets-only creds, simulated default) | unclaimed | `.github/workflows/demo-paper.yml` (new) |
+| 898286d3-T5 | Dashboard liveness: sec/min/hr selector, depth ladder, ≥$0.10 jump list | unclaimed | `docs/assets/js/live.js` (edit) |
+| 898286d3-T6 | Line-by-line review with official links, verification gate, tests | unclaimed | `reviews/REVIEW_arena-898286d3.md` (new), `tests/test_demo_live_898286d3.py` (new) |
+| 898286d3-T7 | PR → main, merge, Pages confirm, record | unclaimed | PR + this file |
+
+**Explicitly NOT in scope (requests logged instead of edited):** `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py` (PR29); all PR23 files (`.github/workflows/ci.yml`, `signal-*.html`, `src/evidence_engine.py`, `src/paper_simulator.py`, `tools/*`, `data/*`, `docs/*.md`, etc.); shared outputs (`docs/index.html`, `docs/data/*.json`, nav arrays in `docs/assets/js/site.js`, root `*.html` nav) — requests for those go in the Requests list below.
+
+### Requests to owning / integration sessions (not edited here)
+- (none yet — will log here if a shared-output change is needed)
