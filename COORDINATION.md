@@ -243,7 +243,33 @@ Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical cla
   root home is preserved as `index-legacy.html`, and `python/site_check.py` now stages `docs/` into
   the deployment artifact so both publishing paths serve the same site.
 - Deploy URL: https://itchywonton558-del.github.io/Zencoryx3/
-- Pages build for `de8ecee`: see the build record appended below.
+- Follow-up pull request: **#18** — https://github.com/itchywonton558-del/Zencoryx3/pull/18,
+  **merged** 2026-12-17T00:21:46Z, merge commit **`f1e56c758a0512ad44f29abff8a8c4d2970482a3`**
+  (entry point + artifact staging + CI). Third conflict round (main advanced through PR #15) was a
+  `COORDINATION.md`-only union; no entries dropped.
+- Pages builds observed for this work:
+  - `de8ecee` (PR #16) → `built`
+  - `f1e56c7` (PR #18) → `errored` — *"Page build failed."*, in the same minute as a concurrent
+    scheduled-refresh push; that push's build (`347b599`) → `built`, and it is a child of `f1e56c7`,
+    so it contains the entry-point change. Recorded rather than glossed over.
+  - Pages API at the time of writing: `{status: built, source: {branch: main, path: /}}`
+- **Live verification (executed, not assumed).** The sandbox cannot `curl` `github.io`
+  (`000`, egress block), so the pages were fetched through the browser tool instead:
+  - `https://itchywonton558-del.github.io/Zencoryx3/` → followed the redirect to
+    `/docs/index.html`, returned the built dashboard with the real gate output
+    ("8 of 8 datasets failed", "picks published 0", "ledger verified 23 entries · head
+    `d09a5b2589e1…`", build hash `3b20d8ba…`).
+  - `/docs/ledger.html` → loaded, showed 23 entries, 17 sealed, 6 settled, chain intact.
+  - `/docs/legacy/index.html` → the earlier session's home page still renders, links intact.
+- **Bug found by that check and fixed.** `ledger.html` showed *"Could not load data … Failed to
+  execute 'appendChild' on 'Node'"*: the shared table renderer called `appendChild` on numeric
+  cells, which throws and blanks the table. Fixed in `docs/assets/js/site.js` (coerce non-Node
+  values to text). Two guards were added so this class of bug cannot ship again:
+  - `tools/smoke_pages.mjs` renders all 20 pages in jsdom and fails on the error banner → **20/20
+    clean**;
+  - `tools/verify_ledger_browser.mjs` clicks the page's own "Verify in this browser" button →
+    **"All 23 entries recomputed in your browser and matched"**.
+  Both run in CI (`ci.yml`), so a render regression is a red build.
 - Open blockers published on `flagged.html` (21 items) and tracked in Linear X24-37…X24-41; none of
   them block this merge, per the standing instruction that flagged items are published, not hidden.
 

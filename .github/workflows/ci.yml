@@ -38,6 +38,15 @@ jobs:
       - name: Earlier sessions' link check + public-artifact staging still passes
         run: python python/site_check.py
 
+      - name: Install the headless browser harness
+        run: npm install --no-save --no-audit --no-fund jsdom
+
+      - name: Every page renders headlessly (catches a table that throws on the first row)
+        run: node tools/smoke_pages.mjs
+
+      - name: The ledger re-verifies in a browser, not just in Python
+        run: node tools/verify_ledger_browser.mjs
+
       - name: Fail if the build dirtied tracked files unexpectedly
         run: |
           git status --porcelain

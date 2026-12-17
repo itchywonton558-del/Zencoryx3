@@ -134,8 +134,10 @@
           if (c.render) content = c.render(row, i);
           else content = row[c.key];
           if (content === null || content === undefined || content === "") content = "—";
-          if (typeof content === "string") td.textContent = content;
-          else td.appendChild(content);
+          // Numbers, booleans and anything else non-Node get coerced to text: appendChild on a
+          // primitive throws "parameter 1 is not of type 'Node'" and blanks the whole table.
+          if (content instanceof Node) td.appendChild(content);
+          else td.textContent = String(content);
           if (c.sub) {
             const s = c.sub(row, i);
             if (s) td.appendChild(el("span", { class: "sub", text: s }));
