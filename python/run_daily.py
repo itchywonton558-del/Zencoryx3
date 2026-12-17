@@ -8,7 +8,6 @@ from __future__ import annotations
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from props_engine import scan_slate  # noqa: E402
-from ledger import append_pick  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE_DATA = os.path.join(ROOT, "data", "site")
@@ -25,12 +24,14 @@ def main() -> int:
             if f.endswith(".json"):
                 all_props.extend(json.load(open(os.path.join(inputs, f))))
     result = scan_slate(all_props)
+    # The scanner does not verify official provenance, freshness, model
+    # independence, or execution prices. Never publish its candidates as bets.
+    # Move them to the review queue until those gates are actually implemented.
+    result["unverified"].extend({**pick, "flag": "bet publication gates not implemented"}
+                                for pick in result["bets"])
+    result["bets"] = []
     with open(os.path.join(SITE_DATA, "picks.json"), "w") as f:
         json.dump(result, f, indent=2)
-
-    # 2) Hash every bet-surface pick before tip.
-    for pick in result["bets"]:
-        append_pick(pick)
 
     # 3) Kalshi snapshot (public data only) for the static dashboard.
     try:

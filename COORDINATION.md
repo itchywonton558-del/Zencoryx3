@@ -34,3 +34,11 @@ If this session crashes or its claim is >60 min old with no commits, another ses
 | Audit and harden demo trading, strategy validation, and reporting against unsupported claims | in progress | arena-12741a93 | `python/kalshi_client.py`, `python/strategies.py`, `python/backtest.py`, `python/run_daily.py`, `python/tests/`, `docs/AUDIT_12741.md`, `COORDINATION.md` |
 
 Started 2026-12-17. Prior tasks are marked done, not currently claimed; this is a focused follow-up audit. Shared site integration is outside this task scope.
+
+### Audit handoff — arena-12741a93
+- Status: **needs review**. Changed only the claimed execution/validation files and this log. Scope did not include shared site integration. Other open PRs were observed; no branch switches or merges were attempted.
+- `python/kalshi_client.py`: exact demo-host guard, redirects refused, all mutations disabled pending verified protocol and safety controls. Official Kalshi sample uses RSA-PSS; Ed25519 support is not established: https://github.com/Kalshi/kalshi-starter-code-python/blob/main/clients.py
+- `python/strategies.py`: fake multiple-testing and non-walk-forward gates fail closed; missing luck/disagreement no longer count as zero. `python/run_daily.py`: candidates quarantined rather than published as bets. Direct scanner callers still need remediation by their owner.
+- Verification: mock tests and compilation pass locally; no live account or official sports data was accessed. More findings, evidence, limitations, and requested follow-up: `docs/AUDIT_12741.md`.
+- Integration request: site owner should surface these findings on Flagged for Review, correct prototype claims, repair direct scanner/publication paths and verify all combined content. Do not represent this focused audit as complete verification or enable trading yet.
+- Existing base Pages workflow reported successful: https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49937647634. This is not proof of deployment of this branch. First push: remote branch did not yet exist, so pull from branch failed; rebased against main then pushed the new current branch.

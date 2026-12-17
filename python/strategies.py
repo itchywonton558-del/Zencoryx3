@@ -50,7 +50,10 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
     gates["pre_registered"] = bool(s.get("frozen_at")) and (first_bet is None or s["frozen_at"] <= first_bet)
 
     # G2 out-of-sample log-loss vs market prior
-    if n >= s["gates"]["min_settled_bets"]:
+    usable = all(t.get("outcome") in ("YES", "NO") and
+                 all(isinstance(t.get(k), (int, float)) and math.isfinite(t[k]) and 0 <= t[k] <= 1
+                     for k in ("model_prob", "market_prob")) for t in settled)
+    if n >= s["gates"]["min_settled_bets"] and usable:
         probs = [t["model_prob"] for t in settled]
         outs = [1 if t["outcome"] == "YES" else 0 for t in settled]
         mkt = [t["market_prob"] for t in settled]
@@ -58,24 +61,16 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
     else:
         gates["oos_log_loss"] = False
 
-    # G3 walk-forward stability (4 folds)
-    if n >= 40:
-        folds = [settled[i::4] for i in range(4)]
-        fold_pnl = [sum(t["pnl_cents"] for t in f) for f in folds]
-        total = sum(fold_pnl) or 1
-        gates["walk_forward"] = sum(1 for p in fold_pnl if p > 0) >= 3 and max(fold_pnl) / total <= 0.4
-    else:
-        gates["walk_forward"] = False
-
-    # G4 multiple-testing correction (Bonferroni across all strategies in dir)
-    all_ids = [f[:-5] for f in os.listdir(STRATEGY_DIR) if f.endswith(".json")]
-    gates["multiple_testing"] = n >= s["gates"]["min_settled_bets"] and (0.05 / max(len(all_ids), 1)) > 0
-
-    # G5 luck z-score within noise band
-    gates["luck_band"] = all(abs(t.get("luck_z", 0)) < 2 for t in settled) if settled else False
-
-    # G6 estimator disagreement within tolerance
-    gates["disagreement"] = all(t.get("disagreement", 0) <= s["thresholds"]["max_disagreement"] for t in settled) if settled else False
+    # Fail closed: no valid corrected hypothesis test or provenance-verified
+    # time-ordered walk-forward evaluation is implemented yet.
+    gates["multiple_testing"] = False
+    gates["walk_forward"] = False
+    gates["luck_band"] = bool(settled) and all(
+        isinstance(t.get("luck_z"), (int, float)) and math.isfinite(t["luck_z"])
+        and abs(t["luck_z"]) < 2 for t in settled)
+    gates["disagreement"] = bool(settled) and all(
+        isinstance(t.get("disagreement"), (int, float)) and math.isfinite(t["disagreement"])
+        and 0 <= t["disagreement"] <= s["thresholds"]["max_disagreement"] for t in settled)
 
     # G7 paper-trade probation: >=30 demo trades, positive net after fees
     gates["probation"] = n >= 30 and sum(t["pnl_cents"] for t in settled) > 0

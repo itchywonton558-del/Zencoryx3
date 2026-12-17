@@ -4,7 +4,7 @@ Docs: https://demo-api.kalshi.co/trade-api/v2  (demo)
       https://external-api.demo.kalshi.co/trade-api/v2 (external demo)
       WS: wss://demo-api.kalshi.co/trade-api/ws/v2
 
-Auth headers (per Kalshi API docs):
+Experimental auth headers (not validated against the current demo API):
   KALSHI-ACCESS-KEY: <key id>
   KALSHI-ACCESS-SIGNATURE: base64(Ed25519 sign of "<timestamp_ms><method><path>")
   KALSHI-ACCESS-TIMESTAMP: <ms since epoch>
@@ -15,6 +15,7 @@ Never commit a private key. If a key was ever pasted in chat, rotate it first.
 from __future__ import annotations
 import base64, json, os, time
 from typing import Any, Optional
+from urllib.parse import urlsplit
 
 try:
     import requests
@@ -40,13 +41,18 @@ def _load_private_key() -> Any:
 
 def sign_request(private_key: Any, timestamp_ms: str, method: str, path: str) -> str:
     msg = f"{timestamp_ms}{method.upper()}{path}".encode()
-    sig = private_key.sign(msg)  # Ed25519
+    sig = private_key.sign(msg)  # Experimental Ed25519; not verified with Kalshi
     return base64.b64encode(sig).decode()
 
 
 class KalshiClient:
     def __init__(self, base: str = DEMO_BASE, key_id: Optional[str] = None,
                  private_key: Any = None, session: Any = None):
+        parsed = urlsplit(base)
+        if (parsed.scheme != "https" or parsed.netloc not in
+                {"demo-api.kalshi.co", "external-api.demo.kalshi.co"} or
+                parsed.path.rstrip("/") != "/trade-api/v2" or parsed.query or parsed.fragment):
+            raise KalshiError("Only exact HTTPS Kalshi demo API endpoints are allowed.")
         self.base = base.rstrip("/")
         self.key_id = key_id or os.environ.get("KALSHI_KEY_ID", "")
         self._pk = private_key or (_load_private_key() if self.key_id else None)
@@ -58,7 +64,7 @@ class KalshiClient:
         ts = str(int(time.time() * 1000))
         h = {"Content-Type": "application/json", "Accept": "application/json"}
         if self.key_id and self._pk:
-            # Kalshi signs timestamp + method + FULL path (incl. /trade-api/v2 prefix)
+            # Experimental signing path; see docs/AUDIT_12741.md.
             from urllib.parse import urlparse
             full_path = urlparse(self.base).path.rstrip("/") + path
             h["KALSHI-ACCESS-KEY"] = self.key_id
@@ -68,10 +74,14 @@ class KalshiClient:
 
     def request(self, method: str, path: str, params: Optional[dict] = None,
                 body: Optional[dict] = None) -> dict:
+        if method.upper() != "GET":
+            raise KalshiError("Trading and other API mutations are disabled pending validation and protocol verification.")
+        if not path.startswith("/") or path.startswith("//") or "?" in path or "#" in path:
+            raise KalshiError("Invalid API path.")
         url = self.base + path
         r = self._session.request(method, url, headers=self._headers(method, path),
-                                  params=params, json=body, timeout=30)
-        if r.status_code >= 400:
+                                  params=params, json=body, timeout=30, allow_redirects=False)
+        if r.status_code >= 300:
             raise KalshiError(f"{method} {path} -> {r.status_code}: {r.text[:500]}")
         return r.json()
 
@@ -106,14 +116,8 @@ class KalshiClient:
 
     def place_order(self, ticker: str, side: str, count: int, yes_price: int,
                     no_price: Optional[int] = None, **extra) -> dict:
-        """side: 'bid'|'ask'; prices in cents. Demo only — never call live base."""
-        if "demo" not in self.base and "external" not in self.base:
-            raise KalshiError("Refusing to trade: base URL is not a demo endpoint.")
-        body = {"ticker": ticker, "side": side, "count": count, "yes_price": yes_price}
-        if no_price is not None:
-            body["no_price"] = no_price
-        body.update(extra)
-        return self.request("POST", "/portfolio/orders", body=body)
+        """Disabled until the current demo order schema and safety gates are verified."""
+        raise KalshiError("Demo order placement is disabled pending independent validation.")
 
     def cancel_order(self, order_id: str) -> dict:
         return self.request("DELETE", f"/portfolio/orders/{order_id}")

@@ -26,7 +26,7 @@ class FakeSession:
     def __init__(self):
         self.calls = []
 
-    def request(self, method, url, headers=None, params=None, json=None, timeout=None):
+    def request(self, method, url, headers=None, params=None, json=None, timeout=None, allow_redirects=None):
         self.calls.append((method, url, headers, json))
         if url.endswith("/exchange/status"):
             return FakeResp({"exchange_status": "active"})
@@ -61,15 +61,19 @@ def test_signing_roundtrip():
 
 def test_place_order_demo_only():
     c, _, _ = make_client()
-    r = c.place_order("TEST-1", "bid", 5, 50)
-    assert r["order"]["order_id"] == "abc"
-    try:
-        KalshiClient(base="https://api.elections.kalshi.com/trade-api/v2",
-                     key_id="k", private_key=Ed25519PrivateKey.generate(),
-                     session=FakeSession()).place_order("X", "bid", 1, 50)
-        raise AssertionError("live base must be refused")
-    except KalshiError:
-        pass
+    for operation in (
+        lambda: c.place_order("TEST-1", "bid", 5, 50),
+        lambda: c.request("POST", "/portfolio/orders", body={}),
+        lambda: KalshiClient(base="https://demo-api.kalshi.co.attacker.test/trade-api/v2",
+                             key_id="k", private_key=Ed25519PrivateKey.generate(), session=FakeSession()),
+        lambda: KalshiClient(base="https://external-api.kalshi.com/trade-api/v2",
+                             key_id="k", private_key=Ed25519PrivateKey.generate(), session=FakeSession()),
+    ):
+        try:
+            operation()
+            raise AssertionError("unsafe operation must be refused")
+        except KalshiError:
+            pass
     print("PASS demo-only guard")
 
 
@@ -114,6 +118,11 @@ def test_props_scan():
 def test_gates_fail_closed():
     g = evaluate_gates("props_9of10", trades=[])
     assert g["all_pass"] is False  # no settled bets -> cannot trade
+    rows = [{"ts": "2026-12-18T00:00:00Z", "settled": True, "outcome": "YES",
+             "model_prob": 0.9, "market_prob": 0.5, "pnl_cents": 10} for _ in range(200)]
+    g = evaluate_gates("props_9of10", trades=rows)
+    assert not g["multiple_testing"] and not g["walk_forward"] and not g["all_pass"]
+    assert not g["luck_band"] and not g["disagreement"]
     print("PASS gates fail closed")
 
 
