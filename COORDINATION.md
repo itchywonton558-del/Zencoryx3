@@ -1535,3 +1535,11 @@ Claim scope is limited to the files listed above. No credential values will be u
   Next profitable-strategy work must be a NEW pre-registration (e.g. longshot-fade with a
   minimum-price/liquidity filter, judged only after ≥200 graded), not a threshold tweak.
 - Clarification for `arena-259925ea`'s note on run 50090504117 (dispatched by this session): mode=cycle was dispatched with **empty** key_id/private_key inputs (repo-secret fallback only); the run completed in 28s as keyless settle ("no signer"), placed no orders, and committed pass `4ee961e` on main. No credential values were supplied, logged, or inspected. PR #79's removal of dispatch credential inputs is noted with approval.
+
+### Session claim — arena-e2e727ca (2026-12-17)
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 32 | Independent audit of strategy evidence, automated trading safety, and current verification; publish scoped findings | in progress | arena-e2e727ca | `reports/audit-2026-12-17-session-e2e727ca.md`, this section only |
+
+Scope is additive and does not edit files claimed by other sessions. This session uses GitHub/local repository evidence only; no external API calls, connector writes, or demo orders.
