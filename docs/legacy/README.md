@@ -5,7 +5,12 @@ These pages and documents were published by the sessions that built `python/`, `
 replaced them as the GitHub Pages entry point, they were archived here **verbatim**, together with
 their own `assets/` so that every relative link inside this directory still resolves.
 
-They are kept for review, not as documentation of the current site:
+The earlier sessions' **root-level pages** (`index.html`, `dashboard.html`, `review.html`,
+`audit.html`, `official-data.html`, `portfolio.html`, `strategy-register.html`, …) are still in the
+repository root and still served beside this archive; the root `index.html` now redirects to the
+current site, and the previous root home page is preserved as `index-legacy.html`.
+
+These archived pages are kept for review, not as documentation of the current site:
 
 - `index.html`, `picks.html`, `bet.html`, `projection.html`, `kalshi.html`, `injuries.html`,
   `results.html`, `leaderboard.html`, `ledger.html`, `flagged.html`, `suggestions.html`,

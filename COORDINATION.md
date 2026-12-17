@@ -225,10 +225,25 @@ Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical cla
 ## §5 Final integration record
 
 - Pull request: **#16** — https://github.com/itchywonton558-del/Zencoryx3/pull/16
-- Merge into `main`: merge commit recorded in the follow-up commit that fills this line.
-- Pages source: `main` / `/docs`, custom domain none.
-- Pages build: see the build record below.
+  - opened 2026-12-17, **merged** 2026-12-17T00:19:42Z
+  - merge commit: **`de8ecee238a744068b84a34d509e18c9025192bd`** (`--merge`, no squash: the
+    resolution history for two rounds of concurrent merges is worth keeping)
+  - required checks: `ci / tests + site checks` **pass**, earlier session's `validate` **pass**
+- Conflicts at merge time, and how they were resolved (nothing deleted):
+  - **round 1** (main had advanced through PRs #1–#14): `.github/workflows/refresh.yml`,
+    `.gitignore`, `COORDINATION.md`, `LIMITATIONS.md`, `README.md`, `requirements.txt` and nine
+    `docs/*.html` pages. Earlier sessions' published pages and markdown were archived verbatim
+    under `docs/legacy/` (with their own `assets/`); their `refresh.yml` was preserved as
+    `.github/workflows/legacy-validate.yml`; the rest resolved as union.
+  - **round 2** (main advanced again through PR #4): `.gitignore`, `COORDINATION.md`, `README.md`
+    only — union again, their board section kept in full.
+- Pages source is `main` / repository root (the REST API refuses a source change: `403 Resource
+  not accessible by integration`, so the published tree cannot be pointed at `docs/` from here).
+  Entry point therefore fixed at the root: `index.html` redirects to `docs/index.html`, the previous
+  root home is preserved as `index-legacy.html`, and `python/site_check.py` now stages `docs/` into
+  the deployment artifact so both publishing paths serve the same site.
 - Deploy URL: https://itchywonton558-del.github.io/Zencoryx3/
+- Pages build for `de8ecee`: see the build record appended below.
 - Open blockers published on `flagged.html` (21 items) and tracked in Linear X24-37…X24-41; none of
   them block this merge, per the standing instruction that flagged items are published, not hidden.
 
@@ -244,6 +259,7 @@ Workspace instruction fixes this session to the named branch; no alternate branc
 | Harden preregistration and research calculations | done (research-only; not profitability evidence) | `python/props_engine.py`, `python/strategies.py`, `data/strategies/registry.json`, strategy configurations, tests |
 | Integrate concurrent upstream audit and official capture contribution without claiming fresh verification | done; capture values are attributed to parallel session and require manual source review | `official-data.html`, `audit.html`, `docs/AUDIT-2026-12-17.md`, `reviews/`, `official_data/` |
 
+
 ### Work and verification
 
 - Added empty source/data contracts and a separate projection/bet surface. Any published `bet` output remains empty absent official provenance, market evidence, calibrated independent estimators and validated settlement rules.
@@ -254,6 +270,7 @@ Workspace instruction fixes this session to the named branch; no alternate branc
 - Candidate links are catalogued in `data/source-register.json`; they were not fetched in this GitHub-only pass. The parallel official-data capture is explicitly attributed and not independently re-fetched here.
 - Final local verification after integrating main: `python -m pytest python/tests tests -q` → 28 passed; `python/site_check.py` → 20 pages validated and public-only artifact staged; `scripts/verify_official_data.py` → VERIFY OK (allowlisted sources, blanks explained, page in sync, local links resolve); `node scripts/check-site.mjs`, `node --check assets/app.js`, `node --check assets/kalshi.js`, JSON parses, and `git diff --check` passed. Verification validates local capture structure/provenance links; it does not re-fetch external source values.
 
+
 ### Important flagged items
 
 - `scripts/run_pipeline.py` and `src/` are a separate inherited simulation path. The main audit flags synthetic players/possible fixed-size paper orders; do not supply credentials or treat its synthetic outputs as sports/market data. The main branch's credential-free refresh workflow is labeled synthetic regression only.
@@ -261,6 +278,7 @@ Workspace instruction fixes this session to the named branch; no alternate branc
 - The `official-data.html` values are from session `arena-4fcedff8` capture and are not re-fetched in this session. Do not use as a live slate/strategy input without inspecting its capture metadata and source URLs.
 - Google, Vercel, Supabase, Linear, Notion, and other connected apps were not called in this session per the GitHub-only request. No external sync was built.
 - GitHub Pages has a prior successful main deployment in this board. The current PR deployment must be separately confirmed after merge.
+
 
 ### PR / integration status
 
@@ -272,6 +290,7 @@ Workspace instruction fixes this session to the named branch; no alternate branc
 - The Pages settings API reports legacy build type; changing the source was not requested/available in this session. Public URL/deployment status is confirmed through GitHub's API, not by direct external curl from the restricted sandbox.
 
 ---
+
 
 ## Session arena-745a368d (branch `arena/745a368d-zencoryx3`) — 2026-12-17
 

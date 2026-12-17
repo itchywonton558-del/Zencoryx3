@@ -39,9 +39,11 @@ def main():
     shutil.copytree(ROOT / 'assets', dest / 'assets')
     shutil.copytree(ROOT / 'data' / 'site', dest / 'data' / 'site',
                     ignore=shutil.ignore_patterns('*error*'))
-    (dest / 'docs').mkdir()
-    for doc in (ROOT / 'docs').glob('*.md'):
-        shutil.copy2(doc, dest / 'docs' / doc.name)
+    # Publish the current site as well: everything under docs/ (pages, assets, JSON data and
+    # the archived pages from earlier sessions). The repository-root index.html redirects here,
+    # so the entry point is the same whether Pages builds the branch directly or serves this
+    # staged artifact.
+    shutil.copytree(ROOT / 'docs', dest / 'docs', dirs_exist_ok=True)
     (dest / '.nojekyll').touch()
     print(f'Validated {len(pages)} pages; public-only artifact staged in _site/')
 
