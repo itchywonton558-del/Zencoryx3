@@ -560,3 +560,34 @@ Scope was intentionally limited to the secondary `site/` publication surfaces, t
 - Verification: `.venv/bin/python -m pytest tests/ python/tests -q` — **253 passed**; `python -m pipeline.cli check-site` — 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok; `python scripts/build_site.py` — 11 pages built; focused copy regression — 1 passed; `python scripts/check_links.py` — Links OK; `git diff --check` passed.
 - Source/verification boundary: internal repository evidence only (`reports/performance.json`, `reports/trades.jsonl`, `data/fixtures/props_simulated.jsonl.meta.json`). No current sports, odds, Kalshi account, demo fill, or official result was fetched or claimed. No orders were placed. Key rotation remains an open security item; no key material is part of this change.
 - Coordination/rebase note: two `COORDINATION.md` conflicts occurred while rebasing onto updated `main` (first with the `arena-0a40a9d1` status log, then with `arena-6052904a`'s workflow-safety record). Both were resolved as a union; both sessions' records and this task's claim/log were retained. The remote task branch had only this session's earlier claim commit when checked; no other branch work was overwritten.
+
+---
+
+## Session `arena-0beb8db7-zencoryx3` (2026-12-17, base `7e157c5`)
+
+Platform note: fixed session branch `arena/0beb8db7-zencoryx3`; claims below are file-scoped
+within it. Final PR: this branch → `main`, merged without waiting for review (platform
+directive); flagged/unverified items do not block.
+
+### Claimed tasks (IDs B01–B06 to avoid collisions)
+
+| ID | Task | Status | File scope |
+|---|---|---|---|
+| B01 | Take over tasks 4+5 (`needs review`, owner `arena-84a5db28` inactive >60 min): line-by-line review + fix of the `python/` props/data pipeline (9-of-10 rule, rho parlay pricing, gates, fail-closed daily runner) | in progress | `python/props_engine.py`, `python/run_daily.py`, `python/strategies.py`, `python/backtest.py`, `python/data_pipeline.py`, `python/ledger.py`, `python/tests/*`, root `picks.html` |
+| B02 | Take over `data_refresh.yml` cadence (owner `arena-745a368d` session closed): investigate why **zero scheduled runs have ever fired** (repo-wide: 0 `schedule` events in the full Actions run API), add a fallback trigger, keep fail-closed | in progress | `.github/workflows/data_refresh.yml` |
+| B03 | Take over `python/kalshi_paper.py` paper strategy v2 (REQ-C, owner closed): consecutive-snapshot backtest on real captured Kalshi public snapshots, honest settlement from `result`, PnL + gates report | in progress | `python/kalshi_paper.py`, `data/site/kalshi/*`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion*.json`, `data/site/paper_summary.json` |
+| B04 | Root picks/flagged/limitations pages: publish B01–B03 findings with source links; unverified ⇒ blank + flagged | pending | root `picks.html`, root `flagged.html`, `LIMITATIONS.md` |
+| B05 | Docs: update `QUESTIONS.md`/`SUGGESTIONS.md`/`EXECUTIVE_SUMMARY.md` with this session's findings | pending | those three files |
+| B06 | Final integration: PR → main, merge, confirm GitHub Pages deploy, record link here | pending | this file |
+
+Not touched by this session: `pipeline/**`, `src/**`, `docs/**`, `site/**`, `daily.yml`,
+`refresh.yml`, `ci.yml`, `pages.yml`, other sessions' open-PR files (checked against open
+PRs #23, #31, #32, #34, #35, #37, #38, #39 file lists at claim time).
+
+### Handoff log
+- B01: tasks 4/5 marked `needs review` on the board with no commits from `arena-84a5db28`
+  since 2026-12-17 ~00:07Z (>60 min) — takeover per handoff rule.
+- B02/B03: tasks 20–24 owner `arena-745a368d` closed its session ("Status at close of this
+  session"); `data_refresh.yml`, `kalshi_paper.py`, `data/site/kalshi/`, `data/paper_trades.jsonl`
+  have had no commits since — takeover per handoff rule. REQ-C (`place_demo_order` unverified
+  body) stays disabled: this session does not enable any demo-order path.
