@@ -73,11 +73,11 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
                 return err
         return None
 
-    # keep clock fresh on every hit
+    # keep the live tick (prices, news, resting orders, settlement) fresh
     @app.before_request
     def _clock():  # type: ignore[no-untyped-def]
         if request.path.startswith(API_PREFIX):
-            engine._tick_clock()
+            engine.maybe_sync(min_interval=1.0)
         return None
 
     def market_json(m) -> dict:  # noqa: ANN001
@@ -257,6 +257,18 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
     @app.post(f"{API_PREFIX}/sim/accelerate")
     def accelerate():
         b = request.get_json(silent=True) or {}
+        if b.get("to") == "next_close":
+            # precise settlement jump: to just past the earliest open close
+            closes = [m.close_ts for m in engine.markets.values()
+                      if m.status == "open"]
+            if not closes:
+                return jsonify({"sim_epoch": engine.sim_epoch,
+                                "advanced_by": 0.0, "note": "no open markets"})
+            target = min(closes) + 1.0
+            secs = max(0.0, target - engine.sim_epoch)
+            t = engine.advance(secs)
+            return jsonify({"sim_epoch": t, "advanced_by": secs,
+                            "settled_until": target})
         secs = float(b.get("seconds", 60))
         t = engine.advance(secs)
         return jsonify({"sim_epoch": t, "advanced_by": secs})
@@ -266,12 +278,13 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
         """Create markets from signal rows (sim-only control).
 
         Row contract (produced by src/paper/trader.py):
-          {ticker, event_ticker, title, category, market_p, p_true_demo, close_ts}
-        `market_p` seeds the opening mid (the quoted/shaded price the trader
-        faces); `p_true_demo` is the latent settlement coin (documented as
-        full-info model view in SIM mode)."""
+          {ticker, event_ticker, title, category, market_p, p_true_demo,
+           close_in?}  — close_in is a DURATION in seconds; the SERVER sets
+        close_ts on its OWN sim clock (never trust a client clock base)."""
         b = request.get_json(silent=True) or {}
         rows = b.get("rows", [])
+        close_in = float(b.get("close_in", 21600))
+        close_ts = engine.sim_epoch + close_in
         created = 0
         for r in rows:
             tk = r["ticker"]
@@ -280,18 +293,68 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
             if r.get("event_ticker") and r["event_ticker"] not in engine.events:
                 engine.add_event(r["event_ticker"], r.get("event_title", tk),
                                  r.get("category", "?"), engine.sim_epoch,
-                                 float(r.get("close_ts", engine.sim_epoch + 21600)))
+                                 close_ts)
             m = engine.add_market(
                 ticker=tk, event_ticker=r.get("event_ticker", "SIM-SLATE"),
                 title=r["title"], category=r.get("category", "?"),
                 p_true=float(r["p_true_demo"]),
-                close_ts=float(r.get("close_ts", engine.sim_epoch + 21600)),
+                close_ts=close_ts,
                 subcategory=r.get("subcategory", ""),
                 mid=float(r.get("market_p", 0.5)))
             m.mid = float(r.get("market_p", 0.5))
             created += 1
+        # seed a few demo jumps so the >=$0.10 jump feed has content to show
+        import random as _random
+        from .sim_engine import NewsItem
+        rng = _random.Random(len(engine.markets))
+        fresh = [engine.markets[r["ticker"]] for r in rows
+                 if r["ticker"] in engine.markets]
+        for m in rng.sample(fresh, min(3, len(fresh))):
+            sign = rng.choice([-1, 1])
+            delta = sign * rng.uniform(0.11, 0.22)
+            m.mid = min(0.985, max(0.015, m.mid + delta))
+            mid_c = int(round(m.mid * 100))
+            m.yes_bid = max(1, min(98, mid_c - 1))
+            m.yes_ask = max(m.yes_bid + 1, min(99, mid_c + 1))
+            m.last_price = mid_c
+            engine.news.append(NewsItem(
+                ts=engine.sim_epoch, ticker=m.ticker, delta=round(delta, 3),
+                headline=f"[SIMULATED] Sharp move on {m.title}: "
+                         f"{'surge' if sign > 0 else 'drop'} {abs(delta):.2f}",
+                url=f"https://example.com/sim-news/{m.ticker}/slate",
+                source="sim"))
         engine.save()
         return jsonify({"created": created, "total_markets": len(engine.markets)})
+
+    @app.post(f"{API_PREFIX}/sim/reset_clock")
+    def reset_clock():
+        """Rebase the sim clock (and every stored timestamp) onto wall time.
+
+        Removes any accumulated fast-forward offset so client-side chart
+        timestamps, news timestamps and closes all share one time base."""
+        import time as _time
+        wall = _time.time()
+        delta = wall - engine.sim_epoch          # negative if sim is ahead
+        engine.sim_epoch = wall
+        engine._last_real = wall
+        engine._last_sync = wall
+        for m in engine.markets.values():
+            m.open_ts += delta
+            m.close_ts += delta
+            m.next_sample += delta
+            for h in m.history:
+                h[0] += delta
+        for e in engine.events.values():
+            e["open_ts"] += delta
+            e["close_ts"] += delta
+        for n in engine.news:
+            n.ts += delta
+        for o in engine.orders.values():
+            o.ts += delta
+        for f in engine.fills:
+            f.ts += delta
+        engine.save()
+        return jsonify({"sim_epoch": engine.sim_epoch, "rebased_by": delta})
 
     @app.get(f"{API_PREFIX}/sim/state")
     def sim_state():

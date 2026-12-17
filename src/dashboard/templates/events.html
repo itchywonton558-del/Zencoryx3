@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h2 style="margin-top:0">Events by topic — tracked until resolution (yes/no)</h2>
+<div class="btnrow">
+  <button class="btn active" data-s="all">All</button>
+  <button class="btn" data-s="open">Open</button>
+  <button class="btn" data-s="resolved">Resolved</button>
+</div>
+<div id="evs"><span class="muted">loading…</span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+let status = 'all';
+const NAMES = {NBA:'🏀 NBA', NFL:'🏈 NFL', NCAAB:' NCAA Basketball', NCAAF:' NCAA Football'};
+async function load(){
+  try {
+    const d = await j('/api/events?status=' + status);
+    let html = '';
+    for (const [cat, evs] of Object.entries(d.topics).sort()){
+      html += `<details class="topic" open>
+        <summary>${NAMES[cat]||cat} <span class="pill">${evs.length}</span></summary>
+        <table><tr><th>Event</th><th>Status</th><th>Opens</th><th>Closes</th><th>Markets</th></tr>
+        ${evs.map(e=>`<tr>
+          <td>${e.title}</td>
+          <td><span class="pill ${e.status==='open'?'open':'resolved'}">${e.status}</span></td>
+          <td class="muted">${new Date(e.open_ts*1000).toLocaleString([], {hour12:false})}</td>
+          <td class="muted">${new Date(e.close_ts*1000).toLocaleString([], {hour12:false})}</td>
+          <td><a class="tk" href="/market/${encodeURIComponent(e.event_ticker)}">open →</a></td>
+        </tr>`).join('')}</table></details>`;
+    }
+    document.getElementById('evs').innerHTML = html || '<div class="muted">No events.</div>';
+  } catch(e){}
+}
+document.querySelector('.btnrow').addEventListener('click', e=>{
+  const b = e.target.closest('.btn'); if(!b) return;
+  status = b.dataset.s;
+  document.querySelectorAll('.btnrow .btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); load();
+});
+load(); setInterval(load, 10000);
+</script>
+{% endblock %}

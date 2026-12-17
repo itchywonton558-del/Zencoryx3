@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="cards" id="cards">
+  <div class="card"><div class="k">Cash balance</div><div class="v" id="c-bal">…</div></div>
+  <div class="card"><div class="k">Positions value</div><div class="v" id="c-pos">…</div></div>
+  <div class="card"><div class="k">Realized PnL</div><div class="v" id="c-pnl">…</div></div>
+  <div class="card"><div class="k">Open markets</div><div class="v" id="c-open">…</div></div>
+</div>
+
+<h2>🚨 Sharp jumps (≥ $0.10) — last 10 min window, with linked stories</h2>
+<div id="jumps"><span class="muted">scanning…</span></div>
+
+<h2>📈 Markets by topic <span class="muted small">(topics kept separate, events grouped together)</span></h2>
+<div id="topics"><span class="muted">loading…</span></div>
+
+<h2>📰 News feed</h2>
+<div id="news"><span class="muted">loading…</span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+function jumpRow(j){
+  const dir = j.delta >= 0 ? 'up' : 'dn';
+  const news = (j.news && j.news.length)
+    ? j.news.map(n => `<div class="jumpnews">🔗 <a href="${n.url}" target="_blank" rel="noopener">${n.headline}</a> <span class="muted">(${n.source})</span></div>`).join('')
+    : '<div class="jumpnews muted">no linked story in feed</div>';
+  return `<tr>
+    <td><a class="tk" href="/market/${encodeURIComponent(j.ticker)}">${j.ticker}</a></td>
+    <td class="${dir}"><b>${j.delta>=0?'+':''}${j.delta.toFixed(2)}</b></td>
+    <td>${new Date(j.to_ts*1000).toLocaleTimeString([], {hour12:false})}</td>
+    <td>${news}</td></tr>`;
+}
+async function loadJumps(){
+  try {
+    const d = await j('/api/jumps');
+    const el = document.getElementById('jumps');
+    if (!d.jumps.length){ el.innerHTML = '<div class="muted small">No ≥$0.10 jumps in the current window.</div>'; return; }
+    el.innerHTML = '<table><tr><th>Market</th><th>Move</th><th>Time</th><th>Possible cause (linked)</th></tr>'
+      + d.jumps.map(jumpRow).join('') + '</table>';
+  } catch(e){}
+}
+async function loadSummary(){
+  try {
+    const s = await j('/api/summary');
+    document.getElementById('c-bal').textContent = money(s.balance);
+    document.getElementById('c-pos').textContent = money(s.portfolio_value);
+    const pnl = document.getElementById('c-pnl');
+    pnl.textContent = money(s.realized_pnl);
+    pnl.className = 'v ' + (s.realized_pnl >= 0 ? 'up' : 'dn');
+    document.getElementById('c-open').textContent = s.open_markets ?? '—';
+  } catch(e){}
+}
+async function loadTopics(){
+  try {
+    const d = await j('/api/events?status=all');
+    const names = {NBA:'🏀 NBA', NFL:'🏈 NFL', NCAAB:' NCAA Basketball (M/W)', NCAAF:' NCAA Football'};
+    let html = '';
+    for (const [cat, evs] of Object.entries(d.topics).sort()){
+      const open = evs.filter(e=>e.status==='open').length;
+      const res = evs.filter(e=>e.status==='resolved').length;
+      html += `<details class="topic" ${cat==='NBA'?'open':''}>
+        <summary>${names[cat]||cat} <span class="pill">${evs.length} events</span>
+          <span class="pill open">${open} open</span> <span class="pill resolved">${res} resolved</span></summary>
+        <table><tr><th>Event</th><th>Status</th><th>Closes</th></tr>
+        ${evs.slice(0,40).map(e=>`<tr>
+          <td>${e.title}</td>
+          <td><span class="pill ${e.status==='open'?'open':'resolved'}">${e.status}</span></td>
+          <td class="muted">${new Date(e.close_ts*1000).toLocaleString([], {hour12:false})}</td>
+        </tr>`).join('')}
+        </table></details>`;
+    }
+    document.getElementById('topics').innerHTML = html || '<div class="muted">No events.</div>';
+  } catch(e){}
+}
+async function loadNews(){
+  try {
+    const d = await j('/api/news?limit=15');
+    const el = document.getElementById('news');
+    if (!d.news.length){ el.innerHTML = '<div class="muted small">News feed empty (emulator serves simulated stories; real feed wired in CI).</div>'; return; }
+    el.innerHTML = '<table><tr><th>Time</th><th>Market</th><th>Δ</th><th>Headline</th></tr>' +
+      d.news.map(n=>`<tr><td class="muted">${new Date(n.ts*1000).toLocaleTimeString([], {hour12:false})}</td>
+        <td><a class="tk" href="/market/${encodeURIComponent(n.ticker)}">${n.ticker}</a></td>
+        <td class="${n.delta>=0?'up':'dn'}">${n.delta>=0?'+':''}${n.delta}</td>
+        <td><a href="${n.url}" target="_blank" rel="noopener" style="color:var(--acc)">${n.headline}</a>
+            <span class="pill">${n.source}</span></td></tr>`).join('') + '</table>';
+  } catch(e){}
+}
+async function refresh(){ loadSummary(); loadJumps(); loadTopics(); loadNews(); }
+refresh(); setInterval(refresh, 5000);
+</script>
+{% endblock %}

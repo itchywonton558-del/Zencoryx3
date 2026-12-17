@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ ticker }}{% endblock %}
+{% block content %}
+<h2 style="margin-top:0">📄 <span id="m-title">{{ ticker }}</span>
+  <span id="m-status" class="pill">…</span>
+  <span id="m-res" class="pill"></span></h2>
+<div class="cards">
+  <div class="card"><div class="k">Yes bid</div><div class="v" id="m-bid">…</div></div>
+  <div class="card"><div class="k">Yes ask</div><div class="v" id="m-ask">…</div></div>
+  <div class="card"><div class="k">Last</div><div class="v" id="m-last">…</div></div>
+  <div class="card"><div class="k">Volume / liquidity</div><div class="v" id="m-vol">…</div></div>
+</div>
+
+<div class="btnrow" id="winsel">
+  <span class="muted small" style="align-self:center">X-axis span:</span>
+  <button class="btn" data-w="60s">60 s</button>
+  <button class="btn" data-w="5m">5 min</button>
+  <button class="btn active" data-w="30m">30 min</button>
+  <button class="btn" data-w="1h">1 h</button>
+  <button class="btn" data-w="6h">6 h</button>
+  <button class="btn" data-w="24h">24 h</button>
+</div>
+
+<div class="two">
+  <div class="chartwrap"><canvas id="chart"></canvas></div>
+  <div>
+    <h2 style="margin-top:0">💧 Liquidity (contracts at price)</h2>
+    <table id="book">
+      <tr><th>Price ¢</th><th>Contracts</th><th>Side</th></tr>
+    </table>
+    <div class="muted small" id="book-note">top 8 levels each side</div>
+  </div>
+</div>
+
+<h2>🚨 Jumps ≥ $0.10 in this window</h2>
+<div id="mjumps" class="small"><span class="muted">none yet</span></div>
+
+<h2>📰 Linked stories for this market</h2>
+<div id="mnews" class="small"><span class="muted">none</span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const TICKER = {{ ticker|tojson }};
+let span = '30m', chart = null, data = [];
+async function loadMeta(){
+  try {
+    const d = await j('/api/market/' + encodeURIComponent(TICKER));
+    const m = d.market;
+    document.getElementById('m-title').textContent = m.title || TICKER;
+    document.getElementById('m-status').textContent = m.status;
+    document.getElementById('m-status').className = 'pill ' + (m.status==='open'?'open':'resolved');
+    const res = document.getElementById('m-res');
+    if (m.result){ res.textContent = 'resolved ' + m.result.toUpperCase(); res.className = 'pill ' + m.result; }
+    document.getElementById('m-bid').textContent = m.yes_bid;
+    document.getElementById('m-ask').textContent = m.yes_ask;
+    document.getElementById('m-last').textContent = m.last_price;
+    document.getElementById('m-vol').textContent = `${m.volume||0} / ${m.liquidity||0}`;
+    const news = d.news || [];
+    document.getElementById('mnews').innerHTML = news.length
+      ? news.map(n=>`<div>🔗 <a href="${n.url}" target="_blank" rel="noopener" style="color:var(--acc)">${n.headline}</a> <span class="pill">${n.source}</span> ${new Date(n.ts*1000).toLocaleTimeString([], {hour12:false})}</div>`).join('')
+      : '<span class="muted">no stories linked to this market</span>';
+  } catch(e){}
+}
+async function loadBook(){
+  try {
+    const d = await j('/api/orderbook/' + encodeURIComponent(TICKER));
+    const yes = (d.orderbook.yes||[]).slice(0,8), no = (d.orderbook.no||[]).slice(0,8);
+    let rows = yes.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td class="up">yes bid</td></tr>`);
+    rows = rows.concat(no.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td class="dn">no bid</td></tr>`));
+    document.getElementById('book').innerHTML =
+      '<tr><th>Price ¢</th><th>Contracts</th><th>Bid side</th></tr>' + rows.join('');
+  } catch(e){}
+}
+function render(){
+  const ctx = document.getElementById('chart');
+  const xs = data.map(p=>p[0]), ys = data.map(p=>p[1]);
+  const spanS = {'60s':60,'5m':300,'30m':1800,'1h':3600,'6h':21600,'24h':86400}[span];
+  const jumps = (window._jumps||[]);
+  const cfg = {
+    type:'line',
+    data:{ labels: xs, datasets:[{
+      data: ys, borderColor:'#58a6ff', borderWidth:1.6, pointRadius:0,
+      tension:.15, fill:{target:'origin', above:'#58a6ff18'}
+    }]},
+    options:{
+      animation:false, responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index', intersect:false},
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{
+          title: it => fmtTs(it[0].parsed.x, spanS),
+          label: it => 'price ¢ ' + it.parsed.y.toFixed(1) } } },
+      scales:{
+        x:{ type:'linear',
+            ticks:{ maxTicksLimit:8, color:'#8b949e',
+                    callback: v => fmtTs(v, spanS) },
+            grid:{color:'#262c36'} },
+        y:{ min:0, max:100, ticks:{color:'#8b949e', callback:v=>v+'¢'},
+            grid:{color:'#262c36'} }
+      }
+    }
+  };
+  if (chart) chart.destroy();
+  chart = new Chart(ctx, cfg);
+}
+async function loadHistory(){
+  try {
+    const d = await j('/api/history/' + encodeURIComponent(TICKER) + '?window=' + span);
+    data = d.series || [];
+    window._jumps = d.jumps || [];
+    render();
+    const el = document.getElementById('mjumps');
+    el.innerHTML = d.jumps.length
+      ? d.jumps.map(x=>`<div class="${x.delta>=0?'up':'dn'}"><b>${x.delta>=0?'+':''}${x.delta}</b> at ${new Date(x.ts*1000).toLocaleTimeString([], {hour12:false})}
+          ${(x.news&&x.news.length)? x.news.map(n=>` — 🔗 <a href="${n.url}" target="_blank" rel="noopener" style="color:var(--acc)">${n.headline}</a>`).join('') : ' <span class="muted">(no linked story)</span>'}</div>`).join('')
+      : '<span class="muted">no ≥$0.10 moves in this span</span>';
+  } catch(e){}
+}
+document.getElementById('winsel').addEventListener('click', e => {
+  const b = e.target.closest('.btn'); if (!b) return;
+  span = b.dataset.w;
+  document.querySelectorAll('#winsel .btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  loadHistory();
+});
+async function refresh(){ loadMeta(); loadBook(); loadHistory(); }
+refresh(); setInterval(refresh, 5000);
+</script>
+{% endblock %}

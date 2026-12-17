@@ -269,9 +269,14 @@ def settle(client: KalshiClient, ledger: Ledger) -> List[dict]:
     return changed
 
 
-def build_slate_rows(today_rows: List[dict], close_in: float = 21600.0) -> List[dict]:
-    """Signal rows -> emulator slate payload (ticker, seeded mid, latent coin)."""
+def build_slate_rows(today_rows: List[dict], close_in: float = 21600.0,
+                     base_ts: Optional[float] = None) -> List[dict]:
+    """Signal rows -> emulator slate payload (ticker, seeded mid, latent coin).
+
+    close_in is sent as a duration; the emulator computes close_ts on its own
+    sim clock (server authority — client clock bases are never trusted)."""
     out = []
+    base = base_ts if base_ts is not None else time.time()
     for r in today_rows:
         line = int(r["line"]) if r.get("line") is not None else 0
         stat = r["stat"]
@@ -290,7 +295,7 @@ def build_slate_rows(today_rows: List[dict], close_in: float = 21600.0) -> List[
             "title": title, "category": r.get("league", "?"),
             "subcategory": stat, "market_p": r.get("market_p", 0.5),
             "p_true_demo": p_true_demo,
-            "close_ts": time.time() + close_in,
+            "close_ts": base + close_in,
         })
     return out
 
@@ -333,17 +338,18 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
     if data_mode == "SIMULATED":
         try:
             client.request("POST", "/sim/load_slate",
-                           json_body={"rows": build_slate_rows(todays)})
+                           json_body={"rows": build_slate_rows(todays),
+                                      "close_in": 21600})
         except KalshiAPIError:
             pass
 
     trades = execute(client, bets, ledger, specs, data_mode, rho=rho)
 
     if fast_forward:
-        # demo time control: jump past the slate's close and settle
+        # demo time control: jump precisely to the next market close and settle
         try:
             client.request("POST", "/sim/accelerate",
-                           json_body={"seconds": 22_000})
+                           json_body={"to": "next_close"})
         except KalshiAPIError:
             pass
     settled = settle(client, ledger) if (settle_after or fast_forward) else []

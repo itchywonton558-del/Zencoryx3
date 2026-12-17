@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Suggestions{% endblock %}
+{% block content %}
+<h2 style="margin-top:0">💡 Suggestions for improving the desk & site</h2>
+<p class="muted">Dedicated review queue — anyone can read a suggestion, its rationale,
+and its status. Items here never auto-apply; a human approves each change.</p>
+<div id="sugg"><span class="muted">loading…</span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function load(){
+  try {
+    const d = await j('/api/suggestions');
+    const items = d.suggestions || [];
+    document.getElementById('sugg').innerHTML = items.length
+      ? '<table><tr><th>#</th><th>Suggestion</th><th>Why</th><th>Area</th><th>Status</th></tr>' +
+        items.map((s,i)=>`<tr><td>${i+1}</td><td>${s.title}</td><td class="muted">${s.why}</td>
+          <td><span class="pill">${s.area}</span></td>
+          <td><span class="pill ${s.status==='done'?'open':''}">${s.status||'proposed'}</span></td></tr>`).join('') + '</table>'
+      : '<div class="muted">No suggestions loaded.</div>';
+  } catch(e){}
+}
+load();
+</script>
+{% endblock %}

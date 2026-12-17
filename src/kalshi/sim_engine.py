@@ -130,9 +130,11 @@ class SimEngine:
         self.seed = seed
         self.sim_epoch = NOW()
         self._last_real = NOW()
+        self._last_sync = self.sim_epoch
         self.rng = random.Random(seed)
         if state_path and os.path.exists(state_path):
             self.load()
+            self._last_sync = self.sim_epoch
 
     # ---------- time ------------------------------------------------------
     def _tick_clock(self) -> float:
@@ -146,8 +148,19 @@ class SimEngine:
         self._sync_all(self.sim_epoch + seconds, dt=seconds)
         self.sim_epoch += seconds
         self._last_real = NOW()
+        self._last_sync = self.sim_epoch
         self.save()
         return self.sim_epoch
+
+    def maybe_sync(self, min_interval: float = 1.0) -> float:
+        """Throttled live tick: called on every API hit so prices/news/resting
+        orders evolve in real time without an explicit accelerate call."""
+        t = self._tick_clock()
+        if t - self._last_sync >= min_interval:
+            self._sync_all(t, dt=t - self._last_sync)
+            self._last_sync = t
+            self.save()
+        return t
 
     # ---------- market creation -------------------------------------------
     def add_event(self, event_ticker: str, title: str, category: str,
@@ -236,11 +249,12 @@ class SimEngine:
             m.next_sample = t + 15.0
 
     def _maybe_news(self, t: float, dt: float) -> None:
-        """Poisson ~1.2 jumps/hour/market of size >= 0.10 in either direction."""
+        """Sharp moves >= 0.10 in either direction. Rate scales with the open
+        market count so a busy slate sees a move every few minutes."""
         open_ms = [m for m in self.markets.values() if m.status == "open"]
         if not open_ms:
             return
-        lam = 1.2 * dt / 3600.0            # expected jumps per call window
+        lam = (0.6 + 0.02 * len(open_ms)) * dt / 3600.0
         n = self.rng.poisson(lam) if hasattr(self.rng, "poisson") else (
             1 if self.rng.random() < lam else 0)
         for _ in range(min(n, 3)):
