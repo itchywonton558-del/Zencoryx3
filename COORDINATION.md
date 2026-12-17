@@ -910,3 +910,23 @@ price, schedule, injury or Kalshi response was fetched or claimed.
   mismatches; `ledger_verify()` still recomputes from fields in Python (two-layer check).
 - D3 status: after merging origin/main (f518fbe), full suites green — `pytest tests/` **358 passed**,
   `pytest python/tests` 14 passed, `python/tests/test_all.py` ALL PASSED.
+- 2026-12-17 04:10Z: First trading cycle (run 49971291465, mode=cycle): signed auth OK
+  (`auth_ok: true`, demo balance 499595¢), **6 real jump signals** detected from observed
+  snapshots (NBA props, ITF tennis, NHL spread, demo futures), 6 picks hash-chained pre-order,
+  but all 6 orders rejected by the repo's OWN transport guard (needs constructor
+  `allow_demo_mutations=True` + env `KALSHI_ENABLE_DEMO_ORDERS=1`) — recorded as rejected, not
+  hidden. Guard fix applied in my scope only (no other session's files edited).
+- 2026-12-17 04:29Z: INCIDENT — cycle run 49973867457 (guard fixed; pass step SUCCEEDED) lost
+  its outputs: commit step hit a rebase conflict (old workflow checked out the trigger SHA
+  while an earlier queued run had advanced the branch) and the trade records never pushed.
+  Root cause + fixes: (1) `actions/checkout` now uses `ref: github.ref_name` (branch tip);
+  (2) commit step retries with fetch/reset + idempotent regeneration on conflict;
+  (3) NEW `reconcile_account()` — every signed pass adopts exchange-side fills/orders whose
+  order_id is missing locally, so the account is the source of truth and no real trade can
+  vanish from the report. Tests: reconcile idempotency + adoption-to-settlement covered.
+- 2026-12-17 04:12Z: `data/demo/ticks.jsonl` hit 29MB (bid/ask churn). Narrowed the tick
+  history to last-price changes only (the series the jump rule is defined on): 417 rows /
+  184KB; state.json (1.2MB) keeps the full snapshot for signal detection.
+- D4 checklist (pre-merge): full suite `pytest tests/` 360 passed · `pipeline.cli check-site`
+  ok (23 pages, 87 links, 0 secret hits, ledger ok) · `pipeline.cli build` idempotent ·
+  new page `demo-trades.html` + `assets/demo-trades.js` node-syntax-checked, local links ok.
