@@ -436,6 +436,7 @@ def capture(
     base: str,
     *,
     top: int = 12,
+    top_props: int = 8,
     max_points: int = 400,
     max_resolutions: int = 25,
     market_pages: int = 2,
@@ -572,10 +573,18 @@ def capture(
     # "Open" on the exchange still includes games that are effectively decided (0.00 / 1.00).
     # Those are counted and excluded from the head: a board of decided markets is noise.
     def is_decided(market: dict[str, Any]) -> bool:
-        mid = market.get("mid")
-        if mid is None:
+        """A market with an empty side is not tradable, even though its mid reads 0.50.
+
+        A prop quoting 0.00 / 1.00 is finished or never traded; averaging that into a 0.50 mid
+        was how the first props-only board ended up full of decided markets. The test is on the
+        two quotes, never on their average.
+        """
+        bid, ask = market.get("yes_bid"), market.get("yes_ask")
+        if bid is None or ask is None:
             return True
-        return mid <= 0.02 or mid >= 0.98
+        if bid <= 0.01 or ask >= 0.99:
+            return True
+        return ask <= bid
 
     def rank(market: dict[str, Any]) -> tuple[float, float, float]:
         return (
@@ -586,15 +595,43 @@ def capture(
 
     tradable = [m for m in open_markets if not is_decided(m)]
     decided = [m for m in open_markets if is_decided(m)]
-    tradable.sort(key=rank, reverse=True)
-    tracked = tradable[:top]
+
+    # A player prop carries a strike and a participant; a game market carries neither. They are
+    # published as two groups, because game-winner volume would otherwise bury every prop.
+    for market in tradable + decided:
+        market["kind"] = (
+            "prop"
+            if (
+                market.get("floor_strike") is not None
+                or market.get("cap_strike") is not None
+                or market.get("primary_participant_key") is not None
+            )
+            else "game"
+        )
+
+    # Prefer games that have not started yet, then volume: a board of finished games is history,
+    # not a board. Markets with no occurrence time keep their volume order.
+    def upcoming(market: dict[str, Any]) -> int:
+        when = parse_iso(market.get("occurrence_datetime")) or parse_iso(market.get("close_time"))
+        return 1 if (when is not None and when >= now) else 0
+
+    def order(market: dict[str, Any]) -> tuple[int, float, float, float]:
+        return (upcoming(market), *rank(market))
+
+    games = sorted((m for m in tradable if m["kind"] == "game"), key=order, reverse=True)
+    props = sorted((m for m in tradable if m["kind"] == "prop"), key=order, reverse=True)
+    tracked = games[:top] + props[:top_props]
     document["markets"] = tracked
     document["truncation"] = {
         "markets_seen": len(open_markets),
         "markets_tradable": len(tradable),
         "markets_excluded_decided": len(decided),
+        "decided_rule": "no yes_bid, no yes_ask, bid > 0.01, ask < 0.99, ask > bid",
         "markets_published": len(tracked),
+        "games_tradable": len(games),
+        "props_tradable": len(props),
         "top": top,
+        "top_props": top_props,
         "note": (
             "Only the highest-24h-volume open markets that are not effectively decided "
             "(mid outside 0.02-0.98, or unquoted) get books, candles and chart space. "
@@ -658,6 +695,8 @@ def capture(
     document["provenance"] = fetcher.provenance
     document["errors"] = fetcher.errors
     document["counts"] = {
+        "games_published": sum(1 for m in tracked if m.get("kind") == "game"),
+        "props_published": sum(1 for m in tracked if m.get("kind") == "prop"),
         "requests": len(fetcher.provenance),
         "requests_ok": sum(1 for p in fetcher.provenance if p["status"] == 200),
         "series_checked": len(document["series_status"]),
@@ -707,7 +746,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", default=DEFAULT_BASE, help="Trade API base URL (default: demo)")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output JSON path")
-    parser.add_argument("--top", type=int, default=12, help="open markets to publish in detail")
+    parser.add_argument("--top", type=int, default=12, help="game markets to publish in detail")
+    parser.add_argument("--top-props", type=int, default=8, help="player-prop markets to publish")
     parser.add_argument("--max-points", type=int, default=400, help="chart points per market")
     parser.add_argument("--max-resolutions", type=int, default=25, help="settled rows per series")
     parser.add_argument("--market-pages", type=int, default=2, help="pages of 200 open markets per series")
@@ -725,6 +765,7 @@ def main(argv: list[str] | None = None) -> int:
     document = capture(
         args.base,
         top=args.top,
+        top_props=args.top_props,
         max_points=args.max_points,
         max_resolutions=args.max_resolutions,
         market_pages=args.market_pages,

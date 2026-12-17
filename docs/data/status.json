@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T03:44:16Z",
+ "generated_at": "2026-12-17T04:05:33Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -48,9 +48,9 @@
  "data_files": {
   "events.json": 443008,
   "falsification.json": 15427,
-  "flagged.json": 13754,
+  "flagged.json": 14493,
   "injuries.json": 965,
-  "kalshi_sports.json": 450263,
+  "kalshi_sports.json": 573688,
   "ledger.json": 14178,
   "markets.json": 236873,
   "paper.json": 16607,
@@ -59,10 +59,11 @@
   "rotations.json": 7223,
   "slate.json": 15585,
   "sources.json": 18368,
-  "status.json": 1586,
+  "status.json": 1650,
   "strategies.json": 37959,
   "validation.json": 10822,
-  "verification.json": 10316
+  "verification.json": 10316,
+  "verified_slate.json": 69076
  },
- "build_hash": "a385d644e4f6762d4198e7554d00d6f2ac852cb873ad48c5d8d02cc003df99f1"
+ "build_hash": "52d35d2bab746ba6dc71cd73f7673ad4559e7b35d2ce324f289bb859649596a2"
 }

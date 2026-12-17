@@ -15,6 +15,7 @@
     ]},
     { label: "Data", links: [
       ["slate.html", "Slate & results"],
+      ["verified-slate.html", "Verified slate (live)"],
       ["injuries.html", "Injuries"],
       ["rotations.html", "Rotations"],
     ]},
@@ -28,6 +29,7 @@
     ]},
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
+      ["market-lab.html", "Market lab (replays)"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],

@@ -128,3 +128,21 @@ executed in *this* session and says so.
 - Verification on the rebased checkout: `.venv/bin/python -m pytest -q tests python/tests` →
   **255 passed**, including the upstream workflow regression test. `python -m pipeline.cli prereg`
   and `check-site` also passed (7 frozen registrations, 70 internal links, zero secret-scan hits).
+
+## 9. Live demo execution path — session `arena-5275780a` (2026-12-17)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Supplied Ed25519 key loads and derives the published public key | **verified locally** | `3d9e7741…36bfc5` matches `artifacts/signing_selfcheck.json`; key used in memory only, never written to the repo |
+| `src/kalshi/client.py` speaks the real v2 unified-book schema | **fixed** | `POST /portfolio/events/orders`, `side=bid\|ask`, `price` dollars, `count` string; regression tests in `tests/test_kalshi_v2_schema.py` |
+| Orderbook route aligned with the real API | **fixed** | `GET /markets/{ticker}/orderbook` (emulator keeps `/orderbooks/{ticker}` as an alias) |
+| Orders refused on a non-demo host | **added** | `src/kalshi/client.py::_check_demo`; test `test_client_refuses_a_non_demo_host` |
+| Emulator accepts the same v2 routes | **added** | `POST /portfolio/events/orders`, `DELETE /portfolio/events/orders/{id}`, `GET /markets/{ticker}/orderbook` |
+| `LIVE_DEMO` on synthetic fixture signals | **fail-closed** | refused unless `--allow-synthetic-signals`; every pick/trade stamped `signal_source=SIMULATED_FIXTURE` |
+| Scheduled demo-live workflow | **added** | `.github/workflows/demo_live.yml`; writes `blocked` evidence when secrets are absent, never prints key material |
+| **Still open:** repo secrets cannot be set from this session | **blocked** | `gh secret set` → `403 Resource not accessible by integration` (token lacks `actions: write`). Until the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, the workflow records `blocked` and no demo order is placed. |
+| **Still open:** Kalshi acceptance of a signed request | **unproven** | the demo hosts are unreachable from the sandbox (curl `35`); the v2 schema is confirmed by a third-party reference, not by Kalshi's own docs or the demo host (F-10). |
+
+**Manual review needed:** add the two repository secrets (one time, by a token with
+`actions: write`), then trigger `Live demo trading (v2, fail-closed)` manually. The first run's
+`reports/live_demo/run.json` is the acceptance test for the signed request.

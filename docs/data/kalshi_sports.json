@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T03:44:24Z",
+ "generated_at": "2026-12-17T03:52:41Z",
  "schema": "kalshi_sports/1",
  "environment": "demo",
  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
@@ -417,16 +417,17 @@
    "yes_ask": 0.44,
    "no_bid": 0.56,
    "no_ask": 0.58,
-   "last_price": 0.42,
+   "last_price": 0.44,
    "previous_price": 0.39,
-   "yes_bid_size": 239.56,
-   "yes_ask_size": 259.84,
-   "volume": 1371824.81,
-   "volume_24h": 763898.49,
-   "open_interest": 32422.87,
+   "yes_bid_size": 532.62,
+   "yes_ask_size": 472.61,
+   "volume": 1375474.1,
+   "volume_24h": 766209.53,
+   "open_interest": 32604.22,
    "spread": 0.02,
    "mid": 0.43,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNFLGAME-26DEC20JACHOU-HOU",
@@ -455,20 +456,21 @@
    "settlement_value_dollars": null,
    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU",
    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
-   "yes_bid": 0.57,
+   "yes_bid": 0.56,
    "yes_ask": 0.58,
    "no_bid": 0.42,
-   "no_ask": 0.43,
+   "no_ask": 0.44,
    "last_price": 0.58,
-   "previous_price": 0.61,
-   "yes_bid_size": 63.25,
-   "yes_ask_size": 559.4,
-   "volume": 1354558.76,
-   "volume_24h": 752376.24,
-   "open_interest": 32876.38,
-   "spread": 0.01,
-   "mid": 0.575,
-   "missing_fields": []
+   "previous_price": 0.62,
+   "yes_bid_size": 374.27,
+   "yes_ask_size": 296.21,
+   "volume": 1358914.37,
+   "volume_24h": 754406.73,
+   "open_interest": 32907.75,
+   "spread": 0.02,
+   "mid": 0.57,
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNCAAFGAME-26DEC19TTUMIA-TTU",
@@ -503,14 +505,15 @@
    "no_ask": 0.75,
    "last_price": 0.25,
    "previous_price": 0.25,
-   "yes_bid_size": 321.75,
-   "yes_ask_size": 331.03,
-   "volume": 827920.51,
-   "volume_24h": 611845.76,
-   "open_interest": 19402.63,
+   "yes_bid_size": 134.93,
+   "yes_ask_size": 392.97,
+   "volume": 829450.22,
+   "volume_24h": 612049.78,
+   "open_interest": 19213.24,
    "spread": 0.01,
    "mid": 0.255,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNCAAFGAME-26DEC19TTUMIA-MIA",
@@ -543,16 +546,17 @@
    "yes_ask": 0.76,
    "no_bid": 0.24,
    "no_ask": 0.25,
-   "last_price": 0.75,
-   "previous_price": 0.74,
-   "yes_bid_size": 669.94,
-   "yes_ask_size": 732.23,
-   "volume": 812718.82,
-   "volume_24h": 608531.69,
-   "open_interest": 19995.41,
+   "last_price": 0.76,
+   "previous_price": 0.75,
+   "yes_bid_size": 542.89,
+   "yes_ask_size": 506.21,
+   "volume": 814548.97,
+   "volume_24h": 609092.31,
+   "open_interest": 19990.74,
    "spread": 0.01,
    "mid": 0.755,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNFLGAME-26DEC19CHIBUF-CHI",
@@ -587,14 +591,15 @@
    "no_ask": 0.59,
    "last_price": 0.41,
    "previous_price": 0.41,
-   "yes_bid_size": 318.83,
-   "yes_ask_size": 1.42,
-   "volume": 1175085.35,
-   "volume_24h": 588477.98,
-   "open_interest": 33249.36,
+   "yes_bid_size": 746.06,
+   "yes_ask_size": 120.0,
+   "volume": 1176811.5,
+   "volume_24h": 587664.93,
+   "open_interest": 33184.56,
    "spread": 0.01,
    "mid": 0.415,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNFLGAME-26DEC19CHIBUF-BUF",
@@ -623,20 +628,21 @@
    "settlement_value_dollars": null,
    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF",
    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
-   "yes_bid": 0.58,
+   "yes_bid": 0.57,
    "yes_ask": 0.59,
    "no_bid": 0.41,
-   "no_ask": 0.42,
-   "last_price": 0.59,
-   "previous_price": 0.57,
-   "yes_bid_size": 120.0,
-   "yes_ask_size": 535.69,
-   "volume": 1150363.79,
-   "volume_24h": 569561.53,
-   "open_interest": 32204.87,
-   "spread": 0.01,
-   "mid": 0.585,
-   "missing_fields": []
+   "no_ask": 0.43,
+   "last_price": 0.57,
+   "previous_price": 0.59,
+   "yes_bid_size": 278.18,
+   "yes_ask_size": 507.01,
+   "volume": 1152103.97,
+   "volume_24h": 567343.02,
+   "open_interest": 32292.69,
+   "spread": 0.02,
+   "mid": 0.58,
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNFLGAME-26DEC20ATLWAS-ATL",
@@ -670,15 +676,16 @@
    "no_bid": 0.69,
    "no_ask": 0.7,
    "last_price": 0.3,
-   "previous_price": 0.32,
+   "previous_price": 0.29,
    "yes_bid_size": 588.78,
    "yes_ask_size": 666.98,
    "volume": 712619.26,
-   "volume_24h": 435574.81,
+   "volume_24h": 431306.62,
    "open_interest": 26176.03,
    "spread": 0.01,
    "mid": 0.305,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNFLGAME-26DEC20ATLWAS-WAS",
@@ -712,15 +719,16 @@
    "no_bid": 0.29,
    "no_ask": 0.3,
    "last_price": 0.7,
-   "previous_price": 0.7,
+   "previous_price": 0.69,
    "yes_bid_size": 360.23,
    "yes_ask_size": 360.23,
    "volume": 709944.4,
-   "volume_24h": 429426.68,
+   "volume_24h": 423964.49,
    "open_interest": 26732.23,
    "spread": 0.01,
    "mid": 0.705,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNCAAFGAME-26DEC19BSUTEX-BSU",
@@ -755,14 +763,15 @@
    "no_ask": 0.9,
    "last_price": 0.11,
    "previous_price": 0.11,
-   "yes_bid_size": 176.64,
-   "yes_ask_size": 235.37,
-   "volume": 3143235.42,
-   "volume_24h": 359134.45,
-   "open_interest": 18064.66,
+   "yes_bid_size": 396.95,
+   "yes_ask_size": 159.55,
+   "volume": 3146165.97,
+   "volume_24h": 360458.38,
+   "open_interest": 18246.27,
    "spread": 0.01,
    "mid": 0.105,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNCAAFGAME-26DEC19BSUTEX-TEX",
@@ -795,16 +804,17 @@
    "yes_ask": 0.9,
    "no_bid": 0.1,
    "no_ask": 0.11,
-   "last_price": 0.89,
-   "previous_price": 0.91,
-   "yes_bid_size": 204.4,
-   "yes_ask_size": 28.92,
-   "volume": 3111245.46,
-   "volume_24h": 345309.24,
-   "open_interest": 18062.35,
+   "last_price": 0.9,
+   "previous_price": 0.9,
+   "yes_bid_size": 282.15,
+   "yes_ask_size": 382.67,
+   "volume": 3113369.36,
+   "volume_24h": 346608.81,
+   "open_interest": 18142.87,
    "spread": 0.01,
    "mid": 0.895,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNCAAFGAME-26DEC18INDBYU-BYU",
@@ -839,14 +849,15 @@
    "no_ask": 0.53,
    "last_price": 0.48,
    "previous_price": 0.49,
-   "yes_bid_size": 573.71,
-   "yes_ask_size": 502.76,
-   "volume": 1275487.64,
-   "volume_24h": 284129.26,
-   "open_interest": 10271.58,
+   "yes_bid_size": 235.3,
+   "yes_ask_size": 70.67,
+   "volume": 1277547.12,
+   "volume_24h": 285285.89,
+   "open_interest": 10373.14,
    "spread": 0.01,
    "mid": 0.475,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
   },
   {
    "ticker": "KXNCAAFGAME-26DEC18INDBYU-IND",
@@ -879,16 +890,369 @@
    "yes_ask": 0.53,
    "no_bid": 0.47,
    "no_ask": 0.48,
-   "last_price": 0.53,
-   "previous_price": 0.51,
-   "yes_bid_size": 221.48,
-   "yes_ask_size": 10.76,
-   "volume": 1275679.79,
-   "volume_24h": 282452.09,
-   "open_interest": 8858.58,
+   "last_price": 0.52,
+   "previous_price": 0.52,
+   "yes_bid_size": 706.47,
+   "yes_ask_size": 209.37,
+   "volume": 1276669.54,
+   "volume_24h": 282487.5,
+   "open_interest": 8877.67,
    "spread": 0.01,
    "mid": 0.525,
-   "missing_fields": []
+   "missing_fields": [],
+   "kind": "game"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15",
+   "event_ticker": "KXNBAPTS-26DEC16MILHOU",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Fred VanVleet: 15+ points",
+   "yes_sub_title": "Fred VanVleet: 15+",
+   "no_sub_title": "Fred VanVleet: 15+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 14.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T11:36:18Z",
+   "close_time": "2026-12-19T01:30:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:30:00Z",
+   "rules_primary": "If Fred VanVleet records 15+ points in the Milwaukee vs Houston Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MILHOU",
+   "yes_bid": 0.02,
+   "yes_ask": 0.05,
+   "no_bid": 0.95,
+   "no_ask": 0.98,
+   "last_price": 0.08,
+   "previous_price": 0.0,
+   "yes_bid_size": 557.32,
+   "yes_ask_size": 557.32,
+   "volume": 12.0,
+   "volume_24h": 12.0,
+   "open_interest": 12.0,
+   "spread": 0.03,
+   "mid": 0.035,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "event_ticker": "KXNBAPTS-26DEC16MIAMEM",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Zach Edey: 5+ points",
+   "yes_sub_title": "Zach Edey: 5+",
+   "no_sub_title": "Zach Edey: 5+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 4.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T20:36:35Z",
+   "close_time": "2026-12-19T01:00:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:00:00Z",
+   "rules_primary": "If Zach Edey records 5+ points in the Miami vs Memphis Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MIAMEM",
+   "yes_bid": 0.97,
+   "yes_ask": 0.98,
+   "no_bid": 0.02,
+   "no_ask": 0.03,
+   "last_price": 0.39,
+   "previous_price": 0.0,
+   "yes_bid_size": 643.46,
+   "yes_ask_size": 643.46,
+   "volume": 10.0,
+   "volume_24h": 10.0,
+   "open_interest": 10.0,
+   "spread": 0.01,
+   "mid": 0.975,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "event_ticker": "KXNBAPTS-26DEC16MILHOU",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Brayden Burries: 15+ points",
+   "yes_sub_title": "Brayden Burries: 15+",
+   "no_sub_title": "Brayden Burries: 15+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 14.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T12:36:27Z",
+   "close_time": "2026-12-19T01:30:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:30:00Z",
+   "rules_primary": "If Brayden Burries records 15+ points in the Milwaukee vs Houston Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MILHOU",
+   "yes_bid": 0.23,
+   "yes_ask": 0.34,
+   "no_bid": 0.66,
+   "no_ask": 0.77,
+   "last_price": 0.13,
+   "previous_price": 0.0,
+   "yes_bid_size": 457.8,
+   "yes_ask_size": 457.8,
+   "volume": 10.0,
+   "volume_24h": 10.0,
+   "open_interest": 10.0,
+   "spread": 0.11,
+   "mid": 0.285,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15",
+   "event_ticker": "KXNBAPTS-26DEC16MILHOU",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Kevin Durant: 15+ points",
+   "yes_sub_title": "Kevin Durant: 15+",
+   "no_sub_title": "Kevin Durant: 15+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 14.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T11:36:18Z",
+   "close_time": "2026-12-19T01:30:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:30:00Z",
+   "rules_primary": "If Kevin Durant records 15+ points in the Milwaukee vs Houston Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MILHOU",
+   "yes_bid": 0.9,
+   "yes_ask": 0.93,
+   "no_bid": 0.07,
+   "no_ask": 0.1,
+   "last_price": 0.92,
+   "previous_price": 0.0,
+   "yes_bid_size": 513.37,
+   "yes_ask_size": 513.37,
+   "volume": 9.0,
+   "volume_24h": 9.0,
+   "open_interest": 9.0,
+   "spread": 0.03,
+   "mid": 0.915,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "event_ticker": "KXNBAPTS-26DEC16MILHOU",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Marcus Smart: 10+ points",
+   "yes_sub_title": "Marcus Smart: 10+",
+   "no_sub_title": "Marcus Smart: 10+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 9.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T13:36:11Z",
+   "close_time": "2026-12-19T01:30:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:30:00Z",
+   "rules_primary": "If Marcus Smart records 10+ points in the Milwaukee vs Houston Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MILHOU",
+   "yes_bid": 0.03,
+   "yes_ask": 0.09,
+   "no_bid": 0.91,
+   "no_ask": 0.97,
+   "last_price": 0.17,
+   "previous_price": 0.0,
+   "yes_bid_size": 392.73,
+   "yes_ask_size": 392.73,
+   "volume": 8.0,
+   "volume_24h": 8.0,
+   "open_interest": 8.0,
+   "spread": 0.06,
+   "mid": 0.06,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10",
+   "event_ticker": "KXNBAPTS-26DEC16MILHOU",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Ryan Rollins: 10+ points",
+   "yes_sub_title": "Ryan Rollins: 10+",
+   "no_sub_title": "Ryan Rollins: 10+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 9.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T11:36:18Z",
+   "close_time": "2026-12-19T01:30:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:30:00Z",
+   "rules_primary": "If Ryan Rollins records 10+ points in the Milwaukee vs Houston Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MILHOU",
+   "yes_bid": 0.95,
+   "yes_ask": 0.98,
+   "no_bid": 0.02,
+   "no_ask": 0.05,
+   "last_price": 0.97,
+   "previous_price": 0.0,
+   "yes_bid_size": 541.17,
+   "yes_ask_size": 541.17,
+   "volume": 5.0,
+   "volume_24h": 5.0,
+   "open_interest": 5.0,
+   "spread": 0.03,
+   "mid": 0.965,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "event_ticker": "KXNBAPTS-26DEC16MIAMEM",
+   "series_ticker": "KXNBAPTS",
+   "league": "nba",
+   "title": "Ryan Conwell: 15+ points",
+   "yes_sub_title": "Ryan Conwell: 15+",
+   "no_sub_title": "Ryan Conwell: 15+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 14.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T05:36:15Z",
+   "close_time": "2026-12-19T01:00:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:00:00Z",
+   "rules_primary": "If Ryan Conwell records 15+ points in the Miami vs Memphis Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC16MIAMEM",
+   "yes_bid": 0.02,
+   "yes_ask": 0.37,
+   "no_bid": 0.63,
+   "no_ask": 0.98,
+   "last_price": 0.22,
+   "previous_price": 0.0,
+   "yes_bid_size": 331.04,
+   "yes_ask_size": 331.04,
+   "volume": 4.0,
+   "volume_24h": 4.0,
+   "open_interest": 4.0,
+   "spread": 0.35,
+   "mid": 0.195,
+   "missing_fields": [],
+   "kind": "prop"
+  },
+  {
+   "ticker": "KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16",
+   "event_ticker": "KXNBAREB-26DEC16NYKNOP",
+   "series_ticker": "KXNBAREB",
+   "league": "nba",
+   "title": "Karl-Anthony Towns: 16+ rebounds",
+   "yes_sub_title": "Karl-Anthony Towns: 16+",
+   "no_sub_title": "Karl-Anthony Towns: 16+",
+   "status": "active",
+   "market_type": "binary",
+   "strike_type": "greater",
+   "floor_strike": 15.5,
+   "cap_strike": null,
+   "primary_participant_key": "basketball_player",
+   "custom_strike_keys": [
+    "basketball_player",
+    "basketball_team"
+   ],
+   "open_time": "2026-12-16T10:36:25Z",
+   "close_time": "2026-12-19T01:00:00Z",
+   "occurrence_datetime": null,
+   "expected_expiration_time": "2026-12-17T04:00:00Z",
+   "rules_primary": "If Karl-Anthony Towns records 16+ rebounds in the New York vs New Orleans Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+   "result": null,
+   "settlement_ts": null,
+   "settlement_value_dollars": null,
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16",
+   "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC16NYKNOP",
+   "yes_bid": 0.02,
+   "yes_ask": 0.06,
+   "no_bid": 0.94,
+   "no_ask": 0.98,
+   "last_price": 0.05,
+   "previous_price": 0.0,
+   "yes_bid_size": 326.46,
+   "yes_ask_size": 326.46,
+   "volume": 3.0,
+   "volume_24h": 3.0,
+   "open_interest": 3.0,
+   "spread": 0.04,
+   "mid": 0.04,
+   "missing_fields": [],
+   "kind": "prop"
   }
  ],
  "history": {
@@ -3043,6 +3407,96 @@
     "px_src": "snapshot_ask",
     "v": 1371824.81,
     "oi": 32422.87
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.44,
+    "px_src": "trade",
+    "v": 556.9,
+    "oi": 32285.36
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.42,
+    "ask": 0.43,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 437.72,
+    "oi": 32275.44
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.42,
+    "ask": 0.43,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 459.24,
+    "oi": 32383.69
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 243.05,
+    "oi": 32508.3
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 448.75,
+    "oi": 32499.44
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.44,
+    "px_src": "snapshot_ask",
+    "v": 1373675.49,
+    "oi": 32493.58
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 675.13,
+    "oi": 32591.77
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.42,
+    "ask": 0.43,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 362.05,
+    "oi": 32639.28
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 291.74,
+    "oi": 32611.57
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.42,
+    "ask": 0.44,
+    "px": 0.44,
+    "px_src": "snapshot_ask",
+    "v": 1375474.1,
+    "oi": 32604.22
    }
   ],
   "KXNFLGAME-26DEC20JACHOU-HOU": [
@@ -5187,6 +5641,96 @@
     "px_src": "snapshot_ask",
     "v": 1354558.76,
     "oi": 32876.38
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.56,
+    "px_src": "trade",
+    "v": 845.83,
+    "oi": 32451.96
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.58,
+    "px_src": "trade",
+    "v": 734.2,
+    "oi": 32731.6
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.57,
+    "ask": 0.58,
+    "px": 0.58,
+    "px_src": "trade",
+    "v": 629.0,
+    "oi": 32651.7
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.57,
+    "ask": 0.58,
+    "px": 0.58,
+    "px_src": "trade",
+    "v": 474.62,
+    "oi": 32610.78
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.57,
+    "ask": 0.58,
+    "px": 0.57,
+    "px_src": "trade",
+    "v": 585.43,
+    "oi": 32663.61
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.58,
+    "px_src": "snapshot_ask",
+    "v": 1357347.96,
+    "oi": 32643.26
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.56,
+    "px_src": "trade",
+    "v": 405.03,
+    "oi": 32791.64
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.56,
+    "px_src": "trade",
+    "v": 353.47,
+    "oi": 32823.91
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.56,
+    "px_src": "trade",
+    "v": 419.13,
+    "oi": 32846.87
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.56,
+    "ask": 0.58,
+    "px": 0.58,
+    "px_src": "snapshot_ask",
+    "v": 1358914.37,
+    "oi": 32907.75
    }
   ],
   "KXNCAAFGAME-26DEC19TTUMIA-TTU": [
@@ -7142,6 +7686,96 @@
     "px_src": "snapshot_ask",
     "v": 827920.51,
     "oi": 19402.63
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.26,
+    "px_src": "trade",
+    "v": 284.98,
+    "oi": 19287.61
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.25,
+    "px_src": "trade",
+    "v": 125.53,
+    "oi": 19255.65
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.26,
+    "px_src": "trade",
+    "v": 12.52,
+    "oi": 19255.65
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.26,
+    "px_src": "trade",
+    "v": 226.35,
+    "oi": 19315.98
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.25,
+    "px_src": "trade",
+    "v": 228.75,
+    "oi": 19339.66
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.26,
+    "px_src": "snapshot_ask",
+    "v": 828830.7,
+    "oi": 19307.6
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.26,
+    "px_src": "trade",
+    "v": 115.81,
+    "oi": 19307.6
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.25,
+    "px_src": "trade",
+    "v": 103.05,
+    "oi": 19357.66
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.25,
+    "px_src": "trade",
+    "v": 98.63,
+    "oi": 19370.19
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.25,
+    "ask": 0.26,
+    "px": 0.26,
+    "px_src": "snapshot_ask",
+    "v": 829450.22,
+    "oi": 19213.24
    }
   ],
   "KXNCAAFGAME-26DEC19TTUMIA-MIA": [
@@ -8980,6 +9614,96 @@
     "px_src": "snapshot_ask",
     "v": 812718.82,
     "oi": 19995.41
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 302.39,
+    "oi": 20200.64
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 396.21,
+    "oi": 19890.67
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 34.08,
+    "oi": 19924.75
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 190.05,
+    "oi": 19906.18
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 116.64,
+    "oi": 19934.24
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.76,
+    "px_src": "snapshot_ask",
+    "v": 813679.34,
+    "oi": 19920.01
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.76,
+    "px_src": "trade",
+    "v": 142.29,
+    "oi": 20022.49
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 308.1,
+    "oi": 19971.83
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.75,
+    "px_src": "trade",
+    "v": 322.25,
+    "oi": 19978.9
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.75,
+    "ask": 0.76,
+    "px": 0.76,
+    "px_src": "snapshot_ask",
+    "v": 814548.97,
+    "oi": 19990.74
    }
   ],
   "KXNFLGAME-26DEC19CHIBUF-CHI": [
@@ -11223,6 +11947,96 @@
     "px_src": "snapshot_ask",
     "v": 1175085.35,
     "oi": 33249.36
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.41,
+    "px_src": "trade",
+    "v": 160.96,
+    "oi": 33292.02
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.41,
+    "px_src": "trade",
+    "v": 342.11,
+    "oi": 33246.16
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 78.23,
+    "oi": 33245.93
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 153.54,
+    "oi": 33254.52
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 153.04,
+    "oi": 33352.38
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.42,
+    "px_src": "snapshot_ask",
+    "v": 1175833.06,
+    "oi": 33254.52
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.41,
+    "ask": 0.43,
+    "px": 0.42,
+    "px_src": "trade",
+    "v": 259.11,
+    "oi": 33344.76
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.41,
+    "ask": 0.43,
+    "px": 0.43,
+    "px_src": "trade",
+    "v": 371.19,
+    "oi": 33317.94
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.41,
+    "px_src": "trade",
+    "v": 150.01,
+    "oi": 33251.39
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.41,
+    "ask": 0.42,
+    "px": 0.42,
+    "px_src": "snapshot_ask",
+    "v": 1176811.5,
+    "oi": 33184.56
    }
   ],
   "KXNFLGAME-26DEC19CHIBUF-BUF": [
@@ -13439,6 +14253,96 @@
     "px_src": "snapshot_ask",
     "v": 1150363.79,
     "oi": 32204.87
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.58,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "trade",
+    "v": 222.97,
+    "oi": 32204.87
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.58,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "trade",
+    "v": 320.91,
+    "oi": 32204.87
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.58,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "trade",
+    "v": 39.24,
+    "oi": 32212.26
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.58,
+    "px_src": "trade",
+    "v": 180.15,
+    "oi": 32206.4
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.57,
+    "px_src": "trade",
+    "v": 271.01,
+    "oi": 32320.14
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "snapshot_ask",
+    "v": 1151228.1,
+    "oi": 32320.14
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "trade",
+    "v": 218.51,
+    "oi": 32264.35
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "trade",
+    "v": 270.17,
+    "oi": 32270.61
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "trade",
+    "v": 328.49,
+    "oi": 32294.28
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.57,
+    "ask": 0.59,
+    "px": 0.59,
+    "px_src": "snapshot_ask",
+    "v": 1152103.97,
+    "oi": 32292.69
    }
   ],
   "KXNFLGAME-26DEC20ATLWAS-ATL": [
@@ -13849,6 +14753,24 @@
    },
    {
     "t": 1797479064,
+    "bid": 0.3,
+    "ask": 0.31,
+    "px": 0.31,
+    "px_src": "snapshot_ask",
+    "v": 712619.26,
+    "oi": 26176.03
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.3,
+    "ask": 0.31,
+    "px": 0.31,
+    "px_src": "snapshot_ask",
+    "v": 712619.26,
+    "oi": 26176.03
+   },
+   {
+    "t": 1797479561,
     "bid": 0.3,
     "ask": 0.31,
     "px": 0.31,
@@ -14382,6 +15304,24 @@
    },
    {
     "t": 1797479064,
+    "bid": 0.7,
+    "ask": 0.71,
+    "px": 0.71,
+    "px_src": "snapshot_ask",
+    "v": 709944.4,
+    "oi": 26732.23
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.7,
+    "ask": 0.71,
+    "px": 0.71,
+    "px_src": "snapshot_ask",
+    "v": 709944.4,
+    "oi": 26732.23
+   },
+   {
+    "t": 1797479561,
     "bid": 0.7,
     "ask": 0.71,
     "px": 0.71,
@@ -16622,6 +17562,96 @@
     "px_src": "snapshot_ask",
     "v": 3143235.42,
     "oi": 18064.66
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.11,
+    "px_src": "trade",
+    "v": 380.24,
+    "oi": 18143.44
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.11,
+    "px_src": "trade",
+    "v": 90.51,
+    "oi": 18180.73
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.1,
+    "px_src": "trade",
+    "v": 225.59,
+    "oi": 18129.33
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.1,
+    "px_src": "trade",
+    "v": 600.0,
+    "oi": 18129.33
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.11,
+    "px_src": "trade",
+    "v": 363.52,
+    "oi": 18129.33
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.11,
+    "px_src": "snapshot_ask",
+    "v": 3144593.82,
+    "oi": 18129.33
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.1,
+    "px_src": "trade",
+    "v": 420.53,
+    "oi": 18129.33
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.1,
+    "px_src": "trade",
+    "v": 300.45,
+    "oi": 18167.26
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.11,
+    "px_src": "trade",
+    "v": 179.77,
+    "oi": 18347.03
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.1,
+    "ask": 0.11,
+    "px": 0.11,
+    "px_src": "snapshot_ask",
+    "v": 3146165.97,
+    "oi": 18246.27
    }
   ],
   "KXNCAAFGAME-26DEC19BSUTEX-TEX": [
@@ -18847,6 +19877,96 @@
     "px_src": "snapshot_ask",
     "v": 3111245.46,
     "oi": 18062.35
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.9,
+    "px_src": "trade",
+    "v": 612.7,
+    "oi": 18249.47
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.89,
+    "px_src": "trade",
+    "v": 219.85,
+    "oi": 18049.47
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.9,
+    "px_src": "trade",
+    "v": 329.27,
+    "oi": 18304.59
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.9,
+    "px_src": "trade",
+    "v": 258.6,
+    "oi": 18163.79
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.89,
+    "px_src": "trade",
+    "v": 107.26,
+    "oi": 18226.87
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.9,
+    "px_src": "snapshot_ask",
+    "v": 3112480.39,
+    "oi": 18175.26
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.89,
+    "px_src": "trade",
+    "v": 191.9,
+    "oi": 18249.47
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.9,
+    "px_src": "trade",
+    "v": 291.0,
+    "oi": 18142.87
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.89,
+    "px_src": "trade",
+    "v": 170.59,
+    "oi": 18142.87
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.89,
+    "ask": 0.9,
+    "px": 0.9,
+    "px_src": "snapshot_ask",
+    "v": 3113369.36,
+    "oi": 18142.87
    }
   ],
   "KXNCAAFGAME-26DEC18INDBYU-BYU": [
@@ -21054,6 +22174,96 @@
     "px_src": "snapshot_ask",
     "v": 1275487.64,
     "oi": 10271.58
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.47,
+    "px_src": "trade",
+    "v": 91.79,
+    "oi": 10260.87
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "trade",
+    "v": 143.65,
+    "oi": 10251.32
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "trade",
+    "v": 234.07,
+    "oi": 10282.82
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "trade",
+    "v": 233.23,
+    "oi": 10393.68
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "trade",
+    "v": 239.85,
+    "oi": 10288.78
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "snapshot_ask",
+    "v": 1276437.07,
+    "oi": 10288.78
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.47,
+    "px_src": "trade",
+    "v": 433.22,
+    "oi": 10239.68
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.47,
+    "px_src": "trade",
+    "v": 323.74,
+    "oi": 10234.86
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "trade",
+    "v": 266.0,
+    "oi": 10420.95
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.48,
+    "px_src": "snapshot_ask",
+    "v": 1277547.12,
+    "oi": 10373.14
    }
   ],
   "KXNCAAFGAME-26DEC18INDBYU-IND": [
@@ -23279,6 +24489,3595 @@
     "px_src": "snapshot_ask",
     "v": 1275679.79,
     "oi": 8858.58
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.52,
+    "px_src": "trade",
+    "v": 206.38,
+    "oi": 8849.54
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.53,
+    "px_src": "trade",
+    "v": 93.53,
+    "oi": 8863.08
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.52,
+    "px_src": "trade",
+    "v": 167.09,
+    "oi": 8908.36
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.52,
+    "px_src": "trade",
+    "v": 83.44,
+    "oi": 8908.01
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.52,
+    "px_src": "trade",
+    "v": 83.77,
+    "oi": 8915.27
+   },
+   {
+    "t": 1797479341,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.53,
+    "px_src": "snapshot_ask",
+    "v": 1276171.67,
+    "oi": 8915.27
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.53,
+    "px_src": "trade",
+    "v": 113.22,
+    "oi": 8908.01
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.52,
+    "px_src": "trade",
+    "v": 117.9,
+    "oi": 9002.04
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.53,
+    "px_src": "trade",
+    "v": 198.7,
+    "oi": 8923.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.52,
+    "ask": 0.53,
+    "px": 0.53,
+    "px_src": "snapshot_ask",
+    "v": 1276669.54,
+    "oi": 8877.67
+   }
+  ],
+  "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15": [
+   {
+    "t": 1797465600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469200,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475440,
+    "bid": 0.45,
+    "ask": 0.49,
+    "px": 0.47,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475500,
+    "bid": 0.45,
+    "ask": 0.5,
+    "px": 0.475,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475620,
+    "bid": 0.48,
+    "ask": 0.49,
+    "px": 0.485,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.46,
+    "ask": 0.5,
+    "px": 0.48,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.48,
+    "ask": 0.5,
+    "px": 0.49,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475860,
+    "bid": 0.46,
+    "ask": 0.5,
+    "px": 0.48,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475980,
+    "bid": 0.49,
+    "ask": 0.5,
+    "px": 0.495,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.45,
+    "ask": 0.5,
+    "px": 0.475,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.41,
+    "ask": 0.48,
+    "px": 0.445,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476220,
+    "bid": 0.26,
+    "ask": 0.4,
+    "px": 0.33,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476280,
+    "bid": 0.31,
+    "ask": 0.41,
+    "px": 0.36,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476340,
+    "bid": 0.4,
+    "ask": 0.41,
+    "px": 0.405,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.36,
+    "ask": 0.37,
+    "px": 0.365,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476460,
+    "bid": 0.32,
+    "ask": 0.35,
+    "px": 0.335,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476520,
+    "bid": 0.33,
+    "ask": 0.34,
+    "px": 0.335,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476580,
+    "bid": 0.28,
+    "ask": 0.37,
+    "px": 0.325,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476640,
+    "bid": 0.3,
+    "ask": 0.31,
+    "px": 0.305,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476700,
+    "bid": 0.23,
+    "ask": 0.26,
+    "px": 0.245,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476760,
+    "bid": 0.23,
+    "ask": 0.26,
+    "px": 0.245,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476820,
+    "bid": 0.28,
+    "ask": 0.29,
+    "px": 0.285,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476880,
+    "bid": 0.18,
+    "ask": 0.19,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476940,
+    "bid": 0.14,
+    "ask": 0.17,
+    "px": 0.155,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477000,
+    "bid": 0.16,
+    "ask": 0.21,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477060,
+    "bid": 0.15,
+    "ask": 0.16,
+    "px": 0.155,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477120,
+    "bid": 0.15,
+    "ask": 0.17,
+    "px": 0.16,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477180,
+    "bid": 0.18,
+    "ask": 0.23,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477240,
+    "bid": 0.13,
+    "ask": 0.17,
+    "px": 0.15,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477300,
+    "bid": 0.1,
+    "ask": 0.12,
+    "px": 0.11,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477360,
+    "bid": 0.07,
+    "ask": 0.12,
+    "px": 0.095,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477420,
+    "bid": 0.08,
+    "ask": 0.13,
+    "px": 0.105,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477480,
+    "bid": 0.06,
+    "ask": 0.12,
+    "px": 0.09,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477540,
+    "bid": 0.05,
+    "ask": 0.09,
+    "px": 0.07,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477600,
+    "bid": 0.04,
+    "ask": 0.1,
+    "px": 0.07,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477660,
+    "bid": 0.06,
+    "ask": 0.09,
+    "px": 0.075,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477720,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477780,
+    "bid": 0.05,
+    "ask": 0.1,
+    "px": 0.075,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477840,
+    "bid": 0.05,
+    "ask": 0.08,
+    "px": 0.065,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477900,
+    "bid": 0.04,
+    "ask": 0.1,
+    "px": 0.07,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477960,
+    "bid": 0.02,
+    "ask": 0.07,
+    "px": 0.045,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478020,
+    "bid": 0.04,
+    "ask": 0.11,
+    "px": 0.075,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478080,
+    "bid": 0.04,
+    "ask": 0.05,
+    "px": 0.045,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478140,
+    "bid": 0.03,
+    "ask": 0.08,
+    "px": 0.055,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478200,
+    "bid": 0.03,
+    "ask": 0.08,
+    "px": 0.055,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478260,
+    "bid": 0.04,
+    "ask": 0.19,
+    "px": 0.08,
+    "px_src": "trade",
+    "v": 12.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478320,
+    "bid": 0.04,
+    "ask": 0.06,
+    "px": 0.05,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478380,
+    "bid": 0.03,
+    "ask": 0.06,
+    "px": 0.045,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478440,
+    "bid": 0.04,
+    "ask": 0.06,
+    "px": 0.05,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478500,
+    "bid": 0.02,
+    "ask": 0.05,
+    "px": 0.035,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478860,
+    "bid": 0.02,
+    "ask": 0.03,
+    "px": 0.025,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478920,
+    "bid": 0.03,
+    "ask": 0.07,
+    "px": 0.05,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797478980,
+    "bid": 0.03,
+    "ask": 0.06,
+    "px": 0.045,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479040,
+    "bid": 0.03,
+    "ask": 0.06,
+    "px": 0.045,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.02,
+    "ask": 0.04,
+    "px": 0.03,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.02,
+    "ask": 0.03,
+    "px": 0.025,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.02,
+    "ask": 0.04,
+    "px": 0.03,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.02,
+    "ask": 0.06,
+    "px": 0.04,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.02,
+    "ask": 0.05,
+    "px": 0.035,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 12.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.02,
+    "ask": 0.05,
+    "px": 0.05,
+    "px_src": "snapshot_ask",
+    "v": 12.0,
+    "oi": 12.0
+   }
+  ],
+  "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5": [
+   {
+    "t": 1797473520,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.475,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797473640,
+    "bid": 0.46,
+    "ask": 0.48,
+    "px": 0.47,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797473880,
+    "bid": 0.47,
+    "ask": 0.48,
+    "px": 0.475,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474060,
+    "bid": 0.47,
+    "ask": 0.51,
+    "px": 0.49,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474180,
+    "bid": 0.47,
+    "ask": 0.49,
+    "px": 0.48,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474360,
+    "bid": 0.48,
+    "ask": 0.49,
+    "px": 0.485,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474420,
+    "bid": 0.45,
+    "ask": 0.7,
+    "px": 0.575,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474480,
+    "bid": 0.46,
+    "ask": 0.52,
+    "px": 0.49,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474540,
+    "bid": 0.4,
+    "ask": 0.71,
+    "px": 0.555,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474600,
+    "bid": 0.37,
+    "ask": 0.38,
+    "px": 0.375,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474660,
+    "bid": 0.3,
+    "ask": 0.34,
+    "px": 0.32,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474720,
+    "bid": 0.27,
+    "ask": 0.49,
+    "px": 0.38,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474780,
+    "bid": 0.47,
+    "ask": 0.51,
+    "px": 0.49,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474840,
+    "bid": 0.47,
+    "ask": 0.51,
+    "px": 0.49,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797474960,
+    "bid": 0.49,
+    "ask": 0.89,
+    "px": 0.69,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475020,
+    "bid": 0.46,
+    "ask": 0.66,
+    "px": 0.56,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475080,
+    "bid": 0.41,
+    "ask": 0.46,
+    "px": 0.435,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475140,
+    "bid": 0.13,
+    "ask": 0.41,
+    "px": 0.27,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475200,
+    "bid": 0.26,
+    "ask": 0.41,
+    "px": 0.335,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475260,
+    "bid": 0.32,
+    "ask": 0.38,
+    "px": 0.35,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475320,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475380,
+    "bid": 0.35,
+    "ask": 0.39,
+    "px": 0.37,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475440,
+    "bid": 0.33,
+    "ask": 0.39,
+    "px": 0.36,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475560,
+    "bid": 0.27,
+    "ask": 0.48,
+    "px": 0.375,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475620,
+    "bid": 0.27,
+    "ask": 0.57,
+    "px": 0.42,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.13,
+    "ask": 0.73,
+    "px": 0.43,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475740,
+    "bid": 0.26,
+    "ask": 0.37,
+    "px": 0.315,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.24,
+    "ask": 0.35,
+    "px": 0.295,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475860,
+    "bid": 0.4,
+    "ask": 0.51,
+    "px": 0.455,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475920,
+    "bid": 0.41,
+    "ask": 0.46,
+    "px": 0.435,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475980,
+    "bid": 0.38,
+    "ask": 0.44,
+    "px": 0.41,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.41,
+    "ask": 0.49,
+    "px": 0.39,
+    "px_src": "trade",
+    "v": 10.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.4,
+    "ask": 0.46,
+    "px": 0.43,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476220,
+    "bid": 0.3,
+    "ask": 0.44,
+    "px": 0.37,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476280,
+    "bid": 0.27,
+    "ask": 0.93,
+    "px": 0.6,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476340,
+    "bid": 0.27,
+    "ask": 0.32,
+    "px": 0.295,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.26,
+    "ask": 0.32,
+    "px": 0.29,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476460,
+    "bid": 0.26,
+    "ask": 0.32,
+    "px": 0.29,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476520,
+    "bid": 0.24,
+    "ask": 0.31,
+    "px": 0.275,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476580,
+    "bid": 0.24,
+    "ask": 0.47,
+    "px": 0.355,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476640,
+    "bid": 0.14,
+    "ask": 0.54,
+    "px": 0.34,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476700,
+    "bid": 0.37,
+    "ask": 0.78,
+    "px": 0.575,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476760,
+    "bid": 0.15,
+    "ask": 0.52,
+    "px": 0.335,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476820,
+    "bid": 0.11,
+    "ask": 0.32,
+    "px": 0.215,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476880,
+    "bid": 0.15,
+    "ask": 0.3,
+    "px": 0.225,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797476940,
+    "bid": 0.12,
+    "ask": 0.48,
+    "px": 0.3,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477000,
+    "bid": 0.09,
+    "ask": 0.4,
+    "px": 0.245,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477060,
+    "bid": 0.11,
+    "ask": 0.41,
+    "px": 0.26,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477120,
+    "bid": 0.07,
+    "ask": 0.38,
+    "px": 0.225,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477180,
+    "bid": 0.13,
+    "ask": 0.54,
+    "px": 0.335,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477240,
+    "bid": 0.09,
+    "ask": 0.45,
+    "px": 0.27,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477300,
+    "bid": 0.25,
+    "ask": 0.48,
+    "px": 0.365,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477360,
+    "bid": 0.97,
+    "ask": 0.98,
+    "px": 0.975,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.97,
+    "ask": 0.98,
+    "px": 0.98,
+    "px_src": "snapshot_ask",
+    "v": 10.0,
+    "oi": 10.0
+   }
+  ],
+  "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15": [
+   {
+    "t": 1797429600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797440400,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797444000,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797447600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797451200,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797454800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797458400,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797462000,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797465600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797470700,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797470820,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471120,
+    "bid": 0.42,
+    "ask": 1.0,
+    "px": 0.71,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471180,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471240,
+    "bid": 0.42,
+    "ask": 1.0,
+    "px": 0.71,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471300,
+    "bid": 0.42,
+    "ask": 1.0,
+    "px": 0.71,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471360,
+    "bid": 0.42,
+    "ask": 1.0,
+    "px": 0.71,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471420,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471480,
+    "bid": 0.42,
+    "ask": 0.99,
+    "px": 0.705,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797471540,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797472800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475440,
+    "bid": 0.17,
+    "ask": 0.19,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475560,
+    "bid": 0.18,
+    "ask": 0.19,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475620,
+    "bid": 0.17,
+    "ask": 0.2,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.13,
+    "ask": 0.19,
+    "px": 0.16,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.08,
+    "ask": 0.21,
+    "px": 0.145,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476220,
+    "bid": 0.1,
+    "ask": 0.24,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476280,
+    "bid": 0.16,
+    "ask": 0.22,
+    "px": 0.19,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476340,
+    "bid": 0.16,
+    "ask": 0.2,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.14,
+    "ask": 0.2,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476460,
+    "bid": 0.15,
+    "ask": 0.21,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476580,
+    "bid": 0.1,
+    "ask": 0.2,
+    "px": 0.15,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476640,
+    "bid": 0.15,
+    "ask": 0.21,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476700,
+    "bid": 0.16,
+    "ask": 0.2,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476820,
+    "bid": 0.19,
+    "ask": 0.2,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476880,
+    "bid": 0.19,
+    "ask": 0.2,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476940,
+    "bid": 0.17,
+    "ask": 0.2,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477000,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477060,
+    "bid": 0.19,
+    "ask": 0.2,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477120,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477180,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477240,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477300,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477360,
+    "bid": 0.14,
+    "ask": 0.18,
+    "px": 0.16,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477420,
+    "bid": 0.13,
+    "ask": 0.18,
+    "px": 0.155,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477480,
+    "bid": 0.14,
+    "ask": 0.17,
+    "px": 0.155,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477540,
+    "bid": 0.07,
+    "ask": 0.28,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477600,
+    "bid": 0.13,
+    "ask": 0.28,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477660,
+    "bid": 0.14,
+    "ask": 0.26,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477720,
+    "bid": 0.16,
+    "ask": 0.23,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477780,
+    "bid": 0.13,
+    "ask": 0.19,
+    "px": 0.13,
+    "px_src": "trade",
+    "v": 10.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477840,
+    "bid": 0.13,
+    "ask": 0.19,
+    "px": 0.16,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477900,
+    "bid": 0.15,
+    "ask": 0.18,
+    "px": 0.165,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797477960,
+    "bid": 0.07,
+    "ask": 0.28,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478020,
+    "bid": 0.1,
+    "ask": 0.17,
+    "px": 0.135,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478080,
+    "bid": 0.05,
+    "ask": 0.12,
+    "px": 0.085,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478140,
+    "bid": 0.05,
+    "ask": 0.07,
+    "px": 0.06,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478200,
+    "bid": 0.07,
+    "ask": 0.11,
+    "px": 0.09,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478260,
+    "bid": 0.09,
+    "ask": 0.11,
+    "px": 0.1,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478320,
+    "bid": 0.06,
+    "ask": 0.1,
+    "px": 0.08,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478380,
+    "bid": 0.05,
+    "ask": 0.08,
+    "px": 0.065,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478440,
+    "bid": 0.05,
+    "ask": 0.08,
+    "px": 0.065,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478500,
+    "bid": 0.08,
+    "ask": 0.15,
+    "px": 0.115,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478560,
+    "bid": 0.08,
+    "ask": 0.13,
+    "px": 0.105,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478620,
+    "bid": 0.06,
+    "ask": 0.16,
+    "px": 0.11,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478680,
+    "bid": 0.08,
+    "ask": 0.1,
+    "px": 0.09,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478740,
+    "bid": 0.12,
+    "ask": 0.38,
+    "px": 0.25,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478800,
+    "bid": 0.12,
+    "ask": 0.35,
+    "px": 0.235,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478860,
+    "bid": 0.14,
+    "ask": 0.32,
+    "px": 0.23,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478920,
+    "bid": 0.27,
+    "ask": 0.38,
+    "px": 0.325,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797478980,
+    "bid": 0.28,
+    "ask": 0.37,
+    "px": 0.325,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479040,
+    "bid": 0.3,
+    "ask": 0.37,
+    "px": 0.335,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.25,
+    "ask": 0.35,
+    "px": 0.3,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.25,
+    "ask": 0.33,
+    "px": 0.29,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.25,
+    "ask": 0.33,
+    "px": 0.29,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.26,
+    "ask": 0.31,
+    "px": 0.285,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.28,
+    "ask": 0.35,
+    "px": 0.315,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.25,
+    "ask": 0.31,
+    "px": 0.28,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.21,
+    "ask": 0.28,
+    "px": 0.245,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.23,
+    "ask": 0.34,
+    "px": 0.285,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 10.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.23,
+    "ask": 0.34,
+    "px": 0.34,
+    "px_src": "snapshot_ask",
+    "v": 10.0,
+    "oi": 10.0
+   }
+  ],
+  "KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15": [
+   {
+    "t": 1797475440,
+    "bid": 0.89,
+    "ask": 0.92,
+    "px": 0.905,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475500,
+    "bid": 0.89,
+    "ask": 0.92,
+    "px": 0.905,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475560,
+    "bid": 0.89,
+    "ask": 0.91,
+    "px": 0.9,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.86,
+    "ask": 0.93,
+    "px": 0.895,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475740,
+    "bid": 0.88,
+    "ask": 0.94,
+    "px": 0.91,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.91,
+    "ask": 0.94,
+    "px": 0.925,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.93,
+    "ask": 0.94,
+    "px": 0.935,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.9,
+    "ask": 0.93,
+    "px": 0.915,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.9,
+    "ask": 0.93,
+    "px": 0.915,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478020,
+    "bid": 0.9,
+    "ask": 0.93,
+    "px": 0.92,
+    "px_src": "trade",
+    "v": 9.0,
+    "oi": 9.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.9,
+    "ask": 0.93,
+    "px": 0.93,
+    "px_src": "snapshot_ask",
+    "v": 9.0,
+    "oi": 9.0
+   }
+  ],
+  "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10": [
+   {
+    "t": 1797451200,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797454800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797458400,
+    "bid": 0.0,
+    "ask": 0.99,
+    "px": 0.495,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797462000,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797465600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469380,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469440,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469740,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469800,
+    "bid": 0.0,
+    "ask": 0.99,
+    "px": 0.495,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469860,
+    "bid": 0.0,
+    "ask": 0.99,
+    "px": 0.495,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469920,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469980,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797470040,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797470100,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797472800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475440,
+    "bid": 0.19,
+    "ask": 0.22,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.21,
+    "ask": 0.22,
+    "px": 0.215,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475740,
+    "bid": 0.22,
+    "ask": 0.23,
+    "px": 0.225,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.2,
+    "ask": 0.32,
+    "px": 0.26,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475860,
+    "bid": 0.16,
+    "ask": 0.32,
+    "px": 0.24,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475920,
+    "bid": 0.18,
+    "ask": 0.33,
+    "px": 0.255,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475980,
+    "bid": 0.16,
+    "ask": 0.32,
+    "px": 0.24,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476040,
+    "bid": 0.16,
+    "ask": 0.29,
+    "px": 0.225,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.16,
+    "ask": 0.26,
+    "px": 0.21,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.14,
+    "ask": 0.37,
+    "px": 0.255,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476220,
+    "bid": 0.12,
+    "ask": 0.18,
+    "px": 0.15,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476280,
+    "bid": 0.15,
+    "ask": 0.21,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476340,
+    "bid": 0.19,
+    "ask": 0.22,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.15,
+    "ask": 0.2,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476460,
+    "bid": 0.15,
+    "ask": 0.19,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476520,
+    "bid": 0.17,
+    "ask": 0.19,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476580,
+    "bid": 0.15,
+    "ask": 0.25,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476640,
+    "bid": 0.18,
+    "ask": 0.2,
+    "px": 0.19,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476700,
+    "bid": 0.13,
+    "ask": 0.16,
+    "px": 0.145,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476760,
+    "bid": 0.13,
+    "ask": 0.19,
+    "px": 0.16,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476820,
+    "bid": 0.17,
+    "ask": 0.2,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476940,
+    "bid": 0.18,
+    "ask": 0.19,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477000,
+    "bid": 0.16,
+    "ask": 0.18,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477060,
+    "bid": 0.18,
+    "ask": 0.2,
+    "px": 0.19,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477120,
+    "bid": 0.18,
+    "ask": 0.2,
+    "px": 0.19,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477180,
+    "bid": 0.16,
+    "ask": 0.21,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477240,
+    "bid": 0.16,
+    "ask": 0.23,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477300,
+    "bid": 0.16,
+    "ask": 0.2,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477360,
+    "bid": 0.16,
+    "ask": 0.2,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477420,
+    "bid": 0.16,
+    "ask": 0.19,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477480,
+    "bid": 0.16,
+    "ask": 0.18,
+    "px": 0.17,
+    "px_src": "trade",
+    "v": 8.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797477540,
+    "bid": 0.12,
+    "ask": 0.17,
+    "px": 0.145,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797477600,
+    "bid": 0.12,
+    "ask": 0.17,
+    "px": 0.145,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797477660,
+    "bid": 0.12,
+    "ask": 0.15,
+    "px": 0.135,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797477780,
+    "bid": 0.12,
+    "ask": 0.13,
+    "px": 0.125,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797477900,
+    "bid": 0.13,
+    "ask": 0.14,
+    "px": 0.135,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797477960,
+    "bid": 0.13,
+    "ask": 0.27,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478020,
+    "bid": 0.24,
+    "ask": 0.28,
+    "px": 0.26,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478080,
+    "bid": 0.18,
+    "ask": 0.26,
+    "px": 0.22,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478140,
+    "bid": 0.17,
+    "ask": 0.23,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478200,
+    "bid": 0.17,
+    "ask": 0.23,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478260,
+    "bid": 0.21,
+    "ask": 0.24,
+    "px": 0.225,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478320,
+    "bid": 0.2,
+    "ask": 0.24,
+    "px": 0.22,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478380,
+    "bid": 0.2,
+    "ask": 0.31,
+    "px": 0.255,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478440,
+    "bid": 0.09,
+    "ask": 0.28,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478500,
+    "bid": 0.25,
+    "ask": 0.46,
+    "px": 0.355,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478560,
+    "bid": 0.2,
+    "ask": 0.23,
+    "px": 0.215,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478620,
+    "bid": 0.19,
+    "ask": 0.22,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478680,
+    "bid": 0.23,
+    "ask": 0.25,
+    "px": 0.24,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478740,
+    "bid": 0.05,
+    "ask": 0.1,
+    "px": 0.075,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478800,
+    "bid": 0.04,
+    "ask": 0.08,
+    "px": 0.06,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478860,
+    "bid": 0.1,
+    "ask": 0.14,
+    "px": 0.12,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478920,
+    "bid": 0.1,
+    "ask": 0.13,
+    "px": 0.115,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797478980,
+    "bid": 0.08,
+    "ask": 0.11,
+    "px": 0.095,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479040,
+    "bid": 0.08,
+    "ask": 0.13,
+    "px": 0.105,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479100,
+    "bid": 0.04,
+    "ask": 0.09,
+    "px": 0.065,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479160,
+    "bid": 0.03,
+    "ask": 0.09,
+    "px": 0.06,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479220,
+    "bid": 0.05,
+    "ask": 0.11,
+    "px": 0.08,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479280,
+    "bid": 0.06,
+    "ask": 0.11,
+    "px": 0.085,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479340,
+    "bid": 0.06,
+    "ask": 0.09,
+    "px": 0.075,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479400,
+    "bid": 0.06,
+    "ask": 0.09,
+    "px": 0.075,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479460,
+    "bid": 0.03,
+    "ask": 0.09,
+    "px": 0.06,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479520,
+    "bid": 0.04,
+    "ask": 0.09,
+    "px": 0.065,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 8.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.03,
+    "ask": 0.09,
+    "px": 0.09,
+    "px_src": "snapshot_ask",
+    "v": 8.0,
+    "oi": 8.0
+   }
+  ],
+  "KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10": [
+   {
+    "t": 1797475440,
+    "bid": 0.84,
+    "ask": 0.88,
+    "px": 0.86,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475500,
+    "bid": 0.85,
+    "ask": 0.88,
+    "px": 0.865,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475560,
+    "bid": 0.84,
+    "ask": 0.88,
+    "px": 0.86,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475620,
+    "bid": 0.83,
+    "ask": 0.88,
+    "px": 0.855,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.85,
+    "ask": 0.88,
+    "px": 0.865,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.87,
+    "ask": 0.89,
+    "px": 0.88,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475920,
+    "bid": 0.87,
+    "ask": 0.9,
+    "px": 0.885,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797475980,
+    "bid": 0.87,
+    "ask": 0.89,
+    "px": 0.88,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.76,
+    "ask": 0.87,
+    "px": 0.815,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.77,
+    "ask": 0.87,
+    "px": 0.82,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476220,
+    "bid": 0.95,
+    "ask": 0.98,
+    "px": 0.965,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.95,
+    "ask": 0.98,
+    "px": 0.965,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478140,
+    "bid": 0.95,
+    "ask": 0.98,
+    "px": 0.97,
+    "px_src": "trade",
+    "v": 5.0,
+    "oi": 5.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.95,
+    "ask": 0.98,
+    "px": 0.98,
+    "px_src": "snapshot_ask",
+    "v": 5.0,
+    "oi": 5.0
+   }
+  ],
+  "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15": [
+   {
+    "t": 1797473520,
+    "bid": 0.21,
+    "ask": 0.22,
+    "px": 0.215,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797473640,
+    "bid": 0.2,
+    "ask": 0.22,
+    "px": 0.22,
+    "px_src": "trade",
+    "v": 4.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474180,
+    "bid": 0.19,
+    "ask": 0.22,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474240,
+    "bid": 0.19,
+    "ask": 0.22,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474300,
+    "bid": 0.19,
+    "ask": 0.22,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474420,
+    "bid": 0.1,
+    "ask": 0.33,
+    "px": 0.215,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474480,
+    "bid": 0.13,
+    "ask": 0.22,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474540,
+    "bid": 0.15,
+    "ask": 0.22,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474600,
+    "bid": 0.14,
+    "ask": 0.22,
+    "px": 0.18,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474660,
+    "bid": 0.14,
+    "ask": 0.21,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474720,
+    "bid": 0.13,
+    "ask": 0.21,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474780,
+    "bid": 0.12,
+    "ask": 0.23,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474840,
+    "bid": 0.14,
+    "ask": 0.23,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474900,
+    "bid": 0.16,
+    "ask": 0.23,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797474960,
+    "bid": 0.13,
+    "ask": 0.21,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475020,
+    "bid": 0.14,
+    "ask": 0.21,
+    "px": 0.175,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475080,
+    "bid": 0.18,
+    "ask": 0.21,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475140,
+    "bid": 0.12,
+    "ask": 0.19,
+    "px": 0.155,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475200,
+    "bid": 0.06,
+    "ask": 0.23,
+    "px": 0.145,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475260,
+    "bid": 0.08,
+    "ask": 0.41,
+    "px": 0.245,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475320,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475380,
+    "bid": 0.28,
+    "ask": 0.53,
+    "px": 0.405,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475440,
+    "bid": 0.21,
+    "ask": 0.33,
+    "px": 0.27,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475500,
+    "bid": 0.22,
+    "ask": 0.31,
+    "px": 0.265,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475560,
+    "bid": 0.19,
+    "ask": 0.32,
+    "px": 0.255,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475620,
+    "bid": 0.25,
+    "ask": 0.32,
+    "px": 0.285,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475680,
+    "bid": 0.26,
+    "ask": 0.34,
+    "px": 0.3,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475740,
+    "bid": 0.26,
+    "ask": 0.34,
+    "px": 0.3,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475800,
+    "bid": 0.25,
+    "ask": 0.31,
+    "px": 0.28,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475860,
+    "bid": 0.24,
+    "ask": 0.29,
+    "px": 0.265,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475920,
+    "bid": 0.22,
+    "ask": 0.26,
+    "px": 0.24,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797475980,
+    "bid": 0.22,
+    "ask": 0.26,
+    "px": 0.24,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476100,
+    "bid": 0.21,
+    "ask": 0.26,
+    "px": 0.235,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476160,
+    "bid": 0.18,
+    "ask": 0.22,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476220,
+    "bid": 0.18,
+    "ask": 0.21,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476280,
+    "bid": 0.14,
+    "ask": 0.19,
+    "px": 0.165,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476340,
+    "bid": 0.15,
+    "ask": 0.18,
+    "px": 0.165,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476400,
+    "bid": 0.15,
+    "ask": 0.18,
+    "px": 0.22,
+    "px_src": "trade",
+    "v": 4.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476520,
+    "bid": 0.13,
+    "ask": 0.21,
+    "px": 0.17,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476580,
+    "bid": 0.11,
+    "ask": 0.16,
+    "px": 0.135,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476640,
+    "bid": 0.09,
+    "ask": 0.15,
+    "px": 0.12,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476700,
+    "bid": 0.09,
+    "ask": 0.13,
+    "px": 0.11,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476760,
+    "bid": 0.08,
+    "ask": 0.13,
+    "px": 0.105,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476820,
+    "bid": 0.04,
+    "ask": 0.1,
+    "px": 0.07,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476880,
+    "bid": 0.06,
+    "ask": 0.1,
+    "px": 0.08,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797476940,
+    "bid": 0.03,
+    "ask": 0.09,
+    "px": 0.06,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477000,
+    "bid": 0.04,
+    "ask": 0.46,
+    "px": 0.25,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477060,
+    "bid": 0.16,
+    "ask": 0.36,
+    "px": 0.26,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477120,
+    "bid": 0.16,
+    "ask": 0.36,
+    "px": 0.26,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477180,
+    "bid": 0.08,
+    "ask": 0.35,
+    "px": 0.215,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477240,
+    "bid": 0.03,
+    "ask": 0.5,
+    "px": 0.265,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477300,
+    "bid": 0.11,
+    "ask": 0.3,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477360,
+    "bid": 0.15,
+    "ask": 0.36,
+    "px": 0.255,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477420,
+    "bid": 0.1,
+    "ask": 0.67,
+    "px": 0.385,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477480,
+    "bid": 0.1,
+    "ask": 0.27,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477540,
+    "bid": 0.04,
+    "ask": 0.18,
+    "px": 0.11,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477600,
+    "bid": 0.02,
+    "ask": 0.39,
+    "px": 0.205,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477660,
+    "bid": 0.03,
+    "ask": 0.39,
+    "px": 0.21,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477720,
+    "bid": 0.02,
+    "ask": 0.15,
+    "px": 0.085,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477780,
+    "bid": 0.02,
+    "ask": 0.38,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477840,
+    "bid": 0.02,
+    "ask": 0.38,
+    "px": 0.2,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797477960,
+    "bid": 0.02,
+    "ask": 0.09,
+    "px": 0.055,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797478020,
+    "bid": 0.02,
+    "ask": 0.37,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797478080,
+    "bid": 0.02,
+    "ask": 0.35,
+    "px": 0.185,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797478140,
+    "bid": 0.02,
+    "ask": 0.08,
+    "px": 0.05,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797478200,
+    "bid": 0.02,
+    "ask": 0.06,
+    "px": 0.04,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797478260,
+    "bid": 0.02,
+    "ask": 0.37,
+    "px": 0.195,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 4.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.02,
+    "ask": 0.37,
+    "px": 0.37,
+    "px_src": "snapshot_ask",
+    "v": 4.0,
+    "oi": 4.0
+   }
+  ],
+  "KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16": [
+   {
+    "t": 1797429600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797433200,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797436800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797440400,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797444000,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797447600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797454800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797465600,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469200,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469260,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797469320,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797472800,
+    "bid": 0.0,
+    "ask": 1.0,
+    "px": 0.5,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477360,
+    "bid": 0.02,
+    "ask": 0.09,
+    "px": 0.055,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477420,
+    "bid": 0.02,
+    "ask": 0.11,
+    "px": 0.065,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477480,
+    "bid": 0.02,
+    "ask": 0.05,
+    "px": 0.035,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477600,
+    "bid": 0.02,
+    "ask": 0.06,
+    "px": 0.04,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797477660,
+    "bid": 0.02,
+    "ask": 0.06,
+    "px": 0.04,
+    "px_src": "mid",
+    "v": 0.0,
+    "oi": 0.0
+   },
+   {
+    "t": 1797478920,
+    "bid": 0.02,
+    "ask": 0.06,
+    "px": 0.05,
+    "px_src": "trade",
+    "v": 3.0,
+    "oi": 3.0
+   },
+   {
+    "t": 1797479561,
+    "bid": 0.02,
+    "ask": 0.06,
+    "px": 0.06,
+    "px_src": "snapshot_ask",
+    "v": 3.0,
+    "oi": 3.0
    }
   ]
  },
@@ -23295,7 +28094,7 @@
     ],
     [
      0.42,
-     234.56
+     532.62
     ]
    ],
    "no": [
@@ -23309,14 +28108,14 @@
     ],
     [
      0.56,
-     235.67
+     350.66
     ]
    ],
    "best_bid": 0.42,
    "best_ask": 0.44,
    "spread": 0.02,
-   "depth_yes": 1315.8,
-   "depth_no": 1316.91,
+   "depth_yes": 1613.86,
+   "depth_no": 1431.9,
    "levels": {
     "yes": 3,
     "no": 3
@@ -23335,11 +28134,7 @@
     ],
     [
      0.56,
-     283.01
-    ],
-    [
-     0.57,
-     57.7
+     239.31
     ]
    ],
    "no": [
@@ -23361,16 +28156,16 @@
     ],
     [
      0.42,
-     365.57
+     234.33
     ]
    ],
-   "best_bid": 0.57,
+   "best_bid": 0.56,
    "best_ask": 0.58,
-   "spread": 0.01,
-   "depth_yes": 1476.37,
-   "depth_no": 1534.8,
+   "spread": 0.02,
+   "depth_yes": 1374.97,
+   "depth_no": 1403.56,
    "levels": {
-    "yes": 4,
+    "yes": 3,
     "no": 5
    },
    "source": "orderbook"
@@ -23391,7 +28186,7 @@
     ],
     [
      0.25,
-     321.75
+     254.93
     ]
    ],
    "no": [
@@ -23405,14 +28200,14 @@
     ],
     [
      0.74,
-     420.84
+     392.97
     ]
    ],
    "best_bid": 0.25,
    "best_ask": 0.26,
    "spread": 0.01,
-   "depth_yes": 972.13,
-   "depth_no": 1073.22,
+   "depth_yes": 905.31,
+   "depth_no": 1045.35,
    "levels": {
     "yes": 4,
     "no": 3
@@ -23431,7 +28226,7 @@
     ],
     [
      0.75,
-     469.94
+     485.48
     ]
    ],
    "no": [
@@ -23445,14 +28240,14 @@
     ],
     [
      0.24,
-     732.23
+     506.21
     ]
    ],
    "best_bid": 0.75,
    "best_ask": 0.76,
    "spread": 0.01,
-   "depth_yes": 1744.86,
-   "depth_no": 2007.15,
+   "depth_yes": 1760.4,
+   "depth_no": 1781.13,
    "levels": {
     "yes": 3,
     "no": 3
@@ -23471,7 +28266,7 @@
     ],
     [
      0.41,
-     241.2
+     731.32
     ]
    ],
    "no": [
@@ -23485,18 +28280,18 @@
     ],
     [
      0.57,
-     301.31
+     411.33
     ],
     [
      0.58,
-     1.42
+     101.8
     ]
    ],
    "best_bid": 0.41,
    "best_ask": 0.42,
    "spread": 0.01,
-   "depth_yes": 1204.7,
-   "depth_no": 1266.23,
+   "depth_yes": 1694.82,
+   "depth_no": 1476.63,
    "levels": {
     "yes": 3,
     "no": 4
@@ -23515,11 +28310,7 @@
     ],
     [
      0.57,
-     284.6
-    ],
-    [
-     0.58,
-     120.0
+     278.18
     ]
    ],
    "no": [
@@ -23533,16 +28324,16 @@
     ],
     [
      0.41,
-     485.69
+     507.01
     ]
    ],
-   "best_bid": 0.58,
+   "best_bid": 0.57,
    "best_ask": 0.59,
-   "spread": 0.01,
-   "depth_yes": 973.8,
-   "depth_no": 1054.89,
+   "spread": 0.02,
+   "depth_yes": 847.38,
+   "depth_no": 1076.21,
    "levels": {
-    "yes": 4,
+    "yes": 3,
     "no": 3
    },
    "source": "orderbook"
@@ -23643,7 +28434,7 @@
     ],
     [
      0.1,
-     176.64
+     396.89
     ]
    ],
    "no": [
@@ -23657,14 +28448,14 @@
     ],
     [
      0.89,
-     347.12
+     222.35
     ]
    ],
    "best_bid": 0.1,
    "best_ask": 0.11,
    "spread": 0.01,
-   "depth_yes": 1475.74,
-   "depth_no": 1653.22,
+   "depth_yes": 1695.99,
+   "depth_no": 1528.45,
    "levels": {
     "yes": 4,
     "no": 3
@@ -23683,7 +28474,7 @@
     ],
     [
      0.89,
-     657.31
+     282.15
     ]
    ],
    "no": [
@@ -23697,14 +28488,14 @@
     ],
     [
      0.1,
-     566.23
+     382.67
     ]
    ],
    "best_bid": 0.89,
    "best_ask": 0.9,
    "spread": 0.01,
-   "depth_yes": 1731.93,
-   "depth_no": 1640.85,
+   "depth_yes": 1356.77,
+   "depth_no": 1457.29,
    "levels": {
     "yes": 3,
     "no": 3
@@ -23723,7 +28514,7 @@
     ],
     [
      0.47,
-     559.71
+     224.2
     ]
    ],
    "no": [
@@ -23737,14 +28528,14 @@
     ],
     [
      0.52,
-     596.75
+     67.1
     ]
    ],
    "best_bid": 0.47,
    "best_ask": 0.48,
    "spread": 0.01,
-   "depth_yes": 1537.73,
-   "depth_no": 1574.77,
+   "depth_yes": 1202.22,
+   "depth_no": 1045.12,
    "levels": {
     "yes": 3,
     "no": 3
@@ -23767,7 +28558,7 @@
     ],
     [
      0.52,
-     221.48
+     669.87
     ]
    ],
    "no": [
@@ -23781,22 +28572,784 @@
     ],
     [
      0.47,
-     121.72
+     187.44
     ]
    ],
    "best_bid": 0.52,
    "best_ask": 0.53,
    "spread": 0.01,
-   "depth_yes": 798.48,
-   "depth_no": 698.72,
+   "depth_yes": 1246.87,
+   "depth_no": 764.44,
    "levels": {
     "yes": 4,
+    "no": 3
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15": {
+   "yes": [
+    [
+     0.01,
+     557.32
+    ],
+    [
+     0.02,
+     557.32
+    ]
+   ],
+   "no": [
+    [
+     0.93,
+     557.32
+    ],
+    [
+     0.94,
+     557.32
+    ],
+    [
+     0.95,
+     557.32
+    ]
+   ],
+   "best_bid": 0.02,
+   "best_ask": 0.05,
+   "spread": 0.03,
+   "depth_yes": 1114.64,
+   "depth_no": 1671.96,
+   "levels": {
+    "yes": 2,
+    "no": 3
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5": {
+   "yes": [
+    [
+     0.95,
+     643.46
+    ],
+    [
+     0.96,
+     643.46
+    ],
+    [
+     0.97,
+     643.46
+    ]
+   ],
+   "no": [
+    [
+     0.01,
+     643.46
+    ],
+    [
+     0.02,
+     643.46
+    ]
+   ],
+   "best_bid": 0.97,
+   "best_ask": 0.98,
+   "spread": 0.01,
+   "depth_yes": 1930.38,
+   "depth_no": 1286.92,
+   "levels": {
+    "yes": 3,
+    "no": 2
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15": {
+   "yes": [
+    [
+     0.49,
+     457.8
+    ],
+    [
+     0.5,
+     457.8
+    ],
+    [
+     0.51,
+     457.8
+    ]
+   ],
+   "no": [
+    [
+     0.35,
+     457.8
+    ],
+    [
+     0.36,
+     457.8
+    ],
+    [
+     0.37,
+     457.8
+    ]
+   ],
+   "best_bid": 0.51,
+   "best_ask": 0.63,
+   "spread": 0.12,
+   "depth_yes": 1373.4,
+   "depth_no": 1373.4,
+   "levels": {
+    "yes": 3,
+    "no": 3
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15": {
+   "yes": [
+    [
+     0.88,
+     513.37
+    ],
+    [
+     0.89,
+     513.37
+    ],
+    [
+     0.9,
+     513.37
+    ]
+   ],
+   "no": [
+    [
+     0.05,
+     513.37
+    ],
+    [
+     0.06,
+     513.37
+    ],
+    [
+     0.07,
+     513.37
+    ]
+   ],
+   "best_bid": 0.9,
+   "best_ask": 0.93,
+   "spread": 0.03,
+   "depth_yes": 1540.11,
+   "depth_no": 1540.11,
+   "levels": {
+    "yes": 3,
+    "no": 3
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10": {
+   "yes": [
+    [
+     0.01,
+     392.73
+    ],
+    [
+     0.02,
+     392.73
+    ],
+    [
+     0.03,
+     392.73
+    ]
+   ],
+   "no": [
+    [
+     0.91,
+     392.73
+    ],
+    [
+     0.92,
+     392.73
+    ],
+    [
+     0.93,
+     392.73
+    ]
+   ],
+   "best_bid": 0.03,
+   "best_ask": 0.07,
+   "spread": 0.04,
+   "depth_yes": 1178.19,
+   "depth_no": 1178.19,
+   "levels": {
+    "yes": 3,
+    "no": 3
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10": {
+   "yes": [
+    [
+     0.93,
+     541.17
+    ],
+    [
+     0.94,
+     541.17
+    ],
+    [
+     0.95,
+     541.17
+    ]
+   ],
+   "no": [
+    [
+     0.01,
+     541.17
+    ],
+    [
+     0.02,
+     541.17
+    ]
+   ],
+   "best_bid": 0.95,
+   "best_ask": 0.98,
+   "spread": 0.03,
+   "depth_yes": 1623.51,
+   "depth_no": 1082.34,
+   "levels": {
+    "yes": 3,
+    "no": 2
+   },
+   "source": "orderbook"
+  },
+  "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15": {
+   "yes": [
+    [
+     0.01,
+     331.04
+    ],
+    [
+     0.02,
+     331.04
+    ]
+   ],
+   "no": [
+    [
+     0.61,
+     331.04
+    ],
+    [
+     0.62,
+     331.04
+    ],
+    [
+     0.63,
+     331.04
+    ]
+   ],
+   "best_bid": 0.02,
+   "best_ask": 0.37,
+   "spread": 0.35,
+   "depth_yes": 662.08,
+   "depth_no": 993.12,
+   "levels": {
+    "yes": 2,
+    "no": 3
+   },
+   "source": "orderbook"
+  },
+  "KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16": {
+   "yes": [
+    [
+     0.01,
+     326.46
+    ],
+    [
+     0.02,
+     326.46
+    ]
+   ],
+   "no": [
+    [
+     0.92,
+     326.46
+    ],
+    [
+     0.93,
+     326.46
+    ],
+    [
+     0.94,
+     326.46
+    ]
+   ],
+   "best_bid": 0.02,
+   "best_ask": 0.06,
+   "spread": 0.04,
+   "depth_yes": 652.92,
+   "depth_no": 979.38,
+   "levels": {
+    "yes": 2,
     "no": 3
    },
    "source": "orderbook"
   }
  },
  "jumps": [
+  {
+   "t": 1797478740,
+   "from": 0.09,
+   "to": 0.25,
+   "delta": 0.16,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797478740,
+   "from": 0.24,
+   "to": 0.075,
+   "delta": -0.165,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10"
+  },
+  {
+   "t": 1797478560,
+   "from": 0.355,
+   "to": 0.215,
+   "delta": -0.14,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10"
+  },
+  {
+   "t": 1797478500,
+   "from": 0.185,
+   "to": 0.355,
+   "delta": 0.17,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10"
+  },
+  {
+   "t": 1797478260,
+   "from": 0.04,
+   "to": 0.195,
+   "delta": 0.155,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797478140,
+   "from": 0.185,
+   "to": 0.05,
+   "delta": -0.135,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797478020,
+   "from": 0.055,
+   "to": 0.195,
+   "delta": 0.14,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797477960,
+   "from": 0.2,
+   "to": 0.055,
+   "delta": -0.145,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797477780,
+   "from": 0.5,
+   "to": 0.075,
+   "delta": -0.425,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15"
+  },
+  {
+   "t": 1797477780,
+   "from": 0.085,
+   "to": 0.2,
+   "delta": 0.115,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797477720,
+   "from": 0.075,
+   "to": 0.5,
+   "delta": 0.425,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15"
+  },
+  {
+   "t": 1797477720,
+   "from": 0.21,
+   "to": 0.085,
+   "delta": -0.125,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797477480,
+   "from": 0.385,
+   "to": 0.185,
+   "delta": -0.2,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797477420,
+   "from": 0.255,
+   "to": 0.385,
+   "delta": 0.13,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797477360,
+   "from": 0.365,
+   "to": 0.975,
+   "delta": 0.61,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797477360,
+   "from": 0.5,
+   "to": 0.055,
+   "delta": -0.445,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16"
+  },
+  {
+   "t": 1797477180,
+   "from": 0.225,
+   "to": 0.335,
+   "delta": 0.11,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797477000,
+   "from": 0.06,
+   "to": 0.25,
+   "delta": 0.19,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797476880,
+   "from": 0.285,
+   "to": 0.185,
+   "delta": -0.1,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15"
+  },
+  {
+   "t": 1797476820,
+   "from": 0.335,
+   "to": 0.215,
+   "delta": -0.12,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797476760,
+   "from": 0.575,
+   "to": 0.335,
+   "delta": -0.24,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797476700,
+   "from": 0.34,
+   "to": 0.575,
+   "delta": 0.235,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797476340,
+   "from": 0.6,
+   "to": 0.295,
+   "delta": -0.305,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797476280,
+   "from": 0.37,
+   "to": 0.6,
+   "delta": 0.23,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797476220,
+   "from": 0.445,
+   "to": 0.33,
+   "delta": -0.115,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15"
+  },
+  {
+   "t": 1797476220,
+   "from": 0.255,
+   "to": 0.15,
+   "delta": -0.105,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10"
+  },
+  {
+   "t": 1797476220,
+   "from": 0.82,
+   "to": 0.965,
+   "delta": 0.145,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10"
+  },
+  {
+   "t": 1797475860,
+   "from": 0.295,
+   "to": 0.455,
+   "delta": 0.16,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797475740,
+   "from": 0.43,
+   "to": 0.315,
+   "delta": -0.115,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797475440,
+   "from": 0.5,
+   "to": 0.18,
+   "delta": -0.32,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797475440,
+   "from": 0.5,
+   "to": 0.205,
+   "delta": -0.295,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10"
+  },
+  {
+   "t": 1797475440,
+   "from": 0.405,
+   "to": 0.27,
+   "delta": -0.135,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797475380,
+   "from": 0.5,
+   "to": 0.37,
+   "delta": -0.13,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797475320,
+   "from": 0.35,
+   "to": 0.5,
+   "delta": 0.15,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797475320,
+   "from": 0.245,
+   "to": 0.5,
+   "delta": 0.255,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797475260,
+   "from": 0.145,
+   "to": 0.245,
+   "delta": 0.1,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15"
+  },
+  {
+   "t": 1797475140,
+   "from": 0.435,
+   "to": 0.27,
+   "delta": -0.165,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797475080,
+   "from": 0.56,
+   "to": 0.435,
+   "delta": -0.125,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797475020,
+   "from": 0.69,
+   "to": 0.56,
+   "delta": -0.13,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797474960,
+   "from": 0.49,
+   "to": 0.69,
+   "delta": 0.2,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797474780,
+   "from": 0.38,
+   "to": 0.49,
+   "delta": 0.11,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
+  {
+   "t": 1797474600,
+   "from": 0.555,
+   "to": 0.375,
+   "delta": -0.18,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5"
+  },
   {
    "t": 1797472800,
    "from": 0.25,
@@ -23807,6 +29360,72 @@
    "ticker": "KXNCAAFGAME-26DEC19TTUMIA-TTU",
    "league": "ncaaf",
    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU"
+  },
+  {
+   "t": 1797471540,
+   "from": 0.705,
+   "to": 0.5,
+   "delta": -0.205,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797471480,
+   "from": 0.5,
+   "to": 0.705,
+   "delta": 0.205,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797471420,
+   "from": 0.71,
+   "to": 0.5,
+   "delta": -0.21,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797471240,
+   "from": 0.5,
+   "to": 0.71,
+   "delta": 0.21,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797471180,
+   "from": 0.71,
+   "to": 0.5,
+   "delta": -0.21,
+   "direction": "down",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
+  },
+  {
+   "t": 1797471120,
+   "from": 0.5,
+   "to": 0.71,
+   "delta": 0.21,
+   "direction": "up",
+   "px_src": "mid",
+   "ticker": "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+   "league": "nba",
+   "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"
   },
   {
    "t": 1797393600,
@@ -25385,618 +31004,792 @@
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:24Z",
+   "retrieved_at": "2026-12-17T03:52:41Z",
    "bytes": 768,
    "sha256": "affb7c3a2053e75691a660010afdc6809904820508d7a716e8e7db0afe23a5e1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:24Z",
+   "retrieved_at": "2026-12-17T03:52:41Z",
    "bytes": 1570,
    "sha256": "c2b0334e8a9c9953843cd0b58a5f95195ea464f56a18932eb79a50730a96775c"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:24Z",
-   "bytes": 151962,
-   "sha256": "fcf3f38022d0119fa5b0f89e492f236ff2e01b05b51b02dffe789e0753ea7319"
+   "retrieved_at": "2026-12-17T03:52:41Z",
+   "bytes": 151964,
+   "sha256": "f85c5d63ac0c3ffc3ac41abf55fc48b3465d7a5dc620edba2599ff8a31eebf1b"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
+   "retrieved_at": "2026-12-17T03:52:41Z",
    "bytes": 214008,
-   "sha256": "d9a6029b28538f0dbdaa55baa098a657923ecb7a457e9d4e3b8c748ee9cb7ba0"
+   "sha256": "7c3a2fa67574b0f9f3467426ddc80ca83ddffdb04f5e51092e5c4288107adbf9"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
+   "retrieved_at": "2026-12-17T03:52:41Z",
    "bytes": 1593,
    "sha256": "68f6958106b9b67b2f4ce48f99ac985f337ab248545d09c2dc5fc6a13d984321"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
-   "bytes": 464653,
-   "sha256": "9f2def681a8918034e5f4e3820b155728da55f57a2eb767678fd32321962206b"
+   "retrieved_at": "2026-12-17T03:52:41Z",
+   "bytes": 464253,
+   "sha256": "44a755bbf1905c74b410bf81c7cedd8afb7083d4177da2df5538d70580bda268"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=open&limit=200&cursor=CgwIw8aJ2QYQgKXZ8QISJ0tYTkJBUFRTLTI2REVDMTZTQVNUT1ItVE9SSVFVSUNLTEVZNS0yNQ",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
-   "bytes": 465535,
-   "sha256": "f8561fe16239b2b4c289f139439d3071889cc66d91dbdd37a75f12c687605648"
+   "retrieved_at": "2026-12-17T03:52:41Z",
+   "bytes": 465417,
+   "sha256": "407c82b0eb2d10ad046318f1ca024e8606e996774dc17abc74cb8eb6dacf824b"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
+   "retrieved_at": "2026-12-17T03:52:41Z",
    "bytes": 240844,
    "sha256": "d1f81fc4aaaea78d3795d74f1c53030d4432fa8510d74e560b0eb70aa3897881"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 1597,
    "sha256": "8a478b436e76ca27123f49139c82b5c1874e487c68205eb73f7a3b50d7068037"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:25Z",
-   "bytes": 464186,
-   "sha256": "9011f6cc9380f78d5c9a888ca7555453f91ad4f8f53afcefef3ae538345bab07"
+   "retrieved_at": "2026-12-17T03:52:42Z",
+   "bytes": 464134,
+   "sha256": "f6eefc20eebd5fbbf05cceccd747e6684e5701293a2e1da0722846804c4d2a65"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=open&limit=200&cursor=CgwIsOKJ2QYQsKOQ7AISJEtYTkJBUkVCLTI2REVDMTZNSUxIT1UtSE9VSlNNSVRIMTAtOA",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:26Z",
-   "bytes": 465047,
-   "sha256": "ec105444ed739ab9dc11bf1d56978fc36f65baab92e1184f7ff512dbbe3b66f0"
+   "retrieved_at": "2026-12-17T03:52:42Z",
+   "bytes": 465016,
+   "sha256": "de5e55c00d27384c1b6bc667e61f074da2ac11a62ca4f395c41fa1233752169c"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:26Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 241252,
    "sha256": "ebdc46b04e220d3cd76b672f467134120265808111de768844b2a958b4065bcc"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:26Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 1590,
    "sha256": "47f9e42a95a4af84bfb33d90ce277da8a3607796af6b529e71e91dccfbf23673"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:26Z",
-   "bytes": 463470,
-   "sha256": "13af00ae9e1190ca96b645e44d1a38048b4c8f69e1f56651f02a446df6660c2a"
+   "retrieved_at": "2026-12-17T03:52:42Z",
+   "bytes": 463562,
+   "sha256": "13fae18be3610f140b6a0cdd5dc5aa7efc2ef3eb66aab438d23e89f45548d8a9"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=open&limit=200&cursor=CgwIwsaJ2QYQqOz_gwISIktYTkJBQVNULTI2REVDMTZOWUtOT1AtTllLSkhBUlQzLTY",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:26Z",
-   "bytes": 348194,
-   "sha256": "c0647ab06d60f1f4cfed426f9844c7f4f48a6b315d71a2caced60b423500e529"
+   "retrieved_at": "2026-12-17T03:52:42Z",
+   "bytes": 348274,
+   "sha256": "d25652341d4a510900701057d6a33b80be54a4a221d690324d1787ba39eaf625"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:26Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 240736,
    "sha256": "cdf86ec8478a251ffe6c09d571fe0a5ec18176ef6057b04ad7307afba291d492"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:27Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 1608,
    "sha256": "8191f9022b75d3b5325b22db7f75269d6185509eb3a36eacff8a1738c2580ce3"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:27Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 505400,
    "sha256": "46c2f8170cd5207074664a12985a34febd0f0a000ab225f39c6fc6f7862477c9"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=open&limit=200&cursor=CgwIsuKJ2QYQkJDjzwISJUtYTkJBUFJBLTI2REVDMTZVVEFDSEktQ0hJSkdJRERFWTMtMjU",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:27Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 364244,
    "sha256": "b86ba0997d5c5639d1f0571a857ed41314065d45564bfea64e8851ec4836cc38"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:27Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 261631,
    "sha256": "397acee833c6666a05826c85dafd44f20160531177fb83c9b07c2d200e319b46"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBATHREES",
    "status": 404,
-   "retrieved_at": "2026-12-17T03:44:27Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 52,
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:27Z",
+   "retrieved_at": "2026-12-17T03:52:42Z",
    "bytes": 1520,
    "sha256": "1037e90acabb1c9d3aead5cc6e131108ac4c42e18479beaa980809dd6ae54841"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:27Z",
-   "bytes": 151024,
-   "sha256": "ff30d623a6493ba6e26d99a09677f4b9b8abf797fdc8b76e11d13f3ad2fdc893"
+   "retrieved_at": "2026-12-17T03:52:43Z",
+   "bytes": 151028,
+   "sha256": "d6bc07717d61d7f5159ec0b0ea1c1bce3aa795d9bf7cfe6b9f73a8110c0bc4c5"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:43Z",
    "bytes": 220744,
    "sha256": "570d832f4d1a184d19e2958393f6894f52962b165e4334cbbe3388d3c9d1ec0a"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:43Z",
    "bytes": 1897,
    "sha256": "bb7fdab1cf8d046be0e47093c23a01fd293c174a0562c1fcf637b6530e074d08"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLPASSYDS&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:43Z",
    "bytes": 463138,
    "sha256": "97cad6f195f7be900eae93e0d4d7047c4b6209b7329b0c71ce50f67155fbce2e"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLPASSYDS&status=open&limit=200&cursor=CgwIxfSG2QYQyPXy7gESKUtYTkZMUEFTU1lEUy0yNkRFQzIwQ0lOQ0FSLUNBUkJZT1VORzktNDAw",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:44Z",
    "bytes": 145997,
    "sha256": "f11d0abbade86dbaa8d7828af45e3cc7b42a97fdb7c40d578059d8809f4f45f4"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLPASSYDS&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:44Z",
    "bytes": 240491,
    "sha256": "7b4248293f8ac17c7268d7b077121d4a5631e5c0563df849d21c1c42b6c2d79d"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRUSHYDS",
    "status": 404,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:44Z",
    "bytes": 52,
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:44Z",
    "bytes": 1879,
    "sha256": "ac6701133ec128b9686cfd11a29d0147873248268644b248adfd1586815c68bd"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:28Z",
+   "retrieved_at": "2026-12-17T03:52:44Z",
    "bytes": 456713,
    "sha256": "9425fe5896cd58cf5e19926021f98466f1cca2668ef30083c22d2867e4660b9d"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=open&limit=200&cursor=CgsIxN-L2QYQ0NW4KxIlS1hORkxSRUNZRFMtMjZERUMyME5PVEItTk9DT0xBVkUxMi05MA",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:29Z",
+   "retrieved_at": "2026-12-17T03:52:44Z",
    "bytes": 463477,
    "sha256": "3c82812ac5bbee34331ca63460bfc9facffd0ee046cb8b18ecd80941b5d2d381"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:29Z",
+   "retrieved_at": "2026-12-17T03:52:45Z",
    "bytes": 237191,
    "sha256": "1241dff46eceffbd4e8ccfb1f9e9a6736020a3a7ebe7a8beef945fed1faaea32"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECEPTIONS",
    "status": 404,
-   "retrieved_at": "2026-12-17T03:44:29Z",
+   "retrieved_at": "2026-12-17T03:52:45Z",
    "bytes": 52,
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:29Z",
+   "retrieved_at": "2026-12-17T03:52:45Z",
    "bytes": 1630,
    "sha256": "a9c86ba95c21625bcff92741f991c94586816f0d6b306fa87404d0e332109f53"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:29Z",
-   "bytes": 161684,
-   "sha256": "1553c9f68ff0bf61f52a25d7d3917f1234215b2f53d43b982a39d23f6c83420a"
+   "retrieved_at": "2026-12-17T03:52:45Z",
+   "bytes": 161685,
+   "sha256": "f6ccd61b3157fc34bf57fe9829599e4cca6ee2fc4d78507262f09644c414a24b"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:29Z",
+   "retrieved_at": "2026-12-17T03:52:45Z",
    "bytes": 171825,
-   "sha256": "a2e3651102583bec581c338eca661affcc8f04c1ec7e099cc20a313479e4d33a"
+   "sha256": "dbb41568e34539f49482f10d7bc02f22caf07e2cc97272eebc3a3bc221509ed5"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAABGAME",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:29Z",
+   "retrieved_at": "2026-12-17T03:52:45Z",
    "bytes": 1664,
    "sha256": "4c636e4916ad494942cf1e4fbf2f3743abbf36afd45a7aa9570599fcef3b7ac0"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:45Z",
    "bytes": 27,
    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:46Z",
    "bytes": 27,
    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAABPTS",
    "status": 404,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:46Z",
    "bytes": 52,
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:46Z",
    "bytes": 1645,
    "sha256": "938dcf2294436193c5aa30f7cf4b346dbe1960429db055de8645bd87fdd512d4"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:46Z",
    "bytes": 399510,
    "sha256": "1236e4af7738c99228ad2a5d0312d19caef60a62478f4d66e3052ee513bca0c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=open&limit=200&cursor=CgsIubyG2QYQoOqoFBIeS1hOQ0FBV0JHQU1FLTI2REVDMTlMRUhMSVUtTEVI",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:46Z",
    "bytes": 388209,
-   "sha256": "f6090872f17bbdf1f29de05d6b8194a8619045e6f69a3a5c2100aa03dc576dab"
+   "sha256": "634d4e237b8c0fb68efc66d125875cae3903f8e858f61e5e930c7048c86e622b"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:46Z",
    "bytes": 208974,
-   "sha256": "8479d4e9cc89458b9610b151a7d0516fb3f92f4858709441f2efe9ab139bce14"
+   "sha256": "43aadf232ff80c45d817e224c2806c287db36eed86b6c8bd2b3fa77cf10e5052"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBPTS",
    "status": 404,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:47Z",
    "bytes": 52,
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXWNBAGAME",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:47Z",
    "bytes": 1592,
    "sha256": "b9f31dbecc1666fc48fd5633c29877dd70a29c5acfd1b317efa85f57a51386dd"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXWNBAGAME&status=open&limit=200",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:30Z",
+   "retrieved_at": "2026-12-17T03:52:47Z",
    "bytes": 27,
    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXWNBAGAME&status=settled&limit=100",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:47Z",
    "bytes": 208853,
    "sha256": "931ea9411615244861decb4c4000f8773f4bf6c05ac121b73d6301d673d94fc0"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-JAC/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:47Z",
    "bytes": 169,
-   "sha256": "1d8e8f50e5b33f25a2dfc15211e9be24b55e25805cddb08ba54d008cab0d195d"
+   "sha256": "fb1d4180c5172fd97fa22c903484db1aa5e1ca5d6ff124bc49f5ff57840fc596"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:48Z",
    "bytes": 81781,
-   "sha256": "470decab7d399869d94926cee81bb7a7a5fa61fe8b47ec48357d69a6d99cd9d5"
+   "sha256": "71ac28232ecd34ad096feb80b1114353ff8c382199e8b745a0b5117ff8855069"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:48Z",
    "bytes": 24889,
    "sha256": "0a9115c375cf1fa3ab9ef6ab7f580be656631f7cd50dc70002ebe794d9fdb894"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
-   "bytes": 225,
-   "sha256": "bd98231f3331a19fe62618cf1b093cb64a3db3070283dc803635a9149dd3709d"
+   "retrieved_at": "2026-12-17T03:52:48Z",
+   "bytes": 206,
+   "sha256": "46fc897fd65eca106038944ba62042e6a79926d2f6ace91dc8abef94f525af42"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:48Z",
    "bytes": 81779,
-   "sha256": "38450e6ac2a0e75e0aee7a0b6a298711f8fd0dc53148440d6ff1bf76d7692f93"
+   "sha256": "6b945c7de8c7cc7cad63018becad9764a35e40cf666b94658ed70649dbdd0523"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:48Z",
    "bytes": 24319,
    "sha256": "476d3140b27e012819100bdcbf4afd8a160812c6b680a15a138a9005c77c4d1f"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:31Z",
+   "retrieved_at": "2026-12-17T03:52:48Z",
    "bytes": 187,
-   "sha256": "d164eb72a9956c288d11517cff97b6bc2fbccdae44e629613c632386099deba9"
+   "sha256": "2f901ace9e1afad8792e805d397e3433a4375ecd1dd4d53b8919ededcf1b2cb7"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:32Z",
+   "retrieved_at": "2026-12-17T03:52:49Z",
    "bytes": 76833,
-   "sha256": "7e3ecf9da099d0591d9f6940e4e6165eaf584c1573628cef67b33f367234771f"
+   "sha256": "20d9ebb0e29eff960fbdf7be9921787c29a72214c30d12992083520ae80f3880"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:32Z",
+   "retrieved_at": "2026-12-17T03:52:49Z",
    "bytes": 20412,
    "sha256": "3437af8825dcd63a4a6fb141f3d296e729cbc38e262d0cf9a0bf94c10c39171a"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:32Z",
+   "retrieved_at": "2026-12-17T03:52:49Z",
    "bytes": 169,
-   "sha256": "8567841b268f4d81ef17bfffc89324a3e8f289b6da790e18bda9b25e7136b8b8"
+   "sha256": "e258608fcc7aa406a2b303eb8e486c47b3f2eb6cbc1f493bba6e5a2946304e1b"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:32Z",
+   "retrieved_at": "2026-12-17T03:52:49Z",
    "bytes": 70723,
-   "sha256": "3834f9370e16a14f7a521280ccb6d0c1c0476732f669d57c8902dfd0dc3b74cc"
+   "sha256": "49739d831b105de39a3c61217b1ff8ad1d577ae01e1a7cfdcf53b36e4e209e4d"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:32Z",
+   "retrieved_at": "2026-12-17T03:52:49Z",
    "bytes": 20336,
    "sha256": "d662311b615a4f132d85c0b454169c9dcf47d5c98601c464d6c837cbf2f29489"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-CHI/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:32Z",
-   "bytes": 187,
-   "sha256": "53ab7c86640487457964ee03b7f39f07b86b3e16395bb8ed911a7835c13f68d0"
+   "retrieved_at": "2026-12-17T03:52:49Z",
+   "bytes": 189,
+   "sha256": "73eb8be1296c2a282a275c4159ac16f4d993ab18783ff3ca4513641b3f8572f9"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:33Z",
-   "bytes": 81356,
-   "sha256": "cb7911a9a0d71f5a96235b07e75b4efa33d5b96370ab5987ea7d435264a03f0e"
+   "retrieved_at": "2026-12-17T03:52:50Z",
+   "bytes": 81358,
+   "sha256": "4180f4dd4dea3283ce110e4625cffbdc0fd0e6efe513af220b7029f34e7b0d93"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:33Z",
+   "retrieved_at": "2026-12-17T03:52:50Z",
    "bytes": 29176,
    "sha256": "0d418b095bdf612ba900982126a8c927debab4e5464e27de04395f442d400495"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:33Z",
-   "bytes": 189,
-   "sha256": "68eaeee40d34400a66b291414d4985d6ea47e664e3b07dd499962d6383312d9a"
+   "retrieved_at": "2026-12-17T03:52:50Z",
+   "bytes": 169,
+   "sha256": "5fc27572e8bdd2cc18c6459553ba268f0ff755b30c834031038a1e1177f9c055"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:33Z",
-   "bytes": 81597,
-   "sha256": "756b23c9e32c81842c847d67ac89a1ada59ec3b9f2e31cd29f14bb013fc164a2"
+   "retrieved_at": "2026-12-17T03:52:50Z",
+   "bytes": 81599,
+   "sha256": "219ef51b66e7de28bdbb1c8e82bb4e9adf09997034233ac786621bb5a1551e37"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:34Z",
+   "retrieved_at": "2026-12-17T03:52:51Z",
    "bytes": 27811,
    "sha256": "accf20d1fb5f121d2b8c31e548eda9d54a61ffbb1dfea003d33a212e7a720012"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20ATLWAS-ATL/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:34Z",
+   "retrieved_at": "2026-12-17T03:52:51Z",
    "bytes": 169,
    "sha256": "95de3b1d427279a5fe67a55e7ce81bb4e99f0963fe5a447b132ee8a1617b44ff"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-ATL/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-ATL/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:34Z",
+   "retrieved_at": "2026-12-17T03:52:51Z",
    "bytes": 58,
    "sha256": "f71e7107f04d2a9421d87490ffdc2fcd991db09c5b3866a55702dd5432eb47c0"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-ATL/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-ATL/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:34Z",
+   "retrieved_at": "2026-12-17T03:52:51Z",
    "bytes": 17949,
    "sha256": "e6b8af755ecfae2173ba945df33de48bbab08f6e819888bbed6a5ba551c3a581"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20ATLWAS-WAS/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:34Z",
+   "retrieved_at": "2026-12-17T03:52:51Z",
    "bytes": 169,
    "sha256": "06f6769dc4bd1ef6be6e9258103ed87e8fcefd7888216aeb4201d30d1e0bcd1d"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-WAS/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-WAS/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:35Z",
+   "retrieved_at": "2026-12-17T03:52:52Z",
    "bytes": 2169,
    "sha256": "9f26b33e570dcdf448711164bdba7cdc5a24888c72f40ed637b4752f2450a103"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-WAS/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20ATLWAS-WAS/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:35Z",
+   "retrieved_at": "2026-12-17T03:52:52Z",
    "bytes": 20378,
    "sha256": "32dbbeadae61a5eb53d9cc79a437e8a5b99c187cf518c352dbc95197c88af783"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:35Z",
+   "retrieved_at": "2026-12-17T03:52:52Z",
    "bytes": 187,
-   "sha256": "05c50b8b563db0ab877b6e94f81f7fe6849164a59962e2dbd9fb6215bc3fe803"
+   "sha256": "7a8ba12bb19a458030428717d97c2577424f107c2ef6222ead1413147b819b85"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:35Z",
-   "bytes": 79848,
-   "sha256": "7c4103fc89902491c312cce266e8436944c376705b86f12566dee0bad8702051"
+   "retrieved_at": "2026-12-17T03:52:52Z",
+   "bytes": 79849,
+   "sha256": "0dad3b3a4c545d7c0ef97fd3032d8d3f1ceda242aee540f977764d8fe8ec4a06"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:35Z",
+   "retrieved_at": "2026-12-17T03:52:52Z",
    "bytes": 32887,
    "sha256": "f2bb388b2ff0e5ecf682515179f1952b1fe8349fcce6960810818fb9116d1294"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:36Z",
+   "retrieved_at": "2026-12-17T03:52:52Z",
    "bytes": 169,
-   "sha256": "58c3fdfbb17750c55c1821de4a86650f0c960817455d771b75ec80b46bc8b3bc"
+   "sha256": "c873078449ae112fdc6567054999dc5e8d90c00cd5ee81c11bef229a73921ec5"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:36Z",
-   "bytes": 80133,
-   "sha256": "96073aab173bb08af0b12653dc62456cc17c2388c36333aff4519b384c22d33a"
+   "retrieved_at": "2026-12-17T03:52:52Z",
+   "bytes": 80136,
+   "sha256": "4ebbf536f77d230af10ec0b83ea10af6eb1a6678c29a1624201f9d127d64ba77"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:36Z",
+   "retrieved_at": "2026-12-17T03:52:53Z",
    "bytes": 32888,
    "sha256": "bb9b1e1e3ebdee12161d38339c6e316efcec421afe3e42ce74bcd4b1debab718"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:36Z",
-   "bytes": 169,
-   "sha256": "773da713fd7cd165526fd3ce916ca8bc9e3f0460887c83e2c73e6c6995a2cae7"
+   "retrieved_at": "2026-12-17T03:52:53Z",
+   "bytes": 168,
+   "sha256": "295296fc67867ecea79617728999bfbc3bffecd3bda7fc5152d41b7d6452bb1e"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:36Z",
+   "retrieved_at": "2026-12-17T03:52:53Z",
    "bytes": 81486,
-   "sha256": "449d555897ba319427b1320d6cc4b9a18a0e957104389a09d000ea5d2776fe36"
+   "sha256": "4da0b5c0dc11286b3046720fa33693eaef9b59c759620dc9940ba4c00d19f401"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:37Z",
+   "retrieved_at": "2026-12-17T03:52:53Z",
    "bytes": 30263,
    "sha256": "8ad3b6e609afbc8118b3d7a7b8716568b8af3f39c18c785d4ce551bf82e0a226"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND/orderbook?depth=10",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:37Z",
+   "retrieved_at": "2026-12-17T03:52:53Z",
    "bytes": 187,
-   "sha256": "0a718d5466cfb141c393db19dde471271816619a901609046baa61dd870ecdf3"
+   "sha256": "344a04b1b3ea872242361120ab66773b5746e09ae1a9f1fe4d32a552dc197a62"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=1&start_ts=1797468264&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:37Z",
-   "bytes": 81301,
-   "sha256": "f9b61a0ccc9890476a1ebdb7002360b6a5cc3017259ccf591c91069e2bb9e465"
+   "retrieved_at": "2026-12-17T03:52:53Z",
+   "bytes": 81300,
+   "sha256": "7f37e5f0777e0ae8dd0477301d9900c4a6f620eb1aa275fcab00a5d81756e0aa"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=60&start_ts=1797219864&end_ts=1797479064",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
    "status": 200,
-   "retrieved_at": "2026-12-17T03:44:37Z",
+   "retrieved_at": "2026-12-17T03:52:54Z",
    "bytes": 30923,
    "sha256": "851d5660bc736de192f3c0b733f37148b245eb35595f855849fe97c8bd7acc4a"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:54Z",
+   "bytes": 149,
+   "sha256": "d6cafa1b6bdd89f23bbfbe6f8b7deaf11019952c5296e4b89523bc3887a5c15f"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:54Z",
+   "bytes": 17711,
+   "sha256": "22046b128ab1b7dc7053d034ff5b83419bf7ddde5725666ab908b0598c4383dc"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-HOUFVANVLEET5-15/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:55Z",
+   "bytes": 972,
+   "sha256": "22798dab614057a484bc744b5a676c92ffabccc0ea01540cfe3e52bb584a3518"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:55Z",
+   "bytes": 149,
+   "sha256": "1f6233991de5fc738a4932ecbf90248537accd6aa85c08055412f804b6071d8d"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:55Z",
+   "bytes": 16727,
+   "sha256": "d20e9bf6614d3e501a1789525a5ae5e4fb3a771d02b0d438fad4b5265ef49861"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MIAMEM-MEMZEDEY14-5/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:55Z",
+   "bytes": 487,
+   "sha256": "b18ad02df24d2757121b1126a15dfb268e0c8010893d595597cdda601f559a28"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:55Z",
+   "bytes": 169,
+   "sha256": "bb8ec9d78d828fe5cb4eff5e90b3ec9bfee4ea941da1fcf1d7109908d2cab686"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:55Z",
+   "bytes": 22372,
+   "sha256": "d2d09617c54dd427cf27324e72af5b4cd6062553d034608434daa3cb0a7f639e"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 3379,
+   "sha256": "a471070b919844c5324073f7e5e1517a74d8f89cf547b298b05874f616f1a790"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 169,
+   "sha256": "c270f3399e81770033f0d530baf9da2787cedbb7cd5a0ef5cc1077e7d61578af"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 2895,
+   "sha256": "bbb3a50d99e1e6a84c99c57f9a74c603bc6974aa860d608e267621f0c068c582"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-HOUKDURANT7-15/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 368,
+   "sha256": "a8539c418abb7c8e0517540adc1b9d55511b517f7edb8ebd89bb9ef82c1d9224"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 169,
+   "sha256": "19b2db43f21199e56c8a5c225df4a7e4e137e013edb9b8310de1eebe2eb3f3b9"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 22722,
+   "sha256": "870c7710fc877c9ae76dc031d31724ae5cfe45ec9cc7f2af83182660d2a995e8"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-HOUMSMART36-10/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 2174,
+   "sha256": "211804e13444ed82418fcee13b92972fae3dbd5079f656f1cd223589beb507f2"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:56Z",
+   "bytes": 149,
+   "sha256": "50b9b7759044f6de1a2f8a32c2c5de37ebcffbdf4b7465dfe6c95f86c23f434e"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:57Z",
+   "bytes": 3800,
+   "sha256": "b8da9ea473390acb88a3a9db9f5b6d6334aa3ca56267d0017b862f1b3473ce0a"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILRROLLINS13-10/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:57Z",
+   "bytes": 370,
+   "sha256": "d90cba52bd6cffe3ec3f307b397d945e8b3de57362ca968c2f8291305b7c5ef6"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:57Z",
+   "bytes": 149,
+   "sha256": "92ae22b6a7e9846e3823232e282480b49998415577e1632145fdec2e46b43ebf"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:57Z",
+   "bytes": 21781,
+   "sha256": "51734ef5deef477e9159e828c00b0196b39640b3ae983998aa9d95f6fc20d7a3"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MIAMEM-MIARCONWELL4-15/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:57Z",
+   "bytes": 488,
+   "sha256": "ead58213964e6e2b2b197484f8088c63dd5fd042122ac4886086ae760bdcea3b"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16/orderbook?depth=10",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:57Z",
+   "bytes": 149,
+   "sha256": "87c75a28e29e5e1da4660a5b10075e4a4537dfbfb02ca532a54b70b4095fe138"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16/candlesticks?period_interval=1&start_ts=1797468761&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:58Z",
+   "bytes": 2594,
+   "sha256": "ec3a566fe6b7272c8afc407710c0322303e71fc2f33ebfe0a996814413132f99"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC16NYKNOP-NYKKTOWNS32-16/candlesticks?period_interval=60&start_ts=1797220361&end_ts=1797479561",
+   "status": 200,
+   "retrieved_at": "2026-12-17T03:52:58Z",
+   "bytes": 3077,
+   "sha256": "7da111f424f3edb27fa9f4ba4f8fa85b5bbfee7a8c9b66519c5000991e00730a"
   }
  ],
  "errors": [],
  "counts": {
-  "requests": 85,
-  "requests_ok": 80,
+  "games_published": 12,
+  "props_published": 8,
+  "requests": 109,
+  "requests_ok": 104,
   "series_checked": 17,
   "series_found": 12,
   "open_markets_seen": 2775,
-  "markets_published": 12,
+  "markets_published": 20,
   "resolutions": 50,
-  "jumps": 4,
-  "markets_with_book": 12,
-  "history_points": 2459
+  "jumps": 52,
+  "markets_with_book": 20,
+  "history_points": 2846
  },
  "truncation": {
   "markets_seen": 2775,
-  "markets_tradable": 1179,
-  "markets_excluded_decided": 1596,
-  "markets_published": 12,
+  "markets_tradable": 307,
+  "markets_excluded_decided": 2468,
+  "decided_rule": "no yes_bid, no yes_ask, bid > 0.01, ask < 0.99, ask > bid",
+  "markets_published": 20,
+  "games_tradable": 139,
+  "props_tradable": 168,
   "top": 12,
+  "top_props": 8,
   "note": "Only the highest-24h-volume open markets that are not effectively decided (mid outside 0.02-0.98, or unquoted) get books, candles and chart space. Decided markets are counted, not published."
  }
 }

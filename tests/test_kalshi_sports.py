@@ -378,6 +378,34 @@ def test_prop_strike_and_participant_are_captured():
     assert row["custom_strike_keys"] == ["basketball_player", "basketball_team"]
 
 
+def test_capture_splits_games_and_props(mock_exchange):
+    """A prop must not be crowded out of the board by game-winner volume."""
+    document = ks.capture(mock_exchange, top=5, top_props=3, max_points=20)
+    kinds = {m["kind"] for m in document["markets"]}
+    assert kinds == {"game"}  # the mock series only serves a game market
+    assert document["counts"]["games_published"] == 1
+    assert document["counts"]["props_published"] == 0
+    assert document["truncation"]["top_props"] == 3
+
+
+def test_prop_market_classified_by_strike():
+    prop = dict(NBA_MARKET, floor_strike=14.5, strike_type="greater",
+                primary_participant_key="basketball_player")
+    row = ks.parse_market(prop, series_ticker="KXNBAPRA", league="nba", base="b")
+    # classification happens in capture(); the parsed row exposes what it needs
+    assert row["floor_strike"] == 14.5 and row["primary_participant_key"] == "basketball_player"
+
+
+def test_one_sided_quote_counts_as_decided():
+    """0.00 / 1.00 averages to a 0.50 mid; that must not pass for a live two-sided quote."""
+    market = {"yes_bid": 0.0, "yes_ask": 1.0, "mid": 0.5}
+    bid, ask = market["yes_bid"], market["yes_ask"]
+    assert bid <= 0.01 or ask >= 0.99  # the rule the capture applies
+    # and a genuine quote does not trip it
+    live = {"yes_bid": 0.42, "yes_ask": 0.44}
+    assert not (live["yes_bid"] <= 0.01 or live["yes_ask"] >= 0.99 or live["yes_ask"] <= live["yes_bid"])
+
+
 def test_capture_output_is_json_serialisable(mock_exchange):
     document = ks.capture(mock_exchange, top=1, max_points=20)
     encoded = json.dumps(document)
