@@ -836,11 +836,11 @@ directive); flagged/unverified items do not block.
 
 | ID | Task | Status | File scope |
 |---|---|---|---|
-| B01 | Take over tasks 4+5 (`needs review`, owner `arena-84a5db28` inactive >60 min): line-by-line review + fix of the `python/` props/data pipeline (9-of-10 rule, rho parlay pricing, gates, fail-closed daily runner) | in progress | `python/props_engine.py`, `python/run_daily.py`, `python/strategies.py`, `python/backtest.py`, `python/data_pipeline.py`, `python/ledger.py`, `python/tests/*`, root `picks.html` |
-| B02 | Take over `data_refresh.yml` cadence (owner `arena-745a368d` session closed): investigate why **zero scheduled runs have ever fired** (repo-wide: 0 `schedule` events in the full Actions run API), add a fallback trigger, keep fail-closed | in progress | `.github/workflows/data_refresh.yml` |
-| B03 | Take over `python/kalshi_paper.py` paper strategy v2 (REQ-C, owner closed): consecutive-snapshot backtest on real captured Kalshi public snapshots, honest settlement from `result`, PnL + gates report | in progress | `python/kalshi_paper.py`, `data/site/kalshi/*`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion*.json`, `data/site/paper_summary.json` |
-| B04 | Root picks/flagged/limitations pages: publish B01–B03 findings with source links; unverified ⇒ blank + flagged | pending | root `picks.html`, root `flagged.html`, `LIMITATIONS.md` |
-| B05 | Docs: update `QUESTIONS.md`/`SUGGESTIONS.md`/`EXECUTIVE_SUMMARY.md` with this session's findings | pending | those three files |
+| B01 | Take over tasks 4+5 (`needs review`, owner `arena-84a5db28` inactive >60 min): line-by-line review + fix of the `python/` props/data pipeline (9-of-10 rule, rho parlay pricing, gates, fail-closed daily runner) | **done** | `python/props_engine.py`, `python/run_daily.py`, `python/strategies.py`, `python/backtest.py`, `python/data_pipeline.py`, `python/ledger.py`, `python/tests/*`, root `picks.html` |
+| B02 | Take over `data_refresh.yml` cadence (owner `arena-745a368d` session closed): investigate why **zero scheduled runs have ever fired** (repo-wide: 0 `schedule` events in the full Actions run API), add a fallback trigger, keep fail-closed | **done** | `.github/workflows/data_refresh.yml` |
+| B03 | Take over `python/kalshi_paper.py` paper strategy v2 (REQ-C, owner closed): consecutive-snapshot backtest on real captured Kalshi public snapshots, honest settlement from `result`, PnL + gates report | **done** (10 entries, 1 settled, −99.07¢) | `python/kalshi_paper.py`, `data/site/kalshi/*`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion*.json`, `data/site/paper_summary.json` |
+| B04 | Root picks/flagged/limitations pages: publish B01–B03 findings with source links; unverified ⇒ blank + flagged | **done** | root `picks.html`, root `flagged.html`, `LIMITATIONS.md` |
+| B05 | Docs: update `QUESTIONS.md`/`SUGGESTIONS.md`/`EXECUTIVE_SUMMARY.md` with this session's findings | **done** | those three files |
 | B06 | Final integration: PR → main, merge, confirm GitHub Pages deploy, record link here | pending | this file |
 
 Not touched by this session: `pipeline/**`, `src/**`, `docs/**`, `site/**`, `daily.yml`,
@@ -1174,3 +1174,63 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 | Still open | K-F1…K-F7 (no sportsbook price, no jump causes, demo liquidity, 404 prop series, no game logs, paper settlement from official finals, human-facing URL pattern). None blocks publication; each is on the page with the source it needs |
 
 - All six K tasks are **done**. Nothing was published that was not read from an exchange response, and every request behind every published number is listed in `provenance` with its SHA-256.
+
+### Completion record — B01–B05 (2026-12-17 05:05Z)
+
+**B01 (tasks 4/5 takeover,9 fixes + 10 regression tests):**
+- `python/data_pipeline.py` — `record_result` upserts by (date, home, away): exactly one row
+  per game, later verified retrieval replaces (was: append-only duplicates);
+  `record_game_log` upserts dated games by (date, opponent).
+- `python/props_engine.py` — `estimator_e1` divides by games actually present
+  (was: clears/10 undercounted short logs; e.g. 3/3 cleared scored 0.3).
+- `python/strategies.py` — `evaluate_gates` fails closed on missing/malformed trade fields
+  (`_all_have`), on absent spec thresholds (`max_disagreement`/`min_settled_bets` via `.get`),
+  and on unknown spec files (`spec_error` return, never KeyError/crash); added `Any` import.
+- `python/ledger.py` — `settle` validates outcome ∈ {won, lost, push} and requires a non-empty
+  official source.
+- `python/run_daily.py` — removed legacy `snapshot_for_dashboard` step (REQ-A: wrote null-price
+  legacy schema; `kalshi_paper.py` owns snapshots now).
+- `python/backtest.py` — optional trades-path argv (paper trades live in
+  `data/paper_trades.jsonl`, not `data/trades.jsonl`); report skips malformed pnl rows.
+- Sources: internal code review only; no external facts asserted. Verification:
+  `pytest python/tests/ -q` 24 passed; `python python/tests/test_all.py` ALL PASSED;
+  `pytest tests/ -q` green before and after merge.
+
+**B02 (cadence):**
+- Evidence: `gh api .../actions/runs?per_page=100` → 431 runs, **0 `schedule` events**
+  (checked 04:03Z); `data_refresh.yml` (cron `*/30`) landed on main 01:46Z and missed the
+  02:00/02:30/03:00/03:30/04:00 windows; `gh secret list` and repo settings API → 403, cause
+  not diagnosable from the sandbox. Published as **F-19 / L-19 / Q11**.
+- Fix: new `.github/workflows/snapshot_watchdog.yml` — push-to-main + dispatch trigger,
+  45-min staleness gate on `state.json`, public data only, `[skip ci]` commit
+  (loop-safe), guarded by `tests/test_snapshot_watchdog.py`.
+- `data_refresh.yml` also runs `python/run_daily.py` now, so `data/site/picks.json` +
+  `status.json` refresh with every snapshot (picks surface never goes stale).
+- Manual `workflow_dispatch` of `data_refresh.yml` used 5× during this session to keep the
+  ≤35-min pair window alive; that is a temporary measure, not a fix (Q12).
+
+**B03 (paper strategy v2 on real data):**
+- 7 snapshots captured (00:25–05:01Z), 6 spec-valid pairs → **10 entries, 1 settled
+  (−99.07¢, demo-BTC hourly resolved no), 9 open (MTM −6.0¢)**; close times 8×2026-12-19,
+  1×2026-12-24. Gate: insufficient sample (1/200). `demo_order=null` on every row — no
+  credentials, no order sent (F-21). Full table + reproduce steps:
+  `reports/b03_paper_strategy_status.md`. **No profitability claim; the only settled trade lost.**
+- Spec compliance verified per pair (gaps 194.0 / 25.3 / 27.45 / 1.92 / 6.45 / 21.18 min);
+  the 194-min pair's 3 real ≥10¢ moves were correctly NOT traded (spec excludes >35 min).
+- Sources: demo exchange public `GET /markets` responses stored verbatim in
+  `data/site/kalshi/ticks.jsonl` (each row carries `ts`, ticker, title, close_time);
+  fee formula from https://kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07).
+
+**B04/B05 (publication):**
+- `flagged.html` F-19…F-22; `LIMITATIONS.md` §10 (L-19…L-22; renumbered to §10 to keep other
+  sessions' §8/§9 intact during the union merge); `QUESTIONS.md` Q11–Q14;
+  `SUGGESTIONS.md` D16–D17/M15–M16/P6–P10; `EXECUTIVE_SUMMARY.md` session update;
+  `reports/b03_paper_strategy_status.md`. Every row links a source or says unverified.
+
+**Irregularities found (published, non-blocking):** F-19 (dead scheduler repo-wide),
+F-20 (small-n losing first settlement), F-21 (demo execution unreachable from this session),
+F-22 (props ingestion gates failing closed by design), REQ-A actioned, duplicate §8 numbering
+in LIMITATIONS resolved by renumbering only my own section.
+
+**Merge note:** `origin/main` (PRs #67–#69, 118 commits) merged into this branch; conflicts in
+`COORDINATION.md` + `LIMITATIONS.md` resolved as union — no other session's content discarded.
