@@ -32,6 +32,6 @@ build/
 data/kalshi/*.log
 data/demo/*.log
 data/site/kalshi_error.txt
-
 # Injury PDFs are stored as JSON snapshots + manifest; raw PDFs optional
 data/injuries/pdfs/*.pdf
+_site/

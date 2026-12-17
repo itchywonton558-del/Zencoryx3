@@ -1,4 +1,4 @@
-"""Kalshi demo API client — REST + WebSocket, Ed25519 signing.
+"""Kalshi demo API client — REST + WebSocket, RSA-PSS signing.
 
 Docs: https://demo-api.kalshi.co/trade-api/v2  (demo)
       https://external-api.demo.kalshi.co/trade-api/v2 (external demo)
@@ -6,7 +6,7 @@ Docs: https://demo-api.kalshi.co/trade-api/v2  (demo)
 
 Auth headers (per Kalshi API docs):
   KALSHI-ACCESS-KEY: <key id>
-  KALSHI-ACCESS-SIGNATURE: base64(Ed25519 sign of "<timestamp_ms><method><path>")
+  KALSHI-ACCESS-SIGNATURE: base64(RSA-PSS sign of "<timestamp_ms><method><path>")
   KALSHI-ACCESS-TIMESTAMP: <ms since epoch>
 
 Credentials come ONLY from env vars KALSHI_KEY_ID / KALSHI_PRIVATE_KEY.
@@ -39,8 +39,13 @@ def _load_private_key() -> Any:
 
 
 def sign_request(private_key: Any, timestamp_ms: str, method: str, path: str) -> str:
-    msg = f"{timestamp_ms}{method.upper()}{path}".encode()
-    sig = private_key.sign(msg)  # Ed25519
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
+    if not isinstance(private_key, rsa.RSAPrivateKey):
+        raise KalshiError("RSA private key required by official Kalshi starter client; rotate exposed keys")
+    msg = f"{timestamp_ms}{method.upper()}{path.split('?')[0]}".encode()
+    sig = private_key.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                                            salt_length=hashes.SHA256().digest_size), hashes.SHA256())
     return base64.b64encode(sig).decode()
 
 
@@ -70,6 +75,8 @@ class KalshiClient:
 
     def request(self, method: str, path: str, params: Optional[dict] = None,
                 body: Optional[dict] = None) -> dict:
+        if method.upper() not in {"GET", "HEAD"}:
+            raise KalshiError("Mutation disabled pending lifecycle validation")
         url = self.base + path
         r = self._session.request(method, url, headers=self._headers(method, path),
                                   params=params, json=body, timeout=30, allow_redirects=False)
@@ -111,14 +118,10 @@ class KalshiClient:
         """side: 'bid'|'ask'; prices in cents. Demo only — never call live base."""
         if self.base not in {DEMO_BASE, EXTERNAL_BASE}:
             raise KalshiError("Refusing to trade: base URL is not a demo endpoint.")
-        body = {"ticker": ticker, "side": side, "count": count, "yes_price": yes_price}
-        if no_price is not None:
-            body["no_price"] = no_price
-        body.update(extra)
-        return self.request("POST", "/portfolio/orders", body=body)
+        raise KalshiError("Execution disabled pending official order-schema, risk-limit and reconciliation validation")
 
     def cancel_order(self, order_id: str) -> dict:
-        return self.request("DELETE", f"/portfolio/orders/{order_id}")
+        raise KalshiError("Execution disabled pending reconciliation validation")
 
 
 def snapshot_for_dashboard(client: KalshiClient, out_path: str) -> dict:

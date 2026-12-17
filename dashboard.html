@@ -7,6 +7,7 @@
 <a href="results.html">Results</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
 <a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header>
 <main>
+<aside class="card"><b>Research prototype — not a validated betting service.</b> No verified picks or account trades. Existing workflow descriptions below are design targets unless explicitly tested. <a href="audit.html">Executive audit, evidence and missing-information register →</a></aside>
 <h1>Kalshi Live Dashboard <span class="mut">(demo account)</span></h1>
 <p id="status" class="mut">Loading…</p>
 <div class="card">
@@ -22,13 +23,12 @@
   <h4>Price jumps ≥ $0.10</h4><div id="jumps"><span class="mut">Select a market.</span></div>
 </div>
 <div class="card">
-  <h3>Order book — liquidity (contracts available per price)</h3>
+  <h3>Order book — displayed bids, not guaranteed fills</h3><p>Prices in cents; quantities in contracts. YES ask can be derived from 100 minus best NO bid, and vice versa. Snapshot books may be stale. Chart records observed samples only while this page is open; no historical backfill or WebSocket stream is implemented.</p>
   <table><thead><tr><th>Side</th><th>Price</th><th>Contracts</th></tr></thead><tbody id="book"></tbody></table>
 </div>
 <div class="card">
   <h3>Portfolio (demo)</h3>
-  <p class="mut">Balance, positions, and fills are shown after the Python client runs with credentials
-  (<code>python/run_daily.py</code>). Authenticated data never ships to the browser. See
+  <p class="mut">Portfolio synchronization is not implemented. No account balance, positions, fills or realized performance are currently displayed. No credentials ship to the browser. See
   <a href="strategies.html">Strategies</a> for categorized trade performance.</p>
   <p>Demo API: <a href="https://demo-api.kalshi.co/trade-api/v2/exchange/status" target="_blank" rel="noopener">exchange status</a> ·
   Canvas reference: <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">pro.kalshi.com/canvas</a></p>

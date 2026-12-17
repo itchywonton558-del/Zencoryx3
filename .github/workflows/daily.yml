@@ -1,46 +1,21 @@
-name: Daily props + Kalshi snapshot
+name: Validate research and daily artifact
 on:
-  schedule:
-    - cron: "0 23 * * *"  # 07:00 Singapore time daily (UTC+8)
+  pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
+  contents: read
 jobs:
-  run:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install -r python/requirements.txt
-      - run: python python/tests/test_all.py
-      # Scans only verified JSON inputs already in data/inputs/. It does not
-      # invent or scrape odds/stats; missing source adapters remain flagged.
-      - run: python python/run_daily.py
-      - name: Persist generated site data and ledger
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/site
-          if test -f data/ledger.jsonl; then git add data/ledger.jsonl; fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update daily verified picks and Kalshi snapshot"
-            git push origin main
-          fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          python-version: '3.11'
+      - run: pip install -r python/requirements.txt pytest
+      - run: python -m pytest python/tests -q
+      - run: python python/site_check.py
+      - uses: actions/upload-artifact@v4
         with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          name: public-site-checked
+          path: _site/
