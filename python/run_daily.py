@@ -32,15 +32,7 @@ def main() -> int:
     for pick in result["bets"]:
         append_pick(pick)
 
-    # 3) Kalshi snapshot (public data only) for the static dashboard.
-    try:
-        from kalshi_client import KalshiClient, snapshot_for_dashboard
-        client = KalshiClient()
-        snapshot_for_dashboard(client, os.path.join(SITE_DATA, "kalshi_snapshot.json"))
-    except Exception as e:  # noqa: BLE001 - keep the job alive; flag it
-        with open(os.path.join(SITE_DATA, "kalshi_error.txt"), "w") as f:
-            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {e}\n")
-        print(f"Kalshi snapshot skipped: {e}", file=sys.stderr)
+    # 3) Kalshi snapshot moved to python/kalshi_paper.py (old snapshot used an outdated schema).
 
     print(f"projection={len(result['projection'])} bets={len(result['bets'])} unverified={len(result['unverified'])}")
     return 0
