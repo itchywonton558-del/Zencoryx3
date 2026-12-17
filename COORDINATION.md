@@ -169,4 +169,6 @@ Workspace instruction fixes this session to the named branch; no alternate branc
 - PR #4: https://github.com/itchywonton558-del/Zencoryx3/pull/4 (source branch `arena/fb508545-zencoryx3`, base `main`).
 - PR initially conflicted because `main` advanced through PRs #12–#14. Latest `origin/main` was merged locally into this fixed branch; no other session work was discarded.
 - PR validation run 49939785144 passed: 28 tests; site checker and public-only artifact step succeeded. GitHub emitted a Node.js 20 deprecation annotation for the v4 actions, not a failure.
-- Merge and current-branch Pages deployment result: pending.
+- PR #4 merged with merge commit `9e0b263b439074570416dc22491d8f4f1056e7fe` at 2026-12-17T00:17:36Z.
+- Pages workflow run 49939907438 completed successfully; Pages build run 49939905341 succeeded. GitHub Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx3/.
+- The Pages settings API reports legacy build type; changing the source was not requested/available in this session. Public URL/deployment status is confirmed through GitHub's API, not by direct external curl from the restricted sandbox.
