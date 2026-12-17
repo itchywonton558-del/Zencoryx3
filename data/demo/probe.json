@@ -1,0 +1,9 @@
+{
+ "auth_ok": false,
+ "base": "https://external-api.demo.kalshi.co",
+ "error": null,
+ "http_status": 200,
+ "note": "ok",
+ "reachable": true,
+ "ts": "2026-12-17T11:56:21Z"
+}

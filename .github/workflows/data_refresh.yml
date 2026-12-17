@@ -27,6 +27,8 @@ jobs:
         run: python python/nba_official.py
       - name: Kalshi demo snapshot + paper trades (public data; demo orders only if enabled)
         run: python python/kalshi_paper.py
+      - name: Props scan (fail-closed daily runner; publishes blocked status when gates fail)
+        run: python python/run_daily.py
       - name: Commit refreshed data to this branch
         run: |
           git config user.name "zencoryx-data-bot"

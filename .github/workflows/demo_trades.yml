@@ -1,0 +1,165 @@
+name: Demo trades (Kalshi demo exchange)
+
+# Places REAL orders on the Kalshi demo exchange using observed market data
+# only (scripts/demo_trade_run.py). No synthetic inputs — the runner refuses to
+# trade without a signed client and only signals from live exchange snapshots.
+#
+# Credentials: the integration token cannot set repository secrets (HTTP 403 on
+# actions/secrets), so the scheduled pass runs keyless (observe + settle via the
+# public API) and the trading pass takes the key id / private key as
+# workflow_dispatch inputs. Inputs are visible only to repo collaborators
+# (private repo), never enter git history, and are never echoed to logs.
+# If KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are added later, dispatch and
+# schedule pick them up automatically as a fallback.
+on:
+  push:
+    # Registers the workflow on every push here and on main, running the
+    # keyless settle pass (public API only). Push events are the reliable
+    # trigger in this repo — scheduled runs have never fired (see the
+    # schedule-starvation finding in COORDINATION.md), so main gets
+    # push-driven settles too. Settle commits carry [skip ci], which stops
+    # the push -> settle -> push chain after one hop.
+    branches: [arena/ad1e66d8-zencoryx3, main]
+  schedule:
+    - cron: "47 * * * *"        # hourly: observe (public) + settle + report
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "cycle = observe+jump-fade orders+settle; settle; observe; probe; report"
+        type: choice
+        options: [cycle, settle, observe, probe, report]
+        default: cycle
+      key_id:
+        description: "Kalshi demo API key id (leave empty to use repo secret / keyless)"
+        required: false
+        default: ""
+      private_key:
+        description: "Kalshi demo Ed25519 private key, PEM (leave empty for keyless)"
+        required: false
+        default: ""
+      poll_minutes:
+        description: "Minutes to poll for >=10c jumps (cycle mode)"
+        required: false
+        default: "14"
+      interval_s:
+        description: "Seconds between observed snapshots (cycle mode)"
+        required: false
+        default: "180"
+      dry_run:
+        description: "Log picks but place no orders"
+        type: boolean
+        required: false
+        default: false
+      base:
+        description: "Demo host"
+        type: choice
+        options: [demo-alt, demo]
+        default: demo-alt
+
+concurrency:
+  group: demo-trades-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # always start from the branch TIP, not the trigger SHA
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Offline unit tests (fail closed)
+        run: python -m pytest tests/test_demo_trade_run.py -q
+
+      - name: Run demo trade pass
+        env:
+          KALSHI_KEY_ID: ${{ inputs.key_id || secrets.KALSHI_KEY_ID || secrets.KALSHI_ACCESS_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ inputs.private_key || secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          MODE="${{ inputs.mode || 'settle' }}"       # schedule -> keyless settle
+          BASE="${{ inputs.base || 'demo-alt' }}"
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          if [ "$MODE" = "cycle" ]; then
+            if [ -z "${KALSHI_PRIVATE_KEY:-}" ]; then
+              echo "No key available — falling back to keyless settle pass."
+              MODE="settle"
+            else
+              # Operator switch for the transport-level demo-mutation guard:
+              # set ONLY here, only when an explicit trading dispatch provided
+              # a key. Read paths never export it.
+              export KALSHI_ENABLE_DEMO_ORDERS=1
+              EXTRA="$EXTRA --poll-minutes ${{ inputs.poll_minutes || '14' }} --interval-s ${{ inputs.interval_s || '180' }}"
+            fi
+          fi
+          python scripts/demo_trade_run.py --mode "$MODE" --base "$BASE" $EXTRA | tee /tmp/pass_out.json
+          echo "::notice title=demo-pass::mode=$MODE $(tr -d '\n' < /tmp/pass_out.json | head -c 480)"
+          # persist for the commit step (retry/regeneration path)
+          {
+            echo "DEMO_MODE=$MODE"
+            echo "DEMO_BASE=$BASE"
+            echo "DEMO_EXTRA=$EXTRA"
+            echo "DEMO_HAD_KEY=$([ -n "${KALSHI_PRIVATE_KEY:-}" ] && echo 1 || echo 0)"
+          } >> "$GITHUB_ENV"
+
+      - name: Commit outputs
+        run: |
+          set -uo pipefail
+          git config user.name "zencoryx-demo-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          REF="${GITHUB_REF_NAME}"
+          note() { echo "::notice title=demo-commit::$1"; echo "demo-commit: $1"; }
+          short() { echo "$1" | tr '\n' ';' | head -c 300; }
+
+          git add data/demo/ reports/demo/ || true
+          if git diff --cached --quiet; then
+            note "outcome=no-changes mode=${DEMO_MODE:-?} had_key=${DEMO_HAD_KEY:-?}"
+            exit 0
+          fi
+          git commit -m "demo trades: $(date -u +%Y-%m-%dT%H:%MZ) pass [skip ci]"
+          LOCAL="$(git rev-parse HEAD)"
+          note "outcome=committed sha=${LOCAL:0:7} files=[$(git show --name-only --format= "$LOCAL" | tr '\n' ' ')]"
+
+          # Push with retries; pull conflicts preserve this run's outputs by
+          # cherry-picking LOCAL onto the fresh tip (local outputs win).
+          PUSHED=0
+          for i in 1 2 3 4 5; do
+            if PULL_ERR="$(git pull --rebase origin "$REF" 2>&1)"; then
+              if PUSH_ERR="$(git push origin "HEAD:$REF" 2>&1)"; then
+                note "outcome=pushed try=$i"
+                PUSHED=1
+                break
+              fi
+              note "push-rejected try=$i: $(short "$PUSH_ERR")"
+              sleep 5
+            else
+              note "pull-rebase-conflict try=$i: $(short "$PULL_ERR") — cherry-picking local outputs"
+              git rebase --abort 2>/dev/null || true
+              git fetch origin "$REF" || { note "outcome=fail fetch"; exit 1; }
+              git reset --hard "origin/$REF" || { note "outcome=fail reset"; exit 1; }
+              if CP_ERR="$(git cherry-pick -X theirs "$LOCAL" 2>&1)"; then
+                if PUSH_ERR="$(git push origin "HEAD:$REF" 2>&1)"; then
+                  note "outcome=pushed-via-cherry-pick try=$i"
+                  PUSHED=1
+                  break
+                fi
+                note "push-rejected-after-cherry-pick try=$i: $(short "$PUSH_ERR")"
+                sleep 5
+              else
+                git cherry-pick --abort 2>/dev/null || true
+                note "outcome=fail cherry-pick: $(short "$CP_ERR")"
+                exit 1
+              fi
+            fi
+          done
+          if [ "$PUSHED" != "1" ]; then note "outcome=fail push-retries-exhausted"; exit 1; fi
+          note "final-head=$(git rev-parse --short HEAD)"

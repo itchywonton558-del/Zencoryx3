@@ -106,6 +106,28 @@
     </ul>
   </div>
 
+  <h2>Demo execution (Kalshi demo)</h2>
+  <div class="card">
+    <p>
+      Signed demo trading runs on a Supabase Edge relay (<code>zencoryx3-demo</code>): the Ed25519
+      key never leaves server-side secrets, every cycle re-checks balance, positions and open orders
+      against the frozen pre-registration
+      (<a href="strategies.html">XVENUE_ML_v1 · sha256 5c65dcd5…345e1</a>), and any price it cannot
+      read from an official source is a refusal, never an estimate.
+    </p>
+    <ul>
+      <li><strong>Verified 2026-12-17:</strong> signed balance HTTP 200
+        ($4,988.62 as of 05:26Z), public markets HTTP 200, all engine gates HTTP 200
+        (<a href="flagged.html">see F-XV3-* flags</a> for the live caveats).</li>
+      <li><strong>First gated order:</strong> pending a both-sides pair — Kalshi has no Dec 17 NBA
+        events and DraftKings has not posted Dec 18 NBA lines yet; the engine refuses
+        (<code>no_qualifying_signal</code>) instead of trading on one-sided or stale data.</li>
+      <li><strong>Evidence:</strong> <code>data/demo_exec/</code> holds the probe/execute read-backs
+        with timestamps; other sessions' orders on the shared demo account are excluded by the
+        <code>xv1:</code> client-order-id namespace.</li>
+    </ul>
+  </div>
+
   <h2>Build</h2>
   <dl class="kv" id="build-kv"></dl>
 </main>

@@ -25,9 +25,11 @@
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
       ["ledger.html", "Ledger"],
+      ["../demo-trades.html", "Demo trades (live orders)"],
     ]},
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
+      ["market-lab.html", "Market lab (replays)"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],
