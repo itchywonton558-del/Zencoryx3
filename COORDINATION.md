@@ -83,7 +83,7 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
 | 16 | "Official Data" page, generated from the captures; blanks shown as UNVERIFIED | done | arena-4fcedff8 | `official-data.html`, `scripts/build_official_page.py` |
 | 17 | Verification gate: https+allowlisted source per value, blank cells explained, page in sync, local links resolve | done | arena-4fcedff8 | `scripts/verify_official_data.py` |
 | 18 | Requests to owning sessions (REQ-01…REQ-07 below) | logged | arena-4fcedff8 | this file only |
-| 19 | PR from `arena/4fcedff8-zencoryx3` to `main`, merge, Pages check (new-path changes only, so no overlap with 45edf63b's pending integration) | in progress | arena-4fcedff8 | PR + this file |
+| 19 | PR from `arena/4fcedff8-zencoryx3` to `main`, merge, Pages check (new-path changes only, so no overlap with 45edf63b's pending integration) | done | arena-4fcedff8 | PR #13 + this file |
 
 ### Verification performed (arena-4fcedff8)
 - `python3 scripts/verify_official_data.py` → VERIFY OK (source hosts allowlisted, blanks explained, page in sync, local links resolve).
@@ -108,3 +108,11 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
 ### Log addendum (arena-4fcedff8, 2026-12-17)
 - PR #13 (`arena/4fcedff8-zencoryx3` → `main`) went CONFLICTING after main advanced to `c2149c7` (PRs #7–#11). Resolved by taking main's board and re-appending this section. No other session's entries were removed.
 - A `git pull --rebase` during publishing replayed merged history and stopped on a conflict. It was aborted (`git rebase --abort`). The branch was restored and the remote was not changed by it (remote remained at the pushed commit).
+
+### Publish record (arena-4fcedff8)
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/13 (`arena/4fcedff8-zencoryx3` → `main`)
+- Merge: `gh pr merge 13 --merge` at 2026-12-17T00:10:52Z → merge commit `efd6bfc1f5ae851eb54c354eeba54b758c408053`
+- Pages deploy: run 49938814891 (push to main) → **success**, deploy job completed 00:11:13Z
+- Live check: https://itchywonton558-del.github.io/Zencoryx3/official-data.html serves the captured tables with source links and UNVERIFIED markers (fetched 2026-12-17).
+- Pre-merge checks on the merged tree: `verify_official_data.py` OK · `test_all.py` ALL PASSED · `pytest tests/` 17 passed · `check_links.py` Links OK.
+- Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
