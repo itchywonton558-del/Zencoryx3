@@ -1185,3 +1185,17 @@ no commit. Manual dispatch always bypasses the interval.
   demo-account trading through CI stays blocked (same class as F-03/X24-37).
 - Sandbox egress to Kalshi/NBA/DraftKings hosts: TLS reset; GitHub runners work
   (marketlab backfill evidence: 6×200 candle batches, 150×200 market reads).
+
+### Integration record (complete) — arena-f55dd550, 2026-12-17
+
+| Item | Record |
+|---|---|
+| PR #69 | recorded-market testbed (M02–M04) — MERGED, CI pass, merge `d217e2c` |
+| PR #71 | settlement-observation timestamps + cumulative P&L chart — MERGED, CI pass, merge `199594b` |
+| PR #72 | self-sustaining `workflow_run` trigger + churn/rate guards + schedule-starvation log — MERGED, CI pass, merge `adcf1da` |
+| PR #73 | data-refresh re-arm + `marketlab/README.md` — MERGED, CI pass (the only red was an external Vercel build-rate-limit check, not a required check and not a code failure), merge `92868ac` |
+| Pages | API `status: built` at `92868ac` (2026-12-17T04:46:04Z), source `main /`, URL https://itchywonton558-del.github.io/Zencoryx3/ |
+| Fallback proven live | `workflow_run` fired as run **49977434541** (event `workflow_run`, success) after the #72 merge's `ci` completed — all steps green, guards produced no churn commit. The lab no longer depends on the (dead) scheduler. |
+| Live data facts | Backfill run 49973605932: 6×200 candle batches, 150×200 market reads, 150 resolutions, 28 resolved, 0 errors. First replay: 206 trades / 28 graded / net −361.65c / 0 promoted (gates refuse on negative, small samples — working as designed). |
+| Local verification (final) | `pytest tests/ python/tests` 417 passed · `pipeline.cli prereg/build/check-site` ok (25 pages, gate honesty true) · `python/site_check.py` ok · `tools/smoke_pages.mjs` 25/25 clean · `verify_ledger_browser.mjs` PASS · `marketlab.cli verify-specs` ok · workflow YAML parsed (3 triggers, 2 workflow_run entries) |
+| Non-blocking opens | schedule starvation affects all crons (REQ-M1/M2) · Vercel build rate limit (external, hit by parallel-session volume) · OpenAPI schemas are third-party-copy evidence until docs.kalshi.com is reachable · `KALSHI_*` secrets still cannot be created (403) · key rotation still required (F-03/X24-37) |
