@@ -852,6 +852,10 @@ HEAD
 
 ---
 
+---
+
+---
+
 # Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
 | Field | Value |
@@ -921,7 +925,41 @@ price, schedule, injury or Kalshi response was fetched or claimed.
   four per-control tables collapsed into one until each got its own holder (caught by the headless
   smoke test row count, not by eye).
 
-### PR / deploy record (filled after integration)
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
 
 ### PR / deploy record (filled after integration)
 
@@ -1025,3 +1063,4 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 - 2026-12-17: discovered mid-session that `tools/smoke_pages.mjs` cannot see an empty-state fallback (it only fails on thrown errors or the load banner), which is how a broken table passed CI. Added `tools/assert_live_sports.mjs` to require rows.
 - 2026-12-17: `KXNBAPTS`/`KXNBAREB`/`KXNBAAST`/`KXNBAPRA` exist but `KXNBATHREES` does not; the candidate list is now published with its 404s rather than silently trimmed.
 - 2026-12-17: the capture job holds `actions: write` solely to dispatch `pages.yml`; without it a token-pushed data commit would never redeploy the site.
+
