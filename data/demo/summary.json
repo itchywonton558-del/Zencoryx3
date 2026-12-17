@@ -6,7 +6,7 @@
  "filled_or_open": 0,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (0/200)",
- "generated_at": "2026-12-17T03:45:34Z",
+ "generated_at": "2026-12-17T03:52:52Z",
  "ledger": {
   "entries": 0,
   "head": "0000000000000000000000000000000000000000000000000000000000000000",
@@ -15,8 +15,19 @@
  "net_pnl_usd_settled": 0,
  "open_total": 0,
  "portfolio": null,
- "probe": null,
+ "probe": {
+  "auth_ok": false,
+  "base": "https://external-api.demo.kalshi.co",
+  "error": null,
+  "http_status": 200,
+  "note": "ok",
+  "reachable": true,
+  "ts": "2026-12-17T03:52:51Z"
+ },
  "rejected": 0,
+ "run": {
+  "settled_this_run": 0
+ },
  "settled_total": 0,
  "sources": {
   "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",

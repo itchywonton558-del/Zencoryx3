@@ -1,9 +1,9 @@
 {
  "auth_ok": false,
  "base": "https://external-api.demo.kalshi.co",
- "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
- "http_status": null,
+ "error": null,
+ "http_status": 200,
  "note": "ok",
- "reachable": false,
- "ts": "2026-12-17T03:45:34Z"
+ "reachable": true,
+ "ts": "2026-12-17T03:52:51Z"
 }
