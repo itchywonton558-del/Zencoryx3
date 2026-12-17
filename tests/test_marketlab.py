@@ -200,6 +200,20 @@ def test_replay_open_trade_carries_no_pnl():
     t = doc["trades"][0]
     assert t["graded"] is False and t["state"] == "open"
     assert t["pnl_cents"] is None
+    assert t["settlement_observed_at"] is None
+
+
+def test_settlement_observation_time_is_recorded_not_invented():
+    spec = _spec("jump_fade_v1")
+    series_map = {"MX": _mk_series_moves([0, +12])}
+    res = {"MX": {"result": "yes", "fetched_at": "2026-12-17T04:12:07Z",
+                  "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/MX"}}
+    t = replay_strategy(spec, series_map, res)["trades"][0]
+    assert t["settlement_observed_at"] == "2026-12-17T04:12:07Z"
+    # snapshot-sourced result: observation time is the snapshot that carried it
+    series_map["MX"][1]["recorded_result"] = "yes"
+    t2 = replay_strategy(spec, series_map, {"MX": {"result": None}})["trades"][0]
+    assert t2["settlement_observed_at"] == series_map["MX"][1]["ts"]
 
 
 def test_zero_size_ask_does_not_fill():

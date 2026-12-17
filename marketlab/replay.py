@@ -88,6 +88,19 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
                     if p.get("recorded_result") in ("yes", "no"):
                         result = p["recorded_result"]
                         break
+            # When was the official result first OBSERVED by our pipeline?
+            # resolutions.json records per-ticker fetched_at; snapshot-sourced
+            # results stamp the snapshot time. Never invented: None when the
+            # observation time is unknown.
+            if result in ("yes", "no"):
+                observed = res.get("fetched_at")
+                if not observed:
+                    for p in reversed(points):
+                        if p.get("recorded_result") in ("yes", "no"):
+                            observed = p.get("ts")
+                            break
+            else:
+                observed = None
             trade = {
                 "strategy_id": spec["id"],
                 "ticker": ticker,
@@ -106,6 +119,7 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
                 "result": result if result in ("yes", "no") else None,
                 "settlement_source": (res.get("source_url") or
                                       ("snapshot_result_field" if result else None)),
+                "settlement_observed_at": observed,
                 "graded": result in ("yes", "no"),
             }
             if trade["graded"]:
