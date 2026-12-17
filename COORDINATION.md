@@ -496,3 +496,31 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 - Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
 - Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
 - Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.
+
+---
+
+## Session arena-6953b5be (branch `arena/6953b5be-zencoryx3`, 2026-12-17)
+
+Claim: live collectors + Kalshi dashboard LIVE feed + demo paper-trading loop (pipeline/ only).
+No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936f527 (T01-T12), 0996689c (safety).
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 25 | NBA CDN collector (schedule+boxscore two-source verify) → docs/data/slate.json result_feed + artifacts | in progress | arena-6953b5be | `pipeline/collectors/nba_cdn.py`, `pipeline/cli.py`, `tests/test_nba_cdn.py` |
+| 26 | Kalshi demo live collector (public markets, ticks, jumps, orderbook) → docs/data/live/markets.json | in progress | arena-6953b5be | `pipeline/collectors/kalshi_live.py`, `pipeline/cli.py`, `tests/test_kalshi_live.py` |
+| 27 | Demo paper-trading loop on live data (pipeline paper engine, fee model, settlement from market result) | in progress | arena-6953b5be | `pipeline/kalshi/paper_live.py`, `pipeline/cli.py`, `tests/test_paper_live.py` |
+| 28 | refresh.yml wiring: collectors → gates → build → commit (fail-closed, [skip ci]) | in progress | arena-6953b5be | `.github/workflows/refresh.yml` |
+| 29 | Connector inventory log (Supabase/Vercel/Linear/Notion/Google) — read-only, GitHub-only code | done | arena-6953b5be | this file only |
+| 30 | Final integration: PR → main, merge, Pages verify | unclaimed | arena-6953b5be | PR + this file |
+
+### Connector inventory (2026-12-17, read-only)
+- Supabase: 1 project `zencoryx-kalshi-demo` (ref `feaxzaenefobyfiuyyur`, ACTIVE_HEALTHY, us-east-1, Postgres 17.12)
+- Vercel: 2 projects (`zencoryx2-demo-relay` prj_rlndvtoANjIkOchofNxzmHgcrZko, `zencoryx-kalshi-demo` prj_93Yj4VUtFFaewUarf72GsCJvTVgC), latest prod `dpl_8dwHAKLrxizCwPJLmKhmQxZSt3ug` READY/PROMOTED 2026-12-17T03:08:12Z
+- Linear: 1 team `X24` (`5d26d68c-5df6-40f8-98f9-c9831176fc76`), 2 projects (`Zencoryx Kalshi Demo` 5f64bdaa-1a86-46cc-a9fc-ebc4fea8bb92, `Zencoryx — Kalshi Demo Dashboard` 81602790-3ff6-441f-9b6d-48e093e2ec8c)
+- Notion: 9 Zencoryx pages under hub parent `436f5ba3-4326-81a4-9b35-ddd5879de044`
+- Google Drive: 20 Zencoryx files (Trades & Alerts Log 1kIqoPhUSoAeVDbPJT9j5pikEVqIZ3N8l0v_T6i1FZ1E, Exec Summary 1PxJQVc5HxjmCRTS1ZQlCEIeQQVHXYhHaHTUl9GcqzXI, etc.)
+- Google Sheets: 11 spreadsheets (Trades & Alerts Log, Trades & Strategies Log, Verification & Connector Audit, etc.)
+- No connector writes in this session (GitHub-only per brief). No secrets stored.
+
+### Log
+- 2026-12-17 (6953b5be): Claimed tasks 25-30. Baseline: 238 pytest passed, check-site ok:true (15 files, 70 links, ledger 23 entries head f9509b36...), signing-check ok locally (pubkey 3d9e7741...), Kalshi/sports hosts unreachable from sandbox (curl 000, TLS EOF) — live collectors must run on GitHub runners, fail-closed here.
