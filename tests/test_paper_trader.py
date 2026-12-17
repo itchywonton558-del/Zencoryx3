@@ -122,7 +122,7 @@ def test_live_demo_is_refused_before_client_construction(monkeypatch):
 
     assert "error" in result
     assert "LIVE_DEMO is disabled" in result["error"]
-    assert "synthetic fixtures" in result["error"]
+    assert "does not yet validate official signal provenance" in result["error"]
 
 
 def test_simulated_run_refuses_remote_target_before_client_construction(monkeypatch):
