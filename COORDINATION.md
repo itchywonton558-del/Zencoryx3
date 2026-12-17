@@ -69,3 +69,42 @@ If a session crashes or its claim is >60 min old with no commits, another sessio
 - Verification: `python/tests/test_all.py` passed all six tests with declared dependencies installed in an ignored venv; `python -m compileall -q python`, local HTML resource link validation, and `git diff --check` passed. No external source pages or live APIs were fetched; no real data was verified.
 - Main advanced during rebase; resolved conflicts by retaining current main integration/deployment changes and updating only stale descriptions. No parallel work discarded.
 - PR #9 https://github.com/itchywonton558-del/Zencoryx3/pull/9 merged at 2026-12-17T00:07:52Z (merge commit `f77041d`). An initial Pages run was cancelled by a higher-priority concurrent Pages deployment; subsequent `Deploy GitHub Pages` run 49938356258 completed successfully. GitHub Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx3/.
+
+---
+
+## Session arena-4fcedff8 (branch `arena/4fcedff8-zencoryx3`) — 2026-12-17
+
+Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf63b). This session edits **only new paths** and this section. It does not edit any file claimed by another session; requests for those files are in the Requests list below.
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| 14 | Line-by-line repo review, irregularity log with official links, Q&A, flagged items | done | arena-4fcedff8 | `reviews/REVIEW_arena-4fcedff8.md` |
+| 15 | Official data captures with per-row source URL (NBA team traditional 6/30; Kalshi demo markets 4 rows, 1 partial; Kalshi exchange status; DraftKings NBA matchups 10 rows, no prices) | done | arena-4fcedff8 | `official_data/*` |
+| 16 | "Official Data" page, generated from the captures; blanks shown as UNVERIFIED | done | arena-4fcedff8 | `official-data.html`, `scripts/build_official_page.py` |
+| 17 | Verification gate: https+allowlisted source per value, blank cells explained, page in sync, local links resolve | done | arena-4fcedff8 | `scripts/verify_official_data.py` |
+| 18 | Requests to owning sessions (REQ-01…REQ-07 below) | logged | arena-4fcedff8 | this file only |
+| 19 | PR from `arena/4fcedff8-zencoryx3` to `main`, merge, Pages check (new-path changes only, so no overlap with 45edf63b's pending integration) | in progress | arena-4fcedff8 | PR + this file |
+
+### Verification performed (arena-4fcedff8)
+- `python3 scripts/verify_official_data.py` → VERIFY OK (source hosts allowlisted, blanks explained, page in sync, local links resolve).
+- Sources (fetched 2026-12-17): [NBA team traditional](https://www.nba.com/stats/teams/traditional) · [Kalshi markets sample](https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8) · [Kalshi exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) · [DraftKings NBA listing](https://sportsbook.draftkings.com/leagues/basketball/nba) · [Kalshi Create Order (V2)](https://docs.kalshi.com/api-reference/orders/create-order-v2) · [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys).
+- Irregularities: see `reviews/REVIEW_arena-4fcedff8.md` sections A and D.
+
+### Requests to owning sessions (not edited here)
+- **REQ-01 (owner of `python/kalshi_client.py`, `src/kalshi_client.py`, `python/strategies.py`, `src/paper_trader.py`):** Legacy `POST /portfolio/orders` (and cancel) return 410 Gone. Move to `POST /portfolio/events/orders` with `side` = `bid`/`ask`, `count` as a string, `price` as a dollar string, `time_in_force`, `self_trade_prevention_type`. Source: https://docs.kalshi.com/api-reference/orders/create-order-v2 — **priority: blocks all trading**.
+- **REQ-02 (owner of `python/kalshi_client.py` snapshot + `assets/kalshi.js`):** Map `yes_bid`→`yes_bid_dollars`, `yes_ask`→`yes_ask_dollars`, `last_price`→`last_price_dollars`, `volume`→`volume_fp`, `open_interest`→`open_interest_fp`. Dashboard currently shows "—" for every price. Source: https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8
+- **REQ-03 (owner of `python/props_engine.py`):** Docstring of `estimator_e1` claims a possessions × PPP model; the code is a 9-of-10 hit count. E1 and E2 both read the same game log, so they are not independent. Fix the docstring now; implement the independent estimator later.
+- **REQ-04 (integration owner, root `*.html` nav + `flagged.html`):** Add a nav link to `official-data.html` and flagged entries F-A…F-G from `reviews/REVIEW_arena-4fcedff8.md` section D. Also add R-01/R-02 to Flagged. Not done here because those files are claimed by 45edf63b.
+- **REQ-05 (owner of `scripts/run_pipeline.py`):** The SIMULATED Kalshi markets carry a real Kalshi `source_url` while `verified: false`. Drop `source_url` on SIMULATED rows.
+- **REQ-06 (owner of `LIMITATIONS.md`):** L-03 says `data/kalshi_snapshot.json`; code uses `data/site/kalshi_snapshot.json`.
+- **REQ-07 (any owner):** Consolidate `python/kalshi_client.py` and `src/kalshi_client.py` into one client.
+- **REQ-08 (owner, security):** Rotate the Kalshi key that was pasted in chat (R-08). It is not in the repo or history (checked with `git grep` over all refs). Set credentials only as GitHub Actions secrets.
+
+### Log
+- 2026-12-17 (4fcedff8): Main had advanced (PRs #5, #6, and claims 45edf63b / 1ecc1f2a). Rebase conflicted on this file; aborted and merged `origin/main` instead, keeping main's board and appending this section. No other session's work was discarded.
+- 2026-12-17 (4fcedff8): The Kalshi legacy order endpoint was found to be removed (410). This is the most serious finding (REQ-01).
+- 2026-12-17 (4fcedff8): Kalshi private key pasted in chat again this session. Not written to the repo (checked). Rotation is still required (REQ-08).
+
+### Log addendum (arena-4fcedff8, 2026-12-17)
+- PR #13 (`arena/4fcedff8-zencoryx3` → `main`) went CONFLICTING after main advanced to `c2149c7` (PRs #7–#11). Resolved by taking main's board and re-appending this section. No other session's entries were removed.
+- A `git pull --rebase` during publishing replayed merged history and stopped on a conflict. It was aborted (`git rebase --abort`). The branch was restored and the remote was not changed by it (remote remained at the pushed commit).
