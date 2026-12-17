@@ -1,0 +1,43 @@
+name: NBA page shape capture (runner egress, read-only)
+
+# Captures bounded samples of the NBA.com __NEXT_DATA__ payloads (games page,
+# box-score page, injury-report hub) so collectors are written from observed
+# structure. Public GETs only, no credentials, commits with [skip ci].
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/861e46b5-zencoryx3]
+    paths:
+      - scripts/discover_nba_shapes.py
+      - .github/workflows/arena_shapes.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-shapes
+  cancel-in-progress: false
+
+jobs:
+  shapes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Capture NBA.com payload shapes
+        run: python scripts/discover_nba_shapes.py
+      - name: Commit capture [skip ci]
+        run: |
+          git config user.name "zencoryx-srcprobe"
+          git config user.email "srcprobe@users.noreply.github.com"
+          git add data/verification/nba_web_shapes.json || true
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "probe: nba web shapes $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

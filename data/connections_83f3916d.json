@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-17T15:55:00Z",
+  "session": "arena/83f3916d-zencoryx3",
+  "policy": "GitHub only for these sessions (per brief). Connector inventory is read-only; no writes were made to any connected app. No credentials were requested or stored.",
+  "tools": [
+    {
+      "tool": "github",
+      "status": "unsupported-as-connector",
+      "in_use": true,
+      "channel": "gh CLI + git over https (authenticated by the platform)",
+      "verified_actions_this_session": [
+        "git fetch/commit/push to arena/83f3916d-zencoryx3",
+        "gh pr list"
+      ],
+      "limitations": [
+        "The Arena GitHub connector itself is unsupported for this workspace; GitHub access works through the gh/git CLI instead. Anything that needs the REST API must use `gh api`.",
+        "actions/secrets writes returned 403 for the integration token in prior sessions (X24-37/D-log): repo administrators must set KALSHI_KEY_ID / KALSHI_PRIVATE_KEY manually for fully-scheduled demo trading."
+      ]
+    },
+    {
+      "tool": "vercel",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Vercel checks on PRs have failed with upgradeToPro=build-rate-limit (free-tier build quota) — external service limitation, documented in flagged F-XV3-2; not a repository defect. GitHub Pages is the published target and deploys fine.",
+        "Not used as a deployment target this session (site publishes via GitHub Pages)."
+      ]
+    },
+    {
+      "tool": "supabase",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Prior sessions run a signed relay (xv1..v7) for demo order execution; shared demo account means other sessions' orders appear in read-backs. Nothing written this session.",
+        "Relay endpoint availability is external to the repo; execution remains signer-gated and blocked on key rotation (F-03/X24-37)."
+      ]
+    },
+    {
+      "tool": "linear",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Suitable for issue/mirror tracking but the brief designates COORDINATION.md in-repo as the task board; no Linear write performed to avoid dual sources of truth."
+      ]
+    },
+    {
+      "tool": "notion",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Suitable for manual review pages; not written this session (GitHub-only working rule). The Flagged for Review page on the GitHub Pages site is the canonical review surface."
+      ]
+    },
+    {
+      "tool": "google_docs",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Read/write available but excluded by the GitHub-only rule for session work. Google Docs cannot render the live dashboard; docs site remains canonical."
+      ]
+    },
+    {
+      "tool": "google_sheets",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Would suit tabular exports of picks/ledger for manual review; excluded by GitHub-only rule. Export automation can be added later as a one-way mirror of docs/data/*.json (suggestion S-J1 in this report)."
+      ]
+    },
+    {
+      "tool": "google_drive",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Storage of raw injury PDFs could live here, but the brief requires every injury PDF stored with timestamp inside the repo pipeline (pipeline/collectors); Drive is not a system of record."
+      ]
+    },
+    {
+      "tool": "google_slides",
+      "status": "enabled",
+      "in_use": false,
+      "limitations": [
+        "Suitable for an auto-generated executive-summary deck; excluded by GitHub-only rule. The executive summary lives in EXECUTIVE_SUMMARY.md and docs/executive-summary.html."
+      ]
+    }
+  ],
+  "environment_limitations": [
+    "Sandbox egress is restricted to github.com / codeload.github.com / api.github.com / registry.npmjs.org / pypi.org / files.pythonhosted.org. Official sports hosts (nba.com, nfl.com, ncaa.com), DraftKings and all *.kalshi.co endpoints return TLS EOF from here, so no live fetch or demo order originates in-sandbox (flag F-02). Verified captures are produced by GitHub Actions runners instead.",
+    "The Kalshi demo key pasted in the project brief is compromised (F-03/X24-37): never stored in the repo (secret-scan verified this session), must be rotated; order placement is signer-gated and blocked until re-provisioned.",
+    "GitHub Pages deploy can only be confirmed through the Actions API from this sandbox (github.io fetch blocked); recorded in integration logs."
+  ],
+  "resolutions_attempted": [
+    "GitHub via CLI: works (used).",
+    "Vercel build-rate-limit: external quota; not fixable in-repo; logged for manual review (owner decision: upgrade or remove Vercel from required checks).",
+    "Supabase relay: functional per prior session M03 diagnostics; no new blockers introduced this session.",
+    "Kalshi signer: blocked on owner-side key rotation + secrets provisioning — logged, cannot be resolved without the account owner."
+  ]
+}

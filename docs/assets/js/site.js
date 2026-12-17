@@ -22,6 +22,7 @@
     ]},
     { label: "Markets", links: [
       ["live-sports.html", "Live sports board"],
+      ["edge-board.html", "Daily edge board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
@@ -36,6 +37,7 @@
       ["verification.html", "Verification audit"],
     ]},
     { label: "Project", links: [
+      ["sources.html", "Source registry & reachability"],
       ["questions.html", "Open questions"],
       ["suggestions.html", "Suggestions"],
       ["limitations.html", "Limitations"],

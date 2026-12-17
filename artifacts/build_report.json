@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-17T04:05:33Z",
-  "duration_ms": 79,
+  "built_at": "2026-12-17T16:18:34Z",
+  "duration_ms": 150,
   "files": [
     "events.json",
     "falsification.json",
@@ -8,6 +8,7 @@
     "injuries.json",
     "kalshi_sports.json",
     "ledger.json",
+    "market_lab.json",
     "markets.json",
     "paper.json",
     "picks.json",
@@ -19,15 +20,16 @@
     "strategies.json",
     "validation.json",
     "verification.json",
+    "verified_addendum_2026_12_17.json",
     "verified_slate.json"
   ],
   "gate_summary": {
-    "sources_validated": 0,
-    "datasets_publishable": 0,
+    "sources_validated": 8,
+    "datasets_publishable": 1,
     "picks_published": 0,
     "projections_published": 0,
     "ledger_ok": true,
-    "flagged_items": 30,
+    "flagged_items": 34,
     "lab_rows": 7,
     "rotations_rows": 11,
     "validation_sections": 11,

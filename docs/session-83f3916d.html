@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session arena-83f3916d · verification &amp; live dashboard · Zencoryx3</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .sess-tabs { display:flex; gap:.4rem; flex-wrap:wrap; margin:1rem 0; }
+  .sess-tabs button { padding:.45rem .9rem; border:1px solid var(--border, #ccc); border-radius:6px; background:var(--card, #fff); cursor:pointer; }
+  .sess-tabs button.active { background:var(--accent, #2563eb); color:#fff; border-color:var(--accent, #2563eb); }
+  .sess-panel { display:none; }
+  .sess-panel.active { display:block; }
+  table.sess { width:100%; border-collapse:collapse; font-size:.85rem; }
+  table.sess th, table.sess td { padding:.35rem .55rem; border-bottom:1px solid var(--border, #ddd); text-align:left; }
+  .sess-ok { color:#15803d; font-weight:600; }
+  .sess-bad { color:#b91c1c; font-weight:600; }
+  .sess-note { font-size:.8rem; opacity:.75; }
+  .jump-up { color:#15803d; } .jump-down { color:#b91c1c; }
+  .badge { display:inline-block; padding:.1rem .45rem; border-radius:4px; font-size:.72rem; font-weight:600; }
+  .badge.live { background:#dcfce7; color:#166534; } .badge.sim { background:#fef9c3; color:#854d0e; }
+  .badge.res-y { background:#166534; color:#fff; } .badge.res-n { background:#b91c1c; color:#fff; }
+  .badge.res-open { background:#e5e7eb; color:#374151; }
+  .topic-group { border:1px solid var(--border, #ddd); border-radius:8px; padding:.75rem; margin:.6rem 0; }
+  .topic-group h3 { margin:.1rem 0 .5rem; }
+  canvas { max-width:100%; }
+  .chart-controls { display:flex; gap:.5rem; align-items:center; margin:.5rem 0; flex-wrap:wrap; }
+  .chart-controls select, .chart-controls button { padding:.3rem .55rem; border:1px solid var(--border,#ccc); border-radius:6px; background:var(--card,#fff); cursor:pointer; }
+  .ladder-row { display:flex; gap:1rem; font-variant-numeric:tabular-nums; font-size:.85rem; }
+  .ladder-row .bar { height:.85rem; background:var(--accent,#2563eb); opacity:.65; border-radius:3px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+<main id="main">
+<h1>Session arena-83f3916d — verification &amp; live market dashboard</h1>
+<p class="sess-note">Generated 2026-12-17T15:51:41Z · branch <code>arena/83f3916d-zencoryx3</code> ·
+standalone session page (no shared nav/index changes). Live market figures are read at
+runtime from the current site capture files in <code>data/</code>; the audit summary below is
+the immutable output of <code>scripts/verify_session_83f3916d.py</code> at generation time.</p>
+
+<div class="sess-tabs" role="tablist">
+  <button data-tab="live" class="active" type="button">Live events &amp; markets</button>
+  <button data-tab="price" type="button">Price chart</button>
+  <button data-tab="liq" type="button">Liquidity ladder</button>
+  <button data-tab="jumps" type="button">Jumps ≥ $0.10</button>
+  <button data-tab="audit" type="button">Verification audit</button>
+</div>
+
+<section id="tab-live" class="sess-panel active">
+  <h2>Live events, grouped by topic</h2>
+  <p class="sess-note">Events are tracked until each market resolves YES or NO. Resolution state
+  badges: <span class="badge res-open">OPEN</span> <span class="badge res-y">YES</span>
+  <span class="badge res-n">NO</span>. Prices shown are last trade / best bid–ask from the
+  current capture.</p>
+  <div id="live-root"><p class="sess-note">Loading market capture…</p></div>
+</section>
+
+<section id="tab-price" class="sess-panel">
+  <h2>Price movement (y = contract price, x = time)</h2>
+  <div class="chart-controls">
+    <label>Market <select id="chart-market"></select></label>
+    <label>Window
+      <button type="button" data-window="seconds" id="win-sec">seconds</button>
+      <button type="button" data-window="minutes" id="win-min">minutes</button>
+      <button type="button" data-window="hours" id="win-hr">hours</button>
+    </label>
+    <span class="sess-note" id="chart-status"></span>
+  </div>
+  <canvas id="price-chart" width="960" height="380"></canvas>
+  <p class="sess-note">Sharp moves (≥ $0.10 within one step) are marked on the chart; full list on
+  the Jumps tab. Granularity buttons aggregate the tick series to 1s / 60s / 360s buckets
+  (smallest available bucket is used when the capture is coarser).</p>
+</section>
+
+<section id="tab-liq" class="sess-panel">
+  <h2>Liquidity — contracts available at each price</h2>
+  <div class="chart-controls">
+    <label>Market <select id="liq-market"></select></label>
+  </div>
+  <div id="liq-root"><p class="sess-note">Loading order book…</p></div>
+</section>
+
+<section id="tab-jumps" class="sess-panel">
+  <h2>Sharp jumps ≥ $0.10 either direction</h2>
+  <p class="sess-note">Each row links to the event and to the site/news link recorded alongside
+  the capture, when one exists. Links are shown exactly as captured — unverified links are
+  labelled.</p>
+  <div id="jumps-root"><p class="sess-note">Loading jump feed…</p></div>
+</section>
+
+<section id="tab-audit" class="sess-panel">
+  <h2>Verification audit (line by line)</h2>
+  <div id="audit-root">
+    <p>Independent audit of every published table row in <code>docs/data/*.json</code>, a
+    repository-wide secret scan, and independent re-verification of the tamper-evident ledger
+    hash chain and pre-registration freeze hashes. Rows without an official source link were
+    never filled in — they are counted and flagged (blank + UNVERIFIED), per the standing rule.</p>
+    <table class="sess"><tr><th>Class</th><th>Rows</th><th>Meaning</th></tr><tr><td>sourced (official host)</td><td class="">1401</td><td>row carries an allowlisted official source URL</td></tr><tr><td>sourced (non-allowlist host)</td><td class="">1</td><td>URL present but host not on the official allowlist — flagged for review</td></tr><tr><td>flagged (blank + UNVERIFIED/SIMULATED marker)</td><td class="">20</td><td>compliant: value left blank/marked, never inferred</td></tr><tr><td>flagged (envelope marker inherited)</td><td class="">8</td><td>sub-row of an explicitly SIMULATED/UNVERIFIED/GATED envelope</td></tr><tr><td>missing (blank, no marker)</td><td class="sess-ok">0</td><td>irregularity: no source and no flag marker</td></tr><tr><td>derived series point</td><td class="">3272</td><td>tick/candle/price point; provenance inherited from enclosing market record</td></tr></table>
+    <h3>Secret scan</h3>
+    <p class="sess-ok">
+    findings: 17 · critical: 0 ·
+    compromised brief-key body present anywhere in repo: no
+    <br><span class="sess-note">Severity: critical = real secret material · review = identifier in
+    key/auth context (evidence rows) · info = format-string code in signers/tests or bare
+    order-id UUIDs. The private key pasted in the project brief is compromised (F-03/X24-37)
+    and must be rotated; it is never stored in this repository (scan-verified).</span></p>
+    <h3>Tamper-evident ledger</h3>
+    <p class="sess-ok">
+    entries: 23 · chain head: <code>d09a5b2589e1ac58</code> ·
+    independent recompute: ok ·
+    pipeline cross-check: {'ok': True, 'head': 'd09a5b2589e1ac58', 'entries': 23}</p>
+    <h3>Site check</h3>
+    <p class="sess-bad">
+    ok: False · pages: 26 ·
+    secret hits: 0 ·
+    gate honesty: True</p>
+    <p class="sess-note">Full machine-readable audit: <code>data/session_83f3916d/verification.json</code>
+    · narrative report: <code>reports/verification-83f3916d.md</code>. Sandbox note: official
+    sports and Kalshi API hosts are unreachable from this build environment (TLS EOF); all
+    such rows are blank/flagged rather than filled — consistent with flag F-02.</p>
+    </div>
+</section>
+
+<script id="audit-data" type="application/json">{"generated_at": "2026-12-17T15:51:41Z", "totals": {"sourced": 1401, "sourced_nonallowlist": 1, "flagged": 20, "flagged_inherited": 8, "missing": 0, "derived": 3272}, "secret_count": 17, "secret_critical": 0, "compromised_key_body_present": false, "ledger_ok": true, "ledger_head": "d09a5b2589e1ac58", "site_check_ok": false}</script>
+</main>
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/session-83f3916d.js"></script>
+</body>
+</html>

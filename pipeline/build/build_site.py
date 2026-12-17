@@ -22,8 +22,9 @@ from ..core.gates import StrategyResult, evaluate, leaderboard
 from ..core.ledger import Ledger
 from ..core.minutes import Player, Rotation
 from ..core.parlay import estimate_rho, price_parlay
-from ..core.provenance import (FRESHNESS_HOURS, UNVERIFIED, Cell, Source, freshness_gate,
-                               iso, load_sources, provenance_gate, publishability, utcnow)
+from ..core.provenance import (FRESHNESS_HOURS, UNVERIFIED, VERIFIED, Cell, Source,
+                               freshness_gate, iso, load_sources, provenance_gate,
+                               publishability, utcnow)
 from ..core.rest import build_contexts, home_court_advantage
 from ..core.stats import binom_sf, binned_calibration
 from ..kalshi.events import Event, EventBook, PricePoint
@@ -55,6 +56,34 @@ def _load_artifact(name: str) -> Any | None:
     if not os.path.exists(path):
         return None
     return json.load(open(path, encoding="utf-8"))
+
+
+def _load_data(relpath: str) -> Any | None:
+    """Load a committed repo data file (relative to the repo root), or None if absent."""
+    path = os.path.join(ROOT, relpath)
+    if not os.path.exists(path):
+        return None
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _load_jsonl(relpath: str) -> list[dict[str, Any]]:
+    path = os.path.join(ROOT, relpath)
+    if not os.path.exists(path):
+        return []
+    out: list[dict[str, Any]] = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except Exception:  # noqa: BLE001
+                continue
+    return out
 
 
 # --------------------------------------------------------------------------------------
@@ -89,6 +118,23 @@ def build_sources() -> dict[str, Any]:
                 s["sha256"] = nba.get("schedule_sha256")
                 s["url_validated"] = True
                 s["collector"] = "pipeline/collectors/nba_cdn.py"
+    # Runner-egress probe: evidence captured on a GitHub runner (the build sandbox has no
+    # egress allowlist for these hosts). One row per (url, profile); a row is only a 200 with
+    # a non-empty body. Matched to the registry by exact URL, so the registry is unchanged.
+    rp = _load_data("data/verification/runner_sources_probe.json") or {}
+    rp_rows = rp.get("rows", []) if isinstance(rp, dict) else []
+    rp_ok: dict[str, dict[str, Any]] = {}
+    for row in rp_rows:
+        if row.get("ok") and row.get("http_status") == 200:
+            rp_ok.setdefault(row.get("url"), row)
+    for s in reg["sources"]:
+        hit = rp_ok.get(s["url"])
+        if hit:
+            s["retrieved_at"] = rp.get("probed_at")
+            s["http_status"] = hit.get("http_status")
+            s["sha256"] = hit.get("sha256_of_read_bytes") or hit.get("sha256")
+            s["url_validated"] = True
+            s["collector"] = "github-runner probe (data/verification/runner_sources_probe.json)"
     # Kalshi demo live markets (public snapshot)
     kl = _load_artifact("kalshi_live.json")
     if kl and kl.get("fetch", {}).get("ok") and kl.get("fetch", {}).get("http_status") == 200:
@@ -99,6 +145,13 @@ def build_sources() -> dict[str, Any]:
                 s["sha256"] = kl.get("fetch", {}).get("sha256")
                 s["url_validated"] = True
                 s["collector"] = "pipeline/collectors/kalshi_live.py"
+    reg["runner_probe"] = {
+        "probed_at": rp.get("probed_at") if isinstance(rp, dict) else None,
+        "rows": rp_rows,
+        "note": rp.get("note") if isinstance(rp, dict) else None,
+        "profiles": rp.get("profiles") if isinstance(rp, dict) else None,
+        "source": "data/verification/runner_sources_probe.json",
+    }
     reg["validated"] = sum(1 for s in reg["sources"] if s["url_validated"])
     _write("sources.json", reg)
     return reg
@@ -125,34 +178,36 @@ RESULT_FEED_COLUMNS = ["date", "league", "away_team", "home_team", "away_final",
 
 def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
     srcs = load_sources(sources_reg["sources"])
-    # NBA results feed from collector (two-source verified). Only rows that passed
-    # schedule+boxscore agreement and period-sum checks are in the artifact.
-    nba = _load_artifact("nba_results.json") or {}
+    # NBA results feed from the official web collector (two-source verified). Only rows that
+    # passed games-card + box-score agreement and period-sum checks are in the artifact.
+    nba = _load_data("data/results/nba_results_web.json") or {}
     nba_rows = nba.get("rows", []) if isinstance(nba, dict) else []
-    # Map to the slate result_feed contract: date, league, away/home, finals, quarters, ot, source
     feed_rows = []
     for r in nba_rows:
-        ap = str(r.get("away_periods", "")).split("-") if r.get("away_periods") else []
-        hp = str(r.get("home_periods", "")).split("-") if r.get("home_periods") else []
+        ap = r.get("away_periods") or []
+        hp = r.get("home_periods") or []
         def _q(parts, i):
             try:
-                return int(parts[i]) if len(parts) > i else None
-            except (ValueError, IndexError):
+                return int(parts[i]) if len(parts) > i and parts[i] is not None else None
+            except (ValueError, IndexError, TypeError):
                 return None
         feed_rows.append({
-            "date": r.get("date_et"),
+            "date": r.get("date"),
             "league": "NBA",
             "away_team": r.get("away_team"),
             "home_team": r.get("home_team"),
-            "away_final": r.get("away_score"),
-            "home_final": r.get("home_score"),
-            "q1": _q(ap, 0), "q2": _q(ap, 1), "q3": _q(ap, 2), "q4": _q(ap, 3),
-            "ot": r.get("ot_periods"),
-            "verified_source": r.get("boxscore_source") or r.get("schedule_source"),
-            "schedule_sha256": r.get("schedule_sha256"),
+            "away_final": r.get("away_final"),
+            "home_final": r.get("home_final"),
+            "q1": r.get("q1", _q(ap, 0)), "q2": r.get("q2", _q(ap, 1)),
+            "q3": r.get("q3", _q(ap, 2)), "q4": r.get("q4", _q(ap, 3)),
+            "ot": r.get("ot"),
+            "verified_source": r.get("verified_source") or r.get("schedule_source"),
+            "game_id": r.get("game_id"),
+            "schedule_source": r.get("schedule_source"),
+            "games_page_sha256": r.get("games_page_sha256"),
             "boxscore_sha256": r.get("boxscore_sha256"),
-            "retrieved_at": r.get("retrieved_at"),
-            "verification": r.get("verification", "two-source verified"),
+            "retrieved_at": r.get("retrieved_at") or r.get("boxscore_retrieved_at"),
+            "verification": r.get("verification"),
         })
     feed_rows.sort(key=lambda x: (x.get("date") or "", x.get("away_team") or ""), reverse=True)
     has_feed = len(feed_rows) > 0
@@ -211,13 +266,17 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
                              "a row is written only after the final score is VERIFIED"),
             "rows_verified": len(feed_rows),
             "status": VERIFIED if has_feed else UNVERIFIED,
-            "reason": (f"{len(feed_rows)} two-source verified NBA finals "
-                       f"(schedule {nba.get('schedule_sha256', '')[:12]}…)" if has_feed
+            "reason": (f"{len(feed_rows)} two-source verified NBA finals from nba.com games card "
+                       f"+ box score" if has_feed
                        else "no official final-score payload was fetched in this environment"),
-            "collector": "pipeline/collectors/nba_cdn.py" if has_feed else None,
+            "collector": "pipeline/collectors/nba_web.py" if has_feed else None,
+            "upcoming": nba.get("upcoming", []) if isinstance(nba, dict) else [],
+            "source_urls": nba.get("source_urls", []) if isinstance(nba, dict) else [],
+            "counts": nba.get("counts", {}) if isinstance(nba, dict) else {},
+            "rule": nba.get("rule") if isinstance(nba, dict) else None,
         },
         "hca": home_court_advantage(0, 0, 0, 0),
-        "note": (f"{len(feed_rows)} verified result rows from the NBA CDN collector; "
+        "note": (f"{len(feed_rows)} verified result rows from the NBA official web collector; "
                  "all other gates still fail until their own collectors land. "
                  "The gate engine is exercised, the values stay blank where unverified."
                  if has_feed else
@@ -233,31 +292,104 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
 # --------------------------------------------------------------------------------------
 
 def build_injuries() -> dict[str, Any]:
+    """Injury page: every stored official revision (retrieval time + sha256), the latest
+    parsed table, and the status changes between consecutive revisions.
+
+    Reads the runner-collected official data in ``data/injuries/nba/`` (written by
+    ``pipeline/collectors/nba_web.py`` from nba.com's injury-report hub and the linked
+    ak-static.cms.nba.com PDFs). When nothing is stored the page stays blank + UNVERIFIED.
+    """
+    latest = _load_data("data/injuries/nba/latest.json") or {}
+    manifest = _load_jsonl("data/injuries/nba/reports.jsonl")
+    import glob as _glob
+    log_names: set[str] = set()
+    log_rows = 0
+    for _f in sorted(_glob.glob(os.path.join(ROOT, "data", "game_logs", "nba", "*.jsonl"))):
+        for _g in _load_jsonl(os.path.relpath(_f, ROOT)):
+            log_rows += 1
+            _n = (_g.get("player") or "").strip()
+            if _n:
+                log_names.add(_n.lower())
+    reports = []
+    for m in manifest:
+        reports.append({
+            "report_id": m.get("filename"),
+            "report_revision_time": m.get("revision_label"),
+            "retrieved_at": m.get("retrieved_at"),
+            "sha256": m.get("sha256"),
+            "url": m.get("url"),
+            "rows_parsed": m.get("rows_parsed"),
+            "text_path": m.get("text_path"),
+        })
+
+    latest_rows = latest.get("rows", []) if isinstance(latest, dict) else []
+    # players named on the latest report that still need a game log
+    def _flip(name: str) -> str:
+        """Injury PDFs print 'Last, First'; game logs print 'First Last'."""
+        if "," in name:
+            last, first = [x.strip() for x in name.split(",", 1)]
+            return f"{first} {last}".lower()
+        return name.strip().lower()
+
+    named = sorted({(r.get("player") or "").strip() for r in latest_rows if r.get("player")})
+    missing_logs = [p for p in named if _flip(p) not in log_names and p.strip().lower() not in log_names]
+
+    changes = latest.get("changes_vs_previous", []) if isinstance(latest, dict) else []
+    status_changes = []
+    for c in changes:
+        status_changes.append({
+            "player": c.get("player"),
+            "team": c.get("team"),
+            "matchup": c.get("matchup"),
+            "previous_status": c.get("prev_status"),
+            "current_status": c.get("new_status"),
+            "change": c.get("change"),
+            "changed_at": latest.get("revision_label"),
+            "source": latest.get("pdf_url"),
+        })
+
+    has_reports = bool(manifest)
     out = {
         "generated_at": _now(),
-        "data_class": "GATED",
+        "data_class": "GATED" if not has_reports else "OBSERVED",
         "banner": {
-            "report_revision_time": None,
-            "retrieval_time": None,
-            "report_sha256": None,
-            "status": UNVERIFIED,
-            "reason": "no injury PDF retrieved in this environment",
+            "report_revision_time": latest.get("revision_label") if has_reports else None,
+            "retrieval_time": latest.get("retrieved_at") if has_reports else None,
+            "report_sha256": latest.get("pdf_sha256") if has_reports else None,
+            "pdf_url": latest.get("pdf_url") if has_reports else None,
+            "hub_url": latest.get("hub_url") if has_reports else None,
+            "status": VERIFIED if has_reports else UNVERIFIED,
+            "reason": ("official NBA injury report retrieved and parsed; both the report's own "
+                       "revision time and our retrieval time are shown" if has_reports
+                       else "no injury PDF retrieved in this environment"),
             "display_rule": "show BOTH the report's own revision time and our retrieval time",
         },
-        "reports": [],
-        "status_changes": [],
+        "reports": reports,
+        "latest_rows": latest_rows,
+        "latest_columns": ["game_date", "game_time", "matchup", "team", "player", "status", "reason"],
+        "status_changes": status_changes,
         "diff_contract": {
-            "key": "(report_id, player_id)",
-            "compared_fields": ["status", "reason", "expected_return"],
+            "key": "(matchup, team, player)",
+            "compared_fields": ["status", "reason"],
             "emits": "status_change rows with previous/current status + both timestamps",
             "storage": "every PDF stored with retrieval timestamp + sha256; consecutive "
                        "reports diffed; nothing is overwritten",
         },
         "coverage_requirement": ("player game logs are captured for at least every player who "
                                  "appears on an injury report"),
-        "players_needing_logs": 0,
-        "players_with_logs": 0,
-        "note": "Table is intentionally empty: the official PDF was not reachable from here.",
+        "players_needing_logs": len(named),
+        "players_with_logs": len(named) - len(missing_logs),
+        "players_missing_logs": missing_logs,
+        "game_log_rows": log_rows,
+        "distinct_players_with_logs": len(log_names),
+        "note": ("Latest official revision parsed: %d rows (%d named players, %d team "
+                 "placeholders). %d stored revisions, each with retrieval time + sha256. "
+                 "Game logs: %d rows across %d players (name-matched injury 'Last, First' to "
+                 "box-score 'First Last')."
+                 % (len(latest_rows), len(named),
+                    len(latest_rows) - len(named), len(manifest), log_rows, len(log_names))
+                if has_reports
+                else "Table is intentionally empty: the official PDF was not reachable from here."),
     }
     _write("injuries.json", out)
     return out

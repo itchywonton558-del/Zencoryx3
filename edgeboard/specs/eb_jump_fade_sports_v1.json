@@ -1,0 +1,43 @@
+{
+  "id": "eb_jump_fade_sports_v1",
+  "title": "Sports-only jump fade (>=10c move)",
+  "frozen_at": "2026-12-17T16:05:00Z",
+  "hypothesis": "A >=10c jump between consecutive recorded quotes overshoots; fading it by buying the opposite side at the recorded ask settles positive after fees more often than not — but only in sports markets, where jumps are driven by in-game retail overreaction. marketlab/jump_fade_v1 is net negative overall (-400.51c on 55 graded) with the drag concentrated in demo futures (KXDEMOFUTHOURLY) and one-sided dust books; the sports-only universe removes exactly those markets, not the signal.",
+  "signal": {
+    "rule": "jump_fade",
+    "text": "Move rule: if |reference_price[i] - reference_price[i-1]| >= jump_cents within max_gap_min, buy the opposite side of the move at point i's recorded ask (delta>0 -> NO, delta<0 -> YES). reference price = recorded last trade, else trade close, else bid/ask mid."
+  },
+  "thresholds": {
+    "jump_cents": 10.0,
+    "max_gap_min": 120.0
+  },
+  "universe": {
+    "topics": null,
+    "topic_prefixes": [
+      "NBA", "NFL", "NCAAF", "NCAAMB", "NCAAWB", "NCAAB", "NHL",
+      "EPL", "ESOCCER", "BUNDESLIGA", "SERIEA", "LALIGA",
+      "ITF", "ATP", "WTA", "MLB", "UFC", "PGA"
+    ],
+    "note": "Sports series only; expansion of topic_prefixes to exact observed topic strings is recorded in docs/data/edge_board.json (same rule as eb_longshot_sports_v1)."
+  },
+  "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
+  "entry_model": {
+    "side": "taker",
+    "contracts": 1,
+    "price": "recorded ask of the chosen side at the signal point",
+    "liquidity": "recorded ask size must be >= 1 when present; size 0 = no fill; missing size fills as liquidity_unverified",
+    "fee": "taker fee = ceil_up_to_centicent(0.07 * C * P * (1-P)), source https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "look_ahead": "signal at point i uses only points <= i"
+  },
+  "gates": {
+    "min_graded_trades": 30,
+    "min_bootstrap_n": 10,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261217,
+    "max_topic_share": 0.8,
+    "promotion": "G1-G5 all pass; 'robust' additionally requires the Bonferroni (alpha=0.05/k) one-sided bootstrap lower bound > 0 over the whole tested family (marketlab 4 + edgeboard 3 = 7)"
+  },
+  "family": "edgeboard-1",
+  "post_hoc_variant_note": "Universe variant of marketlab/jump_fade_v1 chosen AFTER seeing v1's recorded results (-400.51c, topics split in both directions). Selection risk applies; Bonferroni k counts all 7 strategies.",
+  "created_before_first_replay": true
+}
