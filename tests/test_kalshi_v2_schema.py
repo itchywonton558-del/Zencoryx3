@@ -258,6 +258,31 @@ def test_attach_intent_tickers_sets_order_ticker():
     assert out[0]["intent_market"] == out[0]["order_ticker"]
 
 
+def test_intent_signals_require_a_gated_strategy_and_prices():
+    from src.paper import trader
+    intents = [
+        # gated strategy + complete signal -> accepted
+        {"ticker": "KXNFLGAME-26DEC20JACHOU-JAC",
+         "signal": {"strategy_id": "value_edge_v1", "side": "over",
+                    "stat": "winner", "player": None, "line": None,
+                    "model_p": 0.62, "price": 0.55, "edge": 0.07}},
+        # strategy that did not pass the gates -> refused
+        {"ticker": "KXNFLGAME-26DEC20JACHOU-HOU",
+         "signal": {"strategy_id": "unvalidated_v9", "side": "over",
+                    "model_p": 0.62, "price": 0.55, "edge": 0.07}},
+        # missing model_p -> data gap, refused
+        {"ticker": "KXNFLGAME-26DEC20JACHOU-JAC",
+         "signal": {"strategy_id": "value_edge_v1", "side": "over",
+                    "price": 0.55}},
+    ]
+    out = trader.intent_signals(intents, {"value_edge_v1"})
+    assert len(out) == 1
+    b = out[0]
+    assert b["order_ticker"] == "KXNFLGAME-26DEC20JACHOU-JAC"
+    assert b["intent_signal"] is True
+    assert b["model_p"] == 0.62
+
+
 def test_live_demo_blocks_when_no_signal_matches_intents(monkeypatch, tmp_path):
     from src.paper import trader
     monkeypatch.setenv("INTENTS_PATH", str(tmp_path / "intents.jsonl"))

@@ -82,6 +82,55 @@ def attach_intent_tickers(bets: List[dict], intents: list) -> List[dict]:
     return out
 
 
+def intent_signals(intents: list, allowed_strategy_ids: set) -> List[dict]:
+    """Explicit real-market signals carried by an intent row.
+
+    A real capture (``docs/data/kalshi_sports.json``) knows the exchange ticker
+    and the contract terms, but not the fixture player identity, so it cannot be
+    remapped by :func:`attach_intent_tickers`. Such a row may instead carry a
+    ``signal`` object (``strategy_id``, ``side``, ``stat``, ``player``, ``line``,
+    ``model_p``, ``price``, ``edge``) and is turned into a bet directly. The
+    strategy must be one that already passed the gates — an intent file cannot
+    smuggle in an unvalidated strategy.
+    """
+    out: List[dict] = []
+    for it in intents:
+        sig = it.get("signal")
+        if not isinstance(sig, dict):
+            continue
+        sid = sig.get("strategy_id") or it.get("strategy_id")
+        if not sid or sid not in allowed_strategy_ids:
+            continue
+        tk = it.get("ticker") or it.get("market_ticker")
+        if not tk:
+            continue
+        model_p = sig.get("model_p")
+        price = sig.get("price") if sig.get("price") is not None \
+            else it.get("price")
+        if model_p is None or price is None:
+            # an order needs a model probability and a reference price; a row
+            # without them is a data gap, not a signal
+            continue
+        out.append({
+            "strategy_id": sid,
+            "row": {"game_id": it.get("game_id") or sig.get("game_id") or tk,
+                    "league": it.get("league") or sig.get("league"),
+                    "stat": sig.get("stat") or it.get("stat"),
+                    "player": sig.get("player") or it.get("player"),
+                    "line": sig.get("line") if sig.get("line") is not None
+                            else it.get("line")},
+            "side": sig.get("side") or it.get("side") or it.get("prop_side"),
+            "model_p": model_p,
+            "price": price,
+            "edge": sig.get("edge") if sig.get("edge") is not None
+                    else it.get("edge"),
+            "order_ticker": tk,
+            "intent_market": tk,
+            "intent_signal": True,
+        })
+    return out
+
+
 def event_for(row: dict) -> str:
     return f"EV-{row['game_id']}"
 
@@ -443,8 +492,13 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
 
     if data_mode == "LIVE_DEMO" and intents:
         before = len(bets)
-        bets = attach_intent_tickers(bets, intents)
-        ledger.append("intent_remap", {"signals_in": before, "signals_out": len(bets),
+        matched = attach_intent_tickers(bets, intents)
+        explicit = intent_signals(intents, set(allowed))
+        bets = matched + explicit
+        ledger.append("intent_remap", {"signals_in": before,
+                                       "signals_out": len(bets),
+                                       "remapped": len(matched),
+                                       "explicit": len(explicit),
                                        "intent_file": os.environ.get(
                                            "INTENTS_PATH", "data/demo_intents.jsonl")})
         if not bets:

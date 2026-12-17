@@ -743,6 +743,7 @@ not claimed by any currently active session; this session only edits the files l
 | U08 | Final integration: PR to `main`, merge, confirm Pages, record | done (PR #63, merge `e353635`) | this file |
 | U09 | Close the honesty gap: `LIVE_DEMO` must not order synthetic `SIG-…` tickers that do not exist on the exchange | done | `src/paper/trader.py`, `tests/test_kalshi_v2_schema.py`, `.github/workflows/demo_live.yml` |
 | U10 | Refuse `--fast-forward` / `--settle` on the real exchange (no time control) | done | `src/paper/trader.py` |
+| U11 | Let an intent file carry explicit real-market signals (real capture has tickers but no fixture identity) | done | `src/paper/trader.py`, `tests/test_kalshi_v2_schema.py` |
 
 ### Findings so far
 - The supplied key is valid Ed25519 PKCS#8; derived public key
@@ -785,6 +786,13 @@ not claimed by any currently active session; this session only edits the files l
   real exchange and logged as `settle_skipped`. Verified locally: 40 intents → 439 signals → 17
   remapped → 9 orders, every order ticker confirmed present via `GET /markets/{ticker}` and every
   `order_id` present in `GET /portfolio/orders`.
+- **Explicit real-market signals (U11):** a real capture knows the exchange ticker and contract
+  terms but not the fixture player identity, so it cannot be remapped. An intent row may now carry
+  a `signal` object; `intent_signals` turns it into a bet only when its `strategy_id` already
+  passed the gates and `model_p` / `price` are present. Verified locally: 15 explicit intents → 15
+  filled orders on 15 distinct emulator-listed tickers, all stamped `SIMULATED_FIXTURE` /
+  `LIVE_DEMO`. No intent file is committed: the real capture has no verified model probability,
+  and inventing one would break the no-inference rule.
 
 ### Integration record — `arena-5275780a`
 

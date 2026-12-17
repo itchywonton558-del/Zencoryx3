@@ -96,6 +96,7 @@ jobs:
           LEDGER_PATH: ledger/live_demo.jsonl
           TRADES_PATH: reports/live_demo/trades.jsonl
           PERF_MD: reports/live_demo/performance.md
+          PERF_JSON: reports/live_demo/performance.json
           INTENTS_PATH: data/demo_intents.jsonl
         run: |
           set +e
