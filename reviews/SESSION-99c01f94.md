@@ -24,7 +24,7 @@ A separate direct path remained in `src.paper.trader`: `run_pass` creates its sl
 ## Changes made in this session
 
 - `src/paper/trader.py` rejects `LIVE_DEMO` before client construction, data reads, or key-file reads because that path still uses synthetic fixtures.
-- `SIMULATED` execution is restricted to explicit loopback URLs (`localhost`, `127.0.0.1`, or `::1`). The guard is repeated in `execute` so direct callers cannot bypass the check and send fixture-derived orders to a remote target.
+- `SIMULATED` execution is restricted to explicit loopback hosts: `localhost` or an IP address that Python's `ipaddress` module recognizes as loopback (tests cover `localhost`, `127.0.0.1`, and `::1`). The guard is repeated in `execute` so direct callers cannot bypass the check and send fixture-derived orders to a remote target.
 - Regression tests cover the refusal before client construction, refusal before key-file access, remote-target refusal, the direct-execution guard, and literal loopback parsing.
 - No workflow or generated site data was edited. PR #33 already fixed the scheduled credential-bearing workflow; this session's remaining contribution is the direct code-level guard.
 
@@ -33,7 +33,7 @@ A separate direct path remained in `src.paper.trader`: `run_pass` creates its sl
 | Check | Result | Source / evidence |
 |---|---|---|
 | Focused trader/workflow/legacy-runner tests | 10 passed. | [Trader tests](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) · [Upstream workflow tests](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py) · [PR #29 regression test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_run_pipeline_safety.py) |
-| Full Python suite (`pytest tests/ python/tests -q`) | 284 passed. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
+| Full Python suite (`pytest tests/ python/tests -q`) | 301 passed on the final rebase to `9be26eb`. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
 | CLI `LIVE_DEMO` refusal | Exited 2 before key-file access. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | CLI remote-target refusal in `SIMULATED` mode | Exited 2 with the loopback-only error before client construction. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | Site contract and preregistration integrity | `check-site`: 21 pages, 70 internal links, 15/15 JSON files parse, zero secret-scan hits, 23-entry ledger verifies, 7 preregistrations verify, gate honesty passes. | [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/cli.py) |
