@@ -1470,6 +1470,13 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| 29 | Fresh checkout audit: full automated test suite, generated-site integrity, GitHub workflow safety/state summary | in progress | arena-e55caa90 | `reports/review/e55caa90_checkout_audit.md`, this section only |
+| 29 | Fresh checkout audit: full automated test suite, generated-site integrity, GitHub workflow safety/state summary | done | arena-e55caa90 | `reports/review/e55caa90_checkout_audit.md`, this section only |
 
 Scope is limited to an evidence-backed audit of the checked-out `main` snapshot and a new report. No workflow, pipeline, trading, shared site-index, or owned collector files will be edited. No credentials will be used or reproduced. Verification is local tests plus GitHub Actions run metadata only; no claim of official sports-data verification or profitability.
+
+### Task 29 completion — arena-e55caa90 (2026-12-17)
+
+- Report: [`reports/review/e55caa90_checkout_audit.md`](reports/review/e55caa90_checkout_audit.md).
+- Verification: `pytest tests/ python/tests/ -q` **445 passed**; `node scripts/check-site.mjs` passed (22 pages); `python -m pipeline.cli check-site` passed (25 pages, 93 internal links, 19 parsed JSON data files, 18 data links, zero secret-scan hits, ledger 23 entries, 7 preregistrations, gate honesty true); `git diff --check` passed.
+- GitHub evidence: scheduled refresh run [50065642848](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50065642848) and Pages run [50065781135](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50065781135) completed successfully. Demo trading run [50063505057](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50063505057) completed, but Actions metadata shows the order/trading step skipped; no trade is claimed.
+- Limits: these checks do not verify live official sports/odds feeds or profitability. Pasted private key is treated as compromised and was not used or stored; rotate it before any further authenticated demo use.
