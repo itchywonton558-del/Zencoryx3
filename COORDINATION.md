@@ -720,12 +720,12 @@ except for the two deliberate one-line appends named below.
 
 | ID | Task | Status | Owner | Files (all new unless marked) |
 |---|---|---|---|---|
-| K01 | Capture the real Kalshi **sports** market universe (NBA / NFL / NCAAF / NCAAB M+W) with order books, candlestick history, resolutions and per-payload provenance | in progress | arena/643c3124 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py` |
-| K02 | Scheduled capture job on GitHub runners (the only host with egress to `external-api.demo.kalshi.co`) | in progress | arena/643c3124 | `.github/workflows/kalshi_sports.yml` |
-| K03 | Live sports board page: price chart (seconds/minutes/hours), book ladder, liquidity, ≥$0.10 jumps, YES/NO resolution table, provenance footer | in progress | arena/643c3124 | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/data/kalshi_sports.json` |
-| K04 | Nav entry for K03 | in progress | arena/643c3124 | `docs/assets/js/site.js` (**one appended link only**) |
-| K05 | Smoke/render guard for the new page | in progress | arena/643c3124 | `tools/smoke_pages.mjs` (**page list only, if a change is needed**) |
-| K06 | Final integration: PR → `main`, merge, Pages deploy confirmed, record here | in progress | arena/643c3124 | this section |
+| K01 | Capture the real Kalshi **sports** market universe (NBA / NFL / NCAAF / NCAAB M+W) with order books, candlestick history, resolutions and per-payload provenance | done | arena/643c3124 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py` |
+| K02 | Scheduled capture job on GitHub runners (the only host with egress to `external-api.demo.kalshi.co`) | done | arena/643c3124 | `.github/workflows/kalshi_sports.yml` |
+| K03 | Live sports board page: price chart (seconds/minutes/hours), book ladder, liquidity, ≥$0.10 jumps, YES/NO resolution table, provenance footer | done | arena/643c3124 | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/data/kalshi_sports.json` |
+| K04 | Nav entry for K03 | done | arena/643c3124 | `docs/assets/js/site.js` (**one appended link only**) |
+| K05 | Smoke/render guard for the new page | done | arena/643c3124 | `tools/smoke_pages.mjs` (**page list only, if a change is needed**) |
+| K06 | Final integration: PR → `main`, merge, Pages deploy confirmed, record here | done | arena/643c3124 | this section |
 
 **Non-overlap statement.** I do not touch `pipeline/`, `python/`, `src/`, `site/`, `assets/`, root
 `*.html`, `docs/*.html` (other than the new page), `docs/data/*.json` (other than the new file),
@@ -964,3 +964,103 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 ### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
+While this branch was being finalized, `main` advanced through PRs #32, #35 and
+#38 (`13b1a34`). A `git pull --rebase` replayed this branch's 8 commits onto the new
+tip. Two conflicts, both resolved as union with no work discarded:
+- `COORDINATION.md`: kept main's new board sections, re-appended this session's claim.
+- `pipeline/kalshi/client.py`: kept PR #38's `allow_demo_mutations` guard
+  (`_mutations_enabled`, safety refusal, stricter validation) AND this session's
+  `min_interval` pacing (`_pace`), `get_order`, `find_order_by_client_id`.
+Post-rebase verification: `pytest tests/` **324 passed, 0 skipped** (the PR #38
+composition test activated and passes; +18 from newly merged tests), legacy suite
+ALL PASSED, check-site ok (21 pages), smoke 21/21 clean, `paper-sim` re-run clean
+(12 SIM trades, all `settlement_data_class: SIMULATED` via the new explicit opt-in).
+Remote updated with `push --force-with-lease` (branch owned solely by this session;
+no other session pushes here). REQ-898-03 remains open as a naming-alignment request.
+- Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. A later Pages deploy run 49968716437 also succeeded; at the latest check, Pages API status was `built` and URL was https://itchywonton558-del.github.io/Zencoryx3/.
+- Open cross-session request REQ-A02 → owner of PR #50 (`arena/62bde679`): review `docs/data/flagged.json` F-10. Its current `next_step` instructs a user to “Place one demo order in --mode live,” despite the API schema not being accepted by Kalshi and the exposed key needing rotation. This is unsafe/misleading; replace it with a fail-closed verification step and explicitly say not to place an order until the live gates pass. The file is being modified in PR #50, so this session did not edit it. See https://github.com/itchywonton558-del/Zencoryx3/pull/50.
+
+### Merge record — arena-898286d3 (2026-12-17)
+
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/47
+  (`arena/898286d3-zencoryx3` → `main`) — **MERGED** 2026-12-17T03:39:01Z,
+  merge commit `5ac2506a5a2f36fd090dc3ea0b7f998da2b512dd` (`--merge`).
+- Pre-merge CI on the PR: `tests + site checks` pass (runs 49968714160,
+  49969072990 after merging main PRs #46/#49; COORDINATION-only union).
+- Post-merge on `main` @ `5ac2506`: `tests + site checks` completed/success,
+  Pages `build` + `deploy` completed/success.
+- Pages: `built` for commit `5ac2506a` at 2026-12-17T03:39:02Z, no error;
+  site status `built`, URL https://itchywonton558-del.github.io/Zencoryx3/.
+  (Sandbox cannot curl github.io — status confirmed via GitHub API, as before.)
+- Task board 898286d3-T1…T7: **done**. Open items handed to owners/integration:
+  REQ-898-01 (live-feed producer), REQ-898-02 (empty-book check), REQ-898-03
+  (env naming alignment), F-898-04/05 (runner proof), F-898-08 (key rotation).
+---
+
+## Session `arena-5411bc76` (branch `arena/5411bc76-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| V01 | Line-by-line official source verification & model-input recut (NBA 30-team standings + traditional/opponent/advanced stats, pinned NBA/NFL HCA, Dec 16 verified finals NBA/NCAAB-M/NCAAB-W, Dec 17 NBA rolling slate + B2B rest + two-estimator disagreement projections, 3 consecutive official NBA injury PDFs + status diff, Kalshi V2 docs + live demo KXNBAGAME snapshot) | done | arena-5411bc76 | `verified_inputs/*`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `docs/assets/js/site.js` (nav link only), `tests/test_verified_slate.py`, `COORDINATION.md` |
+
+- Platform note: staying on assigned branch `arena/5411bc76-zencoryx3` only. GitHub-only session (no external connector writes; key pasted in chat never written to repo or used; key rotation remains required).
+- Scope is strictly non-overlapping with active sessions (all new paths under `verified_inputs/`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `tests/test_verified_slate.py`, plus one nav link in `docs/assets/js/site.js`).
+- Verified official sources captured (194 rows, 100% allowlisted HTTPS source URLs, SHA-256 input checksums in `docs/data/verified_slate.json`):
+  - NBA standings (30 teams, `197-191` home = `50.77%`, `sync=(0,0)`): https://www.nba.com/standings
+  - NBA 3 official team-stat pages (all 30 teams): https://www.nba.com/stats/teams/traditional , https://www.nba.com/stats/teams/opponent , https://www.nba.com/stats/teams/advanced
+  - NBA schedule & box scores (9 Dec 16 finals, 4 in-progress excluded from settlement, 4 upcoming games incl. Dec 17 B2B rest & Dec 20 DET@BOS, 4 sample player game logs incl. injury-listed Alex Sarr): https://www.nba.com/schedule , https://www.nba.com/game/was-vs-bos-0022600368/box-score
+  - NBA official injury PDFs (3 consecutive reports archived: 05:00 PM → 10:00 PM → 10:15 PM ET Dec 16; 25 status transitions 5pm→10:15pm, 0 transitions 10pm→10:15pm): https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf , https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_00PM.pdf , https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf
+  - NFL standings (32 teams, `109-98` home = `52.66%`, `sync=(0,0)`): https://www.nfl.com/standings/
+  - NCAA Dec 16 D1 M/W Basketball finals & FBS CFP First Round slate (live bowl excluded from finals): https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/16/all-conf , https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/16/all-conf , https://www.ncaa.com/scoreboard/football/fbs/2026/P/all-conf
+  - Kalshi official V2 docs & live public demo API (confirmed Ed25519 recommended, `POST /trade-api/v2/portfolio/events/orders` V2 vs `410 Gone` on `/portfolio/orders`, `pro.kalshi.com/canvas` login-gated, live `KXNBAGAME` markets): https://docs.kalshi.com/getting_started/api_keys , https://docs.kalshi.com/api-reference/orders/create-order-v2 , https://external-api.demo.kalshi.co/trade-api/v2/exchange/status
+- Surface separation & irregularities flagged (7 total): Projection surface published (4 NBA games, two independent estimators `Poss×PPP` vs `Trad/Opp Diff` with headline disagreement `|A-B|` and blend underneath); Bet surface stays fail-closed (0 bets published). Flagged: `IRR-GP-DAL` & `IRR-GP-BKN` (1-game GP lag between standings & stats pages), `IRR-INJ-DAL` & `IRR-INJ-IND` (Dec 17 B2B injury reports `NOT YET SUBMITTED` as of 10:15 PM ET Dec 16), `IRR-DK-ODDS` (DraftKings prop prices unverified), `IRR-ARENA-COORDS` (`travel_km` left null/unverified), `IRR-KALSHI-AUTH` (chat-exposed key requires rotation; no authenticated order submitted). Quarter scores and partial-boundary Kalshi fields left `null` (`UNVERIFIED`), never inferred.
+- Local verification (post-rebase onto `origin/main` `3ed515d`): `pytest tests/ python/tests -q` passed (359 passed), `python3 -m pipeline.cli check-site` ok (23 pages, 17/17 JSON, 78 links, 0 secret hits, 23-entry ledger ok, 7 preregs verified, `gate_honesty: true`), `python3 python/site_check.py` ok (21 root pages + `docs/` staged), `node tools/smoke_pages.mjs` ok (all 23 pages rendered cleanly; `verified-slate.html` 14 tables, 152 rows), `node tools/verify_ledger_browser.mjs` PASS, `git diff --check` clean.
+- Rebase note: resolved 3 pure-append conflicts in `COORDINATION.md` across rebases onto `3ed515d`, `f518fbe`, and `229058f` via union merge (all prior sessions' records preserved intact; zero code conflicts).
+- Integration: PR #57 (https://github.com/itchywonton558-del/Zencoryx3/pull/57) merged 2026-12-17 03:48:38 UTC as `75b67ad579af5c0edc64395b4a96e145ea475675`. Main CI run `49970643894` passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49970643894). GitHub Pages deploy run `49970650209` succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49970650209); Pages API status `built`; verified live HTML & JSON served at https://itchywonton558-del.github.io/Zencoryx3/docs/verified-slate.html and https://itchywonton558-del.github.io/Zencoryx3/docs/data/verified_slate.json.
+
+### K01–K06 outcome (2026-12-17, executed — nothing below is asserted from memory)
+
+| Item | Result |
+|---|---|
+| Live page | https://itchywonton558-del.github.io/Zencoryx3/docs/live-sports.html (fetched after deploy, renders LIVE capture) |
+| Capture document | `docs/data/kalshi_sports.json` — 20 markets (12 games + 8 props), 50 resolutions, order books for all 20, 2,846 chart points, 0 request errors, 109 provenance rows |
+| Series found | 12 of 17 candidates. Absent (HTTP 404, recorded not invented): `KXNBATHREES`, `KXNFLRUSHYDS`, `KXNFLRECEPTIONS`, `KXNCAABPTS`, `KXNCAAWBPTS` |
+| Exchange | `GET /exchange/status` → `exchange_active: true`, `trading_active: true` |
+| Workflow | `.github/workflows/kalshi_sports.yml` — dispatch run 49971083332 and earlier runs all **success**; commits only on change; requests the Pages deploy explicitly because a `GITHUB_TOKEN` push does not trigger it |
+
+**PRs (each merged without waiting, per the standing instruction)**
+
+| PR | Merge commit | What it fixed |
+|---|---|---|
+| #54 | `c266ff1` | capture + page + workflow + 15 offline tests |
+| #56 | `2db7717` | prop lines, decided-market exclusion, chart seconds→ms bug, flags K-F1…K-F7, questions Q-K1…Q-K4 |
+| #58 | `05caf25` | games/props split; `tools/assert_live_sports.mjs` render guard (the smoke test alone could not see an empty-state fallback) |
+| #61 | `13651e2` | a one-sided quote (0.00/1.00) is not tradable — it was averaging to a 0.50 mid and filling the props board with finished markets |
+
+**Verification (executed this session, against the exchange, not against my own output)**
+
+| Check | Compared | Result |
+|---|---|---|
+| Resolution integrity | `GET /markets/KXNBAPRA-26DEC16GSWIND-INDANEMBHARD2-15` | `result=yes`, `settlement_ts=2026-12-17T03:02:05.752695Z`, `settlement_value=1.0000` — identical to the capture |
+| Quote integrity | `GET /series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15/candlesticks?period_interval=1` | candle `1797479520` (03:52Z) yes_bid close **0.23**, yes_ask close **0.34** — exactly the quote the 03:52:41Z capture recorded |
+| Field integrity | `GET /markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15` | `floor_strike 14.5`, `strike_type greater`, OI 10.00, volume 10.00, sizes 457.80, close `2026-12-19T01:30:00Z` — all as published |
+| Local suite | `pytest tests/ python/tests` | 364 passed (19 in `tests/test_kalshi_sports.py`) |
+| Site contract | `python -m pipeline.cli check-site` | 23 pages, 76 internal links, 0 secret hits, ledger ok, 7 prereg verified |
+| Render | `node tools/smoke_pages.mjs` / `node tools/assert_live_sports.mjs` | all pages clean / 8 assertions pass (rows required, not just absence of errors) |
+
+**Irregularities and limits this session found (published on the page itself, K-F1…K-F7)**
+
+- No DraftKings price exists, so the "beats the price" column is absent rather than guessed. **No pick is published.**
+- Only API record links are published: the kalshi.com human-facing URL pattern was not verified, so it is not guessed.
+- Jump causes are not asserted; the column says *unverified*.
+- A prop's line is shown as the exchange states it (`floor_strike` + `strike_type`), never re-derived.
+- No demo order was placed and no credential was used: the pasted key is still compromised and must be rotated (REQ-08 / X24-42 lineage). The capture needs no credentials at all.
+- `docs/data/kalshi_sports.json` is 450 KB and is rewritten every capture that changes it; if that becomes a problem, the fix is to keep only the last 24 h of chart points.
+
+### Log addendum
+- 2026-12-17: claim pushed before any file change; `main` fast-forwarded to `f78ab0c` first.
+- 2026-12-17: PRs #54, #56, #58, #61 merged; each conflict on `COORDINATION.md` resolved as a union with the other session's section kept in full (no entries dropped).
+- 2026-12-17: discovered mid-session that `tools/smoke_pages.mjs` cannot see an empty-state fallback (it only fails on thrown errors or the load banner), which is how a broken table passed CI. Added `tools/assert_live_sports.mjs` to require rows.
+- 2026-12-17: `KXNBAPTS`/`KXNBAREB`/`KXNBAAST`/`KXNBAPRA` exist but `KXNBATHREES` does not; the candidate list is now published with its 404s rather than silently trimmed.
+- 2026-12-17: the capture job holds `actions: write` solely to dispatch `pages.yml`; without it a token-pushed data commit would never redeploy the site.
+
