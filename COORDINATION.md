@@ -1474,3 +1474,10 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 
 - Platform note: staying on assigned branch only. GitHub-only for this session (no connector writes). Kalshi key pasted in chat never written to repo; rotation required (L-02/F-21). No demo order placed without gates + rotated key in GitHub Secrets.
 - Pre-claim checks 2026-12-17: origin/main 74a28f4; Pages built; schedules now firing (Data refresh schedule success 50065642848); secrets API 403 (cannot verify/set KALSHI_*); sandbox egress blocks kalshi/nba direct curl - GitHub runners + page fetcher are verified channels.
+
+### T20 completion record — arena-f9fdb0c7 (2026-12-17)
+- Dispatched on main (all success): data_refresh 50090120730, kalshi_sports 50090126596, marketlab 50090132172, refresh probe 50090138071. Merged origin/main (cc80c62, d72e40e, 11d66c6) into this branch; no conflicts.
+- Fresh data verified in-repo: kalshi_sports 2026-12-17T15:35:20Z (20 markets, 50 resolutions, 14 jumps, 0 errors); market_lab totals 825 trades/218 graded/net -1422.92c/0 promoted; paper_summary jump_reversion_v2 10 settled/1 win/-242.57c.
+- New: verified_inputs/dec17_slate_addendum_2026_12_17.json + scripts/build_verified_addendum_dec17.py + docs/data/verified_addendum_2026_12_17.json + section on docs/verified-slate.html + tests/test_verified_addendum_dec17.py. NBA pinned HCA 203/394=51.52%; B2B: IND, DAL.
+- Tests: 446 passed; check-site ok (25 pages); site_check ok (22 pages). Bet surface 0 picks (DraftKings UNVERIFIED). Demo orders: none placed — no live_demo evidence on main, secrets API 403, chat key compromised/never used.
+- Irregularities added: IRR-NEUTRAL-DEN (in addendum JSON), degenerate Dec 17 demo prop books (bid 0.03/ask 0.90) flagged in EXECUTIVE_SUMMARY. PR to main follows; Pages deploy to be confirmed via API.

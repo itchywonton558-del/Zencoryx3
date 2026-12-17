@@ -109,3 +109,43 @@ beyond rotating the Kalshi key and reviewing flagged items.
 - **Code review (tasks 4/5 takeover) shipped 9 fixes** with regression tests: one-row-per-game
   results, fail-closed gates on malformed trades, estimator divisor, ledger outcome validation,
   legacy snapshot removal (REQ-A), backtest trades-path argument. Test suites: 266 + 24 passing.
+
+## Session update — 2026-12-17 15:34Z dispatch → 15:45Z (`arena-f9fdb0c7`, T20)
+
+- **Scheduler now fires.** Earlier "0 schedule events ever" (F-19) is obsolete:
+  `Data refresh` (schedule, run 50065642848), `Kalshi sports capture` and
+  `marketlab` scheduled runs succeeded on main today. Four fresh dispatches by
+  this session all succeeded: data_refresh 50090120730, kalshi_sports
+  50090126596, marketlab 50090132172, refresh 50090138071 (dry-run probe).
+- **Fresh live capture 15:35Z** (`docs/data/kalshi_sports.json`, sha-provenance
+  per request, 0 errors): 20 markets published (12 games + 8 props), 50
+  resolutions, 14 ≥10¢ jumps, 2,949 history points. Dec 17 NBA props present
+  (DAL@PHI, POR@IND, ATL@DEN) but demo books are degenerate (e.g. yes bid
+  0.03¢ / ask 90¢) — **flagged, not traded**: demo liquidity is not a price.
+- **Paper P&L is negative and honest.** `kalshi_jump_reversion_v2`: 10/10
+  settled, 1 win, net **−242.57¢** (incl. fees). MarketLab replay on recorded
+  demo candles: 825 trades, 218 graded, net **−1,422.92¢**, ROI −10.1%,
+  **0 strategies promoted** (jump_fade −400.51¢, momentum −891.24¢,
+  mean_reversion −191.31¢, longshot_fade +60.14¢ on small n). Gates refuse —
+  this is the falsification machinery working, not a profitability claim.
+- **Dec 17 verified addendum** (`docs/data/verified_addendum_2026_12_17.json`,
+  input sha256 in file): NBA standings re-captured post-Dec-16-finals
+  (30 teams, pinned HCA home-win rate **203/394 = 51.52%**; DEN/IND neutral
+  games explain the +1 sync delta); NBA Dec 17 slate 3 games (IND and DAL on
+  back-to-backs); NCAA D1 slates **18 men's / 35 women's** games from
+  ncaa.com scoreboards — pairings only, scores null (unplayed at capture).
+- **Bet surface: still 0 picks.** DraftKings prop prices remain UNVERIFIED
+  (no sourced snapshot exists), results feed rows empty at last check, and no
+  strategy has ≥200 settled OOS bets. Publishing a pick now would violate the
+  no-hallucination rule. Projection surface unchanged.
+- **Demo execution still blocked by credentials, verified not assumed:**
+  latest `Live demo trading (v2)` schedule run 50063505057 succeeded but
+  committed no live-demo evidence (blocked path), `gh secret list` → HTTP 403
+  for this token, and no `reports/live_demo/` exists on main. The Ed25519 key
+  pasted in chat was never used or written to the repo; it must be rotated by
+  the account owner and set as `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` repo
+  secrets before any demo order can be placed (LIMITATIONS L-02/F-21).
+- **Verification:** `pytest tests/ python/tests` **446 passed**;
+  `pipeline.cli check-site` ok (25 pages, 20 data files, 94 links, 0 secret
+  hits, ledger 23 entries ok, gate_honesty true); `python/site_check.py` ok
+  (22 pages validated).
