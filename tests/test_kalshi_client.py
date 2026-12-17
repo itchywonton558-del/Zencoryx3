@@ -13,13 +13,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from src.kalshi_client import KalshiClient, KalshiError, API_PREFIX
+from src.kalshi_client import API_PREFIX, KalshiClient, KalshiError
 
 
 class FakeResp:
-    def __init__(self, payload, status=200):
+    def __init__(self, payload, status=200, headers=None):
         self._p = payload
         self.status_code = status
+        self.headers = headers or {}
         self.text = str(payload)
 
     def json(self):
@@ -31,7 +32,9 @@ class FakeSession:
         self.calls = []
         self.payload = payload or {}
 
-    def request(self, method, url, headers=None, data=None, timeout=None):
+    def request(self, method, url, headers=None, data=None, timeout=None,
+                allow_redirects=True, **kwargs):
+        self.last_allow_redirects = allow_redirects
         self.calls.append({"method": method, "url": url, "headers": headers,
                            "body": data})
         if url.endswith("/markets") or "/markets?" in url:
@@ -157,3 +160,55 @@ class TestResolutions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestRequestHardening(unittest.TestCase):
+    """Guards added after review: a signed request must never be replayed to a
+    different endpoint, and opaque identifiers must not be able to rewrite the
+    request path or query."""
+
+    def test_redirects_are_refused_and_flagged(self):
+        sess = FakeSession()
+        client, _ = make_client(sess)
+        client.get_markets(limit=5)
+        self.assertFalse(sess.last_allow_redirects,
+                         "client must pass allow_redirects=False")
+
+    def test_3xx_raises_instead_of_following(self):
+        class RedirectSession(FakeSession):
+            def request(self, *a, **k):
+                return FakeResp({}, status=302, headers={"Location": "https://evil.example/"})
+        client, _ = make_client(RedirectSession())
+        with self.assertRaises(KalshiError) as ctx:
+            client.get_markets(limit=5)
+        self.assertIn("redirect refused", str(ctx.exception))
+
+    def test_traversal_and_protocol_relative_paths_rejected(self):
+        session = FakeSession()
+        client, _ = make_client(session)
+        for bad in ("//evil.example/markets", "/markets/../../portfolio/balance",
+                    "markets", "/markets/\x00"):
+            with self.assertRaises(KalshiError):
+                client._request("GET", bad)
+        self.assertEqual(session.calls, [], "nothing may be sent for a bad path")
+
+    def test_ticker_is_url_quoted(self):
+        session = FakeSession()
+        client, _ = make_client(session)
+        client.get_market("A../B?x=1")
+        url = session.calls[0]["url"]
+        self.assertIn("/markets/A..%2FB%3Fx%3D1", url)
+        self.assertNotIn("?x=1", url.split("/markets/")[1])
+
+    def test_query_values_are_encoded(self):
+        session = FakeSession()
+        client, _ = make_client(session)
+        client.get_markets(status="open", cursor="a b&c")
+        url = session.calls[0]["url"]
+        self.assertIn("cursor=a+b%26c", url)
+
+
+class TestQueryEncoding(unittest.TestCase):
+    def test_urlencode_doseq_keeps_repeated_keys(self):
+        from src.kalshi_client import KalshiClient
+        self.assertEqual(KalshiClient._query({"ticker": ["A", "B"], "x": None}),
+                         "ticker=A&ticker=B")

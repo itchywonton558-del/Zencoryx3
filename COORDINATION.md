@@ -485,3 +485,63 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+### Session `arena/7ad861f5-zencoryx3` — client transport hardening (2026-12-17)
+
+**Claim:** `src/kalshi_client.py`, `tests/test_kalshi_client.py`, this board section.
+No other session's file was edited.
+
+**Why this session touched the live client.** This branch began as a parallel
+implementation of the same task list (props engine, memoised gates, demo order
+path). By the time it was ready to merge, `main` had already absorbed a newer
+and more complete implementation (`src/`, `pipeline/`, 21-page site, PRs
+#15–#28). Rather than force a second architecture onto `main` — which would have
+replaced the deployed site — this session reduced its contribution to the three
+defects found by line-by-line review of the live client and left everything else
+to the sessions that own it.
+
+**Defects found and fixed** (all in `src/kalshi_client.py`):
+
+| # | Defect | Effect | Fix |
+|---|--------|--------|-----|
+| 1 | `requests` followed redirects on signed requests | A 302 to another host would replay `KALSHI-ACCESS-*` headers (signature + key id) at an attacker-chosen destination | `allow_redirects=False`; any 3xx raises `KalshiError` naming the Location |
+| 2 | No path validation before signing | A caller-supplied path (or ticker) containing `//host`, `..` or a control byte could cause the client to sign one endpoint and request another | `_assert_safe_path()` rejects non-root-relative, protocol-relative, traversal and control-character paths |
+| 3 | Query strings built with f-strings; tickers interpolated raw | `?`, `&` or `/` inside a ticker/`cursor` rewrote the query or the path | `_quote(ticker)` on every path segment; `urlencode(doseq=True)` for all query params |
+
+**Verification performed**
+
+| Check | Result |
+|---|---|
+| `pytest tests python/tests -q` | **257 passed** (251 before + 6 new hardening tests) |
+| `python python/tests/test_all.py` | ALL TESTS PASSED (legacy tree untouched) |
+| `python -m pipeline.cli check-site` | ok, 21 pages |
+| `python python/site_check.py` | Validated 21 pages; `_site` staged |
+| `python scripts/build_site.py` | built 11 pages |
+| `node tools/smoke_pages.mjs` | all 21 pages rendered cleanly |
+| `node tools/verify_ledger_browser.mjs` | PASS — 23 entries recomputed in-browser, chain links match |
+| `ruff check src/kalshi_client.py tests/test_kalshi_client.py` | clean except one pre-existing BLE001 (`except Exception` around key loading, intentional) |
+
+**Sources for these rules** (fetched earlier this session, recorded in the
+session log, not re-asserted as new claims): Kalshi's own starter client
+(`github.com/Kalshi/kalshi-starter-code-python`) signs
+`timestamp_ms + METHOD + path` with the query stripped and posts to
+`/trade-api/v2/portfolio/events/orders`; the OpenAPI v2.0.0 models
+(`github.com/lowgrind/kalshi-python`) define `CreateOrderRequest`. The redirect
+and traversal rules follow from what the signature covers, not from an API
+document that states them.
+
+**Irregularities flagged, not fixed** (owned by other scopes):
+
+1. `python/kalshi_client.py` (legacy tree) and `src/kalshi_client.py` (live
+   tree) both implement order placement with different signatures; the legacy
+   one refuses to execute. Two clients for one exchange invite editing the
+   wrong file — the legacy tree should be retired or explicitly marked
+   non-authoritative.
+2. `main` has 387 ruff findings under `src/`, `pipeline/` and `scripts/`; CI
+   does not lint them, so they are invisible to the pipeline.
+3. `python/kalshi_paper.py` still posts to the deprecated `/portfolio/orders`
+   shape and labels the request "UNVERIFIED"; `src/kalshi_client.py` already
+   implements the current unified-book endpoint, so the paper trader should be
+   rewired to it (not done here — `python/` is outside this session's claim).
+4. The private key pasted into the session transcript remains compromised and
+   must be rotated in the Kalshi demo account regardless of this merge.
