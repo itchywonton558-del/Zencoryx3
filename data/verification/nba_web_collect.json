@@ -1,44 +1,44 @@
 {
- "generated_at": "2026-12-17T15:50:01Z",
+ "generated_at": "2026-12-17T15:55:08Z",
  "injuries": {
   "changes_vs_prev": 0,
   "errors": [],
-  "generated_at": "2026-12-17T15:50:00Z",
+  "generated_at": "2026-12-17T15:55:07Z",
   "hub_ok": true,
-  "hub_sha256": "ee5122f8b594ba0de3a1cd8022b2ba93e68e8cac75a445cc7eae50446bbb3ceb",
-  "latest_revision": "2026-12-17 12:45 AM ET",
+  "hub_sha256": "d2b17efc068f0e53c3a90e8b0862f86bde801f8a2a753d5d7b22d06ddddc3b76",
+  "latest_revision": "2026-12-17 10:45 AM ET",
   "pdfs_seen": 44,
-  "rows_latest": 0,
+  "rows_latest": 45,
   "stored_this_run": 4
  },
  "results": {
-  "finals_checked_this_run": 13,
+  "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "generated_at": "2026-12-17T15:49:46Z",
-  "new_verified_this_run": 13,
+  "generated_at": "2026-12-17T15:55:06Z",
+  "new_verified_this_run": 0,
   "pages": {
    "https://www.nba.com/games": {
-    "bytes": 725128,
+    "bytes": 728053,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T15:49:46Z",
-    "sha256": "2dc9ddd689468991b9e7363ddeb716539b34cae4b94634d53fdb1014a270e6cd",
+    "retrieved_at": "2026-12-17T15:55:06Z",
+    "sha256": "33553d6b205468d9925a635b782ad99ba872ce6017b7dd99f733b9b694d1e0bd",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-16": {
-    "bytes": 726354,
+    "bytes": 728063,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T15:49:47Z",
-    "sha256": "20023f3a51d65e0c01a501f5ba98eb96ab67b09452b92226ca97a607c8607b31",
+    "retrieved_at": "2026-12-17T15:55:07Z",
+    "sha256": "0f545d4c85cf3146d0c613cf40882070d24adc4b712ddea22c4e93e99762f600",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-17": {
-    "bytes": 323470,
+    "bytes": 323248,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T15:49:46Z",
-    "sha256": "8acdc621e0012212e4d0eae95b2f4322301d44f3ce62dbfa9100932ed2b64c83",
+    "retrieved_at": "2026-12-17T15:55:07Z",
+    "sha256": "3ac598f2002fd118fb90ed75c5b266d07bd24bab7ef3841d5a4fa89f810286d5",
     "status": 200
    }
   },
