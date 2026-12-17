@@ -19,6 +19,7 @@
       ["rotations.html", "Rotations"],
     ]},
     { label: "Markets", links: [
+      ["live-sports.html", "Live sports board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],

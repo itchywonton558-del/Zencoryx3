@@ -1,11 +1,12 @@
 {
-  "built_at": "2026-12-17T03:40:17Z",
-  "duration_ms": 69,
+  "built_at": "2026-12-17T03:44:16Z",
+  "duration_ms": 94,
   "files": [
     "events.json",
     "falsification.json",
     "flagged.json",
     "injuries.json",
+    "kalshi_sports.json",
     "ledger.json",
     "markets.json",
     "paper.json",

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T03:40:17Z",
+ "generated_at": "2026-12-17T03:44:16Z",
  "data_class": "GATED",
  "gates": [
   {
@@ -24,7 +24,7 @@
      "source_id": "nba_schedule",
      "url": "https://www.nba.com/schedule"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -36,7 +36,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -65,7 +65,7 @@
      "source_id": "nba_standings",
      "url": "https://www.nba.com/standings"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -77,7 +77,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -106,7 +106,7 @@
      "source_id": "nba_stats_traditional",
      "url": "https://www.nba.com/stats/teams/traditional"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -118,7 +118,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -147,7 +147,7 @@
      "source_id": "nba_stats_opponent",
      "url": "https://www.nba.com/stats/teams/opponent"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -159,7 +159,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -188,7 +188,7 @@
      "source_id": "nba_stats_advanced",
      "url": "https://www.nba.com/stats/teams/advanced"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -200,7 +200,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -229,7 +229,7 @@
      "source_id": "nba_injury_report",
      "url": "https://official.nba.com/"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -241,7 +241,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -270,7 +270,7 @@
      "source_id": "nba_player_gamelogs",
      "url": "https://www.nba.com/stats/players/boxscores"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -282,7 +282,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -311,7 +311,7 @@
      "source_id": "ncaa_mbb_scores",
      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -323,7 +323,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T03:40:17Z"
+    "checked_at": "2026-12-17T03:44:16Z"
    },
    "publishable": false,
    "value": null,
@@ -424,7 +424,7 @@
    }
   ],
   "stamp": "BLOCKED",
-  "hash": "f754db7fc070f74e8781320948123d6dc88f8b28a963cc357be82364a1b33f72"
+  "hash": "51d122902e661cf85cb19ef5c259547646cc99850dfade592a67fc50c07d603e"
  },
  "result_feed": {
   "columns": [

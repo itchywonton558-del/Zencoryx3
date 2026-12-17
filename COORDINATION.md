@@ -652,6 +652,58 @@ No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936
 ### Log
 - 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
 
+---
+
+## Session `arena/643c3124` (branch `arena/643c3124-zencoryx3`, base `94c7ab3` → merged `main` `f78ab0c`) — 2026-12-17
+
+**Claim, pushed before the first file change.** Task IDs use the `K` prefix, which no earlier
+section used. Every path in scope is **new**, so a merge conflict with a live session is impossible
+except for the two deliberate one-line appends named below.
+
+| ID | Task | Status | Owner | Files (all new unless marked) |
+|---|---|---|---|---|
+| K01 | Capture the real Kalshi **sports** market universe (NBA / NFL / NCAAF / NCAAB M+W) with order books, candlestick history, resolutions and per-payload provenance | in progress | arena/643c3124 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py` |
+| K02 | Scheduled capture job on GitHub runners (the only host with egress to `external-api.demo.kalshi.co`) | in progress | arena/643c3124 | `.github/workflows/kalshi_sports.yml` |
+| K03 | Live sports board page: price chart (seconds/minutes/hours), book ladder, liquidity, ≥$0.10 jumps, YES/NO resolution table, provenance footer | in progress | arena/643c3124 | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/data/kalshi_sports.json` |
+| K04 | Nav entry for K03 | in progress | arena/643c3124 | `docs/assets/js/site.js` (**one appended link only**) |
+| K05 | Smoke/render guard for the new page | in progress | arena/643c3124 | `tools/smoke_pages.mjs` (**page list only, if a change is needed**) |
+| K06 | Final integration: PR → `main`, merge, Pages deploy confirmed, record here | in progress | arena/643c3124 | this section |
+
+**Non-overlap statement.** I do not touch `pipeline/`, `python/`, `src/`, `site/`, `assets/`, root
+`*.html`, `docs/*.html` (other than the new page), `docs/data/*.json` (other than the new file),
+`LIMITATIONS.md`, or any other session's board section. Requests for files I do not own go in this
+section's Requests list instead of being edited.
+
+### Why this scope, and what it is not
+
+The board already records that the sandbox cannot reach sports, odds or Kalshi hosts, so earlier
+sessions published blank cells. That is correct but it leaves the live-dashboard half of the brief
+unbuilt on real data. Two facts changed this session:
+
+- The Kalshi **demo** REST API answers from this environment's page-fetch channel, e.g.
+  `GET https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&limit=3`
+  returned live NBA markets (`KXNBAGAME-26DEC20DETBOS-BOS`, YES bid 0.62 / ask 0.72, ask size
+  581.53, OI 15.00) at 2026-12-17. So the exchange's *sports* order books are observable and can be
+  verified by URL.
+- GitHub-hosted runners already reach the same host every 30 minutes (the existing
+  `data_refresh.yml` commits a public snapshot), so a capture job can run unattended.
+
+It is **not** a claim of edge, and it does **not** unblock DraftKings pricing: sportsbook prices
+remain unverified, so no pick is published by this work. It builds the observable half — real
+sports order books, real price history, real resolutions — and labels every number with the URL it
+came from.
+
+### Requests to other owners (not edited here)
+- **REQ-K1 (owner of `docs/data/*` build):** K03 writes `docs/data/kalshi_sports.json`, which
+  `pipeline/build/build_site.py` does not know about. If a future `build` step prunes unknown files
+  from `docs/data/`, add `kalshi_sports.json` to its keep-list.
+- **REQ-K2 (integration owner):** the legacy order endpoint finding (REQ-01) is unchanged; no
+  order is sent by this session. `/portfolio/events/orders` is re-checked against the published
+  OpenAPI spec in K01's verification table.
+
+### Log
+- 2026-12-17: claim written and pushed before any file change; `main` fast-forwarded to `f78ab0c` first.
+
 ## Session arena-f4a9da77 — 2026-12-17
 
 | # | Task | Status | Owner | Files |
@@ -740,6 +792,8 @@ HEAD
 
 ---
 
+---
+
 # Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
 | Field | Value |
@@ -808,6 +862,8 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 - 2026-12-17: Fixed a rendering bug found while building the page: `Z.table()` clears its container, so
   four per-control tables collapsed into one until each got its own holder (caught by the headless
   smoke test row count, not by eye).
+
+### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
 

@@ -1,0 +1,114 @@
+name: Kalshi sports capture (public market data)
+
+# The Arena sandbox cannot open a socket to external-api.demo.kalshi.co, but GitHub-hosted
+# runners can, so the capture runs here and commits a provenance-stamped JSON document that the
+# published page reads. No credentials, no orders, no account access: public market data only.
+#
+# Output: docs/data/kalshi_sports.json  (markets, order books, candlesticks, resolutions,
+# jumps, and one provenance row per HTTP request).
+#
+# The data commit carries [skip ci] so a twice-hourly data write does not re-run the whole CI
+# matrix; the deploy is requested explicitly instead, and pages.yml runs the tests before it
+# builds, so a red tree still cannot publish.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # GitHub may delay scheduled runs under load
+  workflow_dispatch:
+
+concurrency:
+  group: kalshi-sports-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: write   # to dispatch the Pages deploy after a data commit
+
+# Note: a push made with the workflow's own GITHUB_TOKEN does not trigger other workflows, so the
+# data commit alone would never redeploy the site. The last step dispatches pages.yml explicitly.
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install --quiet "pytest>=8.0"
+
+      - name: Install the headless browser harness
+        run: npm install --no-save --no-audit --no-fund jsdom
+
+      - name: Offline unit tests for the capture
+        run: python -m pytest tests/test_kalshi_sports.py -q
+
+      - name: Render the page against a synthetic fixture (the placeholder has no rows)
+        run: |
+          python tools/fixture_kalshi_sports.py
+          node tools/smoke_pages.mjs live-sports.html
+          python tools/fixture_kalshi_sports.py --restore
+
+      - name: Capture sports markets, books, candles and resolutions
+        id: capture
+        run: python scripts/kalshi_sports.py --check
+
+      - name: Summarise the capture (job log + step summary)
+        if: always()
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          path = pathlib.Path("docs/data/kalshi_sports.json")
+          if not path.exists():
+              print("no document written"); raise SystemExit(0)
+          doc = json.loads(path.read_text())
+          counts = doc.get("counts", {})
+          print(f"### Kalshi sports capture — {doc.get('generated_at')} ({doc.get('data_class')})")
+          print()
+          print(f"- requests: {counts.get('requests_ok', 0)}/{counts.get('requests', 0)} ok")
+          print(f"- series found: {counts.get('series_found', 0)}/{counts.get('series_checked', 0)}")
+          print(f"- open markets seen: {counts.get('open_markets_seen', 0)}, published: {counts.get('markets_published', 0)}")
+          print(f"- resolutions: {counts.get('resolutions', 0)} · chart points: {counts.get('history_points', 0)} · jumps: {counts.get('jumps', 0)}")
+          rows = doc.get("markets") or []
+          if rows:
+              print()
+              print("| market | league | bid | ask | ask size | OI | 24h vol |")
+              print("|---|---|---|---|---|---|---|")
+              for m in rows[:12]:
+                  print(f"| {m.get('ticker')} | {m.get('league')} | {m.get('yes_bid')} | {m.get('yes_ask')} | "
+                        f"{m.get('yes_ask_size')} | {m.get('open_interest')} | {m.get('volume_24h')} |")
+          series = [s for s in doc.get("series_status", []) if not s.get("exists")]
+          if series:
+              print()
+              print("Series that answered 404 this run (recorded, not invented): "
+                    + ", ".join(s["series_ticker"] for s in series))
+          errors = doc.get("errors") or []
+          if errors:
+              print()
+              print(f"{len(errors)} recorded request errors; first: {errors[0]}")
+          PY
+
+      - name: Commit the capture (only when the document actually changed)
+        run: |
+          git config user.name "zencoryx-capture-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/kalshi_sports.json
+          if git diff --cached --quiet; then
+            echo "capture identical to the committed document; nothing to do"
+            exit 0
+          fi
+          git commit -m "data: Kalshi sports capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Redeploy the site so the new capture is what visitors see
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # The token push above does not trigger pages.yml on its own; ask for it explicitly.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME}" && echo "dispatched pages.yml on ${GITHUB_REF_NAME}"
