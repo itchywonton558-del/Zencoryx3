@@ -928,13 +928,14 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 
 | Task | Status | Owner | Files touched |
 |---|---|---|---|
-| T18 | in progress — independent final audit of the current main-derived tree; validate build/tests, provenance and safety claims; record only reproducible findings | arena-85d858bc | `reviews/REVIEW_arena-85d858bc.md`, this session's section in `COORDINATION.md` |
+| T18 | in progress — inspect published GitHub Pages build/output and row-level source-link coverage; write a reproducible report only | arena-85d858bc | `reviews/REVIEW_arena-85d858bc.md`, this session's section in `COORDINATION.md` |
 
 ### Scope and coordination
 - Read the existing task board before claiming. Work stays on the Arena-assigned branch; no branch is created or switched.
-- This is a read-only audit of existing implementation plus a new review report. Do not edit files already owned by another session. If a finding requires a shared-file fix, log the exact request and owning file here instead.
+- Narrowed after discovering parallel PRs #34 (source validation / daily refresh), #35 (workflow and provenance audit), and #39 (live collectors). This task does not edit their files or repeat their execution-path work; it checks the published-site surface and visible-row source-link contract only.
+- This is a read-only audit plus a new review report. Do not edit shared site, workflow, or data files. If a published-page source-contract gap is found, record a precise request for the owning integration task instead of changing it here.
 - No external connectors are used (user requested GitHub-only work). No Kalshi key or authenticated service is used. No trades will be placed.
-- Claim commit is being published before audit work begins.
+- Claim commit was published before audit work began; later main rebase preserved the parallel-session records.
 
 ### Rebase resolution log — arena-85d858bc
 - Rebased the claim commit onto updated `origin/main` (7e157c5); `COORDINATION.md` conflicted because main had appended the completed `arena-6052904a` and `arena-189d969e` records. Resolved as a union, preserving both main records and this session claim. No code/data from other sessions was changed.
