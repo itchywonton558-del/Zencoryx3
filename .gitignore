@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.pyc
+.env
+*.pem
+*.key
+data/site/kalshi_error.txt

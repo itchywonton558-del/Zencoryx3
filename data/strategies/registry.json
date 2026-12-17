@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "note": "Integrity manifest for hypothesis configuration files. Hash verifies bytes, not truth, official settlement terms or profitability.",
+  "registrations": [
+    {"strategy_id":"kalshi_jump_reversion","file":"kalshi_jump_reversion.json","sha256":"00a7959051efa829e28a9133422b1966b33142ef1a0395a458535eb9fefb18e5","status":"hypothesis_only","settlement_rule_verified":false},
+    {"strategy_id":"props_9of10","file":"props_9of10.json","sha256":"8f1e4313d5b66852e0e29ee8bee6f8a1620dcc5d2d43fe86b733fe4160a4fb11","status":"hypothesis_only","settlement_rule_verified":false}
+  ]
+}

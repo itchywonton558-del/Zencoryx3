@@ -17,8 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Validate site links, data fixtures and secret hygiene
         run: node scripts/check-site.mjs && node --check assets/app.js
+      - name: Install Python test dependencies
+        run: python -m pip install -r python/requirements.txt
+      - name: Run isolated mock tests
+        run: python python/tests/test_all.py
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate

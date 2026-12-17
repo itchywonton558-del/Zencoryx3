@@ -8,7 +8,7 @@ for (const name of htmlFiles) {
   const html = fs.readFileSync(path.join(root, name), 'utf8');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const target = match[1];
-    if (/^(https?:|mailto:|#|data:)/i.test(target)) continue;
+    if (target.includes("${") || /^(https?:|mailto:|#|data:)/i.test(target)) continue;
     const localPath = target.split(/[?#]/)[0];
     if (!localPath) continue;
     const resolved = path.resolve(root, path.dirname(name), localPath);

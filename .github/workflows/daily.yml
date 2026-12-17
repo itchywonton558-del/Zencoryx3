@@ -1,0 +1,23 @@
+name: Daily props + Kalshi snapshot
+on:
+  schedule:
+    - cron: "0 0 * * *"  # 08:00 Singapore time (UTC+8), daily scaffold only
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r python/requirements.txt
+      - run: python python/tests/test_all.py
+      - run: python python/run_daily.py
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-data
+          path: data/site/
