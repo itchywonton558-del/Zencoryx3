@@ -12,6 +12,15 @@ name: NBA official web collector (results, game logs, injury reports)
 
 on:
   workflow_dispatch:
+    inputs:
+      backfill_start:
+        description: "Optional backfill window start (YYYY-MM-DD). Empty = normal run."
+        required: false
+        default: ""
+      backfill_end:
+        description: "Optional backfill window end (YYYY-MM-DD, inclusive)."
+        required: false
+        default: ""
   push:
     branches: [arena/861e46b5-zencoryx3]
     paths:
@@ -42,7 +51,11 @@ jobs:
       - name: Unit tests (offline, fail closed)
         run: python -m pytest tests/test_nba_web.py -q
       - name: Collect official NBA pages (results feed, player logs, injury PDFs)
+        if: ${{ inputs.backfill_start == '' }}
         run: python -m pipeline.collectors.nba_web
+      - name: Backfill results + player game logs for a date window
+        if: ${{ inputs.backfill_start != '' }}
+        run: python -m pipeline.collectors.nba_web --backfill "${{ inputs.backfill_start }}" "${{ inputs.backfill_end || inputs.backfill_start }}"
       - name: Summarise
         if: always()
         run: |

@@ -92,6 +92,20 @@ def now_iso() -> str:
 
 # --------------------------------------------------------------------------- fetch
 
+def _merge_jsonl(path: str, rows: list[dict[str, Any]], key: Callable[[dict[str, Any]], Any]) -> None:
+    """Insert-or-replace rows in a JSONL file by ``key`` (keeps rows from other games/dates)."""
+    existing: dict[Any, dict[str, Any]] = {}
+    if os.path.exists(path):
+        for r in _load_jsonl(path):
+            existing[key(r)] = r
+    for r in rows:
+        existing[key(r)] = r
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        for r in existing.values():
+            fh.write(json.dumps(r, sort_keys=True) + "\n")
+
+
 def fetch(url: str, *, timeout: float = 25.0, max_bytes: int = 5_000_000) -> dict[str, Any]:
     """GET with provenance. Never raises. Returns {ok,status,body,sha256,retrieved_at,error}."""
     req = urllib.request.Request(url, headers=BROWSER_HEADERS)
@@ -582,11 +596,13 @@ def collect_results(fetch_fn: Callable[..., dict[str, Any]] = fetch,
             cards[c["game_id"]] = c
 
     existing = {}
+    prev_upcoming: list[dict[str, Any]] = []
     if os.path.exists(RESULTS_PATH):
         try:
             old = json.load(open(RESULTS_PATH, encoding="utf-8"))
             for r in old.get("rows", []):
                 existing[r["game_id"]] = r
+            prev_upcoming = old.get("upcoming", []) or []
         except Exception:  # noqa: BLE001
             existing = {}
 
@@ -687,9 +703,18 @@ def collect_results(fetch_fn: Callable[..., dict[str, Any]] = fetch,
             "retrieved_at": generated,
         } for p in box["players"] if p["team"]]
         if log_rows:
-            _write_jsonl(os.path.join(LOGS_DIR, f"{row['date']}.jsonl"), log_rows)
+            _merge_jsonl(os.path.join(LOGS_DIR, f"{row['date']}.jsonl"), log_rows,
+                         key=lambda r: (r.get("game_id"), r.get("person_id")))
         sleep_fn(0.4)
 
+    # Keep upcoming games from earlier runs for pages this run did not fetch (e.g. a
+    # backfill over past dates must not blank today's upcoming list).
+    seen_ids = {u["game_id"] for u in upcoming}
+    fetched = set(urls)
+    for u in prev_upcoming:
+        if u.get("game_id") not in seen_ids and u.get("source_url") not in fetched:
+            upcoming.append(u)
+            seen_ids.add(u.get("game_id"))
     ordered = sorted(rows.values(), key=lambda r: (r.get("date") or "", r.get("game_id") or ""), reverse=True)
     doc = {
         "schema": "nba_results_web/v1",
@@ -858,6 +883,32 @@ def reparse_stored_injuries() -> dict[str, Any]:
             "rows_by_revision": {e.get("revision_label"): e.get("rows_parsed") for e in out}}
 
 
+def backfill_results(start: str, end: str,
+                     fetch_fn: Callable[..., dict[str, Any]] = fetch,
+                     sleep_fn: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+    """Walk an inclusive UTC date range and verify every final not already stored.
+
+    One games page per date (``?date=YYYY-MM-DD``); a game already in
+    ``data/results/nba_results_web.json`` is skipped (no box-score refetch). Returns a
+    per-date summary; the merged results file is rewritten once at the end.
+    """
+    from datetime import date as _date, timedelta as _td
+    d0, d1 = _date.fromisoformat(start), _date.fromisoformat(end)
+    dates = []
+    d = d0
+    while d <= d1:
+        dates.append(d.isoformat())
+        d += _td(days=1)
+    summary = collect_results(fetch_fn=fetch_fn, dates=dates, sleep_fn=sleep_fn)
+    logs: dict[str, int] = {}
+    logs_dir = os.path.join(ROOT, LOGS_DIR)
+    if os.path.isdir(logs_dir):
+        for fn in sorted(os.listdir(logs_dir)):
+            if fn.endswith(".jsonl"):
+                logs[fn] = len(_load_jsonl(os.path.join(logs_dir, fn)))
+    return {"window": [start, end], "dates": len(dates), "results": summary, "game_log_rows": logs}
+
+
 def run(fetch_fn: Callable[..., dict[str, Any]] = fetch,
         text_fn: Callable[[bytes], str] = extract_pdf_text) -> dict[str, Any]:
     """Full pass: results feed, player game logs, injury reports. Never raises on fetch failure."""
@@ -879,5 +930,8 @@ if __name__ == "__main__":
     import sys
     if "--reparse-injuries" in sys.argv:
         print(json.dumps(reparse_stored_injuries()))
+    elif "--backfill" in sys.argv:
+        i = sys.argv.index("--backfill")
+        print(json.dumps(backfill_results(sys.argv[i + 1], sys.argv[i + 2])))
     else:
         run()
