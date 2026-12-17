@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "strategy_id": "ncaab-correlated-parlays-v1",
+  "version": 1,
+  "registered_at_utc": "2026-12-17T00:03:42Z",
+  "registration_status": "locked_pre_bet",
+  "first_bet_at_utc": null,
+  "eligible_for_trading": false,
+  "universe": {
+    "competitions": ["NCAA Division I men's basketball", "NCAA Division I women's basketball"],
+    "markets": ["2- to 4-leg pregame parlays built only from separately validated single-game or player-prop legs"],
+    "exclusions": ["unvalidated legs", "missing or stale DraftKings parlay quote", "missing leg settlement rule", "same-player or same-game correlation matrix without sufficient prior-only observations", "markets with unresolved push/void rules"],
+    "time_rule": "All leg inputs, rho estimates, and the quoted parlay price must be timestamped before the earliest leg starts."
+  },
+  "hypothesis": "A small, explicitly correlated parlay portfolio may have positive net expected value only when each leg already passes its single-bet gates and the joint probability estimated from prior-only residual correlations is better calibrated than the naive independence product. This strategy is a test, not a claim of edge.",
+  "signal": {
+    "legs": "Two through four. No leg is admitted unless its underlying single strategy is validated and frozen.",
+    "rho": "Estimate the pairwise correlation matrix from prior-only, time-ordered out-of-sample standardized residuals for the relevant outcome/statistic and game context. Report sample counts and shrinkage. Require a positive-semidefinite matrix; otherwise block pricing and the parlay.",
+    "joint_probability": "Price via a Gaussian-copula joint exceedance calculation using the measured/shrunk rho matrix and calibrated marginal probabilities. Persist the deterministic seed/draw count and Monte Carlo uncertainty.",
+    "naive_comparison": "Always display naive product of marginal probabilities beside rho-adjusted joint probability, fair decimal price, quoted DraftKings price, and net expected value.",
+    "minimum_absolute_edge_probability": 0.05,
+    "maximum_estimator_probability_disagreement": 0.10,
+    "team_luck_noise_band_z": 2.0,
+    "minimum_correlation_pair_observations": 500,
+    "minimum_joint_probability_draws": 100000,
+    "disagreement": "Display estimator disagreement per leg and across the combined joint probability; do not replace it with a single blended rating."
+  },
+  "validation_gates": {
+    "minimum_time_ordered_oos_settled_parlays": 500,
+    "minimum_distinct_seasons": 3,
+    "minimum_bootstrap_roi_95pct_lower_bound_after_vig_and_fees": 0.0,
+    "must_beat_naive_product_and_closing_market_log_loss": true,
+    "must_pass_calibration_and_leakage_tests": true,
+    "must_pass_correlation_sample_and_psd_checks": true,
+    "must_pass_leg_gates": true,
+    "must_adjust_for_multiple_testing": true,
+    "selection_policy": "Do not substitute zero correlation or independence when rho is missing. If any input, matrix, quote, or settlement rule is missing, do not price or publish the parlay."
+  },
+  "risk": {
+    "stake": "Quarter-Kelly at most, capped at 0.5% of paper bankroll per parlay.",
+    "daily_loss_stop_fraction": 0.02,
+    "exposure": "Aggregate correlated leg exposure under the single-game/participant cap; no repeated leg may be counted as independent risk."
+  },
+  "settlement_rule": {
+    "scope": "Internal paper test only. It is not the sportsbook's parlay settlement policy.",
+    "joint_result": "All legs must win for a win; any losing leg loses the parlay; if no leg loses but at least one leg is a push/void, void the entire parlay and refund stake. Missing or unverified leg results remain unsettled.",
+    "sources": "Use the exact official final record and market-specific settlement rule captured for every leg before the wager; append official corrections without overwriting.",
+    "timestamp_rule": "Seal all legs, leg hashes, rho matrix hash, quoted price, and scheduled starts before the earliest event begins."
+  },
+  "known_blockers_at_registration": ["No eligible single legs, time-ordered residuals, measured correlations, DraftKings parlay prices, market rules, or official final records are loaded."],
+  "change_policy": "Any change to leg count, rho method, shrinkage, draw count, thresholds, or void rules requires a new version frozen before its first wager."
+}

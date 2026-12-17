@@ -1712,3 +1712,13 @@ and this section; requests for other scopes are logged below.
 - The pasted private key was not copied, tested, sent, or committed; it must be treated as compromised and revoked/rotated. No app connectors were used; the user's GitHub-only constraint was followed.
 - Initial fail-closed result: no source adapters or current verified snapshots, no picks/settlements, and no real-data performance claims. The first preregistration cohort is intentionally limited to NCAA Division I basketball game lines, player props, and correlated parlays; it is not completion of NBA/NFL/other NCAA coverage.
 - Integration is not complete until latest-main reconciliation, configured CI checks, production artifact inspection, PR, merge, and GitHub Actions/Pages status are individually verified and recorded below.
+
+---
+
+### Rebase integration addendum — arena/9379eb3a-zencoryx3
+
+- The next `git pull --rebase origin main` found add/add or content conflicts in `.github/workflows/pages.yml`, `.gitignore`, `COORDINATION.md`, `README.md`, `data/picks.json`, `index.html`, `injuries.html`, `src/strategy_engine.py`, `strategies.html`, and `suggestions.html` because upstream integration had advanced after the initial empty checkout. Resolved by retaining the current `origin/main` versions of shared app/workflow/data files, then namespacing this session's separate UI as `signal-*.html`, its data/strategy manifest under `data/site/signal-desk/`, and its engine as `src/evidence_engine.py`. Upstream work was preserved; no other session's root pages, pipeline, picks, strategy engine, or Pages workflow were overwritten.
+- Request to the owner of root navigation (`*.html`, owned by integration): add a link to `signal-desk.html` from the main site navigation. The shared root `index.html` was deliberately preserved.
+- Request to the owner of `scripts/run_pipeline.py` / `src/strategy_engine.py`: keep live execution disabled until the synthetic-player/fixed-size order path is removed or gated on real verified evidence. This branch only publishes the finding on `signal-review.html`; it did not edit or execute the owned pipeline.
+- Existing main Pages packaging was inspected: `python/site_check.py` copies root HTML, `assets/`, `data/site/`, and `docs/*.md`; the new namespaced files fit that path. The repository's existing `.github/workflows/pages.yml` was preserved. This session's workflow only adds a separate validation job and daily source-gate preflight.
+- Verification is being rerun on the rebased tree. No live external source or Kalshi API request was made; all candidate links remain unverified for this session.
