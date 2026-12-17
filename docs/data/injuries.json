@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:05:21Z",
+ "generated_at": "2026-12-17T16:17:23Z",
  "data_class": "OBSERVED",
  "banner": {
   "report_revision_time": "2026-12-17 09:45 AM ET",
@@ -549,24 +549,12 @@
  },
  "coverage_requirement": "player game logs are captured for at least every player who appears on an injury report",
  "players_needing_logs": 19,
- "players_with_logs": 5,
+ "players_with_logs": 17,
  "players_missing_logs": [
-  "Brown, Jaylen",
-  "Castro, Rafael",
-  "Gueye, Mouhamed",
-  "Holmes II, DaRon",
-  "Hopkins, Bryce",
   "Hukporti, Ariel",
-  "Jones, Spencer",
-  "Krejci, Vit",
-  "McCollum, CJ",
-  "Newell, Asa",
-  "Sharpe, Shaedon",
-  "Veesaar, Henri",
-  "Wade, Dean",
-  "Whitmore, Cam"
+  "Krejci, Vit"
  ],
- "game_log_rows": 1433,
- "distinct_players_with_logs": 436,
- "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 12 stored revisions, each with retrieval time + sha256. Game logs: 1433 rows across 436 players (name-matched injury 'Last, First' to box-score 'First Last')."
+ "game_log_rows": 10109,
+ "distinct_players_with_logs": 599,
+ "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 12 stored revisions, each with retrieval time + sha256. Game logs: 10109 rows across 599 players (name-matched injury 'Last, First' to box-score 'First Last')."
 }
