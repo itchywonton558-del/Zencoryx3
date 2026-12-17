@@ -1465,3 +1465,11 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M04 DONE**: `docs/data/flagged.json` +F-XV3-1..4 (count 34: 4H/24M/6L, flagged-link tests green), `docs/suggestions.html` +S16–S19, `docs/index.html` "Demo execution (Kalshi demo)" section. Pipeline generator (`pipeline/build/build_site.py`) still lacks the F-XV3 rows — **REQ-M3 for pipeline owner**: add F-XV3-1..4 to `build_flagged()` items so a rebuild does not drop them (rows also recorded here as source of truth).
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
+
+### Session `arena-259925ea` — credential-handling audit (2026-12-17)
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 31 | Audit demo workflow credential transport; replace dispatch-supplied private key with repository secret only; add regression test and report | in progress | arena-259925ea | `.github/workflows/demo_trades.yml`, `tests/test_demo_workflow_credentials.py`, `reports/audit-2026-12-17-session-259925ea.md`, `COORDINATION.md` |
+
+Claim scope is limited to the files listed above. No credential values will be used, copied, or requested. No trading workflow will be dispatched by this session.
