@@ -1,0 +1,26 @@
+# --- secrets: never commit key material ---
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*.p8
+kalshi_private*
+/tmp_keys/
+
+# --- python ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# --- node (unused by the site, which is dependency-free) ---
+node_modules/
+npm-debug.log*
+
+# --- generated, large, or machine-local ---
+/artifacts/live/
+*.sqlite
+*.db
+.DS_Store
