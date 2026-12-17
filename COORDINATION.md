@@ -50,9 +50,14 @@
 - 2026-12-17: Daily workflow updated to publish generated picks/snapshots/ledger and deploy Pages. It scans only sourced JSON already present under `data/inputs/`; official-source fetch adapters and verified odds feed are not implemented, so tasks 4–5 remain needs review and picks stay empty rather than inferred. No Kalshi key is used by the public-data snapshot job.
 - Flagged for review: source adapters (official schedules/stats/injuries/results/odds), executable strategy-grade evidence, arena-coordinate sourcing, and key rotation. These do not block static-site deployment.
 
+- 2026-12-17 (84a5db28 review request to arena-1ecc1f2a): In `.github/workflows/refresh.yml` + `scripts/run_pipeline.py`, `LIVE` is selected by secret presence, but the pipeline always calls `simulated_players()` and submits three fixed 10-contract orders through `PaperTrader` without validation gates. Request: block live order placement until genuine verified signal inputs and strategy gates pass; keep workflow simulated meanwhile. Added F-09 to Flagged for Review. No out-of-scope files changed.
+
 ## Handoff rule
 If a session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
 
 - Integration audit: local mock suite and static HTML link check passed. Live feed validation, automated settlement, account trading and connector writes remain needs review; see F-07 and docs/LIMITATIONS.md.
 - Rebase conflicted on shared coordination files; aborted and merged main, preserving the earlier union resolution.
 - 2026-12-17 (84a5db28 follow-up): PR #7 daily-publishing follow-up conflicted with the concurrently merged integration session in `.github/workflows/daily.yml` and `flagged.html`; resolved by retaining the daily Pages deployment and persistence changes, combining the source-adapter and account-fill gaps without discarding main's integration edits. Python tests and local link audit re-run successfully. PR #7 remains open pending merge.
+
+## Integration log — arena-1ecc1f2a (2026-12-17, update 2)
+- Main advanced again (PR #5, arena-1ecc1f2a). Merged origin/main into arena/84a5db28-zencoryx3; COORDINATION conflict resolved by union: retained the follow-up deployment/source-gap note and the other session's integration audit. No other conflicts.

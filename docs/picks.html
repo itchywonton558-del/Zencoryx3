@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picks — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><h1>Zencoryx3</h1><nav>
+<a href="index.html">Home</a><a href="picks.html">Picks (Bet)</a><a href="projection.html">Projection</a>
+<a href="bet.html">Bet (Gated)</a><a href="kalshi.html">Kalshi Live</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="leaderboard.html">Leaderboard</a><a href="ledger.html">Ledger</a>
+<a href="flagged.html">Flagged for Review</a><a href="suggestions.html">Suggestions</a>
+<a href="executive.html">Executive</a><a href="questions.html">Questions</a><a href="limitations.html">Limitations</a>
+</nav></header><main>
+<h2>Picks — Bet Surface (Gated)</h2>
+<p class="muted">Only bets where model number beats DraftKings price (edge ≥ 0.05) and all gates pass. <span class="badge badge-sim">SIMULATED</span></p>
+<div class="card"><table><thead><tr><th>Player</th><th>League</th><th>Team</th><th>Model prob</th><th>DK odds</th><th>Edge</th><th>Disagreement (headline)</th><th>Blend</th><th>Luck z</th><th>9/10</th><th>Rotation availability</th><th>Source</th></tr></thead>
+<tbody id="picksBody"><tr><td colspan="12" class="muted">Loading via dashboard API… (static fallback: run pipeline to generate data/picks.json)</td></tr></tbody></table></div>
+<div class="card"><h3>Parlays (ρ-priced vs naive)</h3><table><thead><tr><th>Legs</th><th>Naive product</th><th>ρ-adjusted</th><th>ρ</th></tr></thead><tbody id="parlayBody"><tr><td colspan="4" class="muted">No parlays yet.</td></tr></tbody></table></div>
+<script>
+fetch('/api/picks').then(r=>r.json()).then(d=>{
+  const tb=document.getElementById('picksBody');
+  if(d.picks&&d.picks.length){tb.innerHTML=d.picks.map(p=>`<tr><td>${p.player}</td><td>${p.league}</td><td>${p.team}</td><td>${p.model_prob}</td><td>${p.american_odds??''}</td><td>${p.edge??''}</td><td><strong>${p.disagreement}</strong></td><td>${p.blend}</td><td>${p.luck_z}</td><td>${p.clear_9of10?'Yes':'No'}</td><td>${p.rotation_availability}</td><td><a href="${p.source_url}" target="_blank" rel="noopener">source ↗</a> ${p.verified?'':'<span class="badge badge-unverified">UNVERIFIED</span>'}</td></tr>`).join('');}
+  if(d.parlays&&d.parlays.length){document.getElementById('parlayBody').innerHTML=d.parlays.map(x=>`<tr><td>${x.legs.join(' + ')}</td><td>${x.naive}</td><td>${x.rho_adjusted}</td><td>${x.rho}</td></tr>`).join('');}
+}).catch(()=>{});
+</script>
+</main>
+<footer>Zencoryx3 · Simulated data labeled · Unverified values blank · Sources linked per row · <a href="https://github.com/itchywonton558-del/Zencoryx3">GitHub</a></footer>
+<script src="assets/app.js"></script></body></html>
