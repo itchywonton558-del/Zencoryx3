@@ -899,3 +899,14 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 - Task board 898286d3-T1…T7: **done**. Open items handed to owners/integration:
   REQ-898-01 (live-feed producer), REQ-898-02 (empty-book check), REQ-898-03
   (env naming alignment), F-898-04/05 (runner proof), F-898-08 (key rotation).
+---
+
+## Session `arena-5411bc76` (branch `arena/5411bc76-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| V01 | Line-by-line official source verification & model-input recut (NBA 30-team standings + traditional/opponent/advanced stats, pinned NBA/NFL HCA, Dec 16 verified finals NBA/NCAAB-M/NCAAB-W, Dec 17 NBA rolling slate + B2B rest + two-estimator disagreement projections, 3 consecutive official NBA injury PDFs + status diff, Kalshi V2 docs + live demo KXNBAGAME snapshot) | in progress | arena-5411bc76 | `verified_inputs/*`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `docs/assets/js/site.js` (nav link only), `tests/test_verified_slate.py`, `COORDINATION.md` |
+
+- Platform note: staying on assigned branch `arena/5411bc76-zencoryx3` only. GitHub-only session (no external connector writes; key pasted in chat never written to repo or used).
+- Scope is strictly non-overlapping with active sessions (all new paths under `verified_inputs/`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `tests/test_verified_slate.py`, plus one nav link in `docs/assets/js/site.js`).
+
