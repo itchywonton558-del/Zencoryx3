@@ -485,3 +485,11 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+## Session arena-fead6989 — independent evidence audit
+
+| Task | Status | Owner | File scope |
+|---|---|---|---|
+| Audit whether simulated strategy evidence supports profitability claims and document concrete decision blockers; request fixes from owners | in progress | arena-fead6989 | `reviews/arena-fead6989-evidence-audit.md`, this section of `COORDINATION.md` |
+
+The fixed Arena branch takes precedence over the requested branch naming convention. No shared site or other sessions' claimed files will be edited.
