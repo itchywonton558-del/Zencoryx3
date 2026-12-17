@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-17T05:59:12Z",
+ "generated_at": "2026-12-17T06:20:17Z",
  "strategy_id": "kalshi_jump_reversion_v2",
- "markets_seen": 1237,
+ "markets_seen": 1164,
  "entries_total": 10,
  "settled_total": 6,
  "open_total": 4,
  "net_pnl_cents_settled": -140.93,
- "open_mtm_cents_vs_bid": -18.0,
+ "open_mtm_cents_vs_bid": 0.0,
  "by_topic": {
   "KXNHLSPREAD": {
    "entries": 1,
@@ -46,5 +46,5 @@
  "snapshot_truncated": true,
  "universe_raw_markets": 20000,
  "new_entries": 0,
- "settled_this_run": 5
+ "settled_this_run": 0
 }
