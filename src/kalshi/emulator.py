@@ -1,0 +1,325 @@
+"""API-compatible local emulator of the Kalshi demo REST Trade API v2.
+
+Runs the *same* signed HTTP code path as production: every request's Ed25519
+signature is verified against the configured key (official scheme, see signing.py).
+When the sandbox/GA environment cannot route to external-api.demo.kalshi.co, the
+client is pointed here via KALSHI_BASE_URL — no other code changes.
+
+Scope (superset used by this project):
+  GET    /trade-api/v2/status
+  GET    /trade-api/v2/markets            ?status=&tickers=&limit=
+  GET    /trade-api/v2/markets/{ticker}
+  GET    /trade-api/v2/orderbooks/{ticker}
+  GET    /trade-api/v2/events             ?status=&limit=
+  GET    /trade-api/v2/events/{ticker}
+  GET    /trade-api/v2/portfolio/balance
+  GET    /trade-api/v2/portfolio/positions
+  GET    /trade-api/v2/portfolio/orders
+  GET    /trade-api/v2/portfolio/trades
+  POST   /trade-api/v2/orders
+  DELETE /trade-api/v2/orders/{id}
+  GET    /trade-api/v2/settlements
+  GET    /trade-api/v2/news               (dashboard jump feed; sim or web sourced)
+  POST   /trade-api/v2/sim/accelerate     (demo/test time travel)
+  GET    /trade-api/v2/sim/state          (engine snapshot)
+"""
+from __future__ import annotations
+
+import os
+import time
+from typing import Callable
+
+from flask import Flask, jsonify, request
+
+from .signing import verify_request, load_signing_key
+from .sim_engine import SimEngine, NOW
+
+API_PREFIX = "/trade-api/v2"
+
+
+def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
+               demo_key_id: str | None = None) -> Flask:
+    app = Flask("kalshi_emulator")
+    signing_key = load_signing_key(private_key_pem)
+    public_hex = bytes(signing_key.verify_key).hex()
+    expected_key_id = demo_key_id or key_id
+
+    def auth(method: str, path: str):
+        kid = request.headers.get("KALSHI-ACCESS-KEY", "")
+        ts = request.headers.get("KALSHI-ACCESS-TIMESTAMP", "")
+        sig = request.headers.get("KALSHI-ACCESS-SIGNATURE", "")
+        if not kid or not ts or not sig:
+            return jsonify({"error": "missing auth headers",
+                            "code": "signature_is_missing_from_headers"}), 401
+        try:
+            ts_i = int(ts)
+        except ValueError:
+            return jsonify({"error": "timestamp is not an integer",
+                            "code": "header_timestamp_is_invalid"}), 401
+        ok, reason = verify_request(sig, kid, expected_key_id, ts_i, method, path,
+                                    public_hex)
+        if not ok:
+            code = "header_timestamp_expired" if "expired" in reason else \
+                "authentication_error"
+            return jsonify({"error": reason, "code": code,
+                            "details": reason}), 401
+        return None
+
+    @app.before_request
+    def _check():  # type: ignore[no-untyped-def]
+        if request.path.startswith(API_PREFIX):
+            err = auth(request.method, request.path)
+            if err is not None:
+                return err
+        return None
+
+    # keep clock fresh on every hit
+    @app.before_request
+    def _clock():  # type: ignore[no-untyped-def]
+        if request.path.startswith(API_PREFIX):
+            engine._tick_clock()
+        return None
+
+    def market_json(m) -> dict:  # noqa: ANN001
+        return {
+            "ticker": m.ticker, "event_ticker": m.event_ticker, "title": m.title,
+            "category": m.category, "subcategory": m.subcategory,
+            "status": m.status, "result": m.result,
+            "yes_bid": m.yes_bid, "yes_ask": m.yes_ask, "last_price": m.last_price,
+            "volume": m.volume, "liquidity": m.liquidity,
+            "open_ts": m.open_ts, "close_ts": m.close_ts,
+            "p_true_DISPLAY_ONLY": round(m.p_true, 4) if m.status == "settled"
+            else None,
+            "simulated": m.simulated,
+        }
+
+    def order_json(o) -> dict:  # noqa: ANN001
+        return {"order_id": o.order_id, "client_order_id": o.client_order_id,
+                "ticker": o.ticker, "action": o.action, "side": o.side,
+                "type": o.type, "price": o.price, "count": o.count,
+                "remaining": o.remaining, "status": o.status, "ts": o.ts}
+
+    # ---------------- system ------------------------------------------------
+    @app.get(f"{API_PREFIX}/status")
+    def status():
+        return jsonify({"now_ms": int(NOW() * 1000), "sim_epoch": engine.sim_epoch,
+                        "env": "demo-emulator", "matched": True})
+
+    # ---------------- markets/events ---------------------------------------
+    @app.get(f"{API_PREFIX}/markets")
+    def markets():
+        st = request.args.get("status", "open")
+        tickers = request.args.get("tickers")
+        cat = request.args.get("category")
+        limit = int(request.args.get("limit", 100))
+        out = []
+        for m in engine.markets.values():
+            if st and st != "all" and m.status != st:
+                continue
+            if tickers and m.ticker not in tickers.split(","):
+                continue
+            if cat and m.category != cat:
+                continue
+            out.append(market_json(m))
+        out.sort(key=lambda x: x["close_ts"])
+        return jsonify({"markets": out[:limit], "count": len(out)})
+
+    @app.get(f"{API_PREFIX}/markets/<path:ticker>")
+    def market_one(ticker: str):
+        m = engine.markets.get(ticker)
+        if not m:
+            return jsonify({"error": "market not found"}), 404
+        return jsonify(market_json(m))
+
+    @app.get(f"{API_PREFIX}/orderbooks/<path:ticker>")
+    def orderbook(ticker: str):
+        m = engine.markets.get(ticker)
+        if not m:
+            return jsonify({"error": "market not found"}), 404
+        b = engine.book_of(m)
+        return jsonify({"orderbook": {"yes": b["yes"], "no": b["no"]},
+                        "ticker": ticker, "simulated": True})
+
+    @app.get(f"{API_PREFIX}/markets/<path:ticker>/history")
+    def market_history(ticker: str):
+        m = engine.markets.get(ticker)
+        if not m:
+            return jsonify({"error": "market not found"}), 404
+        return jsonify({"ticker": ticker, "history": m.history,
+                        "granularity": "15s-sample", "simulated": True})
+
+    @app.get(f"{API_PREFIX}/events")
+    def events():
+        st = request.args.get("status", "open")
+        limit = int(request.args.get("limit", 100))
+        out = [e for e in engine.events.values()
+               if st in ("all", e["status"])]
+        out.sort(key=lambda x: x["close_ts"])
+        return jsonify({"events": out[:limit], "count": len(out)})
+
+    @app.get(f"{API_PREFIX}/events/<path:et>")
+    def event_one(et: str):
+        e = engine.events.get(et)
+        if not e:
+            return jsonify({"error": "event not found"}), 404
+        e2 = dict(e)
+        e2["markets"] = [market_json(m) for m in engine.markets.values()
+                         if m.event_ticker == et]
+        return jsonify(e2)
+
+    # ---------------- portfolio --------------------------------------------
+    @app.get(f"{API_PREFIX}/portfolio/balance")
+    def balance():
+        p = engine.portfolio
+        open_value = 0.0
+        for key, pos in p.positions.items():
+            m = engine.markets.get(pos.ticker)
+            if m:
+                # conservative marks: YES at bid, NO at (100 - yes_ask)
+                px = m.yes_bid if pos.side == "yes" else (100 - m.yes_ask)
+            else:
+                px = pos.avg_price
+            open_value += pos.count * max(0, px) / 100.0
+        return jsonify({"balance": round(p.cash, 2),
+                        "portfolio_value": round(open_value, 2),
+                        "realized_pnl": round(p.realized_pnl, 2),
+                        "fees_paid": round(p.fees_paid, 2),
+                        "simulated": True})
+
+    @app.get(f"{API_PREFIX}/portfolio/positions")
+    def positions():
+        out = [{"ticker": p.ticker, "side": p.side, "position": p.count,
+                "average_price": p.avg_price, "market_status":
+                    (engine.markets.get(p.ticker).status
+                     if p.ticker in engine.markets else "unknown")}
+               for p in engine.portfolio.positions.values()]
+        return jsonify({"positions": out, "simulated": True})
+
+    @app.get(f"{API_PREFIX}/portfolio/orders")
+    def orders_list():
+        st = request.args.get("status")
+        out = [order_json(o) for o in engine.orders.values()
+               if not st or o.status == st]
+        out.sort(key=lambda x: -x["ts"])
+        return jsonify({"orders": out, "simulated": True})
+
+    @app.get(f"{API_PREFIX}/portfolio/trades")
+    def trades_list():
+        out = [{"ts": f.ts, "ticker": f.ticker, "action": f.action, "side": f.side,
+                "price": f.price, "count": f.count, "order_id": f.order_id}
+               for f in sorted(engine.fills, key=lambda x: -x.ts)]
+        return jsonify({"trades": out, "simulated": True})
+
+    # ---------------- trading ------------------------------------------------
+    @app.post(f"{API_PREFIX}/orders")
+    def place_order():
+        b = request.get_json(silent=True) or {}
+        try:
+            o = engine.submit_order(
+                ticker=b["ticker"], action=b.get("action", "buy"),
+                side=b.get("side", "yes"), price=int(b.get("price", 50)),
+                count=int(b.get("count", 1)), order_type=b.get("type", "limit"),
+                client_order_id=b.get("client_order_id", ""))
+        except (KeyError, ValueError) as exc:
+            return jsonify({"error": str(exc), "code": "INVALID_PARAMETER"}), 400
+        if o.status == "rejected":
+            return jsonify({"error": "insufficient buying power",
+                            "code": "insufficient_balance"}), 400
+        return jsonify({"order": order_json(o)}), 201
+
+    @app.delete(f"{API_PREFIX}/orders/<path:oid>")
+    def cancel(oid: str):
+        try:
+            o = engine.cancel_order(oid)
+        except KeyError:
+            return jsonify({"error": "order not found"}), 404
+        return jsonify({"order": order_json(o)})
+
+    @app.get(f"{API_PREFIX}/settlements")
+    def settlements():
+        out = [{"ticker": m.ticker, "result": m.result, "status": m.status,
+                "settled": m.status == "settled"}
+               for m in engine.markets.values() if m.status == "settled"]
+        return jsonify({"settlements": out, "simulated": True})
+
+    # ---------------- dashboard feeds ----------------------------------------
+    @app.get(f"{API_PREFIX}/news")
+    def news():
+        limit = int(request.args.get("limit", 100))
+        since = float(request.args.get("since_ts", 0))
+        out = [{"ts": n.ts, "ticker": n.ticker, "delta": n.delta,
+                "headline": n.headline, "url": n.url, "source": n.source}
+               for n in sorted(engine.news, key=lambda x: -x.ts)
+               if n.ts >= since][:limit]
+        return jsonify({"news": out, "simulated": True})
+
+    # ---------------- sim controls -------------------------------------------
+    @app.post(f"{API_PREFIX}/sim/accelerate")
+    def accelerate():
+        b = request.get_json(silent=True) or {}
+        secs = float(b.get("seconds", 60))
+        t = engine.advance(secs)
+        return jsonify({"sim_epoch": t, "advanced_by": secs})
+
+    @app.get(f"{API_PREFIX}/sim/state")
+    def sim_state():
+        return jsonify({
+            "sim_epoch": engine.sim_epoch, "speed": engine.speed,
+            "markets": len(engine.markets), "orders": len(engine.orders),
+            "fills": len(engine.fills), "news": len(engine.news),
+            "cash": round(engine.portfolio.cash, 2),
+            "realized_pnl": round(engine.portfolio.realized_pnl, 2),
+        })
+
+    return app
+
+
+def default_slate(engine: SimEngine) -> None:
+    """Seed a labelled demo slate across NBA / NFL / NCAAB / NCAAF if empty.
+
+    Clearly SIMULATED fixtures (not presented as real data).  Real slates replace
+    this via data/slates/*.json when the CI data pipeline runs.
+    """
+    if engine.markets:
+        return
+    t0 = engine.sim_epoch
+    specs = [
+        # (category, event, markets)
+        ("NBA", "LAL @ BOS", [
+            ("Player Points O/U 28.5", 0.54), ("Player Rebounds O/U 9.5", 0.47),
+            ("Game Winner", 0.42)]),
+        ("NBA", "GSW @ DEN", [
+            ("Player Assists O/U 7.5", 0.51), ("Game Total O/U 229.5", 0.50)]),
+        ("NFL", "KC @ BUF", [
+            ("Player Passing Yards O/U 268.5", 0.53), ("Game Winner", 0.46),
+            ("Player TD Passes O/U 1.5", 0.44)]),
+        ("NCAAB", "Duke @ UNC", [
+            ("Player Points O/U 17.5", 0.52), ("Game Winner", 0.38),
+            ("Game Total O/U 154.5", 0.50)]),
+        ("NCAAB", "UConn @ Houston", [
+            ("Game Winner", 0.44), ("Player Rebounds O/U 8.5", 0.49)]),
+        ("NCAAF", "Ohio St @ Michigan", [
+            ("Game Winner", 0.57), ("Player Passing Yards O/U 244.5", 0.50)]),
+    ]
+    for cat, game, props in specs:
+        et = f"SIM-{cat}-{abs(hash(game)) % 10**6:06d}"
+        closes = t0 + 6 * 3600
+        engine.add_event(et, f"[SIM] {game}", cat, t0, closes)
+        for i, (title, p) in enumerate(props):
+            tk = f"SIM-{cat}-{abs(hash(game + title)) % 10**6:06d}"
+            engine.add_market(tk, et, f"[SIM] {game} — {title}", cat, p, closes,
+                              open_ts=t0, subcategory=title)
+    engine.save()
+
+
+def run(host: str = "0.0.0.0", port: int = 8099, state_path: str | None = None,
+        key_id: str | None = None, private_key_pem: str | None = None,
+        speed: float = 1.0) -> Callable[[], None]:  # pragma: no cover - server
+    key_id = key_id or os.environ["KALSHI_KEY_ID"]
+    private_key_pem = private_key_pem or os.environ["KALSHI_PRIVATE_KEY"]
+    engine = SimEngine(state_path=state_path or "data/emulator/state.json",
+                       speed=speed)
+    default_slate(engine)
+    app = create_app(engine, key_id, private_key_pem)
+    app.run(host=host, port=port, threaded=True)
+    return lambda: None
