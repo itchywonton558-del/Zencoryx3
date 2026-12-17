@@ -6,27 +6,38 @@
  "filled_or_open": 0,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (0/200)",
- "generated_at": "2026-12-17T03:52:52Z",
+ "generated_at": "2026-12-17T04:10:00Z",
  "ledger": {
-  "entries": 0,
-  "head": "0000000000000000000000000000000000000000000000000000000000000000",
+  "entries": 12,
+  "head": "0fc2c95d2c314be678ddcb65f665ffa3025e895090315a2dcf4f4e3cb70c220b",
   "verifies": true
  },
  "net_pnl_usd_settled": 0,
  "open_total": 0,
- "portfolio": null,
+ "portfolio": {
+  "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
+  "ts": "2026-12-17T04:10:00Z"
+ },
  "probe": {
-  "auth_ok": false,
+  "auth_error": null,
+  "auth_ok": true,
+  "auth_status": 200,
+  "balance_cents": 499595,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T03:52:51Z"
+  "ts": "2026-12-17T03:53:52Z"
  },
- "rejected": 0,
+ "rejected": 6,
  "run": {
-  "settled_this_run": 0
+  "dry_run": false,
+  "errors": [],
+  "observations": 6,
+  "orders_placed": 0,
+  "settled_this_run": 0,
+  "signals": 6
  },
  "settled_total": 0,
  "sources": {
@@ -38,6 +49,6 @@
   "strategy": "data/strategies/kalshi_jump_reversion_v2.json"
  },
  "strategy_id": "kalshi_jump_reversion_v2",
- "trades_total": 0,
+ "trades_total": 6,
  "won": 0
 }
