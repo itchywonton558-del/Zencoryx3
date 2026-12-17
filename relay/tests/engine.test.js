@@ -156,4 +156,8 @@ test('fetchDkMoneyline falls back to the cached week page when event pages carry
   assert.equal(r.away_ml, '-650');
   assert.equal(r.home_ml, '+475');
   assert.ok(calls.length >= 1 && calls[0].includes('nfl-odds-week-15'), calls.join(','));
+  // Regression: query-less targets must use '?' before the cache-buster, or
+  // the target path carries '&cb=' and DK serves a 404 page (live 16:40Z).
+  assert.ok(calls[0].includes('nfl-odds-week-15?cb='), calls[0]);
+  assert.ok(!calls[0].includes('week-15&cb='), calls[0]);
 });

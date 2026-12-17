@@ -21,10 +21,13 @@ jobs:
       - name: Probe candidate date-filtered NBA league URLs
         env:
           CANDIDATES: |
+            https://sportsbook.draftkings.com/api/v5/eventgroups/42648?format=json
+            https://sportsbook.draftkings.com/sites/US-SB/api/v5/eventgroups/42648?format=json
+            https://api.draftkings.com/sportsbook/v2/eventgroups/42648?format=json
+            https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&date=12/18/2026
             https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&date=2026-12-18
             https://sportsbook.draftkings.com/leagues/basketball/nba?date=2026-12-18
             https://sportsbook.draftkings.com/leagues/basketball/nba/2026-12-18
-            https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&startDate=2026-12-18
             https://sportsbook.draftkings.com/page/nba-odds
         run: |
           set -uo pipefail
@@ -42,7 +45,7 @@ jobs:
                 echo "bytes=$(wc -c < "$out")"
                 echo "event_urls=$(grep -c 'sportsbook.draftkings.com/event/' "$out" || true)"
                 echo "dec18_markers:"
-                grep -o "event/[a-z0-9-]*/[0-9]*" "$out" | sort -u | head -20
+                { grep -o "event/[a-z0-9-]*/[0-9]*" "$out" | sort -u | head -20; } || true
                 echo "team_markers(GSW|TOR|NYK|WAS|OKC|CHA):"
                 grep -c -E "Golden State|Toronto|New York Knicks|Washington|Oklahoma City|Charlotte" "$out" || true
               else
