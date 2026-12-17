@@ -1,0 +1,832 @@
+"""Build every JSON file the dashboard reads, and never publish an ungated number.
+
+The builder is the only writer of ``docs/data/*.json``. It runs the real gate stack, then
+writes whatever survived. In this environment nothing official survives, so the files carry
+empty value cells plus the precise reason each one is empty — which is exactly what the UI
+needs to render an honest page instead of a plausible one.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+from ..collectors.sports_refs import registry
+from ..core.canonical import sha256_obj
+from ..core.estimators import (MinutesRateModel, RidgeContextModel, disagreement, prob_over)
+from ..core.gates import StrategyResult, evaluate, leaderboard
+from ..core.ledger import Ledger
+from ..core.minutes import Player, Rotation
+from ..core.parlay import estimate_rho, price_parlay
+from ..core.provenance import (FRESHNESS_HOURS, UNVERIFIED, Cell, Source, freshness_gate,
+                               iso, load_sources, provenance_gate, publishability, utcnow)
+from ..core.rest import build_contexts, home_court_advantage
+from ..core.stats import binom_sf, binned_calibration
+from ..kalshi.events import Event, EventBook, PricePoint
+from ..kalshi.fees import fee_curve, fee_sensitivity
+from ..kalshi.paper import PaperAccount
+from ..sim import market_sim
+from ..sim.strategy_lab import THRESHOLDS, STRATEGIES, run_lab
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DATA_DIR = os.path.join(ROOT, "docs", "data")
+ART_DIR = os.path.join(ROOT, "artifacts")
+
+
+def _now() -> str:
+    return iso(utcnow()) or ""
+
+
+def _write(name: str, obj: Any) -> str:
+    os.makedirs(DATA_DIR, exist_ok=True)
+    path = os.path.join(DATA_DIR, name)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, indent=1, sort_keys=False)
+        fh.write("\n")
+    return path
+
+
+def _load_artifact(name: str) -> Any | None:
+    path = os.path.join(ART_DIR, name)
+    if not os.path.exists(path):
+        return None
+    return json.load(open(path, encoding="utf-8"))
+
+
+# --------------------------------------------------------------------------------------
+# 1. sources + probe evidence
+# --------------------------------------------------------------------------------------
+
+def build_sources() -> dict[str, Any]:
+    reg = registry()
+    reg["generated_at"] = _now()
+    probe = _load_artifact("probe_latest.json")
+    reg["probe"] = probe or {
+        "checked_at": None, "probed": 0, "reachable": 0, "results": [],
+        "note": "no probe artifact: run `python -m pipeline.cli probe`",
+    }
+    by_url = {r["url"]: r for r in (probe or {}).get("results", [])}
+    for s in reg["sources"]:
+        p = by_url.get(s["url"])
+        s["probe"] = p
+        if p is not None:
+            s["retrieved_at"] = probe["checked_at"] if p.get("reachable") else None
+            s["http_status"] = p.get("http_status")
+            s["sha256"] = p.get("sha256")
+            s["url_validated"] = bool(p.get("reachable") and p.get("http_status") == 200)
+    reg["validated"] = sum(1 for s in reg["sources"] if s["url_validated"])
+    _write("sources.json", reg)
+    return reg
+
+
+# --------------------------------------------------------------------------------------
+# 2. slate: freshness + provenance gates per dataset, and the (blank) result feed
+# --------------------------------------------------------------------------------------
+
+DATASETS = [
+    ("schedule", "Game dates, opponents, home/away", "nba_schedule"),
+    ("standings", "Records + home/away splits (pins HCA)", "nba_standings"),
+    ("team_stats_traditional", "Scoring volume", "nba_stats_traditional"),
+    ("team_stats_opponent", "Defensive context", "nba_stats_opponent"),
+    ("team_stats_advanced", "Off/Def rating + pace", "nba_stats_advanced"),
+    ("injury_report", "Availability, revision-timestamped", "nba_injury_report"),
+    ("player_game_log", "Per-player minutes/points/rebounds/assists", "nba_player_gamelogs"),
+    ("game_results", "Final score + quarter lines", "ncaa_mbb_scores"),
+]
+
+RESULT_FEED_COLUMNS = ["date", "league", "away_team", "home_team", "away_final",
+                       "home_final", "q1", "q2", "q3", "q4", "ot", "verified_source"]
+
+
+def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
+    srcs = load_sources(sources_reg["sources"])
+    rows = []
+    for dataset, purpose, sid in DATASETS:
+        src = srcs.get(sid)
+        g = freshness_gate(dataset, src)
+        cell = Cell(value=None, status=UNVERIFIED, source_id=sid,
+                    reason="; ".join(g.reasons) or "no payload parsed")
+        prov = provenance_gate({dataset: cell}, srcs)
+        rows.append({
+            "dataset": dataset,
+            "purpose": purpose,
+            "window_hours": FRESHNESS_HOURS.get(dataset),
+            "source_id": sid,
+            "source_url": src.url if src else None,
+            "freshness_gate": g.to_dict(),
+            "provenance_gate": prov.to_dict(),
+            "publishable": g.passed and prov.passed,
+            "value": None,
+            "status": UNVERIFIED,
+            "reason": cell.reason,
+        })
+    pub = publishability([freshness_gate(d, srcs.get(s)) for d, _, s in DATASETS]
+                         + [provenance_gate({"slate": Cell(reason="no verified payloads")}, srcs)])
+    out = {
+        "generated_at": _now(),
+        "data_class": "GATED",
+        "gates": rows,
+        "publishability": pub,
+        "result_feed": {
+            "columns": RESULT_FEED_COLUMNS,
+            "rows": [],
+            "row_contract": ("one row per game: date, teams, final score, quarter scores; "
+                             "a row is written only after the final score is VERIFIED"),
+            "rows_verified": 0,
+            "status": UNVERIFIED,
+            "reason": "no official final-score payload was fetched in this environment",
+        },
+        "hca": home_court_advantage(0, 0, 0, 0),
+        "note": ("Every gate above fails for the same reason: no official payload was fetched. "
+                 "The gate engine is exercised, the values stay blank."),
+    }
+    _write("slate.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 3. injuries: report timeline + revision diff contract
+# --------------------------------------------------------------------------------------
+
+def build_injuries() -> dict[str, Any]:
+    out = {
+        "generated_at": _now(),
+        "data_class": "GATED",
+        "banner": {
+            "report_revision_time": None,
+            "retrieval_time": None,
+            "report_sha256": None,
+            "status": UNVERIFIED,
+            "reason": "no injury PDF retrieved in this environment",
+            "display_rule": "show BOTH the report's own revision time and our retrieval time",
+        },
+        "reports": [],
+        "status_changes": [],
+        "diff_contract": {
+            "key": "(report_id, player_id)",
+            "compared_fields": ["status", "reason", "expected_return"],
+            "emits": "status_change rows with previous/current status + both timestamps",
+            "storage": "every PDF stored with retrieval timestamp + sha256; consecutive "
+                       "reports diffed; nothing is overwritten",
+        },
+        "coverage_requirement": ("player game logs are captured for at least every player who "
+                                 "appears on an injury report"),
+        "players_needing_logs": 0,
+        "players_with_logs": 0,
+        "note": "Table is intentionally empty: the official PDF was not reachable from here.",
+    }
+    _write("injuries.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 4. rotations: the redistribution model, demonstrated on a clearly synthetic roster
+# --------------------------------------------------------------------------------------
+
+def build_rotations() -> dict[str, Any]:
+    roster = [
+        Player("p1", "SIM Player 1", 0.145), Player("p2", "SIM Player 2", 0.132),
+        Player("p3", "SIM Player 3", 0.121), Player("p4", "SIM Player 4", 0.112),
+        Player("p5", "SIM Player 5", 0.104), Player("p6", "SIM Player 6", 0.098),
+        Player("p7", "SIM Player 7", 0.091), Player("p8", "SIM Player 8", 0.084),
+        Player("p9", "SIM Player 9", 0.055), Player("p10", "SIM Player 10", 0.032),
+        Player("p11", "SIM Player 11", 0.026),
+    ]
+    healthy = Rotation("SIM Team", players=[Player(**{**p.__dict__}) for p in roster])
+    injured_roster = [Player(**{**p.__dict__}) for p in roster]
+    injured_roster[0].available = False
+    injured_roster[0].status = "Out"
+    injured = Rotation("SIM Team", players=injured_roster)
+    hp, ip = healthy.projected_minutes(), injured.projected_minutes()
+    rows = []
+    for r in healthy.availability_column():
+        rows.append({
+            "player_id": r["player_id"], "name": r["name"],
+            "rotation_role": r["rotation_role"],
+            "season_minutes_share": r["season_minutes_share"],
+            "minutes_healthy": hp["minutes"][r["player_id"]],
+            "minutes_with_p1_out": ip["minutes"][r["player_id"]],
+            "delta": round(ip["minutes"][r["player_id"]] - hp["minutes"][r["player_id"]], 2),
+            "status": r["status"],
+            "available": r["available"],
+        })
+    out = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "note": ("Synthetic roster with plausible minute shares. Demonstrates the model; it is "
+                 "not a real team and no real player's minutes are shown."),
+        "parameters": {"core_absorb": healthy.core_absorb,
+                       "minutes_elasticity": healthy.elasticity,
+                       "team_minutes": healthy.team_minutes, "core_size": 8},
+        "healthy": hp,
+        "with_p1_out": ip,
+        "rows": rows,
+        "invariant_checks": {
+            "sum_equals_team_minutes_healthy": round(sum(hp["minutes"].values()), 3),
+            "sum_equals_team_minutes_injured": round(sum(ip["minutes"].values()), 3),
+            "within_tolerance": abs(sum(ip["minutes"].values()) - 240.0) < 0.01,
+            "out_player_zero_minutes": ip["minutes"]["p1"] == 0.0,
+        },
+    }
+    _write("rotations.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 5. validation: two estimators, rho, fee curve, gate calibration, the 9-of-10 critique
+# --------------------------------------------------------------------------------------
+
+def _estimator_demo() -> dict[str, Any]:
+    """Two estimators on synthetic logs, in three scenarios, to show the disagreement metric."""
+    games = [(28, 34), (31, 36), (22, 29), (26, 33), (30, 35), (19, 27), (33, 38),
+             (24, 31), (29, 34), (21, 28), (27, 33), (25, 32), (32, 37), (23, 30),
+             (28, 35), (20, 26), (30, 36), (26, 32), (24, 30), (29, 35)]
+    a = MinutesRateModel.fit(games, stat="points")
+
+    X = [[1, 0, 0], [0, 1, 0], [1, 0, 1], [0, 0, 0], [1, 1, 0], [0, 1, 1],
+         [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0], [0, 1, 1], [1, 0, 0],
+         [0, 0, 0], [1, 1, 1], [0, 1, 0], [1, 0, 1], [0, 0, 0], [1, 1, 0],
+         [0, 1, 0], [1, 0, 0]]
+    y = [x for x, _ in games]
+    b = RidgeContextModel.fit(X, y, ["home", "opp_def_strong", "rest_short"], lam=2.0)
+
+    baseline_minutes = sum(m for _, m in games) / len(games)
+    scenarios = [
+        {"name": "as projected (33 min)",
+         "a": a.project(projected_minutes=33.0, games=games, pace_multiplier=1.02,
+                        defense_multiplier=1.04),
+         "b": b.project(x={"home": 1.0, "opp_def_strong": 0.0, "rest_short": 0.0})},
+        {"name": "role cut after a teammate returns (26 min)",
+         "a": a.project(projected_minutes=26.0, games=games, pace_multiplier=1.0,
+                        defense_multiplier=1.0),
+         "b": b.project(x={"home": 1.0, "opp_def_strong": 0.0, "rest_short": 0.0})},
+        {"name": "starter out, replacement absorbs minutes (38 min)",
+         "a": a.project(projected_minutes=38.0, games=games, pace_multiplier=1.05,
+                        defense_multiplier=1.0),
+         "b": b.project(x={"home": 0.0, "opp_def_strong": 1.0, "rest_short": 1.0})},
+    ]
+    rows = []
+    for sc in scenarios:
+        d = disagreement(sc["a"], sc["b"])
+        rows.append({
+            "scenario": sc["name"],
+            "baseline_minutes": round(baseline_minutes, 2),
+            "a_mean": round(sc["a"].mean, 3), "a_sd": round(sc["a"].sd, 3),
+            "b_mean": round(sc["b"].mean, 3), "b_sd": round(sc["b"].sd, 3),
+            "abs_diff": d.abs_diff, "z_gap": d.z_gap, "overlap": d.overlap,
+            "headline": d.headline, "blend": d.blend, "blend_sd": d.blend_sd,
+            "publishable": d.publishable,
+        })
+    line = 24.5
+    return {
+        "data_class": "SIMULATED",
+        "note": ("Both estimators fitted on a synthetic 20-game log to exercise the pipeline "
+                 "and the disagreement metric. No real player data is involved."),
+        "estimator_a": rows[0] | {"name": "MinutesRate (bottom-up: minutes x shrunk rate)"},
+        "estimator_b": {"name": "RidgeContext (top-down: context only)",
+                        "features": b.features,
+                        "coefs": [round(c, 4) for c in b.coefs],
+                        "intercept": round(b.intercept, 4),
+                        "resid_sd": round(b.resid_sd, 4)},
+        "scenarios": rows,
+        "prob_over_line": {
+            "line": line,
+            "rows": [{
+                "scenario": sc["name"],
+                "from_a": round(prob_over(sc["a"].mean, sc["a"].sd, line), 4),
+                "from_b": round(prob_over(sc["b"].mean, sc["b"].sd, line), 4),
+            } for sc in scenarios],
+        },
+        "blend_display_rule": ("the blend is printed underneath the disagreement, never as the "
+                               "headline rating"),
+        "why_b_is_context_only": ("B never sees the player's per-minute rate, so its errors are "
+                                  "not A's errors; when they disagree, the disagreement is the "
+                                  "signal that at least one mechanism is mis-specified"),
+    }
+
+
+def _rho_demo() -> dict[str, Any]:
+    # synthetic co-outcome rows: positively correlated legs
+    rows = []
+    for i in range(120):
+        a = 1 if (i % 10) < 6 else 0
+        b = a if (i % 7) < 5 else (1 - a)
+        rows.append((a, b))
+    est = estimate_rho(rows)
+    p = 0.62
+    two = price_parlay([p, p], corr=est["rho"], price=0.42, rho_source=f"synthetic n={est['n']}")
+    return {
+        "data_class": "SIMULATED",
+        "rho_estimate": est,
+        "two_leg_pricing": two,
+        "reading": ("naive product understates a positively correlated parlay; the correlated "
+                    "price is the one that decides whether the bet exists"),
+    }
+
+
+def _nine_of_ten_critique() -> dict[str, Any]:
+    """The arithmetic that kills the naive 'cleared 9 of 10, so bet it' rule."""
+    rows = []
+    for p in (0.5, 0.55, 0.6, 0.65, 0.7):
+        p9 = binom_sf(9, 10, p)                      # P(>=9 of 10) when the true rate is p
+        rows.append({
+            "true_rate": p,
+            "p_clear_9_of_10": round(p9, 5),
+            "expected_players_at_400": round(400 * p9, 1),
+        })
+    from ..core.stats import wilson_lower
+    wl = wilson_lower(9, 10)
+    return {
+        "claim_under_test": "'cleared the line in 9 of 10 games' is evidence of an edge",
+        "wilson_lower_9_of_10": round(wl, 4),
+        "wilson_upper_9_of_10": round(1.0, 4),
+        "base_rate_table": rows,
+        "critique": [
+            f"A 9-of-10 run has a Wilson 95% lower bound of only {wl:.3f}. If the market price "
+            "is 0.60 plus fees, the interval straddles break-even: the run is compatible with "
+            "no edge at all.",
+            "Selection: at a true 60% rate, roughly 4.6% of players clear 9 of 10 by chance, "
+            "so a 400-player slate produces ~18 such players with no skill involved.",
+            "Survivorship: the same rule applied after the fact always finds hits; it must be "
+            "applied to the *next* 10 games, sealed in advance, to mean anything.",
+            "Fix used here: the 9-of-10 filter is only a *candidate generator*. Publication "
+            "requires the Wilson lower bound to clear the fee-inclusive break-even on a "
+            "held-out sample, plus |luck z| inside the noise band.",
+        ],
+        "status": "CRITIQUE RECORDED — signal retained only as a candidate generator",
+    }
+
+
+def _robustness_attacks() -> list[dict[str, str]]:
+    return [
+        {"attack": "Look-ahead in the 9-of-10 window",
+         "why_it_inflates_results": "Using games that had not happened when the price was taken.",
+         "mitigation": "Every pick is sealed in the hash-chained ledger before tip-off; gate G8."},
+        {"attack": "Survivorship / cherry-picked start date",
+         "why_it_inflates_results": "Choosing the window after seeing the wins.",
+         "mitigation": "Pre-registration freezes universe + start date + thresholds; any change "
+                       "creates a new strategy id with a fresh record."},
+        {"attack": "Fee blindness",
+         "why_it_inflates_results": "A 2-cent edge disappears under a 3-cent fee.",
+         "mitigation": "Break-even includes fees; fee-sensitivity table published; coefficient "
+                       "flagged unverified."},
+        {"attack": "Independence assumption in parlays",
+         "why_it_inflates_results": "Naive product overstates the price of a positively "
+                                    "correlated parlay's cost and understates its hit rate.",
+         "mitigation": "Every parlay quote carries a measured-ρ price next to the naive "
+                       "product; gate G6 refuses quotes without it."},
+        {"attack": "Small-sample hot streaks",
+         "why_it_inflates_results": "A 9-of-10 run is compatible with a 55% true rate.",
+         "mitigation": "Wilson lower bound must beat break-even; min_bets gate; luck band."},
+        {"attack": "Multiple comparisons across hundreds of props",
+         "why_it_inflates_results": "Something always looks significant.",
+         "mitigation": "The 9-of-10 base-rate table is published; candidate generation is "
+                       "explicitly separated from evidence."},
+        {"attack": "Market impact / stale quotes",
+         "why_it_inflates_results": "Paper fills at prices that never traded in size.",
+         "mitigation": "Fills are capped at the quoted resting size; partial fills recorded; "
+                       "liquidity and contracts-available are shown on the dashboard."},
+        {"attack": "Model risk dressed as edge",
+         "why_it_inflates_results": "One model's bias looks like a market mistake.",
+         "mitigation": "Two independent estimators; disagreement is the headline; blend is "
+                       "subordinate; market-anchored prior weight set by measured log-loss."},
+        {"attack": "Backtest overfitting across strategy variants",
+         "why_it_inflates_results": "Trying 200 parameter sets and keeping the best.",
+         "mitigation": "Pre-registered thresholds per strategy, no in-run tuning; the lab "
+                       "includes a null control that must be rejected."},
+        {"attack": "Injury-report revision lag",
+         "why_it_inflates_results": "Acting on a designation that changed an hour ago.",
+         "mitigation": "Report revision time and retrieval time are both displayed; the "
+                       "freshness window for injury data is 6 hours."},
+    ]
+
+
+def build_validation(lab: dict[str, Any]) -> dict[str, Any]:
+    est = _estimator_demo()
+    rho = _rho_demo()
+    out = {
+        "generated_at": _now(),
+        "data_class": "MIXED",
+        "headline_rule": ("confidence headline = disagreement between estimator A and B; "
+                          "the precision-weighted blend is printed underneath"),
+        "estimators": est,
+        "rho": rho,
+        "fees": {
+            "fee_model_verified": False,
+            "curve": fee_curve(),
+            "sensitivity": fee_sensitivity(0.55),
+            "note": "coefficient unverified against Kalshi's published schedule",
+        },
+        "nine_of_ten": _nine_of_ten_critique(),
+        "robustness_attacks": _robustness_attacks(),
+        "gate_calibration": lab.get("calibration"),
+        "lab_thresholds": THRESHOLDS,
+        "reliability_demo": _reliability_demo(),
+    }
+    _write("validation.json", out)
+    return out
+
+
+def _reliability_demo() -> dict[str, Any]:
+    # deterministic synthetic calibration table so the UI has something to draw
+    probs = [0.90] * 40 + [0.80] * 40 + [0.70] * 40 + [0.60] * 40 + [0.50] * 40
+    outcomes = ([1] * 35 + [0] * 5 + [1] * 31 + [0] * 9 + [1] * 28 + [0] * 12
+                + [1] * 25 + [0] * 15 + [1] * 21 + [0] * 19)
+    return {"data_class": "SIMULATED", "bins": binned_calibration(probs, outcomes, bins=5)}
+
+
+# --------------------------------------------------------------------------------------
+# 6. events + markets (SIMULATED feed) and the event lifecycle
+# --------------------------------------------------------------------------------------
+
+def build_events() -> dict[str, Any]:
+    slate = market_sim.simulate_slate(seed=20261217, per_category=1, ticks=180)
+    book = EventBook()
+    resolutions = ["YES", "NO", "YES", "NO", "YES", "NO"]
+    for i, m in enumerate(slate["markets"]):
+        ev = Event(
+            event_ticker=m["event_ticker"], title=m["title"], category=m["category"],
+            market_ticker=m["market_ticker"], open_time=m["window"]["from"],
+        )
+        for p in m["prices"]:
+            ev.add_price(PricePoint(ts=p["ts"], yes_price=p["yes_price"],
+                                    yes_ask=p["yes_ask"], yes_bid=p["yes_bid"],
+                                    contracts_available=p["contracts_available"],
+                                    source="SIMULATED"))
+        if i < 4:                                  # closed + resolved
+            ev.close(ts=m["window"]["to"])
+            ev.resolve(resolutions[i], ts=m["window"]["to"])
+            if i < 2:                              # a subset is fully settled
+                ev.state = "resolved"
+        book.upsert(ev)
+    # settle the first two using simulated (not VERIFIED) evidence, and record the refusal
+    refusals = []
+    for ticker in [m["market_ticker"] for m in slate["markets"][:2]]:
+        ev = next(e for e in book.events.values() if e.market_ticker == ticker)
+        r = ev.settle({"home_final": Cell(reason="simulated, not verified")})
+        refusals.append({"market_ticker": ticker, **r})
+    out = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "book": book.summary(),
+        "events": [e.to_dict() for e in book.events.values()],
+        "settlement_refusals": refusals,
+        "resolution_rule": ("an event resolves YES/NO exactly once; settlement additionally "
+                            "requires a VERIFIED final score, and the refusal above is the gate "
+                            "doing its job on simulated evidence"),
+        "jump_threshold": 0.10,
+        "market_feed": slate,
+    }
+    _write("events.json", out)
+    _write("markets.json", {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "step_seconds": slate["markets"][0]["step_seconds"] if slate["markets"] else None,
+        "markets": [{
+            "event_ticker": m["event_ticker"], "market_ticker": m["market_ticker"],
+            "title": m["title"], "category": m["category"],
+            "window": m["window"], "last": m["last"], "book": m["book"],
+            "prices": m["prices"][-240:],
+            "jumps": m["jumps"],
+        } for m in slate["markets"]],
+        "note": ("SIMULATED series. The dashboard animates live ticks from this seed; the "
+                 "watermark stays on. Swap in docs/data/live/markets.json from the refresh "
+                 "workflow to show the real demo feed."),
+    })
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 7. strategies / leaderboard / pre-registrations
+# --------------------------------------------------------------------------------------
+
+def build_strategies(lab: dict[str, Any]) -> dict[str, Any]:
+    preregs = []
+    pdir = os.path.join(ROOT, "prereg")
+    if os.path.isdir(pdir):
+        for fn in sorted(os.listdir(pdir)):
+            if fn.endswith(".json") and fn != "LOCKFILE.json":
+                from ..core.prereg import summary, verify
+                path = os.path.join(pdir, fn)
+                s = summary(path)
+                v = verify(path)
+                preregs.append({**s, "verify": v})
+    out = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "leaderboard": lab["ranked"],
+        "preregistrations": preregs,
+        "prereg_count": len(preregs),
+        "prereg_verified": sum(1 for p in preregs if p["verify"].get("ok")),
+        "thresholds": THRESHOLDS,
+        "definitions": [{k: v for k, v in s.items() if k != "true_edge"} for s in STRATEGIES],
+        "ranking_rule": ("gated quality first (publishable, then gates passed), size only "
+                         "breaks ties — never raw ROI"),
+        "note": ("Leaderboard rows come from the simulated lab. Gate G0 keeps every one of them "
+                 "out of the publication surface."),
+    }
+    _write("strategies.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 8. picks (BET surface — gated) and projections (safe surface)
+# --------------------------------------------------------------------------------------
+
+def build_picks(lab: dict[str, Any]) -> dict[str, Any]:
+    blocked = []
+    for r in lab["ranked"]:
+        blocked.append({
+            "strategy_id": r["strategy_id"],
+            "gates_passed": f"{r['passed']}/{r['total']}",
+            "publishable": r["publishable"],
+            "blocking": [b["gate"] for b in r["blocking"]],
+            "reasons": [b["reasons"] for b in r["blocking"]],
+        })
+    out = {
+        "generated_at": _now(),
+        "surface": "BET",
+        "data_class": "GATED",
+        "publishable": False,
+        "picks": [],
+        "columns": ["league", "event_start", "player", "market", "line", "side",
+                    "dk_price_or_quote", "model_prob", "breakeven_prob", "edge",
+                    "disagreement_z", "rotation_availability", "rho_source", "seal_hash",
+                    "source"],
+        "rotation_availability_column": "required on every row; see rotations.json",
+        "blockers": blocked,
+        "refusal_reason": (
+            "No verified player, injury, schedule or market data was available, so no pick "
+            "cleared the gates. The Bet surface stays empty rather than inventing edges."),
+        "publication_rule": ("a pick is published only when: inputs VERIFIED, pre-registration "
+                            "hash verified, Wilson lower bound > fee-inclusive break-even, "
+                            "|luck z| <= 2, out-of-sample share >= 30%, and the parlay (if any) "
+                            "is priced with a measured rho"),
+        "comparison_note": ("the request compares model numbers against DraftKings prices. No "
+                            "DraftKings feed is connected, so that comparison cannot be made "
+                            "here; Kalshi demo prices are the executable reference."),
+    }
+    _write("picks.json", out)
+    return out
+
+
+def build_projections() -> dict[str, Any]:
+    out = {
+        "generated_at": _now(),
+        "surface": "PROJECTION",
+        "data_class": "GATED",
+        "publishable": False,
+        "columns": ["league", "game", "player", "stat", "est_a_mean", "est_a_sd",
+                    "est_b_mean", "est_b_sd", "disagreement_z", "headline", "blend",
+                    "blend_sd", "minutes_projected", "status"],
+        "rows": [],
+        "reason": ("projections need verified game logs and rotations; neither was fetched, so "
+                   "there is nothing to project and nothing to publish"),
+        "separation_note": ("this page never shows a price. Prices live on the Bet surface, "
+                            "which is gated. Mixing them is how a projection becomes a tout."),
+    }
+    _write("projections.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 9. ledger + paper + status
+# --------------------------------------------------------------------------------------
+
+def build_ledger() -> dict[str, Any]:
+    path = os.path.join(ART_DIR, "ledger.jsonl")
+    led = Ledger.load(path)
+    v = led.verify()
+    out = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "verification": v,
+        "entries": [e.to_dict() for e in led.entries][-200:],
+        "entry_count": len(led.entries),
+        "seal_before_tip_rule": ("the head hash of the ledger is published (site + commit) "
+                                 "before the first event start; settlement references the "
+                                 "seal entry hash"),
+        "note": "Entries below come from the simulated paper run, not from real picks.",
+    }
+    _write("ledger.json", out)
+    return out
+
+
+def build_paper() -> dict[str, Any]:
+    acct = PaperAccount.load(os.path.join(ART_DIR, "paper_state.json"))
+    events = _load_artifact("events_demo.json") or {}
+    marks = {}
+    for e in events.get("events", []):
+        if e.get("prices"):
+            marks[e["market_ticker"]] = e["prices"][-1]["yes_price"]
+    rep = acct.report(marks)
+    out = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "environment": "paper",
+        "kalshi_env": "demo",
+        "report": rep,
+        "trades": [t.to_dict() for t in acct.trades],
+        "trade_columns": ["ts", "league", "market_type", "category", "ticker", "side", "price",
+                          "contracts", "fee", "model_prob", "state", "pnl", "strategy_id",
+                          "partial", "seal_hash"],
+        "note": ("Paper account, simulated fills, simulated resolutions. No demo order was sent: "
+                 "the demo API host is unreachable from the build environment."),
+    }
+    _write("paper.json", out)
+    return out
+
+
+def build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json) -> dict[str, Any]:
+    data_files = {}
+    for fn in sorted(os.listdir(DATA_DIR)):
+        if fn.endswith(".json"):
+            p = os.path.join(DATA_DIR, fn)
+            data_files[fn] = os.path.getsize(p)
+    out = {
+        "generated_at": _now(),
+        "site": "Zencoryx3 research dashboard",
+        "data_classes_present": ["VERIFIED", "UNVERIFIED", "SIMULATED"],
+        "counts": {
+            "sources_registered": sources_reg["count"],
+            "sources_validated": sources_reg["validated"],
+            "datasets_gated": len(slate["gates"]),
+            "datasets_publishable": sum(1 for g in slate["gates"] if g["publishable"]),
+            "injury_reports_stored": len(injuries["reports"]),
+            "picks_published": 0,
+            "projections_published": 0,
+            "strategies_preregistered": None,
+            "lab_rows_simulated": len(lab["ranked"]),
+            "ledger_entries": ledger_json["entry_count"],
+            "paper_trades": paper_json["report"]["trades"],
+        },
+        "surfaces": {
+            "projection": {"publishable": False,
+                           "reason": "no verified inputs"},
+            "bet": {"publishable": False,
+                    "reason": "no verified inputs, no measured rho, no priced edge"},
+        },
+        "kalshi": {"reachable": None, "note": "see sources.json probe block"},
+        "paper_headline": {
+            "equity": paper_json["report"]["equity"],
+            "roi": paper_json["report"]["roi"],
+            "trades": paper_json["report"]["trades"],
+            "data_class": "SIMULATED",
+        },
+        "integrity": {"ledger_ok": ledger_json["verification"]["ok"],
+                      "ledger_head": ledger_json["verification"]["head"]},
+        "data_files": data_files,
+        "build_hash": None,
+    }
+    out["build_hash"] = sha256_obj({k: v for k, v in out.items() if k != "build_hash"})
+    _write("status.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 10. flagged for review
+# --------------------------------------------------------------------------------------
+
+def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
+    unvalidated = [s for s in sources_reg["sources"] if not s["url_validated"]]
+    items = [
+        {"id": "F-01", "severity": "high", "area": "data",
+         "item": "Zero official sports values verified",
+         "detail": "Every table cell that needs an official source is blank. No number was "
+                   "inferred to fill a gap.",
+         "next_step": "Run `python -m pipeline.cli probe` then the collectors on a host with "
+                      "internet egress; validate one URL per dataset before trusting any cell.",
+         "link": "docs/limitations.html", "blocks_merge": False},
+        {"id": "F-02", "severity": "high", "area": "kalshi",
+         "item": "Kalshi demo API unreachable from the build environment",
+         "detail": "curl to demo-api.kalshi.co returns 000; no order was placed and no "
+                   "portfolio was fetched. Paper trades use simulated fills.",
+         "next_step": "Run with egress and KALSHI_KEY_ID/KALSHI_PRIVATE_KEY_PATH set; "
+                      "`python -m pipeline.cli probe` records the result.",
+         "link": "docs/limitations.html", "blocks_merge": False},
+        {"id": "F-03", "severity": "high", "area": "security",
+         "item": "Ed25519 private key was pasted in chat",
+         "detail": "The key is not in this repository, but it is exposed in the conversation "
+                  "log. Treat it as compromised.",
+         "next_step": "Rotate the key in the Kalshi demo account; store the new one only as a "
+                      "secret (GitHub Actions secret or env var).",
+         "link": "docs/limitations.html", "blocks_merge": False},
+        {"id": "F-04", "severity": "medium", "area": "kalshi",
+         "item": "Signing convention not accepted-or-rejected by the API",
+         "detail": "Signature is verified locally against the derived public key only.",
+         "next_step": "Confirm header names and message format against docs.kalshi.com, then "
+                      "call /exchange/status signed and unsigned.",
+         "link": "https://docs.kalshi.com/", "blocks_merge": False},
+        {"id": "F-05", "severity": "medium", "area": "fees",
+         "item": "Fee schedule unverified",
+         "detail": "0.07 × C × p × (1-p) implemented with a coefficient parameter; paper P&L "
+                   "shows 0, 0.035 and 0.07 sensitivity.",
+         "next_step": "Check Kalshi's published fee table; update the constant and mark "
+                      "fee_model_verified = true.",
+         "link": "docs/validation.html", "blocks_merge": False},
+        {"id": "F-06", "severity": "medium", "area": "spec",
+         "item": "Request compares model numbers to DraftKings prices; no DraftKings feed exists",
+         "detail": "The project compares against the price a book is offering. Only a Kalshi "
+                   "demo connection was supplied, and it is unreachable here.",
+         "next_step": "Either supply a licensed odds feed or restate the bet surface as "
+                      "Kalshi-relative.",
+         "link": "docs/questions.html", "blocks_merge": False},
+        {"id": "F-07", "severity": "low", "area": "data",
+         "item": "Season-specific slugs deliberately not guessed",
+         "detail": "Injury-report and NCAA stat-category URLs change per season; the registry "
+                   "stores hubs, not guessed slugs.",
+         "next_step": "Discover the slug from the hub page during the first live run and store "
+                      "it with the payload hash.",
+         "link": "docs/slate.html", "blocks_merge": False},
+        {"id": "F-08", "severity": "low", "area": "model",
+         "item": "Two model parameters are assumptions, not estimates",
+         "detail": "core_absorb = 0.75 and minutes_elasticity = 0.90 are pre-registered "
+                   "constants with no fitted value yet.",
+         "next_step": "Fit them on verified game logs once available; any change is a new "
+                      "pre-registration.",
+         "link": "docs/validation.html", "blocks_merge": False},
+        {"id": "F-09", "severity": "low", "area": "data",
+         "item": "Arena coordinates blank, so travel distance is withheld",
+         "detail": "Haversine is implemented and unit-tested, but no coordinate row is verified.",
+         "next_step": "Source arena coordinates per official team/venue pages and re-run.",
+         "link": "docs/validation.html", "blocks_merge": False},
+    ]
+    for s in unvalidated[:12]:
+        items.append({
+            "id": f"F-URL-{s['id']}", "severity": "medium", "area": "source-url",
+            "item": f"Unvalidated source URL: {s['name']}", "detail": s["url"],
+            "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+            "link": s["url"], "blocks_merge": False,
+        })
+    out = {
+        "generated_at": _now(),
+        "data_class": "FLAGGED",
+        "items": items,
+        "count": len(items),
+        "by_severity": {
+            "high": sum(1 for i in items if i["severity"] == "high"),
+            "medium": sum(1 for i in items if i["severity"] == "medium"),
+            "low": sum(1 for i in items if i["severity"] == "low"),
+        },
+        "policy": ("nothing on this page blocks publication of the site. It blocks only the "
+                   "claim that a number is real."),
+    }
+    _write("flagged.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# orchestrator
+# --------------------------------------------------------------------------------------
+
+def build_all() -> dict[str, Any]:
+    t0 = time.time()
+    lab_path = os.path.join(ART_DIR, "lab.json")
+    if os.path.exists(lab_path):
+        lab = json.load(open(lab_path, encoding="utf-8"))
+    else:
+        lab = run_lab()
+        os.makedirs(ART_DIR, exist_ok=True)
+        json.dump(lab, open(lab_path, "w", encoding="utf-8"), indent=2)
+
+    sources_reg = build_sources()
+    slate = build_slate(sources_reg)
+    injuries = build_injuries()
+    rotations = build_rotations()
+    validation = build_validation(lab)
+    events = build_events()
+    json.dump(events, open(os.path.join(ART_DIR, "events_demo.json"), "w", encoding="utf-8"),
+              indent=1)
+    strategies = build_strategies(lab)
+    picks = build_picks(lab)
+    projections = build_projections()
+    ledger_json = build_ledger()
+    paper_json = build_paper()
+    status = build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json)
+    status["counts"]["strategies_preregistered"] = strategies["prereg_count"]
+    _write("status.json", status)
+    flagged = build_flagged(sources_reg)
+
+    report = {
+        "built_at": _now(),
+        "duration_ms": int((time.time() - t0) * 1000),
+        "files": sorted(fn for fn in os.listdir(DATA_DIR) if fn.endswith(".json")),
+        "gate_summary": {
+            "sources_validated": sources_reg["validated"],
+            "datasets_publishable": sum(1 for g in slate["gates"] if g["publishable"]),
+            "picks_published": len(picks["picks"]),
+            "projections_published": len(projections["rows"]),
+            "ledger_ok": ledger_json["verification"]["ok"],
+            "flagged_items": flagged["count"],
+            "lab_rows": len(lab["ranked"]),
+            "rotations_rows": len(rotations["rows"]),
+            "validation_sections": len(validation),
+        },
+    }
+    json.dump(report, open(os.path.join(ART_DIR, "build_report.json"), "w", encoding="utf-8"),
+              indent=2)
+    return report

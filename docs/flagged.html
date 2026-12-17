@@ -1,22 +1,95 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flagged for Review — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Zencoryx3</h1><nav>
-<a href="index.html">Home</a><a href="picks.html">Picks (Bet)</a><a href="projection.html">Projection</a>
-<a href="bet.html">Bet (Gated)</a><a href="kalshi.html">Kalshi Live</a><a href="injuries.html">Injuries</a>
-<a href="results.html">Results</a><a href="leaderboard.html">Leaderboard</a><a href="ledger.html">Ledger</a>
-<a href="flagged.html">Flagged for Review</a><a href="suggestions.html">Suggestions</a>
-<a href="executive.html">Executive</a><a href="questions.html">Questions</a><a href="limitations.html">Limitations</a>
-</nav></header><main>
-<h2>Flagged for Review</h2>
-<p class="muted">Unverified values and irregularities. These do not block the site — review after live and request changes.</p>
-<div class="card"><table><thead><tr><th>Item</th><th>Issue</th><th>Source / link</th><th>Status</th></tr></thead><tbody>
-<tr><td>DraftKings prices</td><td>No official public API; edge unverified until sourced snapshot</td><td><a href="https://sportsbook.draftkings.com" target="_blank" rel="noopener">DraftKings Sportsbook ↗</a></td><td><span class="badge badge-unverified">UNVERIFIED</span></td></tr>
-<tr><td>Kalshi live data</td><td>Sandbox TLS blocks kalshi.co; simulated mode only</td><td><a href="https://demo-api.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener">Kalshi demo API ↗</a></td><td><span class="badge badge-unverified">UNVERIFIED</span></td></tr>
-<tr><td>NCAA source of record</td><td>NCAA.com vs Sports-Reference may disagree</td><td><a href="https://www.ncaa.com/stats" target="_blank" rel="noopener">NCAA stats ↗</a></td><td><span class="badge badge-unverified">UNVERIFIED</span></td></tr>
-<tr><td>Kalshi private key</td><td>Pasted in chat — must rotate (L-02)</td><td>Kalshi demo settings</td><td><span class="badge badge-unverified">ACTION REQUIRED</span></td></tr>
-<tr><td>All simulated rows</td><td>Synthetic; not for decisions</td><td>data/*.json</td><td><span class="badge badge-sim">SIMULATED</span></td></tr>
-</tbody></table></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagged for review · Zencoryx3</title>
+<meta name="description" content="Every irregularity, unverified source and exposed secret, with the link needed to check it. Nothing here blocks the site; it blocks the claim that a number is real.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Review queue</p>
+    <h1>Flagged for review</h1>
+    <p class="lede">
+      Unverified items do not block publication of this site — they block the claim that a value is
+      real. Everything below is listed with a link so it can be checked quickly.
+    </p>
+  </section>
+
+  <div id="flag-banner"></div>
+  <div class="grid cols-4" id="flag-stats" style="margin-bottom:16px"></div>
+
+  <div class="pill-row" style="margin-bottom:12px">
+    <span class="small muted">Filter by severity:</span>
+    <div class="seg" id="sev-filter"></div>
+  </div>
+
+  <div id="flag-table"></div>
 </main>
-<footer>Zencoryx3 · Simulated data labeled · Unverified values blank · Sources linked per row · <a href="https://github.com/itchywonton558-del/Zencoryx3">GitHub</a></footer>
-<script src="assets/app.js"></script></body></html>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const f = await Z.data("flagged.json");
+    let sev = "all";
+
+    Z.banner(Z.q("flag-banner"), {
+      tone: "blocked",
+      title: f.count + " items flagged · " + f.by_severity.high + " high · " + f.by_severity.medium + " medium · " + f.by_severity.low + " low",
+      text: f.policy,
+    });
+
+    Z.stats(Z.q("flag-stats"), [
+      { label: "High", value: f.by_severity.high, tone: "bad" },
+      { label: "Medium", value: f.by_severity.medium, tone: "warn" },
+      { label: "Low", value: f.by_severity.low },
+      { label: "Merging", value: "not blocked", sub: "by policy", tone: "ok" },
+    ]);
+
+    const seg = Z.q("sev-filter");
+    ["all", "high", "medium", "low"].forEach((s) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s;
+      b.setAttribute("aria-pressed", s === "all" ? "true" : "false");
+      b.addEventListener("click", () => {
+        sev = s;
+        seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        render();
+      });
+      seg.appendChild(b);
+    });
+
+    function render() {
+      const rows = f.items.filter((i) => sev === "all" || i.severity === sev);
+      Z.table(Z.q("flag-table"), {
+        rows,
+        empty: "Nothing flagged at this severity.",
+        rowClass: (r) => (r.severity === "high" ? "row-bad" : r.severity === "medium" ? "row-warn" : ""),
+        columns: [
+          { key: "id", label: "ID", mono: true },
+          { key: "severity", label: "Severity", render: (r) => Z.badge(r.severity === "high" ? "BLOCKED" : r.severity === "medium" ? "UNVERIFIED" : "neutral", r.severity) },
+          { key: "area", label: "Area", mono: true },
+          { key: "item", label: "Item" },
+          { key: "detail", label: "Detail" },
+          { key: "next_step", label: "How to resolve" },
+          { label: "Link", render: (r) => Z.link(r.link, String(r.link).startsWith("http") ? "source" : "page") },
+        ],
+      });
+    }
+    render();
+  } catch (e) {
+    Z.fail(Z.q("flag-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

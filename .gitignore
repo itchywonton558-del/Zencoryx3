@@ -1,38 +1,55 @@
-# Python
+# --- secrets: never commit key material ---
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p8
+kalshi_private*
+kalshi_private_key*
+config/kalshi_demo_credentials.env
+config/kalshi_demo_credentials.env.example
+/tmp_keys/
+
+# --- python ---
 .venv/
+venv/
 __pycache__/
-.venv/
-*.pyc
-*.pyo
+*.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# Env / secrets — NEVER commit keys
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-kalshi_private_key*
-config/kalshi_demo_credentials.env
-!config/kalshi_demo_credentials.env.example
-
-# Node (site has no build step)
+# --- node (unused by the site, which is dependency-free) ---
 node_modules/
+npm-debug.log*
 dist/
 build/
+_site/
 
-# OS / editor
+# --- generated, large, or machine-local ---
+/artifacts/live/
+*.sqlite
+*.db
+*.log
 .DS_Store
 .vscode/
 .idea/
 
-# Runtime logs (snapshots under data/ ARE committed; logs are not)
-*.log
+# --- other sessions' runtime logs and optional raw capture files ---
 data/kalshi/*.log
 data/demo/*.log
 data/site/kalshi_error.txt
-# Injury PDFs are stored as JSON snapshots + manifest; raw PDFs optional
 data/injuries/pdfs/*.pdf
-_site/
+
+# --- other sessions' ignores (union) ---
+# Python
+*.pyc
+*.pyo
+# Env / secrets — NEVER commit keys
+!config/kalshi_demo_credentials.env.example
+# Node (site has no build step)
+# OS / editor
+# Runtime logs (snapshots under data/ ARE committed; logs are not)
+# Injury PDFs are stored as JSON snapshots + manifest; raw PDFs optional

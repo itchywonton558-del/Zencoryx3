@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slate &amp; results · Zencoryx3</title>
+<meta name="description" content="Official schedule, standings, team stats and injury freshness gates, plus the one-row-per-game verified result feed.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Data layer</p>
+    <h1>Slate, standings, stats, results</h1>
+    <p class="lede">
+      The schedule job refreshes the official schedule, standings, three team-stat pages and the
+      injury report for each rolling slate — then rebuilds only if every freshness and provenance gate
+      passes. Each dataset below shows its window, its gate result and the exact reason it was refused.
+    </p>
+  </section>
+
+  <div id="slate-banner"></div>
+
+  <h2>Dataset gates</h2>
+  <div id="gate-table"></div>
+
+  <h2>Per-game result feed</h2>
+  <p class="prose" id="feed-contract"></p>
+  <div id="result-table"></div>
+
+  <h2>Home-court advantage is pinned, not fitted</h2>
+  <div class="grid cols-3" id="hca"></div>
+  <p class="small muted" style="margin-top:8px">
+    HCA is taken from the measured home/away win split in the official standings and handed to the
+    models as a fixed input. Fitting it freely lets it absorb model error and makes every projection
+    look better than it is.
+  </p>
+
+  <h2>Rebuild rule</h2>
+  <div class="prose">
+    <ul>
+      <li>The scheduled job <code>.github/workflows/refresh.yml</code> fetches every dataset, records
+        URL + retrieval time + SHA-256, then runs the gates.</li>
+      <li>If any gate fails, <strong>nothing is overwritten</strong>: the previous payload stays, the
+        failure is written to <code>artifacts/</code>, and it appears on
+        <a href="flagged.html">Flagged for review</a>. A stale-but-verified table beats a fresh guess.</li>
+      <li>Only after all gates pass does the job rebuild <code>docs/data/</code> and commit. The build
+        hash in <code>status.json</code> changes on every successful rebuild.</li>
+    </ul>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const slate = await Z.data("slate.json");
+    const pub = slate.publishability;
+
+    Z.banner(Z.q("slate-banner"), {
+      tone: pub.publishable ? "ok" : "blocked",
+      title: pub.publishable ? "All datasets passed their gates" : "Build is blocked: " + pub.failed + " gate(s) failed",
+      text: "A failed gate does not block the site from publishing — it blocks the claim that a number is real. Blank cells stay blank.",
+      items: (pub.blocking || []).map((b) => b.gate + " — " + (b.reasons[0] || "")),
+    });
+
+    Z.table(Z.q("gate-table"), {
+      rows: slate.gates,
+      rowClass: (r) => (r.publishable ? "row-ok" : "row-bad"),
+      columns: [
+        { key: "dataset", label: "Dataset", mono: true },
+        { key: "purpose", label: "Purpose" },
+        { key: "window_hours", label: "Window", num: true, render: (r) => r.window_hours + " h" },
+        { label: "Freshness", render: (r) => Z.passBadge(r.freshness_gate.passed) },
+        { label: "Provenance", render: (r) => Z.passBadge(r.provenance_gate.passed) },
+        { key: "reason", label: "Why it failed" },
+        { label: "Candidate source", render: (r) => (r.source_url ? Z.link(r.source_url, new URL(r.source_url).host) : "—") },
+      ],
+      empty: "No datasets configured.",
+    });
+
+    Z.q("feed-contract").textContent =
+      slate.result_feed.row_contract + " Currently " + slate.result_feed.rows_verified + " verified rows: " +
+      slate.result_feed.reason + ".";
+
+    Z.table(Z.q("result-table"), {
+      rows: slate.result_feed.rows,
+      empty: "No verified results yet — the feed writes a row only after the final score is verified.",
+      columns: slate.result_feed.columns.map((c) => ({
+        key: c, label: c.replace(/_/g, " "),
+        num: ["away_final", "home_final", "q1", "q2", "q3", "q4", "ot"].includes(c),
+      })),
+    });
+
+    const hca = slate.hca;
+    Z.stats(Z.q("hca"), [
+      { label: "Home win rate", value: hca.home_win_rate == null ? "—" : Z.fmt.pct(hca.home_win_rate),
+        sub: hca.home_win_rate == null ? (hca.reason || "unavailable") : "measured from standings", tone: "warn" },
+      { label: "Away win rate", value: hca.away_win_rate == null ? "—" : Z.fmt.pct(hca.away_win_rate), sub: "same source" },
+      { label: "Logit offset", value: hca.logit_offset == null ? "—" : Z.fmt.signed(hca.logit_offset, 3),
+        sub: hca.pinned ? "pinned input to the models" : "not pinned" },
+    ]);
+  } catch (e) {
+    Z.fail(Z.q("slate-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

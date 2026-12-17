@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source registry · Zencoryx3</title>
+<meta name="description" content="Every candidate official source with its validation state, retrieval timestamp and payload hash.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Provenance</p>
+    <h1>Source registry</h1>
+    <p class="lede">
+      A number is only as good as the URL behind it. These are the candidate official sources this
+      project will read, and whether each one has actually been fetched, hashed and confirmed.
+    </p>
+  </section>
+
+  <div id="src-banner"></div>
+  <div class="grid cols-4" id="src-stats" style="margin-bottom:16px"></div>
+
+  <h2>Reachability evidence</h2>
+  <p class="prose" id="probe-text"></p>
+  <div id="probe-table"></div>
+
+  <h2>Registry</h2>
+  <div id="registry-table"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const s = await Z.data("sources.json");
+    const probe = s.probe || {};
+
+    Z.banner(Z.q("src-banner"), {
+      tone: s.validated ? "ok" : "blocked",
+      title: s.validated + " of " + s.count + " sources validated",
+      text: s.note,
+    });
+
+    Z.stats(Z.q("src-stats"), [
+      { label: "Registered", value: s.count },
+      { label: "Validated", value: s.validated, tone: s.validated ? "ok" : "bad" },
+      { label: "Datasets covered", value: (s.datasets || []).length },
+      { label: "Probe reachable", value: (probe.reachable || 0) + " / " + (probe.probed || 0), tone: (probe.reachable ? "warn" : "bad") },
+    ]);
+
+    Z.q("probe-text").textContent = (probe.note || "") + " Checked at " + (probe.checked_at || "never") + ".";
+
+    Z.table(Z.q("probe-table"), {
+      rows: probe.results || [],
+      empty: "No probe has been run in this checkout.",
+      rowClass: (r) => (r.reachable ? "row-ok" : "row-bad"),
+      columns: [
+        { key: "url", label: "URL", render: (r) => Z.link(r.url, r.url) },
+        { key: "reachable", label: "Reachable", render: (r) => Z.passBadge(r.reachable) },
+        { key: "http_status", label: "HTTP", num: true, render: (r) => (r.http_status == null ? "—" : String(r.http_status)) },
+        { key: "error", label: "Error" },
+        { key: "elapsed_ms", label: "ms", num: true },
+      ],
+    });
+
+    Z.table(Z.q("registry-table"), {
+      rows: s.sources,
+      rowClass: (r) => (r.url_validated ? "row-ok" : "row-warn"),
+      columns: [
+        { key: "id", label: "ID", mono: true },
+        { key: "publisher", label: "Publisher" },
+        { key: "dataset", label: "Dataset", mono: true },
+        { key: "what_it_provides", label: "Provides" },
+        { key: "url", label: "URL", render: (r) => Z.link(r.url, Z.fmt.short(r.url.replace("https://", ""), 44)) },
+        { key: "url_validated", label: "Validated", render: (r) => Z.passBadge(r.url_validated) },
+        { key: "verification_note", label: "Verification note" },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("src-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

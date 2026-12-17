@@ -1,2 +1,7 @@
-cryptography>=42.0
-requests>=2.31
+# Core engine (pipeline/) is pure standard library (python >= 3.11), so the site build and the
+# statistics tests run with no installs at all.
+#
+# Optional extras, only needed for live Kalshi calls and local test runs:
+cryptography>=42.0   # Ed25519 request signing (pipeline/kalshi/signing.py)
+pytest>=8.0          # pipeline test suite (tests/)
+requests>=2.31       # used only by the other sessions' fetch helpers (src/, python/)

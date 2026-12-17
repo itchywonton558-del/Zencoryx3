@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper portfolio · Zencoryx3</title>
+<meta name="description" content="Paper account performance: equity, ROI, luck z-score, fees sensitivity, and performance cut by strategy, category, market type and league.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Portfolio · Kalshi demo semantics</p>
+    <h1>Paper portfolio</h1>
+    <p class="lede">
+      A simulated account with simulated fills against the quoted book, settled only on resolution.
+      It exists to prove the plumbing end to end and to expose the arithmetic of fees and luck — not to
+      claim a track record. No demo order has been sent: the demo API host is unreachable from the
+      build environment.
+    </p>
+  </section>
+
+  <div id="paper-banner"></div>
+  <div class="grid cols-4" id="paper-stats" style="margin-bottom:16px"></div>
+
+  <h2>Where the money went</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Fee sensitivity</h3>
+      <p class="card-sub">The fee coefficient is unverified. If a "profit" only exists under one fee assumption, it is not a profit.</p>
+      <div id="fee-table"></div>
+    </div>
+    <div class="card">
+      <h3>Luck</h3>
+      <p class="card-sub">Wins versus model expectation. A large positive z means the result leaned on noise.</p>
+      <dl class="kv" id="luck-kv"></dl>
+    </div>
+  </div>
+
+  <h2>By strategy</h2>
+  <div id="by-strategy"></div>
+
+  <h2>By category</h2>
+  <div id="by-category"></div>
+
+  <h2>By market type</h2>
+  <div id="by-market"></div>
+
+  <h2>Trades</h2>
+  <p class="prose">
+    Each trade carries its strategy id, category, the sealed pick hash from the ledger, and whether the
+    fill was size-limited. Partial fills are the honest failure mode of a paper backtest: the price was
+    real, but not for your size.
+  </p>
+  <div id="trades"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const paper = await Z.data("paper.json");
+    const r = paper.report;
+
+    Z.banner(Z.q("paper-banner"), {
+      tone: "sim",
+      title: "SIMULATED — " + r.trades + " paper trades, " + r.partial_fills + " size-limited fill(s)",
+      text: paper.note,
+    });
+
+    Z.stats(Z.q("paper-stats"), [
+      { label: "Equity", value: Z.fmt.usd(r.equity), sub: "start " + Z.fmt.usd(r.starting_cash), tone: r.equity >= r.starting_cash ? "ok" : "bad" },
+      { label: "ROI", value: Z.fmt.pct(r.roi), sub: "returned " + Z.fmt.usd(r.returned) + " / staked " + Z.fmt.usd(r.staked), tone: (r.roi || 0) >= 0 ? "ok" : "bad" },
+      { label: "Realised P&L", value: Z.fmt.usd(r.realized_pnl), sub: "net of " + Z.fmt.usd(r.total_fees) + " fees" },
+      { label: "Graded", value: r.graded_trades, sub: r.wins + " wins · " + r.open_trades + " open" },
+    ]);
+
+    Z.table(Z.q("fee-table"), {
+      rows: r.fee_breakdown,
+      columns: [
+        { key: "coefficient", label: "Fee coeff.", num: true },
+        { key: "fees", label: "Fees", num: true, render: (x) => Z.fmt.usd(x.fees) },
+        { key: "net", label: "Net", num: true, render: (x) => Z.fmt.usd(x.net) },
+      ],
+    });
+
+    const lk = Z.q("luck-kv");
+    [["Wins", lk && r.luck.wins], ["Expected wins", Z.fmt.num(r.luck.expected, 1)],
+     ["z", Z.fmt.signed(r.luck.z, 2)], ["p-value", Z.fmt.num(r.luck.p_value, 3)],
+     ["graded n", r.luck.n]].forEach(([k, v]) => {
+      lk.appendChild(Z.el("dt", { text: k }));
+      lk.appendChild(Z.el("dd", { text: String(v) }));
+    });
+
+    const table = (host, rows, label) => Z.table(host, {
+      rows,
+      empty: "No trades in this cut.",
+      columns: [
+        { key: label, label: label },
+        { key: "trades", label: "Trades", num: true },
+        { key: "graded", label: "Graded", num: true },
+        { key: "wins", label: "Wins", num: true },
+        { key: "win_rate", label: "Win rate", num: true, render: (x) => Z.fmt.pct(x.win_rate) },
+        { key: "staked", label: "Staked", num: true, render: (x) => Z.fmt.usd(x.staked) },
+        { key: "returned", label: "Returned", num: true, render: (x) => Z.fmt.usd(x.returned) },
+        { key: "pnl", label: "P&L", num: true, render: (x) => Z.fmt.usd(x.pnl) },
+        { key: "roi", label: "ROI", num: true, render: (x) => Z.fmt.pct(x.roi) },
+      ],
+    });
+    table(Z.q("by-strategy"), r.by_strategy, "strategy_id");
+    table(Z.q("by-category"), r.by_category, "category");
+    table(Z.q("by-market"), r.by_market_type, "market_type");
+
+    Z.table(Z.q("trades"), {
+      rows: paper.trades.slice().reverse().slice(0, 60),
+      empty: "No trades yet.",
+      rowClass: (t) => (t.state === "won" ? "row-ok" : t.state === "lost" ? "row-bad" : ""),
+      columns: [
+        { key: "ts", label: "Time", mono: true },
+        { key: "league", label: "Lg" },
+        { key: "market_type", label: "Type" },
+        { key: "side", label: "Side" },
+        { key: "price", label: "Price", num: true, render: (t) => Z.fmt.cents(t.price) },
+        { key: "contracts", label: "Contracts", num: true },
+        { key: "fee", label: "Fee", num: true, render: (t) => Z.fmt.usd(t.fee) },
+        { key: "model_prob", label: "Model p", num: true, render: (t) => Z.fmt.pct(t.model_prob, 1) },
+        { key: "state", label: "State", render: (t) => Z.badge(t.state === "won" ? "VERIFIED" : t.state === "lost" ? "BLOCKED" : "SIMULATED", t.state) },
+        { key: "pnl", label: "P&L", num: true, render: (t) => Z.fmt.usd(t.pnl) },
+        { key: "strategy_id", label: "Strategy", mono: true },
+        { key: "seal_hash", label: "Seal", mono: true, render: (t) => Z.fmt.short(t.seal_hash, 10) },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("paper-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

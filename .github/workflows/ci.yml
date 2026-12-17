@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests + site checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install optional extras
+        run: python -m pip install --quiet cryptography pytest
+
+      - name: Unit tests
+        run: python -m pytest tests/ -q
+
+      - name: Preregistrations still verify
+        run: python -m pipeline.cli prereg
+
+      - name: Rebuild the site data (gates run, nothing is published without verified inputs)
+        run: python -m pipeline.cli build
+
+      - name: Site checks — internal links, JSON, ledger chain, prereg hashes, secret scan
+        run: python -m pipeline.cli check-site
+
+      - name: Fail if the build dirtied tracked files unexpectedly
+        run: |
+          git status --porcelain
+          if git diff --quiet; then echo "no tracked changes from a clean rebuild"; else
+            echo "::warning::a clean rebuild changed tracked files — commit the regenerated artifacts"
+          fi

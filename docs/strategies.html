@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy leaderboard · Zencoryx3</title>
+<meta name="description" content="Gated strategy leaderboard, per-gate results, and frozen pre-registrations with hashes.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research</p>
+    <h1>Strategy leaderboard</h1>
+    <p class="lede">
+      Strategies compete on gated quality, not raw ROI. A 12% ROI that fails three gates ranks below a
+      3% ROI that passes everything, because only the second is evidence of skill. Every row here is
+      simulated, and gate G0 exists to make that impossible to forget.
+    </p>
+  </section>
+
+  <div id="strat-banner"></div>
+  <div class="grid cols-4" id="strat-stats" style="margin-bottom:16px"></div>
+
+  <h2>Leaderboard</h2>
+  <div id="board"></div>
+
+  <h2>Gate detail</h2>
+  <p class="prose">
+    Nine gates, each with the reason it failed spelled out. G0 is the evidence-class gate: nothing
+    simulated may ever be published as a record.
+  </p>
+  <div id="gate-detail"></div>
+
+  <h2>Frozen pre-registrations</h2>
+  <p class="prose">
+    A strategy may not place its first bet until its definition is frozen on disk and hashed:
+    signal, thresholds, universe, settlement rule and pricing method. Re-registering with different
+    thresholds does not edit the old file — it creates a new strategy id that has to earn its own record.
+  </p>
+  <div id="prereg"></div>
+
+  <h2>Definitions</h2>
+  <div id="definitions"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const s = await Z.data("strategies.json");
+    const board = s.leaderboard;
+
+    Z.banner(Z.q("strat-banner"), {
+      tone: "sim",
+      title: board.length + " strategies graded on simulated outcomes — 0 publishable",
+      text: s.note + " Ranking rule: " + s.ranking_rule,
+    });
+
+    Z.stats(Z.q("strat-stats"), [
+      { label: "Strategies", value: board.length, tone: "sim" },
+      { label: "Pre-registrations", value: s.prereg_count, sub: s.prereg_verified + " hashes verify" },
+      { label: "Min bets to publish", value: s.thresholds.min_bets },
+      { label: "Luck band", value: "±" + s.thresholds.luck_band_z + " σ", sub: "outside = refused" },
+    ]);
+
+    Z.table(Z.q("board"), {
+      rows: board,
+      rowClass: (r) => (r.publishable ? "row-ok" : r.passed >= r.total - 1 ? "row-warn" : "row-bad"),
+      columns: [
+        { key: "rank", label: "#", num: true },
+        { key: "strategy_id", label: "Strategy", mono: true },
+        { key: "hypothesis", label: "Hypothesis" },
+        { key: "passed", label: "Gates", num: true, render: (r) => r.passed + "/" + r.total },
+        { key: "publishable", label: "Publishable", render: (r) => Z.passBadge(r.publishable) },
+        { key: "hit_rate", label: "Hit rate", num: true, render: (r) => Z.fmt.pct(r.hit_rate) },
+        { key: "wilson_lower", label: "Wilson LB", num: true, render: (r) => Z.fmt.num(r.wilson_lower, 3) },
+        { key: "edge_estimate", label: "Edge vs price", num: true, render: (r) => Z.fmt.pctPts(r.edge_estimate) },
+        { key: "luck_z", label: "Luck z", num: true, render: (r) => Z.fmt.signed(r.luck_z, 2) },
+        { key: "planted_edge", label: "Planted edge", num: true, render: (r) => Z.fmt.pctPts(r.planted_edge) },
+        { key: "tier", label: "Tier", render: (r) => Z.badge(r.tier === "A_gated" ? "VERIFIED" : r.tier === "B_near" ? "UNVERIFIED" : "BLOCKED", r.tier) },
+      ],
+    });
+
+    const rows = [];
+    board.forEach((r) => r.gates.forEach((g) => rows.push({
+      strategy: r.strategy_id, gate: g.name, passed: g.passed,
+      reason: (g.reasons || []).join(" · "),
+    })));
+    Z.table(Z.q("gate-detail"), {
+      rows,
+      columns: [
+        { key: "strategy", label: "Strategy", mono: true },
+        { key: "gate", label: "Gate", mono: true },
+        { key: "passed", label: "Result", render: (r) => Z.passBadge(r.passed) },
+        { key: "reason", label: "Reason", render: (r) => r.reason || "—" },
+      ],
+    });
+
+    Z.table(Z.q("prereg"), {
+      rows: s.preregistrations,
+      empty: "No pre-registrations frozen.",
+      rowClass: (r) => (r.verify && r.verify.ok ? "row-ok" : "row-bad"),
+      columns: [
+        { key: "strategy_id", label: "Strategy", mono: true },
+        { key: "frozen_at", label: "Frozen at", mono: true },
+        { key: "sha256", label: "SHA-256", mono: true },
+        { label: "Verifies", render: (r) => Z.passBadge(Boolean(r.verify && r.verify.ok)) },
+        { key: "settlement_rule", label: "Settlement rule" },
+        { key: "universe", label: "Universe", render: (r) => (r.universe || []).join(", ") },
+      ],
+    });
+
+    Z.table(Z.q("definitions"), {
+      rows: s.definitions,
+      columns: [
+        { key: "strategy_id", label: "Strategy", mono: true },
+        { label: "Signal", render: (r) => r.signal.summary },
+        { label: "Features", render: (r) => (r.signal.features || []).join(", "), mono: true },
+        { label: "Model", render: (r) => r.signal.model },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("strat-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>
