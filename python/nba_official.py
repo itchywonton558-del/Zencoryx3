@@ -210,6 +210,7 @@ if __name__ == "__main__":
     except Exception as e:  # noqa: BLE001 - fail closed: keep previous data, record the flag
         os.makedirs(RESULTS_DIR, exist_ok=True)
         append_jsonl(FLAGS_PATH, {"at": now_iso(), "game_id": "*", "reason": f"run failed: {e}"})
+        write_site_json(load_csv(), now_iso())  # site shows the previous rows + the failure note
         s = {"error": str(e)}
     print(json.dumps(s))
     sys.exit(0)
