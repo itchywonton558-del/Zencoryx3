@@ -12,10 +12,10 @@ with that page.
 | **GitHub** | Used | Repository, branch, pull request, merge, Pages deploy. All code and evidence live here. |
 | **Linear** | Used | Team `X24`; issues X24-37 (key rotation, P1), X24-38 (source URL validation), X24-39 (Kalshi signing acceptance), X24-40 (DraftKings price feed decision), X24-41 (fee coefficient) — all in Backlog. |
 | **Notion** | Used | Review hub page created under *Zencoryx — Kalshi Demo*; it links back to this repo rather than duplicating content, so it cannot drift. |
-| **Vercel** | Not used | The site is GitHub Pages; a Vercel project was never created and no Vercel deploy is claimed. |
-| **Supabase** | Not used | No database was created. State lives in JSON + a hash-chained JSONL ledger inside the repo, which is auditable and needs no credentials. A Supabase table would break the "everything is in git" audit trail. |
+| **Vercel** | **Present, not verified** | `relay/` (Vercel Functions project, `zencoryx3-demo-relay`) and `relay/vercel.json` are in the repo from session `arena-561458a0`. No deployment is claimed from this session: the Vercel GitHub check on PR #84 failed with `build-rate-limit` (a Vercel account free-plan limit, `vercel.com/vercx?upgradeToPro=build-rate-limit`), and `https://zencoryx3-demo-relay.vercel.app/api/health` could not be fetched from the sandbox. **Manual review:** confirm the relay deployment and its env vars. |
+| **Supabase** | **Present, not verified** | `supabase/functions/zencoryx3-demo/` (Edge Function + `noble_ed25519.ts` signer) is in the repo from another session; no database, no deployment, and no credential is claimed. State for this session still lives in JSON + a hash-chained JSONL ledger inside the repo, which is auditable and needs no credentials. |
 | **Google Docs / Sheets / Slides** | Not used | Every published table is generated from `docs/data/*.json` by `pipeline/build/build_site.py`. A spreadsheet copy would be a second, unaudited source of truth. |
-| **Kalshi demo API** | **Unreachable** | Signed requests are implemented and the signature verifies locally against the derived public key, but every demo host connection is reset by the sandbox egress proxy. **No demo order was placed.** |
+| **Kalshi demo API** | **Unreachable** | Signed requests are implemented and the signature verifies locally against the derived public key, but every demo host connection is reset by the sandbox egress proxy. **No demo order was placed.** The only orders this session produced were against the local signed emulator. |
 
 Nothing above is marked "verified" without an executed check; where a check could not run, the row
 says so.
