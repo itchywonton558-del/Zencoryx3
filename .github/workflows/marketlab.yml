@@ -1,0 +1,52 @@
+name: marketlab (recorded-market strategy replay)
+
+# Public, read-only Kalshi demo GETs (candlesticks + market results) run on the
+# GitHub runner, where egress works; the Arena sandbox has none. NO credentials
+# are passed, NO orders are placed — this job only reads public history, replays
+# the frozen specs, and commits the report. Commits use [skip ci] so a data push
+# does not loop. Every fetch failure is recorded in backfill_status.json rather
+# than guessed around (fail-closed publishing: a bad fetch changes nothing).
+on:
+  schedule:
+    - cron: "40 */2 * * *"   # every 2 h (GitHub may delay scheduled runs)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marketlab-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --quiet -r requirements.txt
+
+      - name: Frozen specs still verify (tamper check)
+        run: python -m marketlab.cli verify-specs
+
+      - name: Testbed tests (offline, synthetic fixtures)
+        run: python -m pytest tests/test_marketlab.py -q
+
+      - name: Backfill public history + replay + report (read-only GETs)
+        run: python -m marketlab.cli run --fetch
+
+      - name: Commit refreshed report (no loops, no credentials)
+        run: |
+          git config user.name "zencoryx-marketlab"
+          git config user.email "zencoryx-marketlab@users.noreply.github.com"
+          git add data/marketlab docs/data/market_lab.json
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "data: marketlab replay $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

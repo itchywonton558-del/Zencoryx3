@@ -1,0 +1,36 @@
+{
+ "id": "momentum_v1",
+ "title": "Follow a >=5c move in one direction",
+ "frozen_at": "2026-12-17T03:55:01Z",
+ "hypothesis": "Short-horizon continuation: a >=5c move between consecutive recorded quotes keeps going often enough that buying the moving side at the recorded ask settles positive after fees.",
+ "signal": {
+  "rule": "momentum",
+  "text": "abs(reference_price[i] - reference_price[i-1]) >= move_cents within max_gap_min; delta>0 -> buy YES at yes_ask[i]; delta<0 -> buy NO at no_ask[i]."
+ },
+ "thresholds": {
+  "move_cents": 5.0,
+  "max_gap_min": 120.0
+ },
+ "universe": {
+  "topics": null,
+  "note": "all recorded demo-market topics except combo (KXMVE) events; one position per market"
+ },
+ "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
+ "entry_model": {
+  "side": "taker",
+  "contracts": 1,
+  "price": "recorded ask of the chosen side at the signal point",
+  "liquidity": "recorded ask size must be >= 1 when present; size 0 = no fill; missing size fills as liquidity_unverified",
+  "fee": "taker fee = ceil_up_to_centicent(0.07 * C * P * (1-P)), source https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+  "look_ahead": "signal at point i uses only points <= i"
+ },
+ "gates": {
+  "min_graded_trades": 30,
+  "min_bootstrap_n": 10,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261217,
+  "max_topic_share": 0.8,
+  "promotion": "G1-G5 all pass; 'robust' additionally requires the Bonferroni (alpha=0.05/k) one-sided bootstrap lower bound > 0"
+ },
+ "created_before_first_replay": true
+}
