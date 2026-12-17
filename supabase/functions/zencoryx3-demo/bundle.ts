@@ -1249,7 +1249,11 @@ async function fetchDkMoneyline(
     let text = weekCacheGet(path);
     let readerUrl = `cached:${path}`;
     if (!text) {
-      readerUrl = `https://r.jina.ai/${pageUrl}&cb=${Date.now()}`;
+      // Query-less targets need '?' before the cache-buster: appending '&cb='
+      // would become part of the PATH and DK would serve a 404 page (observed
+      // live 2026-12-17T16:40Z: both fallbacks fetched ok, parsed:false).
+      const sep = pageUrl.includes('?') ? '&' : '?';
+      readerUrl = `https://r.jina.ai/${pageUrl}${sep}cb=${Date.now()}`;
       try {
         const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
         if (!r.ok) { attemptsMade.push({ fallback: path, http: r.status }); continue; }
