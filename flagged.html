@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flagged for Review — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><b>Zencoryx3</b><nav>
+<a href="index.html">Home</a><a href="dashboard.html">Kalshi Dashboard</a><a href="picks.html">Picks</a>
+<a href="strategies.html">Strategies</a><a href="ledger.html">Ledger</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
+<a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header><main>
+<h1>Flagged for Review</h1>
+<div class="card"><p>Unverified items and irregularities. These do <b>not</b> block the site going live.
+Nothing below was inferred or filled in.</p>
+<table><thead><tr><th>#</th><th>Item</th><th>Why flagged</th><th>Source / link</th></tr></thead><tbody>
+<tr><td>F-01</td><td>Zero picks published</td><td>No official data source was reachable from the build sandbox (L-01). Publishing invented picks would violate the no-hallucination rule.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/LIMITATIONS.md">LIMITATIONS.md</a></td></tr>
+<tr><td>F-02</td><td>Kalshi private key pasted in chat</td><td>Compromised by exposure. Not in repo. Must be rotated before first use.</td><td>Kalshi dashboard (owner action)</td></tr>
+<tr><td>F-03</td><td>Kalshi demo API unreachable from sandbox</td><td>curl exit 35; egress allowlist. Client verified against local mock instead.</td><td><a href="https://demo-api.kalshi.co/trade-api/v2/exchange/status">demo-api.kalshi.co</a></td></tr>
+<tr><td>F-04</td><td>data/arena_coords.csv empty</td><td>Travel-distance feature needs a sourced arena-coordinate table; rows left blank rather than guessed.</td><td>To be populated from official arena sources</td></tr>
+<tr><td>F-05</td><td>No DraftKings price feed</td><td>Q1 open. Engine flags any price without source+timestamp as unverified.</td><td><a href="questions.html">Questions page</a></td></tr>
+<tr><td>F-06</td><td>No settled trades; no strategy has passed gates</td><td>Expected: gates fail closed with zero history. Demo trading starts only after gates pass.</td><td><a href="strategies.html">Strategies page</a></td></tr>
+</tbody></table></div></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>
