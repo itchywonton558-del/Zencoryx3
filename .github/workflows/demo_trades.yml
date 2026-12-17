@@ -115,35 +115,48 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           REF="${GITHUB_REF_NAME}"
           note() { echo "::notice title=demo-commit::$1"; echo "demo-commit: $1"; }
-          commit_push() {
-            git add data/demo/ reports/demo/ || true
-            local staged
-            staged="$(git diff --cached --name-only | tr '\n' ' ')"
-            if git diff --cached --quiet; then note "outcome=no-changes staged=[${staged}] mode=${DEMO_MODE:-?} had_key=${DEMO_HAD_KEY:-?}"; return 0; fi
-            git commit -m "demo trades: $(date -u +%Y-%m-%dT%H:%MZ) pass [skip ci]"
-            if git pull --rebase origin "$REF" && git push origin "HEAD:$REF"; then
-              note "outcome=pushed files=[${staged}]"
-              return 0
-            fi
-            note "outcome=push-failed files=[${staged}] pull_state=$(git status --porcelain | head -3 | tr '\n' ';')"
-            return 1
-          }
-          if commit_push; then exit 0; fi
-          # Another run advanced the branch while this one worked: resync to the
-          # tip and regenerate outputs there (generated artifacts are idempotent).
-          for attempt in 1 2; do
-            note "retry=$attempt resync+regenerate mode=${DEMO_MODE:-unset} had_key=${DEMO_HAD_KEY:-unset}"
-            git rebase --abort 2>/dev/null || true
-            git fetch origin "$REF" || exit 1
-            git reset --hard "origin/$REF" || exit 1
-            if [ "${DEMO_HAD_KEY:-0}" = "1" ] && [ "${DEMO_MODE:-settle}" = "cycle" ]; then
-              export KALSHI_ENABLE_DEMO_ORDERS=1
-              # shellcheck disable=SC2086
-              python scripts/demo_trade_run.py --mode cycle --base "${DEMO_BASE}" $DEMO_EXTRA || note "regen-cycle-failed rc=$?"
+          short() { echo "$1" | tr '\n' ';' | head -c 300; }
+
+          git add data/demo/ reports/demo/ || true
+          if git diff --cached --quiet; then
+            note "outcome=no-changes mode=${DEMO_MODE:-?} had_key=${DEMO_HAD_KEY:-?}"
+            exit 0
+          fi
+          git commit -m "demo trades: $(date -u +%Y-%m-%dT%H:%MZ) pass [skip ci]"
+          LOCAL="$(git rev-parse HEAD)"
+          note "outcome=committed sha=${LOCAL:0:7} files=[$(git show --name-only --format= "$LOCAL" | tr '\n' ' ')]"
+
+          # Push with retries; pull conflicts preserve this run's outputs by
+          # cherry-picking LOCAL onto the fresh tip (local outputs win).
+          PUSHED=0
+          for i in 1 2 3 4 5; do
+            if PULL_ERR="$(git pull --rebase origin "$REF" 2>&1)"; then
+              if PUSH_ERR="$(git push origin "HEAD:$REF" 2>&1)"; then
+                note "outcome=pushed try=$i"
+                PUSHED=1
+                break
+              fi
+              note "push-rejected try=$i: $(short "$PUSH_ERR")"
+              sleep 5
             else
-              python scripts/demo_trade_run.py --mode settle --base "${DEMO_BASE}" || note "regen-settle-failed rc=$?"
+              note "pull-rebase-conflict try=$i: $(short "$PULL_ERR") — cherry-picking local outputs"
+              git rebase --abort 2>/dev/null || true
+              git fetch origin "$REF" || { note "outcome=fail fetch"; exit 1; }
+              git reset --hard "origin/$REF" || { note "outcome=fail reset"; exit 1; }
+              if CP_ERR="$(git cherry-pick -X theirs "$LOCAL" 2>&1)"; then
+                if PUSH_ERR="$(git push origin "HEAD:$REF" 2>&1)"; then
+                  note "outcome=pushed-via-cherry-pick try=$i"
+                  PUSHED=1
+                  break
+                fi
+                note "push-rejected-after-cherry-pick try=$i: $(short "$PUSH_ERR")"
+                sleep 5
+              else
+                git cherry-pick --abort 2>/dev/null || true
+                note "outcome=fail cherry-pick: $(short "$CP_ERR")"
+                exit 1
+              fi
             fi
-            if commit_push; then exit 0; fi
           done
-          note "outcome=failed-after-retries"
-          exit 1
+          if [ "$PUSHED" != "1" ]; then note "outcome=fail push-retries-exhausted"; exit 1; fi
+          note "final-head=$(git rev-parse --short HEAD)"
