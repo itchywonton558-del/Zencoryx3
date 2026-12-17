@@ -1605,7 +1605,7 @@ Claim scope is limited to the files listed above. No credential values will be u
 
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| 32 | Independent audit of strategy evidence, automated trading safety, and current verification; publish scoped findings | in progress | arena-e2e727ca | `reports/audit-2026-12-17-session-e2e727ca.md`, this section only |
+| 32 | Independent audit of strategy evidence, automated trading safety, and current verification; publish scoped findings | done | arena-e2e727ca | `reports/audit-2026-12-17-session-e2e727ca.md`, this section only |
 
 Scope is additive and does not edit files claimed by other sessions. This session uses GitHub/local repository evidence only; no external API calls, connector writes, or demo orders.
 
@@ -1617,3 +1617,4 @@ Scope is additive and does not edit files claimed by other sessions. This sessio
 - GitHub run evidence at inspection time: CI run 50090173898 and main refresh/marketlab/Kalshi capture runs 50090138071/50090132172/50090126596 were `in_progress`; no conclusion is claimed for those runs here.
 - No external exchange/sports endpoint or connected app was called. No API credentials were read or used. No demo orders were placed.
 - Requests for integration owner (not edited here): (1) publish E2E-01, E2E-03..E2E-05 on `flagged.html`; (2) enforce promotion gate at the demo order boundary; (3) strengthen paper-live content hashing, source freshness, and settlement provenance; (4) record PR #79 as remediation for E2E-02 while retaining key-rotation status. Report contains exact file/line links.
+- **PR #85 integration:** https://github.com/itchywonton558-del/Zencoryx3/pull/85 — merged 2026-12-17T15:46:20Z, merge commit `574935218f130c412cdef079ecd98064d1c64387`. GitHub CI runs 50092035660 and 50092051210 passed. Vercel reported an external `build-rate-limit` failure; it is not the repo's publishing target. Post-merge GitHub Pages deploy run 50092604212 completed successfully; the Pages API subsequently reported `status=built` at `https://itchywonton558-del.github.io/Zencoryx3/` (checked 2026-12-17 ~15:47Z). An additional concurrent main build 50092782474 also completed successfully. The report/coordination-only change did not edit strategies, published picks, market data, or trading code.
