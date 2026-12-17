@@ -1480,8 +1480,23 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - Added regression coverage that creates a temporary Ed25519 key only in memory, asserts valid key material is detected, and confirms malformed PEM-shaped text is ignored. No credential was read from the environment, written to disk, or used to contact an API.
 - Verification: `node scripts/check-site.mjs` PASS (22 pages, all local links/assets and JSON fixtures, tracked-file scan); `.venv/bin/python -m pytest tests/ python/tests -q` — **447 passed after the upstream merge**; `python -m pipeline.cli check-site` PASS (25 pages, 0 secret-scan hits, ledger and 7 preregistrations verified); `git diff --check` clean.
 - Source: repository code inspection only; no external factual claims were added. Irregularity: the scanner detects parseable private-key PEM blocks, not every possible secret format; this scope is explicit in code and the existing broader secret-scan checks remain intact.
-- Integration note: PR #81 initially could not merge because `main` advanced. Merged the latest `origin/main` into this branch; `COORDINATION.md` conflicted with session `arena-259925ea`'s newly completed credential audit and later with session `arena-ec1f7a32`'s active tasks. Resolved both as unions, preserving both sessions' records and upstream files; no parallel work was discarded.
+- Integration note: PR #81 initially could not merge because `main` advanced. Merged the latest `origin/main` into this branch; `COORDINATION.md` conflicted with session `arena-259925ea`'s newly completed credential audit and later with session `arena-ec1f7a32`'s active tasks and session `arena-f9fdb0c7`'s slate addendum. Resolved both as unions, preserving both sessions' records and upstream files; no parallel work was discarded.
 
+## Session arena-f9fdb0c7 (branch arena/f9fdb0c7-zencoryx3, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| T20 | Integration takeover: re-verify combined site+code, fix top gaps (Demo-trades/bootstraps, Kalshi V2 DEMO_ example schemas, 2026-12-17 fresh verified slate from official sources, PR->main merge, Pages confirm) | in progress | arena-f9fdb0c7 | `COORDINATION.md` (addendum), `verified_inputs/`, `scripts/build_verified_slate.py` (only if schema fix needed), `docs/data/verified_slate.json`, `docs/verified-slate.html`, EXECUTIVE_SUMMARY.md addendum, flagged/limitations addenda if new gaps found |
+
+- Platform note: staying on assigned branch only. GitHub-only for this session (no connector writes). Kalshi key pasted in chat never written to repo; rotation required (L-02/F-21). No demo order placed without gates + rotated key in GitHub Secrets.
+- Pre-claim checks 2026-12-17: origin/main 74a28f4; Pages built; schedules now firing (Data refresh schedule success 50065642848); secrets API 403 (cannot verify/set KALSHI_*); sandbox egress blocks kalshi/nba direct curl - GitHub runners + page fetcher are verified channels.
+
+### T20 completion record — arena-f9fdb0c7 (2026-12-17)
+- Dispatched on main (all success): data_refresh 50090120730, kalshi_sports 50090126596, marketlab 50090132172, refresh probe 50090138071. Merged origin/main (cc80c62, d72e40e, 11d66c6) into this branch; no conflicts.
+- Fresh data verified in-repo: kalshi_sports 2026-12-17T15:35:20Z (20 markets, 50 resolutions, 14 jumps, 0 errors); market_lab totals 825 trades/218 graded/net -1422.92c/0 promoted; paper_summary jump_reversion_v2 10 settled/1 win/-242.57c.
+- New: verified_inputs/dec17_slate_addendum_2026_12_17.json + scripts/build_verified_addendum_dec17.py + docs/data/verified_addendum_2026_12_17.json + section on docs/verified-slate.html + tests/test_verified_addendum_dec17.py. NBA pinned HCA 203/394=51.52%; B2B: IND, DAL.
+- Tests: 446 passed; check-site ok (25 pages); site_check ok (22 pages). Bet surface 0 picks (DraftKings UNVERIFIED). Demo orders: none placed — no live_demo evidence on main, secrets API 403, chat key compromised/never used.
+- Irregularities added: IRR-NEUTRAL-DEN (in addendum JSON), degenerate Dec 17 demo prop books (bid 0.03/ask 0.90) flagged in EXECUTIVE_SUMMARY. PR to main follows; Pages deploy to be confirmed via API.
 ### Session `arena-259925ea` — credential-handling audit (2026-12-17)
 
 | # | Task | Status | Owner | Files touched |
