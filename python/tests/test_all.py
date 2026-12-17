@@ -105,6 +105,11 @@ def test_props_scan():
     assert len(r["projection"]) == 1 and len(r["unverified"]) == 1
     assert r["bets"] == [] or r["bets"][0]["player"] == "Star"
     assert r["projection"][0]["hit_rate_10"] == 1.0
+    # Fallback estimators are not independent, so they must never create a bet.
+    assert r["bets"] == []
+    stale = dict(props[0], retrieved_at="2020-01-01T00:00:00Z")
+    assert scan_slate([stale])["projection"] == []
+    assert scan_slate([stale])["unverified"]
     assert implied_prob(-110) > 0.5
     pp = parlay_price([0.8, 0.7], 0.3)
     assert "naive_product" in pp and "rho_adjusted" in pp

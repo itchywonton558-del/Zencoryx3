@@ -8,6 +8,8 @@ a source URL + retrieval timestamp or it is dropped and flagged unverified.
 """
 from __future__ import annotations
 import json, math, os, time
+from datetime import datetime, timezone
+from urllib.parse import urlparse
 from typing import Optional
 
 LEAGUES = ["NBA", "NFL", "NCAAF", "NCAAB_M", "NCAAB_W"]
@@ -85,12 +87,36 @@ def scan_slate(props: list, min_edge: float = 0.03, max_disagreement: float = 0.
     Returns {projection: [...], bets: [...], unverified: [...]} — surfaces never mixed."""
     projection, bets, unverified = [], [], []
     for p in props:
-        if not p.get("source") or not p.get("retrieved_at"):
-            unverified.append({**p, "flag": "missing source/timestamp"})
+        source = p.get("source", "")
+        try:
+            parsed = urlparse(source)
+            stamp = datetime.fromisoformat(str(p.get("retrieved_at", "")).replace("Z", "+00:00"))
+            if parsed.scheme != "https" or not parsed.netloc or stamp.tzinfo is None:
+                raise ValueError("source must be HTTPS and timestamp timezone-aware")
+            age_hours = (datetime.now(timezone.utc) - stamp.astimezone(timezone.utc)).total_seconds() / 3600
+            if age_hours < 0 or age_hours > 24:
+                raise ValueError(f"source timestamp outside freshness window ({age_hours:.1f}h)")
+        except (ValueError, TypeError) as exc:
+            unverified.append({**p, "flag": f"unverified provenance: {exc}"})
+            continue
+        if p.get("league") not in LEAGUES or not p.get("player") or not p.get("market"):
+            unverified.append({**p, "flag": "missing/unsupported league, player, or market"})
+            continue
+        if not isinstance(p.get("odds"), (int, float)) or p["odds"] == 0:
+            unverified.append({**p, "flag": "missing or invalid offered odds"})
             continue
         log = p.get("game_log", [])
         hr = hit_rate([g["stat"] > p["line"] for g in log[-10:]]) if len(log) >= 10 else 0.0
-        e1, e2 = estimator_e1(log, p["line"]), estimator_e2(log, p["line"])
+        # The local fallback calculations are exploratory only: E1 is a recent
+        # empirical hit rate, not the promised possessions×PPP estimator. A bet
+        # requires two separately produced, provenance-bearing probabilities.
+        has_independent_estimators = (
+            isinstance(p.get("e1_probability"), (int, float))
+            and isinstance(p.get("e2_probability"), (int, float))
+            and p.get("estimators_independent") is True
+        )
+        e1 = p["e1_probability"] if has_independent_estimators else estimator_e1(log, p["line"])
+        e2 = p["e2_probability"] if has_independent_estimators else estimator_e2(log, p["line"])
         disagreement = abs(e1 - e2)
         blend = (e1 + e2) / 2
         ip = implied_prob(p["odds"])
@@ -104,7 +130,8 @@ def scan_slate(props: list, min_edge: float = 0.03, max_disagreement: float = 0.
                "rotation_availability": p.get("rotation_availability", "unverified")}
         projection.append(row)
         # Bet surface: 9-of-10 rule + beats the price + estimators agree + luck in band
-        if hr >= 0.9 and (blend - ip) >= min_edge and disagreement <= max_disagreement and abs(lz) < 2:
+        if (has_independent_estimators and hr >= 0.9 and (blend - ip) >= min_edge
+                and disagreement <= max_disagreement and abs(lz) < 2):
             bets.append(row)
     return {"projection": projection, "bets": bets, "unverified": unverified,
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

@@ -8,6 +8,7 @@ never shows stale data as fresh.
 """
 from __future__ import annotations
 import hashlib, json, os, time
+from datetime import datetime, timezone
 from typing import Optional
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -48,10 +49,17 @@ def check_gates(manifest_entries: list) -> dict:
     for e in manifest_entries:
         if not e.get("source_url"):
             failures.append(f"{e['kind']}/{e['name']}: missing source_url")
-        ts = time.mktime(time.strptime(e["retrieved_at"], "%Y-%m-%dT%H:%M:%SZ"))
-        age_h = (now - ts) / 3600
-        if age_h > MAX_AGE_HOURS.get(e["kind"], 24):
-            failures.append(f"{e['kind']}/{e['name']}: stale ({age_h:.1f}h)")
+        try:
+            stamp = datetime.fromisoformat(e["retrieved_at"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                raise ValueError("timestamp has no timezone")
+            age_h = (datetime.now(timezone.utc) - stamp.astimezone(timezone.utc)).total_seconds() / 3600
+            if age_h < 0:
+                failures.append(f"{e['kind']}/{e['name']}: retrieved_at is in the future")
+            elif age_h > MAX_AGE_HOURS.get(e["kind"], 24):
+                failures.append(f"{e['kind']}/{e['name']}: stale ({age_h:.1f}h)")
+        except (ValueError, TypeError, KeyError) as exc:
+            failures.append(f"{e.get('kind', 'unknown')}/{e.get('name', 'unknown')}: invalid retrieved_at ({exc})")
     return {"pass": not failures, "failures": failures}
 
 
