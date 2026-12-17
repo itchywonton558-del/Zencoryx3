@@ -79,13 +79,20 @@
     const note = Z.q("capture-note");
     if (!badge) return;
     const live = doc && doc.data_class === "LIVE" && doc.generated_at;
+    const synthetic = doc && doc.data_class && doc.data_class !== "LIVE" && (doc.markets || []).length;
     badge.className = "badge " + (live ? "verified" : "unverified");
-    badge.textContent = live ? "LIVE capture · " + doc.environment : "no capture yet";
+    badge.textContent = live
+      ? "LIVE capture · " + doc.environment
+      : synthetic
+        ? doc.data_class + " fixture · not exchange data"
+        : "no capture yet";
 
     const counts = (doc && doc.counts) || {};
     const exchange = (doc && doc.exchange) || {};
     if (note) {
-      note.textContent = live
+      note.textContent = synthetic
+        ? (doc.note || "synthetic fixture: these rows are not exchange data")
+        : live
         ? `captured ${clock(Date.parse(doc.generated_at))} · ${counts.markets_published || 0} markets · ` +
           `${counts.resolutions || 0} resolutions · ${counts.requests_ok || 0}/${counts.requests || 0} requests ok · ` +
           `exchange_active=${exchange.exchange_active}` +
@@ -139,12 +146,14 @@
     return state.league === "all" ? markets : markets.filter((m) => m.league === state.league);
   }
 
+  function leagueLabel(doc, key) {
+    const league = ((doc && doc.leagues) || []).find((l) => l.key === key);
+    return league ? league.label : key || "—";
+  }
+
   function renderMarkets(doc) {
     const rows = visibleMarkets(doc);
-    const labelFor = (key) => {
-      const league = ((doc && doc.leagues) || []).find((l) => l.key === key);
-      return league ? league.label : key || "—";
-    };
+    const labelFor = (key) => leagueLabel(doc, key);
     Z.table(Z.q("market-table"), {
       empty: "No open markets in this topic in the current capture.",
       rowClass: (row) => (row.ticker === state.ticker ? "is-selected" : ""),
@@ -228,9 +237,11 @@
     const market = markets.find((m) => m.ticker === ticker) || null;
     const title = Z.q("chart-title");
     const meta = Z.q("chart-meta");
+    // The capture stores epoch SECONDS (the exchange's own unit); the chart draws in
+    // milliseconds, so the conversion happens here and nowhere else.
     const points = ((doc.history || {})[ticker] || [])
       .filter((p) => p && typeof p.t === "number" && typeof p.px === "number")
-      .map((p) => ({ t: p.t, v: p.px, src: p.px_src }));
+      .map((p) => ({ t: p.t * 1000, v: p.px, src: p.px_src }));
 
     if (title) title.textContent = market ? market.ticker : "Select a market";
     if (meta) {
@@ -244,7 +255,7 @@
     }
     state.chart.setData(points);
     const jumps = (doc.jumps || []).filter((j) => j.ticker === ticker);
-    state.chart.setMarkers(jumps.map((j) => ({ t: j.t, delta: j.delta })));
+    state.chart.setMarkers(jumps.map((j) => ({ t: j.t * 1000, delta: j.delta })));
     applyWindow();
   }
 
@@ -294,7 +305,7 @@
       columns: [
         { label: "When", mono: true, render: (row) => clock(row.t * 1000) },
         { label: "Market", render: (row) => row.ticker },
-        { label: "Topic", render: (row) => row.league },
+        { label: "Topic", render: (row) => leagueLabel(doc, row.league) },
         { label: "From → to", num: true, render: (row) => money(row.from) + " → " + money(row.to) },
         { label: "Move", num: true, render: (row) => (row.delta > 0 ? "+" : "") + cents(row.delta) },
         { label: "Basis", render: (row) => row.px_src },
@@ -313,7 +324,7 @@
         { label: "Settled (UTC)", mono: true, render: (row) => (row.settlement_ts || "—").replace("T", " ").slice(0, 19) },
         { label: "Event", render: (row) => row.event_ticker },
         { label: "Market", render: (row) => row.title || row.ticker, sub: (row) => row.ticker },
-        { label: "Topic", render: (row) => row.league },
+        { label: "Topic", render: (row) => leagueLabel(doc, row.league) },
         { label: "Resolved", render: (row) => {
             const result = String(row.result || "").toLowerCase();
             const cls = result === "yes" ? "verified" : result === "no" ? "danger" : "unverified";
@@ -351,7 +362,10 @@
         `${errors.length} recorded errors · document generated ${doc && doc.generated_at ? clock(Date.parse(doc.generated_at)) : "never"}`,
     }));
     host.appendChild(card);
-    Z.table(host, {
+    // Z.table clears its container, so it gets its own host rather than the card's parent.
+    const tableHost = Z.el("div");
+    host.appendChild(tableHost);
+    Z.table(tableHost, {
       empty: "No capture has been made yet, so there is nothing to trace.",
       columns: [
         { label: "URL", render: (row) => extLink(row.url, Z.fmt.short(row.url.replace(/^https?:\/\//, ""), 64)) },
@@ -424,7 +438,9 @@
   async function start(force) {
     try {
       const doc = await loadDocument(force);
-      if (!doc || (doc.data_class !== "LIVE" && !(doc.markets || []).length)) {
+      // Render whenever the document carries rows; the badge (not the presence of a table)
+      // tells the reader whether those rows came from the exchange or from a fixture.
+      if (!doc || !(doc.markets || []).length) {
         renderEmpty(null);
         if (doc && doc.note) {
           const note = Z.q("capture-note");

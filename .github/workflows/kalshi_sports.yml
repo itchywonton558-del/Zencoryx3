@@ -40,8 +40,17 @@ jobs:
       - name: Install pytest
         run: python -m pip install --quiet "pytest>=8.0"
 
+      - name: Install the headless browser harness
+        run: npm install --no-save --no-audit --no-fund jsdom
+
       - name: Offline unit tests for the capture
         run: python -m pytest tests/test_kalshi_sports.py -q
+
+      - name: Render the page against a synthetic fixture (the placeholder has no rows)
+        run: |
+          python tools/fixture_kalshi_sports.py
+          node tools/smoke_pages.mjs live-sports.html
+          python tools/fixture_kalshi_sports.py --restore
 
       - name: Capture sports markets, books, candles and resolutions
         id: capture
