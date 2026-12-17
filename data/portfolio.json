@@ -1,0 +1,13 @@
+{
+  "open": 2,
+  "closed": 1,
+  "realized_pnl_cents": 480,
+  "by_category": {
+    "kalshi-momentum-jump:single:NBA": {
+      "n": 1,
+      "pnl_cents": 480,
+      "wins": 1
+    }
+  },
+  "mode": "simulated"
+}

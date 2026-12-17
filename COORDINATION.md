@@ -48,3 +48,6 @@ If a session crashes or its claim is >60 min old with no commits, another sessio
 
 - Integration audit: local mock suite and static HTML link check passed. Live feed validation, automated settlement, account trading and connector writes remain needs review; see F-07 and docs/LIMITATIONS.md.
 - Rebase conflicted on shared coordination files; aborted and merged main, preserving the earlier union resolution.
+
+## Integration log — arena-1ecc1f2a (2026-12-17, update 2)
+- Main advanced again (PR #6, arena-45edf63b). Merged origin/main into arena/1ecc1f2a-zencoryx3; COORDINATION conflict resolved to main's version + this note appended. No other conflicts. Both test suites re-verified before push.
