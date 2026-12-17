@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limitations · Zencoryx3</title><style>
+:root { --bg:#0b0f17; --card:#121a26; --line:#1e2a3a; --text:#dbe4f0; --muted:#8b98ab;
+  --accent:#4da3ff; --ok:#3ddc84; --bad:#ff6b6b; --warn:#ffc857; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+header { background:var(--card); border-bottom:1px solid var(--line);
+  padding:14px 24px; position:sticky; top:0; z-index:10; }
+header h1 { margin:0; font-size:19px; display:inline-block; }
+nav { display:inline-block; margin-left:24px; }
+nav a { color:var(--muted); margin-right:14px; font-size:13.5px; }
+nav a:hover { color:var(--text); text-decoration:none; }
+main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+h2 { font-size:20px; margin:34px 0 12px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h3 { font-size:16px; margin:22px 0 8px; }
+p { color:#c3cfe0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.card h3 { margin:0 0 8px; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 24px; }
+th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:#0e1622; color:var(--muted); font-weight:600; }
+tr:nth-child(even) td { background:#0e1521; }
+.flag { color:var(--warn); font-weight:600; }
+.sim { color:var(--warn); font-weight:600; }
+.ok { color:var(--ok); font-weight:600; }
+.bad { color:var(--bad); font-weight:600; }
+.muted { color:var(--muted); }
+.pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px;
+  background:#16233a; border:1px solid var(--line); color:var(--muted); }
+.note { background:#101a2b; border:1px solid var(--line); border-left:3px solid var(--warn);
+  padding:12px 16px; border-radius:8px; margin:14px 0; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;
+  padding:18px 24px; text-align:center; }
+ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
+</style></head>
+<body>
+<header><h1>Zencoryx3 — Player-Prop Research &amp; Trading</h1><nav><a href="index.html">Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="performance.html">Performance</a><a href="data.html">Data &amp; Verification</a><a href="flagged.html">Flagged for Review</a><a href="executive-summary.html">Executive Summary</a><a href="suggestions.html">Suggestions</a><a href="qa.html">Q&amp;A</a><a href="limitations.html" style=color:var(--text)>Limitations</a></nav></header>
+<main>
+<div class="note">Limitations of the connected tools for manual review of this project, plus the incident log. Everything below was observed in this session.</div>
+<h2>Connected tools</h2>
+<table><tr><th>Tool</th><th>State</th><th>Limitation for manual review</th><th>Resolution</th></tr><tr><td><b>GitHub (repo + Actions + Pages)</b></td><td>used</td><td>Scheduled workflows only run on the default branch after merge to main. Pages deploy is verified post-merge.</td><td>PR to main is part of the workflow; deploy status recorded in COORDINATION.md.</td></tr><tr><td><b>Kalshi demo REST API</b></td><td>blocked-in-sandbox</td><td>Sandbox outbound allowlist resets TLS to external-api.demo.kalshi.co (DNS resolves, connection blocked). The key itself works — signing verified against docs.kalshi.com.</td><td>Local API-compatible emulator runs the identical signed-HTTP path (12 e2e tests); GitHub Actions has full network and runs the same client against the real demo host.</td></tr><tr><td><b>Kalshi WebSocket feed</b></td><td>not-wired</td><td>wss://external-api-ws.demo.kalshi.co not reachable from sandbox and not yet integrated.</td><td>Dashboard polls REST every 3s; WS listed as a suggestion.</td></tr><tr><td><b>Notion</b></td><td>enabled</td><td>Full block/page/database tools available. Not yet populated in this session (context budget); no known API issues.</td><td>Mirror of exec summary queued as suggestion.</td></tr><tr><td><b>Linear</b></td><td>enabled</td><td>Issue/project/doc tools available. Not yet populated in this session.</td><td>Per-refused-strategy issues queued as suggestion.</td></tr><tr><td><b>Supabase</b></td><td>enabled</td><td>Project/SQL tools available; no project created yet this session.</td><td>Nightly trades mirror queued as suggestion.</td></tr><tr><td><b>Vercel</b></td><td>enabled</td><td>Deployment tools available; this project ships on GitHub Pages instead (site lives in-repo, no build step).</td><td>Vercel remains optional hosting; not required.</td></tr><tr><td><b>Google Docs / Drive / Sheets / Slides</b></td><td>enabled</td><td>Not exercised this session; Sheets is the natural home for the trade log mirror.</td><td>Queued as suggestion.</td></tr><tr><td><b>Official league data (nba.com, nfl.com, ncaa.com)</b></td><td>blocked-in-sandbox</td><td>Fetchers cannot run in the build sandbox; no real schedule/results/injury rows exist yet.</td><td>CI fetchers + freshness gates ready (scripts/refresh_slate.py); until they run, data tables show 'pending CI' rows flagged unverified — never filled in.</td></tr><tr><td><b>DraftKings sportsbook</b></td><td>blocked-in-sandbox</td><td>No stored price sample; 'beats the price' compares against devigged market prices in-model only.</td><td>DK snapshot fetcher queued as suggestion; flagged until a real sample exists.</td></tr><tr><td><b>News feeds for jump linkage</b></td><td>sim-only</td><td>Emulator serves clearly-labeled [SIMULATED] stories (example.com links).</td><td>Real headline wiring queued as suggestion; sim stories are labeled everywhere.</td></tr></table>
+<h2>Incident log</h2><ul class="clean"><li><b>2026-12-17</b> — Kalshi TLS blocked in sandbox (allowlist) → Emulator + CI split documented above; logged in COORDINATION.md.</li><li><b>2026-12-17</b> — Client signed short path (/markets) while server saw full path (/trade-api/v2/markets) — caught by first e2e test → Client now signs the full URL path per docs.kalshi.com; regression test in place.</li><li><b>2026-12-17</b> — Slate close timestamps computed on the wrong clock base — markets settled instantly → Server now owns close times (durations only); /sim/reset_clock rebases all timestamps; test covers the full cycle.</li><li><b>2026-12-17</b> — G4 team-z gate flagged profitable strategies as luck (wrong null: market efficiency, even-money variance) → Null redefined to model-expected PnL with per-contract variance + Bonferroni band over teams; exposed and fixed a real double-count bug in minutes_redistribution.</li><li><b>2026-12-17</b> — Freshness gate reported age in seconds as hours → Unit bug fixed; test now asserts hours.</li><li><b>2026-12-17</b> — In-chart jump markers missed moves because bucket-averaging smoothed them → Detection moved to raw series; markers merged within 60s.</li></ul>
+</main>
+<footer>Built from repo data by <code>scripts/build_site.py</code> ·
+<a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
+ · Generated 2026-12-17 01:17 UTC</footer>
+</body></html>

@@ -1,0 +1,57 @@
+name: Daily cycle (refresh → gates → backtest → paper trade → site)
+
+# 05:00 and 17:00 UTC = 12:00 / 00:00 Singapore.
+# Runs only on the default branch (GitHub restriction) after merge to main.
+on:
+  schedule:
+    - cron: "0 5,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests (fail closed — no rebuild on red)
+        run: python -m pytest tests/ -q
+
+      - name: Freshness gates + slate fetch
+        env:
+          KALSHI_ACCESS_KEY_ID: ${{ secrets.KALSHI_ACCESS_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python scripts/refresh_slate.py --allow-stale || true  # gate report always written
+
+      - name: Backtest (7 gates per strategy)
+        run: python scripts/run_backtest.py
+
+      - name: Paper trading pass (signed orders on Kalshi demo)
+        env:
+          KALSHI_ACCESS_KEY_ID: ${{ secrets.KALSHI_ACCESS_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m src.paper.trader --universe-limit 300 || true  # pass failures land in incident log
+
+      - name: Rebuild site from fresh data
+        run: python scripts/build_site.py
+
+      - name: Commit refreshed reports + site
+        run: |
+          git config user.name "zencoryx-bot"
+          git config user.email "zencoryx-bot@users.noreply.github.com"
+          git add -A reports/ data/ site/ || true
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "daily cycle: $(date -u +%F) refresh [skip ci]"
+            git push origin main
+          fi

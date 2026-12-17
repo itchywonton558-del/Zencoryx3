@@ -1,0 +1,75 @@
+{
+  "note": "Questions, information and answers that must be addressed before any decision can be reasonably made. Suggestions for discovering missing information are included.",
+  "questions": [
+    {
+      "q": "Is the edge real outside the SIMULATED sandbox?",
+      "a": "Not yet demonstrated. All current gate-passing results run on clearly-labeled SIMULATED fixture data. The first CI run against the real Kalshi demo API and official league data is the deciding test. Until then every number on this site is a pipeline demonstration, not a betting claim.",
+      "status": "open",
+      "missing": "Official player game logs, real prop lines (DraftKings), real Kalshi market prices — none reachable from the build sandbox.",
+      "suggestion": "Run .github/workflows/daily.yml on GitHub (full network) for 2 consecutive weeks; compare gate results against the fixture baseline."
+    },
+    {
+      "q": "What is the real hold/margin at DraftKings on the props we target?",
+      "a": "Unknown. We devig with a power method on two-way prices but have not captured a large sample of actual DK pricing to measure the per-market margin and shading empirically.",
+      "status": "open",
+      "missing": "A stored dataset of DK odds snapshots with timestamps.",
+      "suggestion": "Add a DK snapshot fetcher to the CI job (sportsbook.draftkings.com) and store 30 days of two-way prices before trusting any 'beats the price' claim."
+    },
+    {
+      "q": "How much of the apparent streak (9-of-10) effect survives opponent and pace adjustment?",
+      "a": "Tested only on SIMULATED data where the effect was constructed. On real data the honest prior is that streaks are mostly priced in; the strategy exists precisely to measure this, and gates G1/G3 will refuse it if the conditional hit rate does not clear the implied rate.",
+      "status": "open",
+      "missing": "Real streak conditional hit rates with Wilson confidence intervals.",
+      "suggestion": "Report the streak table (conditional rate vs implied, with CI) on the Projection page after the first official-data backtest."
+    },
+    {
+      "q": "What bankroll and staking rule will actually be used on the demo account?",
+      "a": "Frozen in each strategy spec: 2% of equity per bet, max $50, max 200 contracts, capped by top-of-book depth. This is pre-registered and in strategies/*.json. It has not been stress-tested against real fills.",
+      "status": "partially-answered",
+      "missing": "Fill-rate data on the real demo API (slippage, partial fills).",
+      "suggestion": "The CI paper-trading job records fill price vs quoted price per order; review after 100 orders."
+    },
+    {
+      "q": "Are the two estimators genuinely independent?",
+      "a": "Structurally yes (shrunk baseline vs ridge on different math) but they share raw inputs, so their errors are correlated. That is why disagreement is published as a calibrated signal (bucketed OOS error by disagreement decile) rather than assumed independent.",
+      "status": "partially-answered",
+      "missing": "Measured error correlation between E1 and E2 on official data.",
+      "suggestion": "Add an estimator-correlation row to the performance report each backtest run."
+    },
+    {
+      "q": "What happens when settlement sources disagree on a final score?",
+      "a": "The row stays verified=false, is excluded from settlement, and is published on Flagged for Review. Nothing settles on a single unconfirmed source.",
+      "status": "answered",
+      "missing": "—",
+      "suggestion": "—"
+    },
+    {
+      "q": "How do we know the ledger was not edited after publication?",
+      "a": "Every pick hash is appended before the order (type=pick), the chain links each entry's hash to the previous one, the tip hash is printed in reports and the dashboard, and verify() recomputes the whole chain. A single edited field breaks verification.",
+      "status": "answered",
+      "missing": "—",
+      "suggestion": "Publish the tip hash to an external append-only channel (GitHub release notes) once CI runs, for cross-verification."
+    },
+    {
+      "q": "Is home-court advantage being overfit?",
+      "a": "No — H6 pins it to the measured home-win rate of the train window; it is never freely fit. The pinned baseline currently FAILS gates G2/G3 on the fixture, which is the expected honest outcome and is shown on the Performance page.",
+      "status": "answered",
+      "missing": "—",
+      "suggestion": "—"
+    },
+    {
+      "q": "What is the plan if the demo API key stops working or is rotated?",
+      "a": "The CI job fails closed: no data refresh, no rebuild, last good site stays up; the failure appears in the incident log and Flagged for Review. Keys live only in GitHub Actions secrets, never in the repo.",
+      "status": "answered",
+      "missing": "—",
+      "suggestion": "Rotate the demo key quarterly from the Kalshi profile page."
+    },
+    {
+      "q": "Which decisions currently CANNOT be made from available information?",
+      "a": "Whether to increase stake size; whether to add a strategy to live publication; whether any strategy is genuinely profitable on real markets; whether DK shading vs Kalshi pricing offers a cross-venue arb. All require official-data runs that the sandbox cannot perform.",
+      "status": "open",
+      "missing": "2 weeks of official-data backtests + demo-API fill reports.",
+      "suggestion": "Gate these decisions on the first two green CI cycles; the decision checklist is re-evaluated automatically in the daily report."
+    }
+  ]
+}

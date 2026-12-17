@@ -1,0 +1,27 @@
+name: CI (tests + site build)
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Unit + integration tests (emulator, signing, gates, dashboard)
+        run: python -m pytest tests/ -q
+      - name: Build site (must succeed — deploy gate)
+        run: python scripts/build_site.py
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
