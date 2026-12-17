@@ -301,12 +301,15 @@ def build_injuries() -> dict[str, Any]:
     """
     latest = _load_data("data/injuries/nba/latest.json") or {}
     manifest = _load_jsonl("data/injuries/nba/reports.jsonl")
-    logs = _load_jsonl("data/game_logs/nba/2026-12-16.jsonl")
-
-    stored_players = {(r.get("player") or "").strip().lower()
-                      for r in manifest if False}  # manifest has no rows; use latest + revisions below
-    # Re-read every stored revision text to diff consecutive reports (the manifest lists paths;
-    # diffs are recomputed only when the stored revision text is present in the checkout).
+    import glob as _glob
+    log_names: set[str] = set()
+    log_rows = 0
+    for _f in sorted(_glob.glob(os.path.join(ROOT, "data", "game_logs", "nba", "*.jsonl"))):
+        for _g in _load_jsonl(os.path.relpath(_f, ROOT)):
+            log_rows += 1
+            _n = (_g.get("player") or "").strip()
+            if _n:
+                log_names.add(_n.lower())
     reports = []
     for m in manifest:
         reports.append({
@@ -321,9 +324,15 @@ def build_injuries() -> dict[str, Any]:
 
     latest_rows = latest.get("rows", []) if isinstance(latest, dict) else []
     # players named on the latest report that still need a game log
+    def _flip(name: str) -> str:
+        """Injury PDFs print 'Last, First'; game logs print 'First Last'."""
+        if "," in name:
+            last, first = [x.strip() for x in name.split(",", 1)]
+            return f"{first} {last}".lower()
+        return name.strip().lower()
+
     named = sorted({(r.get("player") or "").strip() for r in latest_rows if r.get("player")})
-    log_names = {(g.get("player") or "").strip().lower() for g in logs}
-    missing_logs = [p for p in named if p.lower() not in log_names]
+    missing_logs = [p for p in named if _flip(p) not in log_names and p.strip().lower() not in log_names]
 
     changes = latest.get("changes_vs_previous", []) if isinstance(latest, dict) else []
     status_changes = []
@@ -371,10 +380,15 @@ def build_injuries() -> dict[str, Any]:
         "players_needing_logs": len(named),
         "players_with_logs": len(named) - len(missing_logs),
         "players_missing_logs": missing_logs,
+        "game_log_rows": log_rows,
+        "distinct_players_with_logs": len(log_names),
         "note": ("Latest official revision parsed: %d rows (%d named players, %d team "
-                 "placeholders). %d stored revisions, each with retrieval time + sha256."
+                 "placeholders). %d stored revisions, each with retrieval time + sha256. "
+                 "Game logs: %d rows across %d players (name-matched injury 'Last, First' to "
+                 "box-score 'First Last')."
                  % (len(latest_rows), len(named),
-                    len(latest_rows) - len(named), len(manifest)) if has_reports
+                    len(latest_rows) - len(named), len(manifest), log_rows, len(log_names))
+                if has_reports
                 else "Table is intentionally empty: the official PDF was not reachable from here."),
     }
     _write("injuries.json", out)

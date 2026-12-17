@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T15:56:57Z",
+ "generated_at": "2026-12-17T16:05:21Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -11,7 +11,7 @@
   "sources_validated": 8,
   "datasets_gated": 8,
   "datasets_publishable": 1,
-  "injury_reports_stored": 8,
+  "injury_reports_stored": 12,
   "picks_published": 0,
   "projections_published": 0,
   "strategies_preregistered": 7,
@@ -48,8 +48,8 @@
  "data_files": {
   "events.json": 443008,
   "falsification.json": 15427,
-  "flagged.json": 14493,
-  "injuries.json": 14770,
+  "flagged.json": 18097,
+  "injuries.json": 16579,
   "kalshi_sports.json": 1081102,
   "ledger.json": 14178,
   "market_lab.json": 383394,
@@ -58,13 +58,14 @@
   "picks.json": 3435,
   "projections.json": 635,
   "rotations.json": 7223,
-  "slate.json": 22578,
+  "slate.json": 62095,
   "sources.json": 46888,
-  "status.json": 1682,
+  "status.json": 1729,
   "strategies.json": 37959,
   "validation.json": 10822,
   "verification.json": 10316,
+  "verified_addendum_2026_12_17.json": 32142,
   "verified_slate.json": 69076
  },
- "build_hash": "0f0a8cd0330f1615cb69c7ccb0259ca71d57e5aa443451abf211bf4d8897e1d9"
+ "build_hash": "0862796c836e91e14e51603b120ee619f5c2731c15e232c5388380f072167c57"
 }

@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-17T15:56:56Z",
+ "generated_at": "2026-12-17T16:05:21Z",
  "data_class": "OBSERVED",
  "banner": {
-  "report_revision_time": "2026-12-17 10:45 AM ET",
-  "retrieval_time": "2026-12-17T15:55:08Z",
-  "report_sha256": "586bffd98381cab8fc0658b7d6b5e24663f15b2dd234659dbd8eff9ea561d83d",
-  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
+  "report_revision_time": "2026-12-17 09:45 AM ET",
+  "retrieval_time": "2026-12-17T16:01:55Z",
+  "report_sha256": "b65ed32d2b60dc9628a26415e6e31d371405245ab426747cb6e584fdc524a1bb",
+  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
   "hub_url": "https://www.nba.com/players/injury-report",
   "status": "VERIFIED",
   "reason": "official NBA injury report retrieved and parsed; both the report's own revision time and our retrieval time are shown",
@@ -83,6 +83,42 @@
    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
    "rows_parsed": 45,
    "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_45AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_00AM.pdf",
+   "report_revision_time": "2026-12-17 09:00 AM ET",
+   "retrieved_at": "2026-12-17T16:01:54Z",
+   "sha256": "23de631b91a4ee2f78e5e2cff528f23dfa77d12ccce8d02795d9d8c16a913836",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_00AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_00AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_15AM.pdf",
+   "report_revision_time": "2026-12-17 09:15 AM ET",
+   "retrieved_at": "2026-12-17T16:01:54Z",
+   "sha256": "22248d2147dbfdd104bca0efce9b9f6e00009a422eb8a10e50c9f5029eddbebf",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_15AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_15AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_30AM.pdf",
+   "report_revision_time": "2026-12-17 09:30 AM ET",
+   "retrieved_at": "2026-12-17T16:01:54Z",
+   "sha256": "b7afc45fb625f50759342745cc71451836c587249bd725d7efc4423ff3c14b13",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_30AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_30AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_45AM.pdf",
+   "report_revision_time": "2026-12-17 09:45 AM ET",
+   "retrieved_at": "2026-12-17T16:01:55Z",
+   "sha256": "b65ed32d2b60dc9628a26415e6e31d371405245ab426747cb6e584fdc524a1bb",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_45AM.txt"
   }
  ],
  "latest_rows": [
@@ -513,27 +549,24 @@
  },
  "coverage_requirement": "player game logs are captured for at least every player who appears on an injury report",
  "players_needing_logs": 19,
- "players_with_logs": 0,
+ "players_with_logs": 5,
  "players_missing_logs": [
   "Brown, Jaylen",
   "Castro, Rafael",
   "Gueye, Mouhamed",
-  "Holiday, Jrue",
   "Holmes II, DaRon",
   "Hopkins, Bryce",
   "Hukporti, Ariel",
-  "Johnson, Jalen",
   "Jones, Spencer",
   "Krejci, Vit",
-  "Lillard, Damian",
   "McCollum, CJ",
   "Newell, Asa",
-  "Philon Jr., Labaron",
   "Sharpe, Shaedon",
   "Veesaar, Henri",
   "Wade, Dean",
-  "Whitmore, Cam",
-  "Yang, Hansen"
+  "Whitmore, Cam"
  ],
- "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 8 stored revisions, each with retrieval time + sha256."
+ "game_log_rows": 1433,
+ "distinct_players_with_logs": 436,
+ "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 12 stored revisions, each with retrieval time + sha256. Game logs: 1433 rows across 436 players (name-matched injury 'Last, First' to box-score 'First Last')."
 }
