@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-17T15:55:08Z",
+ "generated_at": "2026-12-17T16:01:55Z",
  "injuries": {
   "changes_vs_prev": 0,
   "errors": [],
-  "generated_at": "2026-12-17T15:55:07Z",
+  "generated_at": "2026-12-17T16:01:53Z",
   "hub_ok": true,
-  "hub_sha256": "d2b17efc068f0e53c3a90e8b0862f86bde801f8a2a753d5d7b22d06ddddc3b76",
-  "latest_revision": "2026-12-17 10:45 AM ET",
+  "hub_sha256": "de9498bfb657288348ea2d6e5df8f7c785e689326f5ba0c56af8146e5cb94236",
+  "latest_revision": "2026-12-17 09:45 AM ET",
   "pdfs_seen": 44,
   "rows_latest": 45,
   "stored_this_run": 4
@@ -14,31 +14,31 @@
  "results": {
   "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "generated_at": "2026-12-17T15:55:06Z",
+  "generated_at": "2026-12-17T16:01:50Z",
   "new_verified_this_run": 0,
   "pages": {
    "https://www.nba.com/games": {
-    "bytes": 728053,
+    "bytes": 326414,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T15:55:06Z",
-    "sha256": "33553d6b205468d9925a635b782ad99ba872ce6017b7dd99f733b9b694d1e0bd",
+    "retrieved_at": "2026-12-17T16:01:52Z",
+    "sha256": "b3f3d6a8001b5a26b68d8a95e34a97e6d300a43cd6264ae185b8ca2ec7777f2d",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-16": {
-    "bytes": 728063,
+    "bytes": 727559,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T15:55:07Z",
-    "sha256": "0f545d4c85cf3146d0c613cf40882070d24adc4b712ddea22c4e93e99762f600",
+    "retrieved_at": "2026-12-17T16:01:53Z",
+    "sha256": "763e89d74c962cff2aa1a9b6b300b55148abc2d9780a759acd39c0da74c24547",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-17": {
-    "bytes": 323248,
+    "bytes": 326505,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T15:55:07Z",
-    "sha256": "3ac598f2002fd118fb90ed75c5b266d07bd24bab7ef3841d5a4fa89f810286d5",
+    "retrieved_at": "2026-12-17T16:01:52Z",
+    "sha256": "61fa37c9d4ee0e71680a5cb4f378f23998cb6da9af5c3a0e046ccd4fd21971d3",
     "status": 200
    }
   },

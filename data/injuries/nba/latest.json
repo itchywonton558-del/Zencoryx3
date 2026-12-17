@@ -1,14 +1,14 @@
 {
  "changes_vs_previous": [],
- "generated_at": "2026-12-17T15:55:07Z",
- "hub_sha256": "d2b17efc068f0e53c3a90e8b0862f86bde801f8a2a753d5d7b22d06ddddc3b76",
+ "generated_at": "2026-12-17T16:01:53Z",
+ "hub_sha256": "de9498bfb657288348ea2d6e5df8f7c785e689326f5ba0c56af8146e5cb94236",
  "hub_url": "https://www.nba.com/players/injury-report",
  "league": "NBA",
- "pdf_sha256": "586bffd98381cab8fc0658b7d6b5e24663f15b2dd234659dbd8eff9ea561d83d",
- "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
- "previous_revision_label": "2026-12-17 12:45 AM ET",
- "retrieved_at": "2026-12-17T15:55:08Z",
- "revision_label": "2026-12-17 10:45 AM ET",
+ "pdf_sha256": "b65ed32d2b60dc9628a26415e6e31d371405245ab426747cb6e584fdc524a1bb",
+ "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
+ "previous_revision_label": "2026-12-17 10:45 AM ET",
+ "retrieved_at": "2026-12-17T16:01:55Z",
+ "revision_label": "2026-12-17 09:45 AM ET",
  "rows": [
   {
    "game_date": "12/17/2026",
