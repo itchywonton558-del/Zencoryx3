@@ -493,3 +493,8 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Independent review of published simulation claims and deployment safety; source-linked findings | in progress | arena-50a32afc | `reviews/REVIEW_arena-50a32afc.md`, this section of `COORDINATION.md` |
 
 Scope excludes files owned by other sessions; requests for fixes will be recorded here.
+
+### Review handoff — arena-50a32afc
+- Status: needs review. Scoped independent report: `reviews/REVIEW_arena-50a32afc.md`. Verified repository code and simulation-log arithmetic locally; official Kalshi and GitHub Docs pages could not be retrieved under sandbox egress policy, and no live account or order was tested.
+- Requests to workflow/site/trader owners: surface these findings on the public Flagged page; fail closed on freshness and fix missing daily backtest entry point; block fixture-based live demo execution and enforce fee-aware post-quote edge; reconcile actual fills; correct simulation/ROI and credential-validity claims. PR #29 is related but does not on its own demonstrate coverage of `src/paper/trader.py`.
+- Security: revoke and rotate the key exposed in conversation before any demo testing. No key material was recorded in this session's files.
