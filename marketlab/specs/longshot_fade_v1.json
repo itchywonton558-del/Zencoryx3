@@ -1,0 +1,35 @@
+{
+ "id": "longshot_fade_v1",
+ "title": "Buy the favorite against a <=15c longshot ask",
+ "frozen_at": "2026-12-17T03:55:01Z",
+ "hypothesis": "Prediction-market longshots are systematically overpriced; buying the favorite side whenever the longshot side asks <=15c settles positive after fees.",
+ "signal": {
+  "rule": "longshot_fade",
+  "text": "if no_ask[i] <= longshot_ask_cents and yes_ask[i] valid -> buy YES at yes_ask[i]; if yes_ask[i] <= longshot_ask_cents and no_ask[i] valid -> buy NO at no_ask[i]. Level rule (prev unused). First qualifying point only."
+ },
+ "thresholds": {
+  "longshot_ask_cents": 15.0
+ },
+ "universe": {
+  "topics": null,
+  "note": "all recorded demo-market topics except combo (KXMVE) events; one position per market"
+ },
+ "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
+ "entry_model": {
+  "side": "taker",
+  "contracts": 1,
+  "price": "recorded ask of the favorite side at the signal point",
+  "liquidity": "recorded ask size must be >= 1 when present; size 0 = no fill; missing size fills as liquidity_unverified",
+  "fee": "taker fee = ceil_up_to_centicent(0.07 * C * P * (1-P)), source https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+  "look_ahead": "signal at point i uses only points <= i"
+ },
+ "gates": {
+  "min_graded_trades": 30,
+  "min_bootstrap_n": 10,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261217,
+  "max_topic_share": 0.8,
+  "promotion": "G1-G5 all pass; 'robust' additionally requires the Bonferroni (alpha=0.05/k) one-sided bootstrap lower bound > 0"
+ },
+ "created_before_first_replay": true
+}

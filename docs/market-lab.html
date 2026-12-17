@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market lab · Zencoryx3</title>
+<meta name="description" content="Recorded-market strategy lab: frozen specs replayed against real recorded Kalshi demo prices, settled only on official results, with bootstrap confidence gates.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research · recorded-market testbed</p>
+    <h1>Market lab</h1>
+    <p class="lede">
+      Four frozen, pre-registered strategies replayed against <strong>real recorded
+      Kalshi demo prices</strong> (the 30-minute public snapshots plus backfilled public
+      candlesticks). Fills are simulated at the recorded quote with the official taker
+      fee; a trade is graded only when the exchange itself records a result. Specs are
+      SHA-frozen before their first run — they cannot be tuned after the fact.
+      This is a research replay, <strong>not a track record and not betting advice</strong>.
+    </p>
+  </section>
+
+  <div id="lab-banner"></div>
+  <div class="grid cols-4" id="lab-stats" style="margin-bottom:16px"></div>
+
+  <h2>Strategies (frozen specs)</h2>
+  <p class="prose">
+    Promotion requires every gate to be an actual <em>pass</em> on ≥30 graded trades;
+    a gate that cannot be evaluated on the current sample reports
+    <strong>not evaluable</strong>, never a pass. “Robust” additionally requires the
+    Bonferroni-corrected bootstrap lower bound (&alpha; = 0.05/k, k = strategies tested)
+    to clear zero.
+  </p>
+  <div id="strategies"></div>
+
+  <h2>Gate detail</h2>
+  <div id="gates"></div>
+
+  <h2>Strategy correlation</h2>
+  <p class="prose">Pearson correlation of per-market graded P&amp;L between strategy pairs — overlapping edges are not independent edges.</p>
+  <div id="correlations"></div>
+
+  <h2>Cut by topic</h2>
+  <div id="topics"></div>
+
+  <h2>Recent trades</h2>
+  <p class="prose">
+    <span class="mono">RECORDED-REPLAY</span> rows: real prices, simulated fills.
+    Open rows carry no P&amp;L until the exchange records a result.
+  </p>
+  <div id="trades"></div>
+
+  <h2>Data provenance</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Sources</h3>
+      <dl class="kv" id="provenance-kv"></dl>
+    </div>
+    <div class="card">
+      <h3>Backfill status</h3>
+      <p class="card-sub">Public read-only GETs from the scheduled runner. Failures are recorded, never guessed around.</p>
+      <dl class="kv" id="backfill-kv"></dl>
+      <div id="backfill-errors"></div>
+    </div>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const doc = await Z.data("market_lab.json");
+    const totals = doc.totals || {};
+    const series = doc.series || {};
+    const backfill = doc.backfill || {};
+
+    Z.banner(Z.q("lab-banner"), {
+      tone: "sim",
+      title: "RECORDED-REPLAY — " + totals.trades + " trade(s): " +
+             totals.graded + " graded, " + totals.open + " open · net " +
+             (totals.net_pnl_cents === null || totals.net_pnl_cents === undefined
+              ? "—" : "$" + (totals.net_pnl_cents / 100).toFixed(2)),
+      text: doc.note,
+      items: [
+        "Strategies promising (all gates pass): " + totals.promising +
+          " · robust to multiple testing: " + totals.robust,
+        "Graded P&L counts only trades with an official exchange result.",
+      ],
+    });
+
+    Z.stats(Z.q("lab-stats"), [
+      { label: "Markets tracked", value: Z.fmt.int(series.tickers || 0),
+        sub: (series.tickers_multi_point || 0) + " with ≥2 points" },
+      { label: "Recorded points", value: Z.fmt.int(series.points_total || 0),
+        sub: (series.points_dropped_no_price || 0) + " dropped (no price)" },
+      { label: "Graded trades", value: Z.fmt.int(totals.graded || 0),
+        sub: (totals.open || 0) + " awaiting result" },
+      { label: "Net P&L (fees in)", value:
+          totals.net_pnl_cents === null || totals.net_pnl_cents === undefined
+          ? "—" : "$" + (totals.net_pnl_cents / 100).toFixed(2),
+        sub: totals.roi === null || totals.roi === undefined ? "ROI —" : "ROI " + Z.fmt.pct(totals.roi),
+        tone: (totals.net_pnl_cents || 0) >= 0 ? "ok" : "bad" },
+    ]);
+
+    const gateNames = ["G1_sample", "G2_positive_pnl", "G3_bootstrap_ci",
+                       "G4_chrono_split", "G5_topic_concentration"];
+    const gateCols = ["G1 n≥30", "G2 pnl>0", "G3 boot CI", "G4 split", "G5 topics"];
+    Z.table(Z.q("strategies"), {
+      rows: doc.strategies || [],
+      empty: "No strategies replayed.",
+      columns: [
+        { key: "id", label: "Strategy", mono: true },
+        { key: "frozen_at", label: "Frozen", mono: true, render: (s) => Z.fmt.ts(s.frozen_at) },
+        { key: "n_graded", label: "Graded", num: true },
+        { key: "n_open", label: "Open", num: true },
+        { key: "net_pnl_cents", label: "Net P&L", num: true,
+          render: (s) => s.net_pnl_cents === null ? "—" : (s.net_pnl_cents / 100).toFixed(2) + "¢" },
+        { key: "roi", label: "ROI", num: true, render: (s) => Z.fmt.pct(s.roi) },
+        { key: "ci", label: "95% CI LB", num: true,
+          render: (s) => (s.bootstrap && s.bootstrap.ci95_lb !== null && s.bootstrap.ci95_lb !== undefined)
+            ? (s.bootstrap.ci95_lb / 100).toFixed(2) + "¢" : "—" },
+        { key: "bon", label: "Bonf. LB", num: true,
+          render: (s) => (s.bootstrap && s.bootstrap.bonferroni_lb !== null && s.bootstrap.bonferroni_lb !== undefined)
+            ? (s.bootstrap.bonferroni_lb / 100).toFixed(2) + "¢" : "—" },
+        { key: "gates", label: "Gates", render: (s) => {
+            const g = s.gates || {};
+            const pass = gateNames.filter((n) => g[n] && g[n].status === "pass").length;
+            const fail = gateNames.filter((n) => g[n] && g[n].status === "fail").length;
+            return pass + "/5 pass" + (fail ? ", " + fail + " fail" : "");
+          } },
+        { key: "promotion", label: "Verdict", render: (s) => {
+            if (s.promotion && s.promotion.robust_to_multiple_testing) return Z.badge("VERIFIED", "robust");
+            if (s.promotion && s.promotion.promising) return Z.badge("SIMULATED", "promising");
+            return Z.badge("GATED", "not promoted");
+          } },
+      ],
+    });
+
+    const gRows = [];
+    (doc.strategies || []).forEach((s) => {
+      gateNames.forEach((g, i) => {
+        const cell = (s.gates || {})[g] || { status: "not_evaluable", detail: "—" };
+        gRows.push({ strategy: s.id, gate: gateCols[i], status: cell.status, detail: cell.detail });
+      });
+    });
+    Z.table(Z.q("gates"), {
+      rows: gRows,
+      empty: "No gates evaluated.",
+      rowClass: (r) => r.status === "pass" ? "row-ok" : r.status === "fail" ? "row-bad" : "",
+      columns: [
+        { key: "strategy", label: "Strategy", mono: true },
+        { key: "gate", label: "Gate" },
+        { key: "status", label: "Status", render: (r) =>
+            Z.badge(r.status === "pass" ? "VERIFIED" : r.status === "fail" ? "FLAGGED" : "SIMULATED", r.status) },
+        { key: "detail", label: "Detail" },
+      ],
+    });
+
+    Z.table(Z.q("correlations"), {
+      rows: doc.correlations || [],
+      empty: "Not enough overlapping graded trades yet.",
+      columns: [
+        { key: "a", label: "Strategy A", mono: true },
+        { key: "b", label: "Strategy B", mono: true },
+        { key: "common_tickers", label: "Common markets", num: true },
+        { key: "pearson", label: "Pearson r", num: true,
+          render: (r) => r.pearson === null || r.pearson === undefined ? "—" : Z.fmt.num(r.pearson, 3) },
+        { key: "reason", label: "Note" },
+      ],
+    });
+
+    const topicRows = [];
+    (doc.strategies || []).forEach((s) => {
+      (s.by_topic || []).forEach((t) => topicRows.push({ strategy: s.id, ...t }));
+    });
+    Z.table(Z.q("topics"), {
+      rows: topicRows,
+      empty: "No graded trades to cut yet.",
+      columns: [
+        { key: "strategy", label: "Strategy", mono: true },
+        { key: "topic", label: "Topic" },
+        { key: "n", label: "Graded", num: true },
+        { key: "pnl_cents", label: "P&L", num: true,
+          render: (t) => (t.pnl_cents / 100).toFixed(2) + "¢" },
+      ],
+    });
+
+    Z.table(Z.q("trades"), {
+      rows: (doc.trades || []).slice(0, 60),
+      empty: "No trades yet — waiting for recorded signals.",
+      rowClass: (t) => t.state === "won" ? "row-ok" : t.state === "lost" ? "row-bad" : "",
+      columns: [
+        { key: "entry_ts", label: "Entry time", mono: true },
+        { key: "strategy_id", label: "Strategy", mono: true },
+        { key: "topic", label: "Topic" },
+        { key: "side", label: "Side" },
+        { key: "entry_price_cents", label: "Entry", num: true,
+          render: (t) => "$" + (t.entry_price_cents / 100).toFixed(2) },
+        { key: "fee_cents", label: "Fee", num: true,
+          render: (t) => (t.fee_cents / 100).toFixed(2) + "¢" },
+        { key: "fill_quality", label: "Liquidity" },
+        { key: "state", label: "State", render: (t) =>
+            Z.badge(t.state === "won" ? "VERIFIED" : t.state === "lost" ? "FLAGGED" : "SIMULATED", t.state) },
+        { key: "pnl_cents", label: "P&L", num: true,
+          render: (t) => t.pnl_cents === null || t.pnl_cents === undefined ? "—"
+            : (t.pnl_cents / 100).toFixed(2) + "¢" },
+        { key: "reason", label: "Signal" },
+        { key: "settlement_source", label: "Settlement", mono: true,
+          render: (t) => t.settlement_source ? Z.link(t.settlement_source, "source") : "—" },
+      ],
+    });
+
+    const prov = Z.q("provenance-kv");
+    [
+      ["Price snapshots", "data_refresh.yml job → demo-api.kalshi.co public GET /markets"],
+      ["Candlesticks / results", backfill.endpoint_evidence
+        ? "marketlab.yml job → GET /markets/candlesticks, GET /markets/{ticker}"
+        : "not fetched yet (first marketlab run pending)"],
+      ["Spec evidence (schemas)", "https://github.com/Foxnet-Lab/kalshi/blob/main/specs/openapi.yaml"],
+      ["Fee schedule", doc.fee_schedule_url || "https://kalshi.com/docs/kalshi-fee-schedule.pdf"],
+      ["Generated", Z.fmt.ts(doc.generated_at)],
+      ["Data class", doc.data_class || "—"],
+    ].forEach(([k, v]) => {
+      prov.appendChild(Z.el("dt", { text: k }));
+      const dd = Z.el("dd", {});
+      if (String(v).startsWith("http")) dd.appendChild(Z.link(v, v));
+      else dd.textContent = String(v);
+      prov.appendChild(dd);
+    });
+
+    const bk = Z.q("backfill-kv");
+    [
+      ["Status", backfill.status || "not run yet"],
+      ["Fetched", Z.fmt.ts(backfill.fetched_at)],
+      ["Candle files", backfill.candle_files === undefined ? "—" : String(backfill.candle_files)],
+      ["Resolutions recorded", backfill.resolutions_recorded === undefined ? "—" : String(backfill.resolutions_recorded)],
+    ].forEach(([k, v]) => {
+      bk.appendChild(Z.el("dt", { text: k }));
+      bk.appendChild(Z.el("dd", { text: String(v) }));
+    });
+    if (backfill.errors && backfill.errors.length) {
+      Z.banner(Z.q("backfill-errors"), {
+        tone: "blocked",
+        title: "Backfill recorded " + backfill.errors.length + " error(s)",
+        text: "Failures are recorded as-is; no value was guessed. See Flagged for review.",
+        items: backfill.errors.slice(0, 6),
+      });
+    }
+  } catch (e) {
+    Z.fail(Z.q("lab-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

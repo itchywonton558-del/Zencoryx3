@@ -35,6 +35,9 @@ jobs:
       - name: Site checks — internal links, JSON, ledger chain, prereg hashes, secret scan
         run: python -m pipeline.cli check-site
 
+      - name: Falsification harness (quick) — the gates must be able to say no
+        run: python3 tools/falsify.py --quick --out /tmp/falsification_ci.json
+
       - name: Earlier sessions' link check + public-artifact staging still passes
         run: python python/site_check.py
 

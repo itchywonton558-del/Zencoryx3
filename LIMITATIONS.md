@@ -106,7 +106,49 @@ than being deleted or silently folded into this file. Their findings remain open
 still open; where this document contradicts one of theirs, this document describes what was
 executed in *this* session and says so.
 
-## 8. Session `arena-0beb8db7` — props pipeline review, cadence, paper strategy (2026-12-17)
+## 8. Session `arena/075a2528-zencoryx3` — scheduled execution safety audit (2026-12-17)
+
+- **High-severity workflow irregularity found and contained:** the previous `.github/workflows/daily.yml`
+  passed exchange credentials to `src.paper.trader` even though `README.md` describes `src/` as
+  unvalidated and the trader builds its daily signal set from generated fixtures. It also called
+  `scripts/run_backtest.py`, which is absent from the repository, and passed secret names that do not
+  match the trader's expected environment variable names. That combination could not prove safe,
+  verified demo execution and could fail at runtime.
+- A concurrent session, `arena/6052904a`, merged the stronger fix in PR #33 before this audit's
+  integration: the current daily workflow is read-only, has no exchange credentials or order runner,
+  and runs tests, a registered-source reachability probe, preregistration checks, gated build/site
+  validation, and evidence artifact upload. A workflow regression test was added there. This session's
+  proposed simulated-workflow variant was dropped during rebase so it would not overwrite that work.
+- The automated schedule is therefore a validation cycle, **not** an automated Kalshi demo-account
+  trading system. A local run of the separate `pipeline.cli paper` simulator returned
+  `data_class: SIMULATED`, a valid local ledger, and refused settlement when final-score cells were
+  unverified; that synthetic output is not evidence of profitability. No network call, demo account
+  request, or order was made in this audit. Demo execution remains disabled pending verified live
+  inputs, a vetted execution path, and end-to-end account acceptance. See `COORDINATION.md`.
+- Verification on the rebased checkout: `.venv/bin/python -m pytest -q tests python/tests` →
+  **255 passed**, including the upstream workflow regression test. `python -m pipeline.cli prereg`
+  and `check-site` also passed (7 frozen registrations, 70 internal links, zero secret-scan hits).
+
+## 9. Live demo execution path — session `arena-5275780a` (2026-12-17)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Supplied Ed25519 key loads and derives the published public key | **verified locally** | `3d9e7741…36bfc5` matches `artifacts/signing_selfcheck.json`; key used in memory only, never written to the repo |
+| `src/kalshi/client.py` speaks the real v2 unified-book schema | **fixed** | `POST /portfolio/events/orders`, `side=bid\|ask`, `price` dollars, `count` string; regression tests in `tests/test_kalshi_v2_schema.py` |
+| Orderbook route aligned with the real API | **fixed** | `GET /markets/{ticker}/orderbook` (emulator keeps `/orderbooks/{ticker}` as an alias) |
+| Orders refused on a non-demo host | **added** | `src/kalshi/client.py::_check_demo`; test `test_client_refuses_a_non_demo_host` |
+| Emulator accepts the same v2 routes | **added** | `POST /portfolio/events/orders`, `DELETE /portfolio/events/orders/{id}`, `GET /markets/{ticker}/orderbook` |
+| `LIVE_DEMO` on synthetic fixture signals | **fail-closed** | refused unless `--allow-synthetic-signals`; every pick/trade stamped `signal_source=SIMULATED_FIXTURE` |
+| Scheduled demo-live workflow | **added** | `.github/workflows/demo_live.yml`; writes `blocked` evidence when secrets are absent, never prints key material |
+| **Still open:** repo secrets cannot be set from this session | **blocked** | `gh secret set` → `403 Resource not accessible by integration` (token lacks `actions: write`). Until the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, the workflow records `blocked` and no demo order is placed. |
+| **Still open:** Kalshi acceptance of a signed request | **unproven** | the demo hosts are unreachable from the sandbox (curl `35`); the v2 schema is confirmed by a third-party reference, not by Kalshi's own docs or the demo host (F-10). |
+
+**Manual review needed:** add the two repository secrets (one time, by a token with
+`actions: write`), then trigger `Live demo trading (v2, fail-closed)` manually. The first run's
+`reports/live_demo/run.json` is the acceptance test for the signed request.
+
+
+## 10. Session `arena-0beb8db7` — props pipeline review, cadence, paper strategy (2026-12-17)
 
 Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a368d`).
 

@@ -21,7 +21,7 @@ was deleted during the final merge.
 
 | Tree | What it is | State |
 |---|---|---|
-| `pipeline/`, `tests/`, `prereg/`, `artifacts/`, `docs/` | this session's engine and the **published site** (20 pages, gate-driven) | runs end to end, 151 tests |
+| `pipeline/`, `tests/`, `prereg/`, `artifacts/`, `docs/` | this session's engine and the **published site** (gate-driven) | runs end to end, 259 tests |
 | `python/`, `src/`, `assets/`, `data/`, `official_data/`, `reviews/`, root `*.html` | earlier sessions' clients, pipeline, captures and pages | preserved; `python/` execution path disabled, `src/` unvalidated |
 | `docs/legacy/` | the earlier sessions' published pages and markdown docs, archived verbatim with their own `assets/` | browsable, self-contained |
 
@@ -110,7 +110,8 @@ is `pipeline/build/build_site.py`). Projection and Bet surfaces never share a ta
 | `paper.html` | **bet** | paper trades, categorised outcomes, equity, luck z per team |
 | `ledger.html` | audit | hash chain, re-verified **in your browser**, seal and settlement proofs |
 | `flagged.html` | review | every unverified cell and irregularity, severity-filtered |
-| `sources.html` | review | 22-source registry, probe results, `url_validated` badges |
+| `sources.html` | review | source registry, probe results, `url_validated` badges |
+| `falsification.html` | research | can the gates fail? calibrated null vs planted edge, and the sample size an edge needs |
 | `questions.html` | review | 15 open questions, what would change each answer |
 | `suggestions.html` | review | UI and research proposals |
 | `limitations.html` | review | tool-by-tool limits, data/model/security limits, maintain log |
@@ -120,7 +121,7 @@ is `pipeline/build/build_site.py`). Projection and Bet surfaces never share a ta
 
 ```bash
 python3 -m pipeline.cli check-site      # links, JSON, secret scan, ledger chain, prereg hashes
-python3 -m pytest tests/ -q             # 134 tests
+python3 -m pytest tests/ -q             # 259 tests across both suites
 # in a browser: ledger.html re-hashes every entry with WebCrypto and compares the chain head
 ```
 

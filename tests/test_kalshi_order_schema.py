@@ -72,8 +72,10 @@ def signer():
 
 
 @pytest.fixture()
-def client(signer):
-    return KalshiClient(env="demo", signer=signer)
+def client(signer, monkeypatch):
+    # Every mutating request in these unit tests is intercepted by Recorder; opt-in is explicit.
+    monkeypatch.setenv("KALSHI_ENABLE_DEMO_ORDERS", "1")
+    return KalshiClient(env="demo", signer=signer, allow_demo_mutations=True)
 
 
 def _post_path(rec):
@@ -104,17 +106,45 @@ def test_v2_order_body_maps_side_action_to_book(recorder, client, side, action, 
     assert "yes_price" not in body and "no_price" not in body
 
 
+def test_mutations_fail_closed_without_two_explicit_opt_ins(recorder, signer, monkeypatch):
+    monkeypatch.delenv("KALSHI_ENABLE_DEMO_ORDERS", raising=False)
+    guarded = KalshiClient(env="demo", signer=signer)
+    response = guarded.create_order(ticker="T", side="yes", action="buy", count=1,
+                                    yes_price=50)
+    assert response.ok is False
+    assert response.error_kind == "safety"
+    assert recorder.calls == []
+
+
+def test_mutations_never_enable_for_non_demo_environment(recorder, signer, monkeypatch):
+    monkeypatch.setenv("KALSHI_ENABLE_DEMO_ORDERS", "1")
+    guarded = KalshiClient(env="prod", signer=signer, allow_demo_mutations=True)
+    response = guarded.request("POST", "/portfolio/events/orders", body={}, signed=True)
+    assert response.ok is False
+    assert response.error_kind == "safety"
+    assert recorder.calls == []
+
+
+def test_mutations_reject_custom_or_production_hosts(recorder, signer, monkeypatch):
+    monkeypatch.setenv("KALSHI_ENABLE_DEMO_ORDERS", "1")
+    guarded = KalshiClient(env="demo", signer=signer,
+                          base_url="https://api.kalshi.com", allow_demo_mutations=True)
+    response = guarded.request("POST", "/portfolio/events/orders", body={}, signed=True)
+    assert response.ok is False
+    assert response.error_kind == "safety"
+    assert recorder.calls == []
+
+
 def test_default_schema_is_v2_not_the_deprecated_endpoint(recorder, client):
     client.create_order(ticker="T", side="yes", action="buy", count=1, yes_price=50)
     assert "/portfolio/events/orders" in _post_path(recorder)["url"]
 
 
-def test_legacy_schema_still_available(recorder, client):
-    client.create_order(ticker="T", side="yes", action="buy", count=1, yes_price=50,
-                        schema="legacy")
-    post = _post_path(recorder)
-    assert post["url"].endswith("/trade-api/v2/portfolio/orders")
-    assert post["body"]["yes_price"] == 50
+def test_deprecated_legacy_schema_is_refused(recorder, client):
+    with pytest.raises(ValueError, match="deprecated"):
+        client.create_order(ticker="T", side="yes", action="buy", count=1, yes_price=50,
+                            schema="legacy")
+    assert recorder.calls == []
 
 
 def test_cancel_uses_events_path(recorder, client):
@@ -123,12 +153,19 @@ def test_cancel_uses_events_path(recorder, client):
     assert call["url"].endswith("/trade-api/v2/portfolio/events/orders/o-9")
 
 
+def test_cancel_rejects_path_injection(recorder, client):
+    with pytest.raises(ValueError, match="order_id"):
+        client.cancel_order("../../portfolio/orders/o-1")
+    assert recorder.calls == []
+
+
 @pytest.mark.parametrize("kwargs,match", [
     (dict(side="maybe", action="buy", yes_price=50), "side must be"),
     (dict(side="yes", action="hold", yes_price=50), "action must be"),
     (dict(side="yes", action="buy"), "missing yes_price"),
     (dict(side="yes", action="buy", yes_price=0), "1..99"),
     (dict(side="yes", action="buy", yes_price=100), "1..99"),
+    (dict(side="yes", action="buy", yes_price=50.5), "integer"),
 ])
 def test_bad_order_input_raises_before_any_request(recorder, client, kwargs, match):
     with pytest.raises(ValueError, match=match):
@@ -136,8 +173,20 @@ def test_bad_order_input_raises_before_any_request(recorder, client, kwargs, mat
     assert recorder.calls == []
 
 
+@pytest.mark.parametrize("kwargs", [
+    {"ticker": "T", "count": 0},
+    {"ticker": "T", "count": 1.5},
+    {"ticker": "T", "count": True},
+    {"ticker": " ", "count": 1},
+])
+def test_invalid_count_or_ticker_is_rejected(kwargs, recorder, client):
+    with pytest.raises(ValueError):
+        client.create_order(side="yes", action="buy", yes_price=50, **kwargs)
+    assert recorder.calls == []
+
+
 def test_unknown_schema_raises(recorder, client):
-    with pytest.raises(ValueError, match="unknown order schema"):
+    with pytest.raises(ValueError, match="unsupported or deprecated order schema"):
         client.create_order(ticker="T", side="yes", action="buy", count=1, yes_price=50,
                             schema="v3")
     assert recorder.calls == []

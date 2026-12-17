@@ -4,6 +4,9 @@
     python -m pipeline.cli prereg         # freeze/verify strategy pre-registrations
     python -m pipeline.cli lab            # simulate + grade the strategy set
     python -m pipeline.cli paper          # paper trades (simulated fills) + ledger entries
+    python -m pipeline.cli collect-nba    # NBA CDN results (two-source verified) → artifacts/
+    python -m pipeline.cli collect-kalshi # Kalshi demo live markets → docs/data/live/
+    python -m pipeline.cli paper-live     # paper trades on live quotes (simulated fills)
     python -m pipeline.cli build          # rebuild docs/data/*.json with gate results
     python -m pipeline.cli check-site     # links, JSON, ledger chain, secret scan
     python -m pipeline.cli signing-check  # local Ed25519 self-check (no network, no key output)
@@ -280,6 +283,22 @@ def cmd_check_site() -> dict[str, Any]:
     checks["internal_links"] = link_count
     failures.extend(f"broken link -> {b}" for b in broken)
 
+    # Links that pages render from JSON at runtime are invisible to the static
+    # scan above. flagged.json is the one that carries them, and a "docs/..."
+    # prefix there used to resolve to docs/docs/... (404) on the live site.
+    data_links, data_broken = 0, []
+    flagged = parsed.get("flagged.json") or {}
+    for item in flagged.get("items", []):
+        link = item.get("link") or ""
+        if not link or link.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        data_links += 1
+        target = os.path.normpath(os.path.join(DOCS, link.split("?")[0]))
+        if not os.path.exists(target):
+            data_broken.append(f"{item.get('id')}: {link}")
+    checks["data_links"] = data_links
+    failures.extend(f"broken data link -> {b}" for b in data_broken)
+
     # secret scan (key material must never reach a published file)
     secret_hits = []
     for dirpath, _, files in os.walk(DOCS):
@@ -367,6 +386,21 @@ def cmd_kalshi_status(env: str = "demo") -> dict[str, Any]:
     return out
 
 
+def cmd_collect_nba() -> dict[str, Any]:
+    from .collectors.nba_cdn import run
+    return run()
+
+
+def cmd_collect_kalshi() -> dict[str, Any]:
+    from .collectors.kalshi_live import run
+    return run()
+
+
+def cmd_paper_live() -> dict[str, Any]:
+    from .kalshi.paper_live import run
+    return run()
+
+
 # --------------------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------------------
@@ -412,6 +446,15 @@ def main(argv: list[str] | None = None) -> int:
         if "--env" in args:
             env = args[args.index("--env") + 1]
         print(json.dumps(cmd_kalshi_status(env), indent=2))
+        return 0
+    if cmd == "collect-nba":
+        print(json.dumps(cmd_collect_nba(), indent=2))
+        return 0
+    if cmd == "collect-kalshi":
+        print(json.dumps(cmd_collect_kalshi(), indent=2))
+        return 0
+    if cmd == "paper-live":
+        print(json.dumps(cmd_paper_live(), indent=2))
         return 0
     if cmd == "all":
         print("probe:", json.dumps({k: v for k, v in cmd_probe().items()

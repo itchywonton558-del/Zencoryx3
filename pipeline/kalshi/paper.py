@@ -21,12 +21,14 @@ either measured from its own trade log or absent.
 from __future__ import annotations
 
 import json
+import math
 import os
 import uuid
 from dataclasses import dataclass, asdict, field
 from typing import Any, Iterable
 
-from ..core.provenance import VERIFIED, Cell, iso, utcnow
+from ..core.provenance import (FRESHNESS_HOURS, SIMULATED, VERIFIED, Cell, Source,
+                               freshness_gate, iso, provenance_gate, utcnow)
 from ..core.stats import luck_z
 from .fees import fee_per_contract, trade_fee_usd
 
@@ -54,6 +56,8 @@ class Trade:
     settled_at: str | None = None
     model_prob: float | None = None
     seal_hash: str | None = None
+    settlement_data_class: str | None = None  # VERIFIED | SIMULATED
+    settlement_evidence: dict[str, Any] | None = None
     notes: str = ""
 
     @property
@@ -83,8 +87,14 @@ class PaperAccount:
     ledger_entries: int = 0
 
     def __post_init__(self) -> None:
+        if not math.isfinite(self.starting_cash) or self.starting_cash < 0:
+            raise ValueError("starting_cash must be finite and non-negative")
         if self.cash is None:
             self.cash = self.starting_cash
+        elif not math.isfinite(self.cash) or self.cash < 0:
+            raise ValueError("cash must be finite and non-negative")
+        if not math.isfinite(self.fee_coefficient) or self.fee_coefficient < 0:
+            raise ValueError("fee_coefficient must be finite and non-negative")
 
     # ---- io ---------------------------------------------------------------------------
     @classmethod
@@ -114,10 +124,18 @@ class PaperAccount:
         side = side.upper()
         if side not in ("YES", "NO"):
             raise ValueError("side must be YES or NO")
-        if not 0.01 <= price <= 0.99:
-            raise ValueError("price must be inside 0.01..0.99 dollars")
-        if contracts <= 0:
-            raise ValueError("contracts must be positive")
+        if (not isinstance(price, (int, float)) or isinstance(price, bool)
+                or not math.isfinite(price) or not 0.01 <= price <= 0.99):
+            raise ValueError("price must be finite and inside 0.01..0.99 dollars")
+        if not isinstance(contracts, int) or isinstance(contracts, bool) or contracts <= 0:
+            raise ValueError("contracts must be a positive integer")
+        if (model_prob is not None and
+                (not isinstance(model_prob, (int, float)) or isinstance(model_prob, bool)
+                 or not math.isfinite(model_prob) or not 0 <= model_prob <= 1)):
+            raise ValueError("model_prob must be finite and inside 0..1")
+        if quote_size is not None and (not isinstance(quote_size, int)
+                                       or isinstance(quote_size, bool) or quote_size < 0):
+            raise ValueError("quote_size must be a non-negative integer")
 
         filled, partial = contracts, False
         if quote_size is not None:
@@ -130,10 +148,20 @@ class PaperAccount:
         fee = trade_fee_usd(filled, price, self.fee_coefficient)
         cost = price * filled
         if cost + fee > self.cash:
-            affordable = int(max(0, (self.cash - 0.01) // price))
-            if affordable <= 0:
-                return {"filled": 0, "reason": "insufficient cash", "partial": False}
-            filled, partial = affordable, True
+            # Find the largest size affordable after fees. The fee is rounded and therefore
+            # cannot safely be approximated by dividing cash by price.
+            lo, hi = 0, filled
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                mid_total = mid * price + trade_fee_usd(mid, price, self.fee_coefficient)
+                if mid_total <= self.cash:
+                    lo = mid
+                else:
+                    hi = mid - 1
+            filled = lo
+            partial = True
+            if filled <= 0:
+                return {"filled": 0, "reason": "insufficient cash after fees", "partial": False}
             fee = trade_fee_usd(filled, price, self.fee_coefficient)
             cost = price * filled
 
@@ -153,13 +181,55 @@ class PaperAccount:
 
     def settle_trade(self, trade_id: str, resolution: str,
                      verified_cells: dict[str, Cell] | None = None,
-                     ts: str | None = None) -> dict[str, Any]:
-        """Book a settlement. Refuses if a final score is supplied but not VERIFIED."""
-        if verified_cells is not None:
-            bad = [k for k, c in verified_cells.items() if c.status != VERIFIED]
-            if bad:
+                     sources: dict[str, Source] | None = None,
+                     ts: str | None = None, *,
+                     allow_simulated: bool = False) -> dict[str, Any]:
+        """Settle with live provenance, or explicitly mark a synthetic simulation.
+
+        Production settlement requires VERIFIED cells backed by live Source records. The
+        simulation bypass is intentionally explicit and is recorded on the trade so these
+        outcomes cannot be confused with verified account performance.
+        """
+        if resolution not in {"YES", "NO", "VOID"}:
+            return {"settled": False, "reason": "resolution must be YES, NO or VOID"}
+        if allow_simulated:
+            data_class = SIMULATED
+            evidence = {"resolution": resolution, "note": "explicit synthetic settlement"}
+        else:
+            if not verified_cells:
+                return {"settled": False, "reason": "verified settlement evidence is required"}
+            if not sources:
+                return {"settled": False, "reason": "live source registry is required"}
+            check = provenance_gate(verified_cells, sources)
+            if not check.passed:
                 return {"settled": False,
-                        "reason": "final score unverified for: " + ", ".join(bad)}
+                        "reason": "settlement provenance rejected: " + "; ".join(check.reasons)}
+            outcome = verified_cells.get("market_resolution")
+            if outcome is None or str(outcome.value).upper() != resolution:
+                return {"settled": False,
+                        "reason": "verified market_resolution cell must match the requested result"}
+            data_class = VERIFIED
+            used_ids = sorted({c.source_id for c in verified_cells.values() if c.source_id})
+            stale = []
+            for sid in used_ids:
+                source = sources[sid]
+                if source.dataset not in FRESHNESS_HOURS:
+                    stale.append(f"{sid}: no registered freshness window for {source.dataset!r}")
+                    continue
+                freshness = freshness_gate(source.dataset, source)
+                age = source.age_hours()
+                if not freshness.passed:
+                    stale.append(f"{sid}: " + "; ".join(freshness.reasons))
+                elif age is not None and age < 0:
+                    stale.append(f"{sid}: retrieval timestamp is in the future")
+            if stale:
+                return {"settled": False,
+                        "reason": "settlement source freshness rejected: " + " | ".join(stale)}
+            evidence = {
+                "resolution": resolution,
+                "cells": {k: c.to_dict() for k, c in sorted(verified_cells.items())},
+                "sources": {sid: sources[sid].to_dict() for sid in used_ids},
+            }
         t = next((x for x in self.trades if x.trade_id == trade_id), None)
         if t is None:
             return {"settled": False, "reason": "unknown trade_id"}
@@ -175,13 +245,19 @@ class PaperAccount:
             t.state = "won" if win else "lost"
             t.payout = float(t.contracts) if win else 0.0
         t.settled_at = ts or iso(utcnow())
+        t.settlement_data_class = data_class
+        t.settlement_evidence = evidence
         self.cash += t.payout
         self.realized += t.pnl()
-        return {"settled": True, "state": t.state, "payout": t.payout, "pnl": t.pnl()}
+        return {"settled": True, "state": t.state, "payout": t.payout,
+                "pnl": t.pnl(), "data_class": data_class}
 
     def settle_event(self, event_ticker: str, resolution: str,
-                     verified_cells: dict[str, Cell] | None = None) -> dict[str, Any]:
-        rows = [self.settle_trade(t.trade_id, resolution, verified_cells)
+                     verified_cells: dict[str, Cell] | None = None,
+                     sources: dict[str, Source] | None = None, *,
+                     allow_simulated: bool = False) -> dict[str, Any]:
+        rows = [self.settle_trade(t.trade_id, resolution, verified_cells, sources,
+                                  allow_simulated=allow_simulated)
                 for t in self.trades if t.event_ticker == event_ticker and t.state == "open"]
         return {"event_ticker": event_ticker, "resolution": resolution,
                 "trades": rows,
@@ -253,6 +329,7 @@ class PaperAccount:
             "luck": self.luck(),
             "by_strategy": self.by("strategy_id"),
             "by_category": self.by("category"),
+            "by_settlement_data_class": self.by("settlement_data_class"),
             "by_market_type": self.by("market_type"),
             "by_league": self.by("league"),
             "fee_breakdown": self.fee_breakdown(),
