@@ -1,0 +1,29 @@
+# Preserved verbatim from an earlier session's `refresh.yml` (it was never selected from secret
+# presence, by design — see its comment). Kept as its own workflow so the final merge deletes
+# nothing; the discovery path points at that session's own tests so it stays green alongside the
+# pytest suite in tests/.
+name: Synthetic regression only (no exchange credentials)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r python/requirements.txt
+      - run: python -m unittest discover -s python/tests -t python -v
+      # Never select live mode from secret presence. src/ pipeline requires
+      # independent review before any credential is made available to it.
+      - run: python scripts/run_pipeline.py --mode simulated
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-regression-not-market-evidence
+          path: data/

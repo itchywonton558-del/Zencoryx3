@@ -70,3 +70,13 @@ says so.
 
 Until one of those happens, the honest headline is: **the machinery runs end to end and publishes
 nothing that isn't verified.**
+
+## 6. Archived work from other sessions
+
+Earlier sessions in this repository published their own site and their own limitations document
+(`L-01`…`L-10`, including the Kalshi legacy order endpoint returning `410 Gone` and the demo market
+field-name mismatch). That content is preserved verbatim under
+[`docs/legacy/`](docs/legacy/) — `LIMITATIONS.md`, `AUDIT-2026-12-17.md`, and their pages — rather
+than being deleted or silently folded into this file. Their findings remain open where they are
+still open; where this document contradicts one of theirs, this document describes what was
+executed in *this* session and says so.

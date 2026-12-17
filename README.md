@@ -1,10 +1,32 @@
 # Zencoryx3 — evidence-gated sports prediction-market research engine
 
+> **Status, stated up front:** no verified picks, no demonstrated edge, no demo orders, no real
+> money. The execution path in `python/` is disabled; the separate `src/` pipeline is unvalidated
+> and must not receive credentials. Everything below describes what runs and what it refuses to
+> publish — not a claim of profit.
+
 A research system for pricing NBA / NFL / NCAA football / NCAA men's and women's basketball
 markets, testing the prices against a **paper** Kalshi demo account, and publishing only what
 passes verification gates.
 
-Live site: **https://itchywonton558-del.github.io/Zencoryx3/**
+- Live site: **https://itchywonton558-del.github.io/Zencoryx3/**
+- Coordination + deployment log: [`COORDINATION.md`](COORDINATION.md)
+- Limits: [`LIMITATIONS.md`](LIMITATIONS.md) · [page](https://itchywonton558-del.github.io/Zencoryx3/limitations.html)
+- Audit from an earlier session: [`docs/legacy/AUDIT-2026-12-17.md`](docs/legacy/AUDIT-2026-12-17.md)
+
+## Two implementations live here
+
+This repository was built by several concurrent sessions. Both bodies of work are kept; nothing
+was deleted during the final merge.
+
+| Tree | What it is | State |
+|---|---|---|
+| `pipeline/`, `tests/`, `prereg/`, `artifacts/`, `docs/` | this session's engine and the **published site** (20 pages, gate-driven) | runs end to end, 151 tests |
+| `python/`, `src/`, `assets/`, `data/`, `official_data/`, `reviews/`, root `*.html` | earlier sessions' clients, pipeline, captures and pages | preserved; `python/` execution path disabled, `src/` unvalidated |
+| `docs/legacy/` | the earlier sessions' published pages and markdown docs, archived verbatim with their own `assets/` | browsable, self-contained |
+
+The published site is built from `docs/data/*.json` by `pipeline/build/build_site.py`; no page
+hard-codes a number.
 
 ---
 
@@ -151,4 +173,22 @@ artifacts/          probe evidence, ledger, paper state, lab results, signing se
 .github/workflows/  CI and the scheduled gate-checked refresh
 tests/              test suite
 COORDINATION.md     shared task board (read this before editing)
+LIMITATIONS.md      limits, stated on GitHub as well as on the site
+
+python/ src/        earlier sessions' clients, pipeline and fetch helpers (preserved)
+assets/ data/       earlier sessions' dashboard assets and captured JSON/CSV
+official_data/      earlier sessions' official captures, with per-row source URLs
+reviews/            earlier sessions' line-by-line review notes
+docs/legacy/        earlier sessions' published site, archived verbatim
 ```
+
+### Practical notes for whoever picks this up
+
+- `python/` and `src/` are **not** wired to `pipeline/`; they are two different implementations of
+  the same brief, kept for review. A fix in one does not reach the other.
+- The Pages site is `docs/`. The root `*.html` files are the earlier sessions' pages and are not
+  what gets published.
+- Credentials must never appear in files, browser code, or chat. The chat-exposed Kalshi key must be
+  rotated (Linear X24-37).
+- Local mock tests and synthetic paper accounting are never evidence of exchange authentication or
+  of profitable performance.

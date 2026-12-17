@@ -1,0 +1,21 @@
+{
+  "mode": "SIMULATED",
+  "arenas": [
+    {
+      "team": "SIM Team 0",
+      "arena": "Sim Arena",
+      "lat": 42.36,
+      "lon": -71.05,
+      "source_url": "https://www.nba.com",
+      "verified": false
+    },
+    {
+      "team": "SIM Team 1",
+      "arena": "Sim Arena",
+      "lat": 40.75,
+      "lon": -73.99,
+      "source_url": "https://www.nba.com",
+      "verified": false
+    }
+  ]
+}

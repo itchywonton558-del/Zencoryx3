@@ -1,26 +1,44 @@
 # --- secrets: never commit key material ---
 .env
 .env.*
+!.env.example
 secrets/
 *.pem
 *.key
 *.p8
 kalshi_private*
+kalshi_private_key*
+config/kalshi_demo_credentials.env
+config/kalshi_demo_credentials.env.example
 /tmp_keys/
 
 # --- python ---
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
 .ruff_cache/
 
 # --- node (unused by the site, which is dependency-free) ---
 node_modules/
 npm-debug.log*
+dist/
+build/
+_site/
 
 # --- generated, large, or machine-local ---
 /artifacts/live/
 *.sqlite
 *.db
+*.log
 .DS_Store
+.vscode/
+.idea/
+
+# --- other sessions' runtime logs and optional raw capture files ---
+data/kalshi/*.log
+data/demo/*.log
+data/site/kalshi_error.txt
+data/injuries/pdfs/*.pdf

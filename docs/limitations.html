@@ -144,14 +144,26 @@
         <tr><th>When (UTC)</th><th>What was tried</th><th>Result</th><th>Next step</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">2026-12-17 00:03</td><td>curl the five Kalshi/NBA/ESPN hosts</td><td>all <code>000</code> (no connection)</td><td>run <code>pipeline.cli probe</code> with egress</td></tr>
+        <tr><td class="mono">2026-12-17 00:03</td><td>curl the five Kalshi/NBA/ESPN hosts</td><td>all <code>000</code>: the egress proxy resets the TLS handshake</td><td><code>pipeline.cli probe</code> on a host with egress (<code>refresh.yml</code>)</td></tr>
         <tr><td class="mono">2026-12-17 00:03</td><td><code>git ls-tree</code> on all six sibling Arena branches</td><td>2 files each: a coordination claim and README, no implementation</td><td>recorded as handoff in COORDINATION.md</td></tr>
-        <tr><td class="mono">2026-12-17 00:05</td><td>Ed25519 signing self-check with an ephemeral key</td><td>signature verifies locally; API acceptance untested</td><td>X24-39</td></tr>
+        <tr><td class="mono">2026-12-17 00:15</td><td>Ed25519 signing self-check with the demo key supplied in chat, written to <code>/tmp</code> and shredded after one use</td><td>signature verifies <em>locally</em> against the derived public key; no API acceptance, nothing written to the repo</td><td>rotate the key (X24-37), confirm acceptance (X24-39)</td></tr>
         <tr><td class="mono">2026-12-17 00:08</td><td><code>pipeline.cli build</code> with no verified sources</td><td>14 data files built, 0 publishable datasets, 0 picks, ledger verifies</td><td>expected state until sources validate</td></tr>
-        <tr><td class="mono">2026-12-17 00:10</td><td><code>pytest tests/ -q</code></td><td>132 passed</td><td>keep green in CI</td></tr>
+        <tr><td class="mono">2026-12-17 00:28</td><td><code>pytest tests/ -q</code></td><td>151 passed (134 here + 17 from the merged earlier suite)</td><td>keep green in CI</td></tr>
         <tr><td class="mono">2026-12-17 00:13</td><td>Linear + Notion connected apps</td><td>5 issues created (X24-37…41); review page created</td><td>mirror status weekly</td></tr>
       </tbody>
     </table>
+  </div>
+  <h2>Archived work from earlier sessions</h2>
+  <div class="card">
+    <p class="small">
+      Earlier sessions in this repository published their own dashboard and their own limitations
+      register (<code>L-01</code>…<code>L-10</code>). That material is preserved verbatim under
+      <a href="legacy/index.html">docs/legacy/</a> — including
+      <a href="legacy/LIMITATIONS.md">their LIMITATIONS.md</a> and
+      <a href="legacy/AUDIT-2026-12-17.md">their audit</a> — rather than deleted. Their open
+      findings are carried on the <a href="flagged.html">Flagged for Review</a> page; where the two
+      documents disagree, this page describes what was executed in this session.
+    </p>
   </div>
 </main>
 

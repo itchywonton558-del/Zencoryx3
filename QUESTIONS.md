@@ -1,0 +1,79 @@
+# Open Questions — Information Needed Before Any Decision
+
+> No decision should be made on unverified data. Each item below states what
+> is missing, why it matters, and how to discover it. Owner input is **not**
+> required for the system to run — items are auto-flagged until resolved.
+
+## Q1. DraftKings odds — official feed?
+- **Missing:** A documented, licensed DraftKings odds feed (API or export).
+- **Why:** Edge = model prob − implied prob. Without a sourced price, every
+  edge is unverified and picks must stay blank.
+- **Discover:** Request DraftKings affiliate/data API; interim: sourced daily
+  snapshot (screenshot/CSV with timestamp + URL) stored in `data/dk_snapshots/`.
+- **Status:** UNVERIFIED — DraftKings columns blank until sourced.
+
+## Q2. Kalshi demo account — key rotation + permissions?
+- **Missing:** Confirmation the pasted Ed25519 key is rotated; demo account
+  balance/position limits; whether demo fills are realistic (queue position).
+- **Why:** Paper-trade P&L is meaningless if fills are unrealistic.
+- **Discover:** Rotate key in Kalshi demo settings; record limits in
+  `data/kalshi_account.json` via `GET /portfolio/balance` in live mode.
+- **Status:** BLOCKED — key pasted in chat must be rotated (see LIMITATIONS L-02).
+
+## Q3. NCAA (NCAAB M/W, NCAAF) — official stats source of record?
+- **Missing:** Single source of record for schedule/results/stats (NCAA.com vs
+  Sports-Reference). They occasionally disagree on dates/times.
+- **Why:** Settlement + provenance gates need one authority.
+- **Discover:** Cross-check 20 games NCAA.com vs Sports-Reference; log diffs
+  in Flagged page; pick winner as source of record.
+- **Status:** UNVERIFIED — both listed; conflicts flagged.
+
+## Q4. NFL player props — official game logs?
+- **Missing:** Official per-play/player game logs for NFL props (NFL.com stats
+  vs Next Gen Stats). Player-prop lines need snap counts.
+- **Why:** 9/10 clear-rate needs reliable game logs.
+- **Discover:** Validate NFL.com player stats page against official NFL
+  gamebooks for 5 players; record source in fetchers.
+- **Status:** UNVERIFIED.
+
+## Q5. Injury report — revision cadence per league?
+- **Missing:** Confirmed revision times (NBA ~1:30pm ET, NFL Wed/Thu/Fri, NCAA varies).
+- **Why:** Banner must show revision + retrieval time; stale reports must gate rebuild.
+- **Discover:** Fetch each league PDF for 7 days, record `Last-Modified` / revision stamp.
+- **Status:** PARTIAL — NBA/NFL cadence documented; NCAA cadence unverified.
+
+## Q6. Kalshi sports markets — which series/tickers?
+- **Missing:** Exact Kalshi event series for NBA/NFL/NCAA player props (if any)
+  vs game-winner markets. Canvas trending events ≠ prop markets.
+- **Why:** Strategy S3 (momentum-jump) needs the right tickers.
+- **Discover:** `GET /events` + `GET /markets?series_ticker=...` in live mode;
+  record tickers in `data/kalshi_markets.json`.
+- **Status:** UNVERIFIED — dashboard groups by topic generically until tickers confirmed.
+
+## Q7. Bankroll / stake sizing?
+- **Missing:** Bankroll, max stake per bet, max daily exposure, Kelly fraction cap.
+- **Why:** Leaderboard ROI needs a stake rule to be comparable.
+- **Discover:** Default in code: flat 1 unit, Kelly capped at 25% — confirm or change in pre-registration.
+- **Status:** DEFAULT APPLIED — flagged for owner review, not blocking paper trades.
+
+## Q8. Settlement authority for props?
+- **Missing:** Who settles player props (DraftKings official stats vs NBA/NFL official)?
+  DNP / void rules?
+- **Why:** Ledger settlement must match the book's rule exactly.
+- **Discover:** DraftKings rules page per sport; encode void rule in pre-registration.
+- **Status:** UNVERIFIED — default: official league stats, DNP = void (no action).
+
+## Q9. Connected tools (Vercel/Supabase/Linear/Notion/Google) — in scope?
+- **Missing:** Whether to wire Supabase (ledger store), Vercel (dashboard host),
+  Linear (task tracking) in addition to GitHub Pages.
+- **Why:** User asked to build on the full suite but also said "use only github
+  for these sessions" — contradictory. Current build: GitHub only.
+- **Discover:** Owner confirms scope after reviewing LIMITATIONS.md.
+- **Status:** DEFERRED — GitHub-only build; connectors listed as future work.
+
+## Q10. Real-money readiness criteria?
+- **Missing:** Minimum paper-trade sample (e.g., 200 bets), min ROI, max drawdown,
+  min log-loss improvement before real money is discussed.
+- **Why:** Prevents premature real-money decisions on small samples.
+- **Discover:** Defaults in validation gates (see STRATEGY_HYPOTHESIS.md §5).
+- **Status:** DEFAULT APPLIED — flagged for owner review.
