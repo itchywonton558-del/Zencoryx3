@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-12-17T03:54:00Z",
+  "captured_by": "arena-561458a0 via page-fetch channel",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19SEAPHI?with_nested_markets=true",
+  "render_status": "SUCCESS",
+  "event": {
+    "event_ticker": "KXNFLGAME-26DEC19SEAPHI",
+    "series_ticker": "KXNFLGAME",
+    "sub_title": "SEA vs PHI (Dec 19)",
+    "settlement_sources": [{"name": "the Governing League", "url": "https://www.nfl.com/"}],
+    "markets": [
+      {
+        "ticker": "KXNFLGAME-26DEC19SEAPHI-PHI",
+        "title": "Philadelphia wins",
+        "yes_sub_title": "Philadelphia",
+        "status": "active",
+        "occurrence_datetime": "2026-12-20T01:00:00Z",
+        "yes_bid_dollars": "0.1500",
+        "yes_ask_dollars": "0.1600",
+        "yes_ask_size_fp": "386.50",
+        "no_ask_dollars": "0.8500",
+        "last_price_dollars": "0.1500",
+        "open_interest_fp": "1515.61",
+        "volume_fp": "386112.31"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC19SEAPHI-SEA",
+        "title": "Seattle wins",
+        "yes_sub_title": "Seattle",
+        "status": "active",
+        "occurrence_datetime": "2026-12-20T01:00:00Z",
+        "yes_bid_dollars": "0.8400",
+        "yes_ask_dollars": "0.8500",
+        "yes_ask_size_fp": "395.57",
+        "no_ask_dollars": "0.1600",
+        "last_price_dollars": "0.8400",
+        "open_interest_fp": "1282.34",
+        "volume_fp": "362386.01"
+      }
+    ]
+  }
+}

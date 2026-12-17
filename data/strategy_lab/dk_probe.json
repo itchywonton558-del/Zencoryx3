@@ -1,0 +1,25 @@
+{
+  "ts": "2026-12-17T03:47:45.296773+00:00",
+  "results": [
+    {
+      "url": "https://sportsbook.draftkings.com/api/v5/eventgroups/42648?format=json",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://sportsbook.draftkings.com/sites/US-SB/api/v5/eventgroups/42648?format=json",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://api.draftkings.com/sportsbook/v2/eventgroups/42648?format=json",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://sportsbook.draftkings.com/event/dal-mavericks-%40-phi-76ers/35200572?category=odds&subcategory=game-lines",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ]
+}

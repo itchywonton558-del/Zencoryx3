@@ -112,6 +112,26 @@
           <td>Calibration drifts silently. A weekly table makes drift visible before it costs money.</td>
           <td>small — the binned table already exists on Validation</td>
           <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-ok"><td class="mono">S16</td>
+          <td>Run demo orders through the <strong>signed Supabase Edge relay</strong> (vendored Ed25519), never the browser</td>
+          <td>The Edge function signs <code>timestamp+METHOD+path</code> with the PKCS#8 key held only in a Supabase secret, reads balance/positions/orders before every order, and fails closed when a price cannot be verified. Verified live 2026-12-17: signed balance HTTP 200, all gates HTTP 200.</td>
+          <td>done — <code>supabase/functions/zencoryx3-demo</code>, evidence in <code>data/demo_exec/</code></td>
+          <td><span class="badge verified">done</span></td></tr>
+        <tr class="row-warn"><td class="mono">S17</td>
+          <td>Harden the DraftKings odds channel: retry backoff + a second reader before refusing a cycle</td>
+          <td>NFL event pages render without odds (systematic), NBA event-page odds hydrate only sometimes, and the reader rate-limits under load. The relay already refuses instead of guessing; a second channel would turn refusals into fills without weakening the gate.</td>
+          <td>medium — reader fallback work</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S18</td>
+          <td>Watch for DraftKings to post Dec 18 NBA lines, then re-run the relay the same hour</td>
+          <td>Kalshi has Dec 18 games open (GSW@TOR, NYK@WAS) while DraftKings has not posted prices yet, so there is no both-sides pair to compare. The first gated order becomes possible the moment DK posts; a monitor removes the manual wait.</td>
+          <td>small — poll DK league page, call <code>?action=execute&amp;max=1</code></td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S19</td>
+          <td>Rotate the Ed25519 demo key that was pasted in chat (F-03) and delete the chat copy</td>
+          <td>The key is stored only in secrets today, but a chat log is not a vault. Rotation retires every copy at once; until then F-03 stays open and high.</td>
+          <td>small — new key in Vercel/Supabase secrets, revoke old</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
       </tbody>
     </table>
   </div>

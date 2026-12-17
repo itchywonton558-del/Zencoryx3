@@ -1,0 +1,55 @@
+{
+  "data_class": "EVIDENCE",
+  "generated_at": "2026-12-17T05:58:00Z",
+  "strategy": {
+    "id": "XVENUE_ML_v1",
+    "preregistration": "strategies/demo_lab/xvenue_ml_v1.json",
+    "sha256": "5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1",
+    "frozen_at": "2026-12-17T04:08:31Z"
+  },
+  "relay": {
+    "host": "supabase-edge",
+    "project_ref": "feaxzaenefobyfiuyyur",
+    "function_slug": "zencoryx3-demo",
+    "function_id": "2d278c7d-d1c3-4867-85a5-ca05554c7a8a",
+    "verify_jwt": false,
+    "url": "https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo",
+    "secrets_namespace": "XV3_* (XV3_KALSHI_KEY_ID, XV3_KALSHI_PRIVATE_KEY, XV3_KALSHI_BASE_URL, XV3_ENABLE_DEMO_TRADES, XV3_RELAY_TOKEN)",
+    "version_history": [
+      {"version": 1, "note": "health 200 (key_configured true)"},
+      {"version": 2, "note": "action=probe added; signed balance failed: unsupported algorithm (Edge WebCrypto lacks Ed25519); public markets 404 (missing /trade-api/v2 path prefix)"},
+      {"version": 3, "note": "path prefix + KALSHI-ACCESS-* header names fixed, but esm.sh remote import broke module load (health+probe both failed)"},
+      {"version": 4, "note": "accidental placeholder body (immediately superseded)"},
+      {"version": 5, "note": "vendored @noble/ed25519 inline; PKCS#8 prefix byte check wrong -> fell into RSA branch; public markets 200"},
+      {"version": 6, "note": "prefix check corrected (der[6]=05, der[9]=2b, der[10]=65, der[11]=70); RSA branch uses globalThis.crypto; signed balance 200"},
+      {"version": 7, "note": "execute max=1..3 param so a cycle fits caller timeouts"}
+    ]
+  },
+  "probe_2026_12_17T05_26_43Z": {
+    "public_markets": {"http": 200, "note": "cursor + markets array returned"},
+    "signed_balance": {"http": 200, "balance_dollars": "4988.6225", "balance": 498862, "portfolio_value": 800}
+  },
+  "execute_runs": [
+    {"at": "2026-12-17T05:27:28.788Z", "mode": "dry_run", "gates": "all 200 (trades_enabled, credentials, balance>=10, positions 0/30, orders, universes KXNBAGAME/KXNFLGAME/KXNCAAFGAME)", "dk": "3 NFL events, jina http 429 x2 each", "result": "refused: dk_render + no_qualifying_signal", "ordered": null},
+    {"at": "2026-12-17T05:38:31.791Z", "mode": "live max=1", "dk": "SEAPHI attempts http 429 x2", "result": "refused: dk_render + no_qualifying_signal", "ordered": null},
+    {"at": "2026-12-17T05:40:59.115Z", "mode": "live max=1", "dk": "SEAPHI render ok x2 but parsed=false (NFL event page carries no odds values - systematic)", "result": "refused: dk_render + no_qualifying_signal", "ordered": null}
+  ],
+  "orders_readback_2026_12_17T05_40Z": {
+    "upstream_status": 200,
+    "newest_order": {"client_order_id": "zen-a7587bea61bdc842", "created_time": "2026-12-17T05:24:35.607644Z", "note": "other session's namespace; shared demo account"},
+    "xv1_orders_present": 0,
+    "note": "no xv1:* order exists yet; zen-*/DB8-* orders are other sessions' on the same demo key"
+  },
+  "why_no_order_yet": [
+    "Kalshi KXNBAGAME open events begin Dec 18 (GSW@TOR, NYK@WAS); no Dec 17 Kalshi events (gap persists)",
+    "DraftKings has not posted Dec 18 NBA lines (third-party trackers show zero book prices)",
+    "NFL Dec 19/20 event pages render without odds through the reader (systematic; fixture dk_nfl_render_failure)",
+    "Dec 16 NBA games started - excluded by the 120s pre-game gate"
+  ],
+  "channel_notes": {
+    "dk_reader": "r.jina.ai wrapped event/league pages; rate-limits (429) under load; fail-closed on unparsable renders",
+    "kalshi_rest": "https://external-api.demo.kalshi.co/trade-api/v2 (GET public, signed GET/POST portfolio)",
+    "signing": "Ed25519 PKCS#8 seed = der[16:48], pre-sign text timestamp_ms+METHOD+path (query stripped), headers KALSHI-ACCESS-KEY/TIMESTAMP/SIGNATURE"
+  },
+  "tests": {"node relay/tests/engine.test.js": "11/11 pass at commit f94b582"}
+}
