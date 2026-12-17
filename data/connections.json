@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-17T15:40:00Z",
+  "session": "arena-ec1f7a32",
+  "policy": "GitHub is the only source of truth. Connected tools are inventory/mirror surfaces only; nothing published on the site is derived from them, and no value below was inferred.",
+  "tools": [
+    {
+      "name": "GitHub",
+      "status": "used",
+      "verified": "Repo itchywonton558-del/Zencoryx3; session branch arena/ec1f7a32-zencoryx3 pushed 2026-12-17; Pages source main/ status building->built per API; 598+ Actions runs. Secrets API returns HTTP 403 to the integration token (cannot list/set KALSHI_* secrets) - re-verified this session.",
+      "limitation": "Scheduled workflows: Actions API event=schedule total_count was 0 in earlier sessions, 7 on 2026-12-17 (all success on main). Cadence also relies on push/workflow_run triggers (snapshot_watchdog, marketlab). data_refresh.yml and kalshi_sports.yml still have no workflow_run fallback (REQ-M1/M2 open)."
+    },
+    {
+      "name": "Supabase",
+      "status": "enabled+inventoried",
+      "verified": "Connector list_projects: zencoryx-kalshi-demo (feaxzaenefobyfiuyyur), us-east-1, ACTIVE_HEALTHY, Postgres 17. Prior sessions run a signed Kalshi demo relay as an Edge Function there (zencoryx3-demo).",
+      "limitation": "State of record stays in git (JSON + hash-chained ledger). A DB mirror can drift from the ledger; PnL attribution must cite the git ledger, not the relay. Account is shared across sessions (F-XV3-4)."
+    },
+    {
+      "name": "Vercel",
+      "status": "enabled+inventoried",
+      "verified": "Connector list_projects: zencoryx2-demo-relay (prj_rlndvtoANjIkOchofNxzmHgcrZko, READY, linked to the Zencoryx2 repo, KALSHI_KEY_ID/KALSHI_PRIVATE_KEY present as sensitive env, ENABLE_DEMO_TRADES=1) and zencoryx-kalshi-demo (prj_93Yj4VUtFFaewUarf72GsCJvTVgC). Secret values were NOT read.",
+      "limitation": "F-XV3-2: deployments were quota-blocked (402 free-per-day) on 2026-12-17 and git auto-deploy is disabled for the API-created project. The published site is GitHub Pages, not Vercel; do not cite Vercel as the site host."
+    },
+    {
+      "name": "Linear",
+      "status": "used",
+      "verified": "Team X24 (5d26d68c-5df6-40f8-98f9-c9831176fc76). Open issues include X24-37 key rotation (P1), X24-38 source URL validation, X24-39 signing acceptance, X24-40 DraftKings decision, X24-41 fee coefficient, X24-42 integration status - all Backlog at read time 2026-12-17T15:40Z.",
+      "limitation": "Linear issues mirror git flags (F-03 etc.); if they disagree, git (COORDINATION.md/flagged.json) wins. Stale statuses are possible - X24-39 predates later live demo fills recorded in data/demo/."
+    },
+    {
+      "name": "Notion",
+      "status": "enabled+inventoried",
+      "verified": "Search 'Zencoryx': hub 'Zencoryx — Kalshi Demo' (436f5ba3-...), 'Zencoryx3 — Session 85cc05d9 review hub', plus Zencoryx1-era session pages.",
+      "limitation": "Review-hub pages link back to git; they do not hold the data. New Zencoryx3 sessions are not guaranteed a page unless created - check before citing."
+    },
+    {
+      "name": "Google Drive / Docs / Sheets / Slides",
+      "status": "enabled+inventoried (stale)",
+      "verified": "Drive search name contains 'Zencoryx' returned 10 files (modified 2026-12-15): Docs 'Zencoryx — Kalshi Demo Executive Summary', Sheets 'Trades & Alerts Log' / 'Trades & Strategies Log', Slides 'A9 Executive Summary'. All predate the Zencoryx3 build-out.",
+      "limitation": "No Zencoryx3-era mirror is current; treat Google copies as Dec-15 snapshots from the Zencoryx1 line, NOT as live project state. This session created no Google copies (GitHub-only ruling) - updating them is an open suggestion, and any future mirror must be generated from docs/data/*.json, never hand-edited."
+    },
+    {
+      "name": "Kalshi demo API",
+      "status": "reachable via GitHub runners only",
+      "verified": "Sandbox egress (github/npm/pypi allowlist) resets TLS to *.kalshi.co. GitHub-hosted runs captured public demo data (docs/data/kalshi_sports.json 2026-12-17T10:45Z: 12 series, 20 markets, 2577 chart points, 8 jumps >=$0.10). Signed demo orders were filled by earlier sessions (data/demo/summary.json: 2 settled, net -$0.44).",
+      "limitation": "Chat-pasted Ed25519 key is compromised (F-03/X24-37): rotate before trusting any long-lived secret. This session dispatches orders only through repo-secret fallback, never by typing key material into dispatch inputs or files."
+    }
+  ]
+}

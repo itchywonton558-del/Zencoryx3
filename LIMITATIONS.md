@@ -174,3 +174,33 @@ Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a
   the runner is correct and fail-closed, but `data/inputs/` has no adapter feeding it, so the
   published picks surface stays empty (F-22). The 9-of-10 / rho-parlay maths is unit-tested
   against synthetic fixtures only.
+
+## 11. Session `arena-ec1f7a32` — connector re-inventory + flagged-generator fix (2026-12-17)
+
+- **REQ-M3 fixed (executed, not asserted).** `docs/data/flagged.json` carried F-XV3-1..4
+  hand-added by session `arena-561458a0`, but `build_flagged()` in
+  `pipeline/build/build_site.py` did not contain them: a clean
+  `python -m pipeline.cli build` dropped the flagged count 34 → 30 (reproduced this session).
+  The four rows now live in the generator and `tests/test_flagged_links.py::test_xv3_rows_survive_a_rebuild`
+  pins them. Lesson recorded for the integration session: **hand-editing generated
+  `docs/data/*.json` files does not survive CI's rebuild** — edit the generator.
+- **Connector inventory re-verified by executed reads** (full detail in `data/connections.json`):
+  Supabase `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel projects exist
+  (`zencoryx2-demo-relay` READY, linked to the *Zencoryx2* repo — not this one;
+  `zencoryx-kalshi-demo`); Linear team X24 with X24-37…X24-42 still Backlog; Notion
+  "Zencoryx — Kalshi Demo" hub present; Google Drive holds 10 Zencoryx files all modified
+  2026-12-15 (Zencoryx1-era snapshots, **not** current Zencoryx3 state).
+- **L-23 — Google mirrors are stale by construction.** This session ran GitHub-only (per the
+  brief's "Use only github for these sessions"), so no Docs/Sheets/Slides copy was refreshed.
+  Anyone opening the Dec-15 Google files will see superseded numbers. They are labelled as
+  snapshots in `data/connections.json`; a future mirror must be generated from `docs/data/*.json`.
+- **L-24 — Scheduler partially alive.** GitHub Actions API `event=schedule` total_count is now
+  7 (2026-12-17, all success on `main`), superseding the "0 schedule events" evidence in L-19.
+  `data_refresh.yml` and `kalshi_sports.yml` still lack the `workflow_run` fallback that
+  `marketlab.yml` has (REQ-M1/M2 open, owned by prior sessions — logged, not edited here).
+- **L-25 — Strategy evidence is negative, not merely insufficient.** Market-lab replay on real
+  recorded demo prices (`data/marketlab/report.json`, 2026-12-17T11:15Z): 200 graded trades,
+  net **−1,317.51¢**, ROI −9.94%; jump_fade −385.85¢, momentum −869.75¢, longshot_fade +46.13¢
+  (n small, not promoted). Live demo fills settled: 2 trades, net −$0.44. No strategy passes
+  its gates; the correct output of the system today is *no promotion*, and jump-fade demo
+  orders must not be described as a profit-seeking edge until a pre-registered variant earns it.
