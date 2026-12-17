@@ -890,3 +890,23 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 ### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
+
+### D-log (continued)
+- 2026-12-17 03:47Z: PR #60 opened (branch -> main) so GitHub registers
+  `demo_trades.yml` (workflows only register after a push-event evaluation or PR; verified by
+  observing `checks.yml`/`probe_env.yml`/`dk_probe.yml` register via push runs on their branches).
+- 2026-12-17 03:52Z: **First live contact with the demo exchange**: run 49971141145 (push trigger,
+  keyless settle pass) reached `https://external-api.demo.kalshi.co/trade-api/v2/exchange/status`
+  → HTTP 200 (`data/demo/probe.json`, committed by the runner). Sandbox remains TLS-blocked;
+  all live calls run on GitHub-hosted runners.
+- 2026-12-17 03:53Z: Trading cycle dispatched (run 49971291465, mode=cycle, 14 min poll @150s,
+  key passed as dispatch input — never committed). Result appended below when it completes.
+- 2026-12-17 03:56Z: Scope addendum (new files, no other session's files touched):
+  `demo-trades.html`, `assets/demo-trades.js` — a standalone page that reads `data/demo/*` and
+  re-verifies the ledger chain in the browser with WebCrypto. Nav link to be added by this
+  session at final integration (shared nav = integration scope).
+- 2026-12-17 03:57Z: Ledger format v2 (chain had 0 entries): each entry now stores `body` — the
+  exact canonical string that was hashed — so browsers can re-hash without Python float-repr
+  mismatches; `ledger_verify()` still recomputes from fields in Python (two-layer check).
+- D3 status: after merging origin/main (f518fbe), full suites green — `pytest tests/` **358 passed**,
+  `pytest python/tests` 14 passed, `python/tests/test_all.py` ALL PASSED.

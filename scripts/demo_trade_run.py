@@ -307,12 +307,25 @@ def fade_entry(cur: dict, delta_c: float) -> Optional[dict]:
 
 # ---------------------------------------------------------------------- ledger
 
+def ledger_core(entry_like: dict) -> dict:
+    """The fields covered by the hash (body is the stored serialization of these)."""
+    return {k: entry_like[k] for k in ("seq", "ts", "type", "payload", "prev")}
+
+
 def ledger_append(kind: str, payload: dict) -> dict:
+    """Append a hash-chained entry.
+
+    ``body`` is the exact canonical serialization that was hashed, stored so a
+    browser can re-verify with WebCrypto without re-serializing numbers (Python
+    float repr and JSON.stringify disagree on integral floats). The chain is
+    additionally anchored by the git commit that publishes it.
+    """
     rows = load_jsonl(LEDGER_PATH)
     prev = rows[-1]["hash"] if rows else "0" * 64
     entry = {"seq": len(rows) + 1, "ts": now_iso(), "type": kind,
              "payload": payload, "prev": prev}
     body = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+    entry["body"] = body
     entry["hash"] = hashlib.sha256(body.encode()).hexdigest()
     append_jsonl(LEDGER_PATH, [entry])
     return entry
@@ -322,11 +335,14 @@ def ledger_verify() -> Tuple[bool, int, str]:
     rows = load_jsonl(LEDGER_PATH)
     prev = "0" * 64
     for row in rows:
-        body = {k: v for k, v in row.items() if k != "hash"}
-        digest = hashlib.sha256(json.dumps(body, sort_keys=True,
-                                           separators=(",", ":")).encode()).hexdigest()
-        if row.get("prev") != prev or digest != row.get("hash"):
-            return False, len(rows), f"break at seq {row.get('seq')}"
+        body = row.get("body")
+        if body != json.dumps(ledger_core(row), sort_keys=True,
+                              separators=(",", ":")):
+            return False, len(rows), f"break at seq {row.get('seq')} (body)"
+        if hashlib.sha256(body.encode()).hexdigest() != row.get("hash"):
+            return False, len(rows), f"break at seq {row.get('seq')} (hash)"
+        if row.get("prev") != prev:
+            return False, len(rows), f"break at seq {row.get('seq')} (prev)"
         prev = row["hash"]
     return True, len(rows), prev
 
