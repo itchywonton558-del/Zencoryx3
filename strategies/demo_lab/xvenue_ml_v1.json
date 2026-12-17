@@ -1,0 +1,53 @@
+{
+  "data_class": "LIVE demo-market prices + LIVE DraftKings prices; settlement from official league results",
+  "exclusions": [
+    "in-play games",
+    "DK render failure",
+    "DK parse failure",
+    "missing or crossed book",
+    "size below min_book_size"
+  ],
+  "frozen_at": "2026-12-17T04:08:31Z",
+  "frozen_by": "arena-561458a0",
+  "hypothesis": "DraftKings' de-vigged moneyline probabilities are a sharper estimate of each team's win probability than the Kalshi demo game-winner ask. When DK's implied probability for a side exceeds that side's Kalshi ask by more than the Kalshi taker fee plus 5 cents, buying that side on Kalshi demo has positive expected value at the offered price. This operationalizes the project rule 'only post bets where the numbers beat the price DraftKings is offering'.",
+  "id": "XVENUE_ML_v1",
+  "notes": "Pre-registered before the first order of this strategy. Any change to signal, thresholds, universe, sizing, or settlement requires a new version id.",
+  "risk_controls": {
+    "dry_run_default_until_first_verified_cycle": true,
+    "fail_closed": true,
+    "idempotent_client_order_id": "xv1:{strategy}:{market_ticker}:{side}",
+    "one_order_per_execute_call": true
+  },
+  "settlement": "Kalshi official resolution from the Governing League final result per market rules_primary/rules_secondary (NFL ties resolve 0.50 each side); no early close.",
+  "signal": {
+    "american_to_decimal": "odds>0: 1+odds/100; odds<0: 1+100/abs(odds)",
+    "dk_devi": "proportional: p_i = (1/abs(american_i)) normalized so p_away + p_home = 1",
+    "dk_source": "DraftKings event page, Game Lines moneyline values, retrieved through the r.jina.ai reader (JS render) with cache-busting retry; parsed only when both team anchors and a complete moneyline pair validate.",
+    "edge_formula": "buy YES side s when p_dk(s) - yes_ask(s) - taker_fee(yes_ask) >= 0.05; buy NO side s when (1 - p_dk(s)) - no_ask(s) - taker_fee(no_ask) >= 0.05",
+    "min_book_size": 10,
+    "taker_fee_per_contract": "round_up(0.07 * P * (1-P)) to the nearest cent per Kalshi fee schedule effective 2026-07-07",
+    "threshold_net": 0.05
+  },
+  "sizing": {
+    "limit_price": "current ask (marketable limit, crosses)",
+    "max_contracts_per_order": 10,
+    "max_notional_usd_per_order": 10.0,
+    "max_open_contracts_total": 30,
+    "one_order_per_market": true
+  },
+  "status": "FROZEN",
+  "universe": {
+    "condition": "pre-game only: occurrence_datetime > evaluation_time + 120s",
+    "dk_map": "data/strategy_lab/dk_event_map.json",
+    "price_band": [
+      0.05,
+      0.95
+    ],
+    "series": [
+      "KXNBAGAME",
+      "KXNFLGAME",
+      "KXNCAAFGAME"
+    ],
+    "status": "active"
+  }
+}

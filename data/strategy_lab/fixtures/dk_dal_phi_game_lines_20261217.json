@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-17T03:44:00Z",
+  "captured_by": "arena-561458a0 via page-fetch channel",
+  "method": "GET https://r.jina.ai/https://sportsbook.draftkings.com/event/dal-mavericks-%40-phi-76ers/35200572?category=odds&subcategory=game-lines (JS render through reader proxy)",
+  "dk_event_url": "https://sportsbook.draftkings.com/event/dal-mavericks-%40-phi-76ers/35200572?category=odds&subcategory=game-lines",
+  "dk_server_time": "12/16/2026 10:44:44 PM",
+  "render_status": "SUCCESS - moneyline values present",
+  "game_lines_block": "## Game\n\nSpread\n\nTotal\n\nMoneyline\n\nDAL Mavericks\n\nat\n\nPHI 76ers\n\n+7.5\n\n\u2212110\n\nO 223.5\n\n\u2212110+229\n\n-7.5\n\n\u2212110\n\nU 223.5\n\n\u2212110\u2212280",
+  "compact_row_block": "[Tomorrow 7:10 PM ...] DAL PHI o223.5+229 -7.5\u2212280",
+  "interpretation": {
+    "away": {"team": "DAL Mavericks", "spread": "+7.5", "juice": "-110", "moneyline_american": "+229"},
+    "home": {"team": "PHI 76ers", "spread": "-7.5", "juice": "-110", "moneyline_american": "-280"},
+    "total": {"line": "223.5", "over_juice": "-110", "under_juice": "-110"}
+  },
+  "cross_check": "compact league row 'o223.5+229 -7.5-280' agrees with the full table (+229 away ML, -280 home ML)",
+  "second_capture": "Re-fetched 2026-12-17T03:57Z; same values rendered (reader-proxy cache)."
+}

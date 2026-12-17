@@ -1,0 +1,8 @@
+{
+  "name": "zencoryx3-demo-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kalshi DEMO relay for Zencoryx3: gated cross-venue (DraftKings vs Kalshi) demo execution. Demo environment only.",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test tests/" }
+}
