@@ -1,429 +1,37 @@
 {
  "collector": "pipeline/collectors/nba_web.py",
  "counts": {
-  "finals_checked_this_run": 323,
+  "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "new_verified_this_run": 323,
+  "new_verified_this_run": 0,
   "rows_total": 390,
   "upcoming": 3
  },
- "generated_at": "2026-12-17T16:05:55Z",
+ "generated_at": "2026-12-17T20:40:13Z",
  "league": "NBA",
  "pages": {
   "https://www.nba.com/games": {
-   "bytes": 326236,
+   "bytes": 322263,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-17T16:05:55Z",
-   "sha256": "f161d159aeca583164d95053307f69bc51d85f577d8f69c35d9e78b4cedd91a2",
+   "retrieved_at": "2026-12-17T20:40:13Z",
+   "sha256": "49ab7ea5978921f9f87a6b6bfab897adca986be4faae84bc2db79c068d70d184",
    "status": 200
   },
-  "https://www.nba.com/games?date=2026-10-15": {
-   "bytes": 304755,
+  "https://www.nba.com/games?date=2026-12-16": {
+   "bytes": 728258,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-17T16:05:56Z",
-   "sha256": "589c1fac7752f97b4a36022f6d48ac8ae727f5a4c6eb848936815825d0ff0a81",
+   "retrieved_at": "2026-12-17T20:40:14Z",
+   "sha256": "24bde0b6c9f6b71ada55a5ea111936de00b6e150bf7abef29df3fbf104d1d3c0",
    "status": 200
   },
-  "https://www.nba.com/games?date=2026-10-16": {
-   "bytes": 557129,
+  "https://www.nba.com/games?date=2026-12-17": {
+   "bytes": 322232,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-17T16:05:58Z",
-   "sha256": "6600ac88d9fbca6870995fee616c67c5d888e79898f38c183ca0250f239f1834",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-17": {
-   "bytes": 254740,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:05:59Z",
-   "sha256": "60f07a5cbf3a3cb9bb35380bac1b44f0001c7c687204e7a1dfa512e618ef39ef",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-18": {
-   "bytes": 252887,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:00Z",
-   "sha256": "a869a5bf7f0238ce517572d39add30df725bdff1c23057eaf56e42ce298c6f1c",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-19": {
-   "bytes": 250768,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:01Z",
-   "sha256": "5268d408996c5b4bdc9211e64eef67f0cdef34b95f338b066927f988ca632aec",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-20": {
-   "bytes": 339174,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:03Z",
-   "sha256": "b90d9bc0f530a6c86c3bd64c71171e0afc90f22faa4df92f85003678cb56d7c7",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-21": {
-   "bytes": 578957,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:04Z",
-   "sha256": "de6a330963eba74ce8258a782960d6e517ab5d0b9a32e9130fc04670d7bc5d9f",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-22": {
-   "bytes": 312169,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:04Z",
-   "sha256": "2e21e56b21513451373d30d9b0ca9784954bab38fd3e14555f61480796e48b8c",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-23": {
-   "bytes": 613580,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:05Z",
-   "sha256": "4c8ac2ab0595efa6d274ae64bbe3b76384b555e737fce01fa64952adf4e5fe10",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-24": {
-   "bytes": 498578,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:06Z",
-   "sha256": "056106931d97725697e19604284fc418d6a06ac4a1b90f22ad2f80effc9a2b9d",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-25": {
-   "bytes": 463635,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:07Z",
-   "sha256": "d88fd611a13a05f9be8f43a2f6f66e10f153d682ec79ea1f83a20f8db356867a",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-26": {
-   "bytes": 524558,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:07Z",
-   "sha256": "099f704c30495e444d6278353cb4f3819073e728f02e09fa641d51a3f873ea8c",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-27": {
-   "bytes": 373201,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:08Z",
-   "sha256": "5b45746e912b98174bca29810b8a3a69b8f1dc7e49f6c26f5644de40a390b984",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-28": {
-   "bytes": 619590,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:09Z",
-   "sha256": "a16ce725c77dc6932b1d71a6b02d5155a30fc46faf83db83715a9e0931d0c2b0",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-29": {
-   "bytes": 343529,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:10Z",
-   "sha256": "8521d9cac02c359f5fd93942d1070a9156b592075babcba7b14b4c2997a88ff9",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-30": {
-   "bytes": 545905,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:10Z",
-   "sha256": "b703ccfac03e11797928d4d7e5e9b90a7f7fa3ad13f365d8378be3d983d74ce2",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-10-31": {
-   "bytes": 467752,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:11Z",
-   "sha256": "5f73f5a8a4468b5f1296c986614b4469792d18a0e42f8bba44fa4fa4ff6a0441",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-01": {
-   "bytes": 370505,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:12Z",
-   "sha256": "92e8744f32bccdac02c63e3e437e329901f602251d1e7840ef00173a33eb5d24",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-02": {
-   "bytes": 700789,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:13Z",
-   "sha256": "dea692289b649954776a28420941eb50575a18fa38ba2ceebe76a240f42d1fea",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-03": {
-   "bytes": 251531,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:13Z",
-   "sha256": "f576ba8fd8a52c54b8c72704e381eed763b2772cd11a723a7f1d5cbb3da47f17",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-04": {
-   "bytes": 676524,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:14Z",
-   "sha256": "4e118f055d62c8fe05f1fcf72154ec72d9b8d2ed7e879320756584a3c9770187",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-05": {
-   "bytes": 313886,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:15Z",
-   "sha256": "86f030d76dbf323fb3b3bd3312b94089111ebeb2be7c8aa6dbd3eab63a88b4e1",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-06": {
-   "bytes": 538011,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:15Z",
-   "sha256": "05c1e4e0905f665de8335d8341e56528da69b196f7faafb7e09f57cda9f6e96d",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-07": {
-   "bytes": 478500,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:16Z",
-   "sha256": "e96f12fe16953a0b8d36b1020d127b29a906a816125d98813070ba5cce7fdb24",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-08": {
-   "bytes": 470398,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:17Z",
-   "sha256": "2b805f0b066fb1bf6b7be8da0cfae5e393bdb9525f10c72ef7b99588a1d41b52",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-09": {
-   "bytes": 496472,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:17Z",
-   "sha256": "cc1d8dcf614606f9b8c266889fccaf0b56fe7d5bc19a893cd44c93d2fa3c4661",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-10": {
-   "bytes": 437554,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:19Z",
-   "sha256": "d656c3a9c6dcdbc002cc9ea169912929c96e07596793a3231bf3d39dedb53f0d",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-11": {
-   "bytes": 563313,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:20Z",
-   "sha256": "93ecbfcae2944122c9dd83487bf8bca9a21c3ca4e230586f4f9ba5d069069ff8",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-12": {
-   "bytes": 382443,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:20Z",
-   "sha256": "cf7206646727e82bd29676b12a2ae0c01a5fd4683b70d9d2a9df303edde662b1",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-13": {
-   "bytes": 548433,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:21Z",
-   "sha256": "3cf0a9d153bdfad92655ab3c5bd1bd992f64f5fb2151fe13bd22b656a8e0a5ba",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-14": {
-   "bytes": 412359,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:22Z",
-   "sha256": "2dfe5f580fb6a486bb99a99ff6aa8628344887fc962436822dc9a85bf20d065d",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-15": {
-   "bytes": 524221,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:23Z",
-   "sha256": "286d22b88cfa5d99706b1fdb961696474cef5379dc27b4be3602ea7ba315d9ba",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-16": {
-   "bytes": 512937,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:24Z",
-   "sha256": "34dd71451b6cf77662aed979a2f8fdefaa9e89b14323602284a95c45b94e1f6b",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-17": {
-   "bytes": 432755,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:25Z",
-   "sha256": "b17bfa83328bd523d0a24f3efb19f8730357947e7c8fb2f8b1e67ef011091234",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-18": {
-   "bytes": 662050,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:26Z",
-   "sha256": "f40054818d903748f8698a413b07e1096fa0cce419b220ed14b82747b4398166",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-19": {
-   "bytes": 386645,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:27Z",
-   "sha256": "bd3364fb0be310ec0d26ac01f49f7f25be294583c726e044e5d8386b655245b8",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-20": {
-   "bytes": 550113,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:28Z",
-   "sha256": "5490c10f86ca41952ad3f8c3906be142abf2ef335bbbba6810536ec0836e6e98",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-21": {
-   "bytes": 465766,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:28Z",
-   "sha256": "8ed674e97cc15a577513a1307952923160366778509b1788232c1d8ec663849f",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-22": {
-   "bytes": 482088,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:29Z",
-   "sha256": "fbaebf490f57355172beb8c10ae2f1f8216b242c63d7e6e9097bce5c2cfb6085",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-23": {
-   "bytes": 590381,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:30Z",
-   "sha256": "f14bf6a2fd9b4df58989807e7951f8ba8d6cf059a9f7dbab83abdb3768e6e0d7",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-24": {
-   "bytes": 357700,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:30Z",
-   "sha256": "ca0aab924953a6c7446898988041873d627723e89e01cc49ed9352a9d533460a",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-25": {
-   "bytes": 559430,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:31Z",
-   "sha256": "71cf3d2b6f7dba33be6898452b4a8cf6a5ff0ea6109415c2aa2f0e91bc57d292",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-26": {
-   "bytes": 249658,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:31Z",
-   "sha256": "973ab601f9e98984348a98122b625ff4dbe0e56c2456b4a1930bc51a039596e5",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-27": {
-   "bytes": 609198,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:32Z",
-   "sha256": "f883e6707b7ff884a5429129b20df86fc47df252e669a4875379439ee6da3285",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-28": {
-   "bytes": 429427,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:32Z",
-   "sha256": "42d29f0c67cadafa3be6a2932a63cd4aab618011fd407534ac686900e6d72918",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-29": {
-   "bytes": 585543,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:33Z",
-   "sha256": "5004aa52dd7c160b4d838f51f844ea0030d54a8e5867fabab461fb7ee9263eaf",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-11-30": {
-   "bytes": 484773,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:34Z",
-   "sha256": "9c10b41c1a1f14cdd611dd00973ebf7a393e9a5cd606138ba565475ff89c3c82",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-12-01": {
-   "bytes": 520631,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:35Z",
-   "sha256": "81afa8e4c5646a8d1ca97d5e39565fc0f9118ede71bde0d3e8194dd2da60ae46",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-12-02": {
-   "bytes": 618150,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:36Z",
-   "sha256": "84326903065f1be14aa0e39a62ecce7bc9dbbdfed93f1a6db384286156b4207e",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-12-03": {
-   "bytes": 355215,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:37Z",
-   "sha256": "dd8e36c7fb18810fd7cfe599fccec5e65e175dbfa5c06750e846dd7ec0f6d003",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-12-04": {
-   "bytes": 327960,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-17T16:06:37Z",
-   "sha256": "18d8f98dbd13d43ea644b8789c39c246499d314aa72fd8068c18bff31144555a",
+   "retrieved_at": "2026-12-17T20:40:13Z",
+   "sha256": "118ebfbf254cc73e1c2068fcd3e6fb8803f80a093949d99e45aa90eafc0c8c32",
    "status": 200
   }
  },
@@ -14083,57 +13691,8 @@
  "schema": "nba_results_web/v1",
  "source_urls": [
   "https://www.nba.com/games",
-  "https://www.nba.com/games?date=2026-10-15",
-  "https://www.nba.com/games?date=2026-10-16",
-  "https://www.nba.com/games?date=2026-10-17",
-  "https://www.nba.com/games?date=2026-10-18",
-  "https://www.nba.com/games?date=2026-10-19",
-  "https://www.nba.com/games?date=2026-10-20",
-  "https://www.nba.com/games?date=2026-10-21",
-  "https://www.nba.com/games?date=2026-10-22",
-  "https://www.nba.com/games?date=2026-10-23",
-  "https://www.nba.com/games?date=2026-10-24",
-  "https://www.nba.com/games?date=2026-10-25",
-  "https://www.nba.com/games?date=2026-10-26",
-  "https://www.nba.com/games?date=2026-10-27",
-  "https://www.nba.com/games?date=2026-10-28",
-  "https://www.nba.com/games?date=2026-10-29",
-  "https://www.nba.com/games?date=2026-10-30",
-  "https://www.nba.com/games?date=2026-10-31",
-  "https://www.nba.com/games?date=2026-11-01",
-  "https://www.nba.com/games?date=2026-11-02",
-  "https://www.nba.com/games?date=2026-11-03",
-  "https://www.nba.com/games?date=2026-11-04",
-  "https://www.nba.com/games?date=2026-11-05",
-  "https://www.nba.com/games?date=2026-11-06",
-  "https://www.nba.com/games?date=2026-11-07",
-  "https://www.nba.com/games?date=2026-11-08",
-  "https://www.nba.com/games?date=2026-11-09",
-  "https://www.nba.com/games?date=2026-11-10",
-  "https://www.nba.com/games?date=2026-11-11",
-  "https://www.nba.com/games?date=2026-11-12",
-  "https://www.nba.com/games?date=2026-11-13",
-  "https://www.nba.com/games?date=2026-11-14",
-  "https://www.nba.com/games?date=2026-11-15",
-  "https://www.nba.com/games?date=2026-11-16",
-  "https://www.nba.com/games?date=2026-11-17",
-  "https://www.nba.com/games?date=2026-11-18",
-  "https://www.nba.com/games?date=2026-11-19",
-  "https://www.nba.com/games?date=2026-11-20",
-  "https://www.nba.com/games?date=2026-11-21",
-  "https://www.nba.com/games?date=2026-11-22",
-  "https://www.nba.com/games?date=2026-11-23",
-  "https://www.nba.com/games?date=2026-11-24",
-  "https://www.nba.com/games?date=2026-11-25",
-  "https://www.nba.com/games?date=2026-11-26",
-  "https://www.nba.com/games?date=2026-11-27",
-  "https://www.nba.com/games?date=2026-11-28",
-  "https://www.nba.com/games?date=2026-11-29",
-  "https://www.nba.com/games?date=2026-11-30",
-  "https://www.nba.com/games?date=2026-12-01",
-  "https://www.nba.com/games?date=2026-12-02",
-  "https://www.nba.com/games?date=2026-12-03",
-  "https://www.nba.com/games?date=2026-12-04"
+  "https://www.nba.com/games?date=2026-12-17",
+  "https://www.nba.com/games?date=2026-12-16"
  ],
  "upcoming": [
   {
@@ -14142,7 +13701,7 @@
    "game_id": "0022600381",
    "game_time_utc": "2026-12-18T00:00:00Z",
    "home_team": "IND",
-   "source_url": "https://www.nba.com/games",
+   "source_url": "https://www.nba.com/games?date=2026-12-17",
    "status_text": "7:00 pm ET"
   },
   {
@@ -14151,7 +13710,7 @@
    "game_id": "0022600382",
    "game_time_utc": "2026-12-18T00:00:00Z",
    "home_team": "PHI",
-   "source_url": "https://www.nba.com/games",
+   "source_url": "https://www.nba.com/games?date=2026-12-17",
    "status_text": "7:00 pm ET"
   },
   {
@@ -14160,7 +13719,7 @@
    "game_id": "0022600383",
    "game_time_utc": "2026-12-18T02:00:00Z",
    "home_team": "DEN",
-   "source_url": "https://www.nba.com/games",
+   "source_url": "https://www.nba.com/games?date=2026-12-17",
    "status_text": "9:00 pm ET"
   }
  ]
