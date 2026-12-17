@@ -341,3 +341,26 @@ Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/w
 - 2026-12-17: Sources fetched this session: NBA schedule https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json ; boxscore spot check https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0012600009.json ; Kalshi fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07) ; Kalshi Get Market docs https://docs.kalshi.com/api-reference/market/get-market ; demo status https://demo-api.kalshi.co/trade-api/v2/exchange/status.
 - 2026-12-17: Kalshi key: not written to the repo, not stored as a secret (integration token 403). Still must be rotated (F-11, Q8).
 - 2026-12-17: PR https://github.com/itchywonton558-del/Zencoryx3/pull/15 opened from this branch to `main`. First merge attempt conflicted (main advanced via PRs #12–#14); conflicts resolved as described above and the PR merged afterwards (see the next entry).
+
+### §5 addendum — the fix that came out of the deploy check (PR #20)
+
+- Pull request: **#20** — https://github.com/itchywonton558-del/Zencoryx3/pull/20
+  **merged** 2026-12-17T00:25:06Z, merge commit **`0641ac88b86c90782142933debbd57b476cac294`**
+  (`ci / tests + site checks` pass, `validate` pass). No conflicts this round.
+- Pages build for `0641ac8` → **`built`** (a later scheduled-refresh commit, `865f3b0`, also
+  `built`; Pages API: `{status: built, source: {branch: main, path: /}}`).
+- Re-fetched the live pages **after** that build, which is the only confirmation that counts here
+  because the sandbox cannot `curl` `github.io`:
+  - `/docs/ledger.html` → the 23-row entry table now renders (it did not before the fix), the
+    banner reads *"Chain verifies: 23 entries, no breaks"*, head
+    `d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d`, merkle root
+    `35c7aa0c9341c89f028391e43084fc972479b9d9ae4249a0952e8c7ed92334d7`.
+  - `/docs/picks.html` → the gated surface renders: "No pick is published: 0 rows cleared the
+    gates", with all seven strategies showing `8/9`, `7/9`, `5/9` gate passes and
+    `G0_observed_data` blocking every row.
+  - `/docs/index.html` and `/docs/legacy/index.html` → both render; the root `/` redirect works.
+- Independent browser check of the same chain, executed in CI and by hand:
+  `node tools/verify_ledger_browser.mjs` → **"All 23 entries recomputed in your browser and
+  matched"**.
+- Net effect: the site that is actually served is the gate-driven one, and the one bug the deploy
+  check surfaced is fixed, guarded by CI, and recorded here rather than quietly patched.
