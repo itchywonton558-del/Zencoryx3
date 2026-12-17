@@ -27,6 +27,7 @@
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
       ["validation.html", "Validation & robustness"],
+      ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],
     ]},
     { label: "Project", links: [

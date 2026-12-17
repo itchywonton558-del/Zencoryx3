@@ -496,3 +496,76 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 - Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
 - Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
 - Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.
+
+---
+
+# Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/62bde679-zencoryx3` (base `94c7ab3`, the merge of PR #29) |
+| Scope (this session) | `tools/falsify.py` (new), `tests/test_falsification.py` (new), `data/falsification.json` (new), `pipeline/build/build_site.py` (falsification builder + F-14…F-17), `docs/falsification.html` (new), `docs/assets/js/site.js` (nav), `docs/index.html`, `docs/executive-summary.html`, `docs/limitations.html`, `docs/suggestions.html`, `scripts/build_site.py`, `site/content/executive_summary.json`, regenerated `site/*` + `docs/data/*`, `.github/workflows/ci.yml`, `README.md`, this file |
+| Not touched | `python/`, `src/` (the audited code — deliberately unmodified so the audit measures it as shipped), `prereg/`, `pipeline/core/`, `pipeline/kalshi/` |
+| Claim | No other session had an open claim at `94c7ab3`; all earlier scopes were already merged. Claimed before editing, single branch only. |
+
+## What this session did
+
+The repository's headline result — `reports/performance.md`: **200 settled SIMULATED trades, +$2,965.28,
+"6 of 7 strategies pass all gates"** — was previously presented as "pipeline proven end to end". This
+session asked the question the brief asks for ("vigorously critiqued for robustness"): *can the gate
+stack fail?* It built a harness that re-runs the **unmodified** strategies and gates
+(`src/strategy/backtest.py`, `src/strategy/validation.py`) against worlds whose right answer is known
+in advance, and published the result.
+
+| # | Task | Status | Files |
+|---|---|---|---|
+| T-A | Falsification harness: generator world, calibrated null, planted edge (model-direction and one-sided), 8 seeds | done | `tools/falsify.py`, `data/falsification.json` |
+| T-B | Required-sample-size table + Monte Carlo cross-check | done | `tools/falsify.py` (`power_block`) |
+| T-C | Tests asserting the site's claims: null ⇒ 0 acceptances, generator ⇒ most accepted, formula ⇒ matches simulation | done | `tests/test_falsification.py` |
+| T-D | Published audit page, nav link, index card, exec-summary and limitations/suggestions text | done | `docs/falsification.html`, `docs/*.html`, `docs/assets/js/site.js` |
+| T-E | Corrected the research site's headline arithmetic and caveats | done | `site/content/executive_summary.json`, `scripts/build_site.py`, regenerated `site/*` |
+| T-F | Flagged the findings | done | `pipeline/build/build_site.py` (F-14…F-17), `docs/limitations.html` |
+| T-G | CI smoke run of the harness | done | `.github/workflows/ci.yml` |
+| T-H | Final integration: PR, merge, Pages verification | see record below | this file |
+
+## Findings (all reproducible with the commands shown)
+
+| ID | Finding | Evidence |
+|---|---|---|
+| F-14 | The "+$2,965.28 / 6 of 7 gates" result is **manufactured by the fixture generator**. `src/data/fixtures.py` sets `raw_p = p_true + N(0, 0.045)` (the model is handed the latent probability) and gives the market only the slow component (`p_slow`), explicitly excluding the minutes/rotation term. A positive ROI is therefore guaranteed by construction, not earned. | `tools/falsify.py` control `generator_edge`: 71.4% of strategy-seeds accepted (5 of 7 per seed, 8/8 seeds); `src/data/fixtures.py` lines 94–116 |
+| F-15 | The research site's executive summary said **29.8% ROI** while its own report computes **16.21%**. 29.8% is PnL ÷ $10,000 bankroll; 16.21% is PnL ÷ $18,291.01 actually staked. Both are SIMULATED. Corrected, with both denominators printed. | `reports/performance.md` (ROI 0.1621), arithmetic 2965.28/18291.01 = 0.16212, 2965.28/10000 = 0.29653 |
+| F-16 | The gate stack **fails closed** — calibrated null (outcome redrawn from the price, so the price is the true probability and expected ROI is exactly 0) accepted **0 of 7 strategies in 8 of 8 seeds** — but it is **underpowered**: with a real 6¢ edge planted in the model's direction it accepted only **21.4%** of strategy-seeds, rejecting `minutes_redistribution` (+9.0% ROI over 3,263 settled bets) in **8 of 8** seeds. G3 causes 126 of 333 rejections and is scored only on the bets the model selected, where the model is most extreme by construction. | `data/falsification.json` controls `null_calibrated`, `planted_model`; `src/strategy/validation.py` G3 block |
+| F-17 | **Sample size bounds what is knowable.** n = (z_{1-α}+z_power)² p(1−p)/δ²: a 2¢ edge at 50¢ needs ~3,858 settled bets for 80% power; 8¢ needs ~235. Monte Carlo at n=960, δ=4¢ reproduced 80.2% power (target 80%). A "few strong picks a day" cadence cannot confirm a small edge inside a season. | `tools/falsify.py` `power_block()`; `data/falsification.json` → `power.monte_carlo_check` |
+
+Methodological note worth keeping: **permuting outcomes is not a valid null here.** It breaks price
+calibration and makes every cheap contract free money (measured: `value_edge_v1` "profited" 20% on
+permuted outcomes in 3/3 seeds). The valid null draws the outcome *from the price*; it is the one used.
+
+## Verification performed this session
+
+| Check | Command | Result |
+|---|---|---|
+| Both test suites | `python -m pytest tests/ python/tests -q` | **259 passed** (was 238 + 17; +7 new) |
+| Site data build | `python -m pipeline.cli build` | 16 data files, `falsification_verdict` written |
+| Site checks | `python -m pipeline.cli check-site` | ok: 16 data files parsed, 73 internal links, 0 secret hits, ledger 23 entries verified, 7 prereg verified, 22 pages |
+| Headless render of every page | `node tools/smoke_pages.mjs` | **all 22 pages rendered cleanly** (falsification.html: 7 tables, 40 rows) |
+| Ledger in a browser | `node tools/verify_ledger_browser.mjs` | see PR record |
+| Harness reproduces | `python3 tools/falsify.py --days 60 --seeds 8` | 62.7 s, deterministic given seeds |
+| Research site regenerated | `python scripts/build_site.py` | 11 pages, links to `../docs/falsification.html` resolve |
+
+Sources: this session asserts **no new external facts**. The findings are arithmetic and code behaviour
+inside this repository (files quoted above); the only external reference is the standard normal
+quantile used in the sample-size formula, computed with `statistics.NormalDist`. No sports statistic,
+price, schedule, injury or Kalshi response was fetched or claimed.
+
+## Log
+- 2026-12-17: No network to sports or Kalshi hosts from this sandbox (unchanged); nothing was fetched,
+  so no unverified value was introduced. The audit runs entirely on the repository's own simulator.
+- 2026-12-17: `src/` was deliberately **not** modified. The audit measures the code as shipped; the
+  proposed fixes (G3 scored on the full OOS universe; `required_n` in every pre-registration) are
+  recorded as S15c/S15d and F-16 rather than silently applied to a frozen gate set.
+- 2026-12-17: Fixed a rendering bug found while building the page: `Z.table()` clears its container, so
+  four per-control tables collapsed into one until each got its own holder (caught by the headless
+  smoke test row count, not by eye).
+
+### PR / deploy record (filled after integration)

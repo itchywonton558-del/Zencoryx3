@@ -44,7 +44,11 @@ ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
 <main>
 
 <div class="note"><span class="sim">SIMULATED trading</span> —
-Kalshi demo API path, fixture prices. <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/reports/performance.json">raw report</a></div>
+Kalshi demo API path, fixture prices. <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/reports/performance.json">raw report</a>.<br>
+<b>Read this before quoting any number below:</b> the fixture generator sets the model input to the
+latent probability and blinds the market to the minutes component, so the profit is guaranteed by
+construction. The same code was re-run against a calibrated null and a planted-edge control —
+see <a href="../docs/falsification.html">the falsification audit</a> and flag F-14.</div>
 <div class="cards">
  <div class="card"><h3>Realized PnL</h3><p class="ok">$2,965.28</p></div>
  <div class="card"><h3>ROI</h3><p class="ok">16.21%</p></div>
@@ -60,5 +64,5 @@ Kalshi demo API path, fixture prices. <a href="https://github.com/itchywonton558
 </main>
 <footer>Built from repo data by <code>scripts/build_site.py</code> ·
 <a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
- · Generated 2026-12-17 01:45 UTC</footer>
+ · Generated 2026-12-17 03:33 UTC</footer>
 </body></html>

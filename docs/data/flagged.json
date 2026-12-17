@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T01:30:01Z",
+ "generated_at": "2026-12-17T03:30:12Z",
  "data_class": "FLAGGED",
  "items": [
   {
@@ -120,6 +120,46 @@
    "detail": "The current site is docs/*.html; the root still carries the older scaffold pages, so the landing page can lag the dashboard.",
    "next_step": "Point the root index.html at docs/index.html or consolidate the trees.",
    "link": "index.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-14",
+   "severity": "high",
+   "area": "research",
+   "item": "The published +$2,965.28 and 6-of-7-gates result is manufactured by the fixture generator",
+   "detail": "src/data/fixtures.py sets the model's input to the latent probability (raw_p = p_true + noise) and makes the market blind to the minutes/rotation component. A positive ROI is therefore guaranteed by construction, so the figure measures the generator, not skill. Re-running the same strategy and gate code against a calibrated null and a planted-edge control is on docs/falsification.html.",
+   "next_step": "Read falsification.html before quoting any figure from reports/ or site/. Replace the fixture with verified official data and re-run; do not stake on a number produced by a generator with the edge built in.",
+   "link": "docs/falsification.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-15",
+   "severity": "medium",
+   "area": "research",
+   "item": "The research site's executive summary stated a ROI that contradicts its own performance report (29.8% vs 16.21%)",
+   "detail": "reports/performance.md computes 2,965.28 / 18,291.01 = 16.21% on staked contracts; site/content/executive_summary.json said 29.8% (which is 2,965.28 / 10,000, i.e. PnL over bankroll, not over amount staked). Both are SIMULATED. The wording is corrected in this session and the arithmetic is stated explicitly.",
+   "next_step": "Quote ROI only with its denominator. The site now prints 'staked' and 'bankroll' separately.",
+   "link": "site/performance.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-16",
+   "severity": "medium",
+   "area": "gates",
+   "item": "G3 compares model and market log-loss only on the bets the model selected",
+   "detail": "On the selected subset the model is more extreme than the market by construction, so G3 systematically penalises exactly the bets a strategy chose. In the falsification harness a rule with a real planted edge and a positive, significant ROI was still rejected by G3 in every seed. G3 is neither necessary nor sufficient for profitability.",
+   "next_step": "Score calibration over the whole out-of-sample universe, not the selected subset, and keep G2 (ROI confidence interval) as the primary profitability gate. Any change is a new pre-registration.",
+   "link": "docs/falsification.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-17",
+   "severity": "medium",
+   "area": "research",
+   "item": "A 2-cent edge needs ~3,858 settled bets to detect at 80% power",
+   "detail": "n = (z_{1-a} + z_power)^2 p(1-p) / delta^2, cross-checked by Monte Carlo on docs/falsification.html. At 2 cents and 50 cents that is about 3.9k settled bets; the brief's 'a few strong picks a day' cadence cannot confirm an edge that small inside a season.",
+   "next_step": "Pre-commit to a sample size per strategy before judging it, or focus on the subset of markets where the modelled edge is large enough (>8c) to be detectable in months.",
+   "link": "docs/falsification.html",
    "blocks_merge": false
   },
   {
@@ -253,10 +293,10 @@
    "blocks_merge": false
   }
  ],
- "count": 25,
+ "count": 29,
  "by_severity": {
-  "high": 3,
-  "medium": 18,
+  "high": 4,
+  "medium": 21,
   "low": 4
  },
  "policy": "nothing on this page blocks publication of the site. It blocks only the claim that a number is real."

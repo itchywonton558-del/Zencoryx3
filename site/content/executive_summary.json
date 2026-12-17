@@ -1,12 +1,34 @@
 {
-  "updated": "2026-12-17",
-  "headline": "Pipeline is proven end-to-end on SIMULATED data: 6 of 7 strategies pass all robustness gates, 200 settled demo trades returned +$2,965 on a $10k paper bankroll (+29.8% ROI). No real-money claim is made — official-data CI runs are the next milestone.",
-  "sections": [
-    {"h": "What this project does", "p": "Daily NBA/NFL/NCAAF/NCAAB(M&W) player-prop picks where model numbers beat the price, daily parlays from players who cleared the line 9 of the last 10, hypothesis → test → vigorous robustness critique, automated paper trading on the Kalshi demo API, and a live interactive dashboard with charts, liquidity, resolution status, and >=$0.10 jump detection with news links."},
-    {"h": "Robustness, in one table", "p": "Six independent strategies (5,312 / 4,199 / 6,869 / 2,885 / 291 / 201 trades) each pass all 7 gates: expected-value sign, OOS ROI with 90% bootstrap CI, team-cluster calibration, luck z-score with Bonferroni band, drawdown, slippage, and parameter-precision. Home-court (pinned baseline) is correctly REFUSED — it fails OOS ROI and calibration, and the refusal is published rather than hidden."},
-    {"h": "Trading evidence", "p": "200 settled SIMULATED trades: +$2,965.28 realized PnL, 29.8% ROI, 64% hit rate, max drawdown $312.06. A second pass placed 167 fresh picks that remain open. Every trade went through the full path: gate check → pre-registration freeze verification → signal → pick-before-order ledger entry → signed order → settlement."},
-    {"h": "Integrity", "p": "6 pre-registered strategies frozen before any test (SHA-256 sidecars). A tamper-evident pick ledger (860+ entries) verified on every dashboard load. Freshness gates require official-tier sources with stored provenance and sha256 for every dataset."},
-    {"h": "Honest limits", "p": "All gate-passing results run on clearly-labeled SIMULATED fixture data — the sandbox cannot reach official league feeds or the real Kalshi demo host. The 'beats the price' comparison uses devigged in-model prices, not a stored DraftKings sample. The connected-tool suite (Notion, Linear, Supabase, Vercel, Google Workspace) is enabled and available but not yet populated; see Limitations."},
-    {"h": "What would change the conclusion", "p": "Two consecutive green CI cycles against real demo-API prices and official data. That single result would move every number on this site from 'demonstrated pipeline' to 'measured edge' — and is the precondition for any stake increase."}
-  ]
+ "updated": "2026-12-17 (corrected)",
+ "headline": "Pipeline runs end to end on SIMULATED data: most strategies pass all robustness gates on a generator that builds the edge in by construction (5 of 7 in the audit reproduction, 6 of 7 in the stored report), and 200 settled simulated trades show +$2,965.28 \u2014 16.21% of the $18,291.01 staked, or 29.65% of a $10,000 bankroll. Neither figure is evidence of an edge; the falsification audit measures why. No real-money claim is made.",
+ "sections": [
+  {
+   "h": "What this project does",
+   "p": "Daily NBA/NFL/NCAAF/NCAAB(M&W) player-prop picks where model numbers beat the price, daily parlays from players who cleared the line 9 of the last 10, hypothesis \u2192 test \u2192 vigorous robustness critique, automated paper trading on the Kalshi demo API, and a live interactive dashboard with charts, liquidity, resolution status, and >=$0.10 jump detection with news links."
+  },
+  {
+   "h": "Robustness, in one table",
+   "p": "Six of seven strategies pass all seven gates on SIMULATED fixture data. That is a property of the generator, not of skill: src/data/fixtures.py hands the model the latent probability (raw_p = p_true + noise) and makes the market blind to the minutes/rotation component, so a positive result is guaranteed by construction. The same unmodified code was re-run against a calibrated null (price = true probability): 0 strategies accepted in 8 of 8 seeds. Against a real 6\u00a2 edge planted in the model's direction: 21% of strategy-seeds accepted, so the gates fail closed but are underpowered. Home-court (pinned baseline) is refused on the generator world and accepted on a one-sided mispricing \u2014 the verdict tracks the world, not the strategy."
+  },
+  {
+   "h": "Trading evidence",
+   "p": "200 settled SIMULATED trades: +$2,965.28 realized PnL. Denominators matter: 16.21% of the $18,291.01 actually staked, or 29.65% of a $10,000 bankroll. 64% hit rate, max drawdown $312.06; 167 further picks remain open. Every trade ran the full path (gate check \u2192 pre-registration verification \u2192 signal \u2192 pick-before-order ledger entry \u2192 signed order \u2192 settlement), which is what this proves. It does not prove an edge: the price series is generated with the edge inside."
+  },
+  {
+   "h": "What the falsification audit found",
+   "p": "python3 tools/falsify.py re-runs the strategies and gates unchanged against three worlds with known answers. Generator world: 71.4% of strategy-seeds accepted (tautological). Calibrated null: 0.0% (no false positives). Planted 6\u00a2 edge in the model's direction: 21.4% accepted \u2014 a rule with +9.0% ROI over 3,263 settled bets was rejected in 8 of 8 seeds, mostly by G3, which scores log-loss only on the bets the model selected. Full tables: docs/falsification.html."
+  },
+  {
+   "h": "Integrity",
+   "p": "6 pre-registered strategies frozen before any test (SHA-256 sidecars). A tamper-evident pick ledger (860+ entries) verified on every dashboard load. Freshness gates require official-tier sources with stored provenance and sha256 for every dataset."
+  },
+  {
+   "h": "Honest limits",
+   "p": "Everything gate-passing runs on clearly-labelled SIMULATED fixture data \u2014 the sandbox cannot reach official league feeds or the Kalshi demo host. The 'beats the price' comparison uses in-model prices, not a stored DraftKings sample. The sample-size arithmetic bounds what could ever be concluded: a 2\u00a2 edge at 50\u00a2 needs ~3,858 settled bets for 80% power, so a few picks a day cannot confirm a small edge within a season. The connected-tool suite is enabled but not populated; see Limitations."
+  },
+  {
+   "h": "What would change the conclusion",
+   "p": "Real prices and real results, at a pre-committed sample size. Two consequences follow from the falsification audit: (1) re-run the gates on a calibrated null against the real feed before trusting any pass, and (2) treat a rejection as inconclusive rather than proof of failure until the sample is large enough to detect the edge which was claimed."
+  }
+ ]
 }

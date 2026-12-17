@@ -169,8 +169,11 @@ def build_index():
  <div class="card"><h3>Trading</h3>
   <p>{fmt_money(perf.get("pnl_usd"))} realized over
   {perf.get("n_settled", "?")} settled <span class="sim">SIMULATED</span> trades
-  (ROI {fmt_pct(perf.get("roi"))}).
-  <a href="performance.html">Report →</a></p></div>
+  (ROI {fmt_pct(perf.get("roi"))} on staked contracts — see the report for the denominator).
+  <a href="performance.html">Report →</a></p>
+  <p class="small"><b>Not evidence of an edge.</b> The fixture hands the model the latent
+  probability, so a positive result here is built in.
+  <a href="../docs/falsification.html">Falsification audit →</a></p></div>
  <div class="card"><h3>Flagged</h3>
   <p><span class="flag">{len(LIMS.get('incidents', []))}</span> incidents + unverified
   data rows are published, not hidden.
@@ -284,7 +287,11 @@ def build_performance():
             f"<td><span class='sim'>SIMULATED</span></td></tr>")
     body = f"""
 <div class="note"><span class="sim">SIMULATED trading</span> —
-Kalshi demo API path, fixture prices. <a href="{REPO}/blob/main/reports/performance.json">raw report</a></div>
+Kalshi demo API path, fixture prices. <a href="{REPO}/blob/main/reports/performance.json">raw report</a>.<br>
+<b>Read this before quoting any number below:</b> the fixture generator sets the model input to the
+latent probability and blinds the market to the minutes component, so the profit is guaranteed by
+construction. The same code was re-run against a calibrated null and a planted-edge control —
+see <a href="../docs/falsification.html">the falsification audit</a> and flag F-14.</div>
 <div class="cards">
  <div class="card"><h3>Realized PnL</h3><p class="ok">{fmt_money(ov.get('pnl_usd'))}</p></div>
  <div class="card"><h3>ROI</h3><p class="ok">{fmt_pct(ov.get('roi'))}</p></div>

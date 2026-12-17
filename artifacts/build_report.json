@@ -1,8 +1,9 @@
 {
-  "built_at": "2026-12-17T01:30:01Z",
-  "duration_ms": 105,
+  "built_at": "2026-12-17T03:30:12Z",
+  "duration_ms": 80,
   "files": [
     "events.json",
+    "falsification.json",
     "flagged.json",
     "injuries.json",
     "ledger.json",
@@ -24,9 +25,10 @@
     "picks_published": 0,
     "projections_published": 0,
     "ledger_ok": true,
-    "flagged_items": 25,
+    "flagged_items": 29,
     "lab_rows": 7,
     "rotations_rows": 11,
-    "validation_sections": 11
+    "validation_sections": 11,
+    "falsification_verdict": "fails_closed_underpowered: the gates invented nothing on a calibrated null, but they detect a real planted edge less than half the time"
   }
 }

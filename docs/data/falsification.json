@@ -1,0 +1,760 @@
+{
+ "generated_at": "2026-12-17T03:30:12Z",
+ "data_class": "SIMULATED",
+ "surface": "research",
+ "source_tool": "tools/falsify.py",
+ "command": "python3 tools/falsify.py --days 60 --seeds 8",
+ "status": "run",
+ "params": {
+  "days": 60,
+  "seeds": 8,
+  "delta": 0.06,
+  "rows": 21000
+ },
+ "controls": [
+  {
+   "key": "generator_edge",
+   "label": "rows as generated (edge built in by construction)",
+   "expected": "positive ROI by construction; measures the generator, not skill",
+   "accepted_per_seed": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "acceptance_rate": 0.7143,
+   "false_positive_rate": null,
+   "rows": [
+    {
+     "strategy_id": "totals_ppp",
+     "seeds_passed": 8,
+     "seeds": 8,
+     "roi_mean": 0.5998,
+     "roi_min": 0.5998,
+     "roi_max": 0.5998,
+     "n_bets_median": 197,
+     "gate_failures": []
+    },
+    {
+     "strategy_id": "streak_9of10",
+     "seeds_passed": 8,
+     "seeds": 8,
+     "roi_mean": 0.2799,
+     "roi_min": 0.2799,
+     "roi_max": 0.2799,
+     "n_bets_median": 279,
+     "gate_failures": []
+    },
+    {
+     "strategy_id": "value_edge_v1",
+     "seeds_passed": 8,
+     "seeds": 8,
+     "roi_mean": 0.2046,
+     "roi_min": 0.2046,
+     "roi_max": 0.2046,
+     "n_bets_median": 5012,
+     "gate_failures": []
+    },
+    {
+     "strategy_id": "market_anchored_blend",
+     "seeds_passed": 8,
+     "seeds": 8,
+     "roi_mean": 0.1856,
+     "roi_min": 0.1856,
+     "roi_max": 0.1856,
+     "n_bets_median": 3552,
+     "gate_failures": []
+    },
+    {
+     "strategy_id": "rest_travel",
+     "seeds_passed": 8,
+     "seeds": 8,
+     "roi_mean": 0.1726,
+     "roi_min": 0.1726,
+     "roi_max": 0.1726,
+     "n_bets_median": 6825,
+     "gate_failures": []
+    },
+    {
+     "strategy_id": "minutes_redistribution",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.1486,
+     "roi_min": 0.1486,
+     "roi_max": 0.1486,
+     "n_bets_median": 3237,
+     "gate_failures": [
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "home_court_pinned",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.0015,
+     "roi_min": 0.0015,
+     "roi_max": 0.0015,
+     "n_bets_median": 1679,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "null_calibrated",
+   "label": "outcome ~ Bernoulli(price): calibrated price, model has no private info",
+   "expected": "expected ROI 0 for every rule; any acceptance is a false positive",
+   "accepted_per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "acceptance_rate": 0.0,
+   "false_positive_rate": 0.0,
+   "rows": [
+    {
+     "strategy_id": "market_anchored_blend",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 1.0278,
+     "roi_min": 1.0278,
+     "roi_max": 1.0278,
+     "n_bets_median": 0,
+     "gate_failures": [
+      {
+       "gate": "G1_sample_size",
+       "seeds": 8
+      },
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 7
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 7
+      }
+     ]
+    },
+    {
+     "strategy_id": "streak_9of10",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.0117,
+     "roi_min": -0.1608,
+     "roi_max": 0.13,
+     "n_bets_median": 178,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 7
+      }
+     ]
+    },
+    {
+     "strategy_id": "value_edge_v1",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.0048,
+     "roi_min": -0.0481,
+     "roi_max": 0.073,
+     "n_bets_median": 1694,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 7
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "rest_travel",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.002,
+     "roi_min": -0.0175,
+     "roi_max": 0.0255,
+     "n_bets_median": 6775,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 6
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "minutes_redistribution",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": -0.0022,
+     "roi_min": -0.023,
+     "roi_max": 0.0185,
+     "n_bets_median": 2400,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "home_court_pinned",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": -0.0095,
+     "roi_min": -0.0566,
+     "roi_max": 0.03,
+     "n_bets_median": 1623,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 3
+      }
+     ]
+    },
+    {
+     "strategy_id": "totals_ppp",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": -0.0533,
+     "roi_min": -0.1585,
+     "roi_max": 0.0727,
+     "n_bets_median": 197,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "planted_model",
+   "label": "outcome ~ Bernoulli(price +/- delta) in the model's own direction",
+   "expected": "real edge of about delta/price per bet in the model's direction; gates should detect it",
+   "accepted_per_seed": [
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "acceptance_rate": 0.2143,
+   "false_positive_rate": null,
+   "rows": [
+    {
+     "strategy_id": "value_edge_v1",
+     "seeds_passed": 1,
+     "seeds": 8,
+     "roi_mean": 0.1317,
+     "roi_min": 0.1133,
+     "roi_max": 0.1429,
+     "n_bets_median": 4834,
+     "gate_failures": [
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 1
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 7
+      }
+     ]
+    },
+    {
+     "strategy_id": "streak_9of10",
+     "seeds_passed": 3,
+     "seeds": 8,
+     "roi_mean": 0.13,
+     "roi_min": 0.0201,
+     "roi_max": 0.2111,
+     "n_bets_median": 322,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 1
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 5
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 2
+      }
+     ]
+    },
+    {
+     "strategy_id": "rest_travel",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.1276,
+     "roi_min": 0.1095,
+     "roi_max": 0.1384,
+     "n_bets_median": 6804,
+     "gate_failures": [
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 1
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "market_anchored_blend",
+     "seeds_passed": 8,
+     "seeds": 8,
+     "roi_mean": 0.1226,
+     "roi_min": 0.0947,
+     "roi_max": 0.1555,
+     "n_bets_median": 2042,
+     "gate_failures": []
+    },
+    {
+     "strategy_id": "totals_ppp",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.1225,
+     "roi_min": 0.0233,
+     "roi_max": 0.2464,
+     "n_bets_median": 197,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 5
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "minutes_redistribution",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.0897,
+     "roi_min": 0.037,
+     "roi_max": 0.1149,
+     "n_bets_median": 3263,
+     "gate_failures": [
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 6
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 6
+      }
+     ]
+    },
+    {
+     "strategy_id": "home_court_pinned",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": -0.0169,
+     "roi_min": -0.0415,
+     "roi_max": 0.0348,
+     "n_bets_median": 1615,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 7
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "planted_side",
+   "label": "outcome ~ Bernoulli(price + delta): known one-sided mispricing on YES",
+   "expected": "real edge on YES only; NO-side rules are paid the wrong way, so detection here is asymmetric",
+   "accepted_per_seed": [
+    2,
+    1,
+    3,
+    1,
+    2,
+    3,
+    1,
+    4
+   ],
+   "acceptance_rate": 0.3036,
+   "false_positive_rate": null,
+   "rows": [
+    {
+     "strategy_id": "home_court_pinned",
+     "seeds_passed": 7,
+     "seeds": 8,
+     "roi_mean": 0.1402,
+     "roi_min": 0.114,
+     "roi_max": 0.1657,
+     "n_bets_median": 2465,
+     "gate_failures": [
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 1
+      }
+     ]
+    },
+    {
+     "strategy_id": "streak_9of10",
+     "seeds_passed": 4,
+     "seeds": 8,
+     "roi_mean": 0.1367,
+     "roi_min": 0.0333,
+     "roi_max": 0.2168,
+     "n_bets_median": 286,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 3
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 4
+      }
+     ]
+    },
+    {
+     "strategy_id": "value_edge_v1",
+     "seeds_passed": 5,
+     "seeds": 8,
+     "roi_mean": 0.1338,
+     "roi_min": 0.1041,
+     "roi_max": 0.1647,
+     "n_bets_median": 3604,
+     "gate_failures": [
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 1
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 3
+      }
+     ]
+    },
+    {
+     "strategy_id": "minutes_redistribution",
+     "seeds_passed": 1,
+     "seeds": 8,
+     "roi_mean": 0.0813,
+     "roi_min": 0.0559,
+     "roi_max": 0.1006,
+     "n_bets_median": 2121,
+     "gate_failures": [
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 7
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 3
+      }
+     ]
+    },
+    {
+     "strategy_id": "rest_travel",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.0181,
+     "roi_min": 0.0002,
+     "roi_max": 0.0467,
+     "n_bets_median": 6640,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 2
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "totals_ppp",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": 0.0081,
+     "roi_min": -0.0567,
+     "roi_max": 0.1438,
+     "n_bets_median": 197,
+     "gate_failures": [
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 8
+      },
+      {
+       "gate": "G4_luck_z_band",
+       "seeds": 8
+      }
+     ]
+    },
+    {
+     "strategy_id": "market_anchored_blend",
+     "seeds_passed": 0,
+     "seeds": 8,
+     "roi_mean": -0.3172,
+     "roi_min": -1.0,
+     "roi_max": 0.1181,
+     "n_bets_median": 1,
+     "gate_failures": [
+      {
+       "gate": "G1_sample_size",
+       "seeds": 5
+      },
+      {
+       "gate": "G2_oos_roi_ci",
+       "seeds": 8
+      },
+      {
+       "gate": "G3_beats_market_logloss",
+       "seeds": 7
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "headline": {
+  "verdict": "fails_closed_underpowered: the gates invented nothing on a calibrated null, but they detect a real planted edge less than half the time",
+  "null_false_positive_rate": 0.0,
+  "null_accepted_per_seed": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "planted_detection_rate": 0.2143,
+  "planted_accepted_per_seed": [
+   1,
+   2,
+   2,
+   1,
+   2,
+   1,
+   1,
+   2
+  ],
+  "generator_acceptance_rate": 0.7143,
+  "generator_accepted_per_seed": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "seeds": 8
+ },
+ "gate_failure_totals": [
+  {
+   "gate": "G3_beats_market_logloss",
+   "seeds": 126
+  },
+  {
+   "gate": "G4_luck_z_band",
+   "seeds": 100
+  },
+  {
+   "gate": "G2_oos_roi_ci",
+   "seeds": 94
+  },
+  {
+   "gate": "G1_sample_size",
+   "seeds": 13
+  }
+ ],
+ "power": {
+  "alpha": 0.05,
+  "power": 0.8,
+  "one_sided": true,
+  "formula": "n = (z_{1-alpha} + z_{power})^2 * p(1-p) / delta^2, p = price + delta",
+  "table": [
+   {
+    "delta": 0.02,
+    "price": 0.4,
+    "roi_per_bet": 0.05,
+    "required_n": 3765
+   },
+   {
+    "delta": 0.02,
+    "price": 0.5,
+    "roi_per_bet": 0.04,
+    "required_n": 3858
+   },
+   {
+    "delta": 0.02,
+    "price": 0.6,
+    "roi_per_bet": 0.0333,
+    "required_n": 3642
+   },
+   {
+    "delta": 0.04,
+    "price": 0.4,
+    "roi_per_bet": 0.1,
+    "required_n": 952
+   },
+   {
+    "delta": 0.04,
+    "price": 0.5,
+    "roi_per_bet": 0.08,
+    "required_n": 960
+   },
+   {
+    "delta": 0.04,
+    "price": 0.6,
+    "roi_per_bet": 0.0667,
+    "required_n": 890
+   },
+   {
+    "delta": 0.06,
+    "price": 0.4,
+    "roi_per_bet": 0.15,
+    "required_n": 427
+   },
+   {
+    "delta": 0.06,
+    "price": 0.5,
+    "roi_per_bet": 0.12,
+    "required_n": 423
+   },
+   {
+    "delta": 0.06,
+    "price": 0.6,
+    "roi_per_bet": 0.1,
+    "required_n": 385
+   },
+   {
+    "delta": 0.08,
+    "price": 0.4,
+    "roi_per_bet": 0.2,
+    "required_n": 241
+   },
+   {
+    "delta": 0.08,
+    "price": 0.5,
+    "roi_per_bet": 0.16,
+    "required_n": 235
+   },
+   {
+    "delta": 0.08,
+    "price": 0.6,
+    "roi_per_bet": 0.1333,
+    "required_n": 210
+   }
+  ],
+  "monte_carlo_check": {
+   "delta": 0.04,
+   "price": 0.5,
+   "n": 960,
+   "monte_carlo_power": 0.802,
+   "target_power": 0.8,
+   "trials": 4000
+  },
+  "read_this": "A 2-cent edge at 50 cents needs ~3.9k settled bets for 80% power. A 'few strong picks a day' cadence (~1k bets a year, if that) cannot confirm an edge that small inside a season; only large edges are detectable quickly."
+ },
+ "note": "SIMULATED controls. Nothing here is sports data and nothing here is a track record. The point is to find out whether the gate stack can fail.",
+ "interpretation": {
+  "generator": "src/data/fixtures.py hands the model the latent probability (raw_p = p_true + noise) and makes the market blind to the minutes component. A positive ROI in that world is guaranteed by the generator, so the published +$2,965.28 / 6-of-7-gates headline is a plumbing test, not evidence of an edge.",
+  "null": "Redrawing the outcome from the price makes the price perfectly calibrated and the model uninformative. Expected ROI is then exactly zero for every rule, so any acceptance would be a false positive. Permuting outcomes instead would NOT be a valid null here: it destroys calibration and makes every cheap contract free money.",
+  "planted": "Redrawing the outcome `delta` away from the price in the model's own direction creates a real edge that a rule following the model can harvest. Rejections here are power failures, not prudence."
+ }
+}
