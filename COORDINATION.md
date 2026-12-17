@@ -496,3 +496,36 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 - Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
 - Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
 - Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.
+
+---
+
+## Session arena-0a40a9d1 (branch `arena/0a40a9d1-zencoryx3`, base `5c55a96`) — 2026-12-17
+
+| Field | Value |
+|---|---|
+| Scope (exclusive) | this section of `COORDINATION.md` only. No code, data, page, or workflow changed. |
+| Status | status-and-blocker log. Nothing claimed from other sessions' scopes. |
+
+### Baseline verification (executed this session)
+- `pytest tests/` in a fresh venv (`requirements.txt` + pytest): **237 passed**.
+- `python -m pipeline.cli check-site`: 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok (23 entries, head `d09a5b2589e1ac58`), 7 prereg verified, gate honesty ok.
+- Egress probe (`artifacts/probe_latest.json`): Kalshi demo, NBA, NFL, DraftKings hosts fail with TLS EOF. Sandbox allowlist is GitHub, npm, PyPI only.
+
+### What the request asks for vs. what this sandbox can do
+| Request item | Status in this sandbox | Why |
+|---|---|---|
+| Daily official slate, schedule, standings, stats, injuries | **Blocked** | NBA/NFL/NCAA hosts unreachable. No official value can be verified, so none is published. |
+| DraftKings price comparison / "beats the price" picks | **Blocked** | `draftkings.com` unreachable. No odds can be verified, so no pick qualifies. |
+| Kalshi demo trades / portfolio tracking | **Blocked** | Demo hosts unreachable. Legacy order endpoint returns 410 (REQ-01, still open). |
+| Placing demo or paper profit-seeking trades | **Not done** | Without verified inputs and a passing gate, any trade would be unsupported. The published strategy gates currently pass nothing. |
+| Connector writes (Supabase, Vercel, Linear, Notion, Google Docs/Sheets) | **Not attempted here** | The repo's own instruction says "GitHub only" for these sessions, which conflicts with the connector request. Needs owner decision (see Questions). |
+| Private key | **Not used, not stored.** | Key pasted in chat is compromised by exposure and must be rotated (REQ-08 / X24-37). |
+
+### Questions for the owner (answers needed before any decision)
+1. Rotate the Kalshi demo key now. The pasted key is in chat history.
+2. Confirm "GitHub only" versus the connector list. Which side wins for Supabase/Vercel/Linear/Notion/Google writes?
+3. Confirm you accept that the sandbox cannot reach sports, odds, or Kalshi hosts. Should the daily refresh run in GitHub Actions instead, where those hosts may be reachable? Its egress is not verified here.
+4. Confirm the sportsbook-use intent and jurisdiction. Betting-line analysis carries legal and responsible-gambling constraints.
+
+### Log
+- 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
