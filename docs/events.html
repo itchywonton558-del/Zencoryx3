@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events &amp; settlement · Zencoryx3</title>
+<meta name="description" content="Every tracked event, how it resolved (yes or no), and the settlement stamp — refused until the official final score is verified.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Lifecycle</p>
+    <h1>Events, resolution, settlement</h1>
+    <p class="lede">
+      An event is tracked until it resolves, and the resolution is recorded exactly once as
+      <strong>YES</strong> or <strong>NO</strong> (or VOID). Settlement — the step that books money —
+      is separate and is refused unless the official final score carries VERIFIED status.
+    </p>
+  </section>
+
+  <div id="evt-banner"></div>
+  <div class="grid cols-4" id="evt-stats" style="margin-bottom:16px"></div>
+
+  <h2>Tracked events</h2>
+  <div id="events-table"></div>
+
+  <h2>Resolution counts</h2>
+  <div class="grid cols-4" id="resolution-stats"></div>
+
+  <h2>Settlement refusals</h2>
+  <p class="prose">
+    These are not errors — they are the gate doing its job. Each row is an event that had resolved and
+    whose settlement was attempted with an unverified final score. The book keeps the event at
+    <code>resolved</code> and books nothing.
+  </p>
+  <div id="refusal-table"></div>
+
+  <h2>Jumps in the tracked window</h2>
+  <div id="jump-table"></div>
+
+  <h2>Settlement rule</h2>
+  <p class="prose" id="rule-text"></p>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const ev = await Z.data("events.json");
+    const b = ev.book;
+
+    Z.banner(Z.q("evt-banner"), {
+      tone: "sim",
+      title: "All " + b.events + " events on this page are SIMULATED",
+      text: ev.resolution_rule,
+    });
+
+    Z.stats(Z.q("evt-stats"), [
+      { label: "Tracked", value: b.events, sub: "all states" },
+      { label: "Open", value: b.open, sub: "prices still moving", tone: "sim" },
+      { label: "Closed", value: b.closed, sub: "awaiting resolution" },
+      { label: "Resolved / settled", value: b.resolved + " / " + b.settled,
+        sub: "settled requires verified finals", tone: b.settled ? "ok" : "warn" },
+    ]);
+
+    Z.table(Z.q("events-table"), {
+      rows: ev.events,
+      empty: "No events tracked.",
+      rowClass: (r) => (r.state === "settled" ? "row-ok" : r.resolution ? "row-warn" : ""),
+      columns: [
+        { key: "title", label: "Event", render: (r) => r.title.replace("[SIMULATED] ", "") },
+        { key: "category", label: "Category", mono: true },
+        { key: "state", label: "State", render: (r) => Z.badge(r.state === "settled" ? "VERIFIED" : "SIMULATED", r.state) },
+        { key: "resolution", label: "Resolved", render: (r) => r.resolution ? Z.badge(r.resolution === "YES" ? "VERIFIED" : "BLOCKED", r.resolution) : "—" },
+        { key: "last_price", label: "Last price", num: true, render: (r) => (r.last_price == null ? "—" : Z.fmt.cents(r.last_price)) },
+        { key: "resolved_at", label: "Resolved at", render: (r) => Z.fmt.ts(r.resolved_at) },
+        { key: "settled_at", label: "Settlement stamp", render: (r) => (r.settled_at ? Z.fmt.ts(r.settled_at) : Z.badge("UNVERIFIED", "not settled")) },
+        { label: "Jumps", num: true, render: (r) => String((r.jumps || []).length) },
+      ],
+    });
+
+    const res = b.resolutions;
+    Z.stats(Z.q("resolution-stats"), [
+      { label: "Resolved YES", value: res.YES, tone: "ok" },
+      { label: "Resolved NO", value: res.NO, tone: "bad" },
+      { label: "Void", value: res.VOID },
+      { label: "Unresolved", value: res.unresolved, tone: "warn" },
+    ]);
+
+    Z.table(Z.q("refusal-table"), {
+      rows: ev.settlement_refusals || [],
+      empty: "No settlement was attempted on unverified evidence.",
+      rowClass: () => "row-warn",
+      columns: [
+        { key: "market_ticker", label: "Market", mono: true },
+        { label: "Settled", render: (r) => Z.passBadge(r.settled) },
+        { key: "reason", label: "Reason" },
+        { label: "Blocked cells", render: (r) => (r.blocked_cells || []).join(", ") || "—" },
+      ],
+    });
+
+    const jumps = [];
+    ev.events.forEach((e) => (e.jumps || []).forEach((j) => jumps.push({ ...j, event: e.title, cat: e.category })));
+    jumps.sort((a, b2) => (a.to_ts < b2.to_ts ? 1 : -1));
+    Z.table(Z.q("jump-table"), {
+      rows: jumps.slice(0, 40),
+      empty: "No jump of $0.10 or more in the tracked window.",
+      columns: [
+        { key: "to_ts", label: "Time", mono: true },
+        { key: "event", label: "Event", render: (r) => r.event.replace("[SIMULATED] ", "") },
+        { key: "cat", label: "Category", mono: true },
+        { key: "delta", label: "Move", num: true, render: (r) => (r.delta >= 0 ? "+" : "") + Z.fmt.cents(r.delta) },
+        { label: "Price", num: true, render: (r) => Z.fmt.cents(r.from_price) + " → " + Z.fmt.cents(r.to_price) },
+        { key: "cause_status", label: "Cause", render: (r) => Z.badge("UNVERIFIED", r.cause_status) },
+        { key: "cause_note", label: "Note" },
+      ],
+    });
+
+    Z.q("rule-text").textContent = ev.resolution_rule;
+  } catch (e) {
+    Z.fail(Z.q("evt-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

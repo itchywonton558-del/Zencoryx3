@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-17T00:15:59Z",
+  "checks": {
+    "data_files": 14,
+    "data_files_parsed": 14,
+    "gate_honesty": true,
+    "internal_links": 64,
+    "ledger": {
+      "entries": 23,
+      "head": "d09a5b2589e1ac58",
+      "ok": true
+    },
+    "prereg_verified": 7,
+    "secret_scan_hits": 0
+  },
+  "failures": [],
+  "ok": true,
+  "pages": 20
+}

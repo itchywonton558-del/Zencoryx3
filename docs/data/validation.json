@@ -1,0 +1,394 @@
+{
+ "generated_at": "2026-12-17T00:15:59Z",
+ "data_class": "MIXED",
+ "headline_rule": "confidence headline = disagreement between estimator A and B; the precision-weighted blend is printed underneath",
+ "estimators": {
+  "data_class": "SIMULATED",
+  "note": "Both estimators fitted on a synthetic 20-game log to exercise the pipeline and the disagreement metric. No real player data is involved.",
+  "estimator_a": {
+   "scenario": "as projected (33 min)",
+   "baseline_minutes": 32.55,
+   "a_mean": 28.285,
+   "a_sd": 6.129,
+   "b_mean": 27.267,
+   "b_sd": 3.82,
+   "abs_diff": 1.0176,
+   "z_gap": 0.1409,
+   "overlap": 0.6232,
+   "headline": "agreement",
+   "blend": 27.5521,
+   "blend_sd": 3.2419,
+   "publishable": true,
+   "name": "MinutesRate (bottom-up: minutes x shrunk rate)"
+  },
+  "estimator_b": {
+   "name": "RidgeContext (top-down: context only)",
+   "features": [
+    "home",
+    "opp_def_strong",
+    "rest_short"
+   ],
+   "coefs": [
+    -1.4853,
+    -1.1388,
+    -3.8255
+   ],
+   "intercept": 28.7527,
+   "resid_sd": 3.6868
+  },
+  "scenarios": [
+   {
+    "scenario": "as projected (33 min)",
+    "baseline_minutes": 32.55,
+    "a_mean": 28.285,
+    "a_sd": 6.129,
+    "b_mean": 27.267,
+    "b_sd": 3.82,
+    "abs_diff": 1.0176,
+    "z_gap": 0.1409,
+    "overlap": 0.6232,
+    "headline": "agreement",
+    "blend": 27.5521,
+    "blend_sd": 3.2419,
+    "publishable": true
+   },
+   {
+    "scenario": "role cut after a teammate returns (26 min)",
+    "baseline_minutes": 32.55,
+    "a_mean": 21.515,
+    "a_sd": 5.231,
+    "b_mean": 27.267,
+    "b_sd": 3.82,
+    "abs_diff": 5.7527,
+    "z_gap": 0.8882,
+    "overlap": 0.2228,
+    "headline": "agreement",
+    "blend": 25.2664,
+    "blend_sd": 3.0849,
+    "publishable": true
+   },
+   {
+    "scenario": "starter out, replacement absorbs minutes (38 min)",
+    "baseline_minutes": 32.55,
+    "a_mean": 31.787,
+    "a_sd": 6.573,
+    "b_mean": 23.788,
+    "b_sd": 3.82,
+    "abs_diff": 7.9989,
+    "z_gap": 1.0521,
+    "overlap": 0.1302,
+    "headline": "disagreement",
+    "blend": 25.8079,
+    "blend_sd": 3.3028,
+    "publishable": false
+   }
+  ],
+  "prob_over_line": {
+   "line": 24.5,
+   "rows": [
+    {
+     "scenario": "as projected (33 min)",
+     "from_a": 0.7316,
+     "from_b": 0.7656
+    },
+    {
+     "scenario": "role cut after a teammate returns (26 min)",
+     "from_a": 0.2841,
+     "from_b": 0.7656
+    },
+    {
+     "scenario": "starter out, replacement absorbs minutes (38 min)",
+     "from_a": 0.8662,
+     "from_b": 0.4261
+    }
+   ]
+  },
+  "blend_display_rule": "the blend is printed underneath the disagreement, never as the headline rating",
+  "why_b_is_context_only": "B never sees the player's per-minute rate, so its errors are not A's errors; when they disagree, the disagreement is the signal that at least one mechanism is mis-specified"
+ },
+ "rho": {
+  "data_class": "SIMULATED",
+  "rho_estimate": {
+   "n": 120,
+   "raw_rho": 0.42398180226214605,
+   "rho": 0.3391854418097169,
+   "prior": 0.0,
+   "cells": {
+    "n11": 52,
+    "n10": 20,
+    "n01": 14,
+    "n00": 34
+   }
+  },
+  "two_leg_pricing": {
+   "legs": 2,
+   "leg_probs": [
+    0.62,
+    0.62
+   ],
+   "naive_prob": 0.3844,
+   "correlated_prob": 0.43523,
+   "naive_vs_correlated": 0.05083,
+   "relative_shift_pct": 13.22,
+   "rho_source": "synthetic n=120",
+   "method": "gaussian copula",
+   "price": 0.42,
+   "breakeven_prob": 0.42,
+   "edge_naive": -0.0356,
+   "edge_correlated": 0.01523,
+   "ev_naive": -0.0356,
+   "ev_correlated": 0.01523,
+   "flag": "CORRELATED_ONLY"
+  },
+  "reading": "naive product understates a positively correlated parlay; the correlated price is the one that decides whether the bet exists"
+ },
+ "fees": {
+  "fee_model_verified": false,
+  "curve": [
+   {
+    "price": 0.05,
+    "fee_per_contract": 0.01
+   },
+   {
+    "price": 0.1,
+    "fee_per_contract": 0.01
+   },
+   {
+    "price": 0.15,
+    "fee_per_contract": 0.01
+   },
+   {
+    "price": 0.2,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.25,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.3,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.35,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.4,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.45,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.5,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.55,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.6,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.65,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.7,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.75,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.8,
+    "fee_per_contract": 0.02
+   },
+   {
+    "price": 0.85,
+    "fee_per_contract": 0.01
+   },
+   {
+    "price": 0.9,
+    "fee_per_contract": 0.01
+   },
+   {
+    "price": 0.95,
+    "fee_per_contract": 0.01
+   }
+  ],
+  "sensitivity": [
+   {
+    "assumption": "standard_0.07",
+    "fee_per_contract": 0.02,
+    "breakeven_prob": 0.57
+   },
+   {
+    "assumption": "reduced_0.035",
+    "fee_per_contract": 0.01,
+    "breakeven_prob": 0.56
+   },
+   {
+    "assumption": "assumed_zero",
+    "fee_per_contract": 0.0,
+    "breakeven_prob": 0.55
+   }
+  ],
+  "note": "coefficient unverified against Kalshi's published schedule"
+ },
+ "nine_of_ten": {
+  "claim_under_test": "'cleared the line in 9 of 10 games' is evidence of an edge",
+  "wilson_lower_9_of_10": 0.5958,
+  "wilson_upper_9_of_10": 1.0,
+  "base_rate_table": [
+   {
+    "true_rate": 0.5,
+    "p_clear_9_of_10": 0.01074,
+    "expected_players_at_400": 4.3
+   },
+   {
+    "true_rate": 0.55,
+    "p_clear_9_of_10": 0.02326,
+    "expected_players_at_400": 9.3
+   },
+   {
+    "true_rate": 0.6,
+    "p_clear_9_of_10": 0.04636,
+    "expected_players_at_400": 18.5
+   },
+   {
+    "true_rate": 0.65,
+    "p_clear_9_of_10": 0.08595,
+    "expected_players_at_400": 34.4
+   },
+   {
+    "true_rate": 0.7,
+    "p_clear_9_of_10": 0.14931,
+    "expected_players_at_400": 59.7
+   }
+  ],
+  "critique": [
+   "A 9-of-10 run has a Wilson 95% lower bound of only 0.596. If the market price is 0.60 plus fees, the interval straddles break-even: the run is compatible with no edge at all.",
+   "Selection: at a true 60% rate, roughly 4.6% of players clear 9 of 10 by chance, so a 400-player slate produces ~18 such players with no skill involved.",
+   "Survivorship: the same rule applied after the fact always finds hits; it must be applied to the *next* 10 games, sealed in advance, to mean anything.",
+   "Fix used here: the 9-of-10 filter is only a *candidate generator*. Publication requires the Wilson lower bound to clear the fee-inclusive break-even on a held-out sample, plus |luck z| inside the noise band."
+  ],
+  "status": "CRITIQUE RECORDED \u2014 signal retained only as a candidate generator"
+ },
+ "robustness_attacks": [
+  {
+   "attack": "Look-ahead in the 9-of-10 window",
+   "why_it_inflates_results": "Using games that had not happened when the price was taken.",
+   "mitigation": "Every pick is sealed in the hash-chained ledger before tip-off; gate G8."
+  },
+  {
+   "attack": "Survivorship / cherry-picked start date",
+   "why_it_inflates_results": "Choosing the window after seeing the wins.",
+   "mitigation": "Pre-registration freezes universe + start date + thresholds; any change creates a new strategy id with a fresh record."
+  },
+  {
+   "attack": "Fee blindness",
+   "why_it_inflates_results": "A 2-cent edge disappears under a 3-cent fee.",
+   "mitigation": "Break-even includes fees; fee-sensitivity table published; coefficient flagged unverified."
+  },
+  {
+   "attack": "Independence assumption in parlays",
+   "why_it_inflates_results": "Naive product overstates the price of a positively correlated parlay's cost and understates its hit rate.",
+   "mitigation": "Every parlay quote carries a measured-\u03c1 price next to the naive product; gate G6 refuses quotes without it."
+  },
+  {
+   "attack": "Small-sample hot streaks",
+   "why_it_inflates_results": "A 9-of-10 run is compatible with a 55% true rate.",
+   "mitigation": "Wilson lower bound must beat break-even; min_bets gate; luck band."
+  },
+  {
+   "attack": "Multiple comparisons across hundreds of props",
+   "why_it_inflates_results": "Something always looks significant.",
+   "mitigation": "The 9-of-10 base-rate table is published; candidate generation is explicitly separated from evidence."
+  },
+  {
+   "attack": "Market impact / stale quotes",
+   "why_it_inflates_results": "Paper fills at prices that never traded in size.",
+   "mitigation": "Fills are capped at the quoted resting size; partial fills recorded; liquidity and contracts-available are shown on the dashboard."
+  },
+  {
+   "attack": "Model risk dressed as edge",
+   "why_it_inflates_results": "One model's bias looks like a market mistake.",
+   "mitigation": "Two independent estimators; disagreement is the headline; blend is subordinate; market-anchored prior weight set by measured log-loss."
+  },
+  {
+   "attack": "Backtest overfitting across strategy variants",
+   "why_it_inflates_results": "Trying 200 parameter sets and keeping the best.",
+   "mitigation": "Pre-registered thresholds per strategy, no in-run tuning; the lab includes a null control that must be rejected."
+  },
+  {
+   "attack": "Injury-report revision lag",
+   "why_it_inflates_results": "Acting on a designation that changed an hour ago.",
+   "mitigation": "Report revision time and retrieval time are both displayed; the freshness window for injury data is 6 hours."
+  }
+ ],
+ "gate_calibration": {
+  "edge_strategies_clearing_all_but_G0": [
+   "S1_nine_of_ten",
+   "S2_minutes_redistribution",
+   "S4_rho_parlay_2leg",
+   "S3_b2b_road_fade"
+  ],
+  "edge_strategies_failing_a_substantive_gate": {
+   "S5_disagreement_veto": [
+    "G2_wilson_edge"
+   ],
+   "S6_market_anchor_prior": [
+    "G2_wilson_edge",
+    "G3_out_of_sample",
+    "G4_luck_band"
+   ]
+  },
+  "false_negative_count": 2,
+  "false_positive_count": 0,
+  "gates_working": true,
+  "note": "A null strategy that clears G2 would mean the gates have no power. Failures among the planted-edge rows are honest false negatives from sampling noise at this n \u2014 they are reported, not tuned away.",
+  "null_control_failed_gates": [
+   "G0_observed_data",
+   "G2_wilson_edge"
+  ],
+  "null_control_rejected_by_edge_gate": true
+ },
+ "lab_thresholds": {
+  "min_edge": 0.03,
+  "min_bets": 150,
+  "luck_band_z": 2.0,
+  "min_oos_share": 0.3
+ },
+ "reliability_demo": {
+  "data_class": "SIMULATED",
+  "bins": [
+   {
+    "bin_lo": 0.4,
+    "bin_hi": 0.6,
+    "n": 40.0,
+    "predicted": 0.5,
+    "realised": 0.525
+   },
+   {
+    "bin_lo": 0.6,
+    "bin_hi": 0.8,
+    "n": 80.0,
+    "predicted": 0.6500000000000005,
+    "realised": 0.6625
+   },
+   {
+    "bin_lo": 0.8,
+    "bin_hi": 1.0,
+    "n": 80.0,
+    "predicted": 0.8499999999999982,
+    "realised": 0.825
+   }
+  ]
+ }
+}

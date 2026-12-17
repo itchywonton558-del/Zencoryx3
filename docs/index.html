@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Zencoryx3</title>
+<meta name="description" content="Evidence-gated sports prediction-market research dashboard: what is verified, what is simulated, and what is refused.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Daily player props · NBA · NFL · NCAAF · NCAAB men &amp; women</p>
+    <h1>One page that tells you what is real, what is simulated, and what is refused</h1>
+    <p class="lede">
+      The system is built to publish a small number of strong picks and nothing else. Right now it
+      publishes <strong>zero</strong> picks, and that is the correct output: the official feeds that
+      would justify a pick could not be verified from this build environment. Every gate below ran;
+      every value it could not verify is blank on purpose.
+    </p>
+  </section>
+
+  <div id="gate-banner"></div>
+
+  <div class="grid cols-4" id="top-stats" style="margin-bottom:18px"></div>
+
+  <h2>The three surfaces, kept apart</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Projection <span class="badge neutral">safe to publish</span></h3>
+      <p class="card-sub">Model output only: two independent estimators, their disagreement, the blend underneath. No prices ever appear here.</p>
+      <p><a href="projections.html">Open projections →</a></p>
+    </div>
+    <div class="card">
+      <h3>Bet <span class="badge blocked">gated</span></h3>
+      <p class="card-sub">Anything with a price. Requires verified inputs, a verified pre-registration, a measured ρ and a Wilson lower bound above the fee-inclusive break-even.</p>
+      <p><a href="picks.html">Open picks →</a></p>
+    </div>
+    <div class="card">
+      <h3>Flagged <span class="badge unverified">for review</span></h3>
+      <p class="card-sub">Every irregularity, unverified source and exposed secret, with the link a human needs to check it.</p>
+      <p><a href="flagged.html">Open flags →</a></p>
+    </div>
+  </div>
+
+  <h2>Why the picks page is empty</h2>
+  <p class="prose">
+    A pick needs four verified inputs — the official schedule, the official injury report, the
+    official team/player stats, and a live market price. None of them was reachable, so no pick
+    cleared the gates. The table below is the gate output, not a summary of it.
+  </p>
+  <div id="gate-table"></div>
+
+  <h2>Market tracker</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Live tracker <span class="badge simulated">simulated feed</span></h3>
+      <p class="card-sub">Price chart with selectable windows from 30 seconds to all, order-book ladder with contracts resting at each price, and jump detection at ≥ $0.10.</p>
+      <p><a href="kalshi.html">Open the tracker →</a></p>
+    </div>
+    <div class="card">
+      <h3>Paper portfolio <span class="badge simulated">simulated fills</span></h3>
+      <p class="card-sub" id="paper-summary">loading…</p>
+      <p><a href="paper.html">Open the portfolio →</a></p>
+    </div>
+  </div>
+
+  <h2>Research status</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Strategy leaderboard</h3>
+      <p class="card-sub" id="lab-summary">loading…</p>
+      <p><a href="strategies.html">Open the leaderboard →</a></p>
+    </div>
+    <div class="card">
+      <h3>Validation &amp; robustness</h3>
+      <p class="card-sub" id="val-summary">loading…</p>
+      <p><a href="validation.html">Open validation →</a></p>
+    </div>
+  </div>
+
+  <h2>What to read first</h2>
+  <div class="prose">
+    <ul>
+      <li><a href="executive-summary.html">Executive summary</a> — the state of the project in one page.</li>
+      <li><a href="questions.html">Open questions</a> — what must be answered before any decision.</li>
+      <li><a href="limitations.html">Limitations</a> — what this environment and these connections cannot do.</li>
+      <li><a href="methodology.html">Methodology</a> — the hypothesis, the gates, the maths, and how it is tested.</li>
+      <li><a href="suggestions.html">Suggestions</a> — proposed changes, each with a status.</li>
+    </ul>
+  </div>
+
+  <h2>Build</h2>
+  <dl class="kv" id="build-kv"></dl>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const status = await Z.data("status.json");
+    const slate = await Z.data("slate.json");
+    const lab = await Z.data("strategies.json");
+    const val = await Z.data("validation.json");
+    const paper = await Z.data("paper.json");
+
+    const c = status.counts;
+    Z.stats(Z.q("top-stats"), [
+      { label: "Picks published", value: c.picks_published, sub: "gated surface", tone: "warn" },
+      { label: "Sources validated", value: c.sources_validated + " / " + c.sources_registered,
+        sub: "official feeds", tone: c.sources_validated ? "ok" : "bad" },
+      { label: "Datasets passing gates", value: c.datasets_publishable + " / " + c.datasets_gated,
+        sub: "schedule · stats · injuries", tone: c.datasets_publishable ? "ok" : "bad" },
+      { label: "Ledger", value: status.integrity.ledger_ok ? "verified" : "broken",
+        sub: c.ledger_entries + " entries · head " + Z.fmt.short(status.integrity.ledger_head, 12),
+        tone: status.integrity.ledger_ok ? "ok" : "bad" },
+    ]);
+
+    const unverified = slate.gates.filter((g) => !g.publishable);
+    Z.banner(Z.q("gate-banner"), {
+      tone: "blocked",
+      title: "Publication is blocked by design — " + unverified.length + " of " + slate.gates.length + " datasets failed their freshness/provenance gate",
+      text: "The engine, the paper account and the ledger all run. The inputs do not exist in this environment, so the site shows blanks plus the exact reason for each blank.",
+      items: unverified.slice(0, 4).map((g) => g.dataset + " — " + g.reason.slice(0, 150)),
+    });
+
+    Z.table(Z.q("gate-table"), {
+      rows: slate.gates,
+      empty: "No datasets registered.",
+      rowClass: (r) => (r.publishable ? "row-ok" : "row-bad"),
+      columns: [
+        { key: "dataset", label: "Dataset", mono: true },
+        { key: "purpose", label: "Needed for" },
+        { key: "window_hours", label: "Freshness window", num: true, render: (r) => r.window_hours + " h" },
+        { label: "Gate", render: (r) => Z.passBadge(r.publishable) },
+        { key: "value", label: "Value", render: (r) => (r.value === null ? Z.badge("UNVERIFIED", "blank") : String(r.value)) },
+        { key: "reason", label: "Reason it is blank" },
+        { label: "Source", render: (r) => r.source_url ? Z.link(r.source_url, Z.fmt.short(new URL(r.source_url).host, 22)) : "—" },
+      ],
+    });
+
+    const rep = paper.report;
+    Z.q("paper-summary").textContent =
+      "Equity " + Z.fmt.usd(rep.equity) + " across " + rep.trades + " paper trades (" +
+      rep.open_trades + " open, " + rep.graded_trades + " graded). ROI " + Z.fmt.pct(rep.roi) +
+      ", luck z " + Z.fmt.num(rep.luck.z, 2) + ". Every fill is simulated and labelled as such.";
+
+    const ranked = lab.leaderboard;
+    const s0 = ranked.find((r) => r.strategy_id === "S0_null_control");
+    Z.q("lab-summary").textContent =
+      ranked.length + " strategies graded, " + lab.prereg_verified + " pre-registrations verified. " +
+      (s0 ? "The null control fails the edge gate (" +
+        (s0.gates.find((g) => g.name === "G2_wilson_edge").passed ? "did not" : "correctly rejected") +
+        "), which is the check that the gates have teeth." : "");
+
+    const cal = val.gate_calibration || {};
+    Z.q("val-summary").textContent =
+      "Estimator disagreement headline, ρ-priced parlays, and a " +
+      (val.robustness_attacks || []).length + "-attack robustness review. Gate calibration: null rejected = " +
+      String(cal.null_control_rejected_by_edge_gate) + ", false negatives " + cal.false_negative_count + ".";
+
+    const kv = Z.q("build-kv");
+    const rows = [
+      ["Built at", Z.fmt.ts(status.generated_at)],
+      ["Build hash", status.build_hash],
+      ["Data files", Object.keys(status.data_files).join(", ")],
+      ["Source", "github.com/itchywonton558-del/Zencoryx3"],
+    ];
+    rows.forEach(([k, v]) => {
+      kv.appendChild(Z.el("dt", { text: k }));
+      kv.appendChild(Z.el("dd", { class: k === "Build hash" ? "mono" : "", text: v }));
+    });
+  } catch (e) {
+    Z.fail(Z.q("gate-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

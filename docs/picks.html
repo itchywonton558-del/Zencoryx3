@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picks (gated) · Zencoryx3</title>
+<meta name="description" content="The bet surface: every row must clear verified inputs, a verified pre-registration, a measured rho and a Wilson lower bound above break-even.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Bet surface · gated</p>
+    <h1>Picks</h1>
+    <p class="lede">
+      This page is the only place a price ever appears. A row here is a claim that a number beats the
+      price the market is offering — so the bar is deliberately high, and a day with no qualifying
+      bet should look exactly like this page does now: empty, with the reason stated.
+    </p>
+  </section>
+
+  <div id="refusal"></div>
+
+  <h2>What each strategy needs before it may publish</h2>
+  <div id="blockers"></div>
+
+  <h2>Required columns</h2>
+  <p class="prose">
+    Every published row must carry all of these. The rotation availability column is not optional
+    decoration: a prop that ignores who else is available is a minutes bet you did not price.
+  </p>
+  <div id="columns"></div>
+
+  <h2>How a row is checked before it appears</h2>
+  <ol class="prose">
+    <li><strong>Inputs verified.</strong> Schedule, injury report, game logs and the quote each carry a
+      URL, retrieval time and SHA-256 from this run. One blank input and the row does not render
+      (<code>G7_provenance</code>).</li>
+    <li><strong>Pre-registration hash matches.</strong> The strategy's frozen file is hashed and
+      compared; a changed threshold is a different strategy with no track record
+      (<code>G5_prereg</code>).</li>
+    <li><strong>Edge survives variance.</strong> The Wilson 95% lower bound of the realised hit rate
+      must exceed the fee-inclusive break-even, not just the point estimate
+      (<code>G2_wilson_edge</code>).</li>
+    <li><strong>Out-of-sample.</strong> At least 30% of the graded bets must be held out, and the edge
+      must still be positive there (<code>G3_out_of_sample</code>).</li>
+    <li><strong>Luck band.</strong> No team or player carrying the signal may sit outside ±2 σ of the
+      noise band; a strategy riding a hot team is refused (<code>G4_luck_band</code>).</li>
+    <li><strong>ρ priced.</strong> Any parlay carries a measured-correlation probability next to the
+      naive product; a quote with only the product is refused (<code>G6_rho_priced</code>).</li>
+    <li><strong>Sealed before tip.</strong> The pick's hash is in the ledger with a timestamp before
+      the event start (<code>G8_no_lookahead</code>).</li>
+  </ol>
+
+  <h2>The comparison the request asks for, and why it cannot be made here</h2>
+  <div class="prose">
+    <p>
+      The brief is to post only bets whose model numbers beat the price <strong>DraftKings</strong> is
+      offering. No DraftKings feed is connected to this project, and none can be reached from this
+      build environment. Rather than substitute a different book's price and call it the same thing,
+      the Bet surface is defined against the executable reference we do have — the Kalshi demo book —
+      and the gap is logged as <strong>F-06</strong> on the <a href="flagged.html">Flagged for review</a> page.
+    </p>
+    <p class="small muted">
+      If a licensed odds feed is added later, the comparison belongs here: same table, an extra
+      <code>book_price</code> column, and the same break-even maths applied to whichever price is
+      actually executable at the size you want.
+    </p>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const picks = await Z.data("picks.json");
+
+    Z.banner(Z.q("refusal"), {
+      tone: "blocked",
+      title: "No pick is published: " + picks.picks.length + " rows cleared the gates",
+      text: picks.refusal_reason,
+      items: Object.entries(picks.blockers).length ? [] : [],
+    });
+
+    Z.table(Z.q("blockers"), {
+      rows: picks.blockers,
+      empty: "No strategies registered.",
+      rowClass: (r) => (r.publishable ? "row-ok" : "row-bad"),
+      columns: [
+        { key: "strategy_id", label: "Strategy", mono: true },
+        { key: "gates_passed", label: "Gates passed", num: true },
+        { label: "Publishable", render: (r) => Z.passBadge(r.publishable) },
+        { label: "Blocking gates", render: (r) => r.blocking.join(", ") || "—" },
+        { label: "Why", render: (r) => (r.reasons.flat().slice(0, 2).join(" · ") || "—") },
+      ],
+    });
+
+    Z.table(Z.q("columns"), {
+      rows: picks.columns.map((c) => ({
+        column: c,
+        meaning: ({
+          league: "NBA / NFL / NCAAF / NCAAB-M / NCAAB-W",
+          event_start: "scheduled start, from the official schedule",
+          player: "player name as printed on the official box score",
+          market: "the market's own wording",
+          line: "the number you must clear",
+          side: "over / under / yes / no",
+          dk_price_or_quote: "the executable price this row is measured against",
+          model_prob: "disagreement-first model probability after the market-anchored prior",
+          breakeven_prob: "price + fee per contract",
+          edge: "model_prob − breakeven_prob",
+          disagreement_z: "how far the two estimators are apart; > 1 is not publishable",
+          rotation_availability: "who is available and what the minutes redistribution does",
+          rho_source: "which measured ρ priced the parlay (or 'unmeasured' → refused)",
+          seal_hash: "ledger entry hash published before tip",
+          source: "official link for every input in the row",
+        })[c] || "—",
+      })),
+      columns: [
+        { key: "column", label: "Column", mono: true },
+        { key: "meaning", label: "What it must contain" },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("refusal"), e);
+  }
+})();
+</script>
+</body>
+</html>

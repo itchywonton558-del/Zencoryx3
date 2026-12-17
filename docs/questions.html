@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open questions · Zencoryx3</title>
+<meta name="description" content="The questions, information and answers that must be settled before any decision can be made on this project — with how to discover each answer.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Decision readiness</p>
+    <h1>Open questions</h1>
+    <p class="lede">
+      Nothing on the Bet surface may be acted on until these are answered. Each row states what is
+      missing, why it blocks a decision, and how to discover it — so the list is actionable rather
+      than a worry list.
+    </p>
+  </section>
+
+  <div class="banner">
+    <h3>Current decision status: NO DECISION IS SUPPORTED</h3>
+    <p>
+      Of the 15 questions below, 0 are answered by verified data. Three are answerable by you directly
+      (they are product decisions, not data problems) and the rest require a run with internet egress.
+    </p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Question</th><th>Why it blocks a decision</th><th>What we have / what is missing</th><th>How to discover it</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-bad">
+          <td class="mono">Q1</td>
+          <td>Is there a licensed DraftKings (or other book) odds feed for this project?</td>
+          <td>The whole brief is "beat the price DraftKings is offering". Without that price there is no comparison to make.</td>
+          <td>Have: nothing. Missing: feed, credentials, and the licensing terms that govern storing historical lines.</td>
+          <td>Product decision (X24-40). If no feed, restate the product as Kalshi-relative and stop claiming a DK comparison.</td>
+          <td><span class="badge blocked">open · needs you</span></td>
+        </tr>
+        <tr class="row-bad">
+          <td class="mono">Q2</td>
+          <td>Which Kalshi series/tickers correspond to NBA, NFL, NCAAF, NCAAB-M and NCAAB-W player props?</td>
+          <td>Without a ticker map, no strategy can address a market; the paper engine has nothing to trade.</td>
+          <td>Have: API client and market endpoints. Missing: one successful market listing (host unreachable).</td>
+          <td><code>GET /trade-api/v2/markets</code> with <code>series_ticker</code> per league on a host with egress.</td>
+          <td><span class="badge blocked">open</span></td>
+        </tr>
+        <tr class="row-bad">
+          <td class="mono">Q3</td>
+          <td>Does the demo book actually carry size at the prices the strategies want?</td>
+          <td>A paper fill at a price that never traded in size is fiction. This decides whether any measured edge is executable.</td>
+          <td>Have: order-book model and size-capped fills. Missing: real depth snapshots.</td>
+          <td>Poll <code>/markets/{ticker}/orderbook</code> and log depth with timestamps; the dashboard already renders the ladder.</td>
+          <td><span class="badge blocked">open</span></td>
+        </tr>
+        <tr class="row-bad">
+          <td class="mono">Q4</td>
+          <td>What is the exact fee schedule for these series — 0.07, 0.035, or something else?</td>
+          <td>A 2–3 cent edge is inside the fee range. The wrong coefficient can flip the sign of a strategy.</td>
+          <td>Have: parametric fee model + 0/0.035/0.07 sensitivity. Missing: verified schedule.</td>
+          <td>Kalshi's published fee table (X24-41), then set the constant and mark it verified.</td>
+          <td><span class="badge blocked">open</span></td>
+        </tr>
+        <tr class="row-bad">
+          <td class="mono">Q5</td>
+          <td>Is the exposed demo API key still live, and who rotates it?</td>
+          <td>Every signed request is untested while the key is both unverified and compromised.</td>
+          <td>Have: signing code + local verification. Missing: rotation and one accepted request.</td>
+          <td>Rotate in the Kalshi account (X24-37), store as a GitHub secret, then X24-39.</td>
+          <td><span class="badge blocked">open · needs you</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q6</td>
+          <td>What is this season's official injury-report URL, and which PDF is authoritative for a given game day?</td>
+          <td>The slug changes per season. Without the authoritative document, availability (and therefore minutes) is guesswork.</td>
+          <td>Have: hub URL + storage/diff contract. Missing: the season slug and one stored PDF.</td>
+          <td>Open the official hub, capture the season's PDF link, store PDF + retrieval time + SHA-256.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q7</td>
+          <td>Which official NCAA endpoints give men's and women's team stats, and which category ids?</td>
+          <td>Category ids differ per stat and per season; a wrong id silently yields a different metric.</td>
+          <td>Have: candidate URLs. Missing: confirmed ids for the stats actually used.</td>
+          <td>Fetch each stat page, record the id in the URL, hash the payload, then re-cut the model inputs.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q8</td>
+          <td>How does a player prop settle if the player does not play, or the number lands exactly on the line?</td>
+          <td>Settlement ambiguity is unbounded risk: a DNP can be a void, a loss, or a win depending on the market's rules.</td>
+          <td>Have: a written rule in every pre-registration. Missing: the market's own rulebook per series.</td>
+          <td>Read the contract terms per series in the Kalshi market metadata; store the exact text with the pre-registration.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q9</td>
+          <td>What defines "profitable" for the competition — bankroll, max drawdown, minimum sample?</td>
+          <td>ROI alone is gameable by size; a leaderboard that rewards it selects for variance, not skill.</td>
+          <td>Have: gated ranking by quality, luck z, drawdown-aware paper account. Missing: the scoring rule.</td>
+          <td>Product decision: state bankroll, max drawdown, minimum graded bets, and whether ROI is risk-adjusted.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q10</td>
+          <td>What counts as one entry in the leaderboard — single bet, parlay, or a prop combination?</td>
+          <td>Parlays and singles have different variance; mixing them makes rankings meaningless.</td>
+          <td>Have: separate strategy families (S1–S6) with ρ-priced parlays. Missing: the entry definition.</td>
+          <td>Product decision; then split the leaderboard by market type (the paper report already cuts by type).</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q11</td>
+          <td>Is the closing line a legitimate prior in a market this thin?</td>
+          <td>Anchoring to a thin, possibly stale line can import that line's error instead of correcting it.</td>
+          <td>Have: log-loss-weighted blend with a weight that collapses to the line. Missing: measured OOS log-loss.</td>
+          <td>Once markets are live, compare model vs line log-loss on held-out events; the weight is measured, not chosen.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q12</td>
+          <td>Which injury designations map to "out" for rotation gating — Out only, or Questionable and Doubtful too?</td>
+          <td>The mapping changes projected minutes, which changes every prop projection.</td>
+          <td>Have: status strings carried verbatim into the rotation model. Missing: the agreed mapping rule.</td>
+          <td>Decide the rule, freeze it in the pre-registration, then test both variants as separate strategies.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q13</td>
+          <td>What are the season and date boundaries for each league's data?</td>
+          <td>Mixing seasons in a rate statistic is a silent bias; NCAA women's and men's schedules do not align.</td>
+          <td>Have: per-dataset freshness windows. Missing: explicit season keys in the payloads.</td>
+          <td>Record the season string with every payload hash; refuse to mix seasons in one fit.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q14</td>
+          <td>Is scraping Kalshi Pro Canvas permitted, and does it add anything the API does not?</td>
+          <td>Trending-event discovery is useful for coverage, but a scraping ban would make the feature a liability.</td>
+          <td>Have: a manual-review link only; no scraper was written.</td>
+          <td>Read Kalshi's terms; prefer documented API endpoints. Keep Canvas as a human-review aid.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q15</td>
+          <td>Who reviews the flagged queue, and how often?</td>
+          <td>Flags accumulate; an unreviewed queue is indistinguishable from no queue.</td>
+          <td>Have: 21 flagged items, 5 Linear issues, a Notion review hub. Missing: an owner and a cadence.</td>
+          <td>Name an owner, set a weekly review, and close items only with a verified source link.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What would change the answer fastest</h2>
+  <ol class="prose">
+    <li><strong>One run with internet egress.</strong> It unlocks Q2, Q3, Q6, Q7 and Q13 in a single
+      pass, because the collectors and gates already exist and only need a reachable host.</li>
+    <li><strong>The DraftKings decision (Q1).</strong> It determines whether the product is
+      "beat the book" or "beat Kalshi", and those are different businesses.</li>
+    <li><strong>The scoring rule (Q9, Q10).</strong> Without it, a leaderboard optimises for whatever
+      is easiest to measure, which is usually variance.</li>
+  </ol>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

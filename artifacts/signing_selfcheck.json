@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-17T00:15:00Z",
+  "environment_limitation": "demo-api.kalshi.co unreachable: TLS connection closed by the sandbox egress proxy",
+  "key_id": "6a77cab2-a10a-41ff-a364-14c9a32fee8d",
+  "key_type": "Ed25519",
+  "message_signed": "1797466502816GET/trade-api/v2/exchange/status",
+  "note": "The private key was supplied in chat, used once from /tmp, and deleted. It must be rotated. Only public material is recorded here.",
+  "private_key_file_after_check": "shredded (not present)",
+  "private_key_in_repo": false,
+  "public_key_hex": "3d9e7741cf73ab58eaf31f7205b427b3962a505089a2347570185dda9236bfc5",
+  "signature_verifies_locally": true,
+  "verified_by_api": false
+}

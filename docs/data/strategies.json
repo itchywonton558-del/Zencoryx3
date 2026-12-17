@@ -1,0 +1,1402 @@
+{
+ "generated_at": "2026-12-17T00:15:59Z",
+ "data_class": "SIMULATED",
+ "leaderboard": [
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.11,
+   "failed": 1,
+   "fill_price": 0.55,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.55,
+      "raw_edge": 0.11,
+      "required_edge": 0.03,
+      "wilson_lower": 0.6123
+     },
+     "name": "G2_wilson_edge",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": 0.1571,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 1.648
+     },
+     "name": "G4_luck_band",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "12c1aa34242aed747fba1c7a83c0d789c2458a3499802b6afaa75a674008aa89",
+   "hit_rate": 0.66,
+   "hypothesis": "A player who has cleared the line in >=9 of his last 10 games is priced as if the recent rate is noise, so the market under-prices the over.",
+   "luck_z": 1.648,
+   "passed": 8,
+   "planted_edge": 0.07,
+   "prereg_sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f",
+   "publishable": false,
+   "rank": 1,
+   "result": {
+    "avg_price": 0.55,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 1.648,
+    "notes": [
+     "true_edge planted = +0.070",
+     "hit_rate = 0.660",
+     "wilson_lower = 0.612"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 99,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f",
+    "prereg_verified": true,
+    "returned": 264.0,
+    "seals_before_start": true,
+    "staked": 220.00000000000003,
+    "strategy_id": "S1_nine_of_ten",
+    "unverified_inputs": 0,
+    "wins": 264
+   },
+   "roi": 0.2,
+   "signal": "Over on a player prop when 9/10 cleared and model edge >= threshold.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S1_nine_of_ten",
+   "tier": "B_near",
+   "total": 9,
+   "wilson_lower": 0.6123
+  },
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.065,
+   "failed": 1,
+   "fill_price": 0.52,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.52,
+      "raw_edge": 0.065,
+      "required_edge": 0.03,
+      "wilson_lower": 0.5361
+     },
+     "name": "G2_wilson_edge",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": 0.0943,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 0.606
+     },
+     "name": "G4_luck_band",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "de9c93239f1e905eeade6fa9a86a13fc570ba768de78db0d971e3eb2e82e19a6",
+   "hit_rate": 0.585,
+   "hypothesis": "When a teammate returns, the market does not re-price the affected player's minutes fast enough; the under is cheap.",
+   "luck_z": 0.606,
+   "passed": 8,
+   "planted_edge": 0.05,
+   "prereg_sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c",
+   "publishable": false,
+   "rank": 2,
+   "result": {
+    "avg_price": 0.52,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 0.606,
+    "notes": [
+     "true_edge planted = +0.050",
+     "hit_rate = 0.585",
+     "wilson_lower = 0.536"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 86,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c",
+    "prereg_verified": true,
+    "returned": 234.0,
+    "seals_before_start": true,
+    "staked": 208.0,
+    "strategy_id": "S2_minutes_redistribution",
+    "unverified_inputs": 0,
+    "wins": 234
+   },
+   "roi": 0.125,
+   "signal": "Under on a player prop when projected minutes fall >12%.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S2_minutes_redistribution",
+   "tier": "B_near",
+   "total": 9,
+   "wilson_lower": 0.5361
+  },
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.0525,
+   "failed": 1,
+   "fill_price": 0.3,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.3,
+      "raw_edge": 0.0525,
+      "required_edge": 0.03,
+      "wilson_lower": 0.3073
+     },
+     "name": "G2_wilson_edge",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": 0.0429,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 0.313
+     },
+     "name": "G4_luck_band",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "cd549fe6eae712d33ec3511a27e9098d8a7df65f4eacb056a0a5fd400ab0d7b1",
+   "hit_rate": 0.3525,
+   "hypothesis": "Two same-game props are positively correlated; the market prices the parlay as if independent, so the correlated price clears break-even even when the naive price does not.",
+   "luck_z": -0.313,
+   "passed": 8,
+   "planted_edge": 0.06,
+   "prereg_sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d",
+   "publishable": false,
+   "rank": 3,
+   "result": {
+    "avg_price": 0.3,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 0.313,
+    "notes": [
+     "true_edge planted = +0.060",
+     "hit_rate = 0.352",
+     "wilson_lower = 0.307"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 48,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d",
+    "prereg_verified": true,
+    "returned": 141.0,
+    "seals_before_start": true,
+    "staked": 120.0,
+    "strategy_id": "S4_rho_parlay_2leg",
+    "unverified_inputs": 0,
+    "wins": 141
+   },
+   "roi": 0.175,
+   "signal": "2-leg parlay only when correlated prob > fee-inclusive break-even.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S4_rho_parlay_2leg",
+   "tier": "B_near",
+   "total": 9,
+   "wilson_lower": 0.3073
+  },
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.05,
+   "failed": 1,
+   "fill_price": 0.51,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.51,
+      "raw_edge": 0.05,
+      "required_edge": 0.03,
+      "wilson_lower": 0.511
+     },
+     "name": "G2_wilson_edge",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": 0.0257,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 0.602
+     },
+     "name": "G4_luck_band",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "9969f4121db1cf2e8bca07cd4035c49e26aad9ce7b44217fae6d1081aaf66c7a",
+   "hit_rate": 0.56,
+   "hypothesis": "Third game in four days on the road depresses scoring more than the market's rest adjustment allows.",
+   "luck_z": 0.602,
+   "passed": 8,
+   "planted_edge": 0.035,
+   "prereg_sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3",
+   "publishable": false,
+   "rank": 4,
+   "result": {
+    "avg_price": 0.51,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 0.602,
+    "notes": [
+     "true_edge planted = +0.035",
+     "hit_rate = 0.560",
+     "wilson_lower = 0.511"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 75,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3",
+    "prereg_verified": true,
+    "returned": 224.0,
+    "seals_before_start": true,
+    "staked": 204.0,
+    "strategy_id": "S3_b2b_road_fade",
+    "unverified_inputs": 0,
+    "wins": 224
+   },
+   "roi": 0.098,
+   "signal": "Under on team total when games_in_4 >= 3 and travel > 1500 km.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S3_b2b_road_fade",
+   "tier": "B_near",
+   "total": 9,
+   "wilson_lower": 0.511
+  },
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "gate": "G2_wilson_edge",
+     "reasons": [
+      "Wilson lower bound 0.4835 vs break-even 0.5000; raw edge +0.0325 vs required +0.0300"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.0325,
+   "failed": 2,
+   "fill_price": 0.5,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.5,
+      "raw_edge": 0.0325,
+      "required_edge": 0.03,
+      "wilson_lower": 0.4835
+     },
+     "name": "G2_wilson_edge",
+     "passed": false,
+     "reasons": [
+      "Wilson lower bound 0.4835 vs break-even 0.5000; raw edge +0.0325 vs required +0.0300"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": 0.0429,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 0.502
+     },
+     "name": "G4_luck_band",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "508574972f1729f73c494117e2c15738f99d52da65e85343f389614780f93d72",
+   "hit_rate": 0.5325,
+   "hypothesis": "Trades are only taken where the two estimators agree to within 0.5 sd; the surviving subset has less model error and therefore more edge.",
+   "luck_z": -0.502,
+   "passed": 7,
+   "planted_edge": 0.045,
+   "prereg_sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef",
+   "publishable": false,
+   "rank": 5,
+   "result": {
+    "avg_price": 0.5,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 0.502,
+    "notes": [
+     "true_edge planted = +0.045",
+     "hit_rate = 0.532",
+     "wilson_lower = 0.484"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 76,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef",
+    "prereg_verified": true,
+    "returned": 213.0,
+    "seals_before_start": true,
+    "staked": 200.0,
+    "strategy_id": "S5_disagreement_veto",
+    "unverified_inputs": 0,
+    "wins": 213
+   },
+   "roi": 0.065,
+   "signal": "Trade when |z_gap| <= 0.5 and price lags projection by >= $0.05.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S5_disagreement_veto",
+   "tier": "B_near",
+   "total": 9,
+   "wilson_lower": 0.4835
+  },
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "gate": "G2_wilson_edge",
+     "reasons": [
+      "Wilson lower bound 0.4686 vs break-even 0.5000; raw edge +0.0175 vs required +0.0300"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.0175,
+   "failed": 2,
+   "fill_price": 0.5,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.5,
+      "raw_edge": 0.0175,
+      "required_edge": 0.03,
+      "wilson_lower": 0.4686
+     },
+     "name": "G2_wilson_edge",
+     "passed": false,
+     "reasons": [
+      "Wilson lower bound 0.4686 vs break-even 0.5000; raw edge +0.0175 vs required +0.0300"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": 0.0286,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 0.7
+     },
+     "name": "G4_luck_band",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "70b453e4c8318f0b7516c0ac5ca5ad01618aa4121603db01fa29c6f6050e81d4",
+   "hit_rate": 0.5175,
+   "hypothesis": "Control: no real edge exists; the gates must reject this.",
+   "luck_z": 0.7,
+   "passed": 7,
+   "planted_edge": 0.0,
+   "prereg_sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21",
+   "publishable": false,
+   "rank": 6,
+   "result": {
+    "avg_price": 0.5,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 0.7,
+    "notes": [
+     "true_edge planted = +0.000",
+     "hit_rate = 0.517",
+     "wilson_lower = 0.469"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 74,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21",
+    "prereg_verified": true,
+    "returned": 207.0,
+    "seals_before_start": true,
+    "staked": 200.0,
+    "strategy_id": "S0_null_control",
+    "unverified_inputs": 0,
+    "wins": 207
+   },
+   "roi": 0.035,
+   "signal": "Buy YES at the market price with a model equal to the price.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S0_null_control",
+   "tier": "B_near",
+   "total": 9,
+   "wilson_lower": 0.4686
+  },
+  {
+   "blocking": [
+    {
+     "gate": "G0_observed_data",
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "gate": "G2_wilson_edge",
+     "reasons": [
+      "Wilson lower bound 0.4935 vs break-even 0.5400; raw edge +0.0025 vs required +0.0300"
+     ]
+    },
+    {
+     "gate": "G3_out_of_sample",
+     "reasons": [
+      "oos share 0.35 (need 0.30), oos edge -0.0186"
+     ]
+    },
+    {
+     "gate": "G4_luck_band",
+     "reasons": [
+      "max |luck z| 2.14 outside \u00b12.00: the result leans on noise"
+     ]
+    }
+   ],
+   "checked": 9,
+   "edge_estimate": 0.0025,
+   "failed": 4,
+   "fill_price": 0.54,
+   "gates": [
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "data_class": "SIMULATED"
+     },
+     "name": "G0_observed_data",
+     "passed": false,
+     "reasons": [
+      "data_class is SIMULATED: simulated results are never publishable"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "bets": 400,
+      "required": 150
+     },
+     "name": "G1_sample_size",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "breakeven": 0.54,
+      "raw_edge": 0.0025,
+      "required_edge": 0.03,
+      "wilson_lower": 0.4935
+     },
+     "name": "G2_wilson_edge",
+     "passed": false,
+     "reasons": [
+      "Wilson lower bound 0.4935 vs break-even 0.5400; raw edge +0.0025 vs required +0.0300"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "oos_edge": -0.0186,
+      "oos_share": 0.35
+     },
+     "name": "G3_out_of_sample",
+     "passed": false,
+     "reasons": [
+      "oos share 0.35 (need 0.30), oos edge -0.0186"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "band": 2.0,
+      "max_abs_luck_z": 2.139
+     },
+     "name": "G4_luck_band",
+     "passed": false,
+     "reasons": [
+      "max |luck z| 2.14 outside \u00b12.00: the result leans on noise"
+     ]
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31"
+     },
+     "name": "G5_prereg",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "missing": 0
+     },
+     "name": "G6_rho_priced",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {
+      "unverified_inputs": 0
+     },
+     "name": "G7_provenance",
+     "passed": true,
+     "reasons": []
+    },
+    {
+     "checked_at": "2026-12-17T00:15:55Z",
+     "details": {},
+     "name": "G8_no_lookahead",
+     "passed": true,
+     "reasons": []
+    }
+   ],
+   "hash": "5fe4051d2b05b4358de1bc13b2ae3354051c99d65150c61f55976b8c50927193",
+   "hit_rate": 0.5425,
+   "hypothesis": "Blending the model with the closing line at a weight set by measured out-of-sample log-loss is still better than the line alone.",
+   "luck_z": -2.139,
+   "passed": 5,
+   "planted_edge": 0.055,
+   "prereg_sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31",
+   "publishable": false,
+   "rank": 7,
+   "result": {
+    "avg_price": 0.54,
+    "bets": 400,
+    "data_class": "SIMULATED",
+    "fee_per_contract": 0.0,
+    "max_abs_luck_z": 2.139,
+    "notes": [
+     "true_edge planted = +0.055",
+     "hit_rate = 0.542",
+     "wilson_lower = 0.494"
+    ],
+    "oos_bets": 140,
+    "oos_wins": 73,
+    "parlay_quotes_missing_rho": 0,
+    "prereg_sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31",
+    "prereg_verified": true,
+    "returned": 217.0,
+    "seals_before_start": true,
+    "staked": 216.0,
+    "strategy_id": "S6_market_anchor_prior",
+    "unverified_inputs": 0,
+    "wins": 217
+   },
+   "roi": 0.0046,
+   "signal": "Bet when the log-loss-weighted blend beats the price by threshold.",
+   "stamp": "BLOCKED",
+   "strategy_id": "S6_market_anchor_prior",
+   "tier": "C_failing",
+   "total": 9,
+   "wilson_lower": 0.4935
+  }
+ ],
+ "preregistrations": [
+  {
+   "strategy_id": "S0_null_control",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21",
+   "signal": "Buy YES at the market price with a model equal to the price.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S0_null_control"
+   }
+  },
+  {
+   "strategy_id": "S1_nine_of_ten",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f",
+   "signal": "Over on a player prop when 9/10 cleared and model edge >= threshold.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S1_nine_of_ten"
+   }
+  },
+  {
+   "strategy_id": "S2_minutes_redistribution",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c",
+   "signal": "Under on a player prop when projected minutes fall >12%.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S2_minutes_redistribution"
+   }
+  },
+  {
+   "strategy_id": "S3_b2b_road_fade",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3",
+   "signal": "Under on team total when games_in_4 >= 3 and travel > 1500 km.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S3_b2b_road_fade"
+   }
+  },
+  {
+   "strategy_id": "S4_rho_parlay_2leg",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d",
+   "signal": "2-leg parlay only when correlated prob > fee-inclusive break-even.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S4_rho_parlay_2leg"
+   }
+  },
+  {
+   "strategy_id": "S5_disagreement_veto",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef",
+   "signal": "Trade when |z_gap| <= 0.5 and price lags projection by >= $0.05.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S5_disagreement_veto"
+   }
+  },
+  {
+   "strategy_id": "S6_market_anchor_prior",
+   "frozen_at": "2026-12-17T00:20:00Z",
+   "sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31",
+   "signal": "Bet when the log-loss-weighted blend beats the price by threshold.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "min_bets": 150,
+    "min_edge": 0.03,
+    "min_oos_share": 0.3,
+    "wilson_confidence": 0.95
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+    "market_prior": "blend weight from measured out-of-sample log-loss",
+    "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+    "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31",
+    "reason": "",
+    "frozen_at": "2026-12-17T00:20:00Z",
+    "strategy_id": "S6_market_anchor_prior"
+   }
+  }
+ ],
+ "prereg_count": 7,
+ "prereg_verified": 7,
+ "thresholds": {
+  "min_edge": 0.03,
+  "min_bets": 150,
+  "luck_band_z": 2.0,
+  "min_oos_share": 0.3
+ },
+ "definitions": [
+  {
+   "strategy_id": "S0_null_control",
+   "hypothesis": "Control: no real edge exists; the gates must reject this.",
+   "signal": {
+    "summary": "Buy YES at the market price with a model equal to the price.",
+    "features": [
+     "market_price"
+    ],
+    "model": "identity"
+   },
+   "fill_price": 0.5,
+   "planted": "null"
+  },
+  {
+   "strategy_id": "S1_nine_of_ten",
+   "hypothesis": "A player who has cleared the line in >=9 of his last 10 games is priced as if the recent rate is noise, so the market under-prices the over.",
+   "signal": {
+    "summary": "Over on a player prop when 9/10 cleared and model edge >= threshold.",
+    "features": [
+     "last10_clear_rate",
+     "projected_minutes",
+     "per_minute_rate"
+    ],
+    "model": "MinutesRate with empirical-Bayes shrinkage"
+   },
+   "fill_price": 0.55,
+   "planted": "edge"
+  },
+  {
+   "strategy_id": "S2_minutes_redistribution",
+   "hypothesis": "When a teammate returns, the market does not re-price the affected player's minutes fast enough; the under is cheap.",
+   "signal": {
+    "summary": "Under on a player prop when projected minutes fall >12%.",
+    "features": [
+     "rotation_model",
+     "injury_report",
+     "minutes_delta"
+    ],
+    "model": "Rotation redistribution (core_absorb=0.75)"
+   },
+   "fill_price": 0.52,
+   "planted": "edge"
+  },
+  {
+   "strategy_id": "S3_b2b_road_fade",
+   "hypothesis": "Third game in four days on the road depresses scoring more than the market's rest adjustment allows.",
+   "signal": {
+    "summary": "Under on team total when games_in_4 >= 3 and travel > 1500 km.",
+    "features": [
+     "rest_days",
+     "games_in_4",
+     "travel_km"
+    ],
+    "model": "Schedule features + pinned home-court advantage"
+   },
+   "fill_price": 0.51,
+   "planted": "edge"
+  },
+  {
+   "strategy_id": "S4_rho_parlay_2leg",
+   "hypothesis": "Two same-game props are positively correlated; the market prices the parlay as if independent, so the correlated price clears break-even even when the naive price does not.",
+   "signal": {
+    "summary": "2-leg parlay only when correlated prob > fee-inclusive break-even.",
+    "features": [
+     "measured_rho",
+     "leg_probs"
+    ],
+    "model": "Gaussian copula"
+   },
+   "fill_price": 0.3,
+   "planted": "edge"
+  },
+  {
+   "strategy_id": "S5_disagreement_veto",
+   "hypothesis": "Trades are only taken where the two estimators agree to within 0.5 sd; the surviving subset has less model error and therefore more edge.",
+   "signal": {
+    "summary": "Trade when |z_gap| <= 0.5 and price lags projection by >= $0.05.",
+    "features": [
+     "estimator_A",
+     "estimator_B",
+     "z_gap",
+     "price"
+    ],
+    "model": "Disagreement veto"
+   },
+   "fill_price": 0.5,
+   "planted": "edge"
+  },
+  {
+   "strategy_id": "S6_market_anchor_prior",
+   "hypothesis": "Blending the model with the closing line at a weight set by measured out-of-sample log-loss is still better than the line alone.",
+   "signal": {
+    "summary": "Bet when the log-loss-weighted blend beats the price by threshold.",
+    "features": [
+     "model_prob",
+     "closing_line",
+     "oos_logloss_weight"
+    ],
+    "model": "market-anchored prior"
+   },
+   "fill_price": 0.54,
+   "planted": "edge"
+  }
+ ],
+ "ranking_rule": "gated quality first (publishable, then gates passed), size only breaks ties \u2014 never raw ROI",
+ "note": "Leaderboard rows come from the simulated lab. Gate G0 keeps every one of them out of the publication surface."
+}

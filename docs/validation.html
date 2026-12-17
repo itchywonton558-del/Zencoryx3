@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation &amp; robustness · Zencoryx3</title>
+<meta name="description" content="Estimator disagreement, rho-priced parlays, fee sensitivity, gate calibration, and a ten-attack robustness review — with the maths shown.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research</p>
+    <h1>Validation &amp; robustness</h1>
+    <p class="lede">
+      A "profitable strategy" is a claim, and every claim here is attacked before it is shown. The
+      sections below are the attacks, the arithmetic behind them, and the honest failures.
+    </p>
+  </section>
+
+  <div id="val-banner"></div>
+
+  <h2>1 · The 9-of-10 rule, taken apart</h2>
+  <p class="prose" id="not-critique"></p>
+  <div id="not-table"></div>
+
+  <h2>2 · Two estimators and their disagreement</h2>
+  <div id="est-table"></div>
+
+  <h2>3 · Parlays priced with a measured ρ</h2>
+  <p class="prose" id="rho-text"></p>
+  <div id="rho-table"></div>
+
+  <h2>4 · Fees decide marginal strategies</h2>
+  <div class="grid cols-2">
+    <div><div id="fee-curve"></div></div>
+    <div><div id="fee-sens"></div></div>
+  </div>
+
+  <h2>5 · Gate calibration — do the gates have teeth?</h2>
+  <p class="prose" id="cal-text"></p>
+  <div id="cal-table"></div>
+
+  <h2>6 · Reliability</h2>
+  <div id="reliability"></div>
+
+  <h2>7 · Robustness attacks</h2>
+  <div id="attacks"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const v = await Z.data("validation.json");
+
+    Z.banner(Z.q("val-banner"), {
+      tone: "sim",
+      title: "Every table on this page is computed from simulated fixtures",
+      text: "The statistics are real computations on synthetic inputs. They test the machinery, not a market.",
+    });
+
+    const not = v.nine_of_ten;
+    Z.q("not-critique").textContent = not.claim_under_test + ". " + not.critique.join(" ");
+    Z.table(Z.q("not-table"), {
+      rows: not.base_rate_table,
+      columns: [
+        { key: "true_rate", label: "True hit rate", num: true, render: (r) => Z.fmt.pct(r.true_rate) },
+        { key: "p_clear_9_of_10", label: "P(clear 9 of 10)", num: true, render: (r) => Z.fmt.pct(r.p_clear_9_of_10, 2) },
+        { key: "expected_players_at_400", label: "Expected players at 400", num: true },
+      ],
+    });
+
+    Z.table(Z.q("est-table"), {
+      rows: v.estimators.scenarios,
+      rowClass: (r) => (r.publishable ? "row-ok" : "row-warn"),
+      columns: [
+        { key: "scenario", label: "Scenario" },
+        { key: "a_mean", label: "A mean", num: true, render: (r) => Z.fmt.num(r.a_mean, 2) },
+        { key: "b_mean", label: "B mean", num: true, render: (r) => Z.fmt.num(r.b_mean, 2) },
+        { key: "z_gap", label: "z gap", num: true, render: (r) => Z.fmt.num(r.z_gap, 2) },
+        { key: "overlap", label: "Interval overlap", num: true, render: (r) => Z.fmt.num(r.overlap, 2) },
+        { key: "headline", label: "Headline", render: (r) => Z.badge(r.publishable ? "VERIFIED" : "UNVERIFIED", r.headline) },
+        { key: "blend", label: "Blend", num: true, render: (r) => Z.fmt.num(r.blend, 2) },
+      ],
+    });
+
+    const rho = v.rho;
+    const est = rho.rho_estimate;
+    Z.q("rho-text").textContent = rho.reading + " Measured ρ = " + Z.fmt.num(est.rho, 3) +
+      " (raw " + Z.fmt.num(est.raw_rho, 3) + " on n=" + est.n + ", shrunk toward " + est.prior + ").";
+    Z.table(Z.q("rho-table"), {
+      rows: [rho.two_leg_pricing],
+      columns: [
+        { key: "legs", label: "Legs", num: true },
+        { key: "leg_probs", label: "Leg probs", render: (r) => r.leg_probs.join(" × ") },
+        { key: "naive_prob", label: "Naive product", num: true, render: (r) => Z.fmt.pct(r.naive_prob, 2) },
+        { key: "correlated_prob", label: "ρ-priced", num: true, render: (r) => Z.fmt.pct(r.correlated_prob, 2) },
+        { key: "relative_shift_pct", label: "Shift vs naive", num: true, render: (r) => Z.fmt.num(r.relative_shift_pct, 1) + "%" },
+        { key: "price", label: "Price", num: true, render: (r) => Z.fmt.cents(r.price) },
+        { key: "flag", label: "Verdict", render: (r) => Z.badge(r.flag === "BOTH_CLEAR" ? "VERIFIED" : r.flag === "NEITHER_CLEARS" ? "BLOCKED" : "UNVERIFIED", r.flag) },
+      ],
+    });
+
+    Z.table(Z.q("fee-curve"), {
+      rows: v.fees.curve,
+      columns: [
+        { key: "price", label: "Price", num: true, render: (r) => Z.fmt.cents(r.price) },
+        { key: "fee_per_contract", label: "Fee / contract", num: true, render: (r) => Z.fmt.usd(r.fee_per_contract, 3) },
+      ],
+    });
+    Z.table(Z.q("fee-sens"), {
+      rows: v.fees.sensitivity,
+      columns: [
+        { key: "assumption", label: "Fee assumption", mono: true },
+        { key: "fee_per_contract", label: "Fee", num: true, render: (r) => Z.fmt.usd(r.fee_per_contract, 3) },
+        { key: "breakeven_prob", label: "Break-even prob", num: true, render: (r) => Z.fmt.pct(r.breakeven_prob, 2) },
+      ],
+    });
+
+    const cal = v.gate_calibration || {};
+    Z.q("cal-text").textContent = "Null control failed: " + (cal.null_control_failed_gates || []).join(", ") +
+      ". Planted-edge strategies clearing everything except G0: " + (cal.edge_strategies_clearing_all_but_G0 || []).join(", ") +
+      ". " + (cal.note || "");
+    const calRows = Object.entries(cal).filter(([k, val]) => typeof val !== "object" && k !== "note")
+      .map(([k, val]) => ({ key: k, value: val }));
+    Z.table(Z.q("cal-table"), {
+      rows: calRows,
+      columns: [
+        { key: "key", label: "Check", mono: true },
+        { key: "value", label: "Value", render: (r) => (r.value === true ? Z.passBadge(true) : r.value === false ? Z.passBadge(false) : String(r.value)) },
+      ],
+    });
+
+    Z.table(Z.q("reliability"), {
+      rows: v.reliability_demo.bins,
+      columns: [
+        { label: "Bin", render: (r) => Z.fmt.pct(r.bin_lo, 0) + " – " + Z.fmt.pct(r.bin_hi, 0) },
+        { key: "n", label: "n", num: true },
+        { key: "predicted", label: "Predicted", num: true, render: (r) => Z.fmt.pct(r.predicted, 1) },
+        { key: "realised", label: "Realised", num: true, render: (r) => Z.fmt.pct(r.realised, 1) },
+        { label: "Gap", num: true, render: (r) => Z.fmt.pctPts(r.realised - r.predicted) },
+      ],
+    });
+
+    Z.table(Z.q("attacks"), {
+      rows: v.robustness_attacks,
+      columns: [
+        { key: "attack", label: "Attack" },
+        { key: "why_it_inflates_results", label: "How it inflates results" },
+        { key: "mitigation", label: "Mitigation in this repo" },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("val-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

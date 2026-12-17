@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagged for review · Zencoryx3</title>
+<meta name="description" content="Every irregularity, unverified source and exposed secret, with the link needed to check it. Nothing here blocks the site; it blocks the claim that a number is real.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Review queue</p>
+    <h1>Flagged for review</h1>
+    <p class="lede">
+      Unverified items do not block publication of this site — they block the claim that a value is
+      real. Everything below is listed with a link so it can be checked quickly.
+    </p>
+  </section>
+
+  <div id="flag-banner"></div>
+  <div class="grid cols-4" id="flag-stats" style="margin-bottom:16px"></div>
+
+  <div class="pill-row" style="margin-bottom:12px">
+    <span class="small muted">Filter by severity:</span>
+    <div class="seg" id="sev-filter"></div>
+  </div>
+
+  <div id="flag-table"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const f = await Z.data("flagged.json");
+    let sev = "all";
+
+    Z.banner(Z.q("flag-banner"), {
+      tone: "blocked",
+      title: f.count + " items flagged · " + f.by_severity.high + " high · " + f.by_severity.medium + " medium · " + f.by_severity.low + " low",
+      text: f.policy,
+    });
+
+    Z.stats(Z.q("flag-stats"), [
+      { label: "High", value: f.by_severity.high, tone: "bad" },
+      { label: "Medium", value: f.by_severity.medium, tone: "warn" },
+      { label: "Low", value: f.by_severity.low },
+      { label: "Merging", value: "not blocked", sub: "by policy", tone: "ok" },
+    ]);
+
+    const seg = Z.q("sev-filter");
+    ["all", "high", "medium", "low"].forEach((s) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s;
+      b.setAttribute("aria-pressed", s === "all" ? "true" : "false");
+      b.addEventListener("click", () => {
+        sev = s;
+        seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        render();
+      });
+      seg.appendChild(b);
+    });
+
+    function render() {
+      const rows = f.items.filter((i) => sev === "all" || i.severity === sev);
+      Z.table(Z.q("flag-table"), {
+        rows,
+        empty: "Nothing flagged at this severity.",
+        rowClass: (r) => (r.severity === "high" ? "row-bad" : r.severity === "medium" ? "row-warn" : ""),
+        columns: [
+          { key: "id", label: "ID", mono: true },
+          { key: "severity", label: "Severity", render: (r) => Z.badge(r.severity === "high" ? "BLOCKED" : r.severity === "medium" ? "UNVERIFIED" : "neutral", r.severity) },
+          { key: "area", label: "Area", mono: true },
+          { key: "item", label: "Item" },
+          { key: "detail", label: "Detail" },
+          { key: "next_step", label: "How to resolve" },
+          { label: "Link", render: (r) => Z.link(r.link, String(r.link).startsWith("http") ? "source" : "page") },
+        ],
+      });
+    }
+    render();
+  } catch (e) {
+    Z.fail(Z.q("flag-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

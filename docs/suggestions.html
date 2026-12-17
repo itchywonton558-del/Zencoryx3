@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions · Zencoryx3</title>
+<meta name="description" content="Suggested improvements to the dashboard, the decision workflow and the research process, each with priority, effort and status.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Improvement queue</p>
+    <h1>Suggestions</h1>
+    <p class="lede">
+      Concrete proposals to make the dashboard faster to decide from. Status is honest: <em>done</em>
+      means it is in this build, <em>proposed</em> means it needs a decision or internet egress.
+    </p>
+  </section>
+
+  <div class="grid cols-4" id="sug-stats" style="margin-bottom:18px"></div>
+
+  <h2>Make the site better for deciding</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Suggestion</th><th>Why it helps a trader</th><th>Effort</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td class="mono">S1</td>
+          <td>Put the <strong>disagreement</strong> between the two estimators in the headline, blend underneath</td>
+          <td>You see model risk before you see a number, so a confident-looking projection cannot hide a mechanism disagreement.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S2</td>
+          <td>Separate <strong>projection</strong> and <strong>bet</strong> surfaces, never mix prices into projections</td>
+          <td>A projection with a price attached becomes a tout. Splitting them keeps the model honest and the bet accountable.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S3</td>
+          <td>Rotation availability as its own column on every pick row</td>
+          <td>A prop that ignores who else is available is an unpriced minutes bet. One glance answers "who is out and who absorbs it".</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S4</td>
+          <td>Print the measured-ρ parlay price next to the naive product</td>
+          <td>Independence is an assumption, not a fact. Showing both makes the cost of that assumption visible instead of hidden.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S5</td>
+          <td>Chart windows from 30 seconds to all, with the book ladder alongside</td>
+          <td>Price without depth is a story. Seeing contracts resting at each level tells you whether the move is tradeable.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S6</td>
+          <td>Flag ≥ $0.10 jumps and label the cause <em>unverified</em> until a source is attached</td>
+          <td>An unexplained move is information; an invented explanation is a trap. The link goes to the source registry, not to a headline.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S7</td>
+          <td>Verify the ledger chain in the browser, independently of the build</td>
+          <td>You do not have to trust the pipeline that produced the page: the same hashes recompute in front of you.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S8</td>
+          <td>Show fee sensitivity (0 / 0.035 / 0.07) on the portfolio page</td>
+          <td>Kills the classic illusion of a "profitable" paper run that only works under one fee assumption.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">S9</td>
+          <td>Rank strategies by gated quality, with a null control in the lab</td>
+          <td>A leaderboard that rewards raw ROI selects variance. A null control proves the gates can say no.</td>
+          <td>done</td><td><span class="badge verified">done</span></td></tr>
+        <tr class="row-warn"><td class="mono">S10</td>
+          <td>Attach a real cause link to each jump automatically</td>
+          <td>Fast attribution is the single most useful thing next to a spike; today the link is only to the registry.</td>
+          <td>medium — needs a news/social source and a matching heuristic; must stay labelled "candidate cause" until confirmed</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S11</td>
+          <td>Multi-market comparison view (same league, all props, one screen)</td>
+          <td>Edge is relative: the best action on a slate is usually the widest mispricing, not the first one you open.</td>
+          <td>medium — needs several live markets at once</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S12</td>
+          <td>Alerts (browser notification / email) when a gated pick clears every gate</td>
+          <td>Most days have no bet. You should not have to poll for the day it does.</td>
+          <td>small — needs a scheduled job with egress</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S13</td>
+          <td>Liquidity-weighted edge: rank by edge × executable size, not edge alone</td>
+          <td>A 6% edge you can only get 20 contracts on is worth less than a 2% edge with depth.</td>
+          <td>small — book data already collected; needs the ranking change</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S14</td>
+          <td>Player-level page: game log, minutes trend, injury timeline, prop history</td>
+          <td>When a pick appears you need the receipts fast: recent minutes, role, opponent, and any status change.</td>
+          <td>medium — needs verified game logs</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">S15</td>
+          <td>Publish a weekly calibration report (predicted vs realised, by league and market type)</td>
+          <td>Calibration drifts silently. A weekly table makes drift visible before it costs money.</td>
+          <td>small — the binned table already exists on Validation</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Make the research better</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Suggestion</th><th>Reasoning</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td class="mono">R1</td><td>Freeze every strategy before its first bet</td>
+          <td>Post-hoc threshold tuning is the main way a research project lies to itself. Pre-registration turns that into a visible new strategy.</td>
+          <td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">R2</td><td>Publish the disagreement, not a single blended rating</td>
+          <td>Blending hides model risk. The gap is the honest confidence number.</td>
+          <td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">R3</td><td>Pin home-court advantage to the measured home-win rate</td>
+          <td>A free HCA parameter absorbs model error and makes every projection look better than it is.</td>
+          <td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">R4</td><td>Refuse strategies that lean on a team outside the luck band</td>
+          <td>A hot team is the most common false positive in sports modelling.</td>
+          <td><span class="badge verified">done</span></td></tr>
+        <tr class="row-ok"><td class="mono">R5</td><td>Model totals as possessions × points-per-possession</td>
+          <td>Averaging team scoring averages double-counts pace and hides the actual mechanism.</td>
+          <td><span class="badge unverified">proposed</span> — formula documented, not yet wired to verified pace data</td></tr>
+        <tr class="row-warn"><td class="mono">R6</td><td>Fit the two assumption parameters (core_absorb, elasticity) once logs exist</td>
+          <td>They are frozen assumptions today; fitting them is a new pre-registration with its own record.</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">R7</td><td>Add a walk-forward backtest with a hard embargo around each game day</td>
+          <td>Even careful backtests leak information through late injury news. An embargo makes the leak impossible.</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+        <tr class="row-warn"><td class="mono">R8</td><td>Score every strategy on the same slate, not its own best days</td>
+          <td>Cherry-picked days are the smallest-sample version of cherry-picked seasons.</td>
+          <td><span class="badge unverified">proposed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Infrastructure proposals</h2>
+  <ul class="prose">
+    <li><strong>Supabase schema (proposed, not applied):</strong> <code>sources</code>,
+      <code>payloads</code> (hash + retrieved_at), <code>games</code>, <code>player_logs</code>,
+      <code>injury_reports</code>, <code>injury_status_changes</code>, <code>markets</code>,
+      <code>price_ticks</code>, <code>book_snapshots</code>, <code>picks</code>,
+      <code>picks_sealed</code>, <code>settlements</code>, <code>paper_trades</code>,
+      <code>strategies</code>, <code>preregistrations</code>, <code>gate_results</code>.
+      Flat JSON is the current store; the site reads it with no build step, which is why it works with
+      nothing but GitHub Pages.</li>
+    <li><strong>Vercel (proposed, low priority):</strong> would duplicate Pages. Use it only if a
+      server-side component appears (e.g. signed order relay), because the API key must never sit in
+      browser code.</li>
+    <li><strong>Google Sheets export (proposed):</strong> a nightly job writing the picks table and the
+      flagged queue to a sheet for review on mobile. Not done: no sheet was written this session.</li>
+  </ul>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const rows = document.querySelectorAll("tbody tr");
+  let done = 0, proposed = 0;
+  rows.forEach((r) => {
+    if (r.querySelector(".badge.verified")) done += 1;
+    if (r.querySelector(".badge.unverified")) proposed += 1;
+  });
+  Z.stats(Z.q("sug-stats"), [
+    { label: "Suggestions listed", value: rows.length },
+    { label: "Done in this build", value: done, tone: "ok" },
+    { label: "Proposed", value: proposed, tone: "warn" },
+    { label: "Rejected", value: 0, sub: "none so far" },
+  ]);
+});
+</script>
+</body>
+</html>

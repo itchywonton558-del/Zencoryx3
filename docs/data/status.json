@@ -1,0 +1,63 @@
+{
+ "generated_at": "2026-12-17T00:15:59Z",
+ "site": "Zencoryx3 research dashboard",
+ "data_classes_present": [
+  "VERIFIED",
+  "UNVERIFIED",
+  "SIMULATED"
+ ],
+ "counts": {
+  "sources_registered": 23,
+  "sources_validated": 0,
+  "datasets_gated": 8,
+  "datasets_publishable": 0,
+  "injury_reports_stored": 0,
+  "picks_published": 0,
+  "projections_published": 0,
+  "strategies_preregistered": 7,
+  "lab_rows_simulated": 7,
+  "ledger_entries": 23,
+  "paper_trades": 17
+ },
+ "surfaces": {
+  "projection": {
+   "publishable": false,
+   "reason": "no verified inputs"
+  },
+  "bet": {
+   "publishable": false,
+   "reason": "no verified inputs, no measured rho, no priced edge"
+  }
+ },
+ "kalshi": {
+  "reachable": null,
+  "note": "see sources.json probe block"
+ },
+ "paper_headline": {
+  "equity": 979.92,
+  "roi": -0.6173,
+  "trades": 17,
+  "data_class": "SIMULATED"
+ },
+ "integrity": {
+  "ledger_ok": true,
+  "ledger_head": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d"
+ },
+ "data_files": {
+  "events.json": 443008,
+  "flagged.json": 8445,
+  "injuries.json": 965,
+  "ledger.json": 14178,
+  "markets.json": 236873,
+  "paper.json": 15108,
+  "picks.json": 3435,
+  "projections.json": 635,
+  "rotations.json": 7223,
+  "slate.json": 15564,
+  "sources.json": 18368,
+  "status.json": 1442,
+  "strategies.json": 37959,
+  "validation.json": 10822
+ },
+ "build_hash": "03d65f581e4876cd132c0af79692756b2c44026d101f2cf6caf581b30a4e64a9"
+}

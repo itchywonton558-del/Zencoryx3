@@ -66,16 +66,75 @@ python3 -m pipeline.cli kalshi-status --env demo
 python3 -m pipeline.cli paper --live
 ```
 
+## The site, page by page
+
+Twenty pages under `docs/`, each one built from `docs/data/*.json` (the only writer of those files
+is `pipeline/build/build_site.py`). Projection and Bet surfaces never share a table.
+
+| Page | Surface | What it answers |
+|---|---|---|
+| `index.html` | front door | status, current gate results, where to go next |
+| `executive-summary.html` | summary | what exists, what is blocked, what the research says |
+| `methodology.html` | summary | hypothesis, data classes, both estimators, all nine gates, reproduce commands |
+| `projections.html` | **projection** | model lines with the A/B estimator gap in the same row |
+| `rotations.html` | **projection** | top-8 shares, replacement shares, 240-minute invariant, availability column |
+| `slate.html` | **projection** | schedule, rest/B2B/3-in-4, travel distance, freshness per dataset |
+| `injuries.html` | **projection** | report revision, retrieval time, PDF diff, revision history |
+| `picks.html` | **bet** | gated picks — empty, with the gate result shown for every suppressed row |
+| `strategies.html` | **bet** | pre-registered strategies, freeze hashes, gate verdicts |
+| `validation.html` | **bet** | nine-of-ten critique, ρ pricing, fee curve, reliability bins, robustness attacks |
+| `kalshi.html` | **bet** | demo-account tracker: price chart, ladder, ≥$0.10 jumps, event links |
+| `events.html` | **bet** | open → closed → resolved → settled lifecycle |
+| `paper.html` | **bet** | paper trades, categorised outcomes, equity, luck z per team |
+| `ledger.html` | audit | hash chain, re-verified **in your browser**, seal and settlement proofs |
+| `flagged.html` | review | every unverified cell and irregularity, severity-filtered |
+| `sources.html` | review | 22-source registry, probe results, `url_validated` badges |
+| `questions.html` | review | 15 open questions, what would change each answer |
+| `suggestions.html` | review | UI and research proposals |
+| `limitations.html` | review | tool-by-tool limits, data/model/security limits, maintain log |
+| `coordination.html` | review | this board, rendered |
+
+### Verify the work instead of trusting it
+
+```bash
+python3 -m pipeline.cli check-site      # links, JSON, secret scan, ledger chain, prereg hashes
+python3 -m pytest tests/ -q             # 134 tests
+# in a browser: ledger.html re-hashes every entry with WebCrypto and compares the chain head
+```
+
+The ledger page is the important one: the JSON encoder used by the browser
+(`docs/assets/js/canonical.js`) is proven byte-identical to the Python encoder by
+`tests/test_canonical_js.py`, which runs both and diffs the output — so a green tick on that page
+is a real verification, not decoration.
+
+## Automation
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `.github/workflows/ci.yml` | every push / PR | tests, prereg re-verify, rebuild, `check-site` |
+| `.github/workflows/refresh.yml` | cron 11:00 + 21:00 UTC, manual | probe sources, signed Kalshi status, gate-checked rebuild; publishes only if a dataset actually passed its gates |
+
+The refresh job is where the blank cells get filled: on a GitHub runner the sports hosts are
+reachable. It refuses to commit when zero datasets pass the gates, so a bad night cannot replace
+verified data with guesses.
+
 ## Honest limitations
 
 See **`docs/limitations.html`** (and `LIMITATIONS.md`). The short version:
 
 1. This session's sandbox can only reach `github.com`, `codeload.github.com`, `api.github.com`,
-   `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`. Every sports and Kalshi host
-   returned curl `000`. So: no official stats were fetched, and no demo order was placed.
+   `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`. Every sports and Kalshi host fails
+   to connect (curl `000`; the code's own probe records `TLS/SSL connection has been closed`, i.e.
+   the egress proxy resets the handshake). So: no official stats were fetched, and no demo order
+   was placed.
 2. Therefore the Bet surface is empty **by design** — the gate refuses to publish picks without
    verified inputs. The gate itself is tested.
-3. The Kalshi private key pasted in chat was never written to this repo; rotate it.
+3. The Kalshi private key pasted in chat was used once, from `/tmp`, and deleted; only the derived
+   public key (`3d9e7741cf73ab58eaf31f7205b427b3962a505089a2347570185dda9236bfc5`) is published.
+   It was still exposed in chat — rotate it.
+4. Connected tools: GitHub, Notion and Linear were used. Vercel, Supabase and Google
+   Docs/Sheets/Slides were **not** used and nothing here claims otherwise; the per-tool status
+   table is on `docs/limitations.html`.
 
 ## Repo layout
 
@@ -88,7 +147,8 @@ pipeline/           engine (stdlib only for the core)
   build/            site data builder
 docs/               published site (GitHub Pages source)
 prereg/             frozen strategy pre-registrations (hashed)
-artifacts/          probe evidence, ledger, paper state, lab results
+artifacts/          probe evidence, ledger, paper state, lab results, signing self-check
+.github/workflows/  CI and the scheduled gate-checked refresh
 tests/              test suite
 COORDINATION.md     shared task board (read this before editing)
 ```
