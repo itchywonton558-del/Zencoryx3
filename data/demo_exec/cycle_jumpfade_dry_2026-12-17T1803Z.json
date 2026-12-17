@@ -1,0 +1,33 @@
+{
+ "ledger": {
+  "entries": 144,
+  "head": "8935fc2f9b602590e0e144da083d94d1414bf50be83db4a4c8bde55b27d74e30",
+  "verifies": true
+ },
+ "net_pnl_usd_settled": -0.4,
+ "run": {
+  "adopted_from_account": 0,
+  "dry_run": false,
+  "errors": [],
+  "observations": 2,
+  "orders_placed": 0,
+  "reconcile": {
+   "fills_adopted": 0,
+   "fills_fetch": {
+    "error": null,
+    "fetched": 76,
+    "ok": true
+   },
+   "orders_adopted": 0,
+   "orders_fetch": {
+    "error": null,
+    "fetched": 65,
+    "ok": true
+   },
+   "total_adopted": 0
+  },
+  "settled_this_run": 1,
+  "signals": 1
+ },
+ "settled_total": 3
+}

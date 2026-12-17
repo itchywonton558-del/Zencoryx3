@@ -1,15 +1,15 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-17T17:54:15Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-17T18:05:09Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
 | Item | Value | Source |
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
-| Auth (signed balance) | False | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
-| Balance | — (—¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | —¢ | same |
+| Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
+| Balance | 4985.6701 (498567¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Portfolio value | 802¢ | same |
 
 ## Trades
 
@@ -26,7 +26,7 @@ Generated: 2026-12-17T17:54:15Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 9 | 2026-12-17T04:41:03Z | KXITFWMATCH | `KXITFWMATCH-26DEC16LINAPI-LIN` | -13.0¢/2.82min | yes | 48.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16LINAPI-LIN) |
 | 10 | 2026-12-17T16:58:33Z | KXBTC1M | `KXBTC1M-R-27JAN2209-T45590.79` | -91.0¢/3.65min | yes | 92.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTC1M-R-27JAN2209-T45590.79) |
 | 11 | 2026-12-17T17:05:51Z | KXBTC1M | `KXBTC1M-M-27JAN2209-T50149.87` | -96.0¢/3.65min | yes | 97.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTC1M-M-27JAN2209-T50149.87) |
-| 12 | 2026-12-17T17:09:30Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC17H18-UP` | -10.0¢/3.65min | yes | 95.0¢ | 01a284fa-f910-74fb-8cbf-cb9f73bbe722 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H18-UP) |
+| 12 | 2026-12-17T17:09:30Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC17H18-UP` | -10.0¢/3.65min | yes | 95.0¢ | 01a284fa-f910-74fb-8cbf-cb9f73bbe722 | settled | yes | 0.04 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H18-UP) |
 | 13 | 2026-12-17T17:09:31Z | KXBTC1M | `KXBTC1M-R-27JAN2209-T45590.79` | -91.0¢/3.65min | yes | 92.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTC1M-R-27JAN2209-T45590.79) |
 | 14 | 2026-12-17T17:16:55Z | KXINXU | `KXINXU-26DEC17H1600-T7169.9999` | -13.0¢/7.6min | yes | 44.0¢ | 01a28501-c358-7f3f-8aa4-eadf4f2af59a | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7169.9999) |
 | 15 | 2026-12-17T15:44:01.3489Z | KXINDSLTOTAL | `KXINDSLTOTAL-26DEC17BFCEB-7` | None¢/Nonemin | yes | None¢ | 01a284ac-b5e8-72d1-8c20-c5188a4ff782 | no_fill | no | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINDSLTOTAL-26DEC17BFCEB-7) |
@@ -87,23 +87,25 @@ Generated: 2026-12-17T17:54:15Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 70 | 2026-12-15T07:16:03.340809Z | KXBTCY | `KXBTCY-27JAN0100-B37500` | None¢/Nonemin | yes | None¢ | 01a2788e-ef38-7122-8c46-a06f70b1fa2f | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCY-27JAN0100-B37500) |
 | 71 | 2026-12-15T07:16:03.27273Z | KXBTCY | `KXBTCY-27JAN0100-B32500` | None¢/Nonemin | yes | None¢ | 01a2788e-ef38-73d0-b88e-2b7e39f19950 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCY-27JAN0100-B32500) |
 | 72 | 2026-12-14T23:38:33.482496Z | KXBTCY | `KXBTCY-27JAN0100-B42500` | None¢/Nonemin | yes | None¢ | 01a276ec-14a8-77cf-9665-2446a8748ed0 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCY-27JAN0100-B42500) |
+| 73 | 2026-12-17T18:05:04Z | KXBTC1M | `KXBTC1M-D-27JAN2209-T41031.71` | -87.0¢/1.42min | yes | 88.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTC1M-D-27JAN2209-T41031.71) |
 
-Settled: 2 · won: 1 · net PnL: **$-0.44** · fees: $0.06 · open: 2 · rejected: 10
+Settled: 3 · won: 2 · net PnL: **$-0.4** · fees: $0.06 · open: 1 · rejected: 11
 
 ### By topic
 
 | Topic | Settled | Won | PnL $ |
 |---|---|---|---|
+| KXDEMOFUTHOURLY | 1 | 1 | 0.04 |
 | KXNBAPTS | 2 | 1 | -0.44 |
 
 ## Tamper-evident ledger
 
-- entries: 141 · head `cd6651fdf40c4a05e15ce2c47c47f57226dc1c038d69f72afb33b3b448998949` · recomputed locally: **VERIFIED**
+- entries: 144 · head `8935fc2f9b602590e0e144da083d94d1414bf50be83db4a4c8bde55b27d74e30` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
 
-- `insufficient sample (2/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
+- `insufficient sample (3/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
 - This report does not claim profitability; see [Flagged for review](../../flagged.html) for open items.
 
 ## Sources
