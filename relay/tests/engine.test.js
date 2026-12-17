@@ -104,3 +104,56 @@ test('runExecute fails closed without credentials (no network touched)', async (
   assert.ok(r.refusals.includes('gate_trades_or_credentials'));
   assert.equal(called.length, 0);
 });
+
+// ---- week/league-page fallback (observed capture_dk_nfl_2026-12-17T1553Z.md) ----
+const FIXTURE_WEEK_PAGE = "SAT DEC 19th\n\nSpread\n\nTotal\n\nMoneyline\n\n[![Image 44: SEA Seahawks-logo](https://gaming.draftkings.com/api/images/v2/teams/18471/image?size=sm&mode=dark&venue=away&x-pe-loc=US-SC&x-pe-ep=SB&x-pe-cn=web&x-pe-cv=2651.4.2) SEA Seahawks](https://sportsbook.draftkings.com/event/sea-seahawks-%40-phi-eagles/34118079)\n\nat\n\n[![Image 45: PHI Eagles-logo](https://gaming.draftkings.com/api/images/v2/teams/18448/image?size=sm&mode=dark&venue=home&x-pe-loc=US-SC&x-pe-ep=SB&x-pe-cn=web&x-pe-cv=2651.4.2) PHI Eagles](https://sportsbook.draftkings.com/event/sea-seahawks-%40-phi-eagles/34118079)\n\n-11.5\n\n\u2212108\n\nO 38.5\n\n\u2212115\u2212650\n\n+11.5\n\n\u2212111\n\nU 38.5\n\n\u2212105+475\n\n[SGP](https://sportsbook.draftkings.com/event/sea-seahawks-%40-phi-eagles/34118079)Sat Dec 19th 5:00 PM\n\n[More Bets](https://sportsbook.draftkings.com/event/sea-seahawks-%40-phi-eagles/34118079)\n\n[![Image 46: CHI Bears-logo](https://gaming.draftkings.com/api/images/v2/teams/18312/image?size=sm&mode=dark&venue=away&x-pe-loc=US-SC&x-pe-ep=SB&x-pe-cn=web&x-pe-cv=2651.4.2) CHI Bears](https://sportsbook.draftkings.com/event/chi-bears-%40-buf-bills/34118217)\n\nat\n\n[![Image 47: BUF Bills-logo](https://gaming.draftkings.com/api/images/v2/teams/18302/image?size=sm&mode=dark&venue=home&x-pe-loc=US-SC&x-pe-ep=SB&x-pe-cn=web&x-pe-cv=2651.4.2) BUF Bills](https://sportsbook.draftkings.com/event/chi-bears-%40-buf-bills/34118217)\n\nSpread\n\nTotal\n\nMoneyline\n\n+3\n\n\u2212109\n\nO 56.5\n\n\u2212114+137\n\n-3\n\n\u2212110\n\nU 56.5\n\n\u2212105\u2212163\n\n[SGP](https://sportsbook.draftkings.com/event/chi-bears-%40-buf-bills/34118217)Sat Dec 19th 8:20 PM\n\n[More Bets](https://sportsbook.draftkings.com/event/chi-bears-%40-buf-bills/34118217)";
+
+test('parseWeekPage extracts both mapped games from the observed week page', () => {
+  const sea = dk.parseWeekPage(FIXTURE_WEEK_PAGE, 'sea-seahawks-%40-phi-eagles', '34118079');
+  assert.deepEqual(sea, { away_ml: '-650', home_ml: '+475', layout: 'week_page_v1' });
+  const chi = dk.parseWeekPage(FIXTURE_WEEK_PAGE, 'chi-bears-%40-buf-bills', '34118217');
+  assert.deepEqual(chi, { away_ml: '+137', home_ml: '-163', layout: 'week_page_v1' });
+});
+
+test('parseWeekPage fails closed on unknown ids and truncated blocks', () => {
+  assert.equal(dk.parseWeekPage(FIXTURE_WEEK_PAGE, 'sea-seahawks-%40-phi-eagles', '99999999'), null);
+  assert.equal(dk.parseWeekPage(FIXTURE_WEEK_PAGE, 'no-slug', '1'), null);
+  // Only team links, no trailing link -> fewer than 3 occurrences -> null
+  const two = '[a](https://sportsbook.draftkings.com/event/x/1)\n[b](https://sportsbook.draftkings.com/event/x/1)';
+  assert.equal(dk.parseWeekPage(two, 'x', '1'), null);
+  assert.equal(dk.parseWeekPage('', 'x', '1'), null);
+  assert.equal(dk.parseWeekPage(null, 'x', '1'), null);
+});
+
+test('dkFallbackPaths: NFL prefers the observed week page; other leagues use row source only', () => {
+  assert.deepEqual(dk.dkFallbackPaths({ league: 'NFL', source: 'leagues/football/nfl' }),
+    ['page/nfl-odds-week-15', 'leagues/football/nfl']);
+  assert.deepEqual(dk.dkFallbackPaths({ league: 'NBA', source: 'leagues/basketball/nba' }),
+    ['leagues/basketball/nba']);
+  // Rejects absolute / traversal-ish sources (observed map values are relative).
+  assert.deepEqual(dk.dkFallbackPaths({ league: 'NBA', source: 'https://evil.example/x' }), []);
+  assert.deepEqual(dk.dkFallbackPaths({ league: 'NBA', source: '' }), []);
+});
+
+test('fetchDkMoneyline falls back to the cached week page when event pages carry no odds', async () => {
+  const calls = [];
+  const fetchImpl = async (u) => {
+    calls.push(String(u));
+    if (String(u).includes('/event/')) {
+      // Observed NFL event-page behaviour: renders, but no parseable odds.
+      return { ok: true, status: 200, text: async () => 'Spread\n\nTotal\n\nMoneyline\n\nSEA Seahawks\n\nat\n\nPHI Eagles\n\nSpread Alternate' };
+    }
+    return { ok: true, status: 200, text: async () => FIXTURE_WEEK_PAGE };
+  };
+  const r = await dk.fetchDkMoneyline(
+    { slug: 'sea-seahawks-%40-phi-eagles', eventId: '34118079',
+      awayAnchor: 'SEA Seahawks', homeAnchor: 'PHI Eagles',
+      league: 'NFL', source: 'leagues/football/nfl', skipEventPage: true },
+    { fetchImpl, attempts: 1, timeoutMs: 5000 },
+  );
+  assert.equal(r.null, undefined);
+  assert.equal(r.layout, 'week_page_v1');
+  assert.equal(r.away_ml, '-650');
+  assert.equal(r.home_ml, '+475');
+  assert.ok(calls.length >= 1 && calls[0].includes('nfl-odds-week-15'), calls.join(','));
+});
