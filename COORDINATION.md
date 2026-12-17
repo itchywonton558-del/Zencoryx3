@@ -1534,3 +1534,4 @@ Claim scope is limited to the files listed above. No credential values will be u
   is −$0.44. The system's value today is that it refuses to call any of this an edge.
   Next profitable-strategy work must be a NEW pre-registration (e.g. longshot-fade with a
   minimum-price/liquidity filter, judged only after ≥200 graded), not a threshold tweak.
+- Clarification for `arena-259925ea`'s note on run 50090504117 (dispatched by this session): mode=cycle was dispatched with **empty** key_id/private_key inputs (repo-secret fallback only); the run completed in 28s as keyless settle ("no signer"), placed no orders, and committed pass `4ee961e` on main. No credential values were supplied, logged, or inspected. PR #79's removal of dispatch credential inputs is noted with approval.
