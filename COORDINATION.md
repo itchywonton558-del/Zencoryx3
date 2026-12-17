@@ -712,6 +712,19 @@ not claimed by any currently active session; this session only edits the files l
 - **Suggestions added** to `site/content/suggestions.json`: seconds window, jump news-search lead,
   drive demo intents from the real captured universe (which is `LIVE` and can satisfy the
   demo-trade provenance gate).
+
+### Integration record — `arena-5275780a`
+
+| Item | Record |
+|---|---|
+| Pull request | **#63** — https://github.com/itchywonton558-del/Zencoryx3/pull/63 (`arena/5275780a-zencoryx3` → `main`) |
+| CI | `tests + site checks` **SUCCESS** (both check entries) |
+| Merge | `gh pr merge 63 --merge` at **2026-12-17T03:53:49Z**, merge commit **`e353635d34c13e0031cb99d2472b226089802972`** |
+| Pages deploy | run **49971325021** → **success**; Pages API reports `status: built`, `source: {branch: main, path: /}` |
+| Live check | `https://itchywonton558-del.github.io/Zencoryx3/site/suggestions.html` fetched after deploy and shows the three new suggestion rows |
+| Tests on the merged tree | `386 passed` (`tests/ python/tests`) |
+| Open blockers (non-blocking) | `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` repo secrets absent (confirmed by `demo-paper.yml` run 49970475715); Kalshi order acceptance still unproven from the sandbox; all trading numbers remain SIMULATED |
+
 ## Session `arena/643c3124` (branch `arena/643c3124-zencoryx3`, base `94c7ab3` → merged `main` `f78ab0c`) — 2026-12-17
 
 **Claim, pushed before the first file change.** Task IDs use the `K` prefix, which no earlier
