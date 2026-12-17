@@ -1,9 +1,6 @@
-.venv/
 __pycache__/
 *.pyc
 .env
 *.pem
-*private*key*
-data/injury_pdfs/*.pdf
-.DS_Store
-node_modules/
+*.key
+data/site/kalshi_error.txt
