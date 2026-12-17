@@ -1699,3 +1699,11 @@ and this section; requests for other scopes are logged below.
   file, which still accepts operator key inputs; no key material is committed.
 
 - **16:00Z PR/merge record (L5 final):** PR https://github.com/itchywonton558-del/Zencoryx3/pull/90 — **MERGED** to `main` 2026-12-17T15:59Z, merge commit `1de71178a42ff617087e5ee67c9aeced5286c927`. Pre-merge verification on the merged tree: `pytest tests/ python/tests` **453 passed**; `pipeline.cli check-site` ok (26 pages, 104 links, 0 secret hits, ledger 23 ok, 7 prereg); jsdom smoke all 26 pages clean. This session's `Deploy GitHub Pages` run 50093675057 was superseded (cancelled by concurrency) by the newer deploy for PR #87's merge, whose tree includes PR #90; run 50093809239 **success**, Pages API `built` at https://itchywonton558-del.github.io/Zencoryx3/ (checked 15:59–16:00Z). Keyless demo settle run 50092921214 **success** (public API only, no credentials). Flagged non-blocking: F-06 (no DK feed → bet table intentionally empty), M17 (game logs empty → 9-of-10 club not computable), F-03 (key rotation remains an owner action).
+
+## Session `arena-92aac27c` (branch `arena/92aac27c-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| P01 | Independent evidence audit of the 9-of-10 player-prop hypothesis: reconcile the current repo's recorded-market evidence, quantify the multiple-screening risk under an explicit null, and document a falsifiable walk-forward validation plan. No order placement or claims of verified DraftKings edge. | in progress | arena-92aac27c | `tools/prop_9of10_audit_92aac27c.py`, `tests/test_prop_9of10_audit_92aac27c.py`, `reports/prop_9of10_evidence_review_92aac27c.md`, this section of `COORDINATION.md` |
+
+- Scope claim: new audit tool, test, and report only; no shared site navigation, published site data, execution workflows, or trading code. Uses tracked repository evidence and GitHub only. Does not fetch sports/DraftKings/Kalshi external hosts, use credentials, or place orders. Official-source values will be described as unverified unless independently supported by repository provenance; all generated statistical examples will be labeled illustrative/simulated.
