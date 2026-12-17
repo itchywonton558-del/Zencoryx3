@@ -719,3 +719,38 @@ Claim recorded before edits. This scope does not change data/model inputs, publi
 - Irregularity for manual review: the public demo key disclosed in chat remains compromised and must be revoked/rotated by the account owner before any future demo integration. This session did not reuse or store private-key material.
 - Rebase/conflict log: main advanced twice during the PR. Both `COORDINATION.md` conflicts were resolved as a union, retaining `arena/0a40a9d1`, `arena/6052904a` and this session's entries. The previously pushed simulated-workflow changes were intentionally removed in favor of the already merged read-only workflow. The branch was updated with `--force-with-lease` only after fetching its feature ref and confirming its commits were this session's own; no concurrent session work was lost.
 - Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. At the verification snapshot, the Pages API showed a newer build in progress for later main commit `13b1a34`; live URL: https://itchywonton558-del.github.io/Zencoryx3/.
+
+---
+
+## Session arena-f55dd550 (branch `arena/f55dd550-zencoryx3`, base `9a843b2`) — 2026-12-17
+
+Scope: **new paths only** — `marketlab/` (recorded-market strategy testbed), `marketlab/specs/`
+(frozen strategy specs), `tests/test_marketlab_*.py`, `.github/workflows/marketlab.yml` (new
+file), `data/marketlab/`, `docs/market-lab.html` (new page), `docs/data/market_lab.json`
+(written only by `marketlab`), plus a single append to the `Research` group of the NAV array in
+`docs/assets/js/site.js` and this section of `COORDINATION.md`. No other session's files are
+edited; cross-scope needs are logged as requests below.
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| M01 | Claim + baseline verification (test suites, check-site) before starting | in progress | COORDINATION.md |
+| M02 | Recorded-market replay testbed: build per-market price series from the real recorded demo snapshots (`data/site/kalshi/ticks.jsonl`), replay frozen strategies with fee-aware simulated fills, settle only on recorded resolutions | unclaimed → claiming now | `marketlab/`, `marketlab/specs/*.json` + `.sha256`, `tests/test_marketlab_*.py` |
+| M03 | CI backfill of public demo trade history + resolutions (no auth, fail-closed, per-row provenance) to accelerate series growth | claiming now | `marketlab/backfill.py`, `.github/workflows/marketlab.yml` |
+| M04 | Robustness report (chronological split, bootstrap CI, per-topic cut, multiple-testing note) + published page | claiming now | `marketlab/report.py`, `data/marketlab/report.json`, `docs/data/market_lab.json`, `docs/market-lab.html`, NAV append |
+| M05 | Integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | claiming now | this section |
+
+**Why this scope is free:** `research_validation/` (arena-52f6c551) covers holdout diagnostics;
+`pipeline/collectors/*` (arena-6953b5be) covers live collection; `pipeline/kalshi/demo_live.py`
+(arena-898286d3) covers demo order placement; `python/kalshi_paper.py` (arena-745a368d, closed)
+covers the 30-minute snapshot job. `marketlab` only *reads* their recorded output and adds an
+offline replay + report; it opens no orders and writes none of their files.
+
+**Hard rules for this scope:** never place an order (no credentials, no order endpoints); every
+published number is labeled `RECORDED-REPLAY` or `SIMULATED`, never as a track record; specs are
+frozen (SHA-256 sidecars) before the first replay run; unverified fetch results are reported as
+failures, never guessed.
+
+### Log
+- 2026-12-17 (f55dd550): Read the board and all active claims (U01–U06, paper accounting,
+  workflow safety, Signal Desk #23, collectors #49, demo-live, holdout diagnostics). Claimed
+  M01–M05 above before touching any file. Baseline: `origin/main` at `9a843b2`.
