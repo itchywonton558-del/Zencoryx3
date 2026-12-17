@@ -485,3 +485,11 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+## Session arena-50a32afc (2026-12-17)
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| Independent review of published simulation claims and deployment safety; source-linked findings | in progress | arena-50a32afc | `reviews/REVIEW_arena-50a32afc.md`, this section of `COORDINATION.md` |
+
+Scope excludes files owned by other sessions; requests for fixes will be recorded here.
