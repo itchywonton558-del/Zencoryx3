@@ -45,6 +45,19 @@ def test_every_relative_flag_link_exists():
     assert not missing, "flagged rows link to missing files: " + ", ".join(missing)
 
 
+def test_xv3_rows_survive_a_rebuild():
+    ids = {item.get("id") for item in _flagged_items()}
+    for want in ("F-XV3-1", "F-XV3-2", "F-XV3-3", "F-XV3-4"):
+        assert want in ids, f"{want} missing from flagged.json (generator dropped it?)"
+    # The generator is the only writer of flagged.json: a rebuild must not
+    # silently drop hand-added rows (REQ-M3, reproduced 2026-12-17: 34 -> 30).
+    import sys
+    sys.path.insert(0, ROOT)
+    from pipeline.build.build_site import build_flagged, build_sources
+    generated = {i["id"] for i in build_flagged(build_sources())["items"]}
+    assert {"F-XV3-1", "F-XV3-2", "F-XV3-3", "F-XV3-4"} <= generated
+
+
 def test_the_audit_is_reachable_from_the_review_queue():
     links = {item.get("link") for item in _flagged_items()}
     assert "falsification.html" in links, (

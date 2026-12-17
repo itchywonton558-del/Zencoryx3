@@ -142,6 +142,8 @@ def write_markdown(summary: Optional[dict] = None,
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
         f.write(text)
-    with open(PERF_JSON, "w") as f:
+    # resolved at call time so a scheduled/test run can redirect the summary
+    json_path = os.environ.get("PERF_JSON") or PERF_JSON
+    with open(json_path, "w") as f:
         json.dump(s, f, indent=2, sort_keys=True)
     return text
