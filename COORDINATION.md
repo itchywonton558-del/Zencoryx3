@@ -1465,3 +1465,31 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M04 DONE**: `docs/data/flagged.json` +F-XV3-1..4 (count 34: 4H/24M/6L, flagged-link tests green), `docs/suggestions.html` +S16–S19, `docs/index.html` "Demo execution (Kalshi demo)" section. Pipeline generator (`pipeline/build/build_site.py`) still lacks the F-XV3 rows — **REQ-M3 for pipeline owner**: add F-XV3-1..4 to `build_flagged()` items so a rebuild does not drop them (rows also recorded here as source of truth).
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
+
+---
+
+# Session `arena/51ae92d1-zencoryx3` — 2026-12-17 (live board + daily props)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/51ae92d1-zencoryx3` |
+| Base commit | `74a28f49eff693502cd9b79dd6dac33ae6715fd9` (`main`) |
+| Scope (exclusive) | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/assets/css/site.css`, `docs/props.html` (new), `docs/assets/js/props.js` (new), `docs/index.html`, `docs/executive-summary.html`, `docs/suggestions.html`, `docs/assets/js/site.js` (nav link only), `COORDINATION.md` (this section) |
+| Not touched | `pipeline/`, `scripts/`, `.github/workflows/`, `data/`, `docs/data/*` (generated), `src/`, `python/`, `relay/`, `supabase/` — other sessions' trees |
+| Board last updated | 2026-12-17T15:40Z |
+
+## Task board
+
+| # | Task | Status | Files |
+|---|---|---|---|
+| L1 | Live-sports board: auto-poll capture (30s), capture-age badge, pause/resume, WebSocket probe with fail-soft fallback, seconds windows (30s/1m), jump Canvas + news-search links (candidate, never asserted cause), open-events strip with close countdown, depth totals | in progress | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/assets/css/site.css` |
+| L2 | Daily props board (new page): today's Kalshi prop markets, 9-of-10 / DraftKings / edge columns (UNVERIFIED with reasons), parlay pool + ρ-vs-naive worked example, demo + market-lab performance strips | in progress | `docs/props.html`, `docs/assets/js/props.js` |
+| L3 | Nav + front door: props link in shared nav, props card + live-board card on index | in progress | `docs/assets/js/site.js`, `docs/index.html` |
+| L4 | Refresh executive summary numbers + suggestions S18–S20 (live polling, WS, props board) | in progress | `docs/executive-summary.html`, `docs/suggestions.html` |
+| L5 | Verify: pytest, check-site, headless smoke of new/changed pages; keyless demo settle dispatch; PR → merge → Pages confirm | in progress | — |
+
+## Work log (append-only)
+
+- **15:40Z** Read board + repo. Claimed L1–L5 with non-overlapping scope above; pushed claim before starting. No other active scope covers `docs/live-sports.html` / `docs/props.html` (new) / `docs/assets/js/live_sports.js`.
+- **15:40Z** Baseline: `pytest tests/` 421 passed; `pipeline.cli check-site` ok (19 data files, 93 links, ledger 23 ok, 7 prereg, 25 pages). `docs/data/kalshi_sports.json` generated 2026-12-17T15:35Z: 20 markets (12 games + 8 props), 14 jumps, 50 resolutions, 2,949 history points. `docs/data/market_lab.json` 2026-12-17T15:36Z: 825 trades, 218 graded, net −1422.92¢, ROI −10.06%, 0 promoted. `data/demo/summary.json` 2026-12-17T11:56Z: 2 settled, net −$0.44, gate 2/200.
+- **15:40Z** Secret handling: the Kalshi Ed25519 private key pasted in chat is in **no** file, commit, log or page and will not be used or dispatched. It remains exposed in chat history — rotation still required (F-03). All live calls in this session are keyless/public only.
