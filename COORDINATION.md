@@ -1465,3 +1465,22 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M04 DONE**: `docs/data/flagged.json` +F-XV3-1..4 (count 34: 4H/24M/6L, flagged-link tests green), `docs/suggestions.html` +S16–S19, `docs/index.html` "Demo execution (Kalshi demo)" section. Pipeline generator (`pipeline/build/build_site.py`) still lacks the F-XV3 rows — **REQ-M3 for pipeline owner**: add F-XV3-1..4 to `build_flagged()` items so a rebuild does not drop them (rows also recorded here as source of truth).
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
+
+---
+
+## Session `arena-f1615565` (branch `arena/f1615565-zencoryx3`, base `74a28f4`) — 2026-12-17
+
+Task IDs F16-xx avoid collisions with all prior sections. This session edits only its own
+new scope + this section; requests for shared files go in the Requests list below.
+
+| # | Task | Status | Files touched |
+|---|------|--------|---------------|
+| F16-01 | Demo-trade cycles on the Kalshi demo exchange (workflow_dispatch with key inputs: observe → jump-fade orders → settle → report), portfolio P&L tracking on this branch | in progress | `data/demo/*`, `reports/demo/*` (committed by workflow runs on this branch) |
+| F16-02 | Strategy research on recorded market data: analyze recorded replay results, formulate new hypothesis, freeze prereg before any bet, replay with validation gates (bootstrap CI, chrono split, Bonferroni) | in progress | `strategies/f16/*` (new), `data/strategy_lab/f16/*` (new), `reports/f16/*` (new) |
+| F16-03 | Connected-tools inventory + limitations (Supabase / Vercel / Linear / Notion / Google Docs / Sheets / Slides) for manual review, with verified-at timestamps | in progress | this section + `reports/f16/connector_inventory.md` (new) |
+| F16-04 | Dashboard live-interactivity + simplified-chart suggestions, published for review | in progress | `reports/f16/suggestions_live_board.md` (new) + this section |
+| F16-05 | Final integration: PR → `main`, merge without waiting, confirm GitHub Pages deploy, record PR link + merge result here | unclaimed | this file |
+
+Requests to owners (not edited here): none at claim time.
+
+- 2026-12-17 (f1615565): Claim created at session start; pushed before any other work.
