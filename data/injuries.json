@@ -1,8 +1,1 @@
-{
-  "mode": "SIMULATED",
-  "revision_time": null,
-  "retrieved_at": null,
-  "players": [],
-  "diff": [],
-  "note": "Injury PDF stored in data/injury_pdfs/ when live."
-}
+{"schema_version":1,"feed_status":"not_connected","reports":[],"required_fields":["league","report_revision_time","retrieved_at","official_source_url","artifact_hash","players","diff_from_previous"]}

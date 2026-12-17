@@ -66,8 +66,9 @@ function renderTable(topic) {
     .map(m => `<tr data-tk="${esc(m.ticker)}">
       <td>${esc(m.title || m.ticker)}</td><td>${esc(topicOf(m))}</td>
       <td>${esc(cents(m, "last_price"))}</td><td>${esc(cents(m, "yes_bid"))} / ${esc(cents(m, "yes_ask"))}</td>
-      <td>${esc(m.volume_fp ?? m.volume ?? "—")}</td><td>${esc(m.result || m.status || "—")}</td></tr>`).join("");
-  el.innerHTML = rows || `<tr><td colspan="6" class="mut">No markets.</td></tr>`;
+      <td>${esc(m.volume_fp ?? m.volume ?? "—")}</td><td>${esc(m.result || m.status || "—")}</td>
+      <td><a href="${esc(API + "/markets?status=open&limit=100")}" target="_blank" rel="noopener noreferrer">API candidate ↗</a></td></tr>`).join("");
+  el.innerHTML = rows || `<tr><td colspan="7" class="mut">No markets.</td></tr>`;
   el.querySelectorAll("tr[data-tk]").forEach(tr => tr.onclick = () => selectMarket(tr.dataset.tk));
 }
 
@@ -116,7 +117,7 @@ function detectJumps(ticker) {
   }
   const el = document.getElementById("jumps");
   if (el) el.innerHTML = jumps.length
-    ? jumps.map(j => `<div>⚠️ ${new Date(j.t * 1000).toLocaleTimeString()} — move ${j.delta} · <a href="https://www.google.com/search?q=${encodeURIComponent(ticker + " news")}" target="_blank" rel="noopener">search for context (not a verified cause)</a></div>`).join("")
+    ? jumps.map(j => `<div>⚠️ ${esc(new Date(j.t * 1000).toLocaleTimeString())} — move ${esc(j.delta)} · no verified related source link available</div>`).join("")
     : `<span class="mut">No ≥ $0.10 jumps in window.</span>`;
 }
 
@@ -159,10 +160,11 @@ async function loadOrderbook(ticker) {
     }
     if (selected !== ticker) return;
     const ob = j.orderbook || {};
+    const bookSource = `${API}/markets/${encodeURIComponent(ticker)}/orderbook?depth=10`;
     const row = (side, arr) => (arr || []).map(([price, qty]) =>
-      `<tr><td>${side}</td><td>${esc(price)}</td><td>${esc(qty)}</td></tr>`).join("");
-    el.innerHTML = row("YES bids", ob.yes) + row("NO bids", ob.no) || `<tr><td colspan="3" class="mut">No book.</td></tr>`;
-  } catch (e) { el.innerHTML = `<tr><td colspan="3" class="mut">Orderbook unavailable.</td></tr>`; }
+      `<tr><td>${esc(side)}</td><td>${esc(price)}</td><td>${esc(qty)}</td><td><a href="${esc(bookSource)}" target="_blank" rel="noopener noreferrer">API candidate ↗</a></td></tr>`).join("");
+    el.innerHTML = row("YES bids", ob.yes) + row("NO bids", ob.no) || `<tr><td colspan="4" class="mut">No book.</td></tr>`;
+  } catch (e) { el.innerHTML = `<tr><td colspan="4" class="mut">Orderbook unavailable.</td></tr>`; }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

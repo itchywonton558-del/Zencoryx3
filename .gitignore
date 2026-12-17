@@ -42,3 +42,14 @@ data/kalshi/*.log
 data/demo/*.log
 data/site/kalshi_error.txt
 data/injuries/pdfs/*.pdf
+
+# --- other sessions' ignores (union) ---
+# Python
+*.pyc
+*.pyo
+# Env / secrets — NEVER commit keys
+!config/kalshi_demo_credentials.env.example
+# Node (site has no build step)
+# OS / editor
+# Runtime logs (snapshots under data/ ARE committed; logs are not)
+# Injury PDFs are stored as JSON snapshots + manifest; raw PDFs optional

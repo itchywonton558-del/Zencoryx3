@@ -182,6 +182,18 @@ reviews/            earlier sessions' line-by-line review notes
 docs/legacy/        earlier sessions' published site, archived verbatim
 ```
 
+### Earlier sessions' pages at the repository root
+
+These are served from the repo root by GitHub Pages' *legacy* paths only if configured; the
+published site is `docs/`. They exist and are kept for review:
+[projection](projection.html) · [bet](bet.html) · [events](events.html) ·
+[strategies](strategies.html) · [review register](review.html) · [audit](audit.html) ·
+[dashboard](dashboard.html) · [official capture](official-data.html) ·
+[strategy register](strategy-register.html) · [portfolio](portfolio.html).
+
+Values on `official-data.html` come from a parallel session's capture and were **not**
+independently re-fetched; treat them as a lead, not as verified input.
+
 ### Practical notes for whoever picks this up
 
 - `python/` and `src/` are **not** wired to `pipeline/`; they are two different implementations of

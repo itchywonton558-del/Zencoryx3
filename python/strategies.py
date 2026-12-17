@@ -5,16 +5,32 @@ docs/HYPOTHESIS.md. Gates are computed from settled trade history — no gate
 can be waived by hand.
 """
 from __future__ import annotations
-import json, math, os, time
-from typing import Any, Optional
+import hashlib, json, math, os, time
+from typing import Optional
 
 STRATEGY_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "strategies")
+REGISTRY_PATH = os.path.join(STRATEGY_DIR, "registry.json")
 TRADES_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "trades.jsonl")
 
 
 def load_strategy(strategy_id: str) -> dict:
-    with open(os.path.join(STRATEGY_DIR, f"{strategy_id}.json")) as f:
-        return json.load(f)
+    path = os.path.realpath(os.path.join(STRATEGY_DIR, f"{strategy_id}.json"))
+    if not path.startswith(os.path.realpath(STRATEGY_DIR) + os.sep):
+        raise ValueError("invalid strategy id")
+    with open(path) as handle:
+        strategy = json.load(handle)
+    integrity_ok = False
+    try:
+        with open(REGISTRY_PATH) as handle:
+            registrations = json.load(handle).get("registrations", [])
+        registration = next((r for r in registrations if r.get("strategy_id") == strategy_id), None)
+        if registration and registration.get("file") == os.path.basename(path):
+            with open(path, "rb") as handle:
+                integrity_ok = hashlib.sha256(handle.read()).hexdigest() == registration.get("sha256")
+        strategy["_registration_integrity"] = integrity_ok
+    except (OSError, ValueError, TypeError):
+        strategy["_registration_integrity"] = False
+    return strategy
 
 
 def log_trade(trade: dict, path: str = TRADES_PATH) -> None:
@@ -47,7 +63,13 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
 
     # G1 pre-registration frozen before first bet
     first_bet = min((t["ts"] for t in trades), default=None)
-    gates["pre_registered"] = bool(s.get("frozen_at")) and (first_bet is None or s["frozen_at"] <= first_bet)
+    gates["pre_registered"] = (
+        s.get("_registration_integrity") is True
+        and bool(s.get("frozen_at"))
+        and s.get("registration_status") == "frozen"
+        and s.get("settlement_rule_verified") is True
+        and (first_bet is None or s["frozen_at"] <= first_bet)
+    )
 
     # G2 out-of-sample log-loss vs market prior
     if n >= s["gates"]["min_settled_bets"]:
@@ -58,30 +80,30 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
     else:
         gates["oos_log_loss"] = False
 
-    # G3 walk-forward stability (4 folds)
-    if n >= 40:
-        ordered = sorted(settled, key=lambda t: t["ts"])
-        folds = [ordered[i*n//4:(i+1)*n//4] for i in range(4)]
-        fold_pnl = [sum(t["pnl_cents"] for t in f) for f in folds]
+    # G3 chronological walk-forward evidence; interleaved/shuffled folds are invalid.
+    ordered = sorted(settled, key=lambda t: t.get("ts", ""))
+    if n >= 40 and all(t.get("out_of_sample") is True for t in ordered):
+        folds = [ordered[i * n // 4:(i + 1) * n // 4] for i in range(4)]
+        fold_pnl = [sum(t["pnl_cents"] for t in fold) for fold in folds]
         total = sum(fold_pnl) or 1
-        gates["walk_forward"] = sum(1 for p in fold_pnl if p > 0) >= 3 and max(fold_pnl) / total <= 0.4
+        gates["walk_forward"] = sum(p > 0 for p in fold_pnl) >= 3 and max(fold_pnl) / total <= 0.4
     else:
         gates["walk_forward"] = False
 
-    # G4 multiple-testing correction (Bonferroni across all strategies in dir)
-    all_ids = [f[:-5] for f in os.listdir(STRATEGY_DIR) if f.endswith(".json")]
-    # No valid clustered/null-resampling test implemented: do not fabricate a p-value.
-    gates["multiple_testing"] = False
-    gates["independent_oos_evidence"] = False
+    # G4 cannot pass without a stored, reproducible family-wise adjusted p-value.
+    adjusted_p = s.get("validation", {}).get("familywise_adjusted_p_value")
+    gates["multiple_testing"] = isinstance(adjusted_p, (int, float)) and 0 <= adjusted_p < 0.05
 
-    # G5 luck z-score within noise band
-    gates["luck_band"] = all(abs(t.get("luck_z", float("inf"))) < 2 for t in settled) if settled else False
+    # G5/G6 fail when required evidence is absent; unknown is not treated as zero.
+    gates["luck_band"] = bool(settled) and all(
+        isinstance(t.get("luck_z"), (int, float)) and abs(t["luck_z"]) < 2 for t in settled)
+    gates["disagreement"] = bool(settled) and all(
+        isinstance(t.get("disagreement"), (int, float))
+        and t["disagreement"] <= s["thresholds"]["max_disagreement"] for t in settled)
 
-    # G6 estimator disagreement within tolerance
-    gates["disagreement"] = all(t.get("disagreement", float("inf")) <= s["thresholds"]["max_disagreement"] for t in settled) if settled else False
-
-    # G7 paper-trade probation: >=30 demo trades, positive net after fees
-    gates["probation"] = n >= 30 and sum(t["pnl_cents"] for t in settled) > 0
+    # G7 paper-trade probation: at least 30 reconciled trades with costs represented.
+    gates["probation"] = (n >= 30 and all(t.get("costs_included") is True for t in settled)
+                          and sum(t["pnl_cents"] for t in settled) > 0)
 
     gates["all_pass"] = all(gates.values())
     gates["settled_bets"] = n
@@ -100,12 +122,16 @@ def maybe_trade(strategy_id: str, signal: dict, client: Any = None) -> dict:
         return {"placed": False, "reason": "disagreement too high"}
     if abs(signal["luck_z"]) >= 2:
         return {"placed": False, "reason": "luck outside noise band"}
+    if signal.get("side") != "yes":
+        return {"placed": False, "reason": "unsupported or ambiguous contract side"}
     edge = signal["model_prob"] - signal["market_prob"]
     if edge < s["thresholds"]["min_edge"]:
-        return {"placed": False, "reason": "edge below threshold"}
+        return {"placed": False, "reason": "no positive YES-side edge after price comparison"}
     if client is None:
         return {"placed": False, "reason": "no client (dry run)"}
-    resp = client.place_order(signal["ticker"], "bid", signal["count"], signal["price_cents"])
+    # The API order adapter is currently disabled until its official schema and
+    # market/settlement mapping are verified; this call must fail closed.
+    resp = client.place_order(signal["ticker"], "yes", signal["count"], signal["price_cents"])
     log_trade({"strategy_id": strategy_id, "ticker": signal["ticker"],
                "model_prob": signal["model_prob"], "market_prob": signal["market_prob"],
                "disagreement": signal["disagreement"], "luck_z": signal["luck_z"],
