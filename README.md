@@ -16,7 +16,7 @@ Open `index.html` directly, or serve the repository root with any static HTTP se
 
 ## Deploy to GitHub Pages
 
-`.github/workflows/pages.yml` publishes the static site from the repository root when changes are pushed to `main` or the workflow is manually dispatched. GitHub Pages must be enabled for the repository with **GitHub Actions** as its source. The workflow does not provision or configure third-party services.
+GitHub Pages is already enabled for this repository with the legacy **main branch / root** source (`https://itchywonton558-del.github.io/Zencoryx3/`). The static site files in the repository root are therefore the Pages artifact; publishing occurs when the PR is merged and Pages rebuilds from `main`. The current connection did not have permission to change the repository Pages build source, so no Actions deployment workflow is added. Confirm the Pages status after merge.
 
 ## Safety and current limitations
 
@@ -28,7 +28,7 @@ Open `index.html` directly, or serve the repository root with any static HTTP se
 - There are no game logs, odds histories, injury PDFs, team stats, schedules, market snapshots, strategy registrations, market correlation estimates, official finals, fills, or portfolio history. Accordingly all performance, confidence, liquidity, price, and result values remain blank.
 - No demo credentials were used, therefore end-to-end API paper trading, reconciliation, and settlement cannot be claimed. Do not use real money or treat this scaffold as a recommendation.
 - Automated schedule/stat/injury refresh, PDF archiving and diff, independent model estimators, minutes redistribution, measured home-court prior, team luck z-scores, correlation-aware parlay pricing, pre-tip hash publication, and official result settlement remain future backend/data work.
-- The GitHub Pages workflow still requires repository Pages settings and a successful Actions run. Deployment success has not been established by the source code alone.
+- GitHub API inspection showed Pages enabled in legacy mode from `main` / root, with `status: built`. A request to change the Pages build mode to Actions was denied (HTTP 403); the existing repository-level deployment is retained. Confirm the rebuilt status and published content after merge.
 
 ## Research/validation principles
 
