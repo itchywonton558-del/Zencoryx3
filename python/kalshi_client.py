@@ -48,7 +48,9 @@ class KalshiClient:
     def __init__(self, base: str = DEMO_BASE, key_id: Optional[str] = None,
                  private_key: Any = None, session: Any = None):
         self.base = base.rstrip("/")
-        self.key_id = key_id or os.environ.get("KALSHI_KEY_ID", "")
+        if self.base not in {DEMO_BASE, EXTERNAL_BASE}:
+            raise KalshiError("Refusing to trade or authenticate: not a supported demo endpoint.")
+        self.key_id = os.environ.get("KALSHI_KEY_ID", "") if key_id is None else key_id
         self._pk = private_key or (_load_private_key() if self.key_id else None)
         self._session = session or (requests.Session() if requests else None)
         if self._session is None and session is None:
@@ -70,8 +72,8 @@ class KalshiClient:
                 body: Optional[dict] = None) -> dict:
         url = self.base + path
         r = self._session.request(method, url, headers=self._headers(method, path),
-                                  params=params, json=body, timeout=30)
-        if r.status_code >= 400:
+                                  params=params, json=body, timeout=30, allow_redirects=False)
+        if not 200 <= r.status_code < 300:
             raise KalshiError(f"{method} {path} -> {r.status_code}: {r.text[:500]}")
         return r.json()
 
@@ -107,7 +109,7 @@ class KalshiClient:
     def place_order(self, ticker: str, side: str, count: int, yes_price: int,
                     no_price: Optional[int] = None, **extra) -> dict:
         """side: 'bid'|'ask'; prices in cents. Demo only — never call live base."""
-        if "demo" not in self.base and "external" not in self.base:
+        if self.base not in {DEMO_BASE, EXTERNAL_BASE}:
             raise KalshiError("Refusing to trade: base URL is not a demo endpoint.")
         body = {"ticker": ticker, "side": side, "count": count, "yes_price": yes_price}
         if no_price is not None:

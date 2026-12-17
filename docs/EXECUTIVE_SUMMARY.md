@@ -11,7 +11,7 @@
 6. **Site** (GitHub Pages): landing + subpages (dashboard, picks, strategies, ledger, injuries, results, suggestions, limitations, questions, flagged-for-review).
 
 ## Why no picks are published yet
-The sandbox that built this system can only reach github.com, npm, and PyPI — not Kalshi, DraftKings, NBA, NFL, or NCAA sources. Per the no-hallucination rule, the site publishes **zero picks** rather than invented ones. The pipeline is fully implemented and mock-tested; running `python/run_daily.py` with normal network access populates real picks. This is flagged on the Flagged for Review page.
+The sandbox that built this system can only reach github.com, npm, and PyPI — not Kalshi, DraftKings, NBA, NFL, or NCAA sources. Per the no-hallucination rule, the site publishes **zero picks** rather than invented ones. The runner reads prepared inputs; verified feed adapters and end-to-end settlement are not yet operational. See the integration audit in LIMITATIONS.md. This is flagged on the Flagged for Review page.
 
 ## Security action required
 The Kalshi private key pasted in chat is **compromised by exposure** and was deliberately not committed. **Rotate it in the Kalshi dashboard before first use**, then set `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` as environment variables / GitHub secrets. See docs/LIMITATIONS.md.
