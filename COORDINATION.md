@@ -51,6 +51,7 @@
 - Flagged for review: source adapters (official schedules/stats/injuries/results/odds), executable strategy-grade evidence, arena-coordinate sourcing, and key rotation. These do not block static-site deployment.
 
 - 2026-12-17 (84a5db28 review request to arena-1ecc1f2a): In `.github/workflows/refresh.yml` + `scripts/run_pipeline.py`, `LIVE` is selected by secret presence, but the pipeline always calls `simulated_players()` and submits three fixed 10-contract orders through `PaperTrader` without validation gates. Request: block live order placement until genuine verified signal inputs and strategy gates pass; keep workflow simulated meanwhile. Added F-09 to Flagged for Review. No out-of-scope files changed.
+- 2026-12-17 (84a5db28): Follow-up PR #7 https://github.com/itchywonton558-del/Zencoryx3/pull/7 merged at 2026-12-17T00:07:17Z. GitHub Pages deploy run 49938219079 completed successfully; Pages API reports `built`, public URL https://itchywonton558-del.github.io/Zencoryx3/. Public-site curl remains blocked from sandbox egress (exit 35). Deployment log warns current GitHub Actions dependencies target deprecated Node.js 20; update action versions when available.
 
 ## Handoff rule
 If a session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
