@@ -11,6 +11,12 @@ name: Live demo trading (v2, fail-closed)
 #   * LIVE_DEMO orders on synthetic fixture signals require the explicit
 #     `--allow-synthetic-signals` flag, and every row is stamped
 #     `signal_source=SIMULATED_FIXTURE`.
+#   * LIVE_DEMO refuses to run without a real-market intent file
+#     (`data/demo_intents.jsonl`): synthetic ``SIG-...`` tickers do not exist on
+#     the exchange, so a pass without intents would place nothing while looking
+#     like a clean run. When the file is absent the job records `blocked`.
+#   * `--fast-forward` / `--settle` are not used on the real exchange: it has no
+#     time control, so settling early would assert an outcome that is not known.
 #   * The client refuses any non-demo host (src/kalshi/client.py::_check_demo).
 #   * Key material is never printed, committed, or written to an artifact.
 #
@@ -67,25 +73,43 @@ jobs:
             echo "blocked=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Live demo trading pass (v2 orders, labelled synthetic signals)
+      - name: Real-market intent gate (no intents, no orders)
         if: steps.creds.outputs.blocked != 'true'
+        id: intents
+        run: |
+          n=$( [ -f data/demo_intents.jsonl ] && grep -c . data/demo_intents.jsonl || echo 0 )
+          printf '{\"intent_rows\": %s, \"intents_path\": \"data/demo_intents.jsonl\"}\n' \
+            "$n" > reports/live_demo/intents.json
+          if [ "$n" -lt 1 ]; then
+            printf '{\"status\": \"blocked\", \"reason\": \"no real-market intents in data/demo_intents.jsonl; synthetic SIG- tickers do not exist on the exchange\", \"checked_at\": \"%s\"}\n' \
+              "$(date -u +%FT%TZ)" > reports/live_demo/blocked.json
+            echo "::warning::demo-live blocked: no real-market intent file (nothing would be placed)"
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Live demo trading pass (v2 orders, real tickers, labelled signals)
+        if: steps.creds.outputs.blocked != 'true' && steps.intents.outputs.blocked != 'true'
         id: trade
         env:
           LEDGER_PATH: ledger/live_demo.jsonl
           TRADES_PATH: reports/live_demo/trades.jsonl
           PERF_MD: reports/live_demo/performance.md
+          PERF_JSON: reports/live_demo/performance.json
+          INTENTS_PATH: data/demo_intents.jsonl
         run: |
           set +e
           python -m src.paper.trader \
             --base-url "$KALSHI_BASE_URL" \
             --data-mode LIVE_DEMO \
             --allow-synthetic-signals \
-            --settle \
+            --intents data/demo_intents.jsonl \
             --universe-limit 200 \
             > reports/live_demo/trader_output.json 2> reports/live_demo/trader_stderr.txt
           code=$?
           set -e
-          printf '{"status": "%s", "exit_code": %s, "finished_at": "%s", "base_url": "%s"}\n' \
+          printf '{"status": "%s", "exit_code": %s, "finished_at": "%s", "base_url": "%s", "intents": "data/demo_intents.jsonl"}\n' \
             "$([ $code -eq 0 ] && echo ok || echo error)" "$code" \
             "$(date -u +%FT%TZ)" "$KALSHI_BASE_URL" > reports/live_demo/run.json
           exit $code
