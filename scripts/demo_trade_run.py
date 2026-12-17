@@ -134,9 +134,16 @@ def normalize_pem(raw: str) -> str:
     return raw
 
 
-def client_for(base: str, require_key: bool) -> Tuple[Optional[KalshiClient], str]:
+def client_for(base: str, require_key: bool,
+               allow_mutations: bool = False) -> Tuple[Optional[KalshiClient], str]:
     """Build the client. Returns (client, note). client is None if key required
-    but unavailable — callers must then refuse to trade."""
+    but unavailable — callers must then refuse to trade.
+
+    ``allow_mutations`` sets the transport-level constructor opt-in; the client
+    ALSO requires ``KALSHI_ENABLE_DEMO_ORDERS=1`` in the environment (two-key
+    safety switch added by the transport-hardening session). We only pass True
+    for the explicit trading pass; read paths stay guarded.
+    """
     kid = os.environ.get("KALSHI_KEY_ID") or os.environ.get("KALSHI_ACCESS_KEY_ID") or ""
     pem = os.environ.get("KALSHI_PRIVATE_KEY") or os.environ.get("KALSHI_PRIVATE_KEY_PATH") or ""
     if kid and pem:
@@ -147,7 +154,7 @@ def client_for(base: str, require_key: bool) -> Tuple[Optional[KalshiClient], st
         return None, "no credentials in environment (KALSHI_KEY_ID / KALSHI_PRIVATE_KEY)"
     env = "demo-alt" if base == "demo-alt" else "demo"
     try:
-        client = KalshiClient(env=env)
+        client = KalshiClient(env=env, allow_demo_mutations=allow_mutations)
         if have_key:
             client.signer  # noqa: B018 - materialize early, fail fast on bad key
         return client, "ok"
@@ -155,7 +162,8 @@ def client_for(base: str, require_key: bool) -> Tuple[Optional[KalshiClient], st
         if require_key:
             return None, f"client init failed: {type(exc).__name__}: {exc}"
         # public data still works without a signer
-        return KalshiClient(env=env), f"public-only ({type(exc).__name__})"
+        return KalshiClient(env=env, allow_demo_mutations=False), \
+            f"public-only ({type(exc).__name__})"
 
 
 def get_with_retry(client: KalshiClient, method: str, path: str,
@@ -255,13 +263,19 @@ def snapshot(client: KalshiClient) -> Tuple[Dict[str, dict], bool]:
 
 
 def persist_snapshot(rows: Dict[str, dict], prev_state: Dict[str, dict]) -> List[dict]:
-    """Append changed rows to ticks.jsonl (7-day retention) and rewrite state."""
+    """Append last-price changes to ticks.jsonl (7-day retention) and rewrite state.
+
+    Only rows whose LAST traded price changed are kept in the tick history —
+    that is the series the jump rule is defined on. Bid/ask/size churn stays in
+    state.json only, so the history file stays small enough for git.
+    """
     changed = []
     for row in rows.values():
         prev = prev_state.get(row["ticker"])
-        if not prev or any(prev.get(k) != row.get(k) for k in
-                           ("yes_bid", "yes_ask", "no_bid", "no_ask", "last",
-                            "yes_ask_size", "no_ask_size", "status", "result")):
+        if prev is None:
+            if row.get("last") is not None:
+                changed.append(row)
+        elif prev.get("last") != row.get("last"):
             changed.append(row)
     kept = [t for t in load_jsonl(TICKS_PATH)
             if parse_iso(t["ts"]) >= dt.datetime.now(dt.timezone.utc)
@@ -780,7 +794,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     os.makedirs(DEMO_DIR, exist_ok=True)
     strategy = load_strategy()
     need_key = args.mode in ("cycle",) and not args.dry_run
-    client, note = client_for(args.base, require_key=need_key)
+    client, note = client_for(args.base, require_key=need_key,
+                              allow_mutations=need_key)
 
     if args.mode == "probe":
         probe = do_probe(client, note)

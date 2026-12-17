@@ -89,6 +89,10 @@ jobs:
               echo "No key available — falling back to keyless settle pass."
               MODE="settle"
             else
+              # Operator switch for the transport-level demo-mutation guard:
+              # set ONLY here, only when an explicit trading dispatch provided
+              # a key. Read paths never export it.
+              export KALSHI_ENABLE_DEMO_ORDERS=1
               EXTRA="$EXTRA --poll-minutes ${{ inputs.poll_minutes || '14' }} --interval-s ${{ inputs.interval_s || '180' }}"
             fi
           fi

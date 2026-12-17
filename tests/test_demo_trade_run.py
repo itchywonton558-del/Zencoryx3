@@ -227,6 +227,16 @@ def test_probe_runs_keyless():
     assert os.path.exists(dtr.PROBE_PATH)
 
 
+def test_client_for_mutation_flag_passthrough():
+    # read path: constructor opt-in stays off
+    c, _ = dtr.client_for("demo-alt", require_key=False)
+    assert c.allow_demo_mutations is False
+    # trading path: constructor opt-in on (the env KALSHI_ENABLE_DEMO_ORDERS=1
+    # second key is supplied by the workflow only for explicit trade dispatches)
+    c2, _ = dtr.client_for("demo-alt", require_key=False, allow_mutations=True)
+    assert c2.allow_demo_mutations is True
+
+
 # ------------------------------------------------------------------- pem
 
 def test_normalize_pem_accepts_single_line_pem():
