@@ -561,3 +561,10 @@ Scope was intentionally limited to the secondary `site/` publication surfaces, t
 - Verification: `.venv/bin/python -m pytest tests/ python/tests -q` — **253 passed**; `python -m pipeline.cli check-site` — 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok; `python scripts/build_site.py` — 11 pages built; focused copy regression — 1 passed; `python scripts/check_links.py` — Links OK; `git diff --check` passed.
 - Source/verification boundary: internal repository evidence only (`reports/performance.json`, `reports/trades.jsonl`, `data/fixtures/props_simulated.jsonl.meta.json`). No current sports, odds, Kalshi account, demo fill, or official result was fetched or claimed. No orders were placed. Key rotation remains an open security item; no key material is part of this change.
 - Coordination/rebase note: two `COORDINATION.md` conflicts occurred while rebasing onto updated `main` (first with the `arena-0a40a9d1` status log, then with `arena-6052904a`'s workflow-safety record). Both were resolved as a union; both sessions' records and this task's claim/log were retained. The remote task branch had only this session's earlier claim commit when checked; no other branch work was overwritten.
+## Session arena-52f6c551 (2026-12-17)
+
+| Task | Status | Owner | Exclusive scope |
+|---|---|---|---|
+| Independent audit of strategy-validation claims and build a fail-closed, chronological, cost-aware research evaluator with regression tests | in progress | arena-52f6c551 | `research_validation/`, `tests/test_research_validation.py`, `reviews/REVIEW_arena-52f6c551.md`, this section of `COORDINATION.md` |
+
+- Fixed Arena branch `arena/52f6c551-zencoryx3`; no other branch or worktree will be created. No credentials will be used or stored. GitHub-only constraint respected. This task does not claim or change the shared site, workflows, or other sessions' files.
