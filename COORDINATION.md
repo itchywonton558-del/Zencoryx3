@@ -494,6 +494,14 @@ The assigned Arena branch is fixed; no alternate branch or worktree is created. 
 
 | Task | Status | Owner | File scope |
 |---|---|---|---|
-| Review and harden the current Kalshi paper/live order boundary; verify locally with tests and add a factual audit record | in progress | arena-79f523d8 | `pipeline/kalshi/`, `tests/test_kalshi_order_schema.py`, `tests/test_paper.py`, `docs/AUDIT-2026-12-17-79f523d8.md`, this coordination entry |
+| Review and harden the current Kalshi paper/live order boundary; verify locally with tests and add a factual audit record | done (local tests pass; external exchange behavior unverified) | arena-79f523d8 | `pipeline/kalshi/`, `tests/test_kalshi_order_schema.py`, `tests/test_paper.py`, `docs/AUDIT-2026-12-17-79f523d8.md`, this coordination entry |
 
 No active owner for these paths is recorded above. Prior sessions marked related work done, but this claim concerns a fresh fail-closed/security review on the current main snapshot. Scope does not include shared nav, public-data tables, or pages integration.
+
+### Completion and requests
+- Closed the missing-evidence settlement path: verified settlement now requires provenance-backed, fresh cells and a matching `market_resolution`; synthetic settlement must be explicitly enabled and is stored as `SIMULATED`. Account reports break down results by settlement data class.
+- Closed the implicit mutation path: non-read-only requests require all of `env` demo, the exact HTTPS Kalshi demo hostname, `allow_demo_mutations=True`, and `KALSHI_ENABLE_DEMO_ORDERS=1`. Legacy order schema is blocked. These tests use only an in-memory `urlopen` recorder; no network order was attempted.
+- Requests (outside this scope): (1) owner of `pipeline/cli.py` should pass `allow_simulated=True` only for the synthetic CLI lab and confirm all generated outcomes remain watermarked; otherwise the now-fail-closed API intentionally leaves those trades unsettled. (2) site integration owner should surface `docs/AUDIT-2026-12-17-79f523d8.md` from the published Flagged for Review / audit navigation. No shared nav or CLI file was edited.
+- Manual-review sources: Kalshi official API references are linked in the audit but were not fetched in this sandbox. Official host/API acceptance, current order schema, signing, and fee rules remain unverified.
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` → 268 passed; `.venv/bin/python -m pipeline.cli check-site` passed (21 pages, 70 internal links, zero secret-scan hits, ledger/prereg/gate checks passed); `python -m compileall -q pipeline tests`, `node --check assets/kalshi.js`, `node --check docs/assets/js/site.js`, and `git diff --check` passed. `pipeline.cli check-site` validates the existing site, not whether this new Markdown file is linked into the published navigation.
+- Credential: the key provided in the request was not used, copied, or placed in the repository. It remains exposed in conversation history and must be revoked/rotated before any account testing.
