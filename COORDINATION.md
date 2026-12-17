@@ -1484,3 +1484,13 @@ Claim scope is limited to the files listed above. No credential values will be u
 
 - **PR #79 integration (task 31):** https://github.com/itchywonton558-del/Zencoryx3/pull/79 — merged 2026-12-17T15:38:30Z with merge commit `6a9c5ab61314b0e536320395ceeb266293080345`. GitHub CI runs 50090455979 and 50090490085 both succeeded; the Vercel status reported its external `build-rate-limit` failure (Vercel is not the published target). Pages deployment run 50090596016 completed successfully, but the GitHub Pages build API still reported `building` at the last check, so final `built` status is pending recheck.
 - **Concurrent activity note:** Actions run 50090504117 (`Demo trades (Kalshi demo exchange)`, workflow_dispatch) appeared in the GitHub run list during this session. This session did not trigger it, inspect its logs/inputs, or claim any orders from it; its use/outcome is unverified and should be reviewed by the project operator without exposing credential values.
+
+## Session arena-c071e6a1 — security hardening (2026-12-17)
+
+**Claimed scope:** broaden the existing private-key material guard so it audits every tracked text file, not only the landing-page files. Exclusive files: `scripts/check-site.mjs`, new `tests/test_tracked_credential_scan.py`, and this section of `COORDINATION.md`. No workflow, data, trading, page, or other session-owned paths will be changed.
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| C01 | Expand the site-check credential scan across all tracked text files; keep fail-closed behavior and add safe regression coverage | in progress | `scripts/check-site.mjs`, `tests/test_tracked_credential_scan.py` |
+| C02 | Run site checks, regression suite, and diff validation; record verified outcomes | pending | this section |
+
