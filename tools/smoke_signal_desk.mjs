@@ -24,30 +24,37 @@ try {
 
 const script = await readFile(path.join(root, "assets/site.js"), "utf8");
 
-async function localFetch(input) {
-  const url = new URL(typeof input === "string" ? input : input.url, "https://signal-desk.test/");
-  const target = path.resolve(root, `.${decodeURIComponent(url.pathname)}`);
-  if (!target.startsWith(root + path.sep)) {
-    return { ok: false, status: 403, async json() { throw new Error("unsafe local path"); } };
-  }
-  try {
-    const text = await readFile(target, "utf8");
-    return { ok: true, status: 200, async json() { return JSON.parse(text); }, async text() { return text; } };
-  } catch {
-    return { ok: false, status: 404, async json() { throw new Error(`404 ${url.pathname}`); } };
-  }
+function createLocalFetch(deniedRequests) {
+  return async function localFetch(input) {
+    const url = new URL(typeof input === "string" ? input : input.url, "https://signal-desk.test/");
+    if (url.origin !== "https://signal-desk.test") {
+      deniedRequests.push(url.href);
+      return { ok: false, status: 451, async json() { throw new Error("external request blocked by smoke harness"); } };
+    }
+    const target = path.resolve(root, `.${decodeURIComponent(url.pathname)}`);
+    if (!target.startsWith(root + path.sep)) {
+      return { ok: false, status: 403, async json() { throw new Error("unsafe local path"); } };
+    }
+    try {
+      const text = await readFile(target, "utf8");
+      return { ok: true, status: 200, async json() { return JSON.parse(text); }, async text() { return text; } };
+    } catch {
+      return { ok: false, status: 404, async json() { throw new Error(`404 ${url.pathname}`); } };
+    }
+  };
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let failures = 0;
 for (const page of pages) {
   const errors = [];
+  const deniedRequests = [];
   const dom = new JSDOM(await readFile(path.join(root, page), "utf8"), {
     url: `https://signal-desk.test/${page}`,
     runScripts: "outside-only",
     pretendToBeVisual: true,
     beforeParse(window) {
-      window.fetch = localFetch;
+      window.fetch = createLocalFetch(deniedRequests);
       window.console.error = (...args) => errors.push(`console.error: ${args.join(" ")}`);
       window.addEventListener("error", (event) => errors.push(`error: ${event.message || event.error}`));
       window.addEventListener("unhandledrejection", (event) => errors.push(`rejection: ${event.reason?.message || event.reason}`));
@@ -65,6 +72,7 @@ for (const page of pages) {
   await wait(50);
 
   if (!dom.window.document.querySelector("#app h1")) errors.push("page heading did not render");
+  if (deniedRequests.length) errors.push(`external fetch attempts were blocked: ${deniedRequests.join(", ")}`);
   if (!dom.window.document.querySelector("#site-header .main-nav")) errors.push("main navigation did not render");
   if (!dom.window.document.querySelector("#site-footer .footer")) errors.push("footer did not render");
 
