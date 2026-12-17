@@ -1,34 +1,31 @@
-name: Relay capture + gated execute (Supabase, no repo credentials)
+name: Relay capture (Kalshi public + DK renders)
 
-# Invokes the deployed Supabase edge relay (zencoryx3-demo) from a GitHub
-# runner, which is the only network path this project has to the Kalshi demo
-# exchange and the DraftKings reader channel.
+# Read-only evidence capture, runnable without any credential:
+#   * Kalshi demo public events (direct from the runner — the runner can reach
+#     external-api.demo.kalshi.co; the sandbox cannot).
+#   * DraftKings league/week pages through r.jina.ai (same reader channel the
+#     XVENUE engine uses).
+# Raw captures land under data/demo_exec/ with per-row provenance; map rows are
+# only ever added from a capture where BOTH sides were observed.
 #
-# Security boundaries (session arena-06b99bf5, consistent with PR #79):
-#   * This workflow contains NO Kalshi credential material. The signed client
-#     lives inside the edge function; its key comes from Supabase secrets
-#     (XV3_*), set outside git.
-#   * `capture` and `execute-dry` are read-only. `execute-live` runs the
-#     frozen, capped XVENUE_ML_v1 engine (pre-registration
-#     strategies/demo_lab/xvenue_ml_v1.json, sha256 5c65dcd5...); the engine
-#     itself refuses without a qualifying signal and enforces $10 / 10
-#     contract / 30 open-contract caps server-side.
-#   * Every response is persisted under data/demo_exec/ for the audit trail.
-#
-# NOTE (flagged): the relay's `execute` action is unauthenticated by design of
-# its original author; the caps above are the only guard. Logged for review.
+# Schedule starvation note (COORDINATION.md, arena-f55dd550): repo cron runs
+# can be delayed for hours under push volume, so this workflow also re-arms on
+# completed `ci` runs, with a 45-minute minimum interval between captures so
+# the frequent ci runs cannot turn into a jina-flood.
 on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
-        description: "capture = observe Kalshi events + DK renders; execute-dry; execute-live"
+        description: "capture = observe Kalshi events + DK renders"
         type: choice
-        options: [capture, execute-dry, execute-live]
+        options: [capture]
         default: capture
-      max:
-        description: "max DK fetches for execute modes (1..3)"
-        required: false
-        default: "3"
 
 permissions:
   contents: write
@@ -38,64 +35,63 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run:
+  capture:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Invoke relay
-        id: invoke
-        env:
-          MODE: ${{ inputs.mode || 'capture' }}
-          MAX: ${{ inputs.max || '3' }}
-          RELAY: https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo
+      - name: Interval guard (skip if a capture is younger than 45 minutes)
+        id: guard
+        run: |
+          set -uo pipefail
+          newest="$(ls -t data/demo_exec/capture_kxnbagame_*.json 2>/dev/null | head -1 || true)"
+          if [ -n "$newest" ]; then
+            age=$(( $(date -u +%s) - $(stat -c %Y "$newest") ))
+            echo "newest=$newest age=${age}s"
+            if [ "$age" -lt 2700 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Capture Kalshi events (public API, no credentials)
+        id: capture
+        if: steps.guard.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          mkdir -p data/demo_exec
           stamp="$(date -u +%Y-%m-%dT%H%MZ)"
-          case "$MODE" in
-            capture)
-              curl -sS -m 60 "$RELAY?action=events&series=KXNBAGAME&status=open&nested=1&limit=50" \
-                -o "data/demo_exec/capture_kxnbagame_${stamp}.json"
-              curl -sS -m 60 "$RELAY?action=events&series=KXNFLGAME&status=open&nested=1&limit=50" \
-                -o "data/demo_exec/capture_kxnflgame_${stamp}.json"
-              curl -sS -m 60 "$RELAY?action=events&series=KXNCAAFGAME&status=open&nested=1&limit=50" \
-                -o "data/demo_exec/capture_kxncaafgame_${stamp}.json"
-              # DraftKings NBA league page through the reader channel the relay
-              # itself uses (r.jina.ai). Raw render is evidence, not a value.
-              curl -sS -m 90 "https://r.jina.ai/https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines" \
-                -o "data/demo_exec/capture_dk_nba_${stamp}.md" || echo "dk render failed" > "data/demo_exec/capture_dk_nba_${stamp}.md"
-              curl -sS -m 90 "https://r.jina.ai/https://sportsbook.draftkings.com/page/nfl-odds-week-15" \
-                -o "data/demo_exec/capture_dk_nfl_${stamp}.md" || echo "dk render failed" > "data/demo_exec/capture_dk_nfl_${stamp}.md"
-              echo "wrote=data/demo_exec/capture_*_${stamp}.*" >> "$GITHUB_OUTPUT"
-              ;;
-            execute-dry|execute-live)
-              q="action=execute&max=$MAX"
-              if [ "$MODE" = "execute-dry" ]; then q="$q&dry_run=1"; fi
-              code=$(curl -sS -m 240 -w '%{http_code}' -o "data/demo_exec/execute_${MODE}_${stamp}.json" "$RELAY?$q" || echo 000)
-              echo "http=$code"
-              echo "wrote=data/demo_exec/execute_${MODE}_${stamp}.json" >> "$GITHUB_OUTPUT"
-              ;;
-          esac
+          mkdir -p data/demo_exec
+          base="https://external-api.demo.kalshi.co/trade-api/v2"
+          for s in KXNBAGAME KXNFLGAME KXNCAAFGAME; do
+            curl -sS -m 60 "$base/events?series_ticker=$s&status=open&with_nested_markets=true&limit=100" \
+              -o "data/demo_exec/capture_${s,,}_${stamp}.json"
+          done
+          echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
+
+      - name: Capture DraftKings renders (reader channel)
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          STAMP: ${{ steps.capture.outputs.stamp }}
+        run: |
+          set -uo pipefail
+          curl -sS -m 90 "https://r.jina.ai/https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&cb=$STAMP" \
+            -o "data/demo_exec/capture_dk_nba_${STAMP}.md" || echo "dk nba render failed" > "data/demo_exec/capture_dk_nba_${STAMP}.md"
+          curl -sS -m 90 "https://r.jina.ai/https://sportsbook.draftkings.com/page/nfl-odds-week-15&cb=$STAMP" \
+            -o "data/demo_exec/capture_dk_nfl_${STAMP}.md" || echo "dk nfl render failed" > "data/demo_exec/capture_dk_nfl_${STAMP}.md"
           ls -la data/demo_exec/ | tail -8
 
       - name: Commit outputs
+        if: steps.guard.outputs.skip != 'true'
         run: |
           set -uo pipefail
           git config user.name "zencoryx-demo-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/demo_exec/ || true
-          if git diff --cached --quiet; then
-            echo "no-changes"
-            exit 0
-          fi
-          git commit -m "relay: ${{ inputs.mode || 'capture' }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          if git diff --cached --quiet; then echo "no-changes"; exit 0; fi
+          git commit -m "relay: capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           for i in 1 2 3; do
             if git pull --rebase origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 && git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              echo "pushed try=$i"
-              break
+              echo "pushed try=$i"; break
             fi
             sleep 5
           done
