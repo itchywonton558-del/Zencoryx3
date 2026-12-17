@@ -167,8 +167,35 @@ def test_paper_math():
     print("PASS paper math")
 
 
+def test_kalshi_paging_backoff():
+    import kalshi_paper as kp
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self._b = code, body or {}
+        def json(self): return self._b
+        def raise_for_status(self):
+            if self.status_code >= 400: raise RuntimeError(self.status_code)
+    class S:
+        def __init__(self, seq): self.seq, self.calls = list(seq), 0
+        def get(self, url, params=None, timeout=None):
+            self.calls += 1
+            return self.seq.pop(0)
+    sleeps = []
+    # 429 once, then page 1 with cursor, then page 2 final
+    s = S([R(429), R(200, {"markets": [{"ticker": "A"}], "cursor": "c1"}), R(200, {"markets": [{"ticker": "B"}], "cursor": ""})])
+    out = kp.fetch_open_markets(s, sleep=sleeps.append)
+    assert [m["ticker"] for m in out] == ["A", "B"], out
+    assert sleeps[0] == 2 and 1.0 in sleeps  # backoff then page pause
+    # persistent 429 -> raises (fail closed)
+    try:
+        kp.fetch_open_markets(S([R(429)] * 10), sleep=lambda x: None)
+        raise AssertionError("should have raised")
+    except RuntimeError:
+        pass
+    print("PASS kalshi paging backoff")
+
 if __name__ == "__main__":
     test_signing_roundtrip(); test_place_order_demo_only(); test_ledger_tamper_evident()
     test_props_scan(); test_gates_fail_closed(); test_pipeline_gates()
-    test_nba_verify_two_source(); test_paper_math()
+    test_nba_verify_two_source(); test_paper_math(); test_kalshi_paging_backoff()
     print("ALL TESTS PASSED")
