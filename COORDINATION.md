@@ -462,3 +462,12 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | NCAA M/W basketball, football | ncaa.com | registry only — fetch pending CI |
 | DraftKings prices | sportsbook.draftkings.com | registry only — snapshot pending CI |
 | Kalshi Pro Canvas | pro.kalshi.com/canvas | yes (linked) |
+
+### Integration record — arena-1936f527
+
+| Item | Record |
+|---|---|
+| PR | https://github.com/itchywonton558-del/Zencoryx3/pull/26 (arena/1936f527-zencoryx3 → main) |
+| Local verification before PR | `pytest tests/ python/tests` 251 passed; `pipeline prereg/build/check-site` ✓; `site_check` 21 pages ✓; jsdom smoke 21 pages ✓; browser ledger verify PASS ✓; `scripts/build_site.py` + `_site` artifact gate ✓; CI green (run 49951611292) |
+| Merge policy | Platform directive: merge without waiting for review; flagged items (GH secrets add, official-data fetch pending) do not block |
+| Pages deploy | to be confirmed post-merge and appended below |
