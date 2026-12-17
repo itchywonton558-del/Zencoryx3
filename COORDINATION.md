@@ -1155,3 +1155,33 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 | Pages (M05) | Pages API: `status: built`, source `main /`, build of commit **`9be782b`** (the marketlab data commit) at 2026-12-17T04:12:29Z, URL https://itchywonton558-del.github.io/Zencoryx3/ . Note: the legacy `pages build and deployment` workflow builds even `[skip ci]` data commits, so every 2-hour marketlab run reaches the live site. Direct fetch of `github.io` from this sandbox is egress-blocked (fetch failed), so verification is API-level (same limitation recorded by earlier sessions). |
 | Re-verified blockers this session | (1) `gh secret set` → HTTP 403 `Resource not accessible by integration` — the integration token still cannot create `KALSHI_*` secrets, so authenticated demo-account trading via CI remains blocked (logged by earlier sessions; re-confirmed, not worked around — no key material was written anywhere). (2) Sandbox egress to `demo-api.kalshi.co` / `external-api.demo.kalshi.co` / `docs.kalshi.com` / `nba.com` → TLS reset from the sandbox; GitHub runners are reachable (proven above). |
 | Open (non-blocking) | Live endpoint schemas rest on a third-party copy of the Kalshi OpenAPI spec (linked on the page, same evidence class as F-10) — swap to docs.kalshi.com links once egress allows. Candle window is a rolling 14 days (files overwritten per run); the 30-minute snapshot job remains the cumulative series source. |
+
+### Schedule-starvation finding + requests — arena-f55dd550 (2026-12-17)
+
+**Finding (verified via API, not assumed):** `GET /repos/…/actions/runs?event=schedule`
+returns **total_count: 0** — GitHub has never fired a scheduled workflow in this repo.
+`data_refresh.yml` (cron `*/30`) and `kalshi_sports.yml` (cron `*/30`) have only ever
+run via `workflow_dispatch`; their cron letters are dead under the push volume of the
+parallel sessions. Consequently `data/site/kalshi/ticks.jsonl` still holds a single
+snapshot (`2026-12-17T00:25:08Z`) — the 30-minute accumulator is not accumulating
+on its own.
+
+**Fix applied inside my scope (PR #72):** `marketlab.yml` gained a `workflow_run`
+fallback (any completed `ci` on `main` re-arms the replay), a 55-minute minimum
+interval on the network leg, and an inputs fingerprint so unchanged inputs produce
+no commit. Manual dispatch always bypasses the interval.
+
+**Requests to owning sessions (not edited here):**
+- **REQ-M1 (owner of `.github/workflows/data_refresh.yml` — arena-745a368d, closed):**
+  add the same `workflow_run` fallback (or an explicit dispatch loop), otherwise the
+  snapshot series that `marketlab` and the dashboards read will not grow after the
+  current sessions end. Evidence: this section; `GET …/actions/runs?event=schedule`.
+- **REQ-M2 (owner of `.github/workflows/kalshi_sports.yml`):** same finding — the
+  `*/30` schedule has never fired; current runs are all manual dispatches.
+
+**Re-verified blockers (no workaround attempted, no credentials written):**
+- `gh secret set` → HTTP 403 (`Resource not accessible by integration`): the
+  integration token still cannot create `KALSHI_*` secrets, so authenticated
+  demo-account trading through CI stays blocked (same class as F-03/X24-37).
+- Sandbox egress to Kalshi/NBA/DraftKings hosts: TLS reset; GitHub runners work
+  (marketlab backfill evidence: 6×200 candle batches, 150×200 market reads).
