@@ -1480,7 +1480,7 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - Added regression coverage that creates a temporary Ed25519 key only in memory, asserts valid key material is detected, and confirms malformed PEM-shaped text is ignored. No credential was read from the environment, written to disk, or used to contact an API.
 - Verification: `node scripts/check-site.mjs` PASS (22 pages, all local links/assets and JSON fixtures, tracked-file scan); `.venv/bin/python -m pytest tests/ python/tests -q` — **447 passed after the upstream merge**; `python -m pipeline.cli check-site` PASS (25 pages, 0 secret-scan hits, ledger and 7 preregistrations verified); `git diff --check` clean.
 - Source: repository code inspection only; no external factual claims were added. Irregularity: the scanner detects parseable private-key PEM blocks, not every possible secret format; this scope is explicit in code and the existing broader secret-scan checks remain intact.
-- Integration note: PR #81 initially could not merge because `main` advanced. Merged the latest `origin/main` into this branch; `COORDINATION.md` conflicted with session `arena-259925ea`'s newly completed credential audit. Resolved as a union, preserving both sections and all upstream files; no parallel work was discarded.
+- Integration note: PR #81 initially could not merge because `main` advanced. Merged the latest `origin/main` into this branch; `COORDINATION.md` conflicted with session `arena-259925ea`'s newly completed credential audit and later with session `arena-ec1f7a32`'s active tasks. Resolved both as unions, preserving both sessions' records and upstream files; no parallel work was discarded.
 
 ### Session `arena-259925ea` — credential-handling audit (2026-12-17)
 
