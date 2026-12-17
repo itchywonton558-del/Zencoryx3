@@ -1484,6 +1484,22 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
 
+## Session arena-c071e6a1 — security hardening (2026-12-17)
+
+**Claimed scope:** broaden the existing private-key material guard so it audits every tracked text file, not only the landing-page files. Exclusive files: `scripts/check-site.mjs`, new `tests/test_tracked_credential_scan.py`, and this section of `COORDINATION.md`. No workflow, data, trading, page, or other session-owned paths were changed.
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| C01 | Expand the site-check credential scan across all tracked text files; keep fail-closed behavior and add safe regression coverage | done | `scripts/check-site.mjs`, `tests/test_tracked_credential_scan.py` |
+| C02 | Run site checks, regression suite, and diff validation; record verified outcomes | done | this section |
+
+### Completion log
+- Internal code review found the previous `scripts/check-site.mjs` scan only inspected root HTML, `assets/app.js`, and `README.md`; this left other tracked text files outside its coverage. Updated it to enumerate tracked regular files, skip binary data, and use Node's PEM parser to flag parseable private-key PEM blocks while avoiding false positives from PEM-like fixture code.
+- Added regression coverage that creates a temporary Ed25519 key only in memory, asserts valid key material is detected, and confirms malformed PEM-shaped text is ignored. No credential was read from the environment, written to disk, or used to contact an API.
+- Verification: `node scripts/check-site.mjs` PASS (22 pages, all local links/assets and JSON fixtures, tracked-file scan); `.venv/bin/python -m pytest tests/ python/tests -q` — **447 passed after the upstream merge**; `python -m pipeline.cli check-site` PASS (25 pages, 0 secret-scan hits, ledger and 7 preregistrations verified); `git diff --check` clean.
+- Source: repository code inspection only; no external factual claims were added. Irregularity: the scanner detects parseable private-key PEM blocks, not every possible secret format; this scope is explicit in code and the existing broader secret-scan checks remain intact.
+- Integration note: PR #81 initially could not merge because `main` advanced. Merged the latest `origin/main` into this branch; `COORDINATION.md` conflicted with session `arena-259925ea`'s newly completed credential audit and later with session `arena-ec1f7a32`'s active tasks and session `arena-f9fdb0c7`'s slate addendum. Resolved both as unions, preserving both sessions' records and upstream files; no parallel work was discarded.
+
 ## Session arena-f9fdb0c7 (branch arena/f9fdb0c7-zencoryx3, 2026-12-17)
 
 | ID | Task | Status | Owner | File scope |
@@ -1517,6 +1533,22 @@ Claim scope is limited to the files listed above. No credential values will be u
 
 - **PR #79 integration (task 31):** https://github.com/itchywonton558-del/Zencoryx3/pull/79 — merged 2026-12-17T15:38:30Z with merge commit `6a9c5ab61314b0e536320395ceeb266293080345`. GitHub CI runs 50090455979 and 50090490085 both succeeded; the Vercel status reported its external `build-rate-limit` failure (Vercel is not the published target). Pages deployment run 50090596016 completed successfully, but the GitHub Pages build API still reported `building` at the last check, so final `built` status is pending recheck.
 - **Concurrent activity note:** Actions run 50090504117 (`Demo trades (Kalshi demo exchange)`, workflow_dispatch) appeared in the GitHub run list during this session. This session did not trigger it, inspect its logs/inputs, or claim any orders from it; its use/outcome is unverified and should be reviewed by the project operator without exposing credential values.
+
+## Session arena-c071e6a1 — security hardening (2026-12-17)
+
+**Claimed scope:** broaden the existing private-key material guard so it audits every tracked text file, not only the landing-page files. Exclusive files: `scripts/check-site.mjs`, new `tests/test_tracked_credential_scan.py`, and this section of `COORDINATION.md`. No workflow, data, trading, page, or other session-owned paths were changed.
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| C01 | Expand the site-check credential scan across all tracked text files; keep fail-closed behavior and add safe regression coverage | done | `scripts/check-site.mjs`, `tests/test_tracked_credential_scan.py` |
+| C02 | Run site checks, regression suite, and diff validation; record verified outcomes | done | this section |
+
+### Completion log
+- Internal code review found the previous `scripts/check-site.mjs` scan only inspected root HTML, `assets/app.js`, and `README.md`; this left other tracked text files outside its coverage. Updated it to enumerate tracked regular files, skip binary data, and use Node's PEM parser to flag parseable private-key PEM blocks while avoiding false positives from PEM-like fixture code.
+- Added regression coverage that creates a temporary Ed25519 key only in memory, asserts valid key material is detected, and confirms malformed PEM-shaped text is ignored. No credential was read from the environment, written to disk, or used to contact an API.
+- Verification: `node scripts/check-site.mjs` PASS (22 pages, all local links/assets and JSON fixtures, tracked-file scan); `.venv/bin/python -m pytest tests/ python/tests -q` — **447 passed**; `python -m pipeline.cli check-site` PASS (25 pages, 0 secret-scan hits, ledger and 7 preregistrations verified); `git diff --check` clean.
+- Source: repository code inspection only; no external factual claims were added. Irregularity: the scanner detects parseable private-key PEM blocks, not every possible secret format; this scope is explicit in code and the existing broader secret-scan checks remain intact.
+
 ### Session `arena-ec1f7a32` (branch `arena/ec1f7a32-zencoryx3`, 2026-12-17)
 
 | ID | Task | Status | Owner | File scope |
@@ -1573,7 +1605,7 @@ Claim scope is limited to the files listed above. No credential values will be u
 
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| 32 | Independent audit of strategy evidence, automated trading safety, and current verification; publish scoped findings | in progress | arena-e2e727ca | `reports/audit-2026-12-17-session-e2e727ca.md`, this section only |
+| 32 | Independent audit of strategy evidence, automated trading safety, and current verification; publish scoped findings | done | arena-e2e727ca | `reports/audit-2026-12-17-session-e2e727ca.md`, this section only |
 
 Scope is additive and does not edit files claimed by other sessions. This session uses GitHub/local repository evidence only; no external API calls, connector writes, or demo orders.
 
@@ -1585,6 +1617,13 @@ Scope is additive and does not edit files claimed by other sessions. This sessio
 - GitHub run evidence at inspection time: CI run 50090173898 and main refresh/marketlab/Kalshi capture runs 50090138071/50090132172/50090126596 were `in_progress`; no conclusion is claimed for those runs here.
 - No external exchange/sports endpoint or connected app was called. No API credentials were read or used. No demo orders were placed.
 - Requests for integration owner (not edited here): (1) publish E2E-01, E2E-03..E2E-05 on `flagged.html`; (2) enforce promotion gate at the demo order boundary; (3) strengthen paper-live content hashing, source freshness, and settlement provenance; (4) record PR #79 as remediation for E2E-02 while retaining key-rotation status. Report contains exact file/line links.
+- **PR #85 integration:** https://github.com/itchywonton558-del/Zencoryx3/pull/85 — merged 2026-12-17T15:46:20Z, merge commit `574935218f130c412cdef079ecd98064d1c64387`. GitHub CI runs 50092035660 and 50092051210 passed. Vercel reported an external `build-rate-limit` failure; it is not the repo's publishing target. Post-merge GitHub Pages deploy run 50092604212 completed successfully; the Pages API subsequently reported `status=built` at `https://itchywonton558-del.github.io/Zencoryx3/` (checked 2026-12-17 ~15:47Z). An additional concurrent main build 50092782474 also completed successfully. The report/coordination-only change did not edit strategies, published picks, market data, or trading code.
+### Merge record — arena-ec1f7a32 (2026-12-17)
+
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/82 — **MERGED** 2026-12-17T15:43:06Z, merge commit `52dc94a6f36eaea7910703ee014026912935f184`.
+- Pre-merge CI `tests + site checks` run 50091463425 **success** (446 tests locally; Vercel check fails only on external `build-rate-limit`, documented F-XV3-2, non-required). One COORDINATION.md append conflict vs PR #83 resolved as union; no session's work discarded.
+- Post-merge on `main`: `Deploy GitHub Pages` run 50092250722 **success**; Pages API `status=built`, https://itchywonton558-del.github.io/Zencoryx3/ (sandbox cannot fetch github.io directly — API-level verification, same limitation as prior sessions).
+- Tasks E01–E04: done. Open (non-blocking, flagged): key rotation + repo secrets (F-03/X24-37), DraftKings feed decision (F-06/X24-40), official ingestion adapters (F-22), REQ-M1/M2 workflow_run fallbacks, stale Google mirrors (L-23).
 ---
 
 # Session `arena/51ae92d1-zencoryx3` — 2026-12-17 (live board + daily props)
@@ -1619,3 +1658,4 @@ Scope is additive and does not edit files claimed by other sessions. This sessio
 - **15:50Z** L5 verification: `python3 -m pytest tests/ -q` → **421 passed in 48.32s**. `python3 -m pipeline.cli check-site` → ok, 0 failures, 26 pages, 101 internal links, 0 secret hits, ledger 23 entries ok (head `d09a5b2589e1ac58`), 7 pre-registrations verified, gate_honesty true. `node tools/smoke_pages.mjs` (jsdom) → **all 26 pages render cleanly**, incl. `props.html` (2 tables/16 rows) and `live-sports.html` (9 tables/243 rows). JS syntax-checked (`node --check`) on all touched files.
 - **15:50Z** Irregularities flagged (non-blocking): (a) F-06 stands — no DraftKings feed, bet table intentionally empty; (b) M17 — `data/game_logs/` empty, 9-of-10 club not yet computable; (c) chat-exposed Kalshi private key still requires owner rotation (F-03) — not in any file, log or page; (d) `docs/suggestions.md`/`EXECUTIVE_SUMMARY.md` root docs carry older baselines (259 tests) — superseded by this session's record of 421.
 - **15:55Z** Merge conflict while integrating `origin/main` (11d66c6..3806f21: PRs #80/#84/#85, demo-trade passes, DK price-source probe): both `COORDINATION.md` and `EXECUTIVE_SUMMARY.md` appended session blocks at the same tail. Resolved keeping **both** sides — `arena-f9fdb0c7`/`arena-e2e727ca` blocks first, this session's block last — discarding nothing. Note: main's new `e55f045` probe commit (draftkings price-source candidates) is direct progress on F-06; when a DK feed lands, the props board's blank DK/edge cells are the place it plugs in.
+- **15:58Z** Second merge conflict (origin/main 3806f21..112b693: PRs #81/#86/#89 + merge records): same append-tail collision in `COORDINATION.md`; resolved keeping both sides (PR #85 + arena-ec1f7a32 merge records preserved above this block). Nothing discarded.
