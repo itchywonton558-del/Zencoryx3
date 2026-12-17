@@ -8,35 +8,58 @@
  },
  "data_class": "OBSERVED",
  "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample \u2014 not evidence of profitability.",
- "fees_usd": 0.03,
- "filled_or_open": 2,
+ "fees_usd": 0.04,
+ "filled_or_open": 3,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (2/200)",
- "generated_at": "2026-12-17T16:35:40Z",
+ "generated_at": "2026-12-17T17:09:32Z",
  "ledger": {
-  "entries": 20,
-  "head": "d617bcd4ada5b783465503991d81105ffd67bd3d34ba9a31dd483c03b28e5f25",
+  "entries": 28,
+  "head": "07e6d14f10e7e009260c75c611fa5d37f548c4db0da9382a0e27b9a98035ed1e",
   "verifies": true
  },
  "net_pnl_usd_settled": -0.44,
- "open_total": 0,
- "portfolio": null,
+ "open_total": 1,
+ "portfolio": {
+  "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
+  "ts": "2026-12-17T17:09:32Z"
+ },
  "probe": {
-  "auth_ok": false,
+  "auth_error": null,
+  "auth_ok": true,
+  "auth_status": 200,
+  "balance_cents": 498606,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T16:35:40Z"
+  "ts": "2026-12-17T16:54:15Z"
  },
- "rejected": 7,
+ "rejected": 10,
  "run": {
   "adopted_from_account": 0,
+  "dry_run": false,
+  "errors": [],
+  "observations": 5,
+  "orders_placed": 1,
   "reconcile": {
-   "skipped": "no signer"
+   "fills_adopted": 0,
+   "fills_fetch": {
+    "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
+    "fetched": 0,
+    "ok": false
+   },
+   "orders_adopted": 0,
+   "orders_fetch": {
+    "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
+    "fetched": 0,
+    "ok": false
+   },
+   "total_adopted": 0
   },
-  "settled_this_run": 0
+  "settled_this_run": 0,
+  "signals": 4
  },
  "settled_total": 2,
  "sources": {
@@ -48,6 +71,6 @@
   "strategy": "data/strategies/kalshi_jump_reversion_v2.json"
  },
  "strategy_id": "kalshi_jump_reversion_v2",
- "trades_total": 9,
+ "trades_total": 13,
  "won": 1
 }
