@@ -737,3 +737,105 @@ HEAD
 | Flagged, unchanged | dual clients (`python/` legacy vs `src/` live) · 387 ruff findings under `src|pipeline|scripts` · `python/kalshi_paper.py` still posts the deprecated order shape · demo private key pasted in the transcript must be rotated |
 
 - Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. At the verification snapshot, the Pages API showed a newer build in progress for later main commit `13b1a34`; live URL: https://itchywonton558-del.github.io/Zencoryx3/.
+## Session `arena-898286d3` (branch `arena/898286d3-zencoryx3`, 2026-12-17) — CLAIM
+
+| Field | Value |
+|---|---|
+| Branch | `arena/898286d3-zencoryx3` (Arena-fixed; session-<id>/<task> convention recorded but not used per harness constraint) |
+| Base commit | `5c55a96f69732f62c98a52fcd857a4e78f940b40` (`main`, PR #28) |
+| Mode | **GitHub-only** per user instruction ("Use only github for these sessions"); no Vercel/Supabase/Linear/Notion/Google calls in this session |
+| Key handling | Chat-pasted Kalshi Ed25519 private key is **never** written to repo/history/logs/pages, never used for live calls from sandbox; rotation still required |
+
+**Concurrency check (executed 2026-12-17 ~03:25Z before claiming):**
+- PR #29 (`arena/0996689c-zencoryx3`, "Block synthetic inputs from live demo trading") — **ACTIVE** (commit 4f458a4 at 03:23Z, 2 min old). Files: `COORDINATION.md`, `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py`. This session **does not touch** `scripts/run_pipeline.py` or `tests/test_run_pipeline_safety.py`.
+- PR #23 (`arena/9379eb3a-zencoryx3`, "Signal Desk") — **STALE** (last commit c1d0a2e at 00:33Z, >150 min with no commits). Per handoff rule this session *could* take it over, but its scope is very large (50+ files, based on pre-#16 main) so this session explicitly **does not take it over** and leaves it for its owner / final integration. This session's scope below is chosen to be file-disjoint from PR #23's file list.
+- `COORDINATION.md` is append-only shared; any textual conflict with PR #29/#23 is resolved as union (both sections kept), per established board practice.
+
+| ID | Task | Status | File scope (exclusive to this session) |
+|---|---|---|---|
+| 898286d3-T1 | Claim + concurrency check + branch push | in progress | `COORDINATION.md` (this section only) |
+| 898286d3-T2 | Demo-live client hardening: v2 events/orders schema, balance/positions GET, fail-closed guards, retry/backoff | unclaimed | `pipeline/kalshi/demo_live.py` (new), `pipeline/kalshi/client.py` (edit) |
+| 898286d3-T3 | Emulator + paper/sim e2e: profitable-strategy test harness, fee-aware accounting, jump tracking | unclaimed | `src/kalshi/emulator.py` (edit), `artifacts/demo_898286d3/` (new) |
+| 898286d3-T4 | Scheduled demo-paper workflow (GitHub runners, secrets-only creds, simulated default) | unclaimed | `.github/workflows/demo-paper.yml` (new) |
+| 898286d3-T5 | Dashboard liveness: sec/min/hr selector, depth ladder, ≥$0.10 jump list | unclaimed | `docs/assets/js/live.js` (edit) |
+| 898286d3-T6 | Line-by-line review with official links, verification gate, tests | unclaimed | `reviews/REVIEW_arena-898286d3.md` (new), `tests/test_demo_live_898286d3.py` (new) |
+| 898286d3-T7 | PR → main, merge, Pages confirm, record | unclaimed | PR + this file |
+
+**Explicitly NOT in scope (requests logged instead of edited):** `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py` (PR29); all PR23 files (`.github/workflows/ci.yml`, `signal-*.html`, `src/evidence_engine.py`, `src/paper_simulator.py`, `tools/*`, `data/*`, `docs/*.md`, etc.); shared outputs (`docs/index.html`, `docs/data/*.json`, nav arrays in `docs/assets/js/site.js`, root `*.html` nav) — requests for those go in the Requests list below.
+
+### Requests to owning / integration sessions (not edited here)
+- (none yet — will log here if a shared-output change is needed)
+
+### Completion record — arena-898286d3 (2026-12-17 ~03:45Z)
+
+All tasks done. Final verification on the merged tree (`19ff827` = this branch +
+`origin/main` through PR #40): `pytest tests/` **306 passed, 1 skipped** (skip =
+PR #38 transport-guard composition test, activates when that guard merges);
+`python/tests/test_all.py` ALL PASSED; `pipeline.cli check-site` ok (21 pages,
+ledger 23 entries head `d09a5b25`, 7 prereg verified, 0 secret hits);
+`tools/smoke_pages.mjs` 21/21 clean; `node --check live.js` OK; demo-paper
+workflow YAML valid; `demo_live preflight` without creds exits 2 with no network;
+`paper-sim` 12 SIM trades, only +0.07 scenario cleared the 0.05 edge gate.
+Pasted-key substring `IP2Rm1lbl`: absent from repo (`git grep`, exit 1).
+
+| ID | Task | Status |
+|---|---|---|
+| 898286d3-T1 | Claim + concurrency check + branch push | done |
+| 898286d3-T2 | Demo-live gates + client pacing/lookup | done |
+| 898286d3-T3 | Emulator v2 routes + paper-sim evidence | done |
+| 898286d3-T4 | demo-paper.yml scheduled workflow | done |
+| 898286d3-T5 | Dashboard LIVE polling + windows + feed age | done |
+| 898286d3-T6 | Review + 42 tests | done (`reviews/REVIEW_arena-898286d3.md`) |
+| 898286d3-T7 | PR → main, merge, Pages confirm | in progress (see below) |
+
+Sources: S-01 https://github.com/Kalshi/kalshi-starter-code-python/blob/main/clients.py
+(signing, bases, pacing, WS); S-02
+https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/main/kalshi_toolbox/clients/kalshi_client.py
+(v2 events/orders schema, no-retry rule). Both fetched 2026-12-17 via
+api.github.com/codeload.github.com tarballs (raw.githubusercontent.com blocked).
+docs.kalshi.com, *.kalshi.co, nba/nfl/ncaa/draftkings hosts unreachable from sandbox
+(TLS reset) — no sports value verified, 0 demo orders placed, no picks published.
+
+Findings F-898-01…F-898-08: see `reviews/REVIEW_arena-898286d3.md` §D (3 fixed in this
+branch, 5 open incl. key rotation F-898-08 and live-feed producer F-898-06).
+
+Concurrency handled: PR #29 merged 03:24Z (files avoided throughout). PR #38
+(`arena/79f523d8`, opened 03:27Z, still open) overlaps on `pipeline/kalshi/client.py`
+(claimed here first, 03:25Z) and hardens `paper.py` settlement. This branch composes
+with it instead of conflicting: `place_gated_order` honors `_mutations_enabled` when
+present, maps `safety` refusals to `refused` (not `unknown`), CLI passes
+`allow_demo_mutations` when supported, `run_paper_sim` passes `allow_simulated` when
+supported, workflow exports both env spellings from one switch. Whoever merges first,
+the other side unions cleanly; behavior is correct under both orders (proven by the
+skipif-guarded composition test). Open PRs #23/#31/#32/#34/#35/#42 do not overlap this
+file scope (checked 03:40Z). `origin/main` merged here (PRs #29–#40); only
+COORDINATION.md conflicted, resolved as union.
+
+### Requests to owning / integration sessions (not edited here)
+- REQ-898-01 (data-refresh/integration owner): produce `docs/data/live/markets.json` in
+  the dashboard's shape from the existing Kalshi public snapshot, or repoint `live.js`
+  `LIVE_URL` at `data/site/kalshi/` with a documented transform (F-898-06).
+- REQ-898-02 (data-refresh owner): confirm `yes_ask_size: 0.0` rows in
+  `data/site/kalshi/state.json` are genuinely empty books, not a field-mapping bug
+  (F-898-07, cf. earlier REQ-02).
+- REQ-898-03 (arena/79f523d8 / integration): align demo-order env naming
+  (`ALLOW_DEMO_ORDERS` policy switch vs `KALSHI_ENABLE_DEMO_ORDERS` transport guard);
+  until aligned, `demo-paper.yml` drives both from one switch. Note: their guard also
+  blocks pipeline-client→emulator POSTs (non-demo base URL) — local signed e2e for
+  orders then only works via the flask test client (as in `test_emulator_v2_round_trip_signed`).
+
+### Rebase record — arena-898286d3 (2026-12-17 ~03:55Z)
+
+While this branch was being finalized, `main` advanced through PRs #32, #35 and
+#38 (`13b1a34`). A `git pull --rebase` replayed this branch's 8 commits onto the new
+tip. Two conflicts, both resolved as union with no work discarded:
+- `COORDINATION.md`: kept main's new board sections, re-appended this session's claim.
+- `pipeline/kalshi/client.py`: kept PR #38's `allow_demo_mutations` guard
+  (`_mutations_enabled`, safety refusal, stricter validation) AND this session's
+  `min_interval` pacing (`_pace`), `get_order`, `find_order_by_client_id`.
+Post-rebase verification: `pytest tests/` **324 passed, 0 skipped** (the PR #38
+composition test activated and passes; +18 from newly merged tests), legacy suite
+ALL PASSED, check-site ok (21 pages), smoke 21/21 clean, `paper-sim` re-run clean
+(12 SIM trades, all `settlement_data_class: SIMULATED` via the new explicit opt-in).
+Remote updated with `push --force-with-lease` (branch owned solely by this session;
+no other session pushes here). REQ-898-03 remains open as a naming-alignment request.
