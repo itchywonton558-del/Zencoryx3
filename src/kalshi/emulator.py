@@ -37,6 +37,43 @@ from .sim_engine import SimEngine, NOW
 API_PREFIX = "/trade-api/v2"
 
 
+def v2_to_legacy_order(body: dict) -> dict:
+    """Translate a v2 unified-book order into the engine's legacy order spec.
+
+    The production client (``pipeline/kalshi/client.py``) maps NO legs onto the
+    YES leg before sending, so the emulator only ever models the YES leg:
+    ``bid`` -> buy YES, ``ask`` -> sell YES. ``price`` is YES-leg dollars
+    (``\"0.6000\"``) and ``count`` is a decimal string (``\"10.00\"``).
+
+    Pure function (no flask) so the translation is unit-testable.
+    """
+    side = str(body.get("side", "")).lower()
+    if side not in ("bid", "ask"):
+        raise ValueError(f"v2 side must be 'bid' or 'ask', got {body.get('side')!r}")
+    try:
+        cents = int(round(float(body["price"]) * 100))
+    except (KeyError, TypeError, ValueError):
+        raise ValueError(f"v2 price must be YES-leg dollars, got {body.get('price')!r}")
+    if not 1 <= cents <= 99:
+        raise ValueError(f"v2 price must be 1..99 cents, got {cents}")
+    try:
+        count = int(float(body["count"]))
+    except (KeyError, TypeError, ValueError):
+        raise ValueError(f"v2 count must be a decimal string, got {body.get('count')!r}")
+    if count <= 0:
+        raise ValueError("v2 count must be positive")
+    tif = str(body.get("time_in_force", "good_till_canceled"))
+    return {
+        "ticker": body["ticker"],
+        "action": "buy" if side == "bid" else "sell",
+        "side": "yes",
+        "price": cents,
+        "count": count,
+        "type": "market" if tif == "immediate_or_cancel" else "limit",
+        "client_order_id": str(body.get("client_order_id", "")),
+    }
+
+
 def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
                demo_key_id: str | None = None) -> Flask:
     app = Flask("kalshi_emulator")
@@ -105,6 +142,14 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
         return jsonify({"now_ms": int(NOW() * 1000), "sim_epoch": engine.sim_epoch,
                         "env": "demo-emulator", "matched": True})
 
+    @app.get(f"{API_PREFIX}/exchange/status")
+    def exchange_status():
+        # Real-path alias so the production client (pipeline/kalshi/client.py)
+        # can run its preflight against the emulator unmodified.
+        return jsonify({"now_ms": int(NOW() * 1000), "sim_epoch": engine.sim_epoch,
+                        "env": "demo-emulator", "matched": True,
+                        "simulated": True})
+
     # ---------------- markets/events ---------------------------------------
     @app.get(f"{API_PREFIX}/markets")
     def markets():
@@ -139,6 +184,17 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
         b = engine.book_of(m)
         return jsonify({"orderbook": {"yes": b["yes"], "no": b["no"]},
                         "ticker": ticker, "simulated": True})
+    @app.get(f"{API_PREFIX}/markets/<path:obticker>/orderbook")
+    def market_orderbook(obticker: str):
+        # Real-path alias (singular /orderbook under /markets) for the
+        # production client's orderbook() lookup.
+        mm = engine.markets.get(obticker)
+        if not mm:
+            return jsonify({"error": "market not found"}), 404
+        bb = engine.book_of(mm)
+        return jsonify({"orderbook": {"yes": bb["yes"], "no": bb["no"]},
+                        "ticker": obticker, "simulated": True})
+
 
     @app.get(f"{API_PREFIX}/markets/<path:ticker>/history")
     def market_history(ticker: str):
@@ -203,6 +259,13 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
         out.sort(key=lambda x: -x["ts"])
         return jsonify({"orders": out, "simulated": True})
 
+    @app.get(f"{API_PREFIX}/portfolio/orders/<path:oid>")
+    def order_one(oid: str):
+        oo = engine.orders.get(oid)
+        if not oo:
+            return jsonify({"error": "order not found"}), 404
+        return jsonify({"order": order_json(oo), "simulated": True})
+
     @app.get(f"{API_PREFIX}/portfolio/trades")
     def trades_list():
         out = [{"ts": f.ts, "ticker": f.ticker, "action": f.action, "side": f.side,
@@ -252,6 +315,31 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
                for n in sorted(engine.news, key=lambda x: -x.ts)
                if n.ts >= since][:limit]
         return jsonify({"news": out, "simulated": True})
+
+    # ---------------- v2 unified-book orders (real paths) ----------------------
+    @app.post(f"{API_PREFIX}/portfolio/events/orders")
+    def place_event_order():
+        # Accepts the exact v2 payload the production client sends, so the
+        # signed end-to-end path is testable locally. YES leg only (the client
+        # pre-maps NO legs); everything here is SIMULATED.
+        bb = request.get_json(silent=True) or {}
+        try:
+            spec = v2_to_legacy_order(bb)
+            oo = engine.submit_order(**spec)
+        except (KeyError, ValueError) as exc:
+            return jsonify({"error": str(exc), "code": "INVALID_PARAMETER"}), 400
+        if oo.status == "rejected":
+            return jsonify({"error": "insufficient buying power",
+                            "code": "insufficient_balance"}), 400
+        return jsonify({"order": order_json(oo), "simulated": True}), 201
+
+    @app.delete(f"{API_PREFIX}/portfolio/events/orders/<path:eoid>")
+    def cancel_event_order(eoid: str):
+        try:
+            oo = engine.cancel_order(eoid)
+        except KeyError:
+            return jsonify({"error": "order not found"}), 404
+        return jsonify({"order": order_json(oo), "simulated": True})
 
     # ---------------- sim controls -------------------------------------------
     @app.post(f"{API_PREFIX}/sim/accelerate")
