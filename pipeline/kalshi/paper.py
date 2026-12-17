@@ -52,7 +52,7 @@ class Trade:
     state: str = "open"        # open | won | lost | void
     payout: float = 0.0
     settled_at: str | None = None
-    model_prob: float | None = None
+    model_prob: float | None = None  # probability of the purchased side winning
     seal_hash: str | None = None
     notes: str = ""
 
@@ -130,7 +130,16 @@ class PaperAccount:
         fee = trade_fee_usd(filled, price, self.fee_coefficient)
         cost = price * filled
         if cost + fee > self.cash:
-            affordable = int(max(0, (self.cash - 0.01) // price))
+            # Fees grow with size and are rounded per order. Find the largest fill
+            # that actually fits, without exceeding the requested/quoted size.
+            lo, hi = 0, filled
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                if mid * price + trade_fee_usd(mid, price, self.fee_coefficient) <= self.cash + 1e-9:
+                    lo = mid
+                else:
+                    hi = mid - 1
+            affordable = lo
             if affordable <= 0:
                 return {"filled": 0, "reason": "insufficient cash", "partial": False}
             filled, partial = affordable, True
@@ -155,6 +164,8 @@ class PaperAccount:
                      verified_cells: dict[str, Cell] | None = None,
                      ts: str | None = None) -> dict[str, Any]:
         """Book a settlement. Refuses if a final score is supplied but not VERIFIED."""
+        if resolution not in ("YES", "NO", "VOID"):
+            return {"settled": False, "reason": "invalid resolution"}
         if verified_cells is not None:
             bad = [k for k, c in verified_cells.items() if c.status != VERIFIED]
             if bad:
@@ -198,8 +209,10 @@ class PaperAccount:
         marks = marks or {}
         mtm = 0.0
         for t in self.open_trades():
-            px = marks.get(t.ticker, t.price)
-            mtm += px * t.contracts
+            # Market marks are YES prices; entry price is already side-specific.
+            px = marks.get(t.ticker)
+            side_price = t.price if px is None else (px if t.side == "YES" else 1 - px)
+            mtm += side_price * t.contracts
         return round(self.cash + mtm, 4)
 
     def luck(self) -> dict[str, float]:
@@ -207,7 +220,7 @@ class PaperAccount:
         probs, wins = [], 0
         for t in graded:
             p = t.model_prob if t.model_prob is not None else t.price
-            probs.append(p if t.side == "YES" else 1 - p)
+            probs.append(p)
             wins += 1 if t.state == "won" else 0
         return luck_z(wins, probs)
 
@@ -220,13 +233,16 @@ class PaperAccount:
             closed = [t for t in ts if t.state in ("won", "lost")]
             staked = sum(t.cost for t in ts)
             ret = sum(t.payout for t in ts)
+            settled = [t for t in ts if t.state in ("won", "lost", "void")]
+            settled_staked = sum(t.cost + t.fee for t in settled)
+            settled_pnl = sum(t.pnl() for t in settled)
             rows.append({
                 key: k, "trades": len(ts), "graded": len(closed),
                 "wins": sum(1 for t in closed if t.state == "won"),
                 "staked": round(staked, 2), "returned": round(ret, 2),
                 "fees": round(sum(t.fee for t in ts), 2),
                 "pnl": round(sum(t.pnl() for t in ts), 2),
-                "roi": round((ret - staked) / staked, 4) if staked else None,
+                "roi": round(settled_pnl / settled_staked, 4) if settled_staked else None,
                 "win_rate": round(sum(1 for t in closed if t.state == "won") / len(closed), 4)
                 if closed else None,
             })
@@ -236,6 +252,7 @@ class PaperAccount:
         graded = [t for t in self.closed_trades() if t.state in ("won", "lost")]
         staked = sum(t.cost + t.fee for t in self.trades)
         returned = sum(t.payout for t in self.trades)
+        settled_staked = sum(t.cost + t.fee for t in self.closed_trades())
         return {
             "starting_cash": self.starting_cash,
             "cash": round(self.cash, 4),
@@ -247,7 +264,7 @@ class PaperAccount:
             "staked": round(staked, 4),
             "returned": round(returned, 4),
             "realized_pnl": round(self.realized, 4),
-            "roi": round((returned - staked) / staked, 4) if staked else None,
+            "roi": round(self.realized / settled_staked, 4) if settled_staked else None,
             "total_fees": round(sum(t.fee for t in self.trades), 4),
             "partial_fills": sum(1 for t in self.trades if t.partial),
             "luck": self.luck(),
@@ -262,11 +279,13 @@ class PaperAccount:
         """How much of any 'profit' is a fee assumption rather than a market view."""
         rows = []
         for coef in (0.0, 0.035, 0.07):
-            alt_fees = sum(trade_fee_usd(t.contracts, t.price, coef) for t in self.trades)
+            closed = self.closed_trades()
+            alt_fees = sum(trade_fee_usd(t.contracts, t.price, coef) for t in closed)
+            gross_pnl = sum(t.payout - t.cost for t in closed)
             rows.append({
                 "coefficient": coef,
                 "fees": round(alt_fees, 4),
-                "net": round(self.realized - alt_fees, 4),
+                "net": round(gross_pnl - alt_fees, 4),
                 "note": "fee schedule unverified against Kalshi's published table",
             })
         return rows
