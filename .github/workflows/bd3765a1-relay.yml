@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: arena/bd3765a1-zencoryx3
       - name: Call relay execute
         env:
           MODE: ${{ inputs.mode }}
@@ -58,7 +60,8 @@ jobs:
           git config user.email "bd3765a1@users.noreply.github.com"
           git add "data/demo_exec/bd3765a1_dispatch_${GITHUB_RUN_ID}.json"
           git commit -m "data: bd3765a1 relay execute dispatch ${GITHUB_RUN_ID} [skip ci]"
-          git push origin HEAD:main
+          git pull --rebase origin arena/bd3765a1-zencoryx3 || true
+          git push origin HEAD:arena/bd3765a1-zencoryx3
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
