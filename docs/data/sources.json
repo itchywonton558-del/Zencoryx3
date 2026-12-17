@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T17:17:40Z",
+ "generated_at": "2026-12-17T23:59:53Z",
  "count": 23,
  "validated": 12,
  "datasets": [
@@ -42,12 +42,12 @@
    "url_validated": true,
    "note": "Fetch, hash, and confirm the page lists the current season's games before use.",
    "probe": {
-    "elapsed_ms": 92,
+    "elapsed_ms": 306,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "a5c4eaacdafaeae91e6ef8bb213277a7db36d690784dfceee088c96e5c07daa4",
+    "sha256": "4346bfadc7286d3702f91257b41fe935e4e476ca75dec55d23563e1a79005cff",
     "url": "https://www.nba.com/schedule"
    },
    "collector": "github-runner probe (data/verification/runner_sources_probe.json)"
@@ -179,19 +179,19 @@
    ],
    "what_it_provides": "Weekly slate, dates, venues",
    "verification_note": "Confirm the week/slate that is actually upcoming before use.",
-   "retrieved_at": "2026-12-17T17:00:01Z",
+   "retrieved_at": "2026-12-17T23:59:27Z",
    "http_status": 200,
-   "sha256": "23ad8cce16408641da1f3b89397ce1234f2b305623d3d8bce4554d1fea253060",
+   "sha256": "d4ec27d3379848e9143f16b32354a20cd5e41c9b4f24a20bf05d90dd83192116",
    "content_length": null,
    "url_validated": true,
    "note": "Confirm the week/slate that is actually upcoming before use.",
    "probe": {
-    "elapsed_ms": 141,
+    "elapsed_ms": 119,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "23ad8cce16408641da1f3b89397ce1234f2b305623d3d8bce4554d1fea253060",
+    "sha256": "d4ec27d3379848e9143f16b32354a20cd5e41c9b4f24a20bf05d90dd83192116",
     "url": "https://www.nfl.com/schedules/"
    }
   },
@@ -311,12 +311,12 @@
    "url_validated": true,
    "note": "Settlement source for NCAAB men's markets.",
    "probe": {
-    "elapsed_ms": 321,
+    "elapsed_ms": 168,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "463b70da0faf358adb667cf122566cd915c65a68df91e6f6d868cd2f8d5f2303",
+    "sha256": "830bbfc19932648a85148a02811be469e549f0619958227d506cb7e9aec5d0ad",
     "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
    },
    "collector": "github-runner probe (data/verification/runner_sources_probe.json)"
@@ -432,14 +432,14 @@
    ],
    "what_it_provides": "Liveness check for the demo trade API",
    "verification_note": "Operator-supplied host. Unreachable from this sandbox (curl 000).",
-   "retrieved_at": "2026-12-17T17:00:27Z",
+   "retrieved_at": "2026-12-17T23:59:51Z",
    "http_status": 200,
-   "sha256": "a8b8dc6a3ce1f0bc7c218b207a79b7d2422910c9a0d7537a4867b101a508805b",
+   "sha256": "50a4c641074b39410c56aeda8635e15efd90ab336d2038af2bdb9d9ac20c8b69",
    "content_length": null,
    "url_validated": true,
    "note": "Operator-supplied host. Unreachable from this sandbox (curl 000).",
    "probe": {
-    "elapsed_ms": 218,
+    "elapsed_ms": 244,
     "error": "",
     "error_kind": "",
     "http_status": 200,
@@ -464,9 +464,9 @@
    ],
    "what_it_provides": "Market list, prices, liquidity",
    "verification_note": "Prices expire in minutes; freshness window is 3 minutes by design.",
-   "retrieved_at": "2026-12-17T17:00:27Z",
+   "retrieved_at": "2026-12-17T23:59:51Z",
    "http_status": 200,
-   "sha256": "a8b8dc6a3ce1f0bc7c218b207a79b7d2422910c9a0d7537a4867b101a508805b",
+   "sha256": "50a4c641074b39410c56aeda8635e15efd90ab336d2038af2bdb9d9ac20c8b69",
    "content_length": null,
    "url_validated": true,
    "note": "Prices expire in minutes; freshness window is 3 minutes by design.",
@@ -488,19 +488,19 @@
    ],
    "what_it_provides": "Authoritative signing + endpoint schema",
    "verification_note": "Signing convention implemented but never accepted/rejected by the API here.",
-   "retrieved_at": "2026-12-17T17:00:01Z",
+   "retrieved_at": "2026-12-17T23:59:27Z",
    "http_status": 200,
-   "sha256": "aab5e795d79a20a19dd5d85597c4e6d0be4efcaf3131b0838d431211dbb0d92e",
+   "sha256": "89b405bc04df0f9ba81eab5b795e1183b5e99168e2af2a6429c72ea40bc33474",
    "content_length": null,
    "url_validated": true,
    "note": "Signing convention implemented but never accepted/rejected by the API here.",
    "probe": {
-    "elapsed_ms": 386,
+    "elapsed_ms": 539,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "aab5e795d79a20a19dd5d85597c4e6d0be4efcaf3131b0838d431211dbb0d92e",
+    "sha256": "89b405bc04df0f9ba81eab5b795e1183b5e99168e2af2a6429c72ea40bc33474",
     "url": "https://docs.kalshi.com/"
    }
   },
@@ -529,7 +529,7 @@
   }
  ],
  "probe": {
-  "checked_at": "2026-12-17T17:00:01Z",
+  "checked_at": "2026-12-17T23:59:27Z",
   "env": {
    "note": "sandbox egress allowlist: github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org",
    "python": "3.11.18"
@@ -539,7 +539,7 @@
   "reachable": 7,
   "results": [
    {
-    "elapsed_ms": 218,
+    "elapsed_ms": 244,
     "error": "",
     "error_kind": "",
     "http_status": 200,
@@ -548,7 +548,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
    },
    {
-    "elapsed_ms": 271,
+    "elapsed_ms": 125,
     "error": "",
     "error_kind": "",
     "http_status": 200,
@@ -557,48 +557,48 @@
     "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
    },
    {
-    "elapsed_ms": 386,
+    "elapsed_ms": 539,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "aab5e795d79a20a19dd5d85597c4e6d0be4efcaf3131b0838d431211dbb0d92e",
+    "sha256": "89b405bc04df0f9ba81eab5b795e1183b5e99168e2af2a6429c72ea40bc33474",
     "url": "https://docs.kalshi.com/"
    },
    {
-    "elapsed_ms": 92,
+    "elapsed_ms": 306,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "a5c4eaacdafaeae91e6ef8bb213277a7db36d690784dfceee088c96e5c07daa4",
+    "sha256": "4346bfadc7286d3702f91257b41fe935e4e476ca75dec55d23563e1a79005cff",
     "url": "https://www.nba.com/schedule"
    },
    {
-    "elapsed_ms": 141,
+    "elapsed_ms": 119,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "23ad8cce16408641da1f3b89397ce1234f2b305623d3d8bce4554d1fea253060",
+    "sha256": "d4ec27d3379848e9143f16b32354a20cd5e41c9b4f24a20bf05d90dd83192116",
     "url": "https://www.nfl.com/schedules/"
    },
    {
-    "elapsed_ms": 321,
+    "elapsed_ms": 168,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "463b70da0faf358adb667cf122566cd915c65a68df91e6f6d868cd2f8d5f2303",
+    "sha256": "830bbfc19932648a85148a02811be469e549f0619958227d506cb7e9aec5d0ad",
     "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
    },
    {
-    "elapsed_ms": 825,
+    "elapsed_ms": 1480,
     "error": "",
     "error_kind": "",
     "http_status": 200,
     "reachable": true,
-    "sha256": "e946ffabd6afbeaeeb685a116019d73a6f28d29506d68fea5f4ae72f5fc23017",
+    "sha256": "4d1ead2abd33dcd2ffa5eec7682d720c6485c941061b1abf18b9de4940be2565",
     "url": "https://github.com/itchywonton558-del/Zencoryx3"
    }
   ]

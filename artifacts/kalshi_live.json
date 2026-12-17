@@ -6,16 +6,16 @@
     "http_status": 200,
     "ok": true,
     "pages_fetched": 20,
-    "retrieved_at": "2026-12-17T17:00:27Z",
-    "sha256": "a8b8dc6a3ce1f0bc7c218b207a79b7d2422910c9a0d7537a4867b101a508805b",
+    "retrieved_at": "2026-12-17T23:59:51Z",
+    "sha256": "50a4c641074b39410c56aeda8635e15efd90ab336d2038af2bdb9d9ac20c8b69",
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets?status=open"
   },
-  "generated_at": "2026-12-17T17:00:01Z",
+  "generated_at": "2026-12-17T23:59:27Z",
   "jumps_detected": 0,
   "live_markets_written": 200,
-  "live_total_quoted": 682,
-  "markets_quoted": 682,
+  "live_total_quoted": 569,
+  "markets_quoted": 569,
   "markets_seen": 20000,
-  "new_ticks": 682,
+  "new_ticks": 569,
   "source": "https://demo-api.kalshi.co/trade-api/v2/markets?status=open"
 }

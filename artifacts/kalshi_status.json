@@ -11,8 +11,8 @@
   },
   "probe": {
     "base_url": "https://demo-api.kalshi.co",
-    "checked_at": "2026-12-17T17:00:01Z",
-    "elapsed_ms": 302,
+    "checked_at": "2026-12-17T23:59:27Z",
+    "elapsed_ms": 179,
     "endpoint": "/trade-api/v2/exchange/status",
     "env": "demo",
     "error": "",
