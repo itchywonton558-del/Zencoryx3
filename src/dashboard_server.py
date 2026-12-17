@@ -95,6 +95,21 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({"jumps": all_jumps})
         if path == "/api/ledger":
             return self._json(load_json("ledger.json", []))
+        if path == "/api/leaderboard":
+            return self._json(load_json("leaderboard.json", {"mode": "SIMULATED", "board": []}))
+        if path == "/api/injuries":
+            return self._json(load_json("injuries.json", {"mode": "SIMULATED", "players": [], "diff": []}))
+        if path == "/api/results":
+            return self._json(load_json("results.json", {"mode": "SIMULATED", "results": []}))
+        if path == "/api/resolutions":
+            res = load_json("resolutions.json", None)
+            if res is not None:
+                return self._json(res)
+            markets = load_json("kalshi_markets.json", {"markets": []}).get("markets", [])
+            return self._json({"resolutions": [
+                m for m in markets if m.get("result") in ("yes", "no")]})
+        if path == "/api/verification":
+            return self._json(load_json("verification/audit.json", {"mode": "unverified", "rows": []}))
         if path == "/":
             self.path = "/index.html"
         return super().do_GET()

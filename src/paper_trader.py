@@ -14,11 +14,14 @@ def categorize(trade: dict) -> str:
 
 
 class PaperTrader:
-    def __init__(self, state_path: str, client=None, mode: str = "simulated"):
+    def __init__(self, state_path: str, client=None, mode: str = "simulated",
+                 reset: bool = False):
         self.state_path = state_path
         self.client = client
         self.mode = mode
         self.trades: list[dict] = []
+        if reset:
+            return  # deterministic simulated run: start from an empty book
         try:
             with open(state_path) as f:
                 self.trades = json.load(f)
