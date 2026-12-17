@@ -1,8 +1,8 @@
 {
  "by_topic": {
   "KXNBAPTS": {
-   "n": 1,
-   "pnl_usd": 0.1,
+   "n": 2,
+   "pnl_usd": -0.44,
    "won": 1
   }
  },
@@ -11,15 +11,15 @@
  "fees_usd": 0.03,
  "filled_or_open": 2,
  "gate_min_settled": 200,
- "gate_status": "insufficient sample (1/200)",
- "generated_at": "2026-12-17T06:19:42Z",
+ "gate_status": "insufficient sample (2/200)",
+ "generated_at": "2026-12-17T06:39:15Z",
  "ledger": {
-  "entries": 19,
-  "head": "f552158c7ae147f356fb09116c5698580951a8b20f8d3e1b03a67cae620887a6",
+  "entries": 20,
+  "head": "d617bcd4ada5b783465503991d81105ffd67bd3d34ba9a31dd483c03b28e5f25",
   "verifies": true
  },
- "net_pnl_usd_settled": 0.1,
- "open_total": 1,
+ "net_pnl_usd_settled": -0.44,
+ "open_total": 0,
  "portfolio": null,
  "probe": {
   "auth_ok": false,
@@ -28,7 +28,7 @@
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T06:19:42Z"
+  "ts": "2026-12-17T06:39:15Z"
  },
  "rejected": 7,
  "run": {
@@ -36,9 +36,9 @@
   "reconcile": {
    "skipped": "no signer"
   },
-  "settled_this_run": 0
+  "settled_this_run": 1
  },
- "settled_total": 1,
+ "settled_total": 2,
  "sources": {
   "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",
   "canvas": "https://pro.kalshi.com/canvas",
