@@ -1,0 +1,32 @@
+{
+ "by_topic": {},
+ "data_class": "OBSERVED",
+ "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample \u2014 not evidence of profitability.",
+ "fees_usd": 0,
+ "filled_or_open": 0,
+ "gate_min_settled": 200,
+ "gate_status": "insufficient sample (0/200)",
+ "generated_at": "2026-12-17T03:45:34Z",
+ "ledger": {
+  "entries": 0,
+  "head": "0000000000000000000000000000000000000000000000000000000000000000",
+  "verifies": true
+ },
+ "net_pnl_usd_settled": 0,
+ "open_total": 0,
+ "portfolio": null,
+ "probe": null,
+ "rejected": 0,
+ "settled_total": 0,
+ "sources": {
+  "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",
+  "canvas": "https://pro.kalshi.com/canvas",
+  "create_order_docs": "https://docs.kalshi.com/api-reference/order/create-order",
+  "demo_base": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "fee_schedule": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+  "strategy": "data/strategies/kalshi_jump_reversion_v2.json"
+ },
+ "strategy_id": "kalshi_jump_reversion_v2",
+ "trades_total": 0,
+ "won": 0
+}

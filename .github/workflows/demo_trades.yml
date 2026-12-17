@@ -1,0 +1,103 @@
+name: Demo trades (Kalshi demo exchange)
+
+# Places REAL orders on the Kalshi demo exchange using observed market data
+# only (scripts/demo_trade_run.py). No synthetic inputs — the runner refuses to
+# trade without a signed client and only signals from live exchange snapshots.
+#
+# Credentials: the integration token cannot set repository secrets (HTTP 403 on
+# actions/secrets), so the scheduled pass runs keyless (observe + settle via the
+# public API) and the trading pass takes the key id / private key as
+# workflow_dispatch inputs. Inputs are visible only to repo collaborators
+# (private repo), never enter git history, and are never echoed to logs.
+# If KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are added later, dispatch and
+# schedule pick them up automatically as a fallback.
+on:
+  schedule:
+    - cron: "47 * * * *"        # hourly: observe (public) + settle + report
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "cycle = observe+jump-fade orders+settle; settle; observe; probe; report"
+        type: choice
+        options: [cycle, settle, observe, probe, report]
+        default: cycle
+      key_id:
+        description: "Kalshi demo API key id (leave empty to use repo secret / keyless)"
+        required: false
+        default: ""
+      private_key:
+        description: "Kalshi demo Ed25519 private key, PEM (leave empty for keyless)"
+        required: false
+        default: ""
+      poll_minutes:
+        description: "Minutes to poll for >=10c jumps (cycle mode)"
+        required: false
+        default: "14"
+      interval_s:
+        description: "Seconds between observed snapshots (cycle mode)"
+        required: false
+        default: "180"
+      dry_run:
+        description: "Log picks but place no orders"
+        type: boolean
+        required: false
+        default: false
+      base:
+        description: "Demo host"
+        type: choice
+        options: [demo-alt, demo]
+        default: demo-alt
+
+concurrency:
+  group: demo-trades-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Offline unit tests (fail closed)
+        run: python -m pytest tests/test_demo_trade_run.py -q
+
+      - name: Run demo trade pass
+        env:
+          KALSHI_KEY_ID: ${{ inputs.key_id || secrets.KALSHI_KEY_ID || secrets.KALSHI_ACCESS_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ inputs.private_key || secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          MODE="${{ inputs.mode || 'settle' }}"       # schedule -> keyless settle
+          BASE="${{ inputs.base || 'demo-alt' }}"
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          if [ "$MODE" = "cycle" ]; then
+            if [ -z "${KALSHI_PRIVATE_KEY:-}" ]; then
+              echo "No key available — falling back to keyless settle pass."
+              MODE="settle"
+            else
+              EXTRA="$EXTRA --poll-minutes ${{ inputs.poll_minutes || '14' }} --interval-s ${{ inputs.interval_s || '180' }}"
+            fi
+          fi
+          python scripts/demo_trade_run.py --mode "$MODE" --base "$BASE" $EXTRA
+
+      - name: Commit outputs
+        run: |
+          git config user.name "zencoryx-demo-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/demo/ reports/demo/ || true
+          if git diff --cached --quiet; then
+            echo "no demo output changes"
+          else
+            git commit -m "demo trades: $(date -u +%Y-%m-%dT%H:%MZ) pass [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
