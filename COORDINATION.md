@@ -600,7 +600,7 @@ No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936
 | 27 | Demo paper-trading loop on live data (pipeline paper engine, fee model, settlement from market result) | in progress | arena-6953b5be | `pipeline/kalshi/paper_live.py`, `pipeline/cli.py`, `tests/test_paper_live.py` |
 | 28 | refresh.yml wiring: collectors → gates → build → commit (fail-closed, [skip ci]) | in progress | arena-6953b5be | `.github/workflows/refresh.yml` |
 | 29 | Connector inventory log (Supabase/Vercel/Linear/Notion/Google) — read-only, GitHub-only code | done | arena-6953b5be | this file only |
-| 30 | Final integration: PR → main, merge, Pages verify | unclaimed | arena-6953b5be | PR + this file |
+| 30 | Final integration: PR → main, merge, Pages verify | done | arena-6953b5be | PR #39 + this file |
 
 ### Connector inventory (2026-12-17, read-only)
 - Supabase: 1 project `zencoryx-kalshi-demo` (ref `feaxzaenefobyfiuyyur`, ACTIVE_HEALTHY, us-east-1, Postgres 17.12)
