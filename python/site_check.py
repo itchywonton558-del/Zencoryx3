@@ -39,7 +39,9 @@ def main():
     shutil.copytree(ROOT / 'assets', dest / 'assets')
     shutil.copytree(ROOT / 'data' / 'site', dest / 'data' / 'site',
                     ignore=shutil.ignore_patterns('*error*'))
-    shutil.copytree(ROOT / 'docs', dest / 'docs')
+    (dest / 'docs').mkdir()
+    for doc in (ROOT / 'docs').glob('*.md'):
+        shutil.copy2(doc, dest / 'docs' / doc.name)
     (dest / '.nojekyll').touch()
     print(f'Validated {len(pages)} pages; public-only artifact staged in _site/')
 

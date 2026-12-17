@@ -1,6 +1,6 @@
 # Zencoryx3 — Research-only strategy lab
 
-**No verified picks, demonstrated edge or demo trades. Execution is disabled.**
+**No verified picks, demonstrated edge or demo trades. Execution in the audited python/ client is disabled; the separate src/ pipeline remains unvalidated and must not receive credentials.**
 
 - Site: https://itchywonton558-del.github.io/Zencoryx3/
 - [Executive audit / evidence / test plan](docs/AUDIT-2026-12-17.md)

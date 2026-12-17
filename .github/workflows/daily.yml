@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r python/requirements.txt pytest
-      - run: python -m pytest python/tests -q
+      - run: python -m pytest python/tests tests -q
       - run: python python/site_check.py
       - uses: actions/upload-artifact@v4
         with:
