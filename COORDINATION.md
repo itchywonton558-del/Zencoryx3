@@ -1337,3 +1337,17 @@ no commit. Manual dispatch always bypasses the interval.
   demo-account trading through CI stays blocked (same class as F-03/X24-37).
 - Sandbox egress to Kalshi/NBA/DraftKings hosts: TLS reset; GitHub runners work
   (marketlab backfill evidence: 6×200 candle batches, 150×200 market reads).
+
+### Integration record — B06 (2026-12-17)
+
+| Item | Record |
+|------|--------|
+| PR | https://github.com/itchywonton558-del/Zencoryx3/pull/75 (`arena/0beb8db7-zencoryx3` → `main`) |
+| Merge | `gh pr merge 75 --merge` at **2026-12-17T05:11:10Z**, merge commit `40803a15eb2bf3e25bea5a2d3cb1cd5311f93d54` |
+| Pre-merge verification | `pytest tests/ python/tests -q` **426 passed** · `python python/tests/test_all.py` ALL PASSED · `python site_check.py` 21 pages · `scripts/check_links.py` Links OK · `python -m pipeline.cli check-site` 25 pages, ledger ok (23 entries, head `d09a5b25`), 7 prereg verified, gate honesty true · `node scripts/check-site.mjs` PASS (credential scan incl.) · `git diff --check` clean · CI `tests + site checks` **pass** (run 49981319952) |
+| Conflicts at merge time | Two rounds with advancing main (PRs #67–#69, #60/#73): `COORDINATION.md` + `LIMITATIONS.md` resolved as **union**; my LIMITATIONS section renumbered to §10 to preserve other sessions' §8/§9. No other session's content discarded. |
+| Pages deploy | `Deploy GitHub Pages` run on merge → Pages API `status: built` (2026-12-17T05:11Z) |
+| Live verification (executed) | `https://itchywonton558-del.github.io/Zencoryx3/flagged.html` fetched post-deploy: F-19…F-21 present with final numbers (10 entries, −99.07¢, 431-run/0-schedule evidence) |
+| Watchdog first run on `main` | `snapshot_watchdog.yml` triggered by the merge push → **completed success**; age gate read newest snapshot (10 min old) and correctly **skipped** refresh+commit (no wasted run, no loop) |
+| Irregularity during integration | Vercel check on the PR reported `fail` with `upgradeToPro=build-rate-limit` — an external build rate limit, not a repository defect; non-required for merge. GitHub Pages (the published target) deployed successfully. |
+| Open after merge (non-blocking) | F-19 scheduler fix (owner settings) · F-20 9 open trades settle at server close times 2026-12-19/24 while cadence holds · F-21 key rotation + secrets (owner) · F-22 official ingestion adapters (future session) · Q11–Q14 |
