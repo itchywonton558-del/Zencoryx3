@@ -200,6 +200,20 @@ def test_replay_open_trade_carries_no_pnl():
     t = doc["trades"][0]
     assert t["graded"] is False and t["state"] == "open"
     assert t["pnl_cents"] is None
+    assert t["settlement_observed_at"] is None
+
+
+def test_settlement_observation_time_is_recorded_not_invented():
+    spec = _spec("jump_fade_v1")
+    series_map = {"MX": _mk_series_moves([0, +12])}
+    res = {"MX": {"result": "yes", "fetched_at": "2026-12-17T04:12:07Z",
+                  "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/MX"}}
+    t = replay_strategy(spec, series_map, res)["trades"][0]
+    assert t["settlement_observed_at"] == "2026-12-17T04:12:07Z"
+    # snapshot-sourced result: observation time is the snapshot that carried it
+    series_map["MX"][1]["recorded_result"] = "yes"
+    t2 = replay_strategy(spec, series_map, {"MX": {"result": None}})["trades"][0]
+    assert t2["settlement_observed_at"] == series_map["MX"][1]["ts"]
 
 
 def test_zero_size_ask_does_not_fill():
@@ -414,6 +428,7 @@ def test_cli_run_offline_end_to_end(tmp_path, monkeypatch, capsys):
     from marketlab import cli
     monkeypatch.setattr(report, "OUT_PATH", str(tmp_path / "report.json"))
     monkeypatch.setattr(report, "SITE_PATH", str(tmp_path / "market_lab.json"))
+    monkeypatch.setattr(cli, "REPORT_PATH", str(tmp_path / "report.json"))
     rc = cli.main(["run"])
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
@@ -432,3 +447,43 @@ def test_cli_verify_specs(capsys):
     assert cli.main(["verify-specs"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["ok"] is True and len(out["specs"]) >= 4
+
+
+# ------------------------------------------------------- churn/interval guard
+
+def test_cli_run_skips_when_inputs_unchanged(tmp_path, monkeypatch, capsys):
+    from marketlab import cli
+    rp = tmp_path / "report.json"
+    monkeypatch.setattr(report, "OUT_PATH", str(rp))
+    monkeypatch.setattr(report, "SITE_PATH", str(tmp_path / "site.json"))
+    monkeypatch.setattr(cli, "REPORT_PATH", str(rp))
+    assert cli.main(["run"]) == 0
+    first = json.loads(capsys.readouterr().out)
+    assert "totals" in first and first.get("skipped") is None
+    # identical inputs, no fetch -> second run must be a no-op (no churn)
+    assert cli.main(["run"]) == 0
+    second = json.loads(capsys.readouterr().out)
+    assert "skipped" in second and len(second["inputs_fingerprint"]) == 16
+
+
+def test_cli_fetch_interval_guard_blocks_network(tmp_path, monkeypatch, capsys):
+    from marketlab import cli
+    import marketlab.backfill as bf
+    rp = tmp_path / "report.json"
+    monkeypatch.setattr(report, "OUT_PATH", str(rp))
+    monkeypatch.setattr(report, "SITE_PATH", str(tmp_path / "site.json"))
+    monkeypatch.setattr(cli, "REPORT_PATH", str(rp))
+    assert cli.main(["run"]) == 0
+    capsys.readouterr()
+    # fresh backfill status -> network leg must be skipped by the interval
+    status = tmp_path / "backfill_status.json"
+    status.write_text(json.dumps({"fetched_at": datetime.now(timezone.utc)
+                                  .strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                  "status": "ok"}))
+    monkeypatch.setattr(cli, "STATUS_PATH", str(status))
+    calls = []
+    monkeypatch.setattr(bf, "run", lambda **kw: calls.append(kw) or {"status": "ok"})
+    assert cli.main(["run", "--fetch", "--min-interval-min", "55"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert calls == []                      # no network leg fired
+    assert "interval" in out["skipped"]     # and the reason is printed

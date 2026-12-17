@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo trades — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><b>Zencoryx3</b><nav>
+<a href="index.html">Home</a><a href="dashboard.html">Kalshi Dashboard</a>
+<a href="demo-trades.html"><b>Demo trades</b></a><a href="picks.html">Picks</a>
+<a href="strategies.html">Strategies</a><a href="ledger.html">Ledger</a>
+<a href="injuries.html">Injuries</a><a href="results.html">Results</a>
+<a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
+<a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header>
+<main>
+<aside class="card"><b>Real orders, demo funds.</b> Every row below was placed on the
+<b>Kalshi demo exchange</b> from observed market snapshots only (no synthetic inputs), using the
+frozen jump-fade pre-registration. This is a small sample and is <i>not</i> evidence of
+profitability. <a href="flagged.html">Open review items →</a></aside>
+<h1>Demo trades <span class="mut">(Kalshi demo exchange)</span></h1>
+<p id="status" class="mut">Loading…</p>
+<div class="grid" id="stats"></div>
+<div class="card">
+  <h3>Account &amp; connectivity</h3>
+  <div id="probe"><span class="mut">Loading…</span></div>
+</div>
+<div class="card">
+  <h3>Trades <span class="mut">— pick hash published before each order, settlement stamped after the exchange resolves</span></h3>
+  <div id="trades"><span class="mut">Loading…</span></div>
+  <div id="bytopic"></div>
+</div>
+<div class="card">
+  <h3>Portfolio (demo account)</h3>
+  <div id="portfolio"><span class="mut">Loading…</span></div>
+  <p class="mut">Balance and positions are read server-side by the scheduled job from
+  <a href="https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance" target="_blank" rel="noopener">GET /portfolio/balance</a>
+  (signed). No credentials ever ship to this page.</p>
+</div>
+<div class="card">
+  <h3>Tamper-evident ledger <span class="mut">— re-verified in your browser</span></h3>
+  <div id="ledger"><span class="mut">Loading…</span></div>
+</div>
+<div class="card">
+  <h3>Sources</h3>
+  <ul id="sources"></ul>
+</div>
+</main><footer>Zencoryx3 · demo funds only · not financial advice</footer>
+<script src="assets/demo-trades.js"></script></body></html>

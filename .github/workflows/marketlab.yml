@@ -10,6 +10,19 @@ on:
   schedule:
     - cron: "40 */2 * * *"   # every 2 h (GitHub may delay scheduled runs)
   workflow_dispatch:
+  # Fallback trigger: GitHub has never fired a `schedule` event in this repo
+  # (0 schedule runs repo-wide as of 2026-12-17, verified via the API — likely
+  # starvation under the very high push volume of the parallel sessions). Any
+  # completed `ci` run on main — and any completed data-refresh run, so fresh
+  # snapshots re-arm the replay too (REQ-M1) — therefore re-arms the replay,
+  # with a 55-minute minimum interval on the network leg so the public API is
+  # not hammered and unchanged inputs produce no commit at all.
+  workflow_run:
+    workflows:
+      - "ci"
+      - "Data refresh (NBA results, Kalshi public snapshot + simulated paper trades)"
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
@@ -36,7 +49,12 @@ jobs:
         run: python -m pytest tests/test_marketlab.py -q
 
       - name: Backfill public history + replay + report (read-only GETs)
-        run: python -m marketlab.cli run --fetch
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m marketlab.cli run --fetch
+          else
+            python -m marketlab.cli run --fetch --min-interval-min 55
+          fi
 
       - name: Commit refreshed report (no loops, no credentials)
         run: |

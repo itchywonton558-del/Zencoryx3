@@ -45,6 +45,10 @@
   <p class="prose">Pearson correlation of per-market graded P&amp;L between strategy pairs — overlapping edges are not independent edges.</p>
   <div id="correlations"></div>
 
+  <h2>Cumulative P&amp;L (graded, settlement-ordered)</h2>
+  <p class="prose">Each point is one graded trade added in the order its official result was observed. Flat or missing curve = nothing settled yet.</p>
+  <div class="card"><div id="equity-curve"></div></div>
+
   <h2>Cut by topic</h2>
   <div id="topics"></div>
 
@@ -175,6 +179,62 @@
       ],
     });
 
+    // ---- cumulative P&L curve (graded trades, settlement-ordered) ----
+    (function equityCurve() {
+      const host = Z.q("equity-curve");
+      if (!host) return;
+      const graded = (doc.trades || []).filter((t) => t.graded && t.pnl_cents !== null && t.pnl_cents !== undefined);
+      graded.sort((a, b) =>
+        String(a.settlement_observed_at || a.entry_ts).localeCompare(String(b.settlement_observed_at || b.entry_ts)));
+      if (!graded.length) {
+        host.appendChild(Z.el("p", { class: "small", text: "No graded trades yet — the curve starts at the first official result." }));
+        return;
+      }
+      let cum = 0;
+      const pts = graded.map((t, i) => { cum += Number(t.pnl_cents); return { x: i, y: cum, t }; });
+      const W = 720, H = 220, PAD = 34;
+      const ys = pts.map((p) => p.y).concat([0]);
+      const ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+      const span = (ymax - ymin) || 1;
+      const sx = (i) => PAD + (pts.length === 1 ? (W - 2 * PAD) / 2 : i * (W - 2 * PAD) / (pts.length - 1));
+      const sy = (v) => H - PAD - ((v - ymin) / span) * (H - 2 * PAD);
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Cumulative P&L in cents across graded trades");
+      const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k])); return e; };
+      // zero line + axis labels
+      svg.appendChild(mk("line", { x1: PAD, y1: sy(0), x2: W - PAD, y2: sy(0), stroke: "#888", "stroke-dasharray": "4 4" }));
+      const hi = mk("text", { x: 4, y: sy(ymax) + 10, "font-size": "11", fill: "currentColor" });
+      hi.textContent = (ymax / 100).toFixed(2) + "$";
+      svg.appendChild(hi);
+      const lo = mk("text", { x: 4, y: sy(ymin), "font-size": "11", fill: "currentColor" });
+      lo.textContent = (ymin / 100).toFixed(2) + "$";
+      svg.appendChild(lo);
+      const firstLbl = mk("text", { x: PAD, y: H - 8, "font-size": "11", fill: "currentColor" });
+      firstLbl.textContent = "first settled";
+      svg.appendChild(firstLbl);
+      const lastLbl = mk("text", { x: W - PAD, y: H - 8, "font-size": "11", "text-anchor": "end", fill: "currentColor" });
+      lastLbl.textContent = "last settled";
+      svg.appendChild(lastLbl);
+      const d = pts.map((p, i) => (i ? "L" : "M") + sx(p.x).toFixed(1) + " " + sy(p.y).toFixed(1)).join(" ");
+      svg.appendChild(mk("path", { d: d, fill: "none", stroke: cum >= 0 ? "#2e7d32" : "#c62828", "stroke-width": "2" }));
+      pts.forEach((p) => {
+        const c = mk("circle", { cx: sx(p.x).toFixed(1), cy: sy(p.y).toFixed(1), r: "3",
+          fill: p.t.state === "won" ? "#2e7d32" : "#c62828" });
+        const title = document.createElementNS(NS, "title");
+        title.textContent = (p.t.settlement_observed_at || p.t.entry_ts) + " · " + p.t.strategy_id +
+          " · " + (p.t.pnl_cents / 100).toFixed(2) + "¢ → cum " + (p.y / 100).toFixed(2) + "¢";
+        c.appendChild(title);
+        svg.appendChild(c);
+      });
+      host.appendChild(svg);
+      host.appendChild(Z.el("p", { class: "small",
+        text: pts.length + " graded trade(s) · final cumulative " + (cum / 100).toFixed(2) + "¢ (cents: " + cum + ")" }));
+    })();
+
     const topicRows = [];
     (doc.strategies || []).forEach((s) => {
       (s.by_topic || []).forEach((t) => topicRows.push({ strategy: s.id, ...t }));
@@ -207,6 +267,8 @@
         { key: "fill_quality", label: "Liquidity" },
         { key: "state", label: "State", render: (t) =>
             Z.badge(t.state === "won" ? "VERIFIED" : t.state === "lost" ? "FLAGGED" : "SIMULATED", t.state) },
+        { key: "settlement_observed_at", label: "Result observed", mono: true,
+          render: (t) => Z.fmt.ts(t.settlement_observed_at) },
         { key: "pnl_cents", label: "P&L", num: true,
           render: (t) => t.pnl_cents === null || t.pnl_cents === undefined ? "—"
             : (t.pnl_cents / 100).toFixed(2) + "¢" },
