@@ -26,6 +26,7 @@
     ]},
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
+      ["market-lab.html", "Market lab (replays)"],
       ["validation.html", "Validation & robustness"],
       ["verification.html", "Verification audit"],
     ]},
