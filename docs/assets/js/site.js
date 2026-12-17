@@ -15,6 +15,7 @@
     ]},
     { label: "Data", links: [
       ["slate.html", "Slate & results"],
+      ["verified-slate.html", "Verified slate (live)"],
       ["injuries.html", "Injuries"],
       ["rotations.html", "Rotations"],
     ]},

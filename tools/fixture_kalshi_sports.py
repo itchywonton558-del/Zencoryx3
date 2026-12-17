@@ -74,7 +74,7 @@ def build() -> dict:
         "markets": [
             {
                 "ticker": "FIXTURE-NBA-A", "event_ticker": "FIXTURE-NBA-EVENT", "league": "nba",
-                "title": "Fixture home team wins", "status": "active", "yes_bid": 0.62,
+                "kind": "game", "title": "Fixture home team wins", "status": "active", "yes_bid": 0.62,
                 "yes_ask": 0.72, "yes_bid_size": 581.53, "yes_ask_size": 541.95, "spread": 0.10,
                 "mid": 0.67, "last_price": 0.65, "volume_24h": 79.0, "volume": 79.0,
                 "open_interest": 15.0, "close_time": "2026-12-23T01:00:00Z",
@@ -83,7 +83,7 @@ def build() -> dict:
             },
             {
                 "ticker": "FIXTURE-NBA-B", "event_ticker": "FIXTURE-NBA-EVENT2", "league": "nba",
-                "title": "Fixture away team wins", "status": "active", "yes_bid": 0.27,
+                "kind": "game", "title": "Fixture away team wins", "status": "active", "yes_bid": 0.27,
                 "yes_ask": 0.33, "yes_bid_size": 789.98, "yes_ask_size": 789.98, "spread": 0.06,
                 "mid": 0.30, "last_price": 0.37, "volume_24h": 31.0, "volume": 31.0,
                 "open_interest": 5.0, "close_time": "2026-12-24T01:00:00Z",
@@ -91,8 +91,20 @@ def build() -> dict:
                 "missing_fields": [], "result": None,
             },
             {
+                "ticker": "FIXTURE-PROP-A", "event_ticker": "FIXTURE-NBA-EVENT", "league": "nba",
+                "kind": "prop", "title": "Fixture Player: 15+ combined points, rebounds, assists",
+                "status": "active", "yes_bid": 0.31, "yes_ask": 0.34, "yes_bid_size": 120.0,
+                "yes_ask_size": 88.0, "spread": 0.03, "mid": 0.325, "last_price": 0.33,
+                "volume_24h": 12.0, "volume": 40.0, "open_interest": 6.0,
+                "close_time": "2026-12-18T03:00:00Z", "strike_type": "greater",
+                "floor_strike": 14.5, "cap_strike": None,
+                "primary_participant_key": "basketball_player",
+                "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/FIXTURE-PROP-A",
+                "missing_fields": [], "result": None,
+            },
+            {
                 "ticker": "FIXTURE-NFL-A", "event_ticker": "FIXTURE-NFL-EVENT", "league": "nfl",
-                "title": "Fixture NFL market with unquoted sides", "status": "active",
+                "kind": "game", "title": "Fixture NFL market with unquoted sides", "status": "active",
                 "yes_bid": None, "yes_ask": None, "yes_bid_size": None, "yes_ask_size": None,
                 "spread": None, "mid": None, "last_price": None, "volume_24h": 0.0,
                 "volume": 0.0, "open_interest": 0.0, "close_time": None,
@@ -103,6 +115,7 @@ def build() -> dict:
         "history": {
             "FIXTURE-NBA-A": series_points(30, 0.66),
             "FIXTURE-NBA-B": series_points(12, 0.30),
+            "FIXTURE-PROP-A": series_points(8, 0.325),
             "FIXTURE-NFL-A": [],
         },
         "liquidity": {

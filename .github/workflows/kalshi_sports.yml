@@ -50,6 +50,7 @@ jobs:
         run: |
           python tools/fixture_kalshi_sports.py
           node tools/smoke_pages.mjs live-sports.html
+          node tools/assert_live_sports.mjs
           python tools/fixture_kalshi_sports.py --restore
 
       - name: Capture sports markets, books, candles and resolutions
