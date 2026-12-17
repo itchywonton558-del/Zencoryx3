@@ -137,20 +137,38 @@ def source_cell(url, label="official"):
     return '<span class="flag">UNVERIFIED</span>'
 
 # ---------------------------------------------------------------- pages
+def _strategies(bt):
+    """{name: report} for real strategy entries (skip metadata keys)."""
+    out = {}
+    for k, v in (bt or {}).items():
+        if isinstance(v, dict) and isinstance(v.get("validation"), dict):
+            out[k] = v
+    return out
+
+
+def _passed(bt):
+    return [k for k, v in _strategies(bt).items() if v["validation"].get("passed")]
+
+
+def _gate_map(rep):
+    return {g["gate"]: g for g in rep.get("validation", {}).get("gates", [])}
+
+
 def build_index():
     bt = BACKTEST or {}
-    perf = PERF or {}
-    gates_pass = bt.get("all_pass", [])
+    perf = (PERF or {}).get("overall", {})
+    passed = _passed(bt)
+    total = len(_strategies(bt))
     body = f"""
 <h2>One screen: what to read, what was traded, what's flagged</h2>
 <div class="cards">
  <div class="card"><h3>Backtest</h3>
-  <p><span class="ok">{len(gates_pass)} of {len(bt) if isinstance(bt, dict) else "?"}</span>
-  strategies pass all 7 robustness gates on SIMULATED data.
+  <p><span class="ok">{len(passed)} of {total}</span>
+  strategies pass all robustness gates on SIMULATED data.
   <a href="strategies.html">Gate table →</a></p></div>
  <div class="card"><h3>Trading</h3>
-  <p>{fmt_money(perf.get("total_pnl"))} realized over
-  {perf.get("n_trades", "?")} settled <span class="sim">SIMULATED</span> trades
+  <p>{fmt_money(perf.get("pnl_usd"))} realized over
+  {perf.get("n_settled", "?")} settled <span class="sim">SIMULATED</span> trades
   (ROI {fmt_pct(perf.get("roi"))}).
   <a href="performance.html">Report →</a></p></div>
  <div class="card"><h3>Flagged</h3>
@@ -225,23 +243,27 @@ Backtest gates and refusals are on <a href="strategies.html">Strategies</a>.</p>
 
 def build_strategies():
     rows = []
-    for name, r in (BACKTEST or {}).items():
-        if name in ("all_pass", "refused"):
-            continue
-        st = "ok" if r.get("passes_all_gates") else "bad"
-        verdict = "ALL GATES PASS" if r.get("passes_all_gates") else "REFUSED — " + ", ".join(
-            g for g, ok in r.get("gates", {}).items() if not ok)
-        rows.append(f"""<tr><td><b>{esc(name)}</b></td><td>{r.get('n_trades','—')}</td>
-<td>{fmt_pct(r.get('roi'))}</td><td><span class="{st}">{esc(verdict)}</span></td>
+    refused = []
+    for name, r in sorted(_strategies(BACKTEST).items()):
+        gates = _gate_map(r)
+        ok = r["validation"].get("passed")
+        if not ok:
+            refused.append(name)
+        fails = [g for g, m in gates.items() if not m.get("passed")]
+        verdict = ("ALL GATES PASS" if ok
+                   else "REFUSED — " + ", ".join(fails))
+        roi = gates.get("G2_oos_roi_ci", {}).get("value")
+        rows.append(f"""<tr><td><b>{esc(name)}</b></td><td>{r.get('n_bets','—')}</td>
+<td>{'—' if roi is None else fmt_pct(roi)}</td>
+<td><span class="{'ok' if ok else 'bad'}">{esc(verdict)}</span></td>
 <td><a href="{REPO}/blob/main/strategies/{esc(name)}.json">spec</a> ·
 <a href="{REPO}/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr>""")
-    refused = (BACKTEST or {}).get("refused", [])
     body = f"""
 <div class="note"><span class="sim">SIMULATED fixture</span> — the sandbox cannot
 reach official league feeds; these numbers prove the gates, not a real-world edge.
 Full report: <a href="{REPO}/blob/main/data/backtest_report.json">backtest_report.json</a>.</div>
 <h2>Pre-registered strategies</h2>
-<table><tr><th>Strategy</th><th>Trades</th><th>ROI</th><th>Verdict</th><th>Source</th></tr>
+<table><tr><th>Strategy</th><th>Trades</th><th>OOS ROI</th><th>Verdict</th><th>Source</th></tr>
 {''.join(rows)}</table>
 <h3>Refused before publication: {esc(', '.join(refused) or 'none')}</h3>
 <p>Refusals are the system working — a strategy that fails OOS ROI, calibration, or the
@@ -251,21 +273,28 @@ luck z-score gate is not allowed onto the Bet surface.</p>
 
 def build_performance():
     perf = PERF or {}
-    rows = [f"<tr><td>{esc(r.get('strategy'))}</td><td>{esc(r.get('side'))}</td>"
-            f"<td>{fmt_money(r.get('stake'))}</td><td>{fmt_money(r.get('pnl'))}</td>"
-            f"<td>{esc(r.get('status'))}</td><td><span class='sim'>SIMULATED</span></td></tr>"
-            for r in (perf.get("results") or [])[:20]]
+    ov = perf.get("overall", {})
+    rows = []
+    for name, s in sorted((perf.get("by_strategy") or {}).items()):
+        rows.append(
+            f"<tr><td><b>{esc(name)}</b></td><td>{s.get('n_settled', '—')}</td>"
+            f"<td>{fmt_money(s.get('pnl_usd'))}</td><td>{fmt_pct(s.get('roi'))}</td>"
+            f"<td>{fmt_pct(s.get('hit_rate'))}</td>"
+            f"<td>{fmt_money(s.get('max_drawdown_usd'))}</td>"
+            f"<td><span class='sim'>SIMULATED</span></td></tr>")
     body = f"""
 <div class="note"><span class="sim">SIMULATED trading</span> —
 Kalshi demo API path, fixture prices. <a href="{REPO}/blob/main/reports/performance.json">raw report</a></div>
 <div class="cards">
- <div class="card"><h3>Realized PnL</h3><p class="ok">{fmt_money(perf.get('total_pnl'))}</p></div>
- <div class="card"><h3>ROI</h3><p class="ok">{fmt_pct(perf.get('roi'))}</p></div>
- <div class="card"><h3>Trades</h3><p>{perf.get('n_trades', '—')} settled</p></div>
- <div class="card"><h3>Max drawdown</h3><p class="bad">{fmt_money(perf.get('max_drawdown'))}</p></div>
+ <div class="card"><h3>Realized PnL</h3><p class="ok">{fmt_money(ov.get('pnl_usd'))}</p></div>
+ <div class="card"><h3>ROI</h3><p class="ok">{fmt_pct(ov.get('roi'))}</p></div>
+ <div class="card"><h3>Trades</h3><p>{ov.get('n_settled', '—')} settled · {perf.get('open', '—')} open</p></div>
+ <div class="card"><h3>Max drawdown</h3><p class="bad">{fmt_money(ov.get('max_drawdown_usd'))}</p></div>
+ <div class="card"><h3>Hit rate</h3><p>{fmt_pct(ov.get('hit_rate'))} ({ov.get('wins', '—')} wins)</p></div>
+ <div class="card"><h3>Avg fill edge</h3><p>{fmt_pct(ov.get('avg_fill_edge'))}</p></div>
 </div>
-<h2>Latest settled trades</h2>
-<table><tr><th>Strategy</th><th>Side</th><th>Stake</th><th>PnL</th><th>Status</th><th>Data mode</th></tr>
+<h2>By strategy</h2>
+<table><tr><th>Strategy</th><th>Settled</th><th>PnL</th><th>ROI</th><th>Hit</th><th>Max DD</th><th>Data mode</th></tr>
 {''.join(rows)}</table>
 """
     return page("performance.html", "Performance", body, "performance.html")
@@ -311,14 +340,20 @@ Datasets not yet fetched (CI has never run in this sandbox) appear as
 
 def build_bets():
     perf = PERF or {}
-    passed = (BACKTEST or {}).get("all_pass", [])
+    passed = _passed(BACKTEST)
+    strats = _strategies(BACKTEST)
     body = f"""
 <div class="note"><b>Gate surface.</b> Only strategies that passed every pre-registered
 check appear here. Staking: 2% of equity per bet, max $50, max 200 contracts,
 capped by top-of-book depth (frozen in each strategy spec).</div>
 <h2>Eligible strategies (SIMULATED)</h2>
-<table><tr><th>Strategy</th><th>Trades</th><th>ROI</th><th>Verdict</th></tr>
-{"".join(f'<tr><td><b>{esc(n)}</b></td><td>{(BACKTEST or {}).get(n, {}).get("n_trades","—")}</td><td>{fmt_pct((BACKTEST or {}).get(n, {}).get("roi"))}</td><td class="ok">cleared all gates</td></tr>' for n in passed)}</table>
+<table><tr><th>Strategy</th><th>Trades</th><th>OOS ROI</th><th>Verdict</th></tr>
+{"".join(
+    f'<tr><td><b>{esc(n)}</b></td>'
+    f'<td>{strats.get(n, {}).get("n_bets", "—")}</td>'
+    f'<td>{fmt_pct(_gate_map(strats.get(n, {})).get("G2_oos_roi_ci", {}).get("value"))}</td>'
+    f'<td class="ok">cleared all gates</td></tr>'
+    for n in passed)}</table>
 <h2>Open paper positions</h2>
 <p>The live dashboard (<a href="https://github.com/itchywonton558-del/Zencoryx3#readme">run locally</a>)
 tracks open contracts, order-book depth and settlement.

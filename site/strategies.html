@@ -47,35 +47,42 @@ ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
 reach official league feeds; these numbers prove the gates, not a real-world edge.
 Full report: <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/backtest_report.json">backtest_report.json</a>.</div>
 <h2>Pre-registered strategies</h2>
-<table><tr><th>Strategy</th><th>Trades</th><th>ROI</th><th>Verdict</th><th>Source</th></tr>
-<tr><td><b>home_court_pinned</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<table><tr><th>Strategy</th><th>Trades</th><th>OOS ROI</th><th>Verdict</th><th>Source</th></tr>
+<tr><td><b>home_court_pinned</b></td><td>1753</td>
+<td>-0.39%</td>
+<td><span class="bad">REFUSED — G2_oos_roi_ci, G3_beats_market_logloss</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/home_court_pinned.json">spec</a> ·
-<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>market_anchored_blend</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>market_anchored_blend</b></td><td>4199</td>
+<td>18.94%</td>
+<td><span class="ok">ALL GATES PASS</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/market_anchored_blend.json">spec</a> ·
-<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>minutes_redistribution</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>minutes_redistribution</b></td><td>2885</td>
+<td>18.82%</td>
+<td><span class="ok">ALL GATES PASS</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/minutes_redistribution.json">spec</a> ·
-<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>rest_travel</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>rest_travel</b></td><td>6869</td>
+<td>17.66%</td>
+<td><span class="ok">ALL GATES PASS</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/rest_travel.json">spec</a> ·
-<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>streak_9of10</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>streak_9of10</b></td><td>291</td>
+<td>16.97%</td>
+<td><span class="ok">ALL GATES PASS</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/streak_9of10.json">spec</a> ·
-<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>totals_ppp</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>totals_ppp</b></td><td>201</td>
+<td>62.88%</td>
+<td><span class="ok">ALL GATES PASS</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/totals_ppp.json">spec</a> ·
-<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>value_edge_v1</b></td><td>—</td>
-<td>—</td><td><span class="bad">REFUSED — </span></td>
+<a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr><tr><td><b>value_edge_v1</b></td><td>5312</td>
+<td>20.67%</td>
+<td><span class="ok">ALL GATES PASS</span></td>
 <td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/strategies/value_edge_v1.json">spec</a> ·
 <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">hypothesis</a></td></tr></table>
-<h3>Refused before publication: none</h3>
+<h3>Refused before publication: home_court_pinned</h3>
 <p>Refusals are the system working — a strategy that fails OOS ROI, calibration, or the
 luck z-score gate is not allowed onto the Bet surface.</p>
 
 </main>
 <footer>Built from repo data by <code>scripts/build_site.py</code> ·
 <a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
- · Generated 2026-12-17 01:30 UTC</footer>
+ · Generated 2026-12-17 01:39 UTC</footer>
 </body></html>
