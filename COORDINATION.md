@@ -877,7 +877,8 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 | Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
 | Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
 | Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
-| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+| Follow-up | **PR #59** https://github.com/itchywonton558-del/Zencoryx3/pull/59 — merged **2026-12-17T03:54:58Z**, merge commit `22efbe68834cdd1d7c8a597b505b6b32a81e9b82`; Pages deploy for `22efbe6` **success** (a later main commit `7c927cf` also deployed green). Live check: `docs/falsification.html` reads "four worlds / four synthetic controls". |
+| F-18 found after deploy | Every **Flagged for review** row linked to `docs/docs/...` (404) — the builder wrote repository-root paths while the page resolves them inside `docs/`. Fixed in the builder, `check-site` now validates JSON-rendered links (`data_links` counter), and `tests/test_flagged_links.py` pins it. This is the second bug the headless/live checks caught on this page family. |
 
 ### PR / deploy record
 

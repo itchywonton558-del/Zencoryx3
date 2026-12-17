@@ -1,8 +1,9 @@
 {
-  "checked_at": "2026-12-17T03:50:34Z",
+  "checked_at": "2026-12-17T03:59:55Z",
   "checks": {
     "data_files": 18,
     "data_files_parsed": 18,
+    "data_links": 15,
     "gate_honesty": true,
     "internal_links": 89,
     "ledger": {
