@@ -496,3 +496,27 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 - Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
 - Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
 - Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.
+
+---
+
+## Session `arena-ad1e66d8` (branch `arena/ad1e66d8-zencoryx3`, 2026-12-17)
+
+Base: `5c55a96` (main, PR #28 merge). Scope (non-overlapping, new files only):
+`.github/workflows/demo_trades.yml` (new), `scripts/demo_trade_run.py` (new),
+`data/demo/` (new outputs), `reports/demo/` (new outputs), plus this section.
+Does NOT edit: `src/`, `pipeline/`, `python/`, `docs/` pages, other sessions' workflows.
+
+| ID | Task | Status | File scope | Notes |
+|---|---|---|---|---|
+| D1 | Claim + sync with main | done | COORDINATION.md | 2026-12-17 |
+| D2 | Demo-trade execution path: workflow_dispatch runner placing real orders on Kalshi demo API (key passed as dispatch input, never committed), fail-closed gates, fills logged + published | in progress | .github/workflows/demo_trades.yml, scripts/demo_trade_run.py, data/demo/, reports/demo/ | key cannot be set as repo secret: integration token gets 403 on actions/secrets (see D-log) |
+| D3 | Verify test suites green after main sync; fix regressions in-scope | in progress | (only if a failure is caused by my scope; otherwise log request) | |
+| D4 | Final integration: PR → main, merge, confirm Pages deploy, record link | pending | COORDINATION.md | |
+
+### D-log
+- 2026-12-17: Egress re-probe: `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `docs.kalshi.com`,
+  `api.nba.com`, `cdn.nba.com`, `www.nfl.com` all unreachable from sandbox (TLS reset) — confirms
+  L-01/F-07. GitHub Actions runners CAN reach Kalshi public endpoints (data_refresh evidence).
+- 2026-12-17: `gh secret list` and `GET /actions/secrets` → HTTP 403 "Resource not accessible by
+  integration". Cannot set `KALSHI_*` repo secrets with this token. Workaround under test:
+  `workflow_dispatch` inputs (visible only to repo collaborators; repo is private; key never in git).
