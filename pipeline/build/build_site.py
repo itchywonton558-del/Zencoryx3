@@ -1044,6 +1044,17 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                       "the subset of markets where the modelled edge is large enough (>8c) to be "
                       "detectable in months.",
          "link": "docs/falsification.html", "blocks_merge": False},
+        {"id": "F-18", "severity": "low", "area": "site",
+         "item": "Flagged rows linked to docs/docs/... (404) on the live site — fixed",
+         "detail": "flagged.html renders its Link column in the browser from flagged.json, so a bad "
+                   "target is invisible to the static href scan and still renders as a link. The "
+                   "builder wrote repository-root paths ('docs/limitations.html') while the page "
+                   "resolves them relative to docs/. Every flagged row 404'd. The builder now "
+                   "normalises the prefix, check-site validates JSON-rendered links, and "
+                   "tests/test_flagged_links.py pins it.",
+         "next_step": "Watch for the same pattern in any new page that builds links from data; the "
+                      "check-site 'data_links' counter covers flagged.json today.",
+         "link": "falsification.html", "blocks_merge": False},
         {"id": "F-13", "severity": "medium", "area": "ci",
          "item": "Scheduled refresh writes data straight to main",
          "detail": "refresh.yml commits and pushes refreshed docs/data on a cron, bypassing pull "
@@ -1054,6 +1065,15 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
          "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
          "blocks_merge": False},
     ]
+    # Links are rendered from docs/*.html, so a "docs/" prefix would resolve to
+    # docs/docs/... (a 404). Normalise here, where the link is written, rather
+    # than in each page that renders it.
+    for item in items:
+        link = item.get("link") or ""
+        if link.startswith("docs/"):
+            item["link"] = link[len("docs/"):]
+        elif link.startswith("site/"):
+            item["link"] = "../" + link
     for s in unvalidated[:12]:
         items.append({
             "id": f"F-URL-{s['id']}", "severity": "medium", "area": "source-url",

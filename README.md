@@ -21,7 +21,7 @@ was deleted during the final merge.
 
 | Tree | What it is | State |
 |---|---|---|
-| `pipeline/`, `tests/`, `prereg/`, `artifacts/`, `docs/` | this session's engine and the **published site** (22 pages, gate-driven) | runs end to end, 259 tests |
+| `pipeline/`, `tests/`, `prereg/`, `artifacts/`, `docs/` | this session's engine and the **published site** (gate-driven) | runs end to end, 259 tests |
 | `python/`, `src/`, `assets/`, `data/`, `official_data/`, `reviews/`, root `*.html` | earlier sessions' clients, pipeline, captures and pages | preserved; `python/` execution path disabled, `src/` unvalidated |
 | `docs/legacy/` | the earlier sessions' published pages and markdown docs, archived verbatim with their own `assets/` | browsable, self-contained |
 

@@ -654,6 +654,77 @@ No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936
 
 ---
 
+## Session `arena-5275780a` (branch `arena/5275780a-zencoryx3`, base `f78ab0c`) — 2026-12-17
+
+**Scope (exclusive):** the live Kalshi demo execution path in the `src/` tree plus its tests, a
+fail-closed scheduled workflow, and three review suggestions. Files: `src/kalshi/client.py`,
+`src/kalshi/emulator.py`, `src/paper/trader.py`, `tests/test_kalshi_v2_schema.py` (new),
+`.github/workflows/demo_live.yml` (new), `site/content/suggestions.json` (three appended rows),
+and this section of `COORDINATION.md`.
+**Not touched:** `pipeline/`, `docs/`, `scripts/`, `python/`, `data/`, root `*.html`, and the
+`docs/live-sports.html` / `docs/data/kalshi_sports.json` capture (reviewed only; findings below).
+
+**Claim:** no other session's files. The `src/` tree was built by `arena-1936f527` (merged) and is
+not claimed by any currently active session; this session only edits the files listed above.
+
+### Tasks
+| # | Task | Status | Files |
+|---|---|---|---|
+| U01 | Verify the user-supplied Ed25519 key loads and derives the published public key | done | none (in-memory only) |
+| U02 | Align `src/kalshi/client.py` with the real v2 order schema (`/portfolio/events/orders`, unified book) and `/markets/{ticker}/orderbook` | done | `src/kalshi/client.py` |
+| U03 | Teach the emulator the same v2 endpoints (aliases) so the signed HTTP path stays testable | done | `src/kalshi/emulator.py` |
+| U04 | Make `LIVE_DEMO` signal provenance explicit and fail closed; never mix synthetic signals into verified reports | done | `src/paper/trader.py` |
+| U05 | Regression tests asserting the exact v2 request payload and emulator aliases | done (269 passed) | `tests/test_kalshi_v2_schema.py` |
+| U06 | Scheduled fail-closed demo-live workflow (uses repo secrets; records evidence, never commits key material) | done | `.github/workflows/demo_live.yml` |
+| U07 | Review the real Kalshi sports capture + live-sports page; log suggestions | done | `site/content/suggestions.json`, this file |
+| U08 | Final integration: PR to `main`, merge, confirm Pages, record | in progress | this file |
+
+### Findings so far
+- The supplied key is valid Ed25519 PKCS#8; derived public key
+  `3d9e7741cf73ab58eaf31f7205b427b3962a505089a2347570185dda9236bfc5` matches
+  `artifacts/signing_selfcheck.json`. Key used in memory only; never written to the repo.
+- **Real bug:** `src/kalshi/client.py::place_order` POSTs `/orders` and `order_book` GETs
+  `/orderbooks/{ticker}` — both are emulator-only paths. Against the real demo host these are not
+  the documented v2 routes (`POST /portfolio/events/orders`, `GET /markets/{ticker}/orderbook`),
+  so the dashboard/paper trader cannot trade live even when credentials exist. The separate
+  top-level `src/kalshi_client.py` already implements the v2 schema; this session aligns the
+  client the dashboard and trader actually use.
+- Sandbox egress still blocks `external-api.demo.kalshi.co` (curl 35), so live calls can only be
+  exercised from a GitHub-hosted runner.
+- Repo secret scope: `gh secret set` fails with `403 Resource not accessible by integration`
+  (token lacks `actions: write`), so no secret can be stored from this session. The workflow is
+  written to run when the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, and to record a
+  `blocked` evidence file instead of failing when they are absent.
+- **Confirmed on main (2026-12-17T03:47Z):** triggered the existing read-only
+  `demo-paper.yml` (`mode=demo-read`, run 49970475715). Annotation: *"KALSHI_* secrets absent —
+  preflight skipped, nothing placed."* So no demo credential exists in the repo and no demo order
+  can be placed by any workflow until the owner adds the two secrets. The run's only red step was
+  its evidence-commit step, not the preflight.
+- **End-to-end proof of the v2 path (local, emulator):** the paper trader placed 8 signed orders
+  through `POST /portfolio/events/orders`, and every pick/trade row carries
+  `signal_source=SIMULATED_FIXTURE`. Tests: `tests/test_kalshi_v2_schema.py` (17 cases) plus the
+  pre-existing emulator suite.
+- **Real capture reviewed (not edited):** `docs/data/kalshi_sports.json` (`data_class: LIVE`,
+  generated 2026-12-17T03:41:08Z) holds 12 markets with books/candles, 50 resolutions, 8 jumps and
+  85 provenance rows (URL + status + retrieval time + SHA-256). `docs/live-sports.html` renders
+  price/depth/jumps/resolutions and labels every jump cause `unverified`. Two gaps logged as
+  suggestions: no seconds-scale window (starts at 5m) and no news-search lead on a jump.
+- **Suggestions added** to `site/content/suggestions.json`: seconds window, jump news-search lead,
+  drive demo intents from the real captured universe (which is `LIVE` and can satisfy the
+  demo-trade provenance gate).
+
+### Integration record — `arena-5275780a`
+
+| Item | Record |
+|---|---|
+| Pull request | **#63** — https://github.com/itchywonton558-del/Zencoryx3/pull/63 (`arena/5275780a-zencoryx3` → `main`) |
+| CI | `tests + site checks` **SUCCESS** (both check entries) |
+| Merge | `gh pr merge 63 --merge` at **2026-12-17T03:53:49Z**, merge commit **`e353635d34c13e0031cb99d2472b226089802972`** |
+| Pages deploy | run **49971325021** → **success**; Pages API reports `status: built`, `source: {branch: main, path: /}` |
+| Live check | `https://itchywonton558-del.github.io/Zencoryx3/site/suggestions.html` fetched after deploy and shows the three new suggestion rows |
+| Tests on the merged tree | `386 passed` (`tests/ python/tests`) |
+| Open blockers (non-blocking) | `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` repo secrets absent (confirmed by `demo-paper.yml` run 49970475715); Kalshi order acceptance still unproven from the sandbox; all trading numbers remain SIMULATED |
+
 ## Session `arena/643c3124` (branch `arena/643c3124-zencoryx3`, base `94c7ab3` → merged `main` `f78ab0c`) — 2026-12-17
 
 **Claim, pushed before the first file change.** Task IDs use the `K` prefix, which no earlier
@@ -662,12 +733,12 @@ except for the two deliberate one-line appends named below.
 
 | ID | Task | Status | Owner | Files (all new unless marked) |
 |---|---|---|---|---|
-| K01 | Capture the real Kalshi **sports** market universe (NBA / NFL / NCAAF / NCAAB M+W) with order books, candlestick history, resolutions and per-payload provenance | in progress | arena/643c3124 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py` |
-| K02 | Scheduled capture job on GitHub runners (the only host with egress to `external-api.demo.kalshi.co`) | in progress | arena/643c3124 | `.github/workflows/kalshi_sports.yml` |
-| K03 | Live sports board page: price chart (seconds/minutes/hours), book ladder, liquidity, ≥$0.10 jumps, YES/NO resolution table, provenance footer | in progress | arena/643c3124 | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/data/kalshi_sports.json` |
-| K04 | Nav entry for K03 | in progress | arena/643c3124 | `docs/assets/js/site.js` (**one appended link only**) |
-| K05 | Smoke/render guard for the new page | in progress | arena/643c3124 | `tools/smoke_pages.mjs` (**page list only, if a change is needed**) |
-| K06 | Final integration: PR → `main`, merge, Pages deploy confirmed, record here | in progress | arena/643c3124 | this section |
+| K01 | Capture the real Kalshi **sports** market universe (NBA / NFL / NCAAF / NCAAB M+W) with order books, candlestick history, resolutions and per-payload provenance | done | arena/643c3124 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py` |
+| K02 | Scheduled capture job on GitHub runners (the only host with egress to `external-api.demo.kalshi.co`) | done | arena/643c3124 | `.github/workflows/kalshi_sports.yml` |
+| K03 | Live sports board page: price chart (seconds/minutes/hours), book ladder, liquidity, ≥$0.10 jumps, YES/NO resolution table, provenance footer | done | arena/643c3124 | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/data/kalshi_sports.json` |
+| K04 | Nav entry for K03 | done | arena/643c3124 | `docs/assets/js/site.js` (**one appended link only**) |
+| K05 | Smoke/render guard for the new page | done | arena/643c3124 | `tools/smoke_pages.mjs` (**page list only, if a change is needed**) |
+| K06 | Final integration: PR → `main`, merge, Pages deploy confirmed, record here | done | arena/643c3124 | this section |
 
 **Non-overlap statement.** I do not touch `pipeline/`, `python/`, `src/`, `site/`, `assets/`, root
 `*.html`, `docs/*.html` (other than the new page), `docs/data/*.json` (other than the new file),
@@ -794,6 +865,10 @@ HEAD
 
 ---
 
+---
+
+---
+
 # Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
 | Field | Value |
@@ -863,7 +938,42 @@ price, schedule, injury or Kalshi response was fetched or claimed.
   four per-control tables collapsed into one until each got its own holder (caught by the headless
   smoke test row count, not by eye).
 
-### PR / deploy record (filled after integration)
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | **PR #59** https://github.com/itchywonton558-del/Zencoryx3/pull/59 — merged **2026-12-17T03:54:58Z**, merge commit `22efbe68834cdd1d7c8a597b505b6b32a81e9b82`; Pages deploy for `22efbe6` **success** (a later main commit `7c927cf` also deployed green). Live check: `docs/falsification.html` reads "four worlds / four synthetic controls". |
+| F-18 found after deploy | Every **Flagged for review** row linked to `docs/docs/...` (404) — the builder wrote repository-root paths while the page resolves them inside `docs/`. Fixed in the builder, `check-site` now validates JSON-rendered links (`data_links` counter), and `tests/test_flagged_links.py` pins it. This is the second bug the headless/live checks caught on this page family. |
+
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
 
 ### PR / deploy record (filled after integration)
 
@@ -922,6 +1032,66 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 - Rebase note: resolved 3 pure-append conflicts in `COORDINATION.md` across rebases onto `3ed515d`, `f518fbe`, and `229058f` via union merge (all prior sessions' records preserved intact; zero code conflicts).
 - Integration: PR #57 (https://github.com/itchywonton558-del/Zencoryx3/pull/57) merged 2026-12-17 03:48:38 UTC as `75b67ad579af5c0edc64395b4a96e145ea475675`. Main CI run `49970643894` passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49970643894). GitHub Pages deploy run `49970650209` succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49970650209); Pages API status `built`; verified live HTML & JSON served at https://itchywonton558-del.github.io/Zencoryx3/docs/verified-slate.html and https://itchywonton558-del.github.io/Zencoryx3/docs/data/verified_slate.json.
 
+### K01–K06 outcome (2026-12-17, executed — nothing below is asserted from memory)
+
+| Item | Result |
+|---|---|
+| Live page | https://itchywonton558-del.github.io/Zencoryx3/docs/live-sports.html (fetched after deploy, renders LIVE capture) |
+| Capture document | `docs/data/kalshi_sports.json` — 20 markets (12 games + 8 props), 50 resolutions, order books for all 20, 2,846 chart points, 0 request errors, 109 provenance rows |
+| Series found | 12 of 17 candidates. Absent (HTTP 404, recorded not invented): `KXNBATHREES`, `KXNFLRUSHYDS`, `KXNFLRECEPTIONS`, `KXNCAABPTS`, `KXNCAAWBPTS` |
+| Exchange | `GET /exchange/status` → `exchange_active: true`, `trading_active: true` |
+| Workflow | `.github/workflows/kalshi_sports.yml` — dispatch run 49971083332 and earlier runs all **success**; commits only on change; requests the Pages deploy explicitly because a `GITHUB_TOKEN` push does not trigger it |
+
+**PRs (each merged without waiting, per the standing instruction)**
+
+| PR | Merge commit | What it fixed |
+|---|---|---|
+| #54 | `c266ff1` | capture + page + workflow + 15 offline tests |
+| #56 | `2db7717` | prop lines, decided-market exclusion, chart seconds→ms bug, flags K-F1…K-F7, questions Q-K1…Q-K4 |
+| #58 | `05caf25` | games/props split; `tools/assert_live_sports.mjs` render guard (the smoke test alone could not see an empty-state fallback) |
+| #61 | `13651e2` | a one-sided quote (0.00/1.00) is not tradable — it was averaging to a 0.50 mid and filling the props board with finished markets |
+
+**Verification (executed this session, against the exchange, not against my own output)**
+
+| Check | Compared | Result |
+|---|---|---|
+| Resolution integrity | `GET /markets/KXNBAPRA-26DEC16GSWIND-INDANEMBHARD2-15` | `result=yes`, `settlement_ts=2026-12-17T03:02:05.752695Z`, `settlement_value=1.0000` — identical to the capture |
+| Quote integrity | `GET /series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15/candlesticks?period_interval=1` | candle `1797479520` (03:52Z) yes_bid close **0.23**, yes_ask close **0.34** — exactly the quote the 03:52:41Z capture recorded |
+| Field integrity | `GET /markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15` | `floor_strike 14.5`, `strike_type greater`, OI 10.00, volume 10.00, sizes 457.80, close `2026-12-19T01:30:00Z` — all as published |
+| Local suite | `pytest tests/ python/tests` | 364 passed (19 in `tests/test_kalshi_sports.py`) |
+| Site contract | `python -m pipeline.cli check-site` | 23 pages, 76 internal links, 0 secret hits, ledger ok, 7 prereg verified |
+| Render | `node tools/smoke_pages.mjs` / `node tools/assert_live_sports.mjs` | all pages clean / 8 assertions pass (rows required, not just absence of errors) |
+
+**Irregularities and limits this session found (published on the page itself, K-F1…K-F7)**
+
+- No DraftKings price exists, so the "beats the price" column is absent rather than guessed. **No pick is published.**
+- Only API record links are published: the kalshi.com human-facing URL pattern was not verified, so it is not guessed.
+- Jump causes are not asserted; the column says *unverified*.
+- A prop's line is shown as the exchange states it (`floor_strike` + `strike_type`), never re-derived.
+- No demo order was placed and no credential was used: the pasted key is still compromised and must be rotated (REQ-08 / X24-42 lineage). The capture needs no credentials at all.
+- `docs/data/kalshi_sports.json` is 450 KB and is rewritten every capture that changes it; if that becomes a problem, the fix is to keep only the last 24 h of chart points.
+
+### Log addendum
+- 2026-12-17: claim pushed before any file change; `main` fast-forwarded to `f78ab0c` first.
+- 2026-12-17: PRs #54, #56, #58, #61 merged; each conflict on `COORDINATION.md` resolved as a union with the other session's section kept in full (no entries dropped).
+- 2026-12-17: discovered mid-session that `tools/smoke_pages.mjs` cannot see an empty-state fallback (it only fails on thrown errors or the load banner), which is how a broken table passed CI. Added `tools/assert_live_sports.mjs` to require rows.
+- 2026-12-17: `KXNBAPTS`/`KXNBAREB`/`KXNBAAST`/`KXNBAPRA` exist but `KXNBATHREES` does not; the candidate list is now published with its 404s rather than silently trimmed.
+- 2026-12-17: the capture job holds `actions: write` solely to dispatch `pages.yml`; without it a token-pushed data commit would never redeploy the site.
+
+
+### K06 closed — final record (2026-12-17)
+
+| Item | Record |
+|---|---|
+| Final PR | **#64** https://github.com/itchywonton558-del/Zencoryx3/pull/64 — merged as `7c927cf` (CI: tests + site checks pass) |
+| Deploy | `Deploy GitHub Pages` run 49971703858 **success**; Pages API reports `built` for `7c927cf` |
+| Live page | https://itchywonton558-del.github.io/Zencoryx3/docs/live-sports.html — fetched after the deploy, serving the live capture with real quotes, props with lines, and YES/NO resolutions |
+| Data currency | the scheduled job (cron `*/30`) keeps `docs/data/kalshi_sports.json` fresh and asks for a deploy each time it changes |
+| Sessions before this one said | that no sports or Kalshi data could be verified. That was true of their sandbox and is still true of `curl` here; it stopped being true of the project once the capture moved to a runner and the page-fetcher channel was used to verify values |
+| Still open | K-F1…K-F7 (no sportsbook price, no jump causes, demo liquidity, 404 prop series, no game logs, paper settlement from official finals, human-facing URL pattern). None blocks publication; each is on the page with the source it needs |
+
+- All six K tasks are **done**. Nothing was published that was not read from an exchange response, and every request behind every published number is listed in `provenance` with its SHA-256.
+
 ---
 
 ## Session arena-85d858bc (current branch `arena/85d858bc-zencoryx3`) — 2026-12-17
@@ -933,8 +1103,8 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 ### Scope and coordination
 - Read the existing task board and claimed T18 before audit edits. Work remains on the Arena-assigned branch.
 - Narrowed after identifying parallel PRs #34 (source validation / daily refresh), #35 (workflow/provenance audit), #39 (live collectors), #57 (V01 inputs), #61 (Kalshi market filter), and #64–#67 (live-board integration, refresh, and rendered-link validation). This task audits the built Pages surface and row-level source-link contract only; it does not change site, workflow, or data files owned by those sessions.
-- Audit is GitHub-only. No external connectors, credentials, Kalshi key, authenticated service, or trades were used. External source URLs and response bodies were not fetched.
-- Only the requested review report and this coordination section are changed. Findings that need implementation are assigned below rather than fixed here.
+- The T18 audit is GitHub-only. No external connectors, credentials, Kalshi key, authenticated service, or trades were used; this audit did not fetch external source URLs or response bodies. Main’s K06 close-out separately records direct Kalshi API spot checks for three claims, which T18 did not reproduce; the report distinguishes that project-recorded evidence from raw response bodies retained in the repository.
+- Only the requested review report and this coordination section were changed for T18. Findings that need implementation are assigned below rather than fixed here.
 
 ### Audited deployment and reproducible results
 - Audited `origin/main` commit `d6ff1839876c14f7523b58f98cd0f4c7c756ce7b`. Pages workflow run [49972569277](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49972569277) succeeded; Pages API status is `built`. Artifact metadata is 421,261 bytes, digest `sha256:bcf44846886a29fa692bc80814292b383bdb84c55b974dd911494dc77d3bf4bb`. The exact ZIP was not obtained; a prior `gh run download` returned EOF, so row counts are from a build reconstruction of the deployed commit, not a byte-for-byte artifact inspection.
@@ -954,5 +1124,5 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 | T18-R4 | P2 | `arena/01bf323f` / Pages integration | Scope blanket row-link wording to source-bearing claims; explicitly identify derived/simulated/control/question rows and distinguish official league sources from partners/aggregators. |
 
 ### Rebase and integration record — arena-85d858bc
-- The branch was aligned to main at `13651e2` during the audit; main then advanced through PRs #64–#67. This report and section have been refreshed to the latest deployed main commit `d6ff183`; the current-main union will be preserved before PR creation.
-- No site, workflow, or data files were changed. The exact uploaded artifact ZIP and external official-source responses remain unverified.
+- The branch was aligned to main at `13651e2` during the audit; main then advanced through PRs #64–#67. This report and section have been refreshed to the latest deployed main commit `d6ff183`. The integration conflict in `COORDINATION.md` was resolved as a union, retaining main’s K01–K06 record and this T18 section.
+- No site, workflow, or data files were changed for T18. The exact uploaded artifact ZIP was not inspected; T18 did not fetch external official-source responses. The three K06 spot checks are documented in main’s coordination record but their raw response bodies are not retained for independent replay.

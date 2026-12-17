@@ -9,15 +9,18 @@ Scope (superset used by this project):
   GET    /trade-api/v2/status
   GET    /trade-api/v2/markets            ?status=&tickers=&limit=
   GET    /trade-api/v2/markets/{ticker}
-  GET    /trade-api/v2/orderbooks/{ticker}
+  GET    /trade-api/v2/markets/{ticker}/orderbook
+  GET    /trade-api/v2/orderbooks/{ticker}       (legacy alias)
   GET    /trade-api/v2/events             ?status=&limit=
   GET    /trade-api/v2/events/{ticker}
   GET    /trade-api/v2/portfolio/balance
   GET    /trade-api/v2/portfolio/positions
   GET    /trade-api/v2/portfolio/orders
   GET    /trade-api/v2/portfolio/trades
-  POST   /trade-api/v2/orders
-  DELETE /trade-api/v2/orders/{id}
+  POST   /trade-api/v2/portfolio/events/orders   (v2 unified book)
+  POST   /trade-api/v2/orders                    (legacy alias)
+  DELETE /trade-api/v2/portfolio/events/orders/{id}
+  DELETE /trade-api/v2/orders/{id}               (legacy alias)
   GET    /trade-api/v2/settlements
   GET    /trade-api/v2/news               (dashboard jump feed; sim or web sourced)
   POST   /trade-api/v2/sim/accelerate     (demo/test time travel)
@@ -176,25 +179,30 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
             return jsonify({"error": "market not found"}), 404
         return jsonify(market_json(m))
 
-    @app.get(f"{API_PREFIX}/orderbooks/<path:ticker>")
-    def orderbook(ticker: str):
+    def _orderbook_payload(ticker: str):
         m = engine.markets.get(ticker)
         if not m:
-            return jsonify({"error": "market not found"}), 404
+            return None
         b = engine.book_of(m)
-        return jsonify({"orderbook": {"yes": b["yes"], "no": b["no"]},
-                        "ticker": ticker, "simulated": True})
-    @app.get(f"{API_PREFIX}/markets/<path:obticker>/orderbook")
-    def market_orderbook(obticker: str):
-        # Real-path alias (singular /orderbook under /markets) for the
-        # production client's orderbook() lookup.
-        mm = engine.markets.get(obticker)
-        if not mm:
-            return jsonify({"error": "market not found"}), 404
-        bb = engine.book_of(mm)
-        return jsonify({"orderbook": {"yes": bb["yes"], "no": bb["no"]},
-                        "ticker": obticker, "simulated": True})
+        return {"orderbook": {"yes": b["yes"], "no": b["no"]},
+                "ticker": ticker, "simulated": True}
 
+    # Real v2 route (also the path the production client's orderbook() uses).
+    # The /orderbooks/{ticker} alias below is kept so older callers and
+    # recorded captures keep working.
+    @app.get(f"{API_PREFIX}/markets/<path:ticker>/orderbook")
+    def orderbook(ticker: str):
+        payload = _orderbook_payload(ticker)
+        if payload is None:
+            return jsonify({"error": "market not found"}), 404
+        return jsonify(payload)
+
+    @app.get(f"{API_PREFIX}/orderbooks/<path:ticker>")
+    def orderbook_alias(ticker: str):
+        payload = _orderbook_payload(ticker)
+        if payload is None:
+            return jsonify({"error": "market not found"}), 404
+        return jsonify(payload)
 
     @app.get(f"{API_PREFIX}/markets/<path:ticker>/history")
     def market_history(ticker: str):
@@ -274,8 +282,62 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
         return jsonify({"trades": out, "simulated": True})
 
     # ---------------- trading ------------------------------------------------
+    def _submit_v2(b: dict):
+        """Convert a v2 unified-book payload to the engine's long-only legs.
+
+        v2 has no yes/no field: ``bid`` is a buy of YES, ``ask`` is a sell of
+        YES, which is economically a buy of NO at the complement. The emulator
+        only carries long positions, so both map to a buy.
+        """
+        ticker = b.get("ticker")
+        if not ticker:
+            return 400, {"error": "ticker is required", "code": "INVALID_PARAMETER"}
+        side = str(b.get("side", "")).lower()
+        if side not in ("bid", "ask"):
+            return 400, {"error": "side must be 'bid' or 'ask'",
+                         "code": "INVALID_PARAMETER"}
+        try:
+            yes_cents = int(round(float(b.get("price")) * 100))
+        except (TypeError, ValueError):
+            return 400, {"error": "price must be dollars, e.g. 0.57",
+                         "code": "INVALID_PARAMETER"}
+        if not 1 <= yes_cents <= 99:
+            return 400, {"error": "price must be 1..99 cents",
+                         "code": "INVALID_PARAMETER"}
+        try:
+            count = int(float(b.get("count", 1)))
+        except (TypeError, ValueError):
+            return 400, {"error": "count must be a number",
+                         "code": "INVALID_PARAMETER"}
+        if count <= 0:
+            return 400, {"error": "count must be positive",
+                         "code": "INVALID_PARAMETER"}
+        if side == "bid":
+            action, leg, leg_price = "buy", "yes", yes_cents
+        else:
+            action, leg, leg_price = "buy", "no", 100 - yes_cents
+        order_type = ("market" if str(b.get("time_in_force", ""))
+                      == "immediate_or_cancel" else "limit")
+        try:
+            o = engine.submit_order(
+                ticker=ticker, action=action, side=leg, price=leg_price,
+                count=count, order_type=order_type,
+                client_order_id=b.get("client_order_id", ""))
+        except (KeyError, ValueError) as exc:
+            return 400, {"error": str(exc), "code": "INVALID_PARAMETER"}
+        if o.status == "rejected":
+            return 400, {"error": "insufficient buying power",
+                         "code": "insufficient_balance"}
+        return 201, {"order": order_json(o)}
+
+    @app.post(f"{API_PREFIX}/portfolio/events/orders")
+    def place_order_v2():
+        status, payload = _submit_v2(request.get_json(silent=True) or {})
+        return jsonify(payload), status
+
     @app.post(f"{API_PREFIX}/orders")
     def place_order():
+        # Legacy emulator route kept for recorded captures / older callers.
         b = request.get_json(silent=True) or {}
         try:
             o = engine.submit_order(
@@ -289,6 +351,14 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
             return jsonify({"error": "insufficient buying power",
                             "code": "insufficient_balance"}), 400
         return jsonify({"order": order_json(o)}), 201
+
+    @app.delete(f"{API_PREFIX}/portfolio/events/orders/<path:oid>")
+    def cancel_v2(oid: str):
+        try:
+            o = engine.cancel_order(oid)
+        except KeyError:
+            return jsonify({"error": "order not found"}), 404
+        return jsonify({"order": order_json(o)})
 
     @app.delete(f"{API_PREFIX}/orders/<path:oid>")
     def cancel(oid: str):
