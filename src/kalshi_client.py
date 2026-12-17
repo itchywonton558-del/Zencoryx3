@@ -30,7 +30,7 @@ import base64
 import os
 import time
 import uuid
-from urllib.parse import urlparse
+from urllib.parse import quote, urlencode, urlparse
 
 try:
     import requests
@@ -38,7 +38,7 @@ except ImportError:  # pragma: no cover - exercised only without requests
     requests = None
 
 try:
-    from cryptography.hazmat.primitives import serialization, hashes
+    from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ed25519, padding, rsa
 except ImportError:  # pragma: no cover
     serialization = None
@@ -104,6 +104,34 @@ class KalshiClient:
     def authenticated(self) -> bool:
         return bool(self.key_id and self._key is not None)
 
+    # -------------------------------------------------------------- path safety
+    @staticmethod
+    def _assert_safe_path(path: str) -> None:
+        """Refuse a path that could move a signed request off its endpoint.
+
+        The signature covers ``method + path``. A path that starts with ``//``
+        or contains ``..`` would let a caller (or a hostile ticker string) sign
+        one endpoint while requesting another, so such paths are rejected
+        before anything is signed or sent.
+        """
+        if not isinstance(path, str) or not path:
+            raise KalshiError("request path must be a non-empty string")
+        if not path.startswith("/") or path.startswith("//"):
+            raise KalshiError(f"request path must be root-relative: {path!r}")
+        if "\\" in path:
+            raise KalshiError(f"request path must not contain backslashes: {path!r}")
+        if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in path):
+            raise KalshiError(f"request path must not contain control characters: {path!r}")
+        bare = path.split("?")[0]
+        if ".." in bare.split("/"):
+            raise KalshiError(f"request path must not contain traversal segments: {path!r}")
+
+    @staticmethod
+    def _query(params: dict | None) -> str:
+        """URL-encode query parameters; tickers and cursors are opaque strings."""
+        clean = {k: v for k, v in (params or {}).items() if v is not None}
+        return urlencode(clean, doseq=True)
+
     # ------------------------------------------------------------------ signing
     def _sign(self, timestamp_ms: str, method: str, path: str) -> str:
         # Query string is removed before signing; body is never signed.
@@ -123,36 +151,43 @@ class KalshiClient:
     def _request(self, method: str, path: str, body: dict | None = None) -> dict:
         if self._session is None:
             raise KalshiError("requests not installed; cannot call Kalshi API")
+        self._assert_safe_path(path)
         url = self.base + path
         data = None
         if body is not None:
             import json as _json
             data = _json.dumps(body)
+        # allow_redirects=False: the request carries signed KALSHI-ACCESS-*
+        # headers, so a redirect must never be followed to another host.
         resp = self._session.request(method, url, headers=self._headers(method, path, body),
-                                     data=data, timeout=20)
+                                     data=data, timeout=20, allow_redirects=False)
+        if 300 <= resp.status_code < 400:
+            raise KalshiError(
+                f"{method} {path} -> {resp.status_code} redirect refused "
+                f"(Location: {resp.headers.get('Location', 'none')})")
         if resp.status_code >= 400:
             raise KalshiError(f"{method} {path} -> {resp.status_code}: {resp.text[:500]}")
         return resp.json()
 
     # ------------------------------------------------------------------ public
     def get_markets(self, limit: int = 100, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in {"limit": limit, **params}.items())
+        q = self._query({"limit": limit, **params})
         return self._request("GET", f"/markets?{q}")
 
     def get_market(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}")
+        return self._request("GET", f"/markets/{quote(str(ticker), safe='')}")
 
     def get_orderbook(self, ticker: str, depth: int = 10) -> dict:
-        return self._request("GET", f"/markets/{ticker}/orderbook?depth={depth}")
+        return self._request("GET", f"/markets/{quote(str(ticker), safe='')}/orderbook?depth={depth}")
 
     def get_events(self, limit: int = 100, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in {"limit": limit, **params}.items())
+        q = self._query({"limit": limit, **params})
         return self._request("GET", f"/events?{q}")
 
     def get_market_history(self, ticker: str, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in params.items())
+        q = self._query(params)
         suffix = f"?{q}" if q else ""
-        return self._request("GET", f"/markets/{ticker}/history{suffix}")
+        return self._request("GET", f"/markets/{quote(str(ticker), safe='')}/history{suffix}")
 
     def get_resolved_markets(self, limit: int = 100, **params) -> list[dict]:
         """Markets that have resolved, with their YES/NO result.
@@ -173,26 +208,26 @@ class KalshiClient:
         return self._request("GET", "/portfolio/balance")
 
     def get_positions(self, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in params.items())
+        q = self._query(params)
         return self._request("GET", f"/portfolio/positions?{q}")
 
     def get_fills(self, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in params.items())
+        q = self._query(params)
         return self._request("GET", f"/portfolio/fills?{q}")
 
     def get_orders(self, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in params.items())
+        q = self._query(params)
         return self._request("GET", f"/portfolio/orders?{q}")
 
     def get_order(self, order_id: str) -> dict:
-        return self._request("GET", f"/portfolio/orders/{order_id}")
+        return self._request("GET", f"/portfolio/orders/{quote(str(order_id), safe='')}")
 
     def get_historical_orders(self, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in params.items())
+        q = self._query(params)
         return self._request("GET", f"/historical/orders?{q}")
 
     def get_trades(self, **params) -> dict:
-        q = "&".join(f"{k}={v}" for k, v in params.items())
+        q = self._query(params)
         return self._request("GET", f"/portfolio/trades?{q}")
 
     # ------------------------------------------------------------------ trading

@@ -37,6 +37,8 @@ restricted), so ``probe()`` records the transport result rather than asserting s
 from __future__ import annotations
 
 import json
+import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -57,7 +59,7 @@ class Response:
     method: str
     data: dict[str, Any] | None = None
     error: str = ""
-    error_kind: str = ""        # "network" | "http" | "decode" | "signing" | ""
+    error_kind: str = ""        # "network" | "http" | "decode" | "signing" | "safety" | ""
     elapsed_ms: int = 0
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,12 +69,26 @@ class Response:
 class KalshiClient:
     def __init__(self, env: str = "demo", *, signer: Signer | None = None,
                  base_url: str | None = None, timeout: float = 15.0,
-                 key_id_value: str | None = None):
+                 key_id_value: str | None = None,
+                 allow_demo_mutations: bool = False):
         self.env = env
         self.base_url = (base_url or BASES.get(env, BASES["demo"])).rstrip("/")
         self.timeout = timeout
         self._signer = signer
         self._key_id = key_id_value or (signer.key_id if signer else None)
+        # Mutations are disabled by default and require two explicit opt-ins. There is no
+        # live-account path: both checks must pass and the environment must be `demo`.
+        self.allow_demo_mutations = bool(allow_demo_mutations)
+
+    def _mutations_enabled(self) -> bool:
+        parsed = urllib.parse.urlsplit(self.base_url)
+        demo_hosts = {"demo-api.kalshi.co", "external-api.demo.kalshi.co"}
+        is_demo_url = (parsed.scheme == "https" and parsed.hostname in demo_hosts
+                       and parsed.username is None and parsed.password is None
+                       and parsed.port in (None, 443) and parsed.path in ("", "/"))
+        return (self.env in {"demo", "demo-alt"} and is_demo_url
+                and self.allow_demo_mutations
+                and os.environ.get("KALSHI_ENABLE_DEMO_ORDERS") == "1")
 
     # -- auth ---------------------------------------------------------------------------
     @property
@@ -93,6 +109,13 @@ class KalshiClient:
                 body: dict[str, Any] | None = None, signed: bool = False,
                 extra_headers: dict[str, str] | None = None) -> Response:
         url, signed_path = self._url(path, params)
+        method = method.upper()
+        if method not in {"GET", "HEAD", "OPTIONS"} and not self._mutations_enabled():
+            return Response(False, None, url, method,
+                            error=("order/account mutations disabled; demo requires "
+                                   "allow_demo_mutations=True and "
+                                   "KALSHI_ENABLE_DEMO_ORDERS=1"),
+                            error_kind="safety")
         headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
         if extra_headers:
             headers.update(extra_headers)
@@ -186,6 +209,10 @@ class KalshiClient:
         leg is expressed as its YES complement (``100 - p`` cents).
         """
         side, action = side.lower(), action.lower()
+        if not isinstance(count, int) or isinstance(count, bool) or count <= 0:
+            raise ValueError("count must be a positive integer")
+        if not ticker or not ticker.strip():
+            raise ValueError("ticker must be non-empty")
         if side not in ("yes", "no"):
             raise ValueError(f"side must be 'yes' or 'no', got {side!r}")
         if action not in ("buy", "sell"):
@@ -193,10 +220,10 @@ class KalshiClient:
         cents = yes_price if side == "yes" else no_price
         if cents is None:
             raise ValueError(f"missing {'yes_price' if side == 'yes' else 'no_price'}")
-        if not 1 <= int(cents) <= 99:
-            raise ValueError(f"price must be 1..99 cents, got {cents!r}")
+        if not isinstance(cents, int) or isinstance(cents, bool) or not 1 <= cents <= 99:
+            raise ValueError(f"price must be an integer from 1..99 cents, got {cents!r}")
         if side == "no":
-            cents = 100 - int(cents)
+            cents = 100 - cents
         book_side = "bid" if (action == "buy") == (side == "yes") else "ask"
         return {
             "ticker": ticker,
@@ -212,31 +239,27 @@ class KalshiClient:
                      yes_price: int | None = None, no_price: int | None = None,
                      order_type: str = "limit", client_order_id: str | None = None,
                      schema: str = "v2") -> Response:
-        """Place an order. ``schema='v2'`` (default) uses the current events endpoint;
-        ``schema='legacy'`` reproduces the deprecated pre-410 payload for reference."""
-        if schema == "v2":
-            body = self._event_order_body(ticker=ticker, side=side, action=action,
-                                          count=count, yes_price=yes_price,
-                                          no_price=no_price,
-                                          client_order_id=client_order_id)
-            return self.request("POST", "/portfolio/events/orders", body=body, signed=True)
-        if schema != "legacy":
-            raise ValueError(f"unknown order schema {schema!r}")
-        body = {
-            "ticker": ticker, "client_order_id": client_order_id or f"zen-{int(time.time()*1000)}",
-            "side": side.lower(), "action": action.lower(), "count": int(count),
-            "type": order_type,
-        }
-        if yes_price is not None:
-            body["yes_price"] = int(yes_price)
-        if no_price is not None:
-            body["no_price"] = int(no_price)
-        return self.request("POST", "/portfolio/orders", body=body, signed=True)
+        """Place an order using the current events endpoint only.
+
+        The retained `schema` argument is compatibility-only; the deprecated endpoint is
+        deliberately refused and cannot be selected for a request.
+        """
+        if schema != "v2":
+            raise ValueError(f"unsupported or deprecated order schema {schema!r}")
+        body = self._event_order_body(ticker=ticker, side=side, action=action,
+                                      count=count, yes_price=yes_price,
+                                      no_price=no_price,
+                                      client_order_id=client_order_id)
+        return self.request("POST", "/portfolio/events/orders", body=body, signed=True)
 
     def cancel_order(self, order_id: str, schema: str = "v2") -> Response:
-        path = (f"/portfolio/events/orders/{order_id}" if schema == "v2"
-                else f"/portfolio/orders/{order_id}")
-        return self.request("DELETE", path, signed=True)
+        if schema != "v2":
+            return Response(False, None, self.base_url, "DELETE",
+                            error=f"unsupported or deprecated order schema {schema!r}",
+                            error_kind="safety")
+        if not isinstance(order_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", order_id):
+            raise ValueError("order_id must contain only letters, digits, '_' or '-'")
+        return self.request("DELETE", f"/portfolio/events/orders/{order_id}", signed=True)
 
     def resolved_markets(self, **params: Any) -> Response:
         """Markets that already carry a YES/NO result — the resolution feed."""
