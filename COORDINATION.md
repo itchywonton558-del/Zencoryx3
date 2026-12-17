@@ -1401,3 +1401,8 @@ no commit. Manual dispatch always bypasses the interval.
 | Watchdog first run on `main` | `snapshot_watchdog.yml` triggered by the merge push → **completed success**; age gate read newest snapshot (10 min old) and correctly **skipped** refresh+commit (no wasted run, no loop) |
 | Irregularity during integration | Vercel check on the PR reported `fail` with `upgradeToPro=build-rate-limit` — an external build rate limit, not a repository defect; non-required for merge. GitHub Pages (the published target) deployed successfully. |
 | Open after merge (non-blocking) | F-19 scheduler fix (owner settings) · F-20 9 open trades settle at server close times 2026-12-19/24 while cadence holds · F-21 key rotation + secrets (owner) · F-22 official ingestion adapters (future session) · Q11–Q14 |
+
+#### arena-561458a0 M03 diagnostics (2026-12-17 ~05:50Z)
+- Supabase relay v7 LIVE: `?action=probe` signed_balance http200 ($4,988–4,992; shared demo account — other sessions' `zen-*`/`DB8-*` orders present), `?action=execute&max=1` completes within caller timeout (max param added), gates all 200.
+- DK channel state: NFL event pages render WITHOUT odds (systematic, matches `dk_nfl_render_failure` fixture); NBA event-page odds render is FLAKY (DAL-PHI fixture captured `+229/−280` earlier; same page empty at 05:52); league-page schedule widgets lazy/empty; jina 429s recur under load (fail-closed retries).
+- No tradeable both-sides pair right now: Kalshi has no Dec17 KXNBAGAME events (gap persists), DK has not posted Dec18 NBA lines (sportsbookish/DFStud/ActionNetwork all show no book prices), Dec16 games started. First gated order pending DK posting Dec18 NBA lines or an NFL odds-bearing render; engine auto-places when data appears (re-run execute).

@@ -312,8 +312,9 @@ function evaluateCandidates(
 }
 
 // eslint-disable-next-line no-explicit-any
-async function runExecute(opts: { dryRun?: boolean } = {}): Promise<Record<string, any>> {
+async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}): Promise<Record<string, any>> {
   const dryRun = Boolean(opts.dryRun);
+  const maxFetches = Math.min(Math.max(opts.maxFetches ?? MAX_DK_FETCHES_PER_CYCLE, 1), MAX_DK_FETCHES_PER_CYCLE);
   const now = Date.now();
   const report: Record<string, any> = {
     ok: false, mode: "kalshi-demo-signed", dry_run: dryRun,
@@ -376,7 +377,7 @@ async function runExecute(opts: { dryRun?: boolean } = {}): Promise<Record<strin
   const day = new Date(now).toISOString().slice(0, 10);
   const deadline = now + DK_CYCLE_BUDGET_MS;
   for (const { row, event } of rows) {
-    if (dkFetches >= MAX_DK_FETCHES_PER_CYCLE) break;
+    if (dkFetches >= maxFetches) break;
     if (Date.now() > deadline) { report.refusals.push("dk_cycle_budget_exhausted"); break; }
     const alreadyOrdered = [...existingIds].some((id) => id.startsWith(`xv1:${event.event_ticker}:`));
     if (alreadyOrdered) { report.refusals.push(`already_ordered_today:${event.event_ticker}`); continue; }
@@ -505,7 +506,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     if (action === "execute") {
       const dryRun = url.searchParams.get("dry_run") === "1" || url.searchParams.get("mode") === "dry";
-      const result = await runExecute({ dryRun });
+      // max=N caps DraftKings renders this run (1..3) so a cycle fits within
+      // caller timeouts; the daily dedupe gate still applies afterwards.
+      const maxFetches = Math.min(Math.max(Number(url.searchParams.get("max")) || MAX_DK_FETCHES_PER_CYCLE, 1), MAX_DK_FETCHES_PER_CYCLE);
+      const result = await runExecute({ dryRun, maxFetches });
       return json(req, 200, result);
     }
 
