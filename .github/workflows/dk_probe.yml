@@ -1,0 +1,80 @@
+name: DK price source probe
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/561458a0-zencoryx3
+    paths:
+      - .github/workflows/dk_probe.yml
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe DraftKings endpoints
+        run: |
+          mkdir -p data/strategy_lab
+          python3 - << 'PY'
+          import json, urllib.request, datetime, ssl
+          UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+          cands = [
+            "https://sportsbook.draftkings.com/api/v5/eventgroups/42648?format=json",
+            "https://sportsbook.draftkings.com/sites/US-SB/api/v5/eventgroups/42648?format=json",
+            "https://api.draftkings.com/sportsbook/v2/eventgroups/42648?format=json",
+            "https://sportsbook.draftkings.com/event/dal-mavericks-%40-phi-76ers/35200572?category=odds&subcategory=game-lines",
+            "https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines",
+          ]
+          out = {"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(), "results": []}
+          ctx = ssl.create_default_context()
+          for u in cands:
+            rec = {"url": u}
+            try:
+                req = urllib.request.Request(u, headers={
+                    "User-Agent": UA,
+                    "Accept": "application/json,text/html,*/*",
+                    "Accept-Language": "en-US,en;q=0.9",
+                    "Referer": "https://sportsbook.draftkings.com/",
+                })
+                r = urllib.request.urlopen(req, timeout=15, context=ctx)
+                body = r.read(300000)
+                rec["status"] = r.status
+                rec["ctype"] = r.headers.get("Content-Type", "")
+                rec["bytes"] = len(body)
+                text = body.decode("utf-8", "ignore")
+                if "json" in rec["ctype"] or text.lstrip().startswith("{"):
+                    try:
+                        j = json.loads(text)
+                        rec["json_keys"] = list(j.keys())[:20]
+                    except Exception as e:
+                        rec["json_err"] = str(e)[:100]
+                        rec["head"] = text[:300]
+                else:
+                    # hunt for odds-bearing markers in server-rendered HTML
+                    import re
+                    for pat in ["americanOdds", "american_odds", "\"price\"", "data-price",
+                                "moneyline", "odds-value", "outcomePrice", "eventPrice"]:
+                        n = text.count(pat)
+                        if n:
+                            rec.setdefault("markers", {})[pat] = n
+                    m = re.search(r".{120}moneyline.{200}", text, re.I | re.S)
+                    if m:
+                        rec["moneyline_ctx"] = m.group(0)[:400]
+                    rec["head"] = text[:200]
+            except Exception as e:
+                rec["error"] = type(e).__name__ + ": " + str(e)[:150]
+            out["results"].append(rec)
+          open("data/strategy_lab/dk_probe.json", "w").write(json.dumps(out, indent=2) + "\n")
+          print(json.dumps([{k: r.get(k) for k in ("url", "status", "error", "markers", "json_keys")}
+                            for r in out["results"]], indent=1))
+          PY
+      - name: Commit result
+        run: |
+          mkdir -p data/strategy_lab
+          git config user.name "arena-561458a0-bot"
+          git config user.email "arena-561458a0@users.noreply.github.com"
+          git add data/strategy_lab/dk_probe.json
+          git diff --cached --quiet || git commit -m "probe: draftkings price-source candidates (runner egress)"
+          git push
