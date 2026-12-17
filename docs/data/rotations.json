@@ -1,0 +1,354 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "data_class": "SIMULATED",
+ "note": "Synthetic roster with plausible minute shares. Demonstrates the model; it is not a real team and no real player's minutes are shown.",
+ "parameters": {
+  "core_absorb": 0.75,
+  "minutes_elasticity": 0.9,
+  "team_minutes": 240.0,
+  "core_size": 8
+ },
+ "healthy": {
+  "team": "SIM Team",
+  "team_minutes": 240.0,
+  "core_size": 8,
+  "core_absorb": 0.75,
+  "minutes_freed": 0,
+  "absorbed_by_core": 0.0,
+  "to_bench": 0.0,
+  "out": [],
+  "minutes": {
+   "p1": 34.8,
+   "p10": 7.68,
+   "p11": 6.24,
+   "p2": 31.68,
+   "p3": 29.04,
+   "p4": 26.88,
+   "p5": 24.96,
+   "p6": 23.52,
+   "p7": 21.84,
+   "p8": 20.16,
+   "p9": 13.2
+  },
+  "top8": [
+   {
+    "player_id": "p1",
+    "name": "SIM Player 1",
+    "season_share": 0.145,
+    "projected_minutes": 34.8,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p2",
+    "name": "SIM Player 2",
+    "season_share": 0.132,
+    "projected_minutes": 31.68,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p3",
+    "name": "SIM Player 3",
+    "season_share": 0.121,
+    "projected_minutes": 29.04,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p4",
+    "name": "SIM Player 4",
+    "season_share": 0.112,
+    "projected_minutes": 26.88,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p5",
+    "name": "SIM Player 5",
+    "season_share": 0.104,
+    "projected_minutes": 24.96,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p6",
+    "name": "SIM Player 6",
+    "season_share": 0.098,
+    "projected_minutes": 23.52,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p7",
+    "name": "SIM Player 7",
+    "season_share": 0.091,
+    "projected_minutes": 21.84,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p8",
+    "name": "SIM Player 8",
+    "season_share": 0.084,
+    "projected_minutes": 20.16,
+    "delta": 0.0
+   }
+  ],
+  "bench": [
+   {
+    "player_id": "p9",
+    "name": "SIM Player 9",
+    "season_share": 0.055,
+    "projected_minutes": 13.2,
+    "delta": 0.0
+   },
+   {
+    "player_id": "p10",
+    "name": "SIM Player 10",
+    "season_share": 0.032,
+    "projected_minutes": 7.68,
+    "delta": -0.0
+   },
+   {
+    "player_id": "p11",
+    "name": "SIM Player 11",
+    "season_share": 0.026,
+    "projected_minutes": 6.24,
+    "delta": 0.0
+   }
+  ]
+ },
+ "with_p1_out": {
+  "team": "SIM Team",
+  "team_minutes": 240.0,
+  "core_size": 8,
+  "core_absorb": 0.75,
+  "minutes_freed": 34.8,
+  "absorbed_by_core": 26.1,
+  "to_bench": 8.7,
+  "out": [
+   {
+    "player_id": "p1",
+    "name": "SIM Player 1",
+    "status": "Out"
+   }
+  ],
+  "minutes": {
+   "p1": 0.0,
+   "p10": 10.144,
+   "p11": 8.242,
+   "p2": 36.323,
+   "p3": 33.296,
+   "p4": 30.82,
+   "p5": 28.618,
+   "p6": 26.967,
+   "p7": 25.041,
+   "p8": 23.115,
+   "p9": 17.435
+  },
+  "top8": [
+   {
+    "player_id": "p1",
+    "name": "SIM Player 1",
+    "season_share": 0.145,
+    "projected_minutes": 0.0,
+    "delta": -34.8
+   },
+   {
+    "player_id": "p2",
+    "name": "SIM Player 2",
+    "season_share": 0.132,
+    "projected_minutes": 36.32,
+    "delta": 4.64
+   },
+   {
+    "player_id": "p3",
+    "name": "SIM Player 3",
+    "season_share": 0.121,
+    "projected_minutes": 33.3,
+    "delta": 4.26
+   },
+   {
+    "player_id": "p4",
+    "name": "SIM Player 4",
+    "season_share": 0.112,
+    "projected_minutes": 30.82,
+    "delta": 3.94
+   },
+   {
+    "player_id": "p5",
+    "name": "SIM Player 5",
+    "season_share": 0.104,
+    "projected_minutes": 28.62,
+    "delta": 3.66
+   },
+   {
+    "player_id": "p6",
+    "name": "SIM Player 6",
+    "season_share": 0.098,
+    "projected_minutes": 26.97,
+    "delta": 3.45
+   },
+   {
+    "player_id": "p7",
+    "name": "SIM Player 7",
+    "season_share": 0.091,
+    "projected_minutes": 25.04,
+    "delta": 3.2
+   },
+   {
+    "player_id": "p8",
+    "name": "SIM Player 8",
+    "season_share": 0.084,
+    "projected_minutes": 23.11,
+    "delta": 2.95
+   }
+  ],
+  "bench": [
+   {
+    "player_id": "p9",
+    "name": "SIM Player 9",
+    "season_share": 0.055,
+    "projected_minutes": 17.43,
+    "delta": 4.23
+   },
+   {
+    "player_id": "p10",
+    "name": "SIM Player 10",
+    "season_share": 0.032,
+    "projected_minutes": 10.14,
+    "delta": 2.46
+   },
+   {
+    "player_id": "p11",
+    "name": "SIM Player 11",
+    "season_share": 0.026,
+    "projected_minutes": 8.24,
+    "delta": 2.0
+   }
+  ]
+ },
+ "rows": [
+  {
+   "player_id": "p1",
+   "name": "SIM Player 1",
+   "rotation_role": "core",
+   "season_minutes_share": 0.145,
+   "minutes_healthy": 34.8,
+   "minutes_with_p1_out": 0.0,
+   "delta": -34.8,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p2",
+   "name": "SIM Player 2",
+   "rotation_role": "core",
+   "season_minutes_share": 0.132,
+   "minutes_healthy": 31.68,
+   "minutes_with_p1_out": 36.323,
+   "delta": 4.64,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p3",
+   "name": "SIM Player 3",
+   "rotation_role": "core",
+   "season_minutes_share": 0.121,
+   "minutes_healthy": 29.04,
+   "minutes_with_p1_out": 33.296,
+   "delta": 4.26,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p4",
+   "name": "SIM Player 4",
+   "rotation_role": "core",
+   "season_minutes_share": 0.112,
+   "minutes_healthy": 26.88,
+   "minutes_with_p1_out": 30.82,
+   "delta": 3.94,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p5",
+   "name": "SIM Player 5",
+   "rotation_role": "core",
+   "season_minutes_share": 0.104,
+   "minutes_healthy": 24.96,
+   "minutes_with_p1_out": 28.618,
+   "delta": 3.66,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p6",
+   "name": "SIM Player 6",
+   "rotation_role": "core",
+   "season_minutes_share": 0.098,
+   "minutes_healthy": 23.52,
+   "minutes_with_p1_out": 26.967,
+   "delta": 3.45,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p7",
+   "name": "SIM Player 7",
+   "rotation_role": "core",
+   "season_minutes_share": 0.091,
+   "minutes_healthy": 21.84,
+   "minutes_with_p1_out": 25.041,
+   "delta": 3.2,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p8",
+   "name": "SIM Player 8",
+   "rotation_role": "core",
+   "season_minutes_share": 0.084,
+   "minutes_healthy": 20.16,
+   "minutes_with_p1_out": 23.115,
+   "delta": 2.95,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p9",
+   "name": "SIM Player 9",
+   "rotation_role": "bench",
+   "season_minutes_share": 0.055,
+   "minutes_healthy": 13.2,
+   "minutes_with_p1_out": 17.435,
+   "delta": 4.23,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p10",
+   "name": "SIM Player 10",
+   "rotation_role": "bench",
+   "season_minutes_share": 0.032,
+   "minutes_healthy": 7.68,
+   "minutes_with_p1_out": 10.144,
+   "delta": 2.46,
+   "status": "available",
+   "available": true
+  },
+  {
+   "player_id": "p11",
+   "name": "SIM Player 11",
+   "rotation_role": "bench",
+   "season_minutes_share": 0.026,
+   "minutes_healthy": 6.24,
+   "minutes_with_p1_out": 8.242,
+   "delta": 2.0,
+   "status": "available",
+   "available": true
+  }
+ ],
+ "invariant_checks": {
+  "sum_equals_team_minutes_healthy": 240.0,
+  "sum_equals_team_minutes_injured": 240.001,
+  "within_tolerance": true,
+  "out_player_zero_minutes": true
+ }
+}

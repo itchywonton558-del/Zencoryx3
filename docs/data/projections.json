@@ -1,0 +1,25 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "surface": "PROJECTION",
+ "data_class": "GATED",
+ "publishable": false,
+ "columns": [
+  "league",
+  "game",
+  "player",
+  "stat",
+  "est_a_mean",
+  "est_a_sd",
+  "est_b_mean",
+  "est_b_sd",
+  "disagreement_z",
+  "headline",
+  "blend",
+  "blend_sd",
+  "minutes_projected",
+  "status"
+ ],
+ "rows": [],
+ "reason": "projections need verified game logs and rotations; neither was fetched, so there is nothing to project and nothing to publish",
+ "separation_note": "this page never shows a price. Prices live on the Bet surface, which is gated. Mixing them is how a projection becomes a tout."
+}

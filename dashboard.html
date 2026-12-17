@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalshi Live Dashboard — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><b>Zencoryx3</b><nav>
+<a href="index.html">Home</a><a href="dashboard.html">Kalshi Dashboard</a><a href="picks.html">Picks</a>
+<a href="strategies.html">Strategies</a><a href="ledger.html">Ledger</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
+<a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header>
+<main>
+<aside class="card"><b>Research prototype — not a validated betting service.</b> No verified picks or account trades. Existing workflow descriptions below are design targets unless explicitly tested. <a href="audit.html">Executive audit, evidence and missing-information register →</a></aside>
+<h1>Kalshi Live Dashboard <span class="mut">(demo account)</span></h1>
+<p id="status" class="mut">Loading…</p>
+<div class="card">
+  <h3>Topics</h3><div id="topics"></div>
+  <p class="mut">Events within a topic stay grouped. Click a market to chart it. <button id="pause">Pause</button></p>
+  <table><thead><tr><th>Market</th><th>Topic</th><th>Last</th><th>Yes bid/ask</th><th>Ask size (YES / NO)</th><th>Volume</th><th>Status/Result</th><th>Source endpoint</th></tr></thead>
+  <tbody id="markets"></tbody></table>
+</div>
+<div class="card">
+  <h3>Price chart — <span id="selTitle">select a market</span></h3>
+  <label>Window: <select id="window"><option value="600">10 minutes</option><option value="3600" selected>1 hour</option><option value="86400">24 hours</option><option value="604800">7 days</option></select></label>
+  <canvas id="chart"></canvas>
+  <h4>Recorded moves ≥ 10¢ (news link is a search, not a verified cause)</h4><div id="jumps"><span class="mut">Select a market.</span></div>
+</div>
+<div class="card">
+  <h3>Order book — displayed bids, not guaranteed fills</h3><p>Prices in cents; quantities in contracts. YES ask can be derived from 100 minus best NO bid, and vice versa. Snapshot books may be stale. Chart uses price changes recorded by the scheduled job (about every 30 minutes, kept 7 days), not a live stream. Live depth needs the browser to reach the demo API; otherwise the top-of-book from the last snapshot is shown.</p>
+  <table><thead><tr><th>Side</th><th>Price</th><th>Contracts</th><th>Source endpoint</th></tr></thead><tbody id="book"></tbody></table>
+</div>
+<div class="card">
+  <h3>Paper trades — jump fade (simulated, demo data)</h3>
+  <div id="paper"><span class="mut">Loading…</span></div>
+  <p class="mut">Simulated fills at the displayed ask; Kalshi taker fee formula from the <a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener">official fee schedule PDF</a>. Pre-registered spec: <code>data/strategies/kalshi_jump_reversion_v2.json</code>. No orders are placed on the Kalshi demo account (see Flagged).</p>
+</div>
+<div class="card">
+  <h3>Portfolio (demo)</h3>
+  <p class="mut">Portfolio synchronization is not implemented. No account balance, positions, fills or realized performance are currently displayed. No credentials ship to the browser. See
+  <a href="strategies.html">Strategies</a> for categorized trade performance.</p>
+  <p>Demo API: <a href="https://demo-api.kalshi.co/trade-api/v2/exchange/status" target="_blank" rel="noopener">exchange status</a> ·
+  Canvas reference: <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">pro.kalshi.com/canvas</a></p>
+</div>
+</main><footer>Zencoryx3 · Demo data only · No picks are published without verified sources.</footer>
+<script src="assets/kalshi.js"></script></body></html>

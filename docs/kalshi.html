@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live tracker · Zencoryx3</title>
+<meta name="description" content="Live contract price chart with selectable time windows, order-book ladder, liquidity and ≥$0.10 jump detection.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Market tracker</p>
+    <h1>Live prices, book depth, and jumps that nobody has explained</h1>
+    <p class="lede">
+      X axis is time — choose seconds, minutes or hours. Y axis is the contract price in dollars.
+      The ladder shows how many contracts rest at each price. Any move of $0.10 or more is flagged
+      with its timestamp, and its cause is labelled <em>unverified</em> until a human attaches a source.
+    </p>
+  </section>
+
+  <div class="pill-row" style="margin-bottom:12px">
+    <span id="feed-badge" class="badge simulated">loading</span>
+    <span class="small muted" id="session-note"></span>
+    <button id="pause-btn" type="button" class="badge neutral" aria-pressed="false" style="cursor:pointer">Pause feed</button>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="chart-toolbar">
+      <label class="small muted" for="market-select">Market</label>
+      <select id="market-select" style="min-width:min(520px,100%);background:var(--bg-3);color:var(--text);border:1px solid var(--line-2);border-radius:7px;padding:6px 8px;font:inherit"></select>
+      <div class="seg" id="tf-buttons" role="group" aria-label="Chart window"></div>
+    </div>
+    <div id="market-title" style="font-weight:600;margin-bottom:2px"></div>
+    <div id="market-meta" class="small muted" style="margin-bottom:8px"></div>
+    <div class="chart-shell">
+      <canvas id="price-chart" data-height="300" aria-label="Contract price over time"></canvas>
+      <div class="chart-legend">
+        <span><i style="background:#38bdf8"></i>YES price</span>
+        <span><i style="background:#4ade80"></i>last</span>
+        <span><i style="background:#fbbf24"></i>jump up ≥ $0.10</span>
+        <span><i style="background:#f87171"></i>jump down ≥ $0.10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols-3" id="chart-stats" style="margin-bottom:14px"></div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Order book</h3>
+      <p class="card-sub" id="ladder-meta"></p>
+      <div class="ladder" id="ladder"></div>
+    </div>
+    <div class="card">
+      <h3>Jumps ≥ $0.10 <span class="badge unverified">cause unverified</span></h3>
+      <p class="card-sub">Each row is a real detected move in the feed. We do not invent a news headline for it; the link goes to the source registry instead.</p>
+      <div class="feed" id="jump-feed"></div>
+    </div>
+  </div>
+
+  <h2>Event lifecycle for the selected market</h2>
+  <div class="pill-row" id="event-state"></div>
+  <p class="small muted" style="margin-top:8px">
+    States are one-way: <code>open → closed → resolved (YES/NO) → settled</code>. Settlement is
+    refused unless the official final score is VERIFIED — see <a href="events.html">Events &amp; settlement</a>.
+  </p>
+
+  <h2>How this page stays honest</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>Feed label.</strong> The badge above says SIMULATED or LIVE. It reads
+        <code>data/live/markets.json</code> when the refresh workflow has written it, and falls back
+        to synthetic paths in <code>data/markets.json</code> when it has not.</li>
+      <li><strong>No demo order is sent from here.</strong> Orders go through
+        <code>pipeline/kalshi/client.py</code> on a host with internet egress; this environment's
+        sandbox cannot reach <code>demo-api.kalshi.co</code> (curl returns 000).</li>
+      <li><strong>Causes are not guessed.</strong> A $0.10 jump is a fact about the feed; what caused
+        it is a separate claim that needs its own evidence.</li>
+      <li><strong>Liquidity is shown, not assumed.</strong> Contract counts come from the book; fills
+        in the paper engine are capped at the quoted size, so a price that never traded in size
+        cannot silently become a fill.</li>
+    </ul>
+  </div>
+  <div id="feed-note-wrap"><p class="small muted" id="feed-note"></p></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/live.js"></script>
+</body>
+</html>

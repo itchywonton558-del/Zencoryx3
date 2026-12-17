@@ -1,0 +1,60 @@
+{
+  "mode": "SIMULATED",
+  "markets": [
+    {
+      "ticker": "SIM-NBA-GAME",
+      "title": "SIM NBA game winner",
+      "topic": "NBA",
+      "status": "open",
+      "yes_bid": 52,
+      "yes_ask": 55,
+      "volume": 1000,
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+      "verified": false
+    },
+    {
+      "ticker": "SIM-NFL-GAME",
+      "title": "SIM NFL game winner",
+      "topic": "NFL",
+      "status": "open",
+      "yes_bid": 52,
+      "yes_ask": 55,
+      "volume": 1100,
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+      "verified": false
+    },
+    {
+      "ticker": "SIM-NCAAF-GAME",
+      "title": "SIM NCAAF game winner",
+      "topic": "NCAAF",
+      "status": "open",
+      "yes_bid": 52,
+      "yes_ask": 55,
+      "volume": 1200,
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+      "verified": false
+    },
+    {
+      "ticker": "SIM-NCAAB-M-GAME",
+      "title": "SIM NCAAB-M game winner",
+      "topic": "NCAAB-M",
+      "status": "open",
+      "yes_bid": 52,
+      "yes_ask": 55,
+      "volume": 1300,
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+      "verified": false
+    },
+    {
+      "ticker": "SIM-NCAAB-W-GAME",
+      "title": "SIM NCAAB-W game winner",
+      "topic": "NCAAB-W",
+      "status": "open",
+      "yes_bid": 52,
+      "yes_ask": 55,
+      "volume": 1400,
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+      "verified": false
+    }
+  ]
+}

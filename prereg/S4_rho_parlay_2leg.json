@@ -1,0 +1,57 @@
+{
+  "definition": {
+    "pricing": {
+      "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+      "market_prior": "blend weight from measured out-of-sample log-loss",
+      "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+      "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+    },
+    "settlement": {
+      "final_marker": "the word FINAL on the official scoreboard plus a box score with all periods present",
+      "rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+      "source": "official league box score / scoreboard (see data/sources.json)",
+      "tie_handling": "push/no-action returns the stake where the market rules allow it"
+    },
+    "signal": {
+      "computation": "see pipeline/sim/strategy_lab.py::STRATEGIES and the module each feature is computed in; the frozen hash covers this text",
+      "features": [
+        "measured_rho",
+        "leg_probs"
+      ],
+      "model": "Gaussian copula",
+      "summary": "2-leg parlay only when correlated prob > fee-inclusive break-even."
+    },
+    "thresholds": {
+      "breakeven_includes_fees": true,
+      "luck_band_z": 2.0,
+      "min_bets": 150,
+      "min_edge": 0.03,
+      "min_oos_share": 0.3,
+      "wilson_confidence": 0.95
+    },
+    "universe": {
+      "leagues": [
+        "NBA",
+        "NFL",
+        "NCAAF",
+        "NCAAB-M",
+        "NCAAB-W"
+      ],
+      "market_types": [
+        "moneyline",
+        "spread",
+        "total",
+        "player_prop",
+        "parlay"
+      ],
+      "player_filter": "must have a verified game log and appear on the official injury report feed if listed as questionable or worse",
+      "start_date": "first verified slate after 2026-12-17",
+      "venues": [
+        "Kalshi demo (paper), then live if the demo ledger is positive and gated"
+      ]
+    }
+  },
+  "frozen_at": "2026-12-17T00:20:00Z",
+  "sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d",
+  "strategy_id": "S4_rho_parlay_2leg"
+}

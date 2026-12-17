@@ -1,0 +1,67 @@
+{
+  "mode": "SIMULATED",
+  "board": [
+    {
+      "strategy": "prop-9of10-edge",
+      "bets": [
+        {
+          "model_prob": 0.668,
+          "result": "win",
+          "pnl_units": 0.9
+        },
+        {
+          "model_prob": 0.5998,
+          "result": "win",
+          "pnl_units": 0.9
+        },
+        {
+          "model_prob": 0.8333,
+          "result": "win",
+          "pnl_units": 0.9
+        },
+        {
+          "model_prob": 0.6162,
+          "result": "win",
+          "pnl_units": 0.9
+        },
+        {
+          "model_prob": 0.8021,
+          "result": "win",
+          "pnl_units": 0.9
+        }
+      ],
+      "n": 5,
+      "roi": 0.9,
+      "logloss": 0.3603386718271046,
+      "brier": 0.09692795600000001,
+      "hit_rate": 1.0,
+      "luck_adj_roi": 0.3
+    },
+    {
+      "strategy": "parlay-rho-9of10",
+      "bets": [],
+      "n": 0,
+      "roi": null,
+      "logloss": null,
+      "brier": null,
+      "hit_rate": null,
+      "luck_adj_roi": null
+    },
+    {
+      "strategy": "kalshi-momentum-jump",
+      "bets": [],
+      "n": 0,
+      "roi": null,
+      "logloss": null,
+      "brier": null,
+      "hit_rate": null,
+      "luck_adj_roi": null
+    }
+  ],
+  "bootstrap_demo": {
+    "mean": 0.14000000000000004,
+    "ci_low": -0.62,
+    "ci_high": 0.9,
+    "promote": false
+  }
+}

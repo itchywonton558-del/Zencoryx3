@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-12-17T00:39:45.013641+00:00",
+  "mode": "SIMULATED",
+  "summary": {
+    "data_rows": 430,
+    "rows_without_source": 364,
+    "rows_unverified": 66,
+    "rows_off_allowlist": 0,
+    "broken_links": 0
+  },
+  "data_rows": 430,
+  "rows_without_source": 364,
+  "rows_unverified": 66,
+  "rows_off_allowlist": 0,
+  "broken_links": [],
+  "no_source_sample": [
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    },
+    {
+      "file": "data/kalshi_history.json",
+      "row": "SIM-NBA-GAME",
+      "source_url": "",
+      "verified": false,
+      "mode": null
+    }
+  ],
+  "off_allowlist_sample": [],
+  "allowlist": [
+    "basketball-reference.com",
+    "nba.com",
+    "nfl.com",
+    "ncaa.com",
+    "sports-reference.com",
+    "demo-api.kalshi.co",
+    "external-api.demo.kalshi.co",
+    "official.nba.com"
+  ],
+  "findings": [
+    {
+      "id": "V-01",
+      "area": "pipeline/kalshi/signing.py",
+      "finding": "Signing message is timestamp+method+path, path includes /trade-api/v2, query excluded and request body unsigned.",
+      "evidence": "https://github.com/Kalshi/kalshi-starter-code-python/blob/main/clients.py",
+      "status": "verified-by-reference"
+    },
+    {
+      "id": "V-02",
+      "area": "pipeline/kalshi/client.py",
+      "finding": "Legacy POST /portfolio/orders is deprecated (HTTP 410). Client now defaults to POST /portfolio/events/orders with the unified-book payload (side bid/ask, price = YES-leg dollars, count string).",
+      "evidence": "https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/main/kalshi_toolbox/clients/kalshi_client.py",
+      "status": "fixed-not-live-verified"
+    },
+    {
+      "id": "V-03",
+      "area": "src/kalshi_client.py",
+      "finding": "Legacy client signed the request body and omitted the /trade-api/v2 prefix; both break authentication.",
+      "evidence": "https://github.com/Kalshi/kalshi-starter-code-python/blob/main/clients.py",
+      "status": "fixed"
+    },
+    {
+      "id": "V-04",
+      "area": "src/scheduler.py",
+      "finding": "settle_game_day was a counting stub; it never settled ledger entries.",
+      "evidence": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/src/scheduler.py",
+      "status": "fixed"
+    },
+    {
+      "id": "V-05",
+      "area": "src/fetchers.py",
+      "finding": "Injury diff keyed on the raw line, so a status change surfaced as remove+add; now keyed on player name and reports status_change.",
+      "evidence": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/src/fetchers.py",
+      "status": "fixed"
+    },
+    {
+      "id": "V-06",
+      "area": "src/fetchers.py",
+      "finding": "Fetched artifacts carried no revision time; Last-Modified and ETag are now captured into provenance.",
+      "evidence": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/src/fetchers.py",
+      "status": "fixed"
+    },
+    {
+      "id": "V-07",
+      "area": "src/ledger.py",
+      "finding": "Re-running the pipeline appended duplicate sealed picks; seal is now idempotent by canonical pick.",
+      "evidence": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/src/ledger.py",
+      "status": "fixed"
+    },
+    {
+      "id": "V-08",
+      "area": "scripts/run_pipeline.py",
+      "finding": "Simulated history used T+Ns labels, so the chart's seconds/minutes/hours window selector could not filter; now real ISO timestamps, still SIMULATED.",
+      "evidence": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/run_pipeline.py",
+      "status": "fixed"
+    }
+  ],
+  "irregularities": [
+    {
+      "id": "F-01",
+      "issue": "Two parallel site trees: root *.html (older scaffold) and docs/*.html (current). GitHub Pages serves the repo root.",
+      "why": "The landing page can lag the dashboard.",
+      "link": "index.html"
+    },
+    {
+      "id": "F-02",
+      "issue": "Arena-coordinate table is empty; only simulated coordinates exist.",
+      "why": "Travel-distance feature is unverified.",
+      "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/arena_coords.json"
+    },
+    {
+      "id": "F-03",
+      "issue": "basketball-reference.com is a third-party aggregator, not an official league source.",
+      "why": "The official-source requirement is not fully met.",
+      "link": "https://www.basketball-reference.com"
+    },
+    {
+      "id": "F-04",
+      "issue": "Kalshi demo host and official sports sites are blocked from this sandbox (TLS exit 35).",
+      "why": "No live fetch/trade could be executed here; data is labeled SIMULATED.",
+      "link": "limitations.html"
+    },
+    {
+      "id": "F-05",
+      "issue": "The Kalshi private key pasted in chat is compromised by exposure.",
+      "why": "It must be rotated before any live trade.",
+      "link": "flagged.html"
+    },
+    {
+      "id": "F-06",
+      "issue": "Scheduled refresh commits data straight to main, bypassing PR review.",
+      "why": "Automated data can overwrite reviewed data.",
+      "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml"
+    },
+    {
+      "id": "F-07",
+      "issue": "Legacy python/ + root pages duplicate pipeline/ + docs/.",
+      "why": "Dead code can drift.",
+      "link": "https://github.com/itchywonton558-del/Zencoryx3/tree/main/python"
+    },
+    {
+      "id": "F-08",
+      "issue": "The v2 order schema is confirmed by a third-party repo dated 2026-12-13, not by Kalshi's own docs, and not against the demo host.",
+      "why": "First live-mode order must confirm acceptance.",
+      "link": "https://github.com/ryanfrigo/kalshi-ai-trading-bot"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Kalshi official starter (Python)",
+      "verifies": "signature message format, demo base URL, key loading",
+      "url": "https://github.com/Kalshi/kalshi-starter-code-python"
+    },
+    {
+      "name": "ryanfrigo/kalshi-ai-trading-bot @ 2026-12-13",
+      "verifies": "current order schema; legacy endpoint HTTP 410",
+      "url": "https://github.com/ryanfrigo/kalshi-ai-trading-bot"
+    },
+    {
+      "name": "rodlaf/KalshiMarketMaker",
+      "verifies": "legacy order body fields",
+      "url": "https://github.com/rodlaf/KalshiMarketMaker"
+    },
+    {
+      "name": "zostaff/poly-arbitrage-bot",
+      "verifies": "signing scheme and YES/NO bid-ask mapping",
+      "url": "https://github.com/zostaff/poly-arbitrage-bot"
+    },
+    {
+      "name": "arshka/pykalshi",
+      "verifies": "RSA-PSS signing message",
+      "url": "https://github.com/arshka/pykalshi"
+    },
+    {
+      "name": "Kalshi demo API",
+      "verifies": "live markets / order placement (unreachable from sandbox)",
+      "url": "https://demo-api.kalshi.co/trade-api/v2"
+    },
+    {
+      "name": "NBA / NFL / NCAA official sites",
+      "verifies": "schedule, standings, stats, injuries, finals",
+      "url": "https://www.nba.com/stats"
+    },
+    {
+      "name": "DraftKings",
+      "verifies": "player-prop prices (no free official API)",
+      "url": "https://sportsbook.draftkings.com"
+    }
+  ],
+  "unverifiable": [
+    "Live Kalshi market/order responses (network blocked). The client is verified against GitHub-hosted references and an intercepted-transport test suite, not the live endpoint.",
+    "Official NBA/NFL/NCAA schedule, standings, stats, injury PDFs and finals.",
+    "DraftKings player-prop prices (no free official API).",
+    "Whether the v2 order schema is live on the demo host specifically (F-08)."
+  ]
+}

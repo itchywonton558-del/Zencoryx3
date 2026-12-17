@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotations · Zencoryx3</title>
+<meta name="description" content="Explicit minutes redistribution: top-8 shares, replacement shares when a player is out, and the minutes-elasticity production factor.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Model</p>
+    <h1>Rotation and minutes redistribution</h1>
+    <p class="lede">
+      Player props are minutes props in disguise. For every team the model keeps the top-8 minutes
+      shares and the replacement shares used when someone is ruled out — instead of silently
+      re-normalising a depth chart and calling the result a projection.
+    </p>
+  </section>
+
+  <div id="rot-banner"></div>
+
+  <div class="grid cols-4" id="rot-stats" style="margin-bottom:16px"></div>
+
+  <h2>Top-8 shares and the redistribution when one player is out</h2>
+  <div id="rot-table"></div>
+
+  <h2>Invariants the model must hold</h2>
+  <div id="invariants"></div>
+
+  <h2>Production does not scale one-for-one</h2>
+  <div class="prose">
+    <p>
+      A player absorbing four extra minutes produces less than proportionally more: those minutes come
+      with lower usage, more fatigue and harder matchups. The model applies
+      <code>production_factor = (projected / baseline) ** elasticity</code> with
+      <strong>elasticity = 0.90</strong>, so a 20% minutes bump buys roughly 18% more production, not 20%.
+    </p>
+    <p>
+      Both parameters below are <em>assumptions</em> until they are fitted on verified logs, and both are
+      frozen in the pre-registration for each strategy. Changing either is a new strategy with no
+      record, which is the point — see <a href="strategies.html">the leaderboard</a>.
+    </p>
+  </div>
+
+  <h2>Availability column</h2>
+  <p class="prose">
+    Every pick row carries a rotation-availability cell: who is available, their season minutes share,
+    their projected minutes tonight, and whether they are core or bench. When the injury feed is
+    unverified that cell is blank and the pick is gated — a prop priced without it is a minutes bet you
+    did not know you were making.
+  </p>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const rot = await Z.data("rotations.json");
+
+    Z.banner(Z.q("rot-banner"), {
+      tone: "sim",
+      title: "Synthetic roster — " + rot.rows.length + " rows",
+      text: rot.note,
+    });
+
+    const p = rot.parameters;
+    Z.stats(Z.q("rot-stats"), [
+      { label: "Team minutes", value: p.team_minutes, sub: "5 × " + (p.team_minutes / 5) + " min" },
+      { label: "Core size", value: p.core_size, sub: "top-8 by minutes share" },
+      { label: "Core absorb", value: p.core_absorb, sub: "share of freed minutes to the core" },
+      { label: "Minutes elasticity", value: p.minutes_elasticity, sub: "sublinear production" },
+    ]);
+
+    Z.table(Z.q("rot-table"), {
+      rows: rot.rows,
+      columns: [
+        { key: "name", label: "Player" },
+        { key: "rotation_role", label: "Role", render: (r) => Z.badge(r.rotation_role === "core" ? "neutral" : "unverified", r.rotation_role) },
+        { key: "season_minutes_share", label: "Season share", num: true, render: (r) => Z.fmt.pct(r.season_minutes_share) },
+        { key: "minutes_healthy", label: "Minutes (all available)", num: true, render: (r) => Z.fmt.num(r.minutes_healthy, 1) },
+        { key: "minutes_with_p1_out", label: "Minutes (P1 out)", num: true, render: (r) => Z.fmt.num(r.minutes_with_p1_out, 1) },
+        { key: "delta", label: "Δ", num: true, render: (r) => Z.fmt.signed(r.delta, 1) },
+        { key: "status", label: "Status", render: (r) => (r.available ? "available" : Z.badge("BLOCKED", r.status)) },
+      ],
+    });
+
+    Z.table(Z.q("invariants"), {
+      rows: Object.entries(rot.invariant_checks).map(([k, v]) => ({ check: k, value: v })),
+      columns: [
+        { key: "check", label: "Check", mono: true },
+        { key: "value", label: "Value", render: (r) => (r.value === true ? Z.passBadge(true) : String(r.value)) },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("rot-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

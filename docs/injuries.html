@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injuries · Zencoryx3</title>
+<meta name="description" content="Injury reports stored with retrieval timestamps and hashes, consecutive reports diffed to detect status changes.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Availability</p>
+    <h1>Injury reports</h1>
+    <p class="lede">
+      Every report PDF is stored with its own revision timestamp, our retrieval timestamp and a
+      SHA-256. Consecutive reports are diffed per player, so a status change is a recorded event with
+      two timestamps rather than a memory.
+    </p>
+  </section>
+
+  <div id="inj-banner"></div>
+
+  <div class="grid cols-4" id="inj-stats" style="margin-bottom:16px"></div>
+
+  <h2>Report timeline</h2>
+  <div id="reports-table"></div>
+
+  <h2>Detected status changes</h2>
+  <div id="changes-table"></div>
+
+  <h2>Diff contract</h2>
+  <dl class="kv" id="diff-kv"></dl>
+
+  <h2>Coverage requirement</h2>
+  <p class="prose" id="coverage"></p>
+
+  <h2>Why both timestamps are shown</h2>
+  <div class="prose">
+    <p>
+      A report's own <em>revision time</em> says when the league changed the document. Our
+      <em>retrieval time</em> says when we saw it. They can be hours apart, and the gap is exactly how
+      stale a decision becomes without anyone noticing. Both are printed in the banner above; the
+      freshness window for injury data is <strong>6 hours</strong>, which is deliberately tighter than
+      any other dataset.
+    </p>
+    <p class="small muted">
+      In this environment neither timestamp exists, because no PDF was retrieved. Both cells are
+      blank — not zero, not "now".
+    </p>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const inj = await Z.data("injuries.json");
+    const b = inj.banner;
+
+    Z.banner(Z.q("inj-banner"), {
+      tone: "blocked",
+      title: "No injury report stored — revision time and retrieval time are both unknown",
+      text: b.reason + ". Display rule: " + b.display_rule + ".",
+      items: [
+        "report revision time: " + (b.report_revision_time || "null"),
+        "retrieval time: " + (b.retrieval_time || "null"),
+        "report sha256: " + (b.report_sha256 || "null"),
+      ],
+    });
+
+    Z.stats(Z.q("inj-stats"), [
+      { label: "Reports stored", value: inj.reports.length, tone: "warn" },
+      { label: "Status changes detected", value: inj.status_changes.length },
+      { label: "Players needing logs", value: inj.players_needing_logs },
+      { label: "Players with logs", value: inj.players_with_logs, tone: "warn" },
+    ]);
+
+    Z.table(Z.q("reports-table"), {
+      rows: inj.reports,
+      empty: "No report stored. The official PDF host was unreachable from this build environment.",
+      columns: [
+        { key: "report_id", label: "Report", mono: true },
+        { key: "report_revision_time", label: "Report revision time" },
+        { key: "retrieved_at", label: "Our retrieval time" },
+        { key: "sha256", label: "SHA-256", mono: true },
+        { key: "url", label: "Source", render: (r) => (r.url ? Z.link(r.url, "official PDF") : "—") },
+      ],
+    });
+
+    Z.table(Z.q("changes-table"), {
+      rows: inj.status_changes,
+      empty: "No diffs yet: with no stored reports there is nothing to compare.",
+      columns: [
+        { key: "player", label: "Player" },
+        { key: "previous_status", label: "Previous" },
+        { key: "current_status", label: "Current" },
+        { key: "changed_at", label: "Changed at" },
+        { key: "source", label: "Source" },
+      ],
+    });
+
+    const kv = Z.q("diff-kv");
+    Object.entries(inj.diff_contract).forEach(([k, v]) => {
+      kv.appendChild(Z.el("dt", { text: k.replace(/_/g, " ") }));
+      kv.appendChild(Z.el("dd", { text: Array.isArray(v) ? v.join(", ") : String(v) }));
+    });
+
+    Z.q("coverage").textContent = inj.coverage_requirement + ". Currently " +
+      inj.players_with_logs + " of " + inj.players_needing_logs + " required logs exist, because no " +
+      "injury report was retrieved to define the set.";
+  } catch (e) {
+    Z.fail(Z.q("inj-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

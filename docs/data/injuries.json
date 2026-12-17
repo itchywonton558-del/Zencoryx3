@@ -1,0 +1,28 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "data_class": "GATED",
+ "banner": {
+  "report_revision_time": null,
+  "retrieval_time": null,
+  "report_sha256": null,
+  "status": "UNVERIFIED",
+  "reason": "no injury PDF retrieved in this environment",
+  "display_rule": "show BOTH the report's own revision time and our retrieval time"
+ },
+ "reports": [],
+ "status_changes": [],
+ "diff_contract": {
+  "key": "(report_id, player_id)",
+  "compared_fields": [
+   "status",
+   "reason",
+   "expected_return"
+  ],
+  "emits": "status_change rows with previous/current status + both timestamps",
+  "storage": "every PDF stored with retrieval timestamp + sha256; consecutive reports diffed; nothing is overwritten"
+ },
+ "coverage_requirement": "player game logs are captured for at least every player who appears on an injury report",
+ "players_needing_logs": 0,
+ "players_with_logs": 0,
+ "note": "Table is intentionally empty: the official PDF was not reachable from here."
+}

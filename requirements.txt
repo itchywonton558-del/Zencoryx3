@@ -1,6 +1,10 @@
-requests>=2.31
-numpy>=1.26
-pandas>=2.1
-pynacl>=1.5
-flask>=3.0
-pytest>=8.0
+# Union across sessions: stdlib pipeline core needs nothing; these are the
+# optional/runtime extras used by src/ (dashboard, emulator, paper trader)
+# and the test suites.
+requests>=2.31       # fetch helpers (src/, python/)
+numpy>=1.26          # src/ strategy math
+pandas>=2.1          # src/ backtest frames
+pynacl>=1.5          # src/kalshi Ed25519 request signing
+flask>=3.0           # src/dashboard + local Kalshi emulator
+cryptography>=42.0   # pipeline/kalshi/signing.py (Ed25519)
+pytest>=8.0          # both test suites (tests/, python/tests/)

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategies — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><b>Zencoryx3</b><nav>
+<a href="index.html">Home</a><a href="dashboard.html">Kalshi Dashboard</a><a href="picks.html">Picks</a>
+<a href="strategies.html">Strategies</a><a href="ledger.html">Ledger</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
+<a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header><main>
+<h1>Strategies &amp; Validation</h1>
+<div class="card"><h2>Hypotheses</h2><p><b>H1:</b> rotation/minutes redistribution + rest/travel effects make books slow; a possessions×PPP model that only bets when it beats the price wins selectively.
+<b>H2:</b> Kalshi ≥$0.10 jumps with no news revert. <b>H3:</b> naive parlay pricing misprices correlated legs.
+<b>H0:</b> everything is luck — the gates are built so H0 wins unless evidence is strong.</p>
+<p>Full text: <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/HYPOTHESIS.md">docs/HYPOTHESIS.md</a></p></div>
+<div class="card"><h2>Hypothesis configurations — integrity tracked, execution blocked</h2>
+<p class="warn">The configuration files have hash records in <code>data/strategies/registry.json</code>, but are marked hypothesis-only. The exact market settlement rules are not verified and the current code rejects them at the pre-registration gate. A file hash verifies bytes, not source truth or profitability.</p>
+<table><thead><tr><th>Strategy</th><th>Signal</th><th>Settlement</th><th>Gate status</th></tr></thead><tbody>
+<tr><td>kalshi_jump_reversion</td><td>Fade ≥$0.10 jump with no news</td><td>Resolution or 24h</td><td class="warn">Not passed — 0 settled bets</td></tr>
+<tr><td>props_9of10</td><td>9-of-10 + beats price + agreement + luck band</td><td>Official finals</td><td class="warn">Not passed — 0 settled bets</td></tr>
+</tbody></table>
+<p class="mut">Gates: OOS log-loss vs market prior · walk-forward stability · multiple-testing correction ·
+luck z-score in noise band · estimator disagreement · ≥30 paper trades profitable. All must pass before any demo trade.</p></div>
+<div class="card"><h2>Trade performance (demo)</h2><p class="mut">Trades are logged to <code>data/trades.jsonl</code> by the Python engine and categorized by strategy, market, and outcome. Currently empty — no strategy has passed its gates, so no trades have been placed. That is the system working as designed.</p></div></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>

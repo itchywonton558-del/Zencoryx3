@@ -1,0 +1,242 @@
+{
+  "SIM-NBA-GAME": {
+    "ticker": "SIM-NBA-GAME",
+    "mode": "SIMULATED",
+    "bids": [
+      {
+        "price": 0.5,
+        "contracts": 100
+      },
+      {
+        "price": 0.49,
+        "contracts": 95
+      },
+      {
+        "price": 0.48,
+        "contracts": 90
+      },
+      {
+        "price": 0.47,
+        "contracts": 85
+      },
+      {
+        "price": 0.46,
+        "contracts": 80
+      }
+    ],
+    "asks": [
+      {
+        "price": 0.52,
+        "contracts": 100
+      },
+      {
+        "price": 0.53,
+        "contracts": 95
+      },
+      {
+        "price": 0.54,
+        "contracts": 90
+      },
+      {
+        "price": 0.55,
+        "contracts": 85
+      },
+      {
+        "price": 0.56,
+        "contracts": 80
+      }
+    ]
+  },
+  "SIM-NFL-GAME": {
+    "ticker": "SIM-NFL-GAME",
+    "mode": "SIMULATED",
+    "bids": [
+      {
+        "price": 0.5,
+        "contracts": 100
+      },
+      {
+        "price": 0.49,
+        "contracts": 95
+      },
+      {
+        "price": 0.48,
+        "contracts": 90
+      },
+      {
+        "price": 0.47,
+        "contracts": 85
+      },
+      {
+        "price": 0.46,
+        "contracts": 80
+      }
+    ],
+    "asks": [
+      {
+        "price": 0.52,
+        "contracts": 100
+      },
+      {
+        "price": 0.53,
+        "contracts": 95
+      },
+      {
+        "price": 0.54,
+        "contracts": 90
+      },
+      {
+        "price": 0.55,
+        "contracts": 85
+      },
+      {
+        "price": 0.56,
+        "contracts": 80
+      }
+    ]
+  },
+  "SIM-NCAAF-GAME": {
+    "ticker": "SIM-NCAAF-GAME",
+    "mode": "SIMULATED",
+    "bids": [
+      {
+        "price": 0.5,
+        "contracts": 100
+      },
+      {
+        "price": 0.49,
+        "contracts": 95
+      },
+      {
+        "price": 0.48,
+        "contracts": 90
+      },
+      {
+        "price": 0.47,
+        "contracts": 85
+      },
+      {
+        "price": 0.46,
+        "contracts": 80
+      }
+    ],
+    "asks": [
+      {
+        "price": 0.52,
+        "contracts": 100
+      },
+      {
+        "price": 0.53,
+        "contracts": 95
+      },
+      {
+        "price": 0.54,
+        "contracts": 90
+      },
+      {
+        "price": 0.55,
+        "contracts": 85
+      },
+      {
+        "price": 0.56,
+        "contracts": 80
+      }
+    ]
+  },
+  "SIM-NCAAB-M-GAME": {
+    "ticker": "SIM-NCAAB-M-GAME",
+    "mode": "SIMULATED",
+    "bids": [
+      {
+        "price": 0.5,
+        "contracts": 100
+      },
+      {
+        "price": 0.49,
+        "contracts": 95
+      },
+      {
+        "price": 0.48,
+        "contracts": 90
+      },
+      {
+        "price": 0.47,
+        "contracts": 85
+      },
+      {
+        "price": 0.46,
+        "contracts": 80
+      }
+    ],
+    "asks": [
+      {
+        "price": 0.52,
+        "contracts": 100
+      },
+      {
+        "price": 0.53,
+        "contracts": 95
+      },
+      {
+        "price": 0.54,
+        "contracts": 90
+      },
+      {
+        "price": 0.55,
+        "contracts": 85
+      },
+      {
+        "price": 0.56,
+        "contracts": 80
+      }
+    ]
+  },
+  "SIM-NCAAB-W-GAME": {
+    "ticker": "SIM-NCAAB-W-GAME",
+    "mode": "SIMULATED",
+    "bids": [
+      {
+        "price": 0.5,
+        "contracts": 100
+      },
+      {
+        "price": 0.49,
+        "contracts": 95
+      },
+      {
+        "price": 0.48,
+        "contracts": 90
+      },
+      {
+        "price": 0.47,
+        "contracts": 85
+      },
+      {
+        "price": 0.46,
+        "contracts": 80
+      }
+    ],
+    "asks": [
+      {
+        "price": 0.52,
+        "contracts": 100
+      },
+      {
+        "price": 0.53,
+        "contracts": 95
+      },
+      {
+        "price": 0.54,
+        "contracts": 90
+      },
+      {
+        "price": 0.55,
+        "contracts": 85
+      },
+      {
+        "price": 0.56,
+        "contracts": 80
+      }
+    ]
+  }
+}

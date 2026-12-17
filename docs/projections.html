@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projections (safe) · Zencoryx3</title>
+<meta name="description" content="Projection surface: two independent estimators, their disagreement as the headline, and the blend underneath. No prices.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Projection surface · safe to publish</p>
+    <h1>Projections</h1>
+    <p class="lede">
+      Model output only. Two estimators that use different inputs and different functional forms are
+      run side by side; the <strong>disagreement</strong> is the headline confidence signal, and the
+      precision-weighted blend is printed underneath it. No price appears on this page, ever.
+    </p>
+  </section>
+
+  <div id="proj-banner"></div>
+
+  <h2>Columns</h2>
+  <div id="proj-cols"></div>
+
+  <h2>Worked demonstration of the two estimators</h2>
+  <p class="prose">
+    The rows below are a <strong>synthetic</strong> 20-game log, used to exercise the pipeline. They
+    are not a real player, and they are watermarked accordingly. What they show is the behaviour the
+    real surface will have: when the two mechanisms agree, the row is calm; when one of them depends
+    on a minutes assumption the other cannot see, the disagreement spikes and the row becomes
+    unpublishable instead of quietly confident.
+  </p>
+  <div id="estimator-table"></div>
+  <div class="grid cols-3" id="estimator-stats" style="margin-top:14px"></div>
+
+  <h2>Why the disagreement is the headline</h2>
+  <div class="prose">
+    <p>
+      A single blended rating hides the one thing a trader needs to know: how much the answer moves
+      when you change your mind about the mechanism. Blending two models that disagree produces a
+      number that looks confident and is not. Publishing the gap first makes the model risk visible,
+      and the <code>z_gap &gt; 1</code> rule turns it into a hard publication block.
+    </p>
+    <ul>
+      <li><strong>Estimator A — MinutesRate (bottom-up).</strong> projected minutes × shrunk
+        per-minute rate × pace and opponent multipliers, with minutes elasticity &lt; 1 so extra
+        minutes are not priced as if they were the player's best minutes.</li>
+      <li><strong>Estimator B — RidgeContext (top-down).</strong> league mean + home/away + rest +
+        opponent strength, ridge-fitted on standardised context features. It never sees the player's
+        per-minute rate, which is precisely why its errors are not A's errors.</li>
+      <li><strong>Blend.</strong> precision-weighted mean of the two, computed but displayed
+        subordinate to the gap.</li>
+      <li><strong>Market prior.</strong> the blend is blended again with the closing line at a weight
+        chosen by measured out-of-sample log-loss — if the model cannot beat the line, the weight
+        collapses toward the line instead of pretending otherwise.</li>
+    </ul>
+  </div>
+
+  <h2>Market-anchored prior</h2>
+  <div class="prose">
+    <p>
+      The weight is not asserted. On any graded sample the code grid-searches the blend weight that
+      minimises log-loss and reports the model's log-loss, the market's log-loss, and the blend's. If
+      the model is worse than the line, the chosen weight goes to zero and the projection defers to
+      the market — visible on <a href="validation.html">Validation</a>.
+    </p>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const proj = await Z.data("projections.json");
+    const val = await Z.data("validation.json");
+    const est = val.estimators;
+
+    Z.banner(Z.q("proj-banner"), {
+      tone: "blocked",
+      title: "0 projection rows: " + proj.reason,
+      text: proj.separation_note,
+    });
+
+    Z.table(Z.q("proj-cols"), {
+      rows: proj.columns.map((c) => ({ column: c })),
+      columns: [
+        { key: "column", label: "Column", mono: true },
+        { label: "Meaning", render: (r) => ({
+            est_a_mean: "estimator A projected mean",
+            est_a_sd: "estimator A predictive sd",
+            est_b_mean: "estimator B projected mean",
+            est_b_sd: "estimator B predictive sd",
+            disagreement_z: "|A−B| / sqrt(sdA²+sdB²) — the headline",
+            headline: "agreement / disagreement / severe disagreement",
+            blend: "precision-weighted mean, shown underneath",
+            blend_sd: "sd of the blend",
+            minutes_projected: "from the rotation model, with who is out",
+            status: "VERIFIED / UNVERIFIED / SIMULATED",
+          }[r.column] || "—") },
+      ],
+    });
+
+    Z.table(Z.q("estimator-table"), {
+      rows: est.scenarios,
+      rowClass: (r) => (r.publishable ? "row-ok" : "row-warn"),
+      columns: [
+        { key: "scenario", label: "Scenario" },
+        { key: "a_mean", label: "A mean", num: true, render: (r) => Z.fmt.num(r.a_mean, 2) },
+        { key: "a_sd", label: "A sd", num: true, render: (r) => Z.fmt.num(r.a_sd, 2) },
+        { key: "b_mean", label: "B mean", num: true, render: (r) => Z.fmt.num(r.b_mean, 2) },
+        { key: "b_sd", label: "B sd", num: true, render: (r) => Z.fmt.num(r.b_sd, 2) },
+        { key: "z_gap", label: "Disagreement z", num: true, render: (r) => Z.fmt.num(r.z_gap, 2) },
+        { key: "headline", label: "Headline", render: (r) => Z.badge(r.publishable ? "VERIFIED" : "UNVERIFIED", r.headline) },
+        { key: "blend", label: "Blend (underneath)", num: true, render: (r) => Z.fmt.num(r.blend, 2) },
+      ],
+      empty: "No estimator demonstration available.",
+    });
+
+    Z.stats(Z.q("estimator-stats"), [
+      { label: "Data class", value: "SIMULATED", sub: "synthetic 20-game log", tone: "sim" },
+      { label: "A inputs", value: String((est.estimator_a.inputs_used || []).length), sub: (est.estimator_a.inputs_used || []).join(", ") },
+      { label: "B inputs", value: String((est.estimator_b.features || []).length), sub: (est.estimator_b.features || []).join(", ") },
+    ]);
+  } catch (e) {
+    Z.fail(Z.q("proj-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

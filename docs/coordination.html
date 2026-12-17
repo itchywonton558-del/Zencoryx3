@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordination · Zencoryx3</title>
+<meta name="description" content="The shared task board, session claims and handoffs used to keep parallel agent sessions from colliding.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Parallel sessions</p>
+    <h1>Coordination</h1>
+    <p class="lede">
+      Several agent sessions can work on this repository at once. The source of truth is
+      <code>COORDINATION.md</code> in the repo root — this page is a read-only mirror of its board.
+    </p>
+  </section>
+
+  <div class="banner">
+    <h3>How this session avoided collisions</h3>
+    <p>
+      Six sibling Arena branches already existed, each containing only a coordination claim and no
+      implementation. This session claimed its own scope and put the entire build under
+      <code>docs/</code>, <code>pipeline/</code>, <code>tests/</code>, <code>prereg/</code> and
+      <code>artifacts/</code> — paths none of the earlier claims touched — then recorded the handoffs in
+      <code>COORDINATION.md</code> before writing code.
+    </p>
+  </div>
+
+  <h2>Claims observed at session start</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Branch</th><th>Claim commit</th><th>Files changed</th><th>Action taken</th></tr></thead>
+      <tbody>
+        <tr class="row-warn"><td class="mono">arena/b84ac6c6-zencoryx3</td><td class="mono">c23f793</td><td>COORDINATION.md only</td><td>scope not touched; handoff noted</td></tr>
+        <tr class="row-warn"><td class="mono">arena/f314bed7-zencoryx3</td><td class="mono">5febcae</td><td>COORDINATION.md only</td><td>scope not touched; handoff noted</td></tr>
+        <tr class="row-warn"><td class="mono">arena/fb508545-zencoryx3</td><td class="mono">1dc554a</td><td>COORDINATION.md only</td><td>scope not touched; handoff noted</td></tr>
+        <tr class="row-warn"><td class="mono">arena/3f1d5918-zencoryx3</td><td class="mono">02ea622</td><td>COORDINATION.md only</td><td>scope not touched; handoff noted</td></tr>
+        <tr class="row-warn"><td class="mono">arena/870c4881-zencoryx3</td><td class="mono">c716fc9</td><td>COORDINATION.md only</td><td>scope not touched; handoff noted</td></tr>
+        <tr class="row-warn"><td class="mono">arena/9379eb3a-zencoryx3</td><td class="mono">c63a59a</td><td>COORDINATION.md only</td><td>scope not touched; handoff noted</td></tr>
+        <tr class="row-ok"><td class="mono">arena/85cc05d9-zencoryx3</td><td class="mono">this session</td><td>the build</td><td>owner of T1–T17</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Task board</h2>
+  <p class="prose">T1–T17: coordination, provenance engine, statistics core, estimators, minutes, rest/travel, ledger, pre-registration + gates, Kalshi client, paper engine, simulator, strategy lab, source registry, site build, CI workflows, tests, integration. All <strong>done</strong> except the items marked as blocked on external access.</p>
+  <p><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/COORDINATION.md">Read COORDINATION.md in the repository →</a></p>
+
+  <h2>Rules that keep it safe</h2>
+  <div class="prose">
+    <ul>
+      <li>Claim a task by writing your session id, file scope and status in <code>COORDINATION.md</code>, then commit and push the claim <em>before</em> starting work.</li>
+      <li>Never edit a file inside another session's claimed scope; log a request instead.</li>
+      <li>Keep scopes non-overlapping; small, frequent commits; <code>git pull --rebase</code> before every push.</li>
+      <li>A claim older than 60 minutes with no commits may be taken over — note the handoff in the log.</li>
+      <li>Shared outputs (table data, navigation, index) change only in a final integration session.</li>
+      <li>Never mark anything verified without an official source link; record the check and any irregularity when a task is closed.</li>
+    </ul>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

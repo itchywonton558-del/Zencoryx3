@@ -1,0 +1,456 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "data_class": "GATED",
+ "gates": [
+  {
+   "dataset": "schedule",
+   "purpose": "Game dates, opponents, home/away",
+   "window_hours": 12.0,
+   "source_id": "nba_schedule",
+   "source_url": "https://www.nba.com/schedule",
+   "freshness_gate": {
+    "name": "freshness:schedule",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.nba.com/schedule",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 12.0,
+     "source_id": "nba_schedule",
+     "url": "https://www.nba.com/schedule"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "schedule: UNVERIFIED (source URL not validated: https://www.nba.com/schedule; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.nba.com/schedule; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "standings",
+   "purpose": "Records + home/away splits (pins HCA)",
+   "window_hours": 24.0,
+   "source_id": "nba_standings",
+   "source_url": "https://www.nba.com/standings",
+   "freshness_gate": {
+    "name": "freshness:standings",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.nba.com/standings",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 24.0,
+     "source_id": "nba_standings",
+     "url": "https://www.nba.com/standings"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "standings: UNVERIFIED (source URL not validated: https://www.nba.com/standings; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.nba.com/standings; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "team_stats_traditional",
+   "purpose": "Scoring volume",
+   "window_hours": 24.0,
+   "source_id": "nba_stats_traditional",
+   "source_url": "https://www.nba.com/stats/teams/traditional",
+   "freshness_gate": {
+    "name": "freshness:team_stats_traditional",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/teams/traditional",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 24.0,
+     "source_id": "nba_stats_traditional",
+     "url": "https://www.nba.com/stats/teams/traditional"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "team_stats_traditional: UNVERIFIED (source URL not validated: https://www.nba.com/stats/teams/traditional; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.nba.com/stats/teams/traditional; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "team_stats_opponent",
+   "purpose": "Defensive context",
+   "window_hours": 24.0,
+   "source_id": "nba_stats_opponent",
+   "source_url": "https://www.nba.com/stats/teams/opponent",
+   "freshness_gate": {
+    "name": "freshness:team_stats_opponent",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/teams/opponent",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 24.0,
+     "source_id": "nba_stats_opponent",
+     "url": "https://www.nba.com/stats/teams/opponent"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "team_stats_opponent: UNVERIFIED (source URL not validated: https://www.nba.com/stats/teams/opponent; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.nba.com/stats/teams/opponent; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "team_stats_advanced",
+   "purpose": "Off/Def rating + pace",
+   "window_hours": 24.0,
+   "source_id": "nba_stats_advanced",
+   "source_url": "https://www.nba.com/stats/teams/advanced",
+   "freshness_gate": {
+    "name": "freshness:team_stats_advanced",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/teams/advanced",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 24.0,
+     "source_id": "nba_stats_advanced",
+     "url": "https://www.nba.com/stats/teams/advanced"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "team_stats_advanced: UNVERIFIED (source URL not validated: https://www.nba.com/stats/teams/advanced; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.nba.com/stats/teams/advanced; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "injury_report",
+   "purpose": "Availability, revision-timestamped",
+   "window_hours": 6.0,
+   "source_id": "nba_injury_report",
+   "source_url": "https://official.nba.com/",
+   "freshness_gate": {
+    "name": "freshness:injury_report",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://official.nba.com/",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 6.0,
+     "source_id": "nba_injury_report",
+     "url": "https://official.nba.com/"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "injury_report: UNVERIFIED (source URL not validated: https://official.nba.com/; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://official.nba.com/; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "player_game_log",
+   "purpose": "Per-player minutes/points/rebounds/assists",
+   "window_hours": 24.0,
+   "source_id": "nba_player_gamelogs",
+   "source_url": "https://www.nba.com/stats/players/boxscores",
+   "freshness_gate": {
+    "name": "freshness:player_game_log",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/players/boxscores",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 24.0,
+     "source_id": "nba_player_gamelogs",
+     "url": "https://www.nba.com/stats/players/boxscores"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "player_game_log: UNVERIFIED (source URL not validated: https://www.nba.com/stats/players/boxscores; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.nba.com/stats/players/boxscores; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  },
+  {
+   "dataset": "game_results",
+   "purpose": "Final score + quarter lines",
+   "window_hours": 12.0,
+   "source_id": "ncaa_mbb_scores",
+   "source_url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+   "freshness_gate": {
+    "name": "freshness:game_results",
+    "passed": false,
+    "reasons": [
+     "source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ],
+    "details": {
+     "age_hours": null,
+     "window_hours": 12.0,
+     "source_id": "ncaa_mbb_scores",
+     "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "provenance_gate": {
+    "name": "provenance",
+    "passed": false,
+    "reasons": [
+     "game_results: UNVERIFIED (source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+    ],
+    "details": {
+     "verified": 0,
+     "total": 1
+    },
+    "checked_at": "2026-12-17T00:18:13Z"
+   },
+   "publishable": false,
+   "value": null,
+   "status": "UNVERIFIED",
+   "reason": "source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+  }
+ ],
+ "publishability": {
+  "publishable": false,
+  "checked": 9,
+  "failed": 9,
+  "blocking": [
+   {
+    "gate": "freshness:schedule",
+    "reasons": [
+     "source URL not validated: https://www.nba.com/schedule",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:standings",
+    "reasons": [
+     "source URL not validated: https://www.nba.com/standings",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:team_stats_traditional",
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/teams/traditional",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:team_stats_opponent",
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/teams/opponent",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:team_stats_advanced",
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/teams/advanced",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:injury_report",
+    "reasons": [
+     "source URL not validated: https://official.nba.com/",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:player_game_log",
+    "reasons": [
+     "source URL not validated: https://www.nba.com/stats/players/boxscores",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "freshness:game_results",
+    "reasons": [
+     "source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1",
+     "never retrieved in this run (retrieved_at is null)",
+     "last HTTP status None (need 200)",
+     "payload hash missing (nothing parsed)",
+     "age unknown"
+    ]
+   },
+   {
+    "gate": "provenance",
+    "reasons": [
+     "slate: UNVERIFIED (no verified payloads)"
+    ]
+   }
+  ],
+  "stamp": "BLOCKED",
+  "hash": "63bffa7bca4304f0fed286dd87cab11b3397ddad8c0fa5a2c71ffab5de1ccca6"
+ },
+ "result_feed": {
+  "columns": [
+   "date",
+   "league",
+   "away_team",
+   "home_team",
+   "away_final",
+   "home_final",
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "ot",
+   "verified_source"
+  ],
+  "rows": [],
+  "row_contract": "one row per game: date, teams, final score, quarter scores; a row is written only after the final score is VERIFIED",
+  "rows_verified": 0,
+  "status": "UNVERIFIED",
+  "reason": "no official final-score payload was fetched in this environment"
+ },
+ "hca": {
+  "home_win_rate": null,
+  "logit_offset": null,
+  "reason": "no verified home/away split available"
+ },
+ "note": "Every gate above fails for the same reason: no official payload was fetched. The gate engine is exercised, the values stay blank."
+}

@@ -1,0 +1,7 @@
+rank,team,team_id,gp,w,l,win_pct,min,pts,reb,ast,tov,season_filter_seen,source_url,retrieved_date,status_note
+1,San Antonio Spurs,1610612759,27,22,5,.815,48.4,117.2,46.9,28.1,12.7,2026-27 Regular Season (from page links),https://www.nba.com/stats/team/1610612759/traditional,2026-12-17,values copied from capture; per-mode control not visible in capture
+2,Los Angeles Lakers,1610612747,25,19,6,.760,48.2,117.2,41.8,24.4,16.4,2026-27 Regular Season (from page links),https://www.nba.com/stats/team/1610612747/traditional,2026-12-17,values copied from capture; per-mode control not visible in capture
+3,Minnesota Timberwolves,1610612750,27,20,7,.741,48.2,116.0,46.6,25.3,15.9,2026-27 Regular Season (from page links),https://www.nba.com/stats/team/1610612750/traditional,2026-12-17,values copied from capture; per-mode control not visible in capture
+4,Houston Rockets,1610612745,26,19,7,.731,48.0,117.8,44.9,28.8,14.4,2026-27 Regular Season (from page links),https://www.nba.com/stats/team/1610612745/traditional,2026-12-17,values copied from capture; per-mode control not visible in capture
+5,Boston Celtics,1610612738,26,18,8,.692,48.2,112.3,44.4,27.2,15.0,2026-27 Regular Season (from page links),https://www.nba.com/stats/team/1610612738/traditional,2026-12-17,values copied from capture; per-mode control not visible in capture
+6,Miami Heat,1610612748,25,17,8,.680,48.2,119.0,42.9,29.3,14.5,2026-27 Regular Season (from page links),https://www.nba.com/stats/team/1610612748/traditional,2026-12-17,values copied from capture; per-mode control not visible in capture

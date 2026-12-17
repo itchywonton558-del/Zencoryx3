@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations · Zencoryx3</title>
+<meta name="description" content="Limitations of the build environment and of each connected tool, with the maintain log for manual review.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Manual review</p>
+    <h1>Limitations</h1>
+    <p class="lede">
+      What this environment and these connections cannot do, what was tried, and what a human needs to
+      fix. Everything here was observed by running something — none of it is assumed.
+    </p>
+  </section>
+
+  <div class="banner blocked">
+    <h3>The one limitation that explains the empty pages</h3>
+    <p>
+      The build sandbox can only reach <code>github.com</code>, <code>codeload.github.com</code>,
+      <code>api.github.com</code>, <code>registry.npmjs.org</code>, <code>pypi.org</code> and
+      <code>files.pythonhosted.org</code>. Every sports publisher and both Kalshi demo hosts returned
+      curl status <code>000</code> (no connection). Therefore: no official statistic was verified, and
+      no demo order was placed. The engine, gates, ledger and paper account all ran on simulated or
+      absent inputs, and the site says so on every page.
+    </p>
+  </div>
+
+  <h2>1 · Connected tools</h2>
+  <p class="prose">
+    Status below is what this session actually did, not what the connection list claims is available.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Used this session?</th><th>What was done</th><th>Limitation / what a human must check</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-ok">
+          <td>GitHub</td>
+          <td><span class="badge verified">yes</span></td>
+          <td>Branch, commits, pull request, merge to <code>main</code>, Pages build.</td>
+          <td>Pages is served from the repository's Pages settings; the site lives in <code>docs/</code>. If the source path is ever changed, the site 404s while the repo looks fine.</td>
+        </tr>
+        <tr class="row-ok">
+          <td>Linear (team X24)</td>
+          <td><span class="badge verified">yes</span></td>
+          <td>Five triage issues created: X24-37 key rotation, X24-38 source validation, X24-39 signing check, X24-40 DraftKings decision, X24-41 fee schedule.</td>
+          <td>Issues are triage markers, not proof of completion. Each needs the verification step described in its description.</td>
+        </tr>
+        <tr class="row-ok">
+          <td>Notion</td>
+          <td><span class="badge verified">yes</span></td>
+          <td>Review-hub page created under the existing project page, with the three blockers and a checked list.</td>
+          <td>Notion is a mirror of the repo, not a source of truth. If the two disagree, the repo wins.</td>
+        </tr>
+        <tr class="row-warn">
+          <td>Vercel</td>
+          <td><span class="badge unverified">no</span></td>
+          <td>Nothing deployed.</td>
+          <td>The static site needs no build and is published by GitHub Pages; a Vercel project would duplicate it and create two URLs that can drift. If Vercel is wanted, point it at <code>docs/</code> as a static output and keep Pages as the canonical link.</td>
+        </tr>
+        <tr class="row-warn">
+          <td>Supabase</td>
+          <td><span class="badge unverified">no</span></td>
+          <td>Nothing written.</td>
+          <td>No table schema was designed or applied this session. The site reads flat JSON from <code>docs/data/</code>; moving to Postgres is a real migration, not a connection. A schema is proposed on <a href="suggestions.html">Suggestions</a>.</td>
+        </tr>
+        <tr class="row-warn">
+          <td>Google Docs / Sheets / Slides / Drive</td>
+          <td><span class="badge unverified">no</span></td>
+          <td>Nothing written.</td>
+          <td>These were turned on for the conversation, but their state was not exercised here, so their availability from this session is unverified. The exported tables and the executive summary are static pages in the repo; a Sheets mirror would need a scheduled export step.</td>
+        </tr>
+        <tr class="row-bad">
+          <td>Kalshi demo API</td>
+          <td><span class="badge blocked">unreachable</span></td>
+          <td>Signing implemented and unit-tested locally; zero requests accepted or rejected by the API.</td>
+          <td>Three separate unknowns: reachability, signature acceptance, and whether the demo book has size at the prices the strategies want. All three must be settled before any performance claim is real.</td>
+        </tr>
+        <tr><td class="mono">2026-12-17 00:34</td><td>Rendered all 20 pages headlessly (<code>tools/smoke_pages.mjs</code>) and clicked the ledger's browser-verify button</td><td>found and fixed a table renderer that threw on numeric cells; now 20/20 render clean and the browser recomputed all 23 ledger entries as matching</td><td>keep both in CI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2 · Data limitations</h2>
+  <ul class="prose">
+    <li><strong>No verified sports value exists in this repo.</strong> All tables ship blank with a
+      reason. That is the verification contract, not an oversight.</li>
+    <li><strong>Season-specific URLs are not guessed.</strong> The injury-report and NCAA stat-category
+      slugs change every season; the registry stores the hub and requires the discovery step at fetch
+      time. A hard-coded slug would 404 next season and look like an outage.</li>
+    <li><strong>Arena coordinates are blank</strong>, so travel distance is withheld even though the
+      haversine function is implemented and tested.</li>
+    <li><strong>DraftKings prices do not exist in this project.</strong> The brief compares model numbers
+      to DraftKings; only a Kalshi demo connection was supplied, and it is unreachable. Logged as F-06 /
+      X24-40.</li>
+  </ul>
+
+  <h2>3 · Model limitations</h2>
+  <ul class="prose">
+    <li><strong>Two parameters are assumptions</strong> — <code>core_absorb = 0.75</code> and
+      <code>minutes_elasticity = 0.90</code>. They are frozen in every pre-registration and have no
+      fitted value yet.</li>
+    <li><strong>The estimators have never seen a real game log.</strong> They are exercised on a
+      synthetic 20-game fixture, which proves the plumbing and the disagreement metric, nothing more.</li>
+    <li><strong>The luck band, Wilson lower bound and out-of-sample gates are conservative by design.</strong>
+      In the simulated calibration they produced two false negatives out of six planted edges at
+      n = 1200. Conservative gates cost opportunities; that is the intended trade.</li>
+    <li><strong>ρ is measured on co-outcomes, not on the market's own joint prices.</strong> With no
+      market feed, the ρ shown anywhere on this site comes from a synthetic fixture.</li>
+  </ul>
+
+  <h2>4 · Security limitations</h2>
+  <div class="banner blocked">
+    <h3>The Ed25519 private key pasted in chat must be treated as compromised</h3>
+    <p>
+      It is not in this repository — <code>python -m pipeline.cli check-site</code> scans
+      <code>docs/</code> for key material and fails the build if it finds any, and <code>.gitignore</code>
+      blocks <code>*.pem</code>, <code>*.key</code>, <code>.env</code> and <code>secrets/</code>. The code
+      reads the key only from <code>KALSHI_PRIVATE_KEY</code> or <code>KALSHI_PRIVATE_KEY_PATH</code>.
+      Nevertheless it is exposed in the conversation, so rotate it (X24-37).
+    </p>
+    <p class="small" style="margin-top:10px">
+      For the record, the public half only — key id <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code>,
+      Ed25519 public key
+      <code>3d9e7741cf73ab58eaf31f7205b427b3962a505089a2347570185dda9236bfc5</code>. A sample request
+      signed with the real key verified locally against that public key; the private key file was
+      deleted immediately afterwards and never entered the repository.
+    </p>
+  </div>
+
+  <h2>5 · Maintain log</h2>
+  <p class="prose">Append-only. Every entry was observed, not recalled.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>When (UTC)</th><th>What was tried</th><th>Result</th><th>Next step</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">2026-12-17 00:03</td><td>curl the five Kalshi/NBA/ESPN hosts</td><td>all <code>000</code>: the egress proxy resets the TLS handshake</td><td><code>pipeline.cli probe</code> on a host with egress (<code>refresh.yml</code>)</td></tr>
+        <tr><td class="mono">2026-12-17 00:03</td><td><code>git ls-tree</code> on all six sibling Arena branches</td><td>2 files each: a coordination claim and README, no implementation</td><td>recorded as handoff in COORDINATION.md</td></tr>
+        <tr><td class="mono">2026-12-17 00:15</td><td>Ed25519 signing self-check with the demo key supplied in chat, written to <code>/tmp</code> and shredded after one use</td><td>signature verifies <em>locally</em> against the derived public key; no API acceptance, nothing written to the repo</td><td>rotate the key (X24-37), confirm acceptance (X24-39)</td></tr>
+        <tr><td class="mono">2026-12-17 00:08</td><td><code>pipeline.cli build</code> with no verified sources</td><td>14 data files built, 0 publishable datasets, 0 picks, ledger verifies</td><td>expected state until sources validate</td></tr>
+        <tr><td class="mono">2026-12-17 00:28</td><td><code>pytest tests/ -q</code></td><td>151 passed (134 here + 17 from the merged earlier suite)</td><td>keep green in CI</td></tr>
+        <tr><td class="mono">2026-12-17 00:13</td><td>Linear + Notion connected apps</td><td>5 issues created (X24-37…41); review page created</td><td>mirror status weekly</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Archived work from earlier sessions</h2>
+  <div class="card">
+    <p class="small">
+      Earlier sessions in this repository published their own dashboard and their own limitations
+      register (<code>L-01</code>…<code>L-10</code>). That material is preserved verbatim under
+      <a href="legacy/index.html">docs/legacy/</a> — including
+      <a href="legacy/LIMITATIONS.md">their LIMITATIONS.md</a> and
+      <a href="legacy/AUDIT-2026-12-17.md">their audit</a> — rather than deleted. Their open
+      findings are carried on the <a href="flagged.html">Flagged for Review</a> page; where the two
+      documents disagree, this page describes what was executed in this session.
+    </p>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

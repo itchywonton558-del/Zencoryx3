@@ -1,0 +1,12 @@
+{
+  "strategy_id": "kalshi_jump_reversion",
+  "name": "Kalshi jump reversion (H2)",
+  "registration_status": "hypothesis_only",
+  "frozen_at": "2026-12-17T00:00:00Z",
+  "signal": "A timestamped contract price move of at least 10 cents in a predeclared window, with news/source review and verified quote-side prices; test for subsequent reversion.",
+  "thresholds": {"jump_cents": 10, "jump_window_minutes": 5, "min_edge": 0.05},
+  "universe": "Explicit eligible Kalshi demo market tickers to be frozen before prospective testing; currently unspecified.",
+  "exact_settlement_rule": "BLOCKED: exact official market settlement text and horizon/exit rule are not archived; freeze before any prospective bet.",
+  "settlement_rule_verified": false,
+  "gates": {"min_settled_bets": 200, "walk_forward_folds": 4, "min_paper_trades": 30}
+}

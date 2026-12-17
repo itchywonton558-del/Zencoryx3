@@ -1,9 +1,11 @@
 name: Deploy GitHub Pages
 
+# Merged flow: the pipeline's public artifact (_site/) plus the research site
+# generator output (site/ -> _site/site/) are deployed as ONE artifact.
+# Tests run first — never ship a broken site.
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,20 +19,34 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild site (deploy gate — never ship a broken build)
-        run: |
-          python scripts/build_site.py || python3 scripts/build_site.py
-      - uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
         with:
-          enablement: true
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Tests (fail closed — no deploy on red)
+        run: python -m pytest tests/ python/tests -q
+      - name: Build the pipeline's public site
+        run: |
+          python -m pipeline.cli build
+          python python/site_check.py
+      - name: Build the research site into _site/site/
+        run: |
+          python scripts/build_site.py
+          mkdir -p _site/site
+          cp -r site/. _site/site/
+      - name: Verify the artifact is non-empty (deploy gate)
+        run: test -f _site/index.html && test -f _site/site/index.html
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

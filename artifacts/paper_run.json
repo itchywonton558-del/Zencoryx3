@@ -1,0 +1,20 @@
+{
+  "data_class": "SIMULATED",
+  "equity": 979.92,
+  "ledger": {
+    "entries": 23,
+    "head": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
+    "ok": true,
+    "problems": []
+  },
+  "settled_events": 7,
+  "settlement_refusal": {
+    "blocked_cells": [
+      "home_final",
+      "away_final"
+    ],
+    "reason": "final score not verified for: home_final, away_final",
+    "settled": false
+  },
+  "trades": 17
+}
