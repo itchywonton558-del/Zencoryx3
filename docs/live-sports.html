@@ -41,12 +41,21 @@
   <h2>Topics</h2>
   <div class="pill-row" id="league-chips" style="margin-bottom:12px"></div>
 
-  <h2>Markets on the board</h2>
+  <h2>Game markets</h2>
   <p class="small muted">
-    Sorted by 24-hour volume. “Ask size” is the number of contracts offered at the best YES ask;
-    “OI” is open interest. Click a row to chart it.
+    Winner markets, sorted by 24-hour volume. “Ask size” is the number of contracts offered at the
+    best YES ask; “OI” is open interest. Click <em>chart</em> to plot it below.
   </p>
   <div id="market-table"></div>
+
+  <h2>Player props</h2>
+  <p class="small muted">
+    A prop is a line, so the line is shown verbatim as the exchange states it (<code>floor_strike</code>
+    with <code>strike_type=greater</code>). These are published as their own group because
+    game-winner volume would otherwise push every prop off the board. No prop <em>pick</em> is
+    published — the 9-of-10 gate needs per-player game logs that are not ingested (see K-F6).
+  </p>
+  <div id="prop-table"></div>
 
   <div class="grid cols-2" style="margin-top:16px">
     <div class="card">
