@@ -510,6 +510,124 @@ def write_jsonl(path: str, rows: List[dict]) -> None:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
 
 
+def reconcile_account(client: KalshiClient) -> int:
+    """Adopt exchange-side orders/fills that are missing locally.
+
+    The account is the source of truth for what was actually traded: if a run's
+    outputs are lost (push conflict, crash), the next signed pass adopts every
+    fill and resting order whose order_id is not already recorded, so no real
+    demo trade can silently vanish from the report.
+    """
+    if getattr(client, "_signer", None) is None:
+        return 0
+    trades = load_jsonl(TRADES_PATH)
+    known = {(t.get("order") or {}).get("order_id") for t in trades}
+    known |= {t.get("order_id") for t in trades}
+    known.discard(None)
+    adopted = 0
+
+    # 1) executed fills
+    ok, data, _ = get_with_retry(client, "GET", "/portfolio/fills",
+                                 params={"limit": 200})
+    fills = []
+    if ok and isinstance(data, dict):
+        fills = data.get("trades") or data.get("fills") or []
+    for f in fills:
+        oid = f.get("order_id")
+        if not oid or oid in known:
+            continue
+        side = str(f.get("side") or "").lower()
+        action = str(f.get("action") or "").lower()
+        if action == "sell" or side not in ("yes", "no"):
+            continue  # only adopt long positions this strategy could have opened
+        price_d = f.get("yes_price_fixed") if side == "yes" else f.get("no_price_fixed")
+        try:
+            price_c = round(float(price_d) * 100, 4) if price_d else None
+        except (TypeError, ValueError):
+            price_c = None
+        if price_c is None:
+            continue
+        count = int(round(float(f.get("count_fp") or 1)))
+        rec = ledger_append("adoption", {
+            "order_id": oid, "trade_id": f.get("trade_id"),
+            "ticker": f.get("ticker"), "side": side, "price_cents": price_c,
+            "count": count, "created_time": f.get("created_time"),
+            "reason": "exchange fill not present locally; adopted from account",
+            "source": f"{SOURCES['demo_base']}/portfolio/fills",
+        })
+        trades.append({
+            "ts": f.get("created_time") or now_iso(),
+            "strategy_id": load_strategy()["strategy_id"],
+            "ticker": f.get("ticker"),
+            "topic": topic_of({"event_ticker": f.get("ticker")}),
+            "title": None,
+            "jump_delta_c": None, "gap_min": None,
+            "side": side, "price_cents": price_c, "count": count,
+            "fee_usd": trade_fee_usd(count, price_c / 100.0),
+            "size_at_ask": None,
+            "pick_hash": rec["hash"],
+            "adopted": True,
+            "settled": False, "result": None, "pnl_usd": None,
+            "status": "filled",
+            "order": {"order_id": oid, "fill_count": f.get("count_fp") or str(count),
+                      "client_order_id": f.get("client_order_id"),
+                      "endpoint": f"{SOURCES['demo_base']}/portfolio/fills"},
+            "data_class": "OBSERVED",
+            "source": f"{SOURCES['demo_base']}/markets/{f.get('ticker')}",
+        })
+        known.add(oid)
+        adopted += 1
+
+    # 2) resting (unfilled) orders
+    ok, data, _ = get_with_retry(client, "GET", "/portfolio/orders")
+    orders = []
+    if ok and isinstance(data, dict):
+        orders = (data.get("orders") or data.get("market_orders")
+                  or data.get("active_orders") or [])
+    for o in orders:
+        oid = o.get("order_id")
+        if not oid or oid in known or str(o.get("status", "")).lower() in (
+                "filled", "canceled", "cancelled"):
+            continue
+        side = str(o.get("side") or "").lower()
+        if side not in ("yes", "no", "bid", "ask"):
+            continue
+        # unified book: bid = long yes, ask = long no
+        if side == "bid":
+            side = "yes"
+        elif side == "ask":
+            side = "no"
+        rec = ledger_append("adoption", {
+            "order_id": oid, "ticker": o.get("ticker"), "side": side,
+            "status": o.get("status"),
+            "reason": "exchange resting order not present locally; adopted",
+            "source": f"{SOURCES['demo_base']}/portfolio/orders",
+        })
+        trades.append({
+            "ts": o.get("created_time") or now_iso(),
+            "strategy_id": load_strategy()["strategy_id"],
+            "ticker": o.get("ticker"),
+            "topic": topic_of({"event_ticker": o.get("ticker")}),
+            "title": None,
+            "jump_delta_c": None, "gap_min": None,
+            "side": side, "price_cents": None, "count": int(float(o.get("count") or 1)),
+            "fee_usd": None, "size_at_ask": None,
+            "pick_hash": rec["hash"], "adopted": True,
+            "settled": False, "result": None, "pnl_usd": None,
+            "status": "resting",
+            "order": {"order_id": oid, "fill_count": "0",
+                      "endpoint": f"{SOURCES['demo_base']}/portfolio/orders"},
+            "data_class": "OBSERVED",
+            "source": f"{SOURCES['demo_base']}/markets/{o.get('ticker')}",
+        })
+        known.add(oid)
+        adopted += 1
+
+    if adopted:
+        write_jsonl(TRADES_PATH, trades)
+    return adopted
+
+
 def portfolio_snapshot(client: KalshiClient) -> Optional[dict]:
     ok_b, bal, err_b = get_with_retry(client, "GET", "/portfolio/balance")
     if not ok_b:
@@ -746,12 +864,16 @@ def do_cycle(client: Optional[KalshiClient], strategy: dict, *,
         time.sleep(max(5.0, interval_s))
 
     settled_n, _ = settle_open(client) if client else (0, [])
+    adopted = reconcile_account(client) if client is not None else 0
+    if adopted:
+        settled_n += settle_open(client)[0]
     portfolio = (portfolio_snapshot(client)
                  if client is not None and client._signer is not None else None)
     probe = load_json(PROBE_PATH) or {}
     summary = summarize(strategy, probe, portfolio)
     summary["run"] = {"observations": observations, "signals": signals,
                       "orders_placed": placed, "settled_this_run": settled_n,
+                      "adopted_from_account": adopted,
                       "dry_run": dry_run, "errors": errors}
     write_json(SUMMARY_PATH, summary)
     write_report(summary)
@@ -759,11 +881,12 @@ def do_cycle(client: Optional[KalshiClient], strategy: dict, *,
 
 
 def do_settle(client: KalshiClient, strategy: dict) -> dict:
+    adopted = reconcile_account(client)
     settled_n, _ = settle_open(client)
     portfolio = portfolio_snapshot(client) if client._signer else None
     probe = load_json(PROBE_PATH) or {}
     summary = summarize(strategy, probe, portfolio)
-    summary["run"] = {"settled_this_run": settled_n}
+    summary["run"] = {"settled_this_run": settled_n, "adopted_from_account": adopted}
     write_json(SUMMARY_PATH, summary)
     write_report(summary)
     return summary

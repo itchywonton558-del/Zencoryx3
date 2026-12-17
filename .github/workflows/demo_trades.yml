@@ -65,6 +65,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # always start from the branch TIP, not the trigger SHA
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -97,16 +99,45 @@ jobs:
             fi
           fi
           python scripts/demo_trade_run.py --mode "$MODE" --base "$BASE" $EXTRA
+          # persist for the commit step (retry/regeneration path)
+          {
+            echo "DEMO_MODE=$MODE"
+            echo "DEMO_BASE=$BASE"
+            echo "DEMO_EXTRA=$EXTRA"
+            echo "DEMO_HAD_KEY=$([ -n "${KALSHI_PRIVATE_KEY:-}" ] && echo 1 || echo 0)"
+          } >> "$GITHUB_ENV"
 
       - name: Commit outputs
         run: |
+          set -uo pipefail
           git config user.name "zencoryx-demo-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/demo/ reports/demo/ || true
-          if git diff --cached --quiet; then
-            echo "no demo output changes"
-          else
+          REF="${GITHUB_REF_NAME}"
+          commit_push() {
+            git add data/demo/ reports/demo/ || true
+            if git diff --cached --quiet; then echo "no demo output changes"; return 0; fi
             git commit -m "demo trades: $(date -u +%Y-%m-%dT%H:%MZ) pass [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+            if git pull --rebase origin "$REF" && git push origin "HEAD:$REF"; then
+              echo "pushed"; return 0
+            fi
+            return 1
+          }
+          if commit_push; then exit 0; fi
+          # Another run advanced the branch while this one worked: resync to the
+          # tip and regenerate outputs there (generated artifacts are idempotent).
+          for attempt in 1 2; do
+            echo "push conflict — resync + regenerate (attempt $attempt)"
+            git rebase --abort 2>/dev/null || true
+            git fetch origin "$REF" || exit 1
+            git reset --hard "origin/$REF" || exit 1
+            if [ "${DEMO_HAD_KEY:-0}" = "1" ] && [ "${DEMO_MODE:-settle}" = "cycle" ]; then
+              export KALSHI_ENABLE_DEMO_ORDERS=1
+              # shellcheck disable=SC2086
+              python scripts/demo_trade_run.py --mode cycle --base "${DEMO_BASE}" $DEMO_EXTRA || true
+            else
+              python scripts/demo_trade_run.py --mode settle --base "${DEMO_BASE}" || true
+            fi
+            if commit_push; then exit 0; fi
+          done
+          echo "failed to push demo outputs after retries"
+          exit 1

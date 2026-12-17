@@ -26,11 +26,12 @@ class FakeResp:
 class FakeClient:
     """Records create_order calls; serves canned market/portfolio payloads."""
 
-    def __init__(self, market=None, order_ok=True, fill="1.00"):
+    def __init__(self, market=None, order_ok=True, fill="1.00", fills=None):
         self.calls = []
         self._market = market or {}
         self._order_ok = order_ok
         self._fill = fill
+        self._fills = fills or []
         self._signer = object()  # pretend signed
 
     def create_order(self, **kw):
@@ -50,6 +51,10 @@ class FakeClient:
                                   "portfolio_value": 12000})
         if path == "/portfolio/positions":
             return FakeResp(data={"market_positions": []})
+        if path == "/portfolio/fills":
+            return FakeResp(data={"trades": self._fills})
+        if path == "/portfolio/orders":
+            return FakeResp(data={"orders": []})
         return FakeResp(ok=False, status=404, error="nf")
 
 
@@ -225,6 +230,29 @@ def test_probe_runs_keyless():
     probe = dtr.do_probe(client, note)
     assert probe["reachable"] in (True, False)  # recorded, never asserted
     assert os.path.exists(dtr.PROBE_PATH)
+
+
+def test_reconcile_adopts_exchange_fills_missing_locally():
+    fills = [{"trade_id": "t-9", "order_id": "o-lost-1",
+              "ticker": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5",
+              "side": "yes", "action": "buy", "count_fp": "1.00",
+              "yes_price_fixed": "0.8900", "created_time": "2026-12-17T04:20:00Z",
+              "is_taker": True}]
+    client = FakeClient(fills=fills)
+    n = dtr.reconcile_account(client)
+    assert n == 1
+    rows = dtr.load_jsonl(dtr.TRADES_PATH)
+    assert rows[0]["adopted"] is True and rows[0]["status"] == "filled"
+    assert rows[0]["price_cents"] == 89.0 and rows[0]["side"] == "yes"
+    # idempotent: a second pass adopts nothing new
+    assert dtr.reconcile_account(client) == 0
+    # and settlement can proceed from the adopted row
+    client._market = {"status": "resolved", "result": "yes"}
+    changed, _ = dtr.settle_open(client)
+    assert changed == 1
+    row = dtr.load_jsonl(dtr.TRADES_PATH)[0]
+    fee = dtr.trade_fee_usd(1, 0.89)
+    assert row["won"] == 1 and row["pnl_usd"] == round(1 - 0.89 - fee, 4)
 
 
 def test_client_for_mutation_flag_passthrough():
