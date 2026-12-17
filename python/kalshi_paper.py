@@ -154,19 +154,37 @@ def write_json(path: str, obj) -> None:
         json.dump(obj, f)
 
 
-def fetch_open_markets(session, base: str = DEMO_BASE, max_pages: int = 20) -> list[dict]:
+RETRY_STATUS = {429, 500, 502, 503, 504}
+BACKOFF_S = (2, 5, 10, 20, 40, 60)   # honours rate limits; gives up after the last step
+
+
+def get_with_retry(session, url: str, params: Optional[dict] = None, sleep=time.sleep):
+    """GET with backoff on 429/5xx. Raises after the final attempt (job fails closed)."""
+    last = None
+    for attempt in range(len(BACKOFF_S) + 1):
+        r = session.get(url, params=params, timeout=30)
+        if r.status_code not in RETRY_STATUS:
+            r.raise_for_status()
+            return r
+        last = f"{r.status_code} for {url}"
+        if attempt < len(BACKOFF_S):
+            sleep(BACKOFF_S[attempt])
+    raise RuntimeError(f"gave up after retries: {last}")
+
+
+def fetch_open_markets(session, base: str = DEMO_BASE, max_pages: int = 20, page_pause_s: float = 1.0,
+                       sleep=time.sleep) -> list[dict]:
     out, cursor = [], None
-    for _ in range(max_pages):
+    for page in range(max_pages):
         params = {"status": "open", "limit": 1000}
         if cursor:
             params["cursor"] = cursor
-        r = session.get(f"{base}/markets", params=params, timeout=30)
-        r.raise_for_status()
-        j = r.json()
+        j = get_with_retry(session, f"{base}/markets", params, sleep=sleep).json()
         out.extend(j.get("markets", []))
         cursor = j.get("cursor")
         if not cursor:
             break
+        sleep(page_pause_s)  # pace pages to avoid 429
     return out
 
 
