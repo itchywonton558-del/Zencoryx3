@@ -1247,3 +1247,16 @@ no commit. Manual dispatch always bypasses the interval.
   demo-account trading through CI stays blocked (same class as F-03/X24-37).
 - Sandbox egress to Kalshi/NBA/DraftKings hosts: TLS reset; GitHub runners work
   (marketlab backfill evidence: 6×200 candle batches, 150×200 market reads).
+
+### D4 — Final integration record (arena-ad1e66d8)
+
+| Item | Record |
+|---|---|
+| PR | https://github.com/itchywonton558-del/Zencoryx3/pull/60 (arena/ad1e66d8-zencoryx3 → main) |
+| Merge | `gh pr merge 60 --merge` — MERGED, merge commit `25a126adade958049136747621e2c9f3a5354d02` |
+| CI on merge | run 49979918701 **success** (417 tests + pipeline checks + site checks + jsdom smoke) |
+| Pages | `Deploy GitHub Pages` run 49979918760 **success**; Pages API `status=built` at https://itchywonton558-del.github.io/Zencoryx3/ (browser-level fetch still blocked from sandbox — exit 35/000 — as with every prior session) |
+| Live demo trades | 2 filled orders on the Kalshi demo exchange (see `data/demo/trades.jsonl`, `reports/demo/README.md`): `KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5` buy YES @52¢ (order `01a28248-96c8-77cd-bf95-26bb7b63227c`, fill 1.00, fee $0.02) and `KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5` buy YES @89¢ (order `01a2824b-2af0-702b-a563-9ea7b878cc08`, fill 1.00, fee $0.01) — NBA player-prop markets, jump-fade (−12¢) entries, picks hash-chained before each order. Auth verified: signed balance 499188¢ demo. |
+| Verification executed | `pytest tests/` 417 passed (14 in `tests/test_demo_trade_run.py`) · `pytest python/tests` 14 passed · `python/tests/test_all.py` ALL PASSED · `pipeline.cli check-site` ok (25 pages, ledger ok, gate honesty true, 0 secret hits) · `node scripts/check-site.mjs` PASS · CI green on final SHA b68ed0c |
+| Sources used (this session) | v2 order schema `POST /trade-api/v2/portfolio/events/orders` cross-checked against github.com/arshka/pykalshi (spec-generated; incl. buy-NO→ask YES-price test), github.com/ccxt/ccxt abstract kalshi, github.com/ryanfrigo/kalshi-ai-trading-bot (legacy 410) · fee formula https://kalshi.com/docs/kalshi-fee-schedule.pdf (as mirrored by pipeline/kalshi/fees.py) · signing scheme docs.kalshi.com (already verified by earlier session; self-check reproduced pub `3d9e7741…`) · strategy spec `data/strategies/kalshi_jump_reversion_v2.json` |
+| Irregularities flagged | (1) Key pasted in chat remains compromised — rotate (F-03/X24-37); dispatch inputs visible to repo collaborators only; secrets API still 403 for this token so fully-scheduled trading needs one manual `gh secret set KALSHI_KEY_ID/KALSHI_PRIVATE_KEY` by an admin token. (2) Order schema verified against GitHub references, not Kalshi's docs host (unreachable) — live acceptance recorded as evidence instead. (3) Sandbox cannot fetch github.io — deploy confirmed via Actions + Pages API only. (4) Vercel check on PRs fails with build-rate-limit (external service, not this code). |
