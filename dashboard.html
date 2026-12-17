@@ -13,7 +13,7 @@
 <div class="card">
   <h3>Topics</h3><div id="topics"></div>
   <p class="mut">Events within a topic stay grouped. Click a market to chart it. <button id="pause">Pause</button></p>
-  <table><thead><tr><th>Market</th><th>Topic</th><th>Last</th><th>Yes bid/ask</th><th>Volume</th><th>Status/Result</th></tr></thead>
+  <table><thead><tr><th>Market</th><th>Topic</th><th>Last</th><th>Yes bid/ask</th><th>Ask size (YES / NO)</th><th>Volume</th><th>Status/Result</th><th>Source endpoint</th></tr></thead>
   <tbody id="markets"></tbody></table>
 </div>
 <div class="card">
@@ -24,7 +24,7 @@
 </div>
 <div class="card">
   <h3>Order book — displayed bids, not guaranteed fills</h3><p>Prices in cents; quantities in contracts. YES ask can be derived from 100 minus best NO bid, and vice versa. Snapshot books may be stale. Chart uses price changes recorded by the scheduled job (about every 30 minutes, kept 7 days), not a live stream. Live depth needs the browser to reach the demo API; otherwise the top-of-book from the last snapshot is shown.</p>
-  <table><thead><tr><th>Side</th><th>Price</th><th>Contracts</th></tr></thead><tbody id="book"></tbody></table>
+  <table><thead><tr><th>Side</th><th>Price</th><th>Contracts</th><th>Source endpoint</th></tr></thead><tbody id="book"></tbody></table>
 </div>
 <div class="card">
   <h3>Paper trades — jump fade (simulated, demo data)</h3>

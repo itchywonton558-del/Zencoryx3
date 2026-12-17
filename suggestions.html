@@ -1,25 +1,3 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Suggestions — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><b>Zencoryx3</b><nav>
-<a href="index.html">Home</a><a href="dashboard.html">Kalshi Dashboard</a><a href="picks.html">Picks</a>
-<a href="strategies.html">Strategies</a><a href="ledger.html">Ledger</a><a href="injuries.html">Injuries</a>
-<a href="results.html">Results</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
-<a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header><main>
-<aside class="card"><b>Research prototype — not a validated betting service.</b> No verified picks or account trades. Existing workflow descriptions below are design targets unless explicitly tested. <a href="audit.html">Executive audit, evidence and missing-information register →</a></aside>
-<h1>Suggestions — For Review</h1>
-<div class="card"><p>Full list with priorities: <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/docs/SUGGESTIONS.md">docs/SUGGESTIONS.md</a></p>
-<table><thead><tr><th>#</th><th>Suggestion</th><th>Why</th></tr></thead><tbody>
-<tr><td>1</td><td>WebSocket/SSE push from Python client to dashboard</td><td>True live ticks, bypasses CORS</td></tr>
-<tr><td>2</td><td>Auto-attach news link to each ≥$0.10 jump; mark unexplained jumps</td><td>Feeds H2 reversion test</td></tr>
-<tr><td>3</td><td>Liquidity heatmap per price level</td><td>See depth at a glance</td></tr>
-<tr><td>4</td><td>One-click strategy equity-curve compare</td><td>Robustness review</td></tr>
-<tr><td>5</td><td>Topic filter chips + live-only toggle + per-topic P&amp;L</td><td>Trader decision speed</td></tr>
-<tr><td>6</td><td>Keyboard shortcuts (1–9 topics, space pause)</td><td>Speed</td></tr>
-<tr><td>7</td><td>Configurable jump threshold/window, persisted locally</td><td>Personal tuning</td></tr>
-<tr><td>8</td><td>Licensed odds feed for verified DraftKings prices</td><td>Removes the biggest data gap (Q1)</td></tr>
-<tr><td>9</td><td>Backfill 3 seasons of game logs</td><td>Tighter rho + luck estimates</td></tr>
-<tr><td>10</td><td>Calibration plots per strategy</td><td>See over/under-confidence</td></tr>
-<tr><td>11</td><td>Sync to Supabase + Google Sheet; mirror ledger to Notion</td><td>External review</td></tr>
-<tr><td>12</td><td>Vercel serverless proxy for authenticated Kalshi reads</td><td>Key stays server-side</td></tr>
-<tr><td>13</td><td>Weekly robustness report</td><td>Gate status, disagreement, luck trends</td></tr>
-</tbody></table></div></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1320"><title>Suggestions & change log | Northstar</title><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/app.js"></script></head>
+<body data-page="suggestions"><div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="index.html" aria-label="Northstar home"><span class="brand-mark">N</span><span>northstar<span class="brand-sub">SPORTS MARKETS LAB</span></span></a><div class="nav-label">WORKSPACE</div><nav class="side-nav" aria-label="Main navigation"><a href="index.html" data-nav="overview"><span>◫</span> Overview</a><a href="projection.html" data-nav="projection"><span>⌁</span> Projection</a><a href="bet.html" data-nav="bet"><span>◎</span> Bet gate <i class="nav-lock">LOCKED</i></a><a href="events.html" data-nav="events"><span>⌁</span> Live events</a><a href="dashboard.html"><span>↗</span> Kalshi market board</a><a href="strategies.html" data-nav="strategies"><span>◉</span> Strategies</a><a href="portfolio.html" data-nav="portfolio"><span>▤</span> Portfolio & ledger</a></nav><div class="nav-label nav-label-spaced">GOVERNANCE</div><nav class="side-nav" aria-label="Governance navigation"><a href="review.html" data-nav="review"><span>⚑</span> Flagged for review <b class="nav-count">0</b></a><a href="suggestions.html" data-nav="suggestions"><span>✳</span> Suggestions</a><a href="picks.html"><span>◎</span> Legacy picks</a><a href="injuries.html"><span>＋</span> Injuries</a><a href="results.html"><span>✓</span> Results</a></nav><div class="sidebar-foot"><span class="status-dot"></span><span>Evidence mode</span><small>NO VERIFIED FEEDS</small></div></aside><main class="main-area"><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><div class="crumb">RESEARCH <span>/</span> <strong id="crumb-current">SUGGESTIONS</strong></div><div class="topbar-right"><span class="date-chip" id="today-chip">UTC</span><span class="mode-chip"><span></span> PAPER ONLY</span></div></header><section id="app-content" class="content" aria-live="polite" data-title="Suggestions & change log" data-description="A curated backlog focused on improving decision quality, provenance and operational safety."></section><footer class="footer"><span>Northstar Research · evidence-first, not financial advice</span><span>Data status: <strong>no verified live feed connected</strong></span></footer></main></div></body></html>

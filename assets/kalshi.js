@@ -66,8 +66,9 @@ function renderTable(topic) {
       <td>${esc(m.title || m.ticker)}</td><td>${esc(topicOf(m))}</td>
       <td>${fmt(m.last)}</td><td>${fmt(m.yes_bid)} / ${fmt(m.yes_ask)}</td>
       <td>${m.yes_ask_size ?? "—"} / ${m.no_ask_size ?? "—"}</td>
-      <td>${m.volume ?? "—"}</td><td>${esc(m.result || m.status || "—")}</td></tr>`).join("");
-  el.innerHTML = rows || `<tr><td colspan="7" class="mut">No markets in snapshot.</td></tr>`;
+      <td>${m.volume ?? "—"}</td><td>${esc(m.result || m.status || "—")}</td>
+      <td><a href="${LIVE_API}/markets/${encodeURIComponent(m.ticker)}" target="_blank" rel="noopener">demo API market</a> <span class="mut">(snapshot: data/site/kalshi/state.json)</span></td></tr>`).join("");
+  el.innerHTML = rows || `<tr><td colspan="8" class="mut">No markets in snapshot.</td></tr>`;
   el.querySelectorAll("tr[data-tk]").forEach(tr => tr.onclick = () => selectMarket(tr.dataset.tk));
 }
 
@@ -120,13 +121,13 @@ async function loadOrderbook(ticker) {
   try {
     const j = await getJSON(`${LIVE_API}/markets/${ticker}/orderbook?depth=10`);
     const ob = j.orderbook || j.orderbook_fp || {};
-    const row = (side, arr) => (arr || []).map(([p, q]) => `<tr><td>${side}</td><td>${p}</td><td>${q}</td></tr>`).join("");
+    const row = (side, arr) => (arr || []).map(([p, q]) => `<tr><td>${side}</td><td>${p}</td><td>${q}</td><td><a href="${LIVE_API}/markets/${encodeURIComponent(ticker)}/orderbook" target="_blank" rel="noopener">demo API orderbook</a></td></tr>`).join("");
     el.innerHTML = (row("yes bid", ob.yes || ob.yes_dollars) + row("no bid", ob.no || ob.no_dollars)) ||
-      `<tr><td colspan="3" class="mut">Empty book.</td></tr>`;
+      `<tr><td colspan="4" class="mut">Empty book.</td></tr>`;
   } catch (e) {
     const m = state[ticker] || {};
-    el.innerHTML = `<tr><td>top of book (snapshot)</td><td>YES ${fmt(m.yes_ask)} ask × ${m.yes_ask_size ?? "—"}</td><td>NO ${fmt(m.no_ask)} ask × ${m.no_ask_size ?? "—"}</td></tr>
-      <tr><td colspan="3" class="mut">Full depth needs the live API from the browser (blocked here). Showing top-of-book from the snapshot.</td></tr>`;
+    el.innerHTML = `<tr><td>top of book (snapshot)</td><td>YES ${fmt(m.yes_ask)} ask</td><td>${m.yes_ask_size ?? "—"} YES · ${m.no_ask_size ?? "—"} NO</td><td>data/site/kalshi/state.json</td></tr>
+      <tr><td colspan="4" class="mut">Full depth needs the live API from the browser (blocked here). Showing top-of-book from the snapshot.</td></tr>`;
   }
 }
 

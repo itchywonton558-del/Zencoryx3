@@ -136,6 +136,41 @@ Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical cla
 - Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
 - Final PR integration: merged main a3e3127; coordination-only conflict resolved as union, all notes retained. Earlier pull-rebase against rewritten remote history was aborted without discarding work, then assigned branch updated with force-with-lease; no other branch pushed. CI run 49938937159 passed all checks.
 
+## Current Arena session — `arena/fb508545-zencoryx3` (2026-12-17)
+
+Workspace instruction fixes this session to the named branch; no alternate branch/worktree was created. PR #4 was opened from this branch. `main` advanced concurrently through PRs #12–#14; the latest `origin/main` commit `3623578` was merged into this branch to preserve shared work and resolve the PR conflict. No session branch was force-pushed.
+
+| Task | Status | Files touched |
+|---|---|---|
+| Build clean evidence-first dashboard pages and source/review/suggestion surfaces, retaining inherited dashboard and audit material | done (static scaffold; data and model gates remain blocked) | `index.html`, `projection.html`, `bet.html`, `events.html`, `review.html`, `suggestions.html`, `assets/app.js`, `assets/styles.css`, `scripts/`, supporting pages |
+| Harden preregistration and research calculations | done (research-only; not profitability evidence) | `python/props_engine.py`, `python/strategies.py`, `data/strategies/registry.json`, strategy configurations, tests |
+| Integrate concurrent upstream audit and official capture contribution without claiming fresh verification | done; capture values are attributed to parallel session and require manual source review | `official-data.html`, `audit.html`, `docs/AUDIT-2026-12-17.md`, `reviews/`, `official_data/` |
+
+### Work and verification
+
+- Added empty source/data contracts and a separate projection/bet surface. Any published `bet` output remains empty absent official provenance, market evidence, calibrated independent estimators and validated settlement rules.
+- Added strategy config hash registry. Current configurations are marked `hypothesis_only`; exact settlement text is not verified, so the `pre_registered` gate is deliberately false.
+- Tightened daily runner to publish blocked/empty sports outputs without a complete verified source manifest. No official fetch adapter has been added; the scheduled workflow is a scaffold, not a daily sports refresh.
+- The inherited Kalshi client was reconciled with main's RSA-PSS implementation and GET-only guard. The user-supplied Ed25519 key does not match the inspected Kalshi starter reference, was never stored or used, and must be rotated. Order placement remains disabled. No demo API call, demo order, or account balance was made/claimed.
+- Kalshi charts show only observed points; no historical backfill/WebSocket is asserted. Jump attribution is left blank until a verified contemporaneous source link exists. Each market/order-book row now links to the candidate API endpoint; this endpoint has not been tested in this session.
+- Candidate links are catalogued in `data/source-register.json`; they were not fetched in this GitHub-only pass. The parallel official-data capture is explicitly attributed and not independently re-fetched here.
+- Final local verification after integrating main: `python -m pytest python/tests tests -q` → 28 passed; `python/site_check.py` → 20 pages validated and public-only artifact staged; `scripts/verify_official_data.py` → VERIFY OK (allowlisted sources, blanks explained, page in sync, local links resolve); `node scripts/check-site.mjs`, `node --check assets/app.js`, `node --check assets/kalshi.js`, JSON parses, and `git diff --check` passed. Verification validates local capture structure/provenance links; it does not re-fetch external source values.
+
+### Important flagged items
+
+- `scripts/run_pipeline.py` and `src/` are a separate inherited simulation path. The main audit flags synthetic players/possible fixed-size paper orders; do not supply credentials or treat its synthetic outputs as sports/market data. The main branch's credential-free refresh workflow is labeled synthetic regression only.
+- `data/ledger.json`, `data/picks.json`, and related files in the main tree may contain explicitly simulated test fixtures. They are not verified market data; the Pages packaging job publishes only `data/site/`, and the audited public picks remain empty.
+- The `official-data.html` values are from session `arena-4fcedff8` capture and are not re-fetched in this session. Do not use as a live slate/strategy input without inspecting its capture metadata and source URLs.
+- Google, Vercel, Supabase, Linear, Notion, and other connected apps were not called in this session per the GitHub-only request. No external sync was built.
+- GitHub Pages has a prior successful main deployment in this board. The current PR deployment must be separately confirmed after merge.
+
+### PR / integration status
+
+- PR #4: https://github.com/itchywonton558-del/Zencoryx3/pull/4 (source branch `arena/fb508545-zencoryx3`, base `main`).
+- PR initially conflicted because `main` advanced through PRs #12–#14. Latest `origin/main` was merged locally into this fixed branch; no other session work was discarded.
+- PR validation run 49939785144 passed: 28 tests; site checker and public-only artifact step succeeded. GitHub emitted a Node.js 20 deprecation annotation for the v4 actions, not a failure.
+- Merge and current-branch Pages deployment result: pending.
+
 ---
 
 ## Session arena-745a368d (branch `arena/745a368d-zencoryx3`) — 2026-12-17
@@ -148,7 +183,7 @@ Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/w
 | 21 | Kalshi public snapshot + tick history + pre-registered paper strategy v2 (official fee formula), simulated fills and settlement from market result | done (runs on schedule; 0 paper entries yet) | arena-745a368d | `python/kalshi_paper.py`, `data/site/kalshi/`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion_v2.json` |
 | 22 | Scheduled data refresh on GitHub runners (no credentials; commits `[skip ci]`) | done (runs 49938543092, 49938720030, 49939006651 succeeded) | arena-745a368d | `.github/workflows/data_refresh.yml` |
 | 23 | Kalshi dashboard: snapshot-based markets, recorded-tick chart, ≥10¢ move list, top-of-book liquidity, paper-trade card | done (JS syntax-checked; not browser-tested) | arena-745a368d | `assets/kalshi.js`, `dashboard.html` |
-| 24 | Docs/flags: limitations L-11…L-18, questions Q9–Q11, flagged F-10…F-18 | done | arena-745a368d | `docs/LIMITATIONS.md`, `docs/QUESTIONS.md`, `flagged.html` |
+| 24 | Docs/flags: limitations L-11…L-18, questions Q11–Q13, flagged F-10…F-18 | done | arena-745a368d | `docs/LIMITATIONS.md`, `docs/QUESTIONS.md`, `flagged.html` |
 
 **Requests to other owners (not edited by this session):**
 - REQ-A (integration owner of `python/run_daily.py`): the legacy `snapshot_for_dashboard` step still writes `data/site/kalshi_snapshot.json` with null prices (old schema). Remove it; `kalshi_paper.py` now owns the Kalshi snapshot.
@@ -161,4 +196,3 @@ Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/w
 - 2026-12-17: Sources fetched this session: NBA schedule https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json ; boxscore spot check https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0012600009.json ; Kalshi fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07) ; Kalshi Get Market docs https://docs.kalshi.com/api-reference/market/get-market ; demo status https://demo-api.kalshi.co/trade-api/v2/exchange/status.
 - 2026-12-17: Kalshi key: not written to the repo, not stored as a secret (integration token 403). Still must be rotated (F-11, Q8).
 - 2026-12-17: PR https://github.com/itchywonton558-del/Zencoryx3/pull/15 opened from this branch to `main`. First merge attempt conflicted (main advanced via PRs #12–#14); conflicts resolved as described above and the PR merged afterwards (see the next entry).
-

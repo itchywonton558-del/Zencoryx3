@@ -105,12 +105,12 @@ def test_props_scan():
          "game_log": _log(25)},  # no source -> unverified, never a bet
     ]
     r = scan_slate(props)
-    assert len(r["projection"]) == 1 and len(r["unverified"]) == 1
-    assert r["bets"] == [] or r["bets"][0]["player"] == "Star"
-    assert r["projection"][0]["hit_rate_10"] == 1.0
+    assert r["projection"] == [] and len(r["unverified"]) == 2
+    assert r["bets"] == []  # market snapshot and upstream verification are absent
     assert implied_prob(-110) > 0.5
     pp = parlay_price([0.8, 0.7], 0.3)
-    assert "naive_product" in pp and "rho_adjusted" in pp
+    assert pp["naive_product"] == 0.56 and pp["rho_adjusted"] is not None
+    assert parlay_price([0.8, 0.7, 0.6], 0.3)["rho_adjusted"] is None
     print("PASS props scan")
 
 

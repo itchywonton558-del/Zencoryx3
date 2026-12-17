@@ -6,6 +6,9 @@
 - [Executive audit / evidence / test plan](docs/AUDIT-2026-12-17.md)
 - [Coordination and deployment log](COORDINATION.md)
 - [Public review register](https://itchywonton558-del.github.io/Zencoryx3/audit.html)
+- [Northstar dashboard home](https://itchywonton558-del.github.io/Zencoryx3/)
+- [Projection and gated bet pages](projection.html) · [Events](events.html) · [Strategies](strategies.html) · [Flagged review](review.html) · [Suggestions](suggestions.html)
+- [Captured source-data page](official-data.html) — values are from a parallel session's capture and not independently re-fetched in this pass.
 
 ## Local checks
 
