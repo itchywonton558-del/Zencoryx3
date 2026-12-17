@@ -600,7 +600,7 @@ No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936
 | 27 | Demo paper-trading loop on live data (pipeline paper engine, fee model, settlement from market result) | in progress | arena-6953b5be | `pipeline/kalshi/paper_live.py`, `pipeline/cli.py`, `tests/test_paper_live.py` |
 | 28 | refresh.yml wiring: collectors → gates → build → commit (fail-closed, [skip ci]) | in progress | arena-6953b5be | `.github/workflows/refresh.yml` |
 | 29 | Connector inventory log (Supabase/Vercel/Linear/Notion/Google) — read-only, GitHub-only code | done | arena-6953b5be | this file only |
-| 30 | Final integration: PR → main, merge, Pages verify | unclaimed | arena-6953b5be | PR + this file |
+| 30 | Final integration: PR → main, merge, Pages verify | done | arena-6953b5be | PR #39 + this file |
 
 ### Connector inventory (2026-12-17, read-only)
 - Supabase: 1 project `zencoryx-kalshi-demo` (ref `feaxzaenefobyfiuyyur`, ACTIVE_HEALTHY, us-east-1, Postgres 17.12)
@@ -667,6 +667,7 @@ Scope was limited to the new report and this coordination section. No existing c
 - Verification at audit time: 252 tests; after merging the workflow-safety change, **254 tests passed**. Preregistration verification (7/7), compileall, `git diff --check`, and JS syntax checks passed. PR CI passed; latest Pages run (on main `13b1a34`) passed build/tests/deploy as run `49968440765`.
 - No official sports, DraftKings, or Kalshi endpoint was queried. No trade was placed. The conversation-exposed key was not used; rotation remains mandatory.
 - Merge coordination: merged current `origin/main`, retaining the concurrent `arena-6052904a` workflow-safety change and both coordination records. The required `git pull --rebase` conflicted while trying to replay the merge commit's main-side history; aborted without dropping work and pushed the intact merge as a fast-forward. PR #35 was merged 2026-12-17 03:30:40 UTC (merge commit `6a687f3105721d67aab629174a498c6bbc8a744f`). PR CI passed (run `49968048705`). A Pages run for the merge SHA was cancelled by a newer deployment; the latest main SHA `13b1a3494f5177d9d2a3dfa06abbed3931352994` completed the full Pages workflow successfully (run `49968440765`, https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968440765). PR: https://github.com/itchywonton558-del/Zencoryx3/pull/35.
+- Follow-up PR #46 (coordination/audit outcome and remaining flags): https://github.com/itchywonton558-del/Zencoryx3/pull/46 — merged 2026-12-17 03:35:00 UTC (merge `9be26eb18abefdec3f59b7c241eb57bb06f69a99`). Its Pages deployment run `49968833529` passed tests, both site builds, artifact validation, and deployment. This follow-up updates A-02/A-04 follow-up wording and records the final manual-review gaps.
 
 ---
 
@@ -718,7 +719,26 @@ Claim recorded before edits. This scope does not change data/model inputs, publi
 - Source/verification boundary: this audit made no new official sports/Kalshi claim and fetched no external source. Findings are from repository code; any live-source or exchange claim remains unverified. No network call, demo account request, or order was made.
 - Irregularity for manual review: the public demo key disclosed in chat remains compromised and must be revoked/rotated by the account owner before any future demo integration. This session did not reuse or store private-key material.
 - Rebase/conflict log: main advanced twice during the PR. Both `COORDINATION.md` conflicts were resolved as a union, retaining `arena/0a40a9d1`, `arena/6052904a` and this session's entries. The previously pushed simulated-workflow changes were intentionally removed in favor of the already merged read-only workflow. The branch was updated with `--force-with-lease` only after fetching its feature ref and confirming its commits were this session's own; no concurrent session work was lost.
+HEAD
+
+### Merge record — session `arena/7ad861f5-zencoryx3` (2026-12-17 03:30 UTC)
+
+| Item | Record |
+|---|---|
+| PR | https://github.com/itchywonton558-del/Zencoryx3/pull/37 (arena/7ad861f5-zencoryx3 → main) — **MERGED** |
+| Merge commit | `79f4888` |
+| CI on the PR head | run 49968011496 — `tests + site checks` **pass** (261 tests + site checks) |
+| CI on main after merge | run 49968157741 — **success** |
+| Pages deploy for that merge | `Deploy GitHub Pages` run 49968157655 — **success**; job `deploy` success; artifact `github-pages` 322,050 bytes; `pages/builds/latest` status **built** |
+| Superseded runs | GitHub's built-in `pages build and deployment` for the same sha was cancelled — expected, the repo deploys through its own workflow |
+| Live-site fetch from the sandbox | not possible: egress blocks `*.github.io` (TLS closed). Deployment verified through the Actions artifact + Pages build API instead, not by asserting a page I could not load |
+| Pre-merge local verification | 261 pytest passed · `test_all.py` ALL TESTS PASSED · pipeline `check-site` 21 pages · `site_check` 21 pages · `build_site` 11 pages · jsdom smoke 21/21 pages · browser ledger verify PASS · ruff clean on the two changed files (one pre-existing BLE001 in key loading) |
+| What shipped | `src/kalshi_client.py` transport hardening (no redirects, path assertions, encoded queries/tickers) + 6 tests pinning it |
+| Flagged, unchanged | dual clients (`python/` legacy vs `src/` live) · 387 ruff findings under `src|pipeline|scripts` · `python/kalshi_paper.py` still posts the deprecated order shape · demo private key pasted in the transcript must be rotated |
+
 - Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. At the verification snapshot, the Pages API showed a newer build in progress for later main commit `13b1a34`; live URL: https://itchywonton558-del.github.io/Zencoryx3/.
+
+---
 
 # Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
@@ -788,5 +808,7 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 - 2026-12-17: Fixed a rendering bug found while building the page: `Z.table()` clears its container, so
   four per-control tables collapsed into one until each got its own holder (caught by the headless
   smoke test row count, not by eye).
+
+### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
