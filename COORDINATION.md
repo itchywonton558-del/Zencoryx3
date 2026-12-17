@@ -740,7 +740,10 @@ not claimed by any currently active session; this session only edits the files l
 | U05 | Regression tests asserting the exact v2 request payload and emulator aliases | done (269 passed) | `tests/test_kalshi_v2_schema.py` |
 | U06 | Scheduled fail-closed demo-live workflow (uses repo secrets; records evidence, never commits key material) | done | `.github/workflows/demo_live.yml` |
 | U07 | Review the real Kalshi sports capture + live-sports page; log suggestions | done | `site/content/suggestions.json`, this file |
-| U08 | Final integration: PR to `main`, merge, confirm Pages, record | in progress | this file |
+| U08 | Final integration: PR to `main`, merge, confirm Pages, record | done (PR #63, merge `e353635`) | this file |
+| U09 | Close the honesty gap: `LIVE_DEMO` must not order synthetic `SIG-…` tickers that do not exist on the exchange | done | `src/paper/trader.py`, `tests/test_kalshi_v2_schema.py`, `.github/workflows/demo_live.yml` |
+| U10 | Refuse `--fast-forward` / `--settle` on the real exchange (no time control) | done | `src/paper/trader.py` |
+| U11 | Let an intent file carry explicit real-market signals (real capture has tickers but no fixture identity) | done | `src/paper/trader.py`, `tests/test_kalshi_v2_schema.py` |
 
 ### Findings so far
 - The supplied key is valid Ed25519 PKCS#8; derived public key
@@ -775,6 +778,21 @@ not claimed by any currently active session; this session only edits the files l
 - **Suggestions added** to `site/content/suggestions.json`: seconds window, jump news-search lead,
   drive demo intents from the real captured universe (which is `LIVE` and can satisfy the
   demo-trade provenance gate).
+- **Honesty gap closed (U09/U10):** with only the synthetic-signal flag, `LIVE_DEMO` would have
+  generated `SIG-…` tickers that exist nowhere on the exchange and reported a clean pass with
+  zero orders. Now the pass requires a real-market intent file, remaps a signal onto a real
+  ticker only when `player`/`stat`/`side`/`line` match exactly, logs `intent_loaded` /
+  `intent_remap`, and refuses when nothing matches. `--fast-forward`/`--settle` are refused on the
+  real exchange and logged as `settle_skipped`. Verified locally: 40 intents → 439 signals → 17
+  remapped → 9 orders, every order ticker confirmed present via `GET /markets/{ticker}` and every
+  `order_id` present in `GET /portfolio/orders`.
+- **Explicit real-market signals (U11):** a real capture knows the exchange ticker and contract
+  terms but not the fixture player identity, so it cannot be remapped. An intent row may now carry
+  a `signal` object; `intent_signals` turns it into a bet only when its `strategy_id` already
+  passed the gates and `model_p` / `price` are present. Verified locally: 15 explicit intents → 15
+  filled orders on 15 distinct emulator-listed tickers, all stamped `SIMULATED_FIXTURE` /
+  `LIVE_DEMO`. No intent file is committed: the real capture has no verified model probability,
+  and inventing one would break the no-inference rule.
 
 ### Integration record — `arena-5275780a`
 
@@ -1466,6 +1484,107 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
 
+## Session arena-f9fdb0c7 (branch arena/f9fdb0c7-zencoryx3, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| T20 | Integration takeover: re-verify combined site+code, fix top gaps (Demo-trades/bootstraps, Kalshi V2 DEMO_ example schemas, 2026-12-17 fresh verified slate from official sources, PR->main merge, Pages confirm) | in progress | arena-f9fdb0c7 | `COORDINATION.md` (addendum), `verified_inputs/`, `scripts/build_verified_slate.py` (only if schema fix needed), `docs/data/verified_slate.json`, `docs/verified-slate.html`, EXECUTIVE_SUMMARY.md addendum, flagged/limitations addenda if new gaps found |
+
+- Platform note: staying on assigned branch only. GitHub-only for this session (no connector writes). Kalshi key pasted in chat never written to repo; rotation required (L-02/F-21). No demo order placed without gates + rotated key in GitHub Secrets.
+- Pre-claim checks 2026-12-17: origin/main 74a28f4; Pages built; schedules now firing (Data refresh schedule success 50065642848); secrets API 403 (cannot verify/set KALSHI_*); sandbox egress blocks kalshi/nba direct curl - GitHub runners + page fetcher are verified channels.
+
+### T20 completion record — arena-f9fdb0c7 (2026-12-17)
+- Dispatched on main (all success): data_refresh 50090120730, kalshi_sports 50090126596, marketlab 50090132172, refresh probe 50090138071. Merged origin/main (cc80c62, d72e40e, 11d66c6) into this branch; no conflicts.
+- Fresh data verified in-repo: kalshi_sports 2026-12-17T15:35:20Z (20 markets, 50 resolutions, 14 jumps, 0 errors); market_lab totals 825 trades/218 graded/net -1422.92c/0 promoted; paper_summary jump_reversion_v2 10 settled/1 win/-242.57c.
+- New: verified_inputs/dec17_slate_addendum_2026_12_17.json + scripts/build_verified_addendum_dec17.py + docs/data/verified_addendum_2026_12_17.json + section on docs/verified-slate.html + tests/test_verified_addendum_dec17.py. NBA pinned HCA 203/394=51.52%; B2B: IND, DAL.
+- Tests: 446 passed; check-site ok (25 pages); site_check ok (22 pages). Bet surface 0 picks (DraftKings UNVERIFIED). Demo orders: none placed — no live_demo evidence on main, secrets API 403, chat key compromised/never used.
+- Irregularities added: IRR-NEUTRAL-DEN (in addendum JSON), degenerate Dec 17 demo prop books (bid 0.03/ask 0.90) flagged in EXECUTIVE_SUMMARY. PR to main follows; Pages deploy to be confirmed via API.
+### Session `arena-259925ea` — credential-handling audit (2026-12-17)
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 31 | Audit demo workflow credential transport; replace dispatch-supplied private key with repository secret only; add regression test and report | in progress | arena-259925ea | `.github/workflows/demo_trades.yml`, `tests/test_demo_workflow_credentials.py`, `reports/audit-2026-12-17-session-259925ea.md`, `COORDINATION.md` |
+
+Claim scope is limited to the files listed above. No credential values will be used, copied, or requested. No trading workflow will be dispatched by this session.
+
+#### Completion — task 31 (arena-259925ea)
+
+- **Status:** done; in `.github/workflows/demo_trades.yml`, removed `workflow_dispatch` credential fields and replaced `inputs.* || secrets.*` with repository Actions secrets only. If no configured key exists, the existing cycle switches to keyless settle mode. No credentials were accessed or used; no workflow was dispatched.
+- **Report:** `reports/audit-2026-12-17-session-259925ea.md` (scope, finding C-01, evidence, limits, and manual-review source).
+- **Verification:** `.venv/bin/pytest -q tests/test_demo_workflow_credentials.py tests/test_workflow_safety.py tests/test_demo_trade_run.py` → 19 passed; `.venv/bin/pytest -q tests/ python/tests/` → 446 passed; PyYAML parsed workflow and confirmed no credential dispatch inputs; `git diff --check` clean.
+- **Source/verification class:** pre-change workflow is the direct source for C-01; change verified against current workflow, regression test, and full local suite. GitHub's official Actions secrets documentation is linked in the report for manual review but was not fetched in this session, so no claim is made about its current wording. No exchange or third-party facts asserted.
+- **Irregularity / action:** prior project Flagged for Review entries F-02/F-11 already disclose the pasted credential and required rotation. Rotation and secure repository-secret provisioning remain owner/admin actions; no credential value is repeated. Request to the final page integrator: link this report and update the flagged workflow reference from dispatch credentials to Actions-secret-only configuration; `flagged.html` and shared navigation were not changed under this claim's file scope.
+
+- **PR #79 integration (task 31):** https://github.com/itchywonton558-del/Zencoryx3/pull/79 — merged 2026-12-17T15:38:30Z with merge commit `6a9c5ab61314b0e536320395ceeb266293080345`. GitHub CI runs 50090455979 and 50090490085 both succeeded; the Vercel status reported its external `build-rate-limit` failure (Vercel is not the published target). Pages deployment run 50090596016 completed successfully, but the GitHub Pages build API still reported `building` at the last check, so final `built` status is pending recheck.
+- **Concurrent activity note:** Actions run 50090504117 (`Demo trades (Kalshi demo exchange)`, workflow_dispatch) appeared in the GitHub run list during this session. This session did not trigger it, inspect its logs/inputs, or claim any orders from it; its use/outcome is unverified and should be reviewed by the project operator without exposing credential values.
+### Session `arena-ec1f7a32` (branch `arena/ec1f7a32-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| E01 | REQ-M3: persist F-XV3-1..4 in `build_flagged()` generator so `pipeline.cli build` does not drop flagged rows; regression test | in progress | arena-ec1f7a32 | `pipeline/build/build_site.py` (build_flagged only), `docs/data/flagged.json` (regenerated), `tests/test_flagged_links.py` (extend only), `COORDINATION.md` |
+| E02 | Morning execution cycle (2026-12-17): dispatch Kalshi sports capture + data refresh + demo-trades settle/observe on `main` via GitHub Actions; verify commits landed; record results, no inferred values | in progress | arena-ec1f7a32 | no branch file edits (workflow dispatch only); results recorded in this file |
+| E03 | Connector inventory re-verification (Supabase/Vercel/Linear/Notion/Google enabled per Arena note) + limitations log update | in progress | arena-ec1f7a32 | `data/connections.json`, `LIMITATIONS.md` (append section only), `COORDINATION.md` |
+| E04 | Line-by-line audit vs request checklist; verify dashboard chart/orderbook/jump features exist; flag gaps on Flagged page via generator | in progress | arena-ec1f7a32 | `pipeline/build/build_site.py` (only if a gap is proven), `COORDINATION.md` |
+
+- Baseline verified at claim: `pytest tests/ python/tests` = **445 passed** (after installing requirements in sandbox). Working tree clean on base `74a28f49`.
+- Scheduler re-check (executed via GitHub API 2026-12-17T15:35Z): `event=schedule` total_count is now **7** (all on `main`, all success, latest 13:37Z) — GitHub schedules are firing today; F-19's "0 schedule events" evidence is superseded but cadence remains push/workflow_run-assisted. REQ-M1/M2 workflow_run fallbacks for data_refresh/kalshi_sports are NOT implemented (only marketlab.yml has one) — logged as request, not edited here (workflow scope owned by prior sessions; see E04 finding).
+- Sandbox egress (github/npm/pypi only per platform) still blocks direct Kalshi/NBA/DK fetches; live execution must go through GitHub-hosted runners. The chat-pasted Kalshi private key is compromised (F-03) and is NOT used or written by this session.
+
+### Session `arena-ec1f7a32` results (2026-12-17, executed)
+
+- **E01 DONE — REQ-M3 closed.** Reproduced: `pipeline.cli build` dropped flagged 34→30.
+  F-XV3-1..4 moved into `build_flagged()`; rebuild now yields 34 items including all four;
+  `tests/test_flagged_links.py` gained `test_xv3_rows_survive_a_rebuild`. Full suites:
+  `pytest tests/ python/tests` **446 passed**, `python/tests/test_all.py` ALL PASSED,
+  `pipeline.cli check-site` ok (25 pages, 93 links, 0 secret hits, ledger 23 entries ok).
+- **E02 DONE — morning execution cycle dispatched on `main` (GitHub-hosted runners).**
+  Landings verified by commit: kalshi_sports capture `d72e40e` (2026-12-17T15:35Z:
+  20 markets, 2,949 chart points, 14 jumps ≥$0.10, 50 resolutions); data refresh `cc80c62`;
+  marketlab replay `11d66c6` (15:36Z: 825 trades, 218 graded, net **−1,422.92¢**, ROI −10.06%,
+  0 promising/robust — jump_fade −400.51¢, momentum −891.24¢, mean_reversion −191.31¢,
+  longshot_fade +60.14¢ with Bonferroni lower bound −294.71¢, i.e. **not** robust);
+  demo-trades run 50090504117 success but **keyless settle fallback** ("no signer"):
+  0 new orders, settled unchanged at 2 trades / net −$0.44. Props scan: `data/picks.json`
+  still `not_connected`, 0 picks — fail-closed is the correct output while DraftKings
+  prices + 10-game logs remain unverified (F-06/X24-40, F-XV3-1/3).
+- **E03 DONE.** Connector inventory re-verified by executed reads and written to
+  `data/connections.json` + LIMITATIONS §11 (L-23…L-25). Headlines: Supabase
+  `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel projects exist but the relay project is
+  linked to the Zencoryx2 repo and site hosting is GitHub Pages; Linear X24-37…42 still
+  Backlog; Google Drive Zencoryx files are all 2026-12-15 snapshots (stale, not mirrors).
+- **E04 DONE.** Checklist audit executed: chart window selector (`docs/assets/js/chart.js`,
+  seconds→hours→all), order-book ladder + ask-size liquidity (`docs/live-sports.html`,
+  `docs/kalshi.html`), ≥$0.10 jumps with per-market API links (`kalshi_sports.json:jumps`),
+  projection/bet split, disagreement headline, ρ vs naive parlay pricing, rotation
+  availability column, pinned HCA, luck-z, poss×PPP totals, pre-registration freeze,
+  hash-before-tip ledger, injury revision+retrieval banner — all present in code/tests.
+  Open gaps remain exactly the flagged ones: DK price feed (F-06), official ingestion
+  adapters for the `python/` props path (F-22/L-22), key rotation + repo secrets
+  (F-03/X24-37 — this session's cycle proved secrets are absent), REQ-M1/M2 workflow_run
+  fallbacks. None were papered over with inferred values.
+- **Profitability critique (the honest headline):** every strategy with graded evidence
+  loses money after fees on recorded real demo prices, and the one live-demo settled pair
+  is −$0.44. The system's value today is that it refuses to call any of this an edge.
+  Next profitable-strategy work must be a NEW pre-registration (e.g. longshot-fade with a
+  minimum-price/liquidity filter, judged only after ≥200 graded), not a threshold tweak.
+- Clarification for `arena-259925ea`'s note on run 50090504117 (dispatched by this session): mode=cycle was dispatched with **empty** key_id/private_key inputs (repo-secret fallback only); the run completed in 28s as keyless settle ("no signer"), placed no orders, and committed pass `4ee961e` on main. No credential values were supplied, logged, or inspected. PR #79's removal of dispatch credential inputs is noted with approval.
+
+### Session claim — arena-e2e727ca (2026-12-17)
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 32 | Independent audit of strategy evidence, automated trading safety, and current verification; publish scoped findings | in progress | arena-e2e727ca | `reports/audit-2026-12-17-session-e2e727ca.md`, this section only |
+
+Scope is additive and does not edit files claimed by other sessions. This session uses GitHub/local repository evidence only; no external API calls, connector writes, or demo orders.
+
+### Completion — task 32 (arena-e2e727ca, 2026-12-17)
+
+- Status: **done**. Report: `reports/audit-2026-12-17-session-e2e727ca.md`.
+- Findings: demo order submission does not enforce the 200-settlement/promotion gate; paper-live seal does not hash the exact quote/result inputs and direct settlement bypasses the provenance-checked settlement method; paper-live does not independently enforce current-source age; checked-in picks/status are empty/blocked and older than the Actions refreshes observed during this audit. The raw private-key dispatch-input finding was **fixed after the audit** by PR #79; key rotation remains an owner action.
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` → **446 passed** on the rebased checkout; `python -m pipeline.cli check-site` at 15:39Z → ok (25 pages, 19 JSON, 93 internal links, 18 data links, 0 secret scan hits, 23-entry ledger verified, 7 preregistrations verified, gate honesty true); `node scripts/check-site.mjs` → PASS (22 pages); `git diff --check` clean. The pipeline checker rewrote `artifacts/site_check.json`; that generated-only change was restored. GitHub Pages API returned `status=built` at `https://itchywonton558-del.github.io/Zencoryx3/`.
+- GitHub run evidence at inspection time: CI run 50090173898 and main refresh/marketlab/Kalshi capture runs 50090138071/50090132172/50090126596 were `in_progress`; no conclusion is claimed for those runs here.
+- No external exchange/sports endpoint or connected app was called. No API credentials were read or used. No demo orders were placed.
+- Requests for integration owner (not edited here): (1) publish E2E-01, E2E-03..E2E-05 on `flagged.html`; (2) enforce promotion gate at the demo order boundary; (3) strengthen paper-live content hashing, source freshness, and settlement provenance; (4) record PR #79 as remediation for E2E-02 while retaining key-rotation status. Report contains exact file/line links.
 ---
 
 # Session `arena/51ae92d1-zencoryx3` — 2026-12-17 (live board + daily props)
@@ -1499,3 +1618,4 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **15:50Z** L4 done. `EXECUTIVE_SUMMARY.md` + `docs/executive-summary.html`: session update correcting the stale "demo exchange unreachable" card (runners capture LIVE; sandbox still keyless), props system state, verification numbers. `SUGGESTIONS.md` + `docs/suggestions.html`: D18–D20 done, M17 proposed (per-player game logs), P11–P12 done.
 - **15:50Z** L5 verification: `python3 -m pytest tests/ -q` → **421 passed in 48.32s**. `python3 -m pipeline.cli check-site` → ok, 0 failures, 26 pages, 101 internal links, 0 secret hits, ledger 23 entries ok (head `d09a5b2589e1ac58`), 7 pre-registrations verified, gate_honesty true. `node tools/smoke_pages.mjs` (jsdom) → **all 26 pages render cleanly**, incl. `props.html` (2 tables/16 rows) and `live-sports.html` (9 tables/243 rows). JS syntax-checked (`node --check`) on all touched files.
 - **15:50Z** Irregularities flagged (non-blocking): (a) F-06 stands — no DraftKings feed, bet table intentionally empty; (b) M17 — `data/game_logs/` empty, 9-of-10 club not yet computable; (c) chat-exposed Kalshi private key still requires owner rotation (F-03) — not in any file, log or page; (d) `docs/suggestions.md`/`EXECUTIVE_SUMMARY.md` root docs carry older baselines (259 tests) — superseded by this session's record of 421.
+- **15:55Z** Merge conflict while integrating `origin/main` (11d66c6..3806f21: PRs #80/#84/#85, demo-trade passes, DK price-source probe): both `COORDINATION.md` and `EXECUTIVE_SUMMARY.md` appended session blocks at the same tail. Resolved keeping **both** sides — `arena-f9fdb0c7`/`arena-e2e727ca` blocks first, this session's block last — discarding nothing. Note: main's new `e55f045` probe commit (draftkings price-source candidates) is direct progress on F-06; when a DK feed lands, the props board's blank DK/edge cells are the place it plugs in.
