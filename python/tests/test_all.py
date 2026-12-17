@@ -26,7 +26,8 @@ class FakeSession:
     def __init__(self):
         self.calls = []
 
-    def request(self, method, url, headers=None, params=None, json=None, timeout=None):
+    def request(self, method, url, headers=None, params=None, json=None, timeout=None, allow_redirects=True):
+        assert allow_redirects is False
         self.calls.append((method, url, headers, json))
         if url.endswith("/exchange/status"):
             return FakeResp({"exchange_status": "active"})

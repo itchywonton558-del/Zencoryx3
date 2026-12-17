@@ -14,9 +14,6 @@ jobs:
       - run: pip install -r python/requirements.txt
       - run: python python/tests/test_all.py
       - run: python python/run_daily.py
-        env:
-          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: site-data
