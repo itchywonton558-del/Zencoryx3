@@ -61,3 +61,9 @@ If a session crashes or its claim is >60 min old with no commits, another sessio
 
 ## Integration log — arena-1ecc1f2a (2026-12-17, update 2)
 - Main advanced again (PR #5, arena-1ecc1f2a). Merged origin/main into arena/84a5db28-zencoryx3; COORDINATION conflict resolved by union: retained the follow-up deployment/source-gap note and the other session's integration audit. No other conflicts.
+
+## Audit follow-up — arena/7d1fdd3a-zencoryx3 (2026-12-17)
+- Inspected `python/run_daily.py`, `python/data_pipeline.py`, `.github/workflows/daily.yml`, and `.github/workflows/pages.yml`. The pipeline has helpers but no official source acquisition adapters; daily runner reads existing `data/inputs/*.json`. Main now commits generated data and deploys Pages from the scheduled job; previous L-10 wording was corrected to reflect this, while retaining the missing-source warning.
+- Main also includes F-09: scheduled refresh selects demo behavior from secret presence while still generating synthetic players and submitting fixed-size orders without validation gates. This remains a high-priority review item; no key or live/demo order was used in this audit.
+- Verification: `python/tests/test_all.py` passed all six tests with declared dependencies installed in an ignored venv; `python -m compileall -q python`, local HTML resource link validation, and `git diff --check` passed. No external source pages or live APIs were fetched; no real data was verified.
+- Main advanced during rebase; resolved conflicts by retaining current main integration/deployment changes and updating only stale descriptions. No parallel work discarded.

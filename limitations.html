@@ -12,8 +12,10 @@
 <tr><td>L-02</td><td>Kalshi private key pasted in chat = compromised</td><td>Must be treated as burned</td><td class="bad">ACTION: rotate key; never commit it</td></tr>
 <tr><td>L-03</td><td>Browser CORS blocks direct API calls</td><td>Dashboard needs snapshot fallback</td><td>Implemented</td></tr>
 <tr><td>L-04</td><td>No free official DraftKings odds API</td><td>Prices need a licensed feed</td><td>Engine accepts sourced CSV/JSON; unverified flagged</td></tr>
-<tr><td>L-05</td><td>NCAA stats require page scraping</td><td>Source-shape fragility</td><td>Provenance gate fails loudly</td></tr>
+<tr><td>L-05</td><td>NCAA stats source coverage and adapter not yet established</td><td>Source-shape and provenance requirements remain unmet</td><td>Helpers exist; ingestion is not operational</td></tr>
 <tr><td>L-06</td><td>GitHub Pages is static; no server secrets</td><td>Key must never ship to browser</td><td>All auth in Python only</td></tr>
 <tr><td>L-07</td><td>Demo ≠ live liquidity/fills</td><td>Demo P&amp;L overstates real fills</td><td>Demo = measurement, not profit proof</td></tr>
 <tr><td>L-08</td><td>Notion/Sheets/Linear/Supabase/Vercel/Docs not modified</td><td>—</td><td>Repo is source of truth; sync = future work</td></tr>
+<tr><td>L-09</td><td>No official sports-source ingestion adapters; daily runner reads existing local input JSON only</td><td>Schedules, stats, injuries, results and player logs are not refreshed; network access alone produces no real picks</td><td>Flagged for implementation and source verification</td></tr>
+<tr><td>L-10</td><td>Daily job now commits generated output and deploys Pages, but does not fetch or verify official sports inputs</td><td>Publication is automated, but meaningful/current sports data remains unavailable without sourced JSON inputs and adapters</td><td>Review workflow permissions and gate any future order-capable steps</td></tr>
 </tbody></table></div></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>
