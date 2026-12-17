@@ -307,3 +307,44 @@ def test_normalize_pem_accepts_single_line_pem():
     assert isinstance(key, Ed25519PrivateKey)
     # multi-line input passes through unchanged in structure
     assert dtr.normalize_pem(pem).strip() == pem.strip()
+
+
+# --------------------------------------------------------- tick history size
+# Regression: persist_snapshot used to APPEND kept+changed, re-appending the
+# whole retained history on every snapshot and doubling the file (792MB /
+# GH001 push failure in run 49986143830). The history must be REWRITTEN.
+
+def test_persist_snapshot_rewrites_without_doubling():
+    ts = dtr.now_iso()
+    row = {"ticker": "TKAA", "ts": ts, "last": 55,
+           "yes_bid": 54, "yes_ask": 56, "last_source": "test"}
+
+    changed1 = dtr.persist_snapshot({"TKAA": dict(row)}, {})
+    assert len(changed1) == 1
+    n1 = len(open(dtr.TICKS_PATH).readlines())
+    assert n1 == 1
+
+    # nothing changed -> file must stay at one line (old bug: +1 line here)
+    changed2 = dtr.persist_snapshot({"TKAA": dict(row)}, {"TKAA": dict(row)})
+    assert changed2 == []
+    n2 = len(open(dtr.TICKS_PATH).readlines())
+    assert n2 == 1
+
+    # state lost (prev empty) -> kept(1) + changed(1) = 2, not kept+kept+changed
+    changed3 = dtr.persist_snapshot({"TKAA": dict(row)}, {})
+    n3 = len(open(dtr.TICKS_PATH).readlines())
+    assert n3 == 2
+
+    # repeated no-change snapshots never grow the file
+    for _ in range(5):
+        dtr.persist_snapshot({"TKAA": dict(row)}, {"TKAA": dict(row)})
+    assert len(open(dtr.TICKS_PATH).readlines()) == 2
+
+
+def test_persist_snapshot_enforces_byte_cap(monkeypatch):
+    monkeypatch.setattr(dtr, "TICK_MAX_BYTES", 500)
+    ts = dtr.now_iso()
+    rows = {f"T{i:03d}": {"ticker": f"T{i:03d}", "ts": ts, "last": i}
+            for i in range(60)}
+    dtr.persist_snapshot(rows, {})
+    assert os.path.getsize(dtr.TICKS_PATH) <= 500
