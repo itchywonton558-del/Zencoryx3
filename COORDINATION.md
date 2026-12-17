@@ -548,6 +548,7 @@ Scope is limited to the credential-bearing daily workflow plus a test that preve
 - Verification: `.venv/bin/python -m pytest tests/ python/tests -q` → 253 passed; `node scripts/check-site.mjs` → 21 pages and credentials scan pass; `python -m pipeline.cli check-site` → 21 pages, 70 local links, 23-entry ledger verified, 7 preregistrations verified, 0 secret hits; `python/site_check.py` → 21 pages. `git diff --check` and JS syntax checks passed.
 - `python -m pipeline.cli build` produced 0 publishable datasets, 0 picks, and 0 projections; these generated timestamped artifacts were reverted after checking, so this work does not alter published data. No external sports/Kalshi fetch or trade was attempted. The key supplied in chat remains an exposure concern; rotate it outside this code change before future use.
 - Manual source review links: GitHub Actions workflow syntax/permissions reference https://docs.github.com/actions/writing-workflows/workflow-syntax-for-github-actions ; official Kalshi demo API documentation https://docs.kalshi.com/ (no authenticated endpoint was contacted).
+- Integration: PR #33 https://github.com/itchywonton558-del/Zencoryx3/pull/33 merged 2026-12-17 03:26:50 UTC as `5783dd2fe54de918b1b66eda681da85b519c0621`. PR CI run `49967568100` passed. GitHub Pages workflow run `49967741037` (manual dispatch after merge) passed all tests/build/deploy steps; Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx3/.
 ## Session `arena-189d969e` — publication integrity correction
 
 | Task | Status | Owner | File scope |
