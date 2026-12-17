@@ -494,12 +494,19 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 
 | ID | Task | Status | File scope |
 |---|---|---|---|
-| U01 | Claim + secret scan (private key absent from repo) | in progress | COORDINATION.md |
-| U02 | Full verification: both test suites, pipeline all, check-site, site_check, research-site build | unclaimed | — |
-| U03 | Live source validation via fetch (Kalshi docs + official sports hubs) | unclaimed | docs/data/sources.json (probe evidence only) |
-| U04 | Fix daily.yml: rebuild published docs/data + commit it (currently only src/ site/ refreshed) | unclaimed | .github/workflows/daily.yml |
-| U05 | Connector inventory (Supabase/Vercel/Linear/Notion/Google) → data/connections.json + limitations log | unclaimed | data/connections.json, LIMITATIONS.md, docs/limitations.html |
-| U06 | Final integration: PR → main, merge, confirm Pages deploy, record link | unclaimed | COORDINATION.md |
+| U01 | Claim + secret scan (private key absent from repo) | done | COORDINATION.md |
+| U02 | Full verification: both test suites, pipeline all, check-site, site_check, research-site build | done | — |
+| U03 | Live source validation via fetch (Kalshi docs + official sports hubs) | done | docs/data/sources.json (probe evidence only) |
+| U04 | Fix daily.yml: rebuild published docs/data + commit it (currently only src/ site/ refreshed) | done | .github/workflows/daily.yml |
+| U05 | Connector inventory (Supabase/Vercel/Linear/Notion/Google) → data/connections.json + limitations log | done | data/connections.json, LIMITATIONS.md, docs/limitations.html |
+| U06 | Final integration: PR → main, merge, confirm Pages deploy, record link | in progress | COORDINATION.md |
 
 ### Log
 - 2026-12-17 (01bf323f): Claimed U01–U06. Secret scan: pasted Ed25519 key fragment NOT found in tracked files (grep exit 1); `BEGIN PRIVATE KEY` hits are code strings + test fixtures only. Key must still be rotated (F-03) — it was pasted in chat again this session.
+
+### Integration record — arena-01bf323f
+- 2026-12-17: 251 tests pass (both suites); `pipeline.cli all` green (probe 1/7 reachable via bash egress, prereg 7/7 verified, lab gates working, paper 17 SIM trades equity $979.92, ledger ok, check-site ok 21 pages, 0 secret hits).
+- Live validation via fetch path: Kalshi docs signing convention confirmed; demo exchange trading_active=true; demo markets list KXNBAGAME/KXNCAAMBGAME/KXNCAAWBGAME/KXNFLGAME; NBA/NFL/NCAA-MBB/injury hubs all reachable. Evidence: docs/data/source_validation.json. No dataset marked publishable; picks stay 0 by gate design.
+- Connector inventory recorded in data/connections.json (Supabase ACTIVE_HEALTHY, Vercel relay READY bound to Zencoryx2, Linear X24, Notion hub, Google 20 files/8 sheets).
+- daily.yml fixed to rebuild docs/data + commit it.
+- No demo orders placed with the chat-pasted key (deliberate; F-03 rotation first). Execution path = GitHub Actions secrets + Vercel relay env.

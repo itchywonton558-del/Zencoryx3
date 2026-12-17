@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T01:30:01Z",
+ "generated_at": "2026-12-17T03:25:47Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -41,7 +41,7 @@
  },
  "integrity": {
   "ledger_ok": true,
-  "ledger_head": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d"
+  "ledger_head": "52890d9d570a14358a265321162b7df1d522403a66153c3b731632f23b3224cf"
  },
  "data_files": {
   "events.json": 443008,
@@ -54,11 +54,12 @@
   "projections.json": 635,
   "rotations.json": 7223,
   "slate.json": 15564,
+  "source_validation.json": 3912,
   "sources.json": 18368,
-  "status.json": 1442,
+  "status.json": 1473,
   "strategies.json": 37959,
   "validation.json": 10822,
   "verification.json": 10316
  },
- "build_hash": "e2266053fe3f7451e031e1070d543cfe2400876b962c2069a2274966168044f6"
+ "build_hash": "80a84b567d9512420f18fec0bd989eb980d37d4265f0b546429759f403c78569"
 }

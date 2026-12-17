@@ -105,3 +105,37 @@ field-name mismatch). That content is preserved verbatim under
 than being deleted or silently folded into this file. Their findings remain open where they are
 still open; where this document contradicts one of theirs, this document describes what was
 executed in *this* session and says so.
+
+## 8. Session `arena-01bf323f` — live source validation + connector inventory (2026-12-17)
+
+- **Live fetches (fetch path, not sandbox bash egress).** Kalshi docs
+  (https://docs.kalshi.com/getting_started/api_keys) confirm the signing convention:
+  `base64(Ed25519(timestamp_ms + METHOD + path))`, path without query parameters,
+  headers `KALSHI-ACCESS-KEY/TIMESTAMP/SIGNATURE`, 30 s timestamp tolerance.
+  This closes the *convention* half of F-04; API *acceptance* (X24-39) still needs a
+  signed call with the rotated key. Evidence: `docs/data/source_validation.json`.
+- **Kalshi demo exchange is live and trading.** `GET /trade-api/v2/exchange/status`
+  returns `exchange_active: true, trading_active: true`; `GET /markets?status=open`
+  lists KXNBAGAME / KXNCAAMBGAME / KXNCAAWBGAME / KXNFLGAME markets. F-02 is
+  therefore "reachable via fetch path" — sandbox bash egress is still blocked, and
+  no authenticated call was made.
+- **Official sports hubs validated.** NBA schedule (Week 9, Dec 14–20; Dec 16 finals +
+  Dec 17 slate), NFL schedules (Dec 17 TNF 49ers at Chargers; Week 15), NCAA MBB
+  scoreboard (live + FINAL games), NBA injury-report hub (2026-27, Dec 16 PDFs at
+  ak-static.cms.nba.com). URL validation only — datasets stay unpublished until
+  collectors fetch, hash, and pass freshness + provenance gates. F-01 narrows to
+  "collector run pending", not "source unknown".
+- **Connector inventory (observed via list/search tools).** Supabase
+  `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel `zencoryx2-demo-relay` READY with
+  Kalshi env set (bound to the Zencoryx2 repo — L-CONN-01); Linear team X24;
+  Notion "Zencoryx — Kalshi Demo" hub; Google Drive 20 files / Sheets 8
+  spreadsheets / Docs + Slides present. Full record: `data/connections.json`.
+- **Secret scan.** The chat-pasted Ed25519 key fragment is NOT in tracked files
+  (grep exit 1); `BEGIN PRIVATE KEY` hits are code strings + test fixtures only.
+  The key was pasted in chat again this session, so rotation (X24-37) is still
+  required before any authenticated use. This session deliberately did NOT place
+  demo orders with the chat-pasted key; execution stays on GitHub Actions secrets
+  and the Vercel relay env.
+- **Daily workflow fix.** `daily.yml` never rebuilt `docs/data/` (the published
+  site's data). It now runs pipeline prereg → lab → paper → build → check-site and
+  commits `docs/data/` alongside `reports/ data/ site/`.

@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-17T01:30:01Z",
+  "checked_at": "2026-12-17T03:25:53Z",
   "checks": {
-    "data_files": 15,
-    "data_files_parsed": 15,
+    "data_files": 16,
+    "data_files_parsed": 16,
     "gate_honesty": true,
     "internal_links": 70,
     "ledger": {
       "entries": 23,
-      "head": "d09a5b2589e1ac58",
+      "head": "52890d9d570a1435",
       "ok": true
     },
     "prereg_verified": 7,

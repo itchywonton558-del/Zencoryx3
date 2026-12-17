@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-17T03:30:00Z",
+  "session": "arena-01bf323f",
+  "method": "Each connector inventoried via its list/search tool this session; states below are observed, not assumed.",
+  "connections": [
+    {
+      "app": "github",
+      "status": "used",
+      "evidence": "Repo itchywonton558-del/Zencoryx3, branch arena/01bf323f-zencoryx3, PR/merge/Pages flow in .github/workflows/.",
+      "role": "Source of truth for code, data, ledger, and the published site."
+    },
+    {
+      "app": "supabase",
+      "status": "enabled, inventoried",
+      "evidence": "Project zencoryx-kalshi-demo (ref feaxzaenefobyfiuyyur), region us-east-1, status ACTIVE_HEALTHY, Postgres 17.",
+      "role": "Optional mirror for ledger/paper-trade tables. Repo JSON remains the auditable source of truth; nothing here is a second source of truth for published numbers."
+    },
+    {
+      "app": "vercel",
+      "status": "enabled, inventoried",
+      "evidence": "Projects: zencoryx2-demo-relay (READY, production alias zencoryx2-demo-relay.vercel.app; env KALSHI_BASE_URL=https://external-api.demo.kalshi.co, ENABLE_DEMO_TRADES=1, KALSHI_KEY_ID/KALSHI_PRIVATE_KEY/DEMO_RELAY_TOKEN as sensitive vars) and zencoryx-kalshi-demo (READY). Note: the relay deploys from the Zencoryx2 repo, not Zencoryx3.",
+      "role": "Demo-trade relay (execution path with secrets server-side). This repo's site is GitHub Pages; no Vercel deploy is claimed for Zencoryx3."
+    },
+    {
+      "app": "linear",
+      "status": "enabled, inventoried",
+      "evidence": "Team X24 (key X24). Issues X24-37 (key rotation, P1), X24-38 (source URL validation), X24-39 (Kalshi signing acceptance), X24-40 (DraftKings price feed decision), X24-41 (fee coefficient).",
+      "role": "Task tracking for open flags."
+    },
+    {
+      "app": "notion",
+      "status": "enabled, inventoried",
+      "evidence": "Workspace pages under 'Zencoryx — Kalshi Demo' (root page 436f5ba3-4326-81a4-9b35-ddd5879de044), incl. Executive Summary and session review hubs.",
+      "role": "Human review hub; links back to this repo rather than duplicating numbers."
+    },
+    {
+      "app": "google_docs",
+      "status": "enabled, inventoried",
+      "evidence": "Drive search returned Zencoryx docs incl. 'Zencoryx — Kalshi Demo Executive Summary' (1PxJQVc5HxjmCRTS1ZQlCEIeQQVHXYhHaHTUl9GcqzXI).",
+      "role": "Review copies only. Published tables are generated from docs/data/*.json; a doc copy is never a second source of truth."
+    },
+    {
+      "app": "google_drive",
+      "status": "enabled, inventoried",
+      "evidence": "20 Zencoryx files found (docs, sheets, slides, folder 'Zencoryx Kalshi Demo — 2026-12-15').",
+      "role": "Artifact store for session reports."
+    },
+    {
+      "app": "google_sheets",
+      "status": "enabled, inventoried",
+      "evidence": "8 Zencoryx spreadsheets found, incl. 'Zencoryx Kalshi Demo — Trades & Alerts Log' (1kIqoPhUSoAeVDbPJT9j5pikEVqIZ3N8l0v_T6i1FZ1E) and 'Zencoryx Kalshi Demo — Trades & Strategies Log' (1H3TVotpu3ciXXw7vUGMbwI3FNK_SPKVknZRLbv0TDCI).",
+      "role": "Trade/alert logs for manual review. The repo ledger (hash-chained) remains authoritative."
+    },
+    {
+      "app": "google_slides",
+      "status": "enabled (per Arena note), not inventoried this session",
+      "evidence": "Drive listing shows presentation files (e.g. 'Zencoryx Kalshi Demo — A9 Executive Summary').",
+      "role": "Executive readouts for manual review."
+    }
+  ],
+  "limitations": [
+    "L-CONN-01: The Vercel demo relay is bound to the Zencoryx2 repo; Zencoryx3 has no Vercel project. If the relay is meant to serve Zencoryx3 strategies, its repo binding needs a decision (X24-40 area).",
+    "L-CONN-02: Google/Notion/Supabase copies are review surfaces, not sources of truth. Any number that appears in two places must match docs/data/*.json or be flagged.",
+    "L-CONN-03: No connector can reach Kalshi or sports hosts from the sandbox; live execution stays on GitHub Actions (secrets) and the Vercel relay (env vars)."
+  ]
+}

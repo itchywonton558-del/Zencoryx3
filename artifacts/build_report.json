@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-17T01:30:01Z",
-  "duration_ms": 105,
+  "built_at": "2026-12-17T03:25:47Z",
+  "duration_ms": 80,
   "files": [
     "events.json",
     "flagged.json",
@@ -12,6 +12,7 @@
     "projections.json",
     "rotations.json",
     "slate.json",
+    "source_validation.json",
     "sources.json",
     "status.json",
     "strategies.json",
