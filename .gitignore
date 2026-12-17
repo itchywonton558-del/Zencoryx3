@@ -17,7 +17,7 @@ kalshi_private_key*
 config/kalshi_demo_credentials.env
 !config/kalshi_demo_credentials.env.example
 
-# Node (site has no build step; canvas-app style builds are not used here)
+# Node (site has no build step)
 node_modules/
 dist/
 build/
@@ -31,7 +31,7 @@ build/
 *.log
 data/kalshi/*.log
 data/demo/*.log
+data/site/kalshi_error.txt
 
 # Injury PDFs are stored as JSON snapshots + manifest; raw PDFs optional
-# (keep manifest + diff; PDFs committed only when < 5 MB via Actions)
 data/injuries/pdfs/*.pdf

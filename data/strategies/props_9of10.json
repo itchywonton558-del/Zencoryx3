@@ -1,0 +1,10 @@
+{
+  "strategy_id": "props_9of10",
+  "name": "Player props 9-of-10 + price edge (H1)",
+  "frozen_at": "2026-12-17T00:00:00Z",
+  "signal": "Player cleared line in 9 of last 10 games AND two-estimator blend beats DraftKings implied prob by >= 3pp AND estimators agree AND luck z in noise band",
+  "thresholds": {"min_edge": 0.03, "max_disagreement": 0.15},
+  "universe": "NBA, NFL, NCAAF men's, NCAAB men's & women's player props",
+  "settlement_rule": "Official final stats; push = void; settle same day after finals verified",
+  "gates": {"min_settled_bets": 200}
+}

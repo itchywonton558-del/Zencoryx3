@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><b>Zencoryx3</b><nav>
+<a href="index.html">Home</a><a href="dashboard.html">Kalshi Dashboard</a><a href="picks.html">Picks</a>
+<a href="strategies.html">Strategies</a><a href="ledger.html">Ledger</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a>
+<a href="questions.html">Questions</a><a href="flagged.html">Flagged for Review</a></nav></header><main>
+<h1>Zencoryx3 — Player Props &amp; Kalshi Strategy Lab</h1>
+<div class="card"><h2>Daily player props</h2>
+<p>Every morning: NBA, NFL, NCAAF men's, NCAAB men's &amp; women's. Only players who cleared the line in
+<b>9 of their last 10 games</b> and whose model probability <b>beats the DraftKings price</b> are posted.
+Most days that is a few strong picks, not a long list.</p>
+<p><a href="picks.html">Today's picks →</a> · <a href="dashboard.html">Live Kalshi dashboard →</a></p></div>
+<div class="card"><h2>How it works</h2><table>
+<tr><th>Step</th><th>What happens</th></tr>
+<tr><td>1. Refresh</td><td>Official schedule, standings, team stats (traditional/opponent/advanced), injury PDFs, game logs — each with source URL + timestamp.</td></tr>
+<tr><td>2. Gates</td><td>Freshness + provenance gates. Fail = no rebuild, flag raised.</td></tr>
+<tr><td>3. Two estimators</td><td>Disagreement between them is the headline confidence signal; the blend sits underneath.</td></tr>
+<tr><td>4. Price check</td><td>Bet only if the model beats the offered price. Parlays priced with measured rho, naive product printed beside it.</td></tr>
+<tr><td>5. Ledger</td><td>Hash published before tip; settled from official finals after verification.</td></tr></table></div>
+<div class="card"><h2>Status</h2><p id="status" class="mut">Loading data/site/picks.json…</p>
+<p>Docs: <a href="https://github.com/itchywonton558-del/Zencoryx3/tree/main/docs">docs/</a> ·
+Executive summary, hypothesis, limitations, suggestions, and open questions live in the repo.</p></div>
+<script>fetch("data/site/picks.json").then(r=>r.json()).then(j=>{
+document.getElementById("status").textContent =
+`Generated ${j.generated_at||"—"} · projection rows: ${j.projection?.length??0} · bet rows: ${j.bets?.length??0} · unverified: ${j.unverified?.length??0}`;}).catch(()=>{document.getElementById("status").textContent="No picks data yet — run python/run_daily.py with network access.";});</script></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>
