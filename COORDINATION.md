@@ -1808,3 +1808,39 @@ and this section; requests for other scopes are logged below.
 | Claim status | **done** (K-TRACK-1) |
 
 | Record PR | https://github.com/itchywonton558-del/Zencoryx3/pull/100 (this record; merged after CI green) |
+---
+
+## Session `arena/5a5fb3db-zencoryx3` (2026-12-17)
+
+Platform note: fixed session branch `arena/5a5fb3db-zencoryx3`; claims below are file-scoped
+within it. Final PR: this branch → `main`, merged without waiting for review (platform
+directive); flagged/unverified items do not block. GitHub-only for repo code; connector writes
+are additive and logged in this session's own files.
+
+| ID | Task | Status | Files touched |
+|---|------|--------|---------------|
+| 5A-1 | Claim + baseline verification (suites, check-site) before starting | in progress | COORDINATION.md |
+| 5A-2 | Daily edge-board engine: evaluate frozen strategies against the observed Kalshi sports capture; publish only signal rows whose measured edge clears the frozen threshold, with per-row provenance + gate verdicts (the "beats the price" surface, exchange-price leg; DraftKings column blank + flagged until a verified DK feed exists) | pending | `edgeboard/` (new), `tests/test_edgeboard.py` (new) |
+| 5A-3 | New frozen strategy specs + recorded-data replay iteration toward positive expectancy, with robustness critique (calibrated null, power/sample-size, multiple-testing) | pending | `edgeboard/specs/*.json` + sidecars (new) |
+| 5A-4 | Scheduled morning sweep on GitHub runners (public data only, no credentials, `[skip ci]` commit, fail-closed) | pending | `.github/workflows/edgeboard.yml` (new) |
+| 5A-5 | Published page "Daily Edge Board" + data file + single nav append | pending | `docs/edge-board.html` (new), `docs/data/edge_board.json` (new), `docs/assets/js/edge_board.js` (new), `docs/assets/js/site.js` (one appended nav link only, K04 pattern) |
+| 5A-6 | Connector suite pass (Supabase table rows, Linear issue(s), Notion status page, Google Sheet + Doc mirrors, Vercel project status check) + limitations/log for manual review | pending | `edgeboard/connector_log.md` (new) |
+| 5A-7 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record here | pending | COORDINATION.md |
+
+**Non-overlap statement.** This session does not edit: `.github/workflows/demo_trades.yml` /
+`demo_live.yml` (arena-259925ea credential audit, arena-5275780a live path), `src/**`,
+`python/**`, `pipeline/**`, `marketlab/**` (read-only reuse), `scripts/**`, `docs/data/*.json`
+(existing files), `docs/*.html` (existing pages), `LIMITATIONS.md`, `data/connections.json` +
+`docs/limitations.html` (PR #34, arena-01bf323f), `research_validation/` (PR #42),
+`reviews/` (PRs #31/#70), legacy fixture trader (PR #53). Cross-scope needs are logged as
+requests below instead of edited.
+
+### Log
+- 2026-12-17 (5a5fb3db): read `COORDINATION.md` in full; inventoried open PRs (#23, #31, #34,
+  #42, #53, #70) and active claims (259925ea credential audit — PRs #79/#83 merged; fc96d2d1
+  ledger audit — needs review; 5275780a live-demo path). Claimed 5A-1…5A-7 before any file
+  change. Baseline: branch fast-forwarded to `d81bbb5` (main tip at claim time).
+- 2026-12-17 (5a5fb3db): security observation — repo is **public**; PR #79 (259925ea) removed
+  `workflow_dispatch` credential inputs from `demo_trades.yml` in favour of Actions secrets
+  that this token cannot create (403). Therefore this session places **no** orders and handles
+  **no** key material; edge-board work is read-only against public market data.
