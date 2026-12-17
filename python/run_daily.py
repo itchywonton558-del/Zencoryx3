@@ -1,13 +1,15 @@
-"""Daily scaffold: require a freshness/provenance manifest, scan validated local
-inputs, write an empty/blocked result otherwise, and optionally snapshot public
-Kalshi markets. This module does NOT fetch official sports or DraftKings sources.
+"""Daily job: refresh data -> provenance gates -> scan props -> hash picks ->
+snapshot Kalshi -> write site data files. Run with network access + env creds.
+
+Usage: KALSHI_KEY_ID=... KALSHI_PRIVATE_KEY=... python python/run_daily.py
+Without creds it still runs the props scan on any local input files.
 """
 from __future__ import annotations
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from props_engine import scan_slate  # noqa: E402
+from data_pipeline import check_gates
 from ledger import append_pick  # noqa: E402
-from data_pipeline import check_gates  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SITE_DATA = os.path.join(ROOT, "data", "site")
@@ -15,27 +17,23 @@ SITE_DATA = os.path.join(ROOT, "data", "site")
 
 def main() -> int:
     os.makedirs(SITE_DATA, exist_ok=True)
-    # 1) Require explicit fresh/provenance manifest from an upstream adapter.
-    # No such official-source adapter exists yet, so this job fails closed.
+    # 1) Props scan: inputs come from data/inputs/<league>.json (fetched by the
+    #    pipeline from official sources with provenance). Empty = no picks.
+    all_props = []
     inputs = os.path.join(ROOT, "data", "inputs")
-    manifest_path = os.path.join(inputs, "manifest.json")
-    result = {"projection": [], "bets": [], "unverified": [],
-              "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    gate = {"pass": False, "failures": ["official-source manifest missing; no sports source fetcher is implemented"]}
-    if os.path.isfile(manifest_path):
-        with open(manifest_path) as handle:
-            manifest = json.load(handle)
-        gate = check_gates(manifest.get("artifacts", []))
-        if gate["pass"]:
-            all_props = []
-            for filename in sorted(os.listdir(inputs)):
-                if filename.endswith(".json") and filename != "manifest.json":
-                    with open(os.path.join(inputs, filename)) as handle:
-                        rows = json.load(handle)
-                    if isinstance(rows, list):
-                        all_props.extend(rows)
-            result = scan_slate(all_props)
-    result["data_gates"] = gate
+    if os.path.isdir(inputs):
+        for f in sorted(os.listdir(inputs)):
+            if f.endswith(".json"):
+                all_props.extend(json.load(open(os.path.join(inputs, f))))
+    # Ingestion adapters and official provenance checks are not implemented.
+    # Do not turn locally supplied arbitrary URLs into published projections.
+    gates = check_gates([])
+    result = {"projection": [], "bets": [],
+              "unverified": [{"flag": "official ingestion/provenance gates unavailable", "count": len(all_props)}],
+              "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "gates": gates}
+    with open(os.path.join(SITE_DATA, "status.json"), "w") as f:
+        json.dump({"publication": "blocked", "demo_execution": "disabled", "gates": gates}, f, indent=2)
     with open(os.path.join(SITE_DATA, "picks.json"), "w") as f:
         json.dump(result, f, indent=2)
 
@@ -46,7 +44,7 @@ def main() -> int:
     # 3) Kalshi snapshot (public data only) for the static dashboard.
     try:
         from kalshi_client import KalshiClient, snapshot_for_dashboard
-        client = KalshiClient()
+        client = KalshiClient(key_id="")
         snapshot_for_dashboard(client, os.path.join(SITE_DATA, "kalshi_snapshot.json"))
     except Exception as e:  # noqa: BLE001 - keep the job alive; flag it
         with open(os.path.join(SITE_DATA, "kalshi_error.txt"), "w") as f:

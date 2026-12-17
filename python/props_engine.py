@@ -1,10 +1,8 @@
-"""Daily player-props engine: NBA, NFL, NCAAF (men's), NCAAB men's & women's.
+"""Research-only player-props calculations for NBA/NFL/NCAA football and basketball.
 
-Rule: surface ONLY players who cleared the line in 9 of last 10 games AND
-whose model probability beats the offered price. Two independent estimators;
-disagreement is the headline confidence signal. Parlays priced with measured
-rho next to the naive product. No invented data: every input row must carry
-a source URL + retrieval timestamp or it is dropped and flagged unverified.
+The functions named estimators are simple transforms of the same game log, not
+independent calibrated models. No bet is eligible until official source/market
+provenance, independent estimators, settlement terms and OOS evidence pass.
 """
 from __future__ import annotations
 import json, math, os, time
@@ -85,7 +83,7 @@ def measured_rho(leg_a: list, leg_b: list, min_pairs: int = 30) -> Optional[floa
     va = sum((x - ma) ** 2 for x in a) / n
     vb = sum((y - mb) ** 2 for y in b) / n
     if va == 0 or vb == 0:
-        return 0.0
+        return None
     return cov / math.sqrt(va * vb)
 
 
@@ -104,7 +102,9 @@ def parlay_price(legs: list, rho: Optional[float]) -> dict:
         p1, p2 = legs
         covariance = rho * math.sqrt(p1 * (1 - p1) * p2 * (1 - p2))
         lower, upper = max(0.0, p1 + p2 - 1), min(p1, p2)
-        adjusted = min(max(naive + covariance, lower), upper)
+        candidate = naive + covariance
+        if lower - 1e-12 <= candidate <= upper + 1e-12:
+            adjusted = min(max(candidate, lower), upper)
     return {
         "naive_product": round(naive, 4),
         "rho_adjusted": round(adjusted, 4) if adjusted is not None else None,

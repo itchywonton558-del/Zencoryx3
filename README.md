@@ -1,51 +1,24 @@
-# Zencoryx3 · Sports Markets Lab
+# Zencoryx3 — Research-only strategy lab
 
-An evidence-first research dashboard for NBA, NFL, NCAA football, NCAA men's and women's basketball props, plus a separate Kalshi demo-market monitor and paper-trading research scaffold.
+**No verified picks, demonstrated edge or demo trades. Execution in the audited python/ client is disabled; the separate src/ pipeline remains unvalidated and must not receive credentials.**
 
-**GitHub Pages:** https://itchywonton558-del.github.io/Zencoryx3/ (available only after Pages is enabled and a deployment succeeds).
+- Site: https://itchywonton558-del.github.io/Zencoryx3/
+- [Executive audit / evidence / test plan](docs/AUDIT-2026-12-17.md)
+- [Coordination and deployment log](COORDINATION.md)
+- [Public review register](https://itchywonton558-del.github.io/Zencoryx3/audit.html)
+- [Northstar dashboard home](https://itchywonton558-del.github.io/Zencoryx3/)
+- [Projection and gated bet pages](projection.html) · [Events](events.html) · [Strategies](strategies.html) · [Flagged review](review.html) · [Suggestions](suggestions.html)
+- [Captured source-data page](official-data.html) — values are from a parallel session's capture and not independently re-fetched in this pass.
 
-## What is present
-
-- Static, multi-page dashboard with separate projection and gated bet surfaces, event monitor, strategy lab, portfolio/ledger, review register and suggestions.
-- A Python Kalshi demo API client, local mock tests, a daily workflow, strategy/data/ledger scaffolds and preregistration JSON examples inherited from the repository's earlier work.
-- Empty, fail-closed public data fixtures. No verified slate, player props, injury reports, prices, results, trades or returns are currently published.
-- Candidate source links are catalogued as **unverified** in `data/source-register.json` and on the Flagged for Review page.
-
-The existing Python pipeline is a scaffold, not a verified official-source ingest: `python/run_daily.py` reads local `data/inputs/*.json` but does not fetch official schedules, standings, stats, injury PDFs or DraftKings lines. The daily GitHub Action does not make those inputs appear. Kalshi API calls and authenticated activity were not exercised in this session. Do not interpret the code's existence as live functionality or profitable performance.
-
-Kalshi binary event contracts are not interchangeable with sportsbook player props. A valid market mapping, price source, fee model and exact settlement semantics are required before comparison or simulated execution.
-
-## Run locally
+## Local checks
 
 ```sh
-python3 -m http.server 8000 --bind 0.0.0.0
-# open http://localhost:8000
+python -m venv .venv
+.venv/bin/pip install -r python/requirements.txt pytest
+.venv/bin/python -m pytest python/tests -q
+.venv/bin/python python/site_check.py
 ```
 
-Run isolated mock tests after installing the declared dependencies:
+`python/run_daily.py` performs an unauthenticated public demo snapshot attempt and writes fail-closed picks/status. It does not refresh official sports feeds or trade. GitHub Pages workflow runs tests, refreshes the snapshot and publishes only staged public assets. Scheduled at 23:00 UTC (07:00 Singapore), best effort. Browser polling every 15 seconds is separate from scheduled builds.
 
-```sh
-pip install -r python/requirements.txt
-python python/tests/test_all.py
-node scripts/check-site.mjs
-node --check assets/app.js
-```
-
-Do not provide credentials to the browser or commit them. The demo client reads `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` from its process environment. A private key was disclosed in the request; treat it as compromised and rotate/revoke it before any use. The static site cannot securely hold signing keys.
-
-## Key pages and documentation
-
-- `index.html` — dashboard landing page
-- `dashboard.html` — Kalshi market / order-book monitor scaffold
-- `projection.html`, `bet.html`, `picks.html` — distinct projection and gated-bet views
-- `events.html` — timestamped event chart schema and jump monitor
-- `strategies.html`, `strategy-register.html` — hypotheses and pre-registered strategy definitions
-- `portfolio.html`, `ledger.html` — paper ledger status and hash-chain scaffold
-- `review.html`, `flagged.html`, `suggestions.html`, `suggestion-register.html`
-- `docs/validation-protocol.md` — robust evaluation specification
-- `docs/EXECUTIVE_SUMMARY.md`, `docs/HYPOTHESIS.md`, `docs/METHODOLOGY.md`, `docs/LIMITATIONS.md`, `docs/QUESTIONS.md`, `docs/SUGGESTIONS.md`
-- `COORDINATION.md` — task history, source status, verification and irregularities
-
-## Safety and evidence policy
-
-Never put API private keys in source, browser code, issues or logs. Keep trade operations demo-only, server-side and disabled until exact endpoint allowlisting, idempotency, strict exposure controls, audit/reconciliation, a kill switch, secure secrets and all source/strategy gates are proven. No real-money execution is implemented or enabled. Empty values stay empty; unverified items remain flagged.
+Credentials must never appear in files or browser code. The chat-exposed key must be rotated; its type does not match the official RSA-PSS starter inspected for this audit. No secret is needed for current workflows. Never interpret local mock tests or synthetic paper accounting as exchange authentication or profitable performance.

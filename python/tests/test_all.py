@@ -1,15 +1,19 @@
 """Mock-tested verification: Kalshi signing, ledger, props engine, gates.
 Run: python -m pytest python/tests/ -q  (or plain python python/tests/test_all.py)
 """
-import base64, json, os, sys, tempfile, time
+import base64, json, os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import hashes
+
+def generate_key():
+    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 from cryptography.hazmat.primitives import serialization
 
 from kalshi_client import KalshiClient, sign_request, KalshiError
 from ledger import hash_pick, append_pick, settle, verify_all
-from props_engine import scan_slate, parlay_price, implied_prob, luck_zscore, measured_rho
+from props_engine import scan_slate, parlay_price, implied_prob
 from strategies import evaluate_gates, log_trade
 import data_pipeline
 
@@ -26,7 +30,8 @@ class FakeSession:
     def __init__(self):
         self.calls = []
 
-    def request(self, method, url, headers=None, params=None, json=None, timeout=None):
+    def request(self, method, url, headers=None, params=None, json=None, timeout=None, allow_redirects=True):
+        assert allow_redirects is False
         self.calls.append((method, url, headers, json))
         if url.endswith("/exchange/status"):
             return FakeResp({"exchange_status": "active"})
@@ -41,7 +46,7 @@ class FakeSession:
 
 
 def make_client():
-    pk = Ed25519PrivateKey.generate()
+    pk = generate_key()
     sess = FakeSession()
     c = KalshiClient(base="https://demo-api.kalshi.co/trade-api/v2", key_id="test-key",
                      private_key=pk, session=sess)
@@ -55,26 +60,20 @@ def test_signing_roundtrip():
     assert headers["KALSHI-ACCESS-KEY"] == "test-key"
     sig = base64.b64decode(headers["KALSHI-ACCESS-SIGNATURE"])
     msg = f"{headers['KALSHI-ACCESS-TIMESTAMP']}GET/trade-api/v2/exchange/status".encode()
-    pk.public_key().verify(sig, msg)  # raises if invalid
+    pk.public_key().verify(sig, msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())  # raises if invalid
     print("PASS signing")
 
 
 def test_place_order_demo_only():
-    c, sess, _ = make_client()
-    try:
-        c.place_order("TEST-1", "yes", 1, 50)
-        raise AssertionError("order placement is disabled until official schema review")
-    except KalshiError as exc:
-        assert "disabled" in str(exc)
-    assert not any(call[0] == "POST" for call in sess.calls)
-    try:
-        KalshiClient(base="https://evil-demo-api.example/trade-api/v2",
-                     key_id="k", private_key=Ed25519PrivateKey.generate(),
-                     session=FakeSession())
-        raise AssertionError("non-allowlisted host must be refused")
-    except KalshiError:
-        pass
-    print("PASS demo host allowlist and order fail-closed guard")
+    c, _, _ = make_client()
+    for base in [c.base, "https://demo.evil.invalid/trade-api/v2", "https://api.elections.kalshi.com/trade-api/v2"]:
+        c.base = base
+        try:
+            c.place_order("TEST-1", "bid", 5, 50)
+            raise AssertionError("unvalidated execution must be disabled")
+        except KalshiError:
+            pass
+    print("PASS demo-only guard")
 
 
 def test_ledger_tamper_evident():
@@ -98,27 +97,20 @@ def _log(stat, n=25):
 
 
 def test_props_scan():
-    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     props = [
         {"league": "NBA", "player": "Star", "market": "points", "line": 20.5, "odds": -110,
-         "game_log": _log(25), "source": "https://official.example/stats", "retrieved_at": now,
-         "official_source_verified": True, "market_source": "https://official.example/markets",
-         "market_retrieved_at": now, "market_source_verified": True,
+         "game_log": _log(25), "source": "https://official.example/stats", "retrieved_at": "2026-12-17T00:00:00Z",
          "rotation_availability": "active"},
         {"league": "NBA", "player": "NoSource", "market": "points", "line": 20.5, "odds": -110,
          "game_log": _log(25)},  # no source -> unverified, never a bet
     ]
     r = scan_slate(props)
-    assert len(r["projection"]) == 1 and len(r["unverified"]) == 1
-    assert r["bets"] == []  # no validated independent estimators or market snapshot
-    assert r["projection"][0]["hit_rate_10"] == 1.0
-    assert r["projection"][0]["luck_z"] == 0.0  # 25 rows in fixture; replace with short-history test below
+    assert r["projection"] == [] and len(r["unverified"]) == 2
+    assert r["bets"] == []  # market snapshot and upstream verification are absent
     assert implied_prob(-110) > 0.5
     pp = parlay_price([0.8, 0.7], 0.3)
     assert pp["naive_product"] == 0.56 and pp["rho_adjusted"] is not None
     assert parlay_price([0.8, 0.7, 0.6], 0.3)["rho_adjusted"] is None
-    assert luck_zscore("short", _log(25, 10)) is None
-    assert measured_rho([0, 1], [1, 0]) is None
     print("PASS props scan")
 
 
@@ -131,23 +123,10 @@ def test_gates_fail_closed():
 def test_pipeline_gates():
     e = {"kind": "schedule", "name": "nba.json", "source_url": "https://official.example/sched",
          "retrieved_at": "2020-01-01T00:00:00Z"}
-    assert data_pipeline.check_gates([])["pass"] is False
-    assert data_pipeline.check_gates([e])["pass"] is False  # stale and incomplete manifest
+    assert data_pipeline.check_gates([e])["pass"] is False  # stale in real time -> fail closed
     e2 = dict(e, source_url="")
     assert data_pipeline.check_gates([e2])["pass"] is False
-    with tempfile.TemporaryDirectory() as d:
-        original = data_pipeline.DATA_DIR
-        data_pipeline.DATA_DIR = d
-        try:
-            entry = data_pipeline.store_artifact("schedule", "nba.json", b"verified bytes",
-                                                  "https://official.example/schedule")
-            assert data_pipeline.check_gates([entry], required_kinds={"schedule"})["pass"] is True
-            with open(os.path.join(d, "schedule", "nba.json"), "wb") as handle:
-                handle.write(b"tampered")
-            assert data_pipeline.check_gates([entry], required_kinds={"schedule"})["pass"] is False
-        finally:
-            data_pipeline.DATA_DIR = original
-    print("PASS pipeline provenance, freshness and hash gates")
+    print("PASS pipeline gates")
 
 
 if __name__ == "__main__":

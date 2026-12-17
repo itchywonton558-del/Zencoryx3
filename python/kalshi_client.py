@@ -1,4 +1,4 @@
-"""Kalshi demo API client — REST + WebSocket, Ed25519 signing.
+"""Kalshi demo API client — REST + WebSocket, RSA-PSS signing.
 
 Docs: https://demo-api.kalshi.co/trade-api/v2  (demo)
       https://external-api.demo.kalshi.co/trade-api/v2 (external demo)
@@ -6,7 +6,7 @@ Docs: https://demo-api.kalshi.co/trade-api/v2  (demo)
 
 Auth headers (per Kalshi API docs):
   KALSHI-ACCESS-KEY: <key id>
-  KALSHI-ACCESS-SIGNATURE: base64(Ed25519 sign of "<timestamp_ms><method><path>")
+  KALSHI-ACCESS-SIGNATURE: base64(RSA-PSS sign of "<timestamp_ms><method><path>")
   KALSHI-ACCESS-TIMESTAMP: <ms since epoch>
 
 Credentials come ONLY from env vars KALSHI_KEY_ID / KALSHI_PRIVATE_KEY.
@@ -15,7 +15,7 @@ Never commit a private key. If a key was ever pasted in chat, rotate it first.
 from __future__ import annotations
 import base64, json, os, time
 from typing import Any, Optional
-from urllib.parse import quote, urlparse
+from urllib.parse import quote
 
 try:
     import requests
@@ -25,7 +25,6 @@ except ImportError:  # pragma: no cover
 DEMO_BASE = "https://demo-api.kalshi.co/trade-api/v2"
 EXTERNAL_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
 WS_DEMO = "wss://demo-api.kalshi.co/trade-api/ws/v2"
-ALLOWED_DEMO_HOSTS = {"demo-api.kalshi.co", "external-api.demo.kalshi.co"}
 
 
 class KalshiError(RuntimeError):
@@ -41,19 +40,23 @@ def _load_private_key() -> Any:
 
 
 def sign_request(private_key: Any, timestamp_ms: str, method: str, path: str) -> str:
-    msg = f"{timestamp_ms}{method.upper()}{path}".encode()
-    sig = private_key.sign(msg)  # Ed25519
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
+    if not isinstance(private_key, rsa.RSAPrivateKey):
+        raise KalshiError("RSA private key required by official Kalshi starter client; rotate exposed keys")
+    msg = f"{timestamp_ms}{method.upper()}{path.split('?')[0]}".encode()
+    sig = private_key.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                                            salt_length=hashes.SHA256().digest_size), hashes.SHA256())
     return base64.b64encode(sig).decode()
 
 
 class KalshiClient:
     def __init__(self, base: str = DEMO_BASE, key_id: Optional[str] = None,
                  private_key: Any = None, session: Any = None):
-        parsed = urlparse(base)
-        if parsed.scheme != "https" or parsed.hostname not in ALLOWED_DEMO_HOSTS or parsed.path.rstrip("/") != "/trade-api/v2":
-            raise KalshiError("Refusing non-allowlisted Kalshi demo host or API path.")
         self.base = base.rstrip("/")
-        self.key_id = key_id or os.environ.get("KALSHI_KEY_ID", "")
+        if self.base not in {DEMO_BASE, EXTERNAL_BASE}:
+            raise KalshiError("Refusing to trade or authenticate: not a supported demo endpoint.")
+        self.key_id = os.environ.get("KALSHI_KEY_ID", "") if key_id is None else key_id
         self._pk = private_key or (_load_private_key() if self.key_id else None)
         self._session = session or (requests.Session() if requests else None)
         if self._session is None and session is None:
@@ -73,12 +76,14 @@ class KalshiClient:
 
     def request(self, method: str, path: str, params: Optional[dict] = None,
                 body: Optional[dict] = None) -> dict:
-        if not path.startswith("/") or path.startswith("//") or ".." in path.split("/"):
-            raise KalshiError("Refusing malformed API path.")
+        if method.upper() not in {"GET", "HEAD"}:
+            raise KalshiError("Mutation disabled pending lifecycle validation")
+        if not path.startswith("/") or path.startswith("//") or ".." in path.split("/") or "?" in path:
+            raise KalshiError("Refusing malformed API path")
         url = self.base + path
         r = self._session.request(method, url, headers=self._headers(method, path),
-                                  params=params, json=body, timeout=30)
-        if r.status_code >= 400:
+                                  params=params, json=body, timeout=30, allow_redirects=False)
+        if not 200 <= r.status_code < 300:
             raise KalshiError(f"{method} {path} -> {r.status_code}: {r.text[:500]}")
         return r.json()
 
@@ -113,19 +118,13 @@ class KalshiClient:
 
     def place_order(self, ticker: str, side: str, count: int, yes_price: int,
                     no_price: Optional[int] = None, **extra) -> dict:
-        """Order placement is fail-closed until official schema and market mapping are verified.
-
-        The static UI and current workflow never enable these environment flags.
-        Do not treat this placeholder as a validated trading adapter.
-        """
-        if os.environ.get("KALSHI_DEMO_TRADING_ENABLED") != "true":
-            raise KalshiError("Demo order placement is disabled; no order was sent.")
-        if os.environ.get("KALSHI_ORDER_SCHEMA_VERIFIED") != "true":
-            raise KalshiError("Order placement blocked until official request schema is verified.")
-        raise KalshiError("Order adapter intentionally disabled pending verified market mapping and audited idempotent order handling.")
+        """side: 'bid'|'ask'; prices in cents. Demo only — never call live base."""
+        if self.base not in {DEMO_BASE, EXTERNAL_BASE}:
+            raise KalshiError("Refusing to trade: base URL is not a demo endpoint.")
+        raise KalshiError("Execution disabled pending official order-schema, risk-limit and reconciliation validation")
 
     def cancel_order(self, order_id: str) -> dict:
-        return self.request("DELETE", f"/portfolio/orders/{quote(order_id, safe='')}")
+        raise KalshiError("Execution disabled pending reconciliation validation")
 
 
 def snapshot_for_dashboard(client: KalshiClient, out_path: str) -> dict:
@@ -144,6 +143,9 @@ def snapshot_for_dashboard(client: KalshiClient, out_path: str) -> dict:
             "open_interest": m.get("open_interest"),
             "close_time": m.get("close_time"), "status": m.get("status"),
             "result": m.get("result"),
+            **{field: m.get(field) for field in (
+                "yes_bid_dollars", "yes_ask_dollars", "no_bid_dollars", "no_ask_dollars",
+                "last_price_dollars", "volume_fp", "open_interest_fp")},
         })
         try:
             data["orderbooks"][m["ticker"]] = client.orderbook(m["ticker"]).get("orderbook", {})
