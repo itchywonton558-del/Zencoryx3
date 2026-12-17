@@ -37,7 +37,7 @@ def main() -> int:
         return 1
     html = get(HUB).decode("utf-8", "ignore")
     links = sorted(set(re.findall(
-        r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[\d_]+(?:AM|PM)\.pdf", html)))
+        r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9_\-]+(?:AM|PM)\.pdf", html)))
     if not links:
         print("no pdf links found")
         return 1
