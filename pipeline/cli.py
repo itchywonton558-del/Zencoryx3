@@ -283,6 +283,22 @@ def cmd_check_site() -> dict[str, Any]:
     checks["internal_links"] = link_count
     failures.extend(f"broken link -> {b}" for b in broken)
 
+    # Links that pages render from JSON at runtime are invisible to the static
+    # scan above. flagged.json is the one that carries them, and a "docs/..."
+    # prefix there used to resolve to docs/docs/... (404) on the live site.
+    data_links, data_broken = 0, []
+    flagged = parsed.get("flagged.json") or {}
+    for item in flagged.get("items", []):
+        link = item.get("link") or ""
+        if not link or link.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        data_links += 1
+        target = os.path.normpath(os.path.join(DOCS, link.split("?")[0]))
+        if not os.path.exists(target):
+            data_broken.append(f"{item.get('id')}: {link}")
+    checks["data_links"] = data_links
+    failures.extend(f"broken data link -> {b}" for b in data_broken)
+
     # secret scan (key material must never reach a published file)
     secret_hits = []
     for dirpath, _, files in os.walk(DOCS):

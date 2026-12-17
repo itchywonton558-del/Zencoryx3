@@ -1,10 +1,12 @@
 {
-  "built_at": "2026-12-17T01:30:01Z",
-  "duration_ms": 105,
+  "built_at": "2026-12-17T04:05:33Z",
+  "duration_ms": 79,
   "files": [
     "events.json",
+    "falsification.json",
     "flagged.json",
     "injuries.json",
+    "kalshi_sports.json",
     "ledger.json",
     "markets.json",
     "paper.json",
@@ -16,7 +18,8 @@
     "status.json",
     "strategies.json",
     "validation.json",
-    "verification.json"
+    "verification.json",
+    "verified_slate.json"
   ],
   "gate_summary": {
     "sources_validated": 0,
@@ -24,9 +27,10 @@
     "picks_published": 0,
     "projections_published": 0,
     "ledger_ok": true,
-    "flagged_items": 25,
+    "flagged_items": 30,
     "lab_rows": 7,
     "rotations_rows": 11,
-    "validation_sections": 11
+    "validation_sections": 11,
+    "falsification_verdict": "fails_closed_underpowered: the gates invented nothing on a calibrated null, but they detect a real planted edge less than half the time"
   }
 }

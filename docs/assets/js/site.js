@@ -15,18 +15,23 @@
     ]},
     { label: "Data", links: [
       ["slate.html", "Slate & results"],
+      ["verified-slate.html", "Verified slate (live)"],
       ["injuries.html", "Injuries"],
       ["rotations.html", "Rotations"],
     ]},
     { label: "Markets", links: [
+      ["live-sports.html", "Live sports board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
       ["ledger.html", "Ledger"],
+      ["../demo-trades.html", "Demo trades (live orders)"],
     ]},
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
+      ["market-lab.html", "Market lab (replays)"],
       ["validation.html", "Validation & robustness"],
+      ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],
     ]},
     { label: "Project", links: [

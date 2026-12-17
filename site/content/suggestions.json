@@ -15,6 +15,9 @@
     {"title": "Kelly-capped sizing study: fractional Kelly vs fixed 2%", "why": "Current sizing is deliberately simple; fractional Kelly may improve compounding once the edge is confirmed on real data.", "area": "strategy", "status": "proposed"},
     {"title": "Add arena-coordinate sourced table + travel model inputs", "why": "H7 rest/travel needs measured distance; coordinates must come from sourced arena pages (currently blank + flagged).", "area": "data", "status": "proposed"},
     {"title": "Quarter-by-quarter results view on the Data page", "why": "User requirement: one row per game with quarter scores; the schema supports it once CI fetches data.", "area": "site", "status": "proposed"},
-    {"title": "Simplify landing page to three decisions: what to read, what traded, what's flagged", "why": "Continuous simplification so a trader can act in under a minute.", "area": "site", "status": "proposed"}
+    {"title": "Simplify landing page to three decisions: what to read, what traded, what's flagged", "why": "Continuous simplification so a trader can act in under a minute.", "area": "site", "status": "proposed"},
+    {"title": "Add a seconds-scale window to the live chart", "why": "The request is explicit: x-axis seconds / minutes / hours. The live-sports board starts at 5m; intraday jump analysis needs 15s/60s views.", "area": "dashboard", "status": "proposed"},
+    {"title": "Attach a news-search link to each >= $0.10 jump (labelled as a lead, not a cause)", "why": "The request asks for events and website links that may have caused a sharp move. A search link is honest (it does not assert a cause) and lets a trader check in one click.", "area": "dashboard", "status": "proposed"},
+    {"title": "Drive demo order intents from the real captured sports universe", "why": "docs/data/kalshi_sports.json is data_class LIVE with provenance, so it can satisfy the demo-trade gate's provenance requirement; today demo-trade is fail-closed only because no intent file is committed.", "area": "validation", "status": "proposed"}
   ]
 }

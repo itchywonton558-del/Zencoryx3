@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live sports board · Zencoryx3</title>
+<meta name="description" content="Real Kalshi demo-exchange sports markets for NBA, NFL, NCAA football, NCAA men's and women's basketball: prices over time, book depth, liquidity, $0.10 jumps, and yes/no resolutions with the source URL behind every number.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Market board · public data</p>
+    <h1>Live sports markets: price, depth, and how they resolved</h1>
+    <p class="lede">
+      These are <strong>real quotes from the Kalshi demo exchange</strong> — the same public endpoints
+      any browser can read — captured by the scheduled job in this repository. X axis is time
+      (choose a window), Y axis is the contract price in dollars. The ladder answers “how many
+      contracts rest at this price”. Every resolved market shows the outcome (<strong>yes</strong> or
+      <strong>no</strong>) and links to the exchange record that states it.
+    </p>
+    <p class="small muted">
+      Not a prediction, not an order, not a fill, and not evidence of an edge. No credentials are
+      used anywhere on this page or in the capture that feeds it. Sportsbook prices are still
+      unverified, so no pick is published here — see
+      <a href="picks.html">Picks (gated)</a> and <a href="flagged.html">Flagged for review</a>.
+    </p>
+  </section>
+
+  <div class="pill-row" style="margin-bottom:12px">
+    <span id="capture-badge" class="badge neutral">loading</span>
+    <span class="small muted" id="capture-note">reading the capture document…</span>
+    <button id="reload-btn" type="button" class="badge neutral" style="cursor:pointer">Refresh capture</button>
+  </div>
+
+  <div class="grid cols-4" id="board-stats" style="margin-bottom:16px"></div>
+
+  <h2>Topics</h2>
+  <div class="pill-row" id="league-chips" style="margin-bottom:12px"></div>
+
+  <h2>Game markets</h2>
+  <p class="small muted">
+    Winner markets, sorted by 24-hour volume. “Ask size” is the number of contracts offered at the
+    best YES ask; “OI” is open interest. Click <em>chart</em> to plot it below.
+  </p>
+  <div id="market-table"></div>
+
+  <h2>Player props</h2>
+  <p class="small muted">
+    A prop is a line, so the line is shown verbatim as the exchange states it (<code>floor_strike</code>
+    with <code>strike_type=greater</code>). These are published as their own group because
+    game-winner volume would otherwise push every prop off the board. No prop <em>pick</em> is
+    published — the 9-of-10 gate needs per-player game logs that are not ingested (see K-F6).
+  </p>
+  <div id="prop-table"></div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <div class="chart-toolbar">
+        <div>
+          <div id="chart-title" style="font-weight:600">Select a market</div>
+          <div id="chart-meta" class="small muted"></div>
+        </div>
+        <div class="seg" id="window-buttons" role="group" aria-label="Chart window" style="margin-left:auto"></div>
+      </div>
+      <div class="chart-shell">
+        <canvas id="price-chart" data-height="300" aria-label="Contract price over time"></canvas>
+        <div class="chart-legend">
+          <span><i style="background:#38bdf8"></i>price (trade close, else bid/ask mid)</span>
+          <span><i style="background:#4ade80"></i>latest</span>
+          <span><i style="background:#fbbf24"></i>jump up ≥ $0.10</span>
+          <span><i style="background:#f87171"></i>jump down ≥ $0.10</span>
+        </div>
+      </div>
+      <p class="small muted" id="chart-note" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card">
+      <h3>Order book <span class="badge neutral" id="book-badge">—</span></h3>
+      <p class="card-sub" id="book-meta"></p>
+      <div class="ladder" id="ladder"></div>
+    </div>
+  </div>
+
+  <h2>Jumps ≥ $0.10</h2>
+  <p class="small muted">
+    Detected from consecutive quoted points in the capture, like-for-like (a trade close is only
+    compared with the previous trade close). The cause is <em>not</em> asserted: a price move is
+    recorded, an explanation is not invented. Each row links to the exchange record.
+  </p>
+  <div id="jump-table"></div>
+
+  <h2>Resolved: how each market settled</h2>
+  <p class="small muted">
+    One row per settled market, with the outcome the exchange states and its settlement timestamp.
+    “Settlement source” is the source the exchange itself cites in its series record.
+  </p>
+  <div id="resolution-table"></div>
+
+  <h2>Provenance</h2>
+  <p class="small muted">
+    One row per HTTP request the capture made: the exact URL, its status, when it was retrieved and
+    the SHA-256 of the payload. If a number is on this page, its response is in this table.
+  </p>
+  <div id="provenance-card"></div>
+
+  <h2>Spot checks performed against the exchange</h2>
+  <p class="small muted">
+    A capture is only worth publishing if someone re-reads the source. Each row below was checked
+    by hand against the exchange after the page was built, not assumed from the document.
+  </p>
+  <div id="spotcheck-table"></div>
+
+  <h2>What this page does not tell you</h2>
+  <ul class="prose">
+    <li>It does not tell you the exchange price is wrong. A quote is a quote.</li>
+    <li>It does not tell you a jump had a cause. Jumps are measurements, not explanations.</li>
+    <li>It does not compare against DraftKings. That feed is not reachable and unverified, so the
+      comparison column is absent rather than filled with a guess.</li>
+    <li>Demo-exchange liquidity is thin and not real money. A size on the book is not a fill you
+      would get.</li>
+  </ul>
+
+  <h2 id="flagged">Flagged for review (this board)</h2>
+  <p class="small muted">
+    Each item is a gap in what this page can prove, with the source it would need. None of them
+    blocks publication, because none of them is filled with a guess.
+  </p>
+  <div id="flag-table"></div>
+
+  <h2>Questions that have to be answered before this board drives a decision</h2>
+  <div id="question-table"></div>
+
+  <h2>Suggestions to make this board more live</h2>
+  <p class="small muted">Ordered by what would change a decision soonest. None of them is done yet; each says what would block it.</p>
+  <ol class="prose">
+    <li><strong>Poll the public endpoints from the browser.</strong> The page already reads a static
+      capture. A 30-second poll of <code>/markets?series_ticker=…</code> would move quotes without a
+      redeploy. <em>Blocker:</em> the exchange's cross-origin policy is unverified from here, so the
+      poll would have to fail softly and fall back to the capture.</li>
+    <li><strong>Subscribe to the WebSocket</strong> (<code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code>)
+      for tick-level updates instead of 30-minute captures. <em>Blocker:</em> same origin question,
+      plus the capture would need to keep a rolling window rather than a full rewrite.</li>
+    <li><strong>Keep 24 hours of 1-minute candles and drop the rest.</strong> The document is ~450 KB;
+      most of it is history nobody scrolls. <em>No blocker</em> — it is a pruning rule, and the page
+      already draws only the selected window.</li>
+    <li><strong>Attach a timestamped news feed to jumps.</strong> The jump list is honest but silent:
+      it says a price moved and refuses to say why. A feed with stable URLs, matched by time and then
+      reviewed by a human, is the only version of that feature that stays honest.</li>
+    <li><strong>Join props to the injury and minutes models.</strong> <code>pipeline/core/minutes.py</code>
+      already models top-8 minutes shares and replacement shares. Joining that to a prop's line is the
+      shortest path from "a quote" to "a view", and it still needs verified game logs (K-F6).</li>
+  </ol>
+
+  <h2>How this page is produced</h2>
+  <ul class="prose">
+    <li><code>scripts/kalshi_sports.py</code> captures the data on a GitHub runner (the sandbox
+      cannot reach the exchange), writing <code>docs/data/kalshi_sports.json</code>.</li>
+    <li><code>.github/workflows/kalshi_sports.yml</code> runs it every 30 minutes, commits the
+      document only when it changed, and asks for a Pages deploy so this page is current.</li>
+    <li>The chart is <code>assets/js/chart.js</code>; no chart library, no build step.</li>
+    <li>A field the exchange did not return renders as “—” and appears in that row's
+      <code>missing_fields</code>. Nothing is back-filled.</li>
+  </ul>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/live_sports.js"></script>
+</body>
+</html>

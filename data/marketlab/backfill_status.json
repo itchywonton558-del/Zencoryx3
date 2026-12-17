@@ -1,0 +1,23 @@
+{
+ "base": "https://demo-api.kalshi.co/trade-api/v2",
+ "candle_files": 150,
+ "candle_points": 965,
+ "credentials_used": false,
+ "endpoint_evidence": {
+  "GET /markets/candlesticks": {
+   "http_200": 6
+  },
+  "GET /markets/{ticker}": {
+   "http_200": 150
+  }
+ },
+ "errors": [],
+ "fetched_at": "2026-12-17T05:09:03Z",
+ "read_only": true,
+ "resolutions_recorded": 150,
+ "resolutions_resolved": 35,
+ "spec_evidence": "https://github.com/Foxnet-Lab/kalshi/blob/main/specs/openapi.yaml",
+ "started_at": "2026-12-17T05:07:54Z",
+ "status": "ok",
+ "tickers_selected": 150
+}
