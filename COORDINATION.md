@@ -341,11 +341,31 @@ Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/w
 - 2026-12-17: Sources fetched this session: NBA schedule https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json ; boxscore spot check https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0012600009.json ; Kalshi fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07) ; Kalshi Get Market docs https://docs.kalshi.com/api-reference/market/get-market ; demo status https://demo-api.kalshi.co/trade-api/v2/exchange/status.
 - 2026-12-17: Kalshi key: not written to the repo, not stored as a secret (integration token 403). Still must be rotated (F-11, Q8).
 - 2026-12-17: PR https://github.com/itchywonton558-del/Zencoryx3/pull/15 opened from this branch to `main`. First merge attempt conflicted (main advanced via PRs #12–#14); conflicts resolved as described above and the PR merged afterwards (see the next entry).
-- 2026-12-17 — **PR #15 merged** to `main` (merge commit `ce7e5d5`, merged after three rounds of conflict resolution with main; first two attempts blocked by main advancing). Pages deploy run 49940426741 (push) and pages build 49940609386 → **success**; Pages API status `built`.
-- 2026-12-17 — First `main` data run 49940491794 succeeded. NBA step: HTTP 403 (F-13, expected). Kalshi step: **HTTP 429 on page 2 of the markets listing** → failed closed (no snapshot written). Fix: paced paging (1 s) and backoff on 429/5xx, with a test (`test_kalshi_paging_backoff`). Shipped in a follow-up PR.
+
+### §5 addendum — the fix that came out of the deploy check (PR #20)
+
+- Pull request: **#20** — https://github.com/itchywonton558-del/Zencoryx3/pull/20
+  **merged** 2026-12-17T00:25:06Z, merge commit **`0641ac88b86c90782142933debbd57b476cac294`**
+  (`ci / tests + site checks` pass, `validate` pass). No conflicts this round.
+- Pages build for `0641ac8` → **`built`** (a later scheduled-refresh commit, `865f3b0`, also
+  `built`; Pages API: `{status: built, source: {branch: main, path: /}}`).
+- Re-fetched the live pages **after** that build, which is the only confirmation that counts here
+  because the sandbox cannot `curl` `github.io`:
+  - `/docs/ledger.html` → the 23-row entry table now renders (it did not before the fix), the
+    banner reads *"Chain verifies: 23 entries, no breaks"*, head
+    `d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d`, merkle root
+    `35c7aa0c9341c89f028391e43084fc972479b9d9ae4249a0952e8c7ed92334d7`.
+  - `/docs/picks.html` → the gated surface renders: "No pick is published: 0 rows cleared the
+    gates", with all seven strategies showing `8/9`, `7/9`, `5/9` gate passes and
+    `G0_observed_data` blocking every row.
+  - `/docs/index.html` and `/docs/legacy/index.html` → both render; the root `/` redirect works.
+- Independent browser check of the same chain, executed in CI and by hand:
+  `node tools/verify_ledger_browser.mjs` → **"All 23 entries recomputed in your browser and
+  matched"**.
+- Net effect: the site that is actually served is the gate-driven one, and the one bug the deploy
+  check surfaced is fixed, guarded by CI, and recorded here rather than quietly patched.
 - 2026-12-17 — **PR #19** (paging backoff fix; 3 files) merged to `main` as `b8f06bc`. Checks passed (tests + site checks; validate).
 - 2026-12-17 — Verified on `main` after merge: data run (workflow `data_refresh.yml`, ref main) succeeded; Kalshi snapshot written to `data/site/kalshi/` (2,036 quoted non-combo markets; `snapshot_truncated: true`, 20,000 raw); paper summary: 0 entries / 0 settled (no ≥10¢ recorded move yet). NBA step: HTTP 403 (flag written).
 - 2026-12-17 — Pages: manual deploy via `pages.yml` (run completed, status `built`). Live checks (fetched): `/data/site/paper_summary.json` shows the 2026-12-17T00:25:08Z summary; `/results.html` shows the empty-results notice with the F-13 link.
 - 2026-12-17 — Board hygiene: a `git pull --rebase` on this branch stopped on a conflict mid-command while a push still ran; the push pushed the intended fix commit (`cd51121`, parent `347b599`, diff = 3 files). Rebase aborted; local and remote matched. No work lost. Logged per the handoff rule.
 - Status at close of this session: tasks 20 (needs review: NBA blocked by 403), 21–24 done. Demo orders NOT placed; no credentials in any workflow; no profitability claimed.
-
