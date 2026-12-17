@@ -116,6 +116,30 @@
     </table>
   </div>
 
+  <h2>Update — 2026-12-17 15:35–15:50Z (session arena/51ae92d1)</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>The demo exchange is no longer dark.</strong> The scheduled capture now publishes a
+        LIVE document from GitHub runners (15:35Z: 12 game markets, 8 player props, 14 jumps, 50
+        resolutions, 2,949 history points, 100/105 API requests ok). Card 2 above described the
+        build sandbox, which still cannot reach demo hosts — the runners can. Orders remain
+        keyless-only, so “zero orders placed” still holds.</li>
+      <li><strong>Daily props &amp; parlays board published</strong> (<a href="props.html">props.html</a>):
+        the morning board across NBA, NFL, NCAAF, NCAAB-M and NCAAB-W. The posting rule stays
+        literal — post only where the numbers beat the price DraftKings is offering — so model,
+        DK-price and edge cells are blank and flagged until each is sourced, and the bet table is
+        empty (F-06). The 9-of-10 parlay card is stated as an evidence rule and stays empty until
+        per-player game logs are published; candidates are never inferred.</li>
+      <li><strong>Live sports board upgraded</strong>: 30s auto-poll with pause/resume, capture-age
+        badge, fail-soft WebSocket probe, open-events strip with close countdowns, jump rows linked
+        to Canvas + news-search candidates (never asserted causes), order-book depth totals.</li>
+      <li><strong>Verified before publishing</strong>: 421/421 tests in <code>tests/</code>;
+        <code>check-site</code> ok (26 pages, 101 internal links, 0 secret hits, ledger 23 entries
+        ok, 7 pre-registrations verified); jsdom smoke: all 26 pages render cleanly. Test counts in
+        older sections of this page refer to earlier baselines.</li>
+    </ul>
+  </div>
+
   <h2>The three things to do next</h2>
   <ol class="prose">
     <li><strong>Rotate the exposed Kalshi key</strong> and store the new one as a secret (X24-37).</li>

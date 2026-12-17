@@ -52,6 +52,85 @@ def ticker_for(row: dict) -> str:
     return f"SIG-{row['game_id']}-{row['stat']}-{line}"
 
 
+def attach_intent_tickers(bets: List[dict], intents: list) -> List[dict]:
+    """Re-point fixture rows onto real exchange tickers named in an intent file.
+
+    The fixture rows carry ``SIG-...`` tickers that exist nowhere on the
+    exchange. Each intent row supplies ``ticker`` (a real market) and the prop
+    identity (``player`` / ``stat`` / ``line`` / ``side``) it maps to, so a
+    signal is only placed where the exchange actually lists a contract.
+    """
+    by_key = {}
+    for it in intents:
+        key = (str(it.get("player") or "").lower(),
+               str(it.get("stat") or "").lower(),
+               it.get("side") or it.get("prop_side"),
+               it.get("line"))
+        by_key.setdefault(key, it.get("ticker") or it.get("market_ticker"))
+    out = []
+    for b in bets:
+        row = b["row"]
+        key = (str(row.get("player") or "").lower(),
+               str(row.get("stat") or "").lower(), b["side"],
+               row.get("line"))
+        tk = by_key.get(key)
+        if tk:
+            nb = dict(b)
+            nb["order_ticker"] = tk
+            nb["intent_market"] = tk
+            out.append(nb)
+    return out
+
+
+def intent_signals(intents: list, allowed_strategy_ids: set) -> List[dict]:
+    """Explicit real-market signals carried by an intent row.
+
+    A real capture (``docs/data/kalshi_sports.json``) knows the exchange ticker
+    and the contract terms, but not the fixture player identity, so it cannot be
+    remapped by :func:`attach_intent_tickers`. Such a row may instead carry a
+    ``signal`` object (``strategy_id``, ``side``, ``stat``, ``player``, ``line``,
+    ``model_p``, ``price``, ``edge``) and is turned into a bet directly. The
+    strategy must be one that already passed the gates — an intent file cannot
+    smuggle in an unvalidated strategy.
+    """
+    out: List[dict] = []
+    for it in intents:
+        sig = it.get("signal")
+        if not isinstance(sig, dict):
+            continue
+        sid = sig.get("strategy_id") or it.get("strategy_id")
+        if not sid or sid not in allowed_strategy_ids:
+            continue
+        tk = it.get("ticker") or it.get("market_ticker")
+        if not tk:
+            continue
+        model_p = sig.get("model_p")
+        price = sig.get("price") if sig.get("price") is not None \
+            else it.get("price")
+        if model_p is None or price is None:
+            # an order needs a model probability and a reference price; a row
+            # without them is a data gap, not a signal
+            continue
+        out.append({
+            "strategy_id": sid,
+            "row": {"game_id": it.get("game_id") or sig.get("game_id") or tk,
+                    "league": it.get("league") or sig.get("league"),
+                    "stat": sig.get("stat") or it.get("stat"),
+                    "player": sig.get("player") or it.get("player"),
+                    "line": sig.get("line") if sig.get("line") is not None
+                            else it.get("line")},
+            "side": sig.get("side") or it.get("side") or it.get("prop_side"),
+            "model_p": model_p,
+            "price": price,
+            "edge": sig.get("edge") if sig.get("edge") is not None
+                    else it.get("edge"),
+            "order_ticker": tk,
+            "intent_market": tk,
+            "intent_signal": True,
+        })
+    return out
+
+
 def event_for(row: dict) -> str:
     return f"EV-{row['game_id']}"
 
@@ -161,7 +240,7 @@ def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
 
     for b in bets:
         row = b["row"]
-        tk = ticker_for(row)
+        tk = b.get("order_ticker") or ticker_for(row)
         side_contract = "yes" if b["side"] == "over" else "no"
         sizing = specs.get(b["strategy_id"], {}).get(
             "sizing", {"pct_equity": 0.02, "max_usd": 50.0})
@@ -320,7 +399,8 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
              settle_after: bool = False, fast_forward: bool = False,
              n_past_days: int = 60, universe_limit: int = 400,
              allow_synthetic_signals: bool = False,
-             signal_source: str = "SIMULATED_FIXTURE") -> dict:
+             signal_source: str = "SIMULATED_FIXTURE",
+             intents: Optional[list] = None) -> dict:
     client = KalshiClient(key_id=key_id, private_key_pem=pem, base_url=base_url)
     ledger = Ledger(os.environ.get("LEDGER_PATH", "ledger/picks.jsonl"))
     spec_dir = os.environ.get("STRATEGY_DIR", "strategies")
@@ -345,6 +425,38 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
                 "warning": ("signals are SIMULATED_FIXTURE; no verified pick "
                             "is published" if signal_source == "SIMULATED_FIXTURE"
                             else "")}
+
+    # Market gate: a real exchange only fills a ticker it actually lists.
+    # Synthetic fixtures carry ``SIG-...`` / ``SIM-...`` tickers that exist
+    # nowhere on the demo host, so the real-exchange pass must use an intent
+    # file of real Kalshi tickers (docs/data/kalshi_sports.json is the capture
+    # format). Without it the pass would look like a clean run while placing
+    # nothing, which is the exact failure this pipeline must not hide.
+    intents: list = list(intents or [])
+    if data_mode == "LIVE_DEMO" and not intents:
+        ipath = os.environ.get("INTENTS_PATH", "data/demo_intents.jsonl")
+        if os.path.exists(ipath):
+            with open(ipath, encoding="utf-8") as fh:
+                intents = [json.loads(x) for x in fh if x.strip()]
+        if not intents:
+            return {"error": "LIVE_DEMO refused: no real-market intents at "
+                             f"{ipath}. Synthetic tickers do not exist on the "
+                             "exchange, so a pass without an intent file would "
+                             "place nothing. Publish intents from the real "
+                             "capture (docs/data/kalshi_sports.json) first.",
+                    "blocked": True, "signal_source": signal_source,
+                    "data_mode": data_mode}
+        intent_tickers = {it.get("ticker") or it.get("market_ticker")
+                          for it in intents} - {None}
+        if not intent_tickers:
+            return {"error": "LIVE_DEMO refused: the intent file at "
+                             f"{ipath} has no ticker / market_ticker fields.",
+                    "blocked": True, "signal_source": signal_source,
+                    "data_mode": data_mode}
+        ledger.append("intent_loaded",
+                      {"intent_rows": len(intents),
+                       "intent_tickers": sorted(intent_tickers),
+                       "intents_path": ipath})
     specs: Dict[str, dict] = {}
     allowed = []
     for p in passing:
@@ -378,16 +490,42 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
         except KalshiAPIError:
             pass
 
+    if data_mode == "LIVE_DEMO" and intents:
+        before = len(bets)
+        matched = attach_intent_tickers(bets, intents)
+        explicit = intent_signals(intents, set(allowed))
+        bets = matched + explicit
+        ledger.append("intent_remap", {"signals_in": before,
+                                       "signals_out": len(bets),
+                                       "remapped": len(matched),
+                                       "explicit": len(explicit),
+                                       "intent_file": os.environ.get(
+                                           "INTENTS_PATH", "data/demo_intents.jsonl")})
+        if not bets:
+            return {"error": f"LIVE_DEMO refused: none of the {before} signals "
+                             "match the intent file's player/stat/side/line "
+                             "identity, so no order would be placed. Refusing "
+                             "rather than reporting a clean no-op pass.",
+                    "blocked": True, "signal_source": signal_source,
+                    "data_mode": data_mode, "signals": before}
+
     trades = execute(client, bets, ledger, specs, data_mode, rho=rho,
                      signal_source=signal_source)
 
     if fast_forward:
-        # demo time control: jump precisely to the next market close and settle
-        try:
-            client.request("POST", "/sim/accelerate",
-                           json_body={"to": "next_close"})
-        except KalshiAPIError:
-            pass
+        if data_mode == "LIVE_DEMO":
+            # The real exchange has no time control; settling early would be a
+            # claim about an unsettled market. Record the refusal instead.
+            ledger.append("settle_skipped",
+                          {"reason": "no time control on the real exchange",
+                           "data_mode": data_mode})
+        else:
+            # demo time control: jump precisely to the next close and settle
+            try:
+                client.request("POST", "/sim/accelerate",
+                               json_body={"to": "next_close"})
+            except KalshiAPIError:
+                pass
     settled = settle(client, ledger) if (settle_after or fast_forward) else []
 
     summary = summarize(path=_trades_path())
@@ -416,12 +554,18 @@ def main(argv: Optional[List[str]] = None) -> int:
                          "signals; every row is still stamped with its source")
     ap.add_argument("--signal-source", default="SIMULATED_FIXTURE",
                     help="provenance tag written to every pick and trade row")
+    ap.add_argument("--intents", default="data/demo_intents.jsonl",
+                    help="LIVE_DEMO only: real-market intent file (one JSON "
+                         "object per line) that maps fixture rows to exchange "
+                         "tickers. A real pass cannot use synthetic SIG- tickers.")
     args = ap.parse_args(argv)
 
     key_id = os.environ.get("KALSHI_KEY_ID", "") or open(
         "secrets/kalshi_demo_key_id.txt").read().strip()
     pem = os.environ.get("KALSHI_PRIVATE_KEY", "") or open(
         "secrets/kalshi_demo_key.pem").read()
+    if args.intents:
+        os.environ.setdefault("INTENTS_PATH", args.intents)
     out = run_pass(args.base_url, key_id, pem, data_mode=args.data_mode,
                    settle_after=args.settle, fast_forward=args.fast_forward,
                    universe_limit=args.universe_limit,

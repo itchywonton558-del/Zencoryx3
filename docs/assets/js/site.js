@@ -11,6 +11,7 @@
     { label: "Surfaces", links: [
       ["projections.html", "Projections (safe)"],
       ["picks.html", "Picks (gated)"],
+      ["props.html", "Daily props & parlays"],
       ["flagged.html", "Flagged for review"],
     ]},
     { label: "Data", links: [
