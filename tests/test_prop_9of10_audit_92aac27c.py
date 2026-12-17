@@ -74,6 +74,10 @@ def test_current_repository_snapshot_fails_closed() -> None:
     assert repo["player_logs"]["games"] == 0
     assert repo["draftkings_reference"]["api_configured"] is False
     assert repo["draftkings_reference"]["snapshot_files_found"] == []
+    probe = repo["draftkings_reference"]["latest_recorded_probe"]
+    assert probe["attempts"] == 5
+    assert probe["error_status_counts"] == {"403": 5}
+    assert probe["registry_note_needs_reconciliation"] is True
     assert repo["prospective_9of10_validation_report"]["present"] is False
     assert repo["marketlab_recorded_replay"]["data_class"] == "RECORDED-REPLAY"
     assert repo["marketlab_recorded_replay"]["contains_9of10_strategy_id"] is False

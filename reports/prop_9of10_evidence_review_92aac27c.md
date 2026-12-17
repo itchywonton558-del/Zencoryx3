@@ -15,7 +15,7 @@
 
 The repository's [`data/marketlab/report.json`](../data/marketlab/report.json) is a **Kalshi recorded-market replay with simulated fills**, not a DraftKings player-prop backtest. Its checked-in snapshot (generated `2026-12-17T15:40:27Z`) reports 836 replay trades, 218 graded, 618 open, net −1,422.92¢, ROI −10.0632%, and zero robust strategies. Its four strategy IDs are `jump_fade_v1`, `longshot_fade_v1`, `mean_reversion_v1`, and `momentum_v1`; none is `props_9of10`. Those losses are useful negative evidence about those Kalshi replay rules, **not** a result for the requested player-prop hypothesis and not account P&L.
 
-A prior DraftKings probe artifact at [`data/strategy_lab/dk_probe.json`](../data/strategy_lab/dk_probe.json) records five HTTP 403 responses at `2026-12-17T03:47:45Z`. That is historical, repository-stored evidence of one blocked probe; it does not establish current DraftKings availability or prove that every supported access path fails.
+The latest checked-in DraftKings candidate probe at [`data/strategy_lab/dk_probe.json`](../data/strategy_lab/dk_probe.json) records five HTTP 403 errors at `2026-12-17T15:46:49Z` ([commit `e55f045`](https://github.com/itchywonton558-del/Zencoryx3/commit/e55f0450fc8ecbfcb9a0b0d67d81f235a71608b7), labeled as a runner-egress probe). Treat this as a timestamped record of those five attempted URLs, not proof that every DraftKings access path is unavailable. It also merits a manual reconciliation: `data/sources.json` says “CI fetches,” while this latest probe records 403 errors; that note is not evidence of a working odds feed. No price snapshot or connected player-prop feed appears in the audited files.
 
 ## Why “9 of 10” is not an edge by itself
 

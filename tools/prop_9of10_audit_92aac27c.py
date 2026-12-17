@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 from statistics import NormalDist
 from typing import Any
@@ -165,6 +166,16 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
         if error:
             errors.append(error)
 
+    # The latest probe is only a record of attempted requests; it is not proof
+    # of current endpoint coverage and never counts as a priced market snapshot.
+    dk_probe_path = "data/strategy_lab/dk_probe.json"
+    dk_probe_file = root / dk_probe_path
+    dk_probe: dict[str, Any] = {}
+    if dk_probe_file.exists():
+        dk_probe, error = _load_json(root, dk_probe_path)
+        if error:
+            errors.append(error)
+
     prereg = loaded["preregistration"]
     picks = loaded["picks"]
     player_logs = loaded["player_logs"]
@@ -195,10 +206,19 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
     dk_source = sources.get("draftkings_props")
     if not isinstance(dk_source, dict):
         dk_source = {}
-    published_source_datasets = published_sources.get("datasets")
-    if not isinstance(published_source_datasets, list):
-        published_source_datasets = []
-
+    dk_probe_results = _as_list(dk_probe.get("results"))
+    dk_probe_error_status_counts: dict[str, int] = {}
+    for result in dk_probe_results:
+        if not isinstance(result, dict):
+            continue
+        match = re.search(r"HTTP Error (\d{3})", str(result.get("error", "")))
+        if match:
+            status_code = match.group(1)
+            previous_count = dk_probe_error_status_counts.get(status_code, 0)
+            dk_probe_error_status_counts[status_code] = previous_count + 1
+    dk_source_note = str(dk_source.get("note", ""))
+    registry_note_mentions_ci_fetch = "ci fetch" in dk_source_note.lower()
+    latest_probe_has_403 = dk_probe_error_status_counts.get("403", 0) > 0
     blockers: list[str] = []
     if not prereg:
         blockers.append("PREREGISTRATION_MISSING")
@@ -274,7 +294,18 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
                 "registry_path": "data/sources.json",
                 "url": dk_source.get("url"),
                 "api_configured": bool(dk_source.get("api")),
+                "registry_note_mentions_ci_fetch": registry_note_mentions_ci_fetch,
                 "snapshot_files_found": dk_snapshot_files,
+                "latest_recorded_probe": {
+                    "path": dk_probe_path,
+                    "timestamp": dk_probe.get("ts"),
+                    "attempts": len(dk_probe_results),
+                    "error_status_counts": dict(sorted(dk_probe_error_status_counts.items())),
+                    "evidence_is_historical_only": True,
+                    "registry_note_needs_reconciliation": (
+                        registry_note_mentions_ci_fetch and latest_probe_has_403
+                    ),
+                },
                 "published_source_status_path": "docs/data/sources.json",
                 "published_validated_source_count": published_sources.get("validated"),
             },
