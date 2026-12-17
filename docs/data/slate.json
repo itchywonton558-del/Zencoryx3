@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:17:23Z",
+ "generated_at": "2026-12-17T16:18:34Z",
  "data_class": "GATED",
  "gates": [
   {
@@ -13,12 +13,12 @@
     "passed": true,
     "reasons": [],
     "details": {
-     "age_hours": 0.544,
+     "age_hours": 0.564,
      "window_hours": 12.0,
      "source_id": "nba_schedule",
      "url": "https://www.nba.com/schedule"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -30,7 +30,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -48,12 +48,12 @@
     "passed": true,
     "reasons": [],
     "details": {
-     "age_hours": 0.544,
+     "age_hours": 0.564,
      "window_hours": 24.0,
      "source_id": "nba_standings",
      "url": "https://www.nba.com/standings"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -65,7 +65,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -83,12 +83,12 @@
     "passed": true,
     "reasons": [],
     "details": {
-     "age_hours": 0.544,
+     "age_hours": 0.564,
      "window_hours": 24.0,
      "source_id": "nba_stats_traditional",
      "url": "https://www.nba.com/stats/teams/traditional"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -100,7 +100,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -129,7 +129,7 @@
      "source_id": "nba_stats_opponent",
      "url": "https://www.nba.com/stats/teams/opponent"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -141,7 +141,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -170,7 +170,7 @@
      "source_id": "nba_stats_advanced",
      "url": "https://www.nba.com/stats/teams/advanced"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -182,7 +182,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -211,7 +211,7 @@
      "source_id": "nba_injury_report",
      "url": "https://official.nba.com/"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -223,7 +223,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -252,7 +252,7 @@
      "source_id": "nba_player_gamelogs",
      "url": "https://www.nba.com/stats/players/boxscores"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -264,7 +264,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": false,
    "value": null,
@@ -282,12 +282,12 @@
     "passed": true,
     "reasons": [],
     "details": {
-     "age_hours": 0.544,
+     "age_hours": 0.564,
      "window_hours": 12.0,
      "source_id": "ncaa_mbb_scores",
      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -297,7 +297,7 @@
      "verified": 1,
      "total": 1
     },
-    "checked_at": "2026-12-17T16:17:23Z"
+    "checked_at": "2026-12-17T16:18:34Z"
    },
    "publishable": true,
    "value": 390,
@@ -358,7 +358,7 @@
    }
   ],
   "stamp": "BLOCKED",
-  "hash": "9db82f57c4890d777713460d9fcd66dc459d50b58267b1ac5bcad3fe73132f11"
+  "hash": "b00717ff6fafcd9a43d3f4e68131e94fcee42855905ffda584a1a095b9e480fb"
  },
  "result_feed": {
   "columns": [

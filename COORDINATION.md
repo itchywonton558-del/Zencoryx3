@@ -1777,3 +1777,16 @@ and this section; requests for other scopes are logged below.
 | PR-creation incident | `gh pr create` / REST `POST /pulls` / GraphQL `createPullRequest` returned GitHub-side HTTP 500 ("Something went wrong…", real request-ids, token permissions + quota fine) for ~6 minutes; 4th backoff retry succeeded → PR #96, full body applied via `PATCH /pulls/96`. Logged for review (GitHub-side transient, not repo-side). |
 | Irregularities carried (non-blocking, on Flagged for Review) | (1) `docs/data/verification.json` cites `sportsbook.draftkings.com` — non-allowlist host, F-06 applies, value stays blank/UNVERIFIED. (2) 13 informational UUIDs (order-id evidence / key-id references in F-03 docs) listed in `reports/verification-83f3916d.md`. (3) `docs/data/market_lab.json` is RECORDED-REPLAY (simulated fills on recorded prices). (4) Vercel build quota. (5) Signing/demo order placement blocked on owner-side key rotation (F-03/X24-37 — the pasted key is compromised; never stored here). |
 | Follow-up transport | This record reached `main` via the follow-up PR created from this branch after this commit (see the PR whose title starts "coord: integration record for PR #96"); its number is not embedded here to avoid the chicken-and-egg, per D4 precedent. |
+---
+
+### Session claim — arena/e570aeb1-zencoryx3 (2026-12-17)
+
+| Field | Value |
+|---|---|
+| Session | `arena/e570aeb1-zencoryx3` (branch `arena/e570aeb1-zencoryx3`) |
+| Task | **K-TRACK-1**: rewire the Kalshi tracker page (`docs/kalshi.html` + `docs/assets/js/live.js`) to consume the **real** demo-exchange capture `docs/data/kalshi_sports.json` (markets, per-ticker price history, order-book liquidity, ≥$0.10 jumps with links, resolutions, provenance) as its primary feed, with `docs/data/live/markets.json` (refresh workflow) second and the synthetic `docs/data/markets.json` simulator last; badge must state which feed class is shown (REAL / LIVE / SIMULATED) with capture time. Add page tests (`tests/test_kalshi_tracker_page.py`, `tools/assert_kalshi_tracker.mjs`) wired into CI. |
+| File scope | `docs/assets/js/live.js`, `docs/kalshi.html`, `docs/index.html` (tracker card only), `tests/test_kalshi_tracker_page.py`, `tools/assert_kalshi_tracker.mjs`, `.github/workflows/ci.yml`, `.github/workflows/kalshi_sports.yml`, `COORDINATION.md` |
+| Status | in progress |
+| Notes | No other session's claimed scope touched. Prior claim on `kalshi.html`/`live.js` (K01–K06, PR #64) is done/stale. |
+
+- Rebase note (this session): resolving `COORDINATION.md` during `git rebase origin/main` (claim commit vs. parallel sessions' new records on main, conflict at the file tail) — resolved as a **union**: all upstream session records (arena-c071e6a1, arena-f9fdb0c7, arena-259925ea, L5/PR#90 record) kept verbatim, this claim block appended after them. Nothing discarded.

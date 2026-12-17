@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:17:23Z",
+ "generated_at": "2026-12-17T16:18:34Z",
  "data_class": "MIXED",
  "headline_rule": "confidence headline = disagreement between estimator A and B; the precision-weighted blend is printed underneath",
  "estimators": {

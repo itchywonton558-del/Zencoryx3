@@ -51,11 +51,15 @@ jobs:
           python tools/fixture_kalshi_sports.py
           node tools/smoke_pages.mjs live-sports.html
           node tools/assert_live_sports.mjs
+          node tools/assert_kalshi_tracker.mjs
           python tools/fixture_kalshi_sports.py --restore
 
       - name: Capture sports markets, books, candles and resolutions
         id: capture
         run: python scripts/kalshi_sports.py --check
+
+      - name: Tracker tier must match the capture (REAL when it has markets)
+        run: node tools/assert_kalshi_tracker.mjs
 
       - name: Summarise the capture (job log + step summary)
         if: always()
