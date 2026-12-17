@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-17T04:49:33Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-17T04:52:12Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -29,7 +29,7 @@ Settled: 0 · won: 0 · net PnL: **$0** · fees: $0.03 · open: 2 · rejected: 7
 
 ## Tamper-evident ledger
 
-- entries: 18 · head `break at seq 1 (body)` · recomputed locally: **BREAK**
+- entries: 18 · head `6604de4f247ff0421056995ad9256663b60ab30da70aedab85f169834587940d` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate

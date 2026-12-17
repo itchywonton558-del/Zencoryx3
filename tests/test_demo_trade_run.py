@@ -141,6 +141,27 @@ def test_ledger_chain_verifies_and_detects_tampering():
     assert not ok and "break at seq 1" in head
 
 
+def test_ledger_mixed_v1_v2_formats_verify_and_detect_tampering():
+    """Pre-body (v1) entries coexist with body-bearing (v2) entries, append-only."""
+    import hashlib as _hashlib
+    import json as _json
+    # forge a genuine v1 entry: hash over canonical core, no body field
+    core = {"seq": 1, "ts": "2026-12-17T00:00:00Z", "type": "pick",
+            "payload": {"ticker": "V1"}, "prev": "0" * 64}
+    body = _json.dumps(core, sort_keys=True, separators=(",", ":"))
+    v1 = dict(core, hash=_hashlib.sha256(body.encode()).hexdigest())
+    dtr.write_jsonl(dtr.LEDGER_PATH, [v1])
+    dtr.ledger_append("order", {"ticker": "V1", "order_id": "o-2"})  # v2
+    ok, n, head = dtr.ledger_verify()
+    assert ok and n == 2
+    # tamper the v1 payload -> v1 hash recomputation catches it
+    rows = dtr.load_jsonl(dtr.LEDGER_PATH)
+    rows[0]["payload"]["ticker"] = "FORGED"
+    dtr.write_jsonl(dtr.LEDGER_PATH, rows)
+    ok, _, head = dtr.ledger_verify()
+    assert not ok and "(v1 hash)" in head
+
+
 # ------------------------------------------------------------------ trading
 
 def test_pick_published_before_order_and_body_mapped():

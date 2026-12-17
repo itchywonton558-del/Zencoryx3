@@ -6,18 +6,15 @@
  "filled_or_open": 2,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (0/200)",
- "generated_at": "2026-12-17T04:49:33Z",
+ "generated_at": "2026-12-17T04:52:12Z",
  "ledger": {
   "entries": 18,
-  "head": "break at seq 1 (body)",
-  "verifies": false
+  "head": "6604de4f247ff0421056995ad9256663b60ab30da70aedab85f169834587940d",
+  "verifies": true
  },
  "net_pnl_usd_settled": 0,
  "open_total": 2,
- "portfolio": {
-  "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
-  "ts": "2026-12-17T04:49:33Z"
- },
+ "portfolio": null,
  "probe": {
   "auth_error": null,
   "auth_ok": true,
@@ -31,15 +28,6 @@
   "ts": "2026-12-17T04:35:05Z"
  },
  "rejected": 7,
- "run": {
-  "adopted_from_account": 0,
-  "dry_run": false,
-  "errors": [],
-  "observations": 6,
-  "orders_placed": 2,
-  "settled_this_run": 0,
-  "signals": 3
- },
  "settled_total": 0,
  "sources": {
   "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",

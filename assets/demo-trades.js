@@ -15,17 +15,25 @@ async function getLines(url) {
 }
 
 async function verifyLedger(rows) {
-  if (!rows.length) return { entries: 0, ok: true, head: '0'.repeat(64) };
+  if (!rows.length) return { entries: 0, legacy: 0, ok: true, head: '0'.repeat(64) };
   const enc = new TextEncoder();
   let prev = '0'.repeat(64);
+  let legacy = 0;
   for (const row of rows) {
-    const digest = await crypto.subtle.digest('SHA-256', enc.encode(row.body || ''));
-    const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
-    if (hex !== row.hash) return { entries: rows.length, ok: false, head: `break at seq ${row.seq} (hash)` };
-    if (row.prev !== prev) return { entries: rows.length, ok: false, head: `break at seq ${row.seq} (prev)` };
+    if (row.body) {
+      // v2 entry: re-hash the stored canonical body in your browser
+      const digest = await crypto.subtle.digest('SHA-256', enc.encode(row.body));
+      const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hex !== row.hash) return { entries: rows.length, legacy, ok: false, head: `break at seq ${row.seq} (hash)` };
+    } else {
+      // v1 entry (pre-body format, never rewritten): linkage is checked here;
+      // its hash is recomputed server-side in Python on every pass.
+      legacy += 1;
+    }
+    if (row.prev !== prev) return { entries: rows.length, legacy, ok: false, head: `break at seq ${row.seq} (prev)` };
     prev = row.hash;
   }
-  return { entries: rows.length, ok: true, head: prev };
+  return { entries: rows.length, legacy, ok: true, head: prev };
 }
 
 function statusPill(status) {
@@ -106,10 +114,13 @@ async function main() {
   }
 
   const v = await verifyLedger(ledgerRows);
+  const legacyNote = v.legacy
+    ? `${v.legacy} legacy v1 entries (linkage-checked here, hash re-hashed server-side each pass)`
+    : 'all entries re-hashed in your browser';
   $('#ledger').innerHTML = `<p>${v.ok ? '<span class="ok">✓ Chain verified in your browser</span>' : '<span class="bad">✗ ' + esc(v.head) + '</span>'}
-     — ${v.entries} entries · head <code>${esc(v.ok ? v.head : '')}</code></p>
-     <p class="mut">Each entry stores the exact string that was hashed (<code>body</code>); the head is anchored by the
-     git commit that publishes this file. Pick published before order, settlement stamped after result.</p>`;
+     — ${v.entries} entries · head <code>${esc(v.ok ? v.head : '')}</code><br>
+     <span class="mut">${legacyNote}. Entries are append-only and never rewritten; the head is anchored by the
+     git commit that publishes this file. Pick published before order, settlement stamped after result.</span></p>`;
 
   $('#sources').innerHTML = Object.entries(summary.sources || {}).map(([k, url]) =>
     `<li>${esc(k)}: ${url.startsWith('http') ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>` : `<code>${esc(url)}</code>`}</li>`).join('')

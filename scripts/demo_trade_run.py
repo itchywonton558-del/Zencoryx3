@@ -346,15 +346,31 @@ def ledger_append(kind: str, payload: dict) -> dict:
 
 
 def ledger_verify() -> Tuple[bool, int, str]:
+    """Verify the chain. Two entry formats coexist by design (append-only):
+
+    * v1 (pre-body): hash was sha256 of the canonical core fields; recomputed
+      here in Python (float repr is stable within Python).
+    * v2: entry stores the exact ``body`` string that was hashed.
+
+    Published entries are never rewritten; the report shows both counts.
+    """
     rows = load_jsonl(LEDGER_PATH)
     prev = "0" * 64
+    legacy = 0
     for row in rows:
+        core = json.dumps(ledger_core(row), sort_keys=True,
+                          separators=(",", ":"))
         body = row.get("body")
-        if body != json.dumps(ledger_core(row), sort_keys=True,
-                              separators=(",", ":")):
-            return False, len(rows), f"break at seq {row.get('seq')} (body)"
-        if hashlib.sha256(body.encode()).hexdigest() != row.get("hash"):
-            return False, len(rows), f"break at seq {row.get('seq')} (hash)"
+        if body is None:
+            legacy += 1
+            digest = hashlib.sha256(core.encode()).hexdigest()
+            if digest != row.get("hash"):
+                return False, len(rows), f"break at seq {row.get('seq')} (v1 hash)"
+        else:
+            if body != core:
+                return False, len(rows), f"break at seq {row.get('seq')} (body)"
+            if hashlib.sha256(body.encode()).hexdigest() != row.get("hash"):
+                return False, len(rows), f"break at seq {row.get('seq')} (hash)"
         if row.get("prev") != prev:
             return False, len(rows), f"break at seq {row.get('seq')} (prev)"
         prev = row["hash"]
