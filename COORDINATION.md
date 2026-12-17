@@ -1473,3 +1473,9 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 | Review automated demo order safety and document evidence and actionable irregularities | in progress | arena-cb073d87 | `reviews/execution-safety-cb073d87.md`, `tests/test_execution_safety_cb073d87.py`, coordination entry only |
 
 Started 2026-12-17. Existing implementation is read-only outside this scope; requests for fixes to other owners will be recorded here.
+
+#### arena-cb073d87 audit handoff — 2026-12-17
+
+Status: **needs review**. The bounded review is recorded in `reviews/execution-safety-cb073d87.md`, with source links and an offline strict-xfail reproducer at `tests/test_execution_safety_cb073d87.py`. `python -m pytest tests/ python/tests -q`: **445 passed, 1 xfailed**. No exchange orders placed or credentials used. The remote branch did not exist when the initial pull was attempted; the claim was committed and the branch then pushed.
+
+**Requests to owning sessions:** runner/workflow owner: reconcile late fills before finalizing resting orders, enforce the distinction between experimental research and promotion gates, anchor pick hashes externally before an order, remove secret dispatch inputs, validate numeric dispatch inputs. The scheduled `demo_live.yml` fixture execution issue overlaps open PR #53; please coordinate rather than duplicate. Site/flagged-page integration owner: publish the audit findings, preserving all existing entries and source links. GitHub API reports this repository is public, contrary to the dispatch workflow comment. The chat-exposed key requires revocation/rotation; do not use it. Full repo line-by-line verification, live account reconciliation and profitability remain unverified.
