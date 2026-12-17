@@ -277,6 +277,16 @@ def place_gated_order(client: KalshiClient, intent: OrderIntent,
     reasons = list(gate["reasons"])
     if not reasons:
         reasons.extend(_live_market_checks(client, intent, policy))
+    if not reasons:
+        # Defense in depth with the transport-level demo-mutation guard
+        # (concurrent session arena/79f523d8, PR #38): when the client carries
+        # it, both layers must pass. Absent on older clients -> no-op.
+        guard = getattr(client, "_mutations_enabled", None)
+        if callable(guard) and not guard():
+            reasons.append(
+                "client demo-mutation guard refused: pass "
+                "allow_demo_mutations=True with KALSHI_ENABLE_DEMO_ORDERS=1 "
+                "on a demo host (defense in depth; no request was sent)")
     if reasons:
         record.update(placed=False, outcome="refused", reasons=reasons,
                       notional_usd=gate["notional_usd"])
@@ -296,6 +306,10 @@ def place_gated_order(client: KalshiClient, intent: OrderIntent,
     if resp.ok:
         record.update(placed=True, outcome="acknowledged",
                       exchange=(resp.data or {}))
+    elif resp.error_kind == "safety":
+        # Transport guard refused before any request: definitively not placed.
+        record.update(placed=False, outcome="refused",
+                      reasons=[resp.error[:300]])
     elif resp.error_kind == "http" and resp.status in (400, 401, 403, 404, 410, 422):
         # The exchange answered: the order was NOT placed.
         record.update(placed=False, outcome="rejected",
@@ -378,9 +392,19 @@ def run_paper_sim(*, seed: int = 898286,
                              "data_class": "SIMULATED"},
                             os.path.join(out_dir, "decisions.jsonl"))
     # Settle every event on a seeded fair coin (harness mechanics only).
+    # Newer paper engines require an explicit synthetic-settlement opt-in
+    # (concurrent session arena/79f523d8, PR #38); pass it when supported.
+    import inspect as _inspect
+
+    _settle_kw: dict[str, Any] = {}
+    try:
+        if "allow_simulated" in _inspect.signature(acct.settle_event).parameters:
+            _settle_kw["allow_simulated"] = True
+    except (TypeError, ValueError):
+        pass
     for m in slate["markets"]:
         resolution = "YES" if rng.random() < 0.5 else "NO"
-        acct.settle_event(m["event_ticker"], resolution)
+        acct.settle_event(m["event_ticker"], resolution, **_settle_kw)
     report = acct.report()
     report["data_class"] = "SIMULATED"
     report["seed"] = seed
@@ -402,7 +426,9 @@ def run_paper_sim(*, seed: int = 898286,
 # CLI
 # ---------------------------------------------------------------------------
 
-def _client_from_env(env: str) -> KalshiClient:
+def _client_from_env(env: str, *, allow_mutations: bool = False) -> KalshiClient:
+    import inspect as _inspect
+
     from .signing import Signer, key_id
 
     kid = os.environ.get("KALSHI_KEY_ID")
@@ -414,7 +440,13 @@ def _client_from_env(env: str) -> KalshiClient:
     except Exception as exc:
         print(f"signer unavailable: {exc}", file=sys.stderr)
         raise SystemExit(2)
-    return KalshiClient(env=env, signer=signer, key_id_value=kid)
+    kwargs: dict[str, Any] = {}
+    # Transport-level demo-mutation guard (PR #38, when merged): opt in only
+    # when the operator explicitly passed --allow-demo-orders for this run.
+    if allow_mutations and "allow_demo_mutations" in _inspect.signature(
+            KalshiClient).parameters:
+        kwargs["allow_demo_mutations"] = True
+    return KalshiClient(env=env, signer=signer, key_id_value=kid, **kwargs)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -442,7 +474,8 @@ def main(argv: list[str] | None = None) -> int:
                            "roi", "markets", "decisions", "data_class")},
                          indent=2, sort_keys=True))
         return 0
-    client = _client_from_env(args.env)
+    client = _client_from_env(args.env,
+                              allow_mutations=args.allow_demo_orders)
 
     if args.mode == "preflight":
         result = preflight(client)

@@ -85,6 +85,9 @@ jobs:
             echo "::warning::no verified intent file (artifacts/demo_898286d3/intent.json) — placing nothing"
             exit 0
           fi
+          # The transport-level demo-mutation guard (PR #38, when merged) uses
+          # its own spelling; drive both from the same operator switch.
+          export KALSHI_ENABLE_DEMO_ORDERS="$ALLOW_DEMO_ORDERS"
           python -m pipeline.kalshi.demo_live place \
             --intent artifacts/demo_898286d3/intent.json --allow-demo-orders
 

@@ -183,6 +183,7 @@ def test_place_refused_for_simulated_input(recorder, client, tmp_path, monkeypat
 
 def test_place_posts_v2_schema_when_allowed(recorder, client, tmp_path, monkeypatch):
     monkeypatch.setenv("ALLOW_DEMO_ORDERS", "1")
+    _enable_transport_guard(client, monkeypatch)
     recorder.default = (201, {"order_id": "o-1"})
     out = place_gated_order(client, good_intent(), allow_demo_orders=True,
                             ledger_path=str(tmp_path / "d.jsonl"))
@@ -218,6 +219,7 @@ def test_place_live_market_check_blocks_closed_market(recorder, client, tmp_path
 def test_place_http_400_is_rejected_not_unknown(recorder, client, tmp_path,
                                                 monkeypatch):
     monkeypatch.setenv("ALLOW_DEMO_ORDERS", "1")
+    _enable_transport_guard(client, monkeypatch)
 
     def _raise(req, timeout=None):
         recorder.calls.append({"method": req.get_method(), "url": req.full_url,
@@ -233,6 +235,7 @@ def test_place_http_400_is_rejected_not_unknown(recorder, client, tmp_path,
 def test_place_network_error_is_unknown_with_reconcile_id(recorder, client, tmp_path,
                                                           monkeypatch):
     monkeypatch.setenv("ALLOW_DEMO_ORDERS", "1")
+    _enable_transport_guard(client, monkeypatch)
 
     def _raise(req, timeout=None):
         recorder.calls.append({"method": req.get_method(), "url": req.full_url,
@@ -418,3 +421,50 @@ def test_paper_sim_runs_offline_and_gates_edges(tmp_path):
     sids = {t["strategy_id"] for t in
             (json.loads(line) for line in open(tmp_path / "trades.jsonl"))}
     assert sids == {"edge-sim-edge-plus7"}
+
+
+# --------------------------------------------------------------------------
+# cross-session compatibility (PR #38 transport guard, when merged)
+# --------------------------------------------------------------------------
+
+def _enable_transport_guard(client, monkeypatch):
+    """Opt into the demo-mutation transport guard if this client has it."""
+    if hasattr(client, "allow_demo_mutations"):
+        client.allow_demo_mutations = True
+        monkeypatch.setenv("KALSHI_ENABLE_DEMO_ORDERS", "1")
+
+
+def test_place_composes_with_transport_guard_when_present(recorder, client,
+                                                           tmp_path, monkeypatch):
+    guard = getattr(client, "_mutations_enabled", None)
+    if not callable(guard):  # guard not merged yet: nothing to compose with
+        pytest.skip("transport guard absent on this client version")
+    monkeypatch.setenv("ALLOW_DEMO_ORDERS", "1")
+    # Guard on but its env var missing -> refused before any request.
+    client.allow_demo_mutations = True
+    monkeypatch.delenv("KALSHI_ENABLE_DEMO_ORDERS", raising=False)
+    out = place_gated_order(client, good_intent(), allow_demo_orders=True,
+                            ledger_path=str(tmp_path / "d.jsonl"))
+    assert out["outcome"] == "refused"
+    assert recorder.calls == []
+    # Both layers enabled -> POST goes through.
+    _enable_transport_guard(client, monkeypatch)
+    recorder.default = (201, {"order_id": "o-1"})
+    out = place_gated_order(client, good_intent(), allow_demo_orders=True,
+                            ledger_path=str(tmp_path / "d.jsonl"))
+    assert out["placed"] is True
+
+
+def test_safety_refusal_maps_to_refused_not_unknown(recorder, client, tmp_path,
+                                                    monkeypatch):
+    from pipeline.kalshi.client import Response
+    monkeypatch.setenv("ALLOW_DEMO_ORDERS", "1")
+
+    def _safety(*a, **k):
+        return Response(False, None, "u", "POST", error="mutations disabled",
+                        error_kind="safety")
+
+    monkeypatch.setattr(client, "create_order", _safety)
+    out = place_gated_order(client, good_intent(), allow_demo_orders=True,
+                            ledger_path=str(tmp_path / "d.jsonl"))
+    assert out["placed"] is False and out["outcome"] == "refused"
