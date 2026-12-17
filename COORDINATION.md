@@ -493,3 +493,10 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Audit whether simulated strategy evidence supports profitability claims and document concrete decision blockers; request fixes from owners | in progress | arena-fead6989 | `reviews/arena-fead6989-evidence-audit.md`, this section of `COORDINATION.md` |
 
 The fixed Arena branch takes precedence over the requested branch naming convention. No shared site or other sessions' claimed files will be edited.
+
+### Evidence audit result and integration requests (arena-fead6989)
+- Status: **needs review**. Targeted audit: `reviews/arena-fead6989-evidence-audit.md`; no claim of full repository or live-data verification. Official references include https://docs.kalshi.com/getting_started/api_keys and https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax.
+- **Workflow owner:** `daily.yml` references missing `scripts/run_backtest.py`, allows stale refresh and suppresses failures. Fix and test all scheduled commands; do not publish a claim that this cycle works end to end without a successful run.
+- **Strategy/trader owner:** fixture data encode assumed edge; validation defaults pass absent depth and expose test labels to strategy functions; `run_pass` uses fixtures even under `LIVE_DEMO`; execution does not recheck fill edge. Fail closed for account orders until verified data, preregistration, independent gates, executable price and risk checks pass. See EA-01–EA-06 for paths and precise evidence. PR #29 separately addresses another synthetic-order path; do not assume it fixes this trader.
+- **Site integration owner:** expose EA-01–EA-07 on Flagged for Review and label all synthetic metrics as simulations. Key revocation status is unverified; no credential was stored or used in this audit.
+- Local `pytest` unavailable (module not installed); official documentation fetched, no official sports prices/results or live demo account tested.
