@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-17T04:40:11Z",
+ "generated_at": "2026-12-17T05:01:22Z",
  "strategy_id": "kalshi_jump_reversion_v2",
- "markets_seen": 1314,
- "entries_total": 4,
- "settled_total": 0,
- "open_total": 4,
- "net_pnl_cents_settled": 0,
- "open_mtm_cents_vs_bid": -91.0,
+ "markets_seen": 1157,
+ "entries_total": 10,
+ "settled_total": 1,
+ "open_total": 9,
+ "net_pnl_cents_settled": -99.07,
+ "open_mtm_cents_vs_bid": -6.0,
  "by_topic": {
   "KXNHLSPREAD": {
    "entries": 1,
@@ -16,13 +16,20 @@
    "open": 1
   },
   "KXNBAPTS": {
-   "entries": 2,
+   "entries": 7,
    "settled": 0,
    "wins": 0,
    "net_pnl_cents": 0.0,
-   "open": 2
+   "open": 7
   },
   "KXDEMOFUTHOURLY": {
+   "entries": 1,
+   "settled": 1,
+   "wins": 0,
+   "net_pnl_cents": -99.07,
+   "open": 0
+  },
+  "KXATPCHALLENGERMATCH": {
    "entries": 1,
    "settled": 0,
    "wins": 0,
@@ -38,6 +45,6 @@
  "disclaimer": "Demo/paper results. Simulated fills at displayed ask; no market impact modeled. Not evidence of profitability.",
  "snapshot_truncated": true,
  "universe_raw_markets": 20000,
- "new_entries": 1,
- "settled_this_run": 0
+ "new_entries": 6,
+ "settled_this_run": 1
 }
