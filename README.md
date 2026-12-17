@@ -20,6 +20,15 @@ python3 -m http.server 8000 --bind 0.0.0.0
 
 Open `http://localhost:8000`. Navigation and chart-range controls work; refresh and topic selectors truthfully report that feeds are disconnected. No synthetic market data is displayed.
 
+## Check locally
+
+Run the dependency-free structural audit and JavaScript syntax check:
+
+```sh
+node --check assets/app.js
+python3 scripts/check_site.py
+```
+
 ## Publish
 
 A GitHub Actions workflow in `.github/workflows/pages.yml` deploys the static site to GitHub Pages when changes land on `main` and when run manually. In repository settings, configure Pages to use **GitHub Actions** as its source. Deployment has not been confirmed from this branch.

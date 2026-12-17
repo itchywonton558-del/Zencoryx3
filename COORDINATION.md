@@ -23,11 +23,11 @@ The links above are intended as official-source starting points. Per the instruc
 
 **Local verification performed:**
 
-- `node --check assets/app.js` passed.
+- `node --check assets/app.js` and `python3 scripts/check_site.py` passed (12 IDs, 48 references, 35 table rows).
 - A Python HTML audit found no broken in-page navigation targets and no data table rows without an inline source link.
 - Confirmed static assets and Pages workflow exist.
 - Served with Python's static HTTP server on `0.0.0.0:8000`; root page returned successfully with the expected title.
-- GitHub Actions workflow, Pages settings, deployment, and external source links have not yet been verified in GitHub's deployment environment.
+- GitHub Actions workflow run, deployment, and external source links have not yet been verified in GitHub's deployment environment. GitHub API reports Pages currently configured as a legacy `main`-branch build at <https://itchywonton558-del.github.io/Zencoryx3/>; switching/validating Actions-based deployment remains pending.
 
 ## Irregularities / review items
 
@@ -37,7 +37,7 @@ The links above are intended as official-source starting points. Per the instruc
 - Sportsbook player props and Kalshi event contracts are different instruments and need separate schemas, prices, execution and settlement.
 - The task explicitly limited this session to GitHub, so Google Drive/Docs/Sheets/Slides, Linear, Notion, Supabase, and Vercel were not accessed or integrated. This is recorded on the site's Flagged for Review page.
 - No current official values were verified or published. External primary-source link content and current API schema require manual/future verification.
-- GitHub Pages settings and successful deployment remain unconfirmed.
+- GitHub Pages is publicly configured to legacy `main` branch (`https://itchywonton558-del.github.io/Zencoryx3/`); successful site content and Actions-based deployment remain unconfirmed.
 
 ## Handoff / completion
 
