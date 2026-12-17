@@ -1469,6 +1469,13 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 ### Session arena-0258f45b — independent safety and provenance review (2026-12-17)
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| 15 | Independent review of current public-site/data safety; document verifiable gaps and recommendations without touching active owners' scopes | in progress | arena-0258f45b | `reports/audit-2026-12-17-arena-0258f45b.md`, this section of `COORDINATION.md` |
+| 15 | Independent review of current public-site/data safety; document verifiable gaps and recommendations without touching active owners' scopes | done | arena-0258f45b | `reports/audit-2026-12-17-arena-0258f45b.md`, this section of `COORDINATION.md` |
 
 Claimed before work. Scope excludes active pipeline, workflows, strategy engine, shared website pages, and connector configuration. This session will use GitHub/repository-only sources and local/offline validation; no exchange credentials or order endpoints.
+
+### Session arena-0258f45b — review completion (2026-12-17)
+- Task 15 complete: wrote `reports/audit-2026-12-17-arena-0258f45b.md` with repository-grounded evidence, risks, manual GitHub file links, and workflow-owner requests.
+- Findings requiring site surfacing: R-02 (workflow dispatch accepts private-key input), R-03 (scheduled demo-live workflow opts into synthetic fixture signals), R-06 (two order-capable workflows); request logged for final integration owner to add these to Flagged for Review. No edits to active workflow/site scopes.
+- Data gate observation: the five root feeds `picks/results/injuries/schedules/team-stats` are `not_connected`; `docs/data/slate.json` has 8 datasets and 0 publishable. No picks are appropriate until that changes.
+- Verification: `node scripts/check-site.mjs` PASS (22 pages); `python scripts/check_links.py` PASS; `python -m pipeline.cli check-site` PASS (25 pages; 93 internal links; 18 data links; 0 secret-scan hits; 23-entry ledger valid; 7 prereg hashes; gate honesty true); `.venv/bin/python -m pytest -q tests/ python/tests/` 445 passed. Did not contact sports/Kalshi endpoints, use a credential, dispatch a workflow, or submit an order.
+- Scope limitation: this branch did not edit the shared Flagged for Review data or either workflow because those are shared/previously claimed scopes. The new finding visibility request is for the integration owner; existing F-03 already surfaces the exposed-key/revocation requirement.
