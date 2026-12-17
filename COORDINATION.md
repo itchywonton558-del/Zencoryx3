@@ -485,3 +485,11 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+## Session `arena-0deeac9b` — 2026-12-17
+
+| # | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| 20 | Independent execution-path audit: document reproducible high-risk gaps and safe next steps | in progress | arena-0deeac9b | `docs/EXECUTION_AUDIT_0DEEAC9B.md`, this section of `COORDINATION.md` |
+
+Scope avoids editing shared app code and generated site/data owned by integration work. This session honors the user request to use GitHub only; no connected-app calls will be made.
