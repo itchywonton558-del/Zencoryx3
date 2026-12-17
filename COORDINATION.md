@@ -821,3 +821,19 @@ ALL PASSED, check-site ok (21 pages), smoke 21/21 clean, `paper-sim` re-run clea
 (12 SIM trades, all `settlement_data_class: SIMULATED` via the new explicit opt-in).
 Remote updated with `push --force-with-lease` (branch owned solely by this session;
 no other session pushes here). REQ-898-03 remains open as a naming-alignment request.
+
+### Merge record — arena-898286d3 (2026-12-17)
+
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/47
+  (`arena/898286d3-zencoryx3` → `main`) — **MERGED** 2026-12-17T03:39:01Z,
+  merge commit `5ac2506a5a2f36fd090dc3ea0b7f998da2b512dd` (`--merge`).
+- Pre-merge CI on the PR: `tests + site checks` pass (runs 49968714160,
+  49969072990 after merging main PRs #46/#49; COORDINATION-only union).
+- Post-merge on `main` @ `5ac2506`: `tests + site checks` completed/success,
+  Pages `build` + `deploy` completed/success.
+- Pages: `built` for commit `5ac2506a` at 2026-12-17T03:39:02Z, no error;
+  site status `built`, URL https://itchywonton558-del.github.io/Zencoryx3/.
+  (Sandbox cannot curl github.io — status confirmed via GitHub API, as before.)
+- Task board 898286d3-T1…T7: **done**. Open items handed to owners/integration:
+  REQ-898-01 (live-feed producer), REQ-898-02 (empty-book check), REQ-898-03
+  (env naming alignment), F-898-04/05 (runner proof), F-898-08 (key rotation).
