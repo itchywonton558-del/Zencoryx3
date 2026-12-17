@@ -1699,3 +1699,16 @@ and this section; requests for other scopes are logged below.
   file, which still accepts operator key inputs; no key material is committed.
 
 - **16:00Z PR/merge record (L5 final):** PR https://github.com/itchywonton558-del/Zencoryx3/pull/90 — **MERGED** to `main` 2026-12-17T15:59Z, merge commit `1de71178a42ff617087e5ee67c9aeced5286c927`. Pre-merge verification on the merged tree: `pytest tests/ python/tests` **453 passed**; `pipeline.cli check-site` ok (26 pages, 104 links, 0 secret hits, ledger 23 ok, 7 prereg); jsdom smoke all 26 pages clean. This session's `Deploy GitHub Pages` run 50093675057 was superseded (cancelled by concurrency) by the newer deploy for PR #87's merge, whose tree includes PR #90; run 50093809239 **success**, Pages API `built` at https://itchywonton558-del.github.io/Zencoryx3/ (checked 15:59–16:00Z). Keyless demo settle run 50092921214 **success** (public API only, no credentials). Flagged non-blocking: F-06 (no DK feed → bet table intentionally empty), M17 (game logs empty → 9-of-10 club not computable), F-03 (key rotation remains an owner action).
+
+### Session `arena/9379eb3a-zencoryx3` — evidence-gated Signal Desk
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| Add a separately namespaced evidence-gated sports/Kalshi research dashboard, immutable preregistration examples, source/data contracts, and fail-closed paper/ledger utilities | PR #23 open; latest-main rebase and check rerun pending | `arena/9379eb3a-zencoryx3` | `signal-*.html`, `assets/site.css`, `assets/site.js`, `data/site/signal-desk/`, `data/*.csv`, `docs/`, `src/evidence_engine.py`, `src/paper_simulator.py`, `tests/`, `tools/`, `.github/workflows/ci.yml`, `.github/workflows/daily-preflight.yml`, `.gitignore`, this entry |
+
+- Claim: a claim-only commit was pushed on the Arena-assigned branch before implementation. Platform branch restrictions take precedence over the requested per-task branch pattern; all work stays on `arena/9379eb3a-zencoryx3`.
+- Scope decision: preserve upstream root pages, the production Pages workflow, and existing `src/strategy_engine.py`; isolate this contribution under `signal-*.html`, `data/site/signal-desk/`, and `src/evidence_engine.py`. The local builder is not the production deploy path.
+- Starting source register includes candidate official entry points and user-provided Kalshi demo URLs. No external sports, sportsbook, NCAA, NBA, NFL, or Kalshi sources were fetched in this session. Coverage, current values, schemas, access rights, and endpoint/CORS behavior remain unverified; no picks or data rows are represented as verified.
+- The pasted private key was not copied, tested, sent, or committed; it must be treated as compromised and revoked/rotated. No app connectors were used; the user's GitHub-only constraint was followed.
+- Initial fail-closed result: no source adapters or current verified snapshots, no picks/settlements, and no real-data performance claims. The first preregistration cohort is intentionally limited to NCAA Division I basketball game lines, player props, and correlated parlays; it is not completion of NBA/NFL/other NCAA coverage.
+- Integration is not complete until latest-main reconciliation, configured CI checks, production artifact inspection, PR, merge, and GitHub Actions/Pages status are individually verified and recorded below.
