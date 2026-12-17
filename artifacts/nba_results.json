@@ -1,0 +1,10 @@
+{
+  "error": "schedule fetch failed: HTTP 403 (http)",
+  "generated_at": "2026-12-17T17:00:01Z",
+  "league": "NBA",
+  "rows": [],
+  "schedule_http_status": 403,
+  "schedule_retrieved_at": null,
+  "schedule_sha256": null,
+  "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+}

@@ -1,7 +1,8 @@
 {
-  "built_at": "2026-12-17T16:18:34Z",
-  "duration_ms": 150,
+  "built_at": "2026-12-17T17:00:28Z",
+  "duration_ms": 211,
   "files": [
+    "edge_board.json",
     "events.json",
     "falsification.json",
     "flagged.json",
@@ -24,12 +25,12 @@
     "verified_slate.json"
   ],
   "gate_summary": {
-    "sources_validated": 8,
+    "sources_validated": 12,
     "datasets_publishable": 1,
     "picks_published": 0,
     "projections_published": 0,
     "ledger_ok": true,
-    "flagged_items": 34,
+    "flagged_items": 33,
     "lab_rows": 7,
     "rotations_rows": 11,
     "validation_sections": 11,

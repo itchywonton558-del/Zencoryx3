@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:18:34Z",
+ "generated_at": "2026-12-17T17:00:28Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -8,7 +8,7 @@
  ],
  "counts": {
   "sources_registered": 23,
-  "sources_validated": 8,
+  "sources_validated": 12,
   "datasets_gated": 8,
   "datasets_publishable": 1,
   "injury_reports_stored": 12,
@@ -16,7 +16,7 @@
   "projections_published": 0,
   "strategies_preregistered": 7,
   "lab_rows_simulated": 7,
-  "ledger_entries": 23,
+  "ledger_entries": 24,
   "paper_trades": 17
  },
  "surfaces": {
@@ -30,9 +30,9 @@
   }
  },
  "kalshi": {
-  "reachable": false,
-  "markets_quoted": null,
-  "jumps_detected": null,
+  "reachable": true,
+  "markets_quoted": 682,
+  "jumps_detected": 0,
   "note": "see sources.json probe block + artifacts/kalshi_live.json"
  },
  "paper_headline": {
@@ -43,23 +43,24 @@
  },
  "integrity": {
   "ledger_ok": true,
-  "ledger_head": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d"
+  "ledger_head": "19f2fe490ec6fed88d9173144775df4f2a07049401088259385943c28c273d5e"
  },
  "data_files": {
+  "edge_board.json": 54426,
   "events.json": 443008,
   "falsification.json": 15427,
-  "flagged.json": 17786,
+  "flagged.json": 18097,
   "injuries.json": 16349,
   "kalshi_sports.json": 1081102,
-  "ledger.json": 14178,
-  "market_lab.json": 383394,
+  "ledger.json": 14767,
+  "market_lab.json": 385625,
   "markets.json": 236873,
-  "paper.json": 16607,
+  "paper.json": 17379,
   "picks.json": 3435,
   "projections.json": 635,
   "rotations.json": 7223,
   "slate.json": 297727,
-  "sources.json": 46890,
+  "sources.json": 47033,
   "status.json": 1730,
   "strategies.json": 37959,
   "validation.json": 10822,
@@ -67,5 +68,5 @@
   "verified_addendum_2026_12_17.json": 32142,
   "verified_slate.json": 69076
  },
- "build_hash": "7de679657ae0f9ada5ce4e00f12b0a88b1b33fbd728f104d41f490da8ad276ae"
+ "build_hash": "3042009e1b95bdcdc3d6b11dbeb298300355a1a39f3840066f597c12933b04c8"
 }

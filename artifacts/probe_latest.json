@@ -1,74 +1,74 @@
 {
-  "checked_at": "2026-12-17T15:36:59Z",
+  "checked_at": "2026-12-17T17:00:01Z",
   "env": {
     "note": "sandbox egress allowlist: github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org",
-    "python": "3.11.2"
+    "python": "3.11.18"
   },
   "note": "A 'reachable: false' row with error_kind 'network' means the sandbox could not open a connection. That is a limitation of the environment, not proof the publisher is down.",
   "probed": 7,
-  "reachable": 1,
+  "reachable": 7,
   "results": [
     {
-      "elapsed_ms": 63,
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
-      "error_kind": "network",
-      "http_status": null,
-      "reachable": false,
-      "sha256": null,
-      "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
-    },
-    {
-      "elapsed_ms": 39,
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
-      "error_kind": "network",
-      "http_status": null,
-      "reachable": false,
-      "sha256": null,
-      "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
-    },
-    {
-      "elapsed_ms": 84,
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
-      "error_kind": "network",
-      "http_status": null,
-      "reachable": false,
-      "sha256": null,
-      "url": "https://docs.kalshi.com/"
-    },
-    {
-      "elapsed_ms": 38,
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
-      "error_kind": "network",
-      "http_status": null,
-      "reachable": false,
-      "sha256": null,
-      "url": "https://www.nba.com/schedule"
-    },
-    {
-      "elapsed_ms": 39,
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
-      "error_kind": "network",
-      "http_status": null,
-      "reachable": false,
-      "sha256": null,
-      "url": "https://www.nfl.com/schedules/"
-    },
-    {
-      "elapsed_ms": 169,
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
-      "error_kind": "network",
-      "http_status": null,
-      "reachable": false,
-      "sha256": null,
-      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
-    },
-    {
-      "elapsed_ms": 729,
+      "elapsed_ms": 218,
       "error": "",
       "error_kind": "",
       "http_status": 200,
       "reachable": true,
-      "sha256": "a1c0a337d6796dfa93ec8d0bf9992607dee8a8626b455a8247c4367b16042d86",
+      "sha256": "affb7c3a2053e75691a660010afdc6809904820508d7a716e8e7db0afe23a5e1",
+      "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
+    },
+    {
+      "elapsed_ms": 271,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "affb7c3a2053e75691a660010afdc6809904820508d7a716e8e7db0afe23a5e1",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
+    },
+    {
+      "elapsed_ms": 386,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "aab5e795d79a20a19dd5d85597c4e6d0be4efcaf3131b0838d431211dbb0d92e",
+      "url": "https://docs.kalshi.com/"
+    },
+    {
+      "elapsed_ms": 92,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "a5c4eaacdafaeae91e6ef8bb213277a7db36d690784dfceee088c96e5c07daa4",
+      "url": "https://www.nba.com/schedule"
+    },
+    {
+      "elapsed_ms": 141,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "23ad8cce16408641da1f3b89397ce1234f2b305623d3d8bce4554d1fea253060",
+      "url": "https://www.nfl.com/schedules/"
+    },
+    {
+      "elapsed_ms": 321,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "463b70da0faf358adb667cf122566cd915c65a68df91e6f6d868cd2f8d5f2303",
+      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+    },
+    {
+      "elapsed_ms": 825,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "e946ffabd6afbeaeeb685a116019d73a6f28d29506d68fea5f4ae72f5fc23017",
       "url": "https://github.com/itchywonton558-del/Zencoryx3"
     }
   ]

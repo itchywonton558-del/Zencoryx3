@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:18:34Z",
+ "generated_at": "2026-12-17T17:00:28Z",
  "data_class": "FLAGGED",
  "items": [
   {
@@ -263,16 +263,6 @@
    "blocks_merge": false
   },
   {
-   "id": "F-URL-nfl_schedule",
-   "severity": "medium",
-   "area": "source-url",
-   "item": "Unvalidated source URL: NFL official schedules",
-   "detail": "https://www.nfl.com/schedules/",
-   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.nfl.com/schedules/",
-   "blocks_merge": false
-  },
-  {
    "id": "F-URL-nfl_player_stats",
    "severity": "medium",
    "area": "source-url",
@@ -333,20 +323,20 @@
    "blocks_merge": false
   },
   {
-   "id": "F-URL-kalshi_demo_status",
+   "id": "F-URL-kalshi_canvas",
    "severity": "medium",
    "area": "source-url",
-   "item": "Unvalidated source URL: Kalshi demo API \u2014 exchange status",
-   "detail": "https://demo-api.kalshi.co/trade-api/v2/exchange/status",
+   "item": "Unvalidated source URL: Kalshi Pro Canvas (trending events)",
+   "detail": "https://pro.kalshi.com/canvas",
    "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://demo-api.kalshi.co/trade-api/v2/exchange/status",
+   "link": "https://pro.kalshi.com/canvas",
    "blocks_merge": false
   }
  ],
- "count": 34,
+ "count": 33,
  "by_severity": {
   "high": 4,
-  "medium": 24,
+  "medium": 23,
   "low": 6
  },
  "policy": "nothing on this page blocks publication of the site. It blocks only the claim that a number is real."
