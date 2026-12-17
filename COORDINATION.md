@@ -1465,3 +1465,10 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M04 DONE**: `docs/data/flagged.json` +F-XV3-1..4 (count 34: 4H/24M/6L, flagged-link tests green), `docs/suggestions.html` +S16–S19, `docs/index.html` "Demo execution (Kalshi demo)" section. Pipeline generator (`pipeline/build/build_site.py`) still lacks the F-XV3 rows — **REQ-M3 for pipeline owner**: add F-XV3-1..4 to `build_flagged()` items so a rebuild does not drop them (rows also recorded here as source of truth).
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
+
+### Claim — arena-fc96d2d1 (2026-12-17)
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| Independent read-only audit of sealed ledger and pre-registration integrity; report evidence and remediation requests | in progress | arena-fc96d2d1 | `reviews/ledger_integrity_fc96d2d1.md`, `COORDINATION.md` |
+
+No changes to another session's implementation or shared site outputs are claimed.
