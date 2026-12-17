@@ -928,14 +928,30 @@ no other session pushes here). REQ-898-03 remains open as a naming-alignment req
 
 | Task | Status | Owner | Files touched |
 |---|---|---|---|
-| T18 | in progress — inspect published GitHub Pages build/output and row-level source-link coverage; write a reproducible report only | arena-85d858bc | `reviews/REVIEW_arena-85d858bc.md`, this session's section in `COORDINATION.md` |
+| T18 | audit complete — reproducible report written; shared-file fixes handed to owners | arena-85d858bc | `reviews/REVIEW_arena-85d858bc.md`, this session's section in `COORDINATION.md` |
 
 ### Scope and coordination
-- Read the existing task board before claiming. Work stays on the Arena-assigned branch; no branch is created or switched.
-- Narrowed after discovering parallel PRs #34 (source validation / daily refresh), #35 (workflow and provenance audit), and #39 (live collectors). This task does not edit their files or repeat their execution-path work; it checks the published-site surface and visible-row source-link contract only.
-- This is a read-only audit plus a new review report. Do not edit shared site, workflow, or data files. If a published-page source-contract gap is found, record a precise request for the owning integration task instead of changing it here.
-- No external connectors are used (user requested GitHub-only work). No Kalshi key or authenticated service is used. No trades will be placed.
-- Claim commit was published before audit work began; later main rebase preserved the parallel-session records.
+- Read the existing task board and claimed T18 before audit edits. Work remains on the Arena-assigned branch.
+- Narrowed after identifying parallel PRs #34 (source validation / daily refresh), #35 (workflow/provenance audit), #39 (live collectors), #57 (V01 inputs), and #61 (Kalshi market filter). This task audits the built Pages surface and row-level source-link contract only; it does not change site, workflow, or data files owned by those sessions.
+- Audit is GitHub-only. No external connectors, credentials, Kalshi key, authenticated service, or trades were used. External source URLs and response bodies were not fetched.
+- Only the requested review report and this coordination section are changed. Findings that need implementation are assigned below rather than fixed here.
+
+### Audited deployment and reproducible results
+- Audited `origin/main` commit `13651e2deca976184b5ed2ec59732db96091df61`. Pages workflow run [49971082049](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49971082049) succeeded; Pages API status is `built`. The GitHub Pages artifact metadata is 420,623 bytes, digest `sha256:67056a5031b6a6a97e1a298cd3339970c32f3cd4d41c4f3cb546704c29e06b26`. The exact ZIP was not obtained; a prior `gh run download` returned EOF, so report counts are from a build reconstruction of the deployed commit, not a byte-for-byte artifact inspection.
+- The reconstruction covered 70 HTML files: 21 root, 24 current `docs/`, 14 `docs/legacy/`, and 11 `/site/`. It found 1,454 table data rows (header-only and `.empty-row` excluded), 1,345 initially visible and 109 collapsed. Visible row link categories: 747 allowlisted sports/market hosts, 53 GitHub, 2 other external, 25 internal-only, 518 no row anchor. The 518 are not automatically unsupported claims; many rows are simulations, calculations, ledger metadata, definitions, or open questions. The `/site/index.html` “every table row links to its official source” statement is broader than the row-level result.
+- `docs/verified-slate.html`: 152 visible rows, 145 with allowlisted source links and 7 SHA-256 control rows without source anchors. All seven `verified_inputs/*.json` checksums match the payload; `scripts/build_verified_slate.py` reproduces it byte-identically. The builder validates URL scheme/host and input-file hashes, not source-response contents; the original official response bodies are not committed or verified here.
+- `docs/data/verification.json` remains generated at 00:39Z and reports 430 rows / 364 without source / 66 unverified / 0 off-allowlist / 0 broken. In a temporary reconstruction, running `scripts/verify_sources.py` against the 136 tree returned 722 / 511 / 211 / 4 / 0. The four allowlist samples are three `docs.kalshi.com` and one `pro.kalshi.com` links, which the V01 builder allows but generic `src.fetchers.ALLOWLIST` omits. The current Pages workflow does not run `scripts/verify_sources.py`.
+- `docs/data/kalshi_sports.json` is captured at 03:49Z with 12 game markets and 8 props; all 8 prop rows show YES bid `0.00` / ask `1.00`. PR #61 added a filter to `scripts/kalshi_sports.py`, but the Pages build leaves the checked-in JSON byte-identical and does not recapture it. All 8 stale props are therefore still in the reconstructed deployment with market-endpoint links.
+- Verification on the temporary 136 snapshot: `pytest tests/ python/tests -q` — 370 passed; `python -m pipeline.cli build`, `python python/site_check.py`, and `python scripts/build_site.py` passed; verified-slate build was byte-identical. The generic source scan is informational and its fresh output was confined to the temporary copy.
+
+### Follow-up requests — no shared-file edits in this audit
+| ID | Priority | Owner | Exact request |
+|---|---|---|---|
+| T18-R1 | P1 | `arena/643c3124` (K01/K03; PR #61) | Refresh and commit `docs/data/kalshi_sports.json` using the corrected collector; add a build gate rejecting missing/one-sided/effectively decided props; confirm the deployed payload excludes the eight 0.00/1.00 rows. |
+| T18-R2 | P1 | `arena/01bf323f` (source-validation integration / PR #34), with `arena/5411bc76` for V01 | Regenerate `docs/data/verification.json` as part of Pages publication, share/align approved host allowlists, and report scan timestamp plus current coverage. Keep URL presence distinct from source verification. |
+| T18-R3 | P2 | `arena/5411bc76` (V01) | Preserve per-source response evidence and row-to-response mapping (status, retrieval time, response digest at minimum), or narrow “verified” copy to what the committed input snapshots establish. |
+| T18-R4 | P2 | `arena/01bf323f` / Pages integration | Scope blanket row-link wording to source-bearing claims; explicitly identify derived/simulated/control/question rows and distinguish official league sources from partners/aggregators. |
 
 ### Rebase resolution log — arena-85d858bc
-- Rebased the claim commit onto updated `origin/main` (7e157c5); `COORDINATION.md` conflicted because main had appended the completed `arena-6052904a` and `arena-189d969e` records. Resolved as a union, preserving both main records and this session claim. No code/data from other sessions was changed.
+- Rebased the claim and scope commits onto `origin/main` at `13651e2`. `COORDINATION.md` had an append conflict; resolved as a union, preserving the full main board and all prior-session records. No site, workflow, or data files changed.
+- PR for this report/coordination-only change: pending creation. The audited main Pages deployment is confirmed above; no claim is made that its artifact ZIP was inspected byte-for-byte.
