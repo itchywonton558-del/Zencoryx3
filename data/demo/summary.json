@@ -12,7 +12,7 @@
  "filled_or_open": 4,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (2/200)",
- "generated_at": "2026-12-17T17:24:01Z",
+ "generated_at": "2026-12-17T17:42:00Z",
  "ledger": {
   "entries": 141,
   "head": "cd6651fdf40c4a05e15ce2c47c47f57226dc1c038d69f72afb33b3b448998949",
@@ -20,130 +20,23 @@
  },
  "net_pnl_usd_settled": -0.44,
  "open_total": 2,
- "portfolio": {
-  "balance_cents": 498467,
-  "balance_dollars": "4984.6701",
-  "portfolio_value_cents": 865,
-  "positions": [
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.017200",
-    "last_updated_ts": "2026-12-17T17:16:55.771169Z",
-    "market_exposure_dollars": "0.430000",
-    "netting_enabled": false,
-    "position_fp": "1.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXINXU-26DEC17H1600-T7169.9999",
-    "total_traded_dollars": "0.430000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.004000",
-    "last_updated_ts": "2026-12-17T17:09:30.984863Z",
-    "market_exposure_dollars": "0.940000",
-    "netting_enabled": false,
-    "position_fp": "1.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXDEMOFUTHOURLY-26DEC17H18-UP",
-    "total_traded_dollars": "0.940000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.035000",
-    "last_updated_ts": "2026-12-17T08:10:21.124916Z",
-    "market_exposure_dollars": "5.100000",
-    "netting_enabled": false,
-    "position_fp": "10.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
-    "total_traded_dollars": "5.100000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.016200",
-    "last_updated_ts": "2026-12-17T07:14:08.970749Z",
-    "market_exposure_dollars": "0.360000",
-    "netting_enabled": false,
-    "position_fp": "-1.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXAAAGASW-26DEC21-3.3400",
-    "total_traded_dollars": "0.360000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.000000",
-    "last_updated_ts": "2026-12-15T07:16:24.732279Z",
-    "market_exposure_dollars": "0.500000",
-    "netting_enabled": false,
-    "position_fp": "5.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXBTCY-27JAN0100-B32500",
-    "total_traded_dollars": "0.500000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.000000",
-    "last_updated_ts": "2026-12-15T07:16:53.486321Z",
-    "market_exposure_dollars": "0.800000",
-    "netting_enabled": false,
-    "position_fp": "5.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXBTCY-27JAN0100-B37500",
-    "total_traded_dollars": "0.800000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.067400",
-    "last_updated_ts": "2026-12-14T23:38:33.482531Z",
-    "market_exposure_dollars": "1.300000",
-    "netting_enabled": false,
-    "position_fp": "5.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXBTCY-27JAN0100-B42500",
-    "total_traded_dollars": "1.300000"
-   }
-  ],
-  "positions_error": null,
-  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
-  "ts": "2026-12-17T17:24:01Z",
-  "updated_ts": 1797528241
- },
+ "portfolio": null,
  "probe": {
-  "auth_error": null,
-  "auth_ok": true,
-  "auth_status": 200,
-  "balance_cents": 498511,
+  "auth_ok": false,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T17:16:26Z"
+  "ts": "2026-12-17T17:41:59Z"
  },
  "rejected": 10,
  "run": {
-  "adopted_from_account": 58,
-  "dry_run": false,
-  "errors": [],
-  "observations": 3,
-  "orders_placed": 1,
+  "adopted_from_account": 0,
   "reconcile": {
-   "fills_adopted": 0,
-   "fills_fetch": {
-    "error": null,
-    "fetched": 76,
-    "ok": true
-   },
-   "orders_adopted": 58,
-   "orders_fetch": {
-    "error": null,
-    "fetched": 65,
-    "ok": true
-   },
-   "total_adopted": 58
+   "skipped": "no signer"
   },
-  "settled_this_run": 53,
-  "signals": 1
+  "settled_this_run": 0
  },
  "settled_total": 2,
  "sources": {
