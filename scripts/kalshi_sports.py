@@ -257,6 +257,12 @@ def parse_market(raw: dict[str, Any], *, series_ticker: str, league: str, base: 
         "status": raw.get("status"),
         "market_type": raw.get("market_type"),
         "strike_type": raw.get("strike_type"),
+        # Player props carry the line here: "Nembhard 15+ PRA" is floor_strike 14.5 with
+        # strike_type "greater". Without it a prop row is unreadable, so it is captured verbatim.
+        "floor_strike": as_float(raw.get("floor_strike")),
+        "cap_strike": as_float(raw.get("cap_strike")),
+        "primary_participant_key": raw.get("primary_participant_key"),
+        "custom_strike_keys": sorted((raw.get("custom_strike") or {}).keys()) or None,
         "open_time": raw.get("open_time"),
         "close_time": raw.get("close_time"),
         "occurrence_datetime": raw.get("occurrence_datetime"),
@@ -539,6 +545,11 @@ def capture(
                             "status": raw.get("status"),
                             "settlement_ts": raw.get("settlement_ts"),
                             "settlement_value_dollars": as_float(raw.get("settlement_value_dollars")),
+                            "floor_strike": as_float(raw.get("floor_strike")),
+                            "cap_strike": as_float(raw.get("cap_strike")),
+                            "strike_type": raw.get("strike_type"),
+                            "primary_participant_key": raw.get("primary_participant_key"),
+                            "result_value": raw.get("expiration_value") or None,
                             "close_time": raw.get("close_time"),
                             "rules_primary": raw.get("rules_primary"),
                             "api_market_url": f"{base}/markets/{raw.get('ticker')}",
@@ -557,7 +568,15 @@ def capture(
         )
         league_rows.append(league_row)
 
-    # --- rank open markets by 24h volume, then open interest; keep the tradable head
+    # --- rank open markets by 24h volume, then open interest; keep the tradable head.
+    # "Open" on the exchange still includes games that are effectively decided (0.00 / 1.00).
+    # Those are counted and excluded from the head: a board of decided markets is noise.
+    def is_decided(market: dict[str, Any]) -> bool:
+        mid = market.get("mid")
+        if mid is None:
+            return True
+        return mid <= 0.02 or mid >= 0.98
+
     def rank(market: dict[str, Any]) -> tuple[float, float, float]:
         return (
             market.get("volume_24h") or 0.0,
@@ -565,14 +584,22 @@ def capture(
             market.get("volume") or 0.0,
         )
 
-    open_markets.sort(key=rank, reverse=True)
-    tracked = open_markets[:top]
+    tradable = [m for m in open_markets if not is_decided(m)]
+    decided = [m for m in open_markets if is_decided(m)]
+    tradable.sort(key=rank, reverse=True)
+    tracked = tradable[:top]
     document["markets"] = tracked
     document["truncation"] = {
         "markets_seen": len(open_markets),
+        "markets_tradable": len(tradable),
+        "markets_excluded_decided": len(decided),
         "markets_published": len(tracked),
         "top": top,
-        "note": "Only the highest-24h-volume open markets get books, candles and chart space.",
+        "note": (
+            "Only the highest-24h-volume open markets that are not effectively decided "
+            "(mid outside 0.02-0.98, or unquoted) get books, candles and chart space. "
+            "Decided markets are counted, not published."
+        ),
     }
 
     end_ts = int(now.timestamp())
