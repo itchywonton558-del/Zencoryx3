@@ -1,0 +1,41 @@
+name: Data refresh (NBA results, Kalshi public snapshot + simulated paper trades)
+# GitHub-hosted runners have public internet access; the Arena sandbox does not.
+# NO exchange credentials are passed here: paper trades are simulated and demo orders stay off.
+# Commits use [skip ci] so each 30-min data commit does not trigger a Pages deploy (see Flagged F-17).
+# Every step fails closed: a gate failure writes a flag file and keeps the previous data.
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 min (GitHub may delay scheduled runs)
+  workflow_dispatch:
+concurrency:
+  group: data-refresh-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r python/requirements.txt
+      - name: Unit tests (offline)
+        run: python python/tests/test_all.py
+      - name: NBA official results (two-source verified, one row per game)
+        run: python python/nba_official.py
+      - name: Kalshi demo snapshot + paper trades (public data; demo orders only if enabled)
+        run: python python/kalshi_paper.py
+      - name: Commit refreshed data to this branch
+        run: |
+          git config user.name "zencoryx-data-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "data: scheduled refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
