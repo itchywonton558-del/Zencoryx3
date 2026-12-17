@@ -211,8 +211,75 @@ interface DkResult extends Partial<DkParsed> {
   attempts?: Array<Record<string, unknown>>;
 }
 
+/**
+ * Parse the odds block for one game inside a league/week-page render.
+ *
+ * Observed layout (data/demo_exec/capture_dk_nfl_2026-12-17T1553Z.md):
+ *   [away team link](.../event/<slug>/<id>) at [home team link](.../event/...)
+ *   <spread> <juice> "O <line>" <glued: over juice + away ML>
+ *   <spread> <juice> "U <line>" <glued: under juice + home ML>
+ *   [SGP](.../event/...) ... [More Bets](.../event/...)
+ * Anchored between the 2nd and LAST occurrence of the event URL so we never
+ * read another game's row. Fails closed on any layout deviation.
+ */
+function parseWeekPage(rendered: string, slug: string, eventId: string): DkParsed | null {
+  if (typeof rendered !== "string" || !slug || !eventId) return null;
+  const needle = `/event/${slug}/${eventId}`;
+  const idxs: number[] = [];
+  let i = rendered.indexOf(needle);
+  while (i >= 0) { idxs.push(i); i = rendered.indexOf(needle, i + 1); }
+  if (idxs.length < 3) return null; // team links + at least one trailing link
+  const from = idxs[1];
+  const to = idxs[idxs.length - 1];
+  if (to <= from) return null;
+  const tokens = tokenize(rendered.slice(from, to));
+  let iO = -1;
+  let iU = -1;
+  tokens.forEach((t, idx) => {
+    if (/^[Oo]\s*\d/.test(t)) iO = idx;
+    if (/^[Uu]\s*\d/.test(t)) iU = idx;
+  });
+  if (iO < 0 || iU < 0 || iU < iO) return null;
+  if (tokens.length < iU + 3) return null;
+  const overJuice = americanFromToken(tokens[iO + 1]);
+  const mlAway = americanFromToken(tokens[iO + 2]);
+  const underJuice = americanFromToken(tokens[iU + 1]);
+  const mlHome = americanFromToken(tokens[iU + 2]);
+  if (!overJuice || !mlAway || !underJuice || !mlHome) return null;
+  if (mlAway === mlHome) return null;
+  return { away_ml: mlAway, home_ml: mlHome, layout: "week_page_v1" };
+}
+
+/**
+ * Fallback page paths for a map row, observed-only:
+ *  - NFL: the week-15 odds page was observed carrying moneylines for every
+ *    mapped Dec 19/20 game while EVENT pages rendered empty values (fixture
+ *    dk_nfl_render_failure + execute-dry 2026-12-17T1554Z parsed:false x3).
+ *    The "page/nfl-odds-week-15" path is date-specific and fails closed
+ *    (404 -> parse null) once the season rolls to week 16.
+ *  - Otherwise: the row's own dk_source (observed on the map row).
+ */
+function dkFallbackPaths({ league, source }: { league?: string; source?: string }): string[] {
+  const paths: string[] = [];
+  if (league === "NFL") paths.push("page/nfl-odds-week-15");
+  if (source && /^((page|leagues)\/[A-Za-z0-9._/-]+)$/.test(source)) paths.push(source);
+  return [...new Set(paths)];
+}
+
+// Per-invocation cache so one rendered page serves every row in a cycle.
+const WEEK_CACHE = new Map<string, { text: string; at: number }>();
+const WEEK_CACHE_TTL_MS = 120_000;
+
+function weekCacheGet(path: string): string | null {
+  const hit = WEEK_CACHE.get(path);
+  if (!hit) return null;
+  if (Date.now() - hit.at > WEEK_CACHE_TTL_MS) { WEEK_CACHE.delete(path); return null; }
+  return hit.text;
+}
+
 async function fetchDkMoneyline(
-  spec: { slug: string; eventId: string; awayAnchor: string; homeAnchor: string },
+  spec: { slug: string; eventId: string; awayAnchor: string; homeAnchor: string;
+    league?: string; source?: string; skipEventPage?: boolean },
   opts: { attempts?: number; timeoutMs?: number; deadline?: number } = {},
 ): Promise<DkResult> {
   const attempts = opts.attempts ?? 2;
@@ -220,24 +287,53 @@ async function fetchDkMoneyline(
   const deadline = opts.deadline ?? Date.now() + DK_CYCLE_BUDGET_MS;
   const target = `https://sportsbook.draftkings.com/event/${spec.slug}/${spec.eventId}?category=odds&subcategory=game-lines`;
   const attemptsMade: Array<Record<string, unknown>> = [];
-  for (let i = 0; i < attempts; i++) {
-    if (Date.now() > deadline && i > 0) break;
-    const cb = `${Date.now()}${i}`;
-    const readerUrl = `https://r.jina.ai/${target}&cb=${cb}`;
-    try {
-      const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
-      const text = await r.text();
-      if (!r.ok) { attemptsMade.push({ attempt: i + 1, http: r.status }); continue; }
-      const parsed = parseGameLines(text, spec.awayAnchor, spec.homeAnchor) ||
-        parseCompactRow(text, spec.slug, spec.eventId);
-      if (parsed) {
-        return { ...parsed, source_url: target, reader_url: readerUrl, attempts: attemptsMade.concat([{ attempt: i + 1, ok: true }]) };
+  if (!spec.skipEventPage) {
+    for (let i = 0; i < attempts; i++) {
+      if (Date.now() > deadline && i > 0) break;
+      const cb = `${Date.now()}${i}`;
+      const readerUrl = `https://r.jina.ai/${target}&cb=${cb}`;
+      try {
+        const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
+        const text = await r.text();
+        if (!r.ok) { attemptsMade.push({ attempt: i + 1, http: r.status }); continue; }
+        const parsed = parseGameLines(text, spec.awayAnchor, spec.homeAnchor) ||
+          parseCompactRow(text, spec.slug, spec.eventId);
+        if (parsed) {
+          return { ...parsed, source_url: target, reader_url: readerUrl, attempts: attemptsMade.concat([{ attempt: i + 1, ok: true }]) };
+        }
+        attemptsMade.push({ attempt: i + 1, ok: true, parsed: false });
+      } catch (e) {
+        attemptsMade.push({ attempt: i + 1, error: String((e as Error)?.message ?? e).slice(0, 120) });
       }
-      attemptsMade.push({ attempt: i + 1, ok: true, parsed: false });
-    } catch (e) {
-      attemptsMade.push({ attempt: i + 1, error: String((e as Error)?.message ?? e).slice(0, 120) });
+      await new Promise((res) => setTimeout(res, 1000 * (i + 1)));
     }
-    await new Promise((res) => setTimeout(res, 1000 * (i + 1)));
+  }
+
+  // League/week-page fallback (observed to carry moneylines when the event
+  // page does not). Cached across rows for the same page.
+  for (const path of dkFallbackPaths({ league: spec.league, source: spec.source })) {
+    if (Date.now() > deadline) { attemptsMade.push({ fallback: path, skipped: "deadline" }); break; }
+    const pageUrl = `https://sportsbook.draftkings.com/${path}`;
+    let text = weekCacheGet(path);
+    let readerUrl = `cached:${path}`;
+    if (!text) {
+      readerUrl = `https://r.jina.ai/${pageUrl}&cb=${Date.now()}`;
+      try {
+        const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
+        if (!r.ok) { attemptsMade.push({ fallback: path, http: r.status }); continue; }
+        text = await r.text();
+        WEEK_CACHE.set(path, { text, at: Date.now() });
+      } catch (e) {
+        attemptsMade.push({ fallback: path, error: String((e as Error)?.message ?? e).slice(0, 120) });
+        continue;
+      }
+    }
+    const parsed = parseWeekPage(text, spec.slug, spec.eventId);
+    if (parsed) {
+      return { ...parsed, source_url: pageUrl, reader_url: readerUrl,
+        attempts: attemptsMade.concat([{ fallback: path, ok: true, layout: parsed.layout }]) };
+    }
+    attemptsMade.push({ fallback: path, ok: true, parsed: false });
   }
   return { null: true, source_url: target, attempts: attemptsMade };
 }
@@ -382,9 +478,14 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
     const alreadyOrdered = [...existingIds].some((id) => id.startsWith(`xv1:${event.event_ticker}:`));
     if (alreadyOrdered) { report.refusals.push(`already_ordered_today:${event.event_ticker}`); continue; }
     dkFetches++;
+    // NFL event pages systematically render without odds values (fixture
+    // dk_nfl_render_failure; execute-dry 2026-12-17T1554Z parsed:false x3), so
+    // skip straight to the observed league/week-page channel for NFL rows.
     const dk = await fetchDkMoneyline(
       { slug: row.dk_slug as string, eventId: row.dk_event_id as string,
-        awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string },
+        awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string,
+        league: row.league as string, source: row.dk_source as string,
+        skipEventPage: row.league === "NFL" },
       { deadline },
     );
     report.dk.push({ event: event.event_ticker, dk_event: row.dk_event_id,

@@ -156,8 +156,13 @@ async function runExecute({ dryRun = false, fetchImpl, now = Date.now(), maxDkFe
       continue;
     }
     dkFetches++;
+    // NFL event pages systematically render without odds values (fixture
+    // dk_nfl_render_failure; execute-dry 2026-12-17T1554Z parsed:false x3), so
+    // skip straight to the observed league/week-page channel for NFL rows.
     const dk = await fetchDkMoneyline(
-      { slug: row.dk_slug, eventId: row.dk_event_id, awayAnchor: row.dk_away_anchor, homeAnchor: row.dk_home_anchor },
+      { slug: row.dk_slug, eventId: row.dk_event_id, awayAnchor: row.dk_away_anchor,
+        homeAnchor: row.dk_home_anchor, league: row.league, source: row.dk_source,
+        skipEventPage: row.league === 'NFL' },
       { fetchImpl },
     );
     report.dk.push({ event: event.event_ticker, dk_event: row.dk_event_id,

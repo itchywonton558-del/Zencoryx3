@@ -1,0 +1,68 @@
+name: DK date-URL probe (observed-only map rows)
+
+# Probes candidate DraftKings league-page date filters from a GitHub runner
+# (the sandbox cannot reach DraftKings or r.jina.ai; runners can). Output is
+# raw render evidence under data/demo_exec/ — event ids are only ever added to
+# the DK_EVENT_MAP after BOTH sides (Kalshi event ticker + DK event URL) are
+# observed in a capture. Nothing here writes to the map.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Probe candidate date-filtered NBA league URLs
+        env:
+          CANDIDATES: |
+            https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&date=2026-12-18
+            https://sportsbook.draftkings.com/leagues/basketball/nba?date=2026-12-18
+            https://sportsbook.draftkings.com/leagues/basketball/nba/2026-12-18
+            https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&startDate=2026-12-18
+            https://sportsbook.draftkings.com/page/nba-odds
+        run: |
+          set -uo pipefail
+          mkdir -p data/demo_exec
+          stamp="$(date -u +%Y-%m-%dT%H%MZ)"
+          : > "data/demo_exec/dk_date_probe_${stamp}.txt"
+          i=0
+          while IFS= read -r url; do
+            [ -z "$url" ] && continue
+            i=$((i+1))
+            out="data/demo_exec/dk_date_probe_${stamp}_${i}.md"
+            {
+              echo "=== candidate $i: $url"
+              if curl -sS -m 60 "https://r.jina.ai/${url}&cb=${stamp}${i}" -o "$out"; then
+                echo "bytes=$(wc -c < "$out")"
+                echo "event_urls=$(grep -c 'sportsbook.draftkings.com/event/' "$out" || true)"
+                echo "dec18_markers:"
+                grep -o "event/[a-z0-9-]*/[0-9]*" "$out" | sort -u | head -20
+                echo "team_markers(GSW|TOR|NYK|WAS|OKC|CHA):"
+                grep -c -E "Golden State|Toronto|New York Knicks|Washington|Oklahoma City|Charlotte" "$out" || true
+              else
+                echo "fetch_failed"
+              fi
+              echo
+            } >> "data/demo_exec/dk_date_probe_${stamp}.txt"
+          done <<< "$CANDIDATES"
+          cat "data/demo_exec/dk_date_probe_${stamp}.txt"
+      - name: Commit outputs
+        run: |
+          set -uo pipefail
+          git config user.name "zencoryx-demo-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/demo_exec/ || true
+          if git diff --cached --quiet; then echo "no-changes"; exit 0; fi
+          git commit -m "dk probe: date-url candidates $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "pushed try=$i"; break
+            fi
+            sleep 5
+          done

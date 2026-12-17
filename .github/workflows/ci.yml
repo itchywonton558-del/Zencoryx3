@@ -26,6 +26,9 @@ jobs:
       - name: Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)
         run: python -m pytest tests/ python/tests -q
 
+      - name: "Relay engine tests (XVENUE_ML_v1 parsers, fees, gates, fallback)"
+        run: node --test relay/tests/engine.test.js
+
       - name: Preregistrations still verify
         run: python -m pipeline.cli prereg
 
