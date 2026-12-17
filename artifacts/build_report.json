@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-17T00:18:13Z",
-  "duration_ms": 83,
+  "built_at": "2026-12-17T01:30:01Z",
+  "duration_ms": 105,
   "files": [
     "events.json",
     "flagged.json",
@@ -15,7 +15,8 @@
     "sources.json",
     "status.json",
     "strategies.json",
-    "validation.json"
+    "validation.json",
+    "verification.json"
   ],
   "gate_summary": {
     "sources_validated": 0,
@@ -23,7 +24,7 @@
     "picks_published": 0,
     "projections_published": 0,
     "ledger_ok": true,
-    "flagged_items": 21,
+    "flagged_items": 25,
     "lab_rows": 7,
     "rotations_rows": 11,
     "validation_sections": 11
