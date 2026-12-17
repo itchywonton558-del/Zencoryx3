@@ -161,15 +161,23 @@ async function renderPortfolio() {
   try {
     const s = await getJSON(DEMO_SUMMARY);
     const won = s.won ?? "—", total = s.trades_total ?? "—";
+    const gate = s.gate_status || (s.gates && s.gates.status) || "—";
+    const pf = (s.portfolio && !s.portfolio.error) ? s.portfolio : null;
+    const pfLine = pf
+      ? `balance <b>$${((pf.balance_dollars ?? (pf.balance_cents ?? 0) / 100)).toFixed(2)}</b>` +
+        (pf.portfolio_value_cents != null ? ` · open value $${(pf.portfolio_value_cents / 100).toFixed(2)}` : "") +
+        (Array.isArray(pf.positions) ? ` · positions ${pf.positions.length}` : "")
+      : `balance — <span class="mut">(latest pass was keyless; a signed cycle refreshes the snapshot)</span>`;
     el.innerHTML = `<p>Strategy <b>${esc(s.strategy_id || "—")}</b> · generated ${esc(s.generated_at || "—")} ·
       orders ${total} · settled <b>${s.settled_total ?? 0}</b> (won ${won}) ·
       settled net P&amp;L <b>$${(s.net_pnl_usd_settled ?? 0).toFixed(2)}</b> · open ${s.open_total ?? 0} ·
-      gate: <b>${esc(s.gates?.status || "—")}</b></p>
+      gate: <b>${esc(gate)}</b></p>
+      <p>${pfLine}</p>
       <p class="mut">Ledger ${s.ledger?.entries ?? "—"} entries, head <code>${esc(String(s.ledger?.head || "").slice(0, 12))}…</code>,
       verifies ${s.ledger?.verifies ? "✓" : "—"}. <a href="demo-trades.html">Per-order ledger →</a></p>
       <p class="mut">${esc(s.disclaimer || "")}</p>`;
   } catch (e) {
-    el.innerHTML = `<span class="mut">No demo summary yet (<code>data/demo/summary.json</code> is written by the signed demo cycle).</span>`;
+    el.innerHTML = `<span class="mut">No demo summary yet (<code>data/demo/summary.json</code> is written by the demo cycle).</span>`;
   }
 }
 
