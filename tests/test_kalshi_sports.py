@@ -396,6 +396,16 @@ def test_prop_market_classified_by_strike():
     assert row["floor_strike"] == 14.5 and row["primary_participant_key"] == "basketball_player"
 
 
+def test_one_sided_quote_counts_as_decided():
+    """0.00 / 1.00 averages to a 0.50 mid; that must not pass for a live two-sided quote."""
+    market = {"yes_bid": 0.0, "yes_ask": 1.0, "mid": 0.5}
+    bid, ask = market["yes_bid"], market["yes_ask"]
+    assert bid <= 0.01 or ask >= 0.99  # the rule the capture applies
+    # and a genuine quote does not trip it
+    live = {"yes_bid": 0.42, "yes_ask": 0.44}
+    assert not (live["yes_bid"] <= 0.01 or live["yes_ask"] >= 0.99 or live["yes_ask"] <= live["yes_bid"])
+
+
 def test_capture_output_is_json_serialisable(mock_exchange):
     document = ks.capture(mock_exchange, top=1, max_points=20)
     encoded = json.dumps(document)

@@ -796,6 +796,8 @@ HEAD
 
 ---
 
+---
+
 # Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
 | Field | Value |
@@ -900,5 +902,7 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 | Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
 | Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
 | Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+
+### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
