@@ -1,0 +1,74 @@
+name: NBA official web collector (results, game logs, injury reports)
+
+# Runs pipeline/collectors/nba_web.py on a GitHub runner, which is where the
+# official pages are reachable: cdn.nba.com answers HTTP 403 to runners under
+# every UA (measured, run 50091807153), while www.nba.com/games, the box-score
+# pages and the injury hub answer HTTP 200 with a browser UA and the injury PDFs
+# on ak-static.cms.nba.com answer HTTP 200 to every client.
+#
+# Public GETs only. No credentials, no orders. Every verified row carries the
+# URL, retrieval time and SHA-256 of the payload it was parsed from. Commits
+# use [skip ci] so a data write cannot loop.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/861e46b5-zencoryx3]
+    paths:
+      - pipeline/collectors/nba_web.py
+      - .github/workflows/nba_web_collect.yml
+  schedule:
+    - cron: "23 */4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-web-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pypdf (injury PDF text extraction)
+        run: python -m pip install --quiet "pypdf>=5.0"
+      - name: Unit tests (offline, fail closed)
+        run: python -m pytest tests/test_nba_web.py -q
+      - name: Collect official NBA pages (results feed, player logs, injury PDFs)
+        run: python -m pipeline.collectors.nba_web
+      - name: Summarise
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("data/verification/nba_web_collect.json")
+          if p.exists():
+              d = json.loads(p.read_text())
+              print("### NBA official web collector")
+              print("```json")
+              print(json.dumps({k: d.get(k) for k in ("generated_at",)}, indent=1))
+              print(json.dumps(d.get("results", {}), indent=1)[:1500])
+              print(json.dumps(d.get("injuries", {}), indent=1)[:1500])
+              print("```")
+          else:
+              print("no collector status written")
+          PY
+      - name: Commit collector outputs [skip ci]
+        run: |
+          git config user.name "zencoryx-nba-web"
+          git config user.email "nba-web@users.noreply.github.com"
+          git add data/results data/game_logs data/injuries data/verification/nba_web_collect.json || true
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data: NBA web collector $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
