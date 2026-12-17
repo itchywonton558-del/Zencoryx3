@@ -471,3 +471,17 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Local verification before PR | `pytest tests/ python/tests` 251 passed; `pipeline prereg/build/check-site` ✓; `site_check` 21 pages ✓; jsdom smoke 21 pages ✓; browser ledger verify PASS ✓; `scripts/build_site.py` + `_site` artifact gate ✓; CI green (run 49951611292) |
 | Merge policy | Platform directive: merge without waiting for review; flagged items (GH secrets add, official-data fetch pending) do not block |
 | Pages deploy | to be confirmed post-merge and appended below |
+
+### Integration complete — arena-1936f527 (2026-12-17)
+
+| Item | Record |
+|---|---|
+| PR #26 (T01–T12 + merge with main) | https://github.com/itchywonton558-del/Zencoryx3/pull/26 — MERGED 01:35 UTC |
+| PR #27 (site data-reader fix: 6/7 gates, $2,965.28) | https://github.com/itchywonton558-del/Zencoryx3/pull/27 — MERGED 01:40 UTC |
+| Pages deploy #26 | run 49951951134 ✓ (fixed prior session's artifact failure: single `_site` = pipeline site + research `site/`, tests-first, non-empty gate) |
+| Pages deploy #27 | run 49952728491 ✓ |
+| CI on main | runs 49951951222 ✓, 49952728395 ✓ (251 tests both suites + pipeline checks + jsdom smoke + site build) |
+| Live site | root: https://itchywonton558-del.github.io/Zencoryx3/ · research site: https://itchywonton558-del.github.io/Zencoryx3/site/ (verified: "6 of 7" gates, $2,965.28 / 200 settled, source-linked Data page, pending-CI rows flagged) |
+| Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
+| Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
+| Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
