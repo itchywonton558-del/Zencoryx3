@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification audit · Zencoryx3</title>
+<meta name="description" content="Line-by-line audit of the Kalshi client, signing, order schema and settlement code against public references, with every irregularity and every unverifiable value listed.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Project</p>
+    <h1>Verification audit</h1>
+    <p class="lede">
+      Every claim below is tied to a source link. Where a value could not be confirmed from an
+      official source it is listed under <em>could not verify</em> — nothing was inferred or filled in.
+    </p>
+  </section>
+
+  <div id="ver-banner"></div>
+  <div id="ver-stats"></div>
+
+  <h2>1 · Sources used</h2>
+  <div id="ver-sources"></div>
+
+  <h2>2 · Findings</h2>
+  <p class="prose">Verified, then fixed. The evidence column is the public reference that settles the claim.</p>
+  <div id="ver-findings"></div>
+
+  <h2>3 · Irregularities flagged for review</h2>
+  <div id="ver-irregularities"></div>
+
+  <h2>4 · Could not verify from this sandbox</h2>
+  <div id="ver-unverifiable"></div>
+
+  <h2>5 · Reproduction</h2>
+  <pre class="prose">python -m pytest tests -q              # 182 tests, offline
+python -m pipeline.cli check-site    # site contract + links
+python scripts/verify_sources.py     # writes docs/data/verification.json
+python scripts/run_pipeline.py --mode simulated</pre>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const v = await Z.data("verification.json");
+    const s = v.summary || {};
+
+    Z.banner(Z.q("ver-banner"), {
+      tone: "sim",
+      title: "Automated audit — " + Z.fmt.ts(v.generated_at),
+      text: "Provenance scan over committed data plus the internal link check. " +
+            "Rows without a source are counted, never silently accepted.",
+    });
+
+    Z.stats(Z.q("ver-stats"), [
+      { label: "data rows scanned", value: s.data_rows },
+      { label: "rows without source", value: s.rows_without_source, tone: "warn" },
+      { label: "unverified rows", value: s.rows_unverified },
+      { label: "off-allowlist", value: s.rows_off_allowlist },
+      { label: "broken links", value: s.broken_links, tone: s.broken_links ? "danger" : "ok" },
+    ]);
+
+    Z.table(Z.q("ver-sources"), {
+      rows: v.sources || [],
+      columns: [
+        { key: "name", label: "Source" },
+        { key: "verifies", label: "What it verifies" },
+        { label: "Link", render: (r) => Z.link(r.url, "open ↗") },
+      ],
+      empty: "No sources recorded.",
+    });
+
+    const badgeFor = (st) => {
+      const map = {
+        "verified-by-reference": ["VERIFIED", "referenced"],
+        "fixed": ["VERIFIED", "fixed"],
+        "fixed-not-live-verified": ["FLAGGED", "fixed — live unconfirmed"],
+      };
+      const [tone, label] = map[st] || ["UNVERIFIED", st];
+      return Z.badge(tone, label);
+    };
+
+    Z.table(Z.q("ver-findings"), {
+      rows: v.findings || [],
+      columns: [
+        { key: "id", label: "#", mono: true },
+        { key: "area", label: "Area", mono: true },
+        { key: "finding", label: "Finding" },
+        { label: "Evidence", render: (r) => Z.link(r.evidence, "source ↗") },
+        { label: "Status", render: (r) => badgeFor(r.status) },
+      ],
+      empty: "No findings recorded.",
+    });
+
+    Z.table(Z.q("ver-irregularities"), {
+      rows: v.irregularities || [],
+      columns: [
+        { key: "id", label: "#", mono: true },
+        { key: "issue", label: "Irregularity" },
+        { key: "why", label: "Why it matters" },
+        { label: "Link", render: (r) => Z.link(r.link, "open ↗") },
+      ],
+      empty: "No irregularities recorded.",
+    });
+
+    Z.table(Z.q("ver-unverifiable"), {
+      rows: (v.unverifiable || []).map((text) => ({ text })),
+      columns: [{ key: "text", label: "Not verifiable here" }],
+      empty: "Nothing.",
+    });
+  } catch (e) {
+    Z.fail(Z.q("ver-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>
