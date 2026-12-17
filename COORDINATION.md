@@ -485,3 +485,11 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+## Session arena-4b48b51b (2026-12-17)
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| Audit and correct simulated paper-account performance accounting, with regression coverage and review notes | in progress | arena-4b48b51b | pipeline/kalshi/paper.py, tests/test_paper_accounting_regression.py, COORDINATION.md |
+
+Claim limited to this scope; fixed Arena branch used rather than creating a new branch. Previously generated build/lab outputs were restored; no credentials used. Live sports and Kalshi endpoints are blocked by sandbox egress. All live trading remains unverified.
