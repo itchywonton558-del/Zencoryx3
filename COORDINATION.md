@@ -26,3 +26,20 @@ Started: 2026-12-17. This session owns the full scope below (single-session repo
 
 ## Handoff rule
 If this session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
+
+---
+
+## Session arena-4fcedff8 (branch `arena/4fcedff8-zencoryx3`, base `dc20924`)
+Started 2026-12-17. Previous session (arena-84a5db28) tasks 1–10 are all `done`; this session does not re-open them. This session is the sole active session, so it also acts as the final integration session for its own outputs.
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| 11 | Repo review: line-by-line irregularity log with official links | in progress | arena-4fcedff8 | `docs/REVIEW.md` |
+| 12 | Kalshi client: migrate orders to V2 endpoint; fix `*_dollars`/`*_fp` field mapping in snapshot + dashboard | in progress | arena-4fcedff8 | `python/kalshi_client.py`, `assets/kalshi.js`, `python/tests/test_all.py` |
+| 13 | Official data snapshots with per-row source URL + retrieval date (NBA team traditional, Kalshi demo markets, Kalshi exchange status, DraftKings NBA matchups) | in progress | arena-4fcedff8 | `data/official/*.csv`, `data/official/*.json` |
+| 14 | Site: "Official Data" page with source link per row, Flagged page update, nav update | in progress | arena-4fcedff8 | `official-data.html`, `flagged.html`, `*.html` nav |
+| 15 | Site verification: local link check + every data row has https source or is marked unverified | in progress | arena-4fcedff8 | `python/tests/check_site.py` |
+| 16 | Docs: limitations, questions, executive summary, suggestions | in progress | arena-4fcedff8 | `docs/*.md` |
+| 17 | Integration: PR to main, merge, confirm GitHub Pages deploy | unclaimed | arena-4fcedff8 | `COORDINATION.md` |
+
+Claimed at commit time of this entry. Each task is marked `done` in its own commit when finished.
