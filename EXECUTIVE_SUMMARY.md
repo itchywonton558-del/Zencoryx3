@@ -1,0 +1,88 @@
+# Executive Summary — Zencoryx3
+
+**Date:** 2026-12-17 · **Status:** System built end-to-end; running in SIMULATED mode in sandbox (see Limitations L-01). No live bets published.
+
+## The bet in one sentence
+
+Publish only player-prop bets where a **disagreement-checked model probability**
+beats the **DraftKings implied probability** by a pre-registered edge, built
+only from players who cleared the line in **9 of their last 10** games — and
+prove it with hash-sealed, pre-registered, out-of-sample paper trades on the
+Kalshi demo account before any real money is considered.
+
+## What was built
+
+- **Data pipeline** (`src/fetchers.py`, `src/scheduler.py`): refreshes official
+  schedule, standings, three team-stat pages (traditional/opponent/advanced),
+  injury PDFs (stored + diffed), and per-game results. Rebuild is gated on
+  freshness (<24 h) + provenance (allowlisted official domain + hash match).
+- **Two independent estimators** (`src/estimators.py`):
+  - **A — Possessions × PPP:** pace × points-per-possession for totals and
+    team scoring (never an average of scoring averages).
+  - **B — Efficiency margin:** offensive minus defensive rating per 100 poss.
+  - **Headline = disagreement |A − B|.** Blend underneath, weighted by
+    measured out-of-sample log-loss. Market-anchored prior blends model line
+    with closing line using the same weights.
+  - **Home-court advantage pinned** to measured home-win rate:
+    `HCA = logit(home_win_rate) × scale` — not freely fitted.
+  - **Luck z-score** per team; strategies leaning on a team with |z| > 2.58
+    are refused publication.
+  - **Rest / back-to-back / 3-in-4** computed from the official schedule;
+    **travel distance** from a sourced arena-coordinate table (haversine).
+  - **Minutes redistribution:** top-8 shares + replacement shares when a
+    player is out (proportional to remaining rotation, documented).
+  - **Parlay pricing with measured ρ** (Gaussian-copula approximation) printed
+    next to the naive product — never withheld.
+- **Prop engine** (`src/strategy_engine.py`): 9/10 clear-rate filter → edge vs
+  DraftKings → validation gates → picks for every upcoming slate across
+  NBA / NFL / NCAAF / NCAAB-M / NCAAB-W. Rotation availability is its own
+  column on the picks page.
+- **Kalshi demo trading** (`src/kalshi_client.py`, `src/paper_trader.py`):
+  Ed25519-signed REST client for `demo-api.kalshi.co`, automated simulated
+  trades, tracked to resolution (YES/NO), portfolio P&L, trades categorized
+  by strategy/type, leaderboard scoring (ROI, log-loss, Brier, hit rate).
+- **Tamper-evident ledger** (`src/ledger.py`): SHA-256 hash chain; hash
+  published before tip; verified after settlement from official finals;
+  settlement stamp kept visible.
+- **Live dashboard** (`src/dashboard_server.py`, `docs/`): price chart with
+  time axis (seconds/minutes/hours selectable) × contract price, liquidity
+  depth (contracts available per price), jump alerts ≥ $0.10 with linked
+  context, topics separated, events grouped within topic, portfolio panel.
+- **GitHub Pages site** (`docs/`): landing + subpages (Picks, Kalshi Live,
+  Injuries, Results, Leaderboard, Ledger, Projection, Bet-gated, Flagged for
+  Review, Suggestions, Executive, Questions, Limitations). Every table row
+  has an official source link or is blank + flagged unverified.
+
+## Three pre-registered strategies (frozen before first bet)
+
+| ID | Name | Signal |
+|----|------|--------|
+| S1 | `prop-9of10-edge` | 9/10 clear-rate + edge ≥ 0.05 vs DraftKings |
+| S2 | `parlay-rho-9of10` | 2–3 leg parlays from S1 pool, ρ-priced, edge ≥ 0.05 |
+| S3 | `kalshi-momentum-jump` | Kalshi price jump ≥ $0.10 + disagreement < threshold |
+
+Full specs: [PRE_REGISTRATIONS/](PRE_REGISTRATIONS/).
+
+## Current performance (SIMULATED — not real)
+
+Pipeline run in simulated mode generated `data/` outputs so the site and
+tests are verifiable end-to-end. **These numbers are synthetic and must not
+be used for decisions.** Real performance requires live mode outside the
+sandbox (Kalshi + sports sites are TLS-blocked here — see LIMITATIONS.md).
+
+## Top risks / blockers
+
+1. **No live data in sandbox** — Kalshi demo + official sports sites blocked.
+   Live trading cannot be verified until run outside sandbox / in GitHub Actions.
+2. **DraftKings odds feed is not an official documented API** — prices need a
+   sourced snapshot process; until then DraftKings columns stay unverified.
+3. **Kalshi private key was pasted in chat** — rotate it; supply via env only.
+4. **NCAA lines are originated in-house** — no market to beat; validation is
+   purely out-of-sample log-loss vs closing lines. Treat as leaderboard, not edge.
+
+## Recommendation
+
+Approve live-mode run in GitHub Actions (secrets via env), 30-day paper-trade
+evaluation against pre-registered gates, then review Flagged for Review page
+before any real-money discussion. No manual input is required from the owner
+beyond rotating the Kalshi key and reviewing flagged items.
