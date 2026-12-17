@@ -1466,6 +1466,22 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
 
+## Session arena-c071e6a1 — security hardening (2026-12-17)
+
+**Claimed scope:** broaden the existing private-key material guard so it audits every tracked text file, not only the landing-page files. Exclusive files: `scripts/check-site.mjs`, new `tests/test_tracked_credential_scan.py`, and this section of `COORDINATION.md`. No workflow, data, trading, page, or other session-owned paths were changed.
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| C01 | Expand the site-check credential scan across all tracked text files; keep fail-closed behavior and add safe regression coverage | done | `scripts/check-site.mjs`, `tests/test_tracked_credential_scan.py` |
+| C02 | Run site checks, regression suite, and diff validation; record verified outcomes | done | this section |
+
+### Completion log
+- Internal code review found the previous `scripts/check-site.mjs` scan only inspected root HTML, `assets/app.js`, and `README.md`; this left other tracked text files outside its coverage. Updated it to enumerate tracked regular files, skip binary data, and use Node's PEM parser to flag parseable private-key PEM blocks while avoiding false positives from PEM-like fixture code.
+- Added regression coverage that creates a temporary Ed25519 key only in memory, asserts valid key material is detected, and confirms malformed PEM-shaped text is ignored. No credential was read from the environment, written to disk, or used to contact an API.
+- Verification: `node scripts/check-site.mjs` PASS (22 pages, all local links/assets and JSON fixtures, tracked-file scan); `.venv/bin/python -m pytest tests/ python/tests -q` — **447 passed after the upstream merge**; `python -m pipeline.cli check-site` PASS (25 pages, 0 secret-scan hits, ledger and 7 preregistrations verified); `git diff --check` clean.
+- Source: repository code inspection only; no external factual claims were added. Irregularity: the scanner detects parseable private-key PEM blocks, not every possible secret format; this scope is explicit in code and the existing broader secret-scan checks remain intact.
+- Integration note: PR #81 initially could not merge because `main` advanced. Merged the latest `origin/main` into this branch; `COORDINATION.md` conflicted with session `arena-259925ea`'s newly completed credential audit. Resolved as a union, preserving both sections and all upstream files; no parallel work was discarded.
+
 ### Session `arena-259925ea` — credential-handling audit (2026-12-17)
 
 | # | Task | Status | Owner | Files touched |
