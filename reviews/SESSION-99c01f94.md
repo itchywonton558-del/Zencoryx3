@@ -10,7 +10,7 @@
 
 PR [#29](https://github.com/itchywonton558-del/Zencoryx3/pull/29) already blocked `scripts/run_pipeline.py --mode live` from using its synthetic player data. While this session was active, PR [#33](https://github.com/itchywonton558-del/Zencoryx3/pull/33) independently replaced the credential-bearing scheduled workflow with read-only research checks. Those upstream changes are retained; this session did not re-edit `.github/workflows/daily.yml`.
 
-A separate direct path remained in `src.paper.trader`: `run_pass` creates its slate using `src.data.fixtures` in every mode, and `execute` can call the client's order method. I added a fail-closed execution boundary for that legacy path. No real Kalshi request or order was made in this session.
+A separate direct path remained in `src.paper.trader`: `run_pass` creates its slate using `src.data.fixtures` in every mode, and `execute` can call the client's order method. I added a fail-closed execution boundary for that legacy path. Main also merged PR [#47](https://github.com/itchywonton558-del/Zencoryx3/pull/47), which hardens a separate `pipeline/kalshi` demo-live path but does not modify this legacy module. No real Kalshi request or order was made in this session.
 
 ## Findings and evidence
 
@@ -35,7 +35,7 @@ A separate direct path remained in `src.paper.trader`: `run_pass` creates its sl
 | Check | Result | Source / evidence |
 |---|---|---|
 | Focused trader/workflow/legacy-runner tests | 10 passed. | [Trader tests](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) · [Upstream workflow tests](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py) · [PR #29 regression test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_run_pipeline_safety.py) |
-| Full Python suite (`pytest tests/ python/tests -q`) | 301 passed on the code state based on `9be26eb`; the subsequent rebase to `9a843b2` added only an upstream coordination-board update. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
+| Full Python suite (`pytest tests/ python/tests -q`) | 343 passed on the code state based on `5ac2506`, including merged PR #47; the trader guard and tests remained unchanged by that rebase. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
 | CLI `LIVE_DEMO` refusal | Exited 2 before key-file access. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | CLI remote-target refusal in `SIMULATED` mode | Exited 2 with the loopback-only error before client construction. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | Site contract and preregistration integrity | `check-site`: 21 pages, 70 internal links, 15/15 JSON files parse, zero secret-scan hits, 23-entry ledger verifies, 7 preregistrations verify, gate honesty passes. | [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/cli.py) |
