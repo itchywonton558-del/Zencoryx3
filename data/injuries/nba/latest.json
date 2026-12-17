@@ -1,0 +1,13 @@
+{
+ "changes_vs_previous": [],
+ "generated_at": "2026-12-17T15:50:00Z",
+ "hub_sha256": "ee5122f8b594ba0de3a1cd8022b2ba93e68e8cac75a445cc7eae50446bbb3ceb",
+ "hub_url": "https://www.nba.com/players/injury-report",
+ "league": "NBA",
+ "pdf_sha256": "48417e0207926f62e8e3c13cc3d472c01bf073307d94797ceb825061d83b31d4",
+ "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45AM.pdf",
+ "previous_revision_label": null,
+ "retrieved_at": "2026-12-17T15:50:01Z",
+ "revision_label": "2026-12-17 12:45 AM ET",
+ "rows": []
+}
