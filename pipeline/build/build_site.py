@@ -754,6 +754,40 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
          "detail": "Haversine is implemented and unit-tested, but no coordinate row is verified.",
          "next_step": "Source arena coordinates per official team/venue pages and re-run.",
          "link": "docs/validation.html", "blocks_merge": False},
+        {"id": "F-10", "severity": "medium", "area": "kalshi",
+         "item": "Order schema rests on a third-party reference, not Kalshi's own docs",
+         "detail": "The client posts to /portfolio/events/orders (unified book: side bid/ask, "
+                   "price = YES-leg dollars, count string) because the legacy "
+                   "/portfolio/orders is documented as HTTP 410. That mapping is taken from "
+                   "ryanfrigo/kalshi-ai-trading-bot @ 2026-12-13 and has not been accepted by "
+                   "the demo host.",
+         "next_step": "Place one demo order in --mode live and record the HTTP status; if the "
+                      "schema is rejected, update _event_order_body and re-run "
+                      "tests/test_kalshi_order_schema.py.",
+         "link": "https://github.com/ryanfrigo/kalshi-ai-trading-bot", "blocks_merge": False},
+        {"id": "F-11", "severity": "medium", "area": "repo",
+         "item": "Three parallel implementations of the same subsystems",
+         "detail": "pipeline/ is the engine the scheduled job runs; src/ and python/ are older "
+                   "trees still imported by scripts/run_pipeline.py and legacy-validate.yml. "
+                   "Fixes landed in one tree do not automatically reach the others.",
+         "next_step": "Pick one tree per subsystem before any live run; until then, treat "
+                      "pipeline/ as authoritative and the others as reference only.",
+         "link": "docs/legacy/index.html", "blocks_merge": False},
+        {"id": "F-12", "severity": "low", "area": "site",
+         "item": "GitHub Pages serves the repository root, not docs/",
+         "detail": "The current site is docs/*.html; the root still carries the older scaffold "
+                   "pages, so the landing page can lag the dashboard.",
+         "next_step": "Point the root index.html at docs/index.html or consolidate the trees.",
+         "link": "index.html", "blocks_merge": False},
+        {"id": "F-13", "severity": "medium", "area": "ci",
+         "item": "Scheduled refresh writes data straight to main",
+         "detail": "refresh.yml commits and pushes refreshed docs/data on a cron, bypassing pull "
+                   "request review. A failed gate leaves data untouched, but a passing gate is "
+                   "not reviewed.",
+         "next_step": "Route the scheduled commit through a pull request, or restrict the "
+                      "workflow to artifact uploads.",
+         "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
+         "blocks_merge": False},
     ]
     for s in unvalidated[:12]:
         items.append({

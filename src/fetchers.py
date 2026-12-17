@@ -54,6 +54,8 @@ def fetch_text(url: str, timeout: int = 20) -> tuple[str, dict]:
         body = r.read()
         prov["sha256"] = sha256_bytes(body)
         prov["status"] = r.status
+        prov["last_modified"] = r.headers.get("Last-Modified")
+        prov["etag"] = r.headers.get("ETag")
         return body.decode("utf-8", errors="replace"), prov
 
 
@@ -64,6 +66,8 @@ def fetch_bytes(url: str, timeout: int = 30) -> tuple[bytes, dict]:
         body = r.read()
         prov["sha256"] = sha256_bytes(body)
         prov["status"] = r.status
+        prov["last_modified"] = r.headers.get("Last-Modified")
+        prov["etag"] = r.headers.get("ETag")
         return body, prov
 
 
@@ -98,22 +102,32 @@ def parse_injury_pdf_text(text: str) -> list[dict]:
     return players
 
 
+def _player_key(entry: dict) -> str:
+    """Identity for an injury row: player name before the colon when present.
+
+    Keying on the full raw line would report a status change as a removal plus
+    an addition; keying on the player lets the diff surface ``status_change``.
+    """
+    raw = (entry.get("raw_line") or "").strip()
+    if ":" in raw:
+        return raw.split(":", 1)[0].strip().lower()
+    return raw.lower()
+
+
 def diff_injury_reports(prev: list[dict], curr: list[dict]) -> list[dict]:
     """Diff consecutive injury reports to detect status changes."""
-    def key(p):
-        return p.get("raw_line", "")
-    prev_map = {key(p): p for p in prev}
+    prev_map = {_player_key(p): p for p in prev}
+    curr_map = {_player_key(p): p for p in curr}
     changes = []
-    for p in curr:
-        k = key(p)
+    for k, p in curr_map.items():
         if k not in prev_map:
             changes.append({"player_line": k, "change": "new", "curr": p})
         elif prev_map[k].get("status") != p.get("status"):
             changes.append({"player_line": k, "change": "status_change",
                             "prev": prev_map[k], "curr": p})
-    for k in prev_map:
-        if k not in {key(p) for p in curr}:
-            changes.append({"player_line": k, "change": "removed", "prev": prev_map[k]})
+    for k, p in prev_map.items():
+        if k not in curr_map:
+            changes.append({"player_line": k, "change": "removed", "prev": p})
     return changes
 
 

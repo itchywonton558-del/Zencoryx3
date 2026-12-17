@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -96,6 +97,7 @@ def main():
             "oos_logloss": 0.60, "baseline_logloss": 0.69,
             "ledger_sealed": True, "strategy": "prop-9of10-edge",
             "source_url": p["source_url"], "verified": False,
+            "slate_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             "mode": "SIMULATED" if args.mode == "simulated" else "LIVE",
         }
         ok, failed = passes_gates(pick, GATES)
@@ -106,7 +108,7 @@ def main():
                             "disagreement", "blend", "estimator_a", "estimator_b",
                             "luck_z", "rotation_availability", "source_url", "verified", "mode")})
         if ok:
-            entry = ledger.seal({k: pick[k] for k in ("player", "league", "team", "model_prob", "edge")})
+            entry = ledger.seal({k: pick[k] for k in ("player", "league", "team", "model_prob", "edge", "slate_date")})
             pick["ledger_hash"] = entry["hash"]
             picks.append(pick)
 
@@ -154,13 +156,17 @@ def main():
     import random as _r
     rng = _r.Random(99)
     history, books = {}, {}
+    base_ts = datetime.now(timezone.utc)
     for m in markets["markets"]:
         ticker = m["ticker"]
         price = 0.50
         series = []
         for s in range(60):
             price = max(0.05, min(0.95, price + rng.gauss(0, 0.03)))
-            series.append({"ts": f"T+{s}s", "price": round(price, 4), "ticker": ticker})
+            # Real timestamps (not "T+Ns") so the chart's seconds/minutes/hours
+            # window selector filters on the x-axis. Still labeled SIMULATED.
+            ts = (base_ts - timedelta(seconds=60 - s)).isoformat()
+            series.append({"ts": ts, "price": round(price, 4), "ticker": ticker})
         history[ticker] = series
         books[ticker] = {"ticker": ticker, "mode": "SIMULATED",
                          "bids": [{"price": round(0.50 - 0.01 * i, 2), "contracts": 100 - i * 5} for i in range(5)],
@@ -170,7 +176,8 @@ def main():
     with open(os.path.join(DATA, "kalshi_orderbooks.json"), "w") as f:
         json.dump(books, f, indent=2)
 
-    trader = PaperTrader(os.path.join(DATA, "trades.json"), client=client, mode=args.mode)
+    trader = PaperTrader(os.path.join(DATA, "trades.json"), client=client,
+                         mode=args.mode, reset=(args.mode == "simulated"))
     for m in markets["markets"][:3]:
         trader.place(m["ticker"], "yes", 10, 52, strategy="kalshi-momentum-jump",
                      type_="single", league=m.get("topic", "unknown"))
@@ -180,6 +187,14 @@ def main():
     portfolio = trader.portfolio()
     with open(os.path.join(DATA, "portfolio.json"), "w") as f:
         json.dump(portfolio, f, indent=2)
+    # Resolution feed: every trade tracked to its YES/NO outcome.
+    resolutions = [{"ticker": t["ticker"], "side": t["side"],
+                    "resolution": t["resolution"], "pnl_cents": t["pnl_cents"],
+                    "mode": args.mode}
+                   for t in trader.trades if t["status"] == "resolved"]
+    with open(os.path.join(DATA, "resolutions.json"), "w") as f:
+        json.dump({"mode": "SIMULATED" if args.mode == "simulated" else "LIVE",
+                   "resolutions": resolutions}, f, indent=2)
     print(f"Portfolio: {portfolio}")
 
     # 5. Leaderboard + robustness

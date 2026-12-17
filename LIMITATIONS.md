@@ -71,7 +71,32 @@ says so.
 Until one of those happens, the honest headline is: **the machinery runs end to end and publishes
 nothing that isn't verified.**
 
-## 6. Archived work from other sessions
+## 6. Session `arena-ae5b5664` — Kalshi order schema + verification audit (2026-12-17)
+
+- **Fixed (live path).** `pipeline/kalshi/client.py` was posting to `POST /portfolio/orders`,
+  which Kalshi deprecated (HTTP 410). It now defaults to `POST /portfolio/events/orders` with the
+  unified-book payload: `side` is `bid`/`ask`, `price` is the YES-leg price in dollars (4 dp
+  string), `count` is a 2 dp string, plus `time_in_force`, `self_trade_prevention_type` and
+  `client_order_id`. Mapping: buy YES → bid, sell NO → bid, sell YES → ask, buy NO → ask; a NO leg
+  at `p` cents is the YES leg `100 − p` cents. Evidence:
+  https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/main/kalshi_toolbox/clients/kalshi_client.py
+  (commit 2026-12-13). The legacy payload stays available as `schema="legacy"`.
+- **Still open.** That schema is confirmed by a third-party repository, not by Kalshi's own docs,
+  and it has never been accepted by the demo host — the sandbox cannot reach `*.kalshi.co`
+  (F-10). The first `--mode live` order is the test.
+- **Also fixed** in the older trees that `legacy-validate.yml` still exercises: request-body
+  signing and the missing `/trade-api/v2` prefix (`src/kalshi_client.py`), the settlement stub
+  (`src/scheduler.py`), the injury-diff key (`src/fetchers.py`), duplicate ledger seals
+  (`src/ledger.py`) and `T+Ns` chart timestamps (`scripts/run_pipeline.py`).
+- **New checks.** `scripts/verify_sources.py` scans every committed data row for a source URL,
+  flags unverified rows, checks internal links and writes `docs/data/verification.json`
+  (rendered by `docs/verification.html`). `tests/test_kalshi_order_schema.py` intercepts
+  `urllib.request.urlopen` and asserts the exact order request — no network, no key.
+- **Honest ceiling.** Nothing here proves a Kalshi-accepted request. `pipeline/kalshi/signing.py`
+  already documented that ceiling; this session closes the order-schema half of it and leaves the
+  acceptance half explicitly open.
+
+## 7. Archived work from other sessions
 
 Earlier sessions in this repository published their own site and their own limitations document
 (`L-01`…`L-10`, including the Kalshi legacy order endpoint returning `410 Gone` and the demo market

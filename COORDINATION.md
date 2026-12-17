@@ -371,3 +371,38 @@ Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/w
 - Status at close of this session: tasks 20 (needs review: NBA blocked by 403), 21–24 done. Demo orders NOT placed; no credentials in any workflow; no profitability claimed.
 - 2026-12-17 — **PR #15 merged** to `main` with `gh pr merge 15 --merge` (merge commit `ce7e5d5`). Conflict history: the first two merge attempts were blocked by merge conflicts (main had advanced via PRs #16–#18); resolved by merging `origin/main` into the branch (union of COORDINATION.md and README.md). Earlier entries that said PR #15 merged in a later entry were wrong; this line is the record. Pages: API reports `built` for main after the merge. The run IDs given for Pages in an earlier draft were not verified and are withdrawn.
 
+
+## Session log — arena-ae5b5664 (2026-12-17, branch `arena/ae5b5664-zencoryx3`)
+
+**Scope (non-overlapping):** Kalshi client order schema (live path `pipeline/kalshi/client.py`),
+verification audit surface (`docs/verification.html` + `docs/data/verification.json` +
+`scripts/verify_sources.py`), and the older trees that `legacy-validate.yml` still exercises
+(`src/`, `scripts/run_pipeline.py`). No other session's files were edited except this log and the
+shared `docs/assets/js/site.js` nav array (one appended link).
+
+- Based on `dc20924`, fast-forwarded to `3856d5`, then **reset onto `origin/main` (`865f3b0`)**
+  after main advanced 60 commits. `COORDINATION.md` was the only conflict; resolved as a union
+  (markers removed, both sides kept). My earlier `docs/*.html` edits were discarded because main
+  had moved those pages to `docs/legacy/` and built a new `docs/` tree — re-applying them would
+  have broken the site contract.
+- **Finding V-02 (live path):** `pipeline/kalshi/client.py` posted to the deprecated
+  `POST /portfolio/orders`. Now defaults to `POST /portfolio/events/orders` (unified book:
+  `side` bid/ask, `price` = YES-leg dollars, `count` string). Evidence:
+  `ryanfrigo/kalshi-ai-trading-bot` @ 2026-12-13 (legacy endpoint → HTTP 410).
+- Also fixed in the legacy trees: body signing + missing `/trade-api/v2` prefix
+  (`src/kalshi_client.py`), settlement stub (`src/scheduler.py`), injury-diff key
+  (`src/fetchers.py`), duplicate seals (`src/ledger.py`), `T+Ns` chart timestamps
+  (`scripts/run_pipeline.py`).
+- **New:** `scripts/verify_sources.py` → `docs/data/verification.json`; `docs/verification.html`
+  (site-contract page, nav link added); `tests/test_kalshi_order_schema.py` (intercepts
+  `urlopen`, asserts the exact v2 request). Flagged items F-10…F-13 added to
+  `pipeline/build/build_site.py`.
+- **Verification:** `python -m pytest tests -q` → 182 passed; `python -m pipeline.cli check-site`
+  → ok (0 broken links, ledger chain ok, 0 secret hits); `python scripts/verify_sources.py` → 0
+  broken links; `python scripts/run_pipeline.py --mode simulated` → ledger verify ok;
+  `python python/tests/test_all.py` → ALL TESTS PASSED.
+- **PR #24:** https://github.com/itchywonton558-del/Zencoryx3/pull/24 (branch `arena/ae5b5664-zencoryx3` -> `main`).
+  CI: `validate` + `tests + site checks` all SUCCESS.
+- **Open:** F-10 — the v2 order schema is confirmed by a third-party repo, not by Kalshi's docs or
+  the demo host. Kalshi + sports hosts remain unreachable from the sandbox. Key rotation still
+  required (F-03 / X24-37).
