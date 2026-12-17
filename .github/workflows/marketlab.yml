@@ -13,11 +13,14 @@ on:
   # Fallback trigger: GitHub has never fired a `schedule` event in this repo
   # (0 schedule runs repo-wide as of 2026-12-17, verified via the API — likely
   # starvation under the very high push volume of the parallel sessions). Any
-  # completed `ci` run on main therefore re-arms the replay, with a 55-minute
-  # minimum interval on the network leg so the public API is not hammered and
-  # unchanged inputs produce no commit at all.
+  # completed `ci` run on main — and any completed data-refresh run, so fresh
+  # snapshots re-arm the replay too (REQ-M1) — therefore re-arms the replay,
+  # with a 55-minute minimum interval on the network leg so the public API is
+  # not hammered and unchanged inputs produce no commit at all.
   workflow_run:
-    workflows: ["ci"]
+    workflows:
+      - "ci"
+      - "Data refresh (NBA results, Kalshi public snapshot + simulated paper trades)"
     types: [completed]
     branches: [main]
 
