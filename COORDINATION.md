@@ -529,3 +529,13 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 
 ### Log
 - 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
+
+---
+
+## Current session claim — `arena/6052904a-zencoryx3` (2026-12-17)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | in progress | arena/6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
+
+Scope is limited to the credential-bearing daily workflow plus a test that prevents the unsafe route from returning. Current branch fixed by Arena; no alternate branch/worktree used. No Kalshi key is used or copied into files.
