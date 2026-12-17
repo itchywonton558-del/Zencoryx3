@@ -485,3 +485,14 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+## Safety follow-up — arena/0996689c-zencoryx3 (2026-12-17)
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| Prevent synthetic legacy runner inputs from reaching Kalshi demo account | done | arena/0996689c | `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py`, `COORDINATION.md` |
+
+- Finding: `scripts/run_pipeline.py --mode live` previously selected `simulated_players()` and generated synthetic odds/books, but still constructed a live Kalshi client and could submit resulting orders. This violates the provenance boundary and could contaminate the demo ledger.
+- Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
+- Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
+- Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.

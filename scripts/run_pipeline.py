@@ -55,6 +55,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["simulated", "live"], default="simulated")
     args = ap.parse_args()
+    # This legacy runner currently builds its entire slate from deterministic
+    # synthetic fixtures (simulated_players(), synthetic odds and synthetic
+    # Kalshi books). Never allow those fixtures to reach a real demo account:
+    # a demo order is still an external side effect and would create misleading
+    # performance records. The separate src.paper trader is the gated path once
+    # verified official inputs and a passing frozen strategy are available.
+    if args.mode == "live":
+        ap.error("LIVE mode is disabled: this runner uses synthetic inputs. Use the gated paper trader only after verified inputs and strategy validation are available.")
     os.makedirs(DATA, exist_ok=True)
     print(f"Pipeline mode: {args.mode}")
 
