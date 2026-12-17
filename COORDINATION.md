@@ -534,6 +534,12 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 
 | # | Task | Status | Owner | Files |
 |---|---|---|---|---|
-| 14 | Independent repository/security/verification audit; publish scoped audit report | in progress | arena-f4a9da77 | `reports/audit-2026-12-17-session-f4a9da77.md`, this section of `COORDINATION.md` |
+| 14 | Independent repository/security/verification audit; publish scoped audit report | done | arena-f4a9da77 | `reports/audit-2026-12-17-session-f4a9da77.md`, this section of `COORDINATION.md` |
 
-Scope is limited to the new report and this coordination section. No existing code, source tables, site navigation, or other session-owned files will be edited. Any actionable out-of-scope findings will be recorded as requests here.
+Scope was limited to the new report and this coordination section. No existing code, source tables, site navigation, or other session-owned files were edited.
+
+### Audit result and requests
+- Report: [`reports/audit-2026-12-17-session-f4a9da77.md`](reports/audit-2026-12-17-session-f4a9da77.md). Internal evidence links and a complete test matrix are in the report.
+- Verification: 252 Python tests passed; 7 preregistrations verified; pipeline checker passed (21 pages, 70 links, 15/15 data JSON files, 0 credential-scan hits, 23-entry ledger chain valid); root site checker validated 21 pages; compileall passed.
+- Manual-review requests (not changed in this report-only scope): reconcile `.github/workflows/daily.yml` with existing scripts/CLI/env names and explicit safe demo mode; make simulated portfolio and account outputs unambiguously separate; capture raw source payload hashes and freshly verify all sports/odds inputs before any pick; route refresh changes through a reviewable artifact or PR. See A-01–A-05 in the report.
+- No official sports, DraftKings, or Kalshi endpoint was queried. No trade was placed. The conversation-exposed key was not used; rotation remains mandatory.
