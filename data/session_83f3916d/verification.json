@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-12-17T15:51:41Z",
+  "session": "arena/83f3916d-zencoryx3",
+  "rows": {
+    "files": {
+      "events.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 2166,
+        "rows": 2166
+      },
+      "falsification.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "flagged.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "injuries.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "kalshi_sports.json": {
+        "sourced": 202,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 20,
+        "rows": 222
+      },
+      "ledger.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "market_lab.json": {
+        "sourced": 1000,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 1000
+      },
+      "markets.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 1086,
+        "rows": 1086
+      },
+      "paper.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "picks.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "projections.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "rotations.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "slate.json": {
+        "sourced": 16,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 8,
+        "missing": 0,
+        "derived": 0,
+        "rows": 24
+      },
+      "sources.json": {
+        "sourced": 35,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 35
+      },
+      "status.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "strategies.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "validation.json": {
+        "sourced": 0,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 0
+      },
+      "verification.json": {
+        "sourced": 7,
+        "sourced_nonallowlist": 1,
+        "flagged": 20,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 28
+      },
+      "verified_slate.json": {
+        "sourced": 141,
+        "sourced_nonallowlist": 0,
+        "flagged": 0,
+        "flagged_inherited": 0,
+        "missing": 0,
+        "derived": 0,
+        "rows": 141
+      }
+    },
+    "totals": {
+      "sourced": 1401,
+      "sourced_nonallowlist": 1,
+      "flagged": 20,
+      "flagged_inherited": 8,
+      "missing": 0,
+      "derived": 3272
+    },
+    "missing_samples": [],
+    "nonallowlist_samples": [
+      {
+        "file": "docs/data/verification.json",
+        "row_path": "$.sources[7]",
+        "url": "https://sportsbook.draftkings.com"
+      }
+    ]
+  },
+  "secrets": {
+    "findings": [
+      {
+        "file": "COORDINATION.md",
+        "line": 630,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "5d26d68c\u2026REDACTED"
+      },
+      {
+        "file": "COORDINATION.md",
+        "line": 630,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "5f64bdaa\u2026REDACTED"
+      },
+      {
+        "file": "COORDINATION.md",
+        "line": 630,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "81602790\u2026REDACTED"
+      },
+      {
+        "file": "COORDINATION.md",
+        "line": 631,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "436f5ba3\u2026REDACTED"
+      },
+      {
+        "file": "COORDINATION.md",
+        "line": 1399,
+        "pattern": "uuid_key_context",
+        "severity": "review",
+        "match": "01a28248\u2026REDACTED"
+      },
+      {
+        "file": "COORDINATION.md",
+        "line": 1399,
+        "pattern": "uuid_key_context",
+        "severity": "review",
+        "match": "01a2824b\u2026REDACTED"
+      },
+      {
+        "file": "LIMITATIONS.md",
+        "line": 58,
+        "pattern": "uuid_key_context",
+        "severity": "review",
+        "match": "6a77cab2\u2026REDACTED"
+      },
+      {
+        "file": "artifacts/signing_selfcheck.json",
+        "line": 4,
+        "pattern": "uuid_key_context",
+        "severity": "review",
+        "match": "6a77cab2\u2026REDACTED"
+      },
+      {
+        "file": "data/demo_exec/xv3_relay_state_20261217.json",
+        "line": 14,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "2d278c7d\u2026REDACTED"
+      },
+      {
+        "file": "docs/limitations.html",
+        "line": 144,
+        "pattern": "uuid_key_context",
+        "severity": "review",
+        "match": "6a77cab2\u2026REDACTED"
+      },
+      {
+        "file": "reports/demo/README.md",
+        "line": 24,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "01a28248\u2026REDACTED"
+      },
+      {
+        "file": "reports/demo/README.md",
+        "line": 25,
+        "pattern": "uuid_identifier",
+        "severity": "info",
+        "match": "01a2824b\u2026REDACTED"
+      },
+      {
+        "file": "scripts/demo_trade_run.py",
+        "line": 137,
+        "pattern": "pem_format_code",
+        "severity": "info",
+        "match": "-----BEG\u2026REDACTED"
+      },
+      {
+        "file": "src/kalshi/signing.py",
+        "line": 28,
+        "pattern": "pem_format_code",
+        "severity": "info",
+        "match": "-----BEG\u2026REDACTED"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 26,
+        "pattern": "pem_format_code",
+        "severity": "info",
+        "match": "-----BEG\u2026REDACTED"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 6,
+        "pattern": "uuid_key_context",
+        "severity": "review",
+        "match": "6a77cab2\u2026REDACTED"
+      },
+      {
+        "file": "tests/test_demo_trade_run.py",
+        "line": 304,
+        "pattern": "pem_format_code",
+        "severity": "info",
+        "match": "-----BEG\u2026REDACTED"
+      }
+    ],
+    "count": 17,
+    "critical_count": 0,
+    "compromised_key_body_present": false,
+    "by_pattern": {
+      "uuid_identifier": 7,
+      "uuid_key_context": 6,
+      "pem_format_code": 4
+    }
+  },
+  "ledger": {
+    "ok": true,
+    "entries": 23,
+    "head": "d09a5b2589e1ac58",
+    "problems": [],
+    "pipeline_cross_check": {
+      "ok": true,
+      "head": "d09a5b2589e1ac58",
+      "entries": 23
+    }
+  },
+  "prereg": {
+    "files": [
+      {
+        "file": "S0_null_control.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "10645bd53a3b8671"
+      },
+      {
+        "file": "S1_nine_of_ten.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "9fc046f5dc1b69d3"
+      },
+      {
+        "file": "S2_minutes_redistribution.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "cc14b5861f00e9c4"
+      },
+      {
+        "file": "S3_b2b_road_fade.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "65c5d47b29a71425"
+      },
+      {
+        "file": "S4_rho_parlay_2leg.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "98286e71f174bf50"
+      },
+      {
+        "file": "S5_disagreement_veto.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "24b35ae7d95776ad"
+      },
+      {
+        "file": "S6_market_anchor_prior.json",
+        "ok": true,
+        "matches_lockfile": true,
+        "sha256": "a80e0eab70d0692a"
+      }
+    ],
+    "count": 7
+  },
+  "site_check": {
+    "checked_at": "2026-12-17T15:51:41Z",
+    "ok": false,
+    "failures": [
+      "session-83f3916d.html: missing shared nav mount (#site-nav)",
+      "session-83f3916d.html: missing footer mount (#page-footer)",
+      "broken link -> session-83f3916d.html: assets/css/style.css"
+    ],
+    "checks": {
+      "data_files": 19,
+      "data_files_parsed": 19,
+      "internal_links": 95,
+      "data_links": 18,
+      "secret_scan_hits": 0,
+      "ledger": {
+        "ok": true,
+        "entries": 23,
+        "head": "d09a5b2589e1ac58"
+      },
+      "prereg_verified": 7,
+      "gate_honesty": true
+    },
+    "pages": 26
+  },
+  "mode": "READ_ONLY_AUDIT",
+  "note": "No values were inferred or filled; blank rows stay blank and are flagged."
+}

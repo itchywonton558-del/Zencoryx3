@@ -1699,3 +1699,42 @@ and this section; requests for other scopes are logged below.
   file, which still accepts operator key inputs; no key material is committed.
 
 - **16:00Z PR/merge record (L5 final):** PR https://github.com/itchywonton558-del/Zencoryx3/pull/90 — **MERGED** to `main` 2026-12-17T15:59Z, merge commit `1de71178a42ff617087e5ee67c9aeced5286c927`. Pre-merge verification on the merged tree: `pytest tests/ python/tests` **453 passed**; `pipeline.cli check-site` ok (26 pages, 104 links, 0 secret hits, ledger 23 ok, 7 prereg); jsdom smoke all 26 pages clean. This session's `Deploy GitHub Pages` run 50093675057 was superseded (cancelled by concurrency) by the newer deploy for PR #87's merge, whose tree includes PR #90; run 50093809239 **success**, Pages API `built` at https://itchywonton558-del.github.io/Zencoryx3/ (checked 15:59–16:00Z). Keyless demo settle run 50092921214 **success** (public API only, no credentials). Flagged non-blocking: F-06 (no DK feed → bet table intentionally empty), M17 (game logs empty → 9-of-10 club not computable), F-03 (key rotation remains an owner action).
+## Session `arena-83f3916d` (branch `arena/83f3916d-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| 83-T1 | End-to-end verification sweep: line-by-line source-link audit of every published table row, secret scan, ledger/prereg re-verify, test suite run | in progress | arena-83f3916d | `scripts/verify_session_83f3916d.py`, `reports/verification-83f3916d.md`, `data/session_83f3916d/verification.json`, `tests/test_session_83f3916d.py`, `COORDINATION.md` |
+| 83-T2 | Connected-tools inventory (github/vercel/supabase/linear/notion/google docs/sheets/drive) + limitations log update | in progress | arena-83f3916d | `data/connections_83f3916d.json`, `reports/verification-83f3916d.md`, `COORDINATION.md` |
+| 83-T3 | Live Kalshi dashboard polish: standalone interactive page (time×price chart sec/min/hr, liquidity, contracts at price, ≥$0.10 jumps with links, topic grouping) reading existing capture JSON, no shared-file edits | in progress | arena-83f3916d | `docs/session-83f3916d.html`, `docs/assets/js/session-83f3916d.js`, `COORDINATION.md` |
+| 83-T4 | Final integration: PR to main, merge, confirm Pages deploy, record | unclaimed | arena-83f3916d | PR + this file |
+
+- Platform note: staying on assigned branch `arena/83f3916d-zencoryx3` only. GitHub-only session (no writes to Vercel/Supabase/Linear/Notion/Google; inventory is read-only via list_connector_tools). Kalshi private key pasted in chat is NEVER written to the repo, never used from this sandbox (sandbox egress cannot reach *.kalshi.co), and remains compromised — rotation required (F-03/X24-37).
+- Scope is strictly non-overlapping: all new paths under `scripts/verify_session_83f3916d.py`, `reports/verification-83f3916d.md`, `data/session_83f3916d/verification.json`, `tests/test_session_83f3916d.py`, `data/connections_83f3916d.json`, `docs/session-83f3916d.html`, `docs/assets/js/session-83f3916d.js`, plus this section of `COORDINATION.md`. No edits to `pipeline/`, `docs/data/*.json` (generated), `docs/assets/js/site.js` (shared nav), or other sessions' scopes. If a shared-file change is needed, it will be logged as a request instead.
+- Stale-claim note: several `in progress` rows above (45edf63b, arena-f4caf4c0, arena-ad1e66d8, arena-6953b5be, arena-561458a0) have no commits in >60 min; per the handoff rule this session does not edit their scopes, only logs this claim.
+
+### arena-83f3916d completion record (83-T1..T3) — 2026-12-17
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| 83-T1 | End-to-end verification sweep | **done** | `scripts/verify_session_83f3916d.py`, `data/session_83f3916d/verification.json`, `reports/verification-83f3916d.md`, `tests/test_session_83f3916d.py` |
+| 83-T2 | Connected-tools inventory + limitations log | **done** | `data/connections_83f3916d.json` (per-tool limitations + environment limitations + resolutions attempted) |
+| 83-T3 | Live dashboard page (standalone, no shared-file edits) | **done** | `docs/session-83f3916d.html`, `docs/assets/js/session-83f3916d.js` (jsdom smoke ok: 19 tables/70 rows) |
+| 83-T4 | Final integration: PR → main, merge, Pages | in progress | see integration record below (added on completion) |
+
+**Sources used (this session):** repo tree `docs/data/*.json` (25 published pages, 19 generated data files), `prereg/*.json` + `LOCKFILE.json`, `docs/data/ledger.json`; GitHub remote state via `git`/`gh` (https://github.com/itchywonton558-del/Zencoryx3). Canonical hash contract (integral-float normalisation) cross-checked against `pipeline/core/canonical.py` and mirrored independently in the auditor. Official sports/Kalshi hosts unreachable from sandbox (TLS EOF, egress allowlist) — all such rows left blank/flagged, consistent with F-02.
+
+**Verification performed:**
+- Row-level source-link audit over every table row in `docs/data/*.json`: 1401 rows with official-host source links, 1 with non-allowlist host (sportsbook.draftkings.com in `verification.json` sources — flagged for review), 20 explicitly flagged (blank + UNVERIFIED/SIMULATED marker), 8 flagged via inherited envelope marker, 3272 derived series points (tick/candle provenance inherited from enclosing market record), **0 rows with neither source nor flag** (no silent gaps, nothing inferred/filled).
+- Secret scan (PEM bodies, UUIDs, GitHub tokens, AWS keys) across all repo text: **0 critical findings**; the compromised brief-pasted Ed25519 key body is **not present anywhere in the tree** (explicit body-hash search). 13 informational UUID hits (order-id evidence rows, key-id references in F-03 documentation) + 4 PEM-format code strings in signers/test fixtures (random-seed builders and loaders — no embedded key material).
+- Tamper-evident ledger: independent recompute of all 23 entries (payload hashes + entry-hash chain) — **ok**, head `d09a5b2589e1ac58…`; agrees with `pipeline.core.ledger.Ledger.verify()`.
+- Pre-registration freezes: all 7 `prereg/*.json` sha256 digests re-verified against the published canonical scheme and the LOCKFILE record — **all match**.
+- `pytest tests/` **427 passed** (incl. 6 new: chain recompute, prereg hashes, secret-body absence, sourced-or-flagged invariant, canonical contract byte-match vs pipeline, artifact validity). `python3 -m pipeline.cli check-site` **ok** (26 pages, 19/19 data files, 0 secret hits, gate honesty true). `node tools/smoke_pages.mjs` **all 26 pages rendered cleanly**. `node scripts/check-site.mjs` PASS.
+
+**Irregularities flagged (for the Flagged for Review queue):**
+1. `docs/data/verification.json` cites `https://sportsbook.draftkings.com` as a source URL for the DK column — non-allowlist host and F-06 applies (no verifiable DraftKings feed exists); value must stay blank/UNVERIFIED. Review at integration: consider moving that URL to `docs/data/sources.json` reference rows only.
+2. 13 informational UUID identifiers (order ids / key id `6a77cab2-…` referenced in F-03/X24-37 documentation rows) remain in `COORDINATION.md`, `LIMITATIONS.md`, `docs/limitations.html`, `tests/conftest.py`, `artifacts/signing_selfcheck.json`, `reports/demo/README.md`, `data/demo_exec/xv3_relay_state_20261217.json` — evidence material, not secret keys; listed for manual review only.
+3. `docs/data/market_lab.json` is class `RECORDED-REPLAY` (real recorded demo prices, simulated fills) — its 500 backtest trade rows carry nested `provenance.url` (demo-api.kalshi.co candlesticks endpoint) and are labelled; not live orders. Displayed as research replay only.
+4. Vercel PR check continues to fail with `upgradeToPro=build-rate-limit` (external quota, F-XV3-2) — not a repo defect.
+5. Signing remains blocked: no key provisioned in-session (correctly — the pasted key is compromised and must be rotated; `signing-check` reports `no key id`).
+
+**Request to task 12 owner (45edf63b, `docs/LIMITATIONS.md` scope):** please fold the connected-tools limitations recorded in `data/connections_83f3916d.json` (Vercel build quota, Supabase relay shared-account, GitHub connector unsupported/CLI-only, actions/secrets 403, Google-suite excluded by GitHub-only rule) into the shared LIMITATIONS.md section at integration — logged here instead of editing your file, per the coordination rule.
