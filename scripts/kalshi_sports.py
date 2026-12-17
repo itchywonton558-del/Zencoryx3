@@ -436,6 +436,7 @@ def capture(
     base: str,
     *,
     top: int = 12,
+    top_props: int = 8,
     max_points: int = 400,
     max_resolutions: int = 25,
     market_pages: int = 2,
@@ -586,15 +587,33 @@ def capture(
 
     tradable = [m for m in open_markets if not is_decided(m)]
     decided = [m for m in open_markets if is_decided(m)]
-    tradable.sort(key=rank, reverse=True)
-    tracked = tradable[:top]
+
+    # A player prop carries a strike and a participant; a game market carries neither. They are
+    # published as two groups, because game-winner volume would otherwise bury every prop.
+    for market in tradable + decided:
+        market["kind"] = (
+            "prop"
+            if (
+                market.get("floor_strike") is not None
+                or market.get("cap_strike") is not None
+                or market.get("primary_participant_key") is not None
+            )
+            else "game"
+        )
+
+    games = sorted((m for m in tradable if m["kind"] == "game"), key=rank, reverse=True)
+    props = sorted((m for m in tradable if m["kind"] == "prop"), key=rank, reverse=True)
+    tracked = games[:top] + props[:top_props]
     document["markets"] = tracked
     document["truncation"] = {
         "markets_seen": len(open_markets),
         "markets_tradable": len(tradable),
         "markets_excluded_decided": len(decided),
         "markets_published": len(tracked),
+        "games_tradable": len(games),
+        "props_tradable": len(props),
         "top": top,
+        "top_props": top_props,
         "note": (
             "Only the highest-24h-volume open markets that are not effectively decided "
             "(mid outside 0.02-0.98, or unquoted) get books, candles and chart space. "
@@ -658,6 +677,8 @@ def capture(
     document["provenance"] = fetcher.provenance
     document["errors"] = fetcher.errors
     document["counts"] = {
+        "games_published": sum(1 for m in tracked if m.get("kind") == "game"),
+        "props_published": sum(1 for m in tracked if m.get("kind") == "prop"),
         "requests": len(fetcher.provenance),
         "requests_ok": sum(1 for p in fetcher.provenance if p["status"] == 200),
         "series_checked": len(document["series_status"]),
@@ -707,7 +728,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", default=DEFAULT_BASE, help="Trade API base URL (default: demo)")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output JSON path")
-    parser.add_argument("--top", type=int, default=12, help="open markets to publish in detail")
+    parser.add_argument("--top", type=int, default=12, help="game markets to publish in detail")
+    parser.add_argument("--top-props", type=int, default=8, help="player-prop markets to publish")
     parser.add_argument("--max-points", type=int, default=400, help="chart points per market")
     parser.add_argument("--max-resolutions", type=int, default=25, help="settled rows per series")
     parser.add_argument("--market-pages", type=int, default=2, help="pages of 200 open markets per series")
@@ -725,6 +747,7 @@ def main(argv: list[str] | None = None) -> int:
     document = capture(
         args.base,
         top=args.top,
+        top_props=args.top_props,
         max_points=args.max_points,
         max_resolutions=args.max_resolutions,
         market_pages=args.market_pages,

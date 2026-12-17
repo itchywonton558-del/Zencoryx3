@@ -146,7 +146,8 @@
       button.addEventListener("click", () => {
         state.league = key;
         renderChips(state.doc);
-        renderMarkets(state.doc);
+        renderMarkets(state.doc, "game", "market-table");
+        renderMarkets(state.doc, "prop", "prop-table");
       });
       host.appendChild(button);
     };
@@ -155,9 +156,11 @@
     leagues.forEach((l) => make(l.key, l.label, l.markets || 0));
   }
 
-  function visibleMarkets(doc) {
+  function visibleMarkets(doc, kind) {
     const markets = (doc && doc.markets) || [];
-    return state.league === "all" ? markets : markets.filter((m) => m.league === state.league);
+    return markets
+      .filter((m) => (kind ? (m.kind || "game") === kind : true))
+      .filter((m) => state.league === "all" || m.league === state.league);
   }
 
   function leagueLabel(doc, key) {
@@ -165,11 +168,13 @@
     return league ? league.label : key || "—";
   }
 
-  function renderMarkets(doc) {
-    const rows = visibleMarkets(doc);
+  function renderMarkets(doc, kind, hostId) {
+    const rows = visibleMarkets(doc, kind);
     const labelFor = (key) => leagueLabel(doc, key);
-    Z.table(Z.q("market-table"), {
-      empty: "No open markets in this topic in the current capture.",
+    Z.table(Z.q(hostId), {
+      empty: kind === "prop"
+        ? "No quoted player-prop market in this topic in the current capture."
+        : "No quoted game market in this topic in the current capture.",
       rowClass: (row) => (row.ticker === state.ticker ? "is-selected" : ""),
       columns: [
         { label: "Market", render: (row) => {
@@ -201,7 +206,8 @@
 
   function selectMarket(ticker) {
     state.ticker = ticker;
-    renderMarkets(state.doc);
+    renderMarkets(state.doc, "game", "market-table");
+    renderMarkets(state.doc, "prop", "prop-table");
     renderChart();
     renderLadder();
   }
@@ -532,7 +538,8 @@
     renderBadge(doc);
     renderStats(doc);
     renderChips(doc);
-    renderMarkets(doc);
+    renderMarkets(doc, "game", "market-table");
+    renderMarkets(doc, "prop", "prop-table");
     renderWindowButtons();
     renderChart();
     renderLadder();
