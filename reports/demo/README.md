@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-17T05:23:43Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-17T05:44:25Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -22,19 +22,25 @@ Generated: 2026-12-17T05:23:43Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 5 | 2026-12-17T04:10:00Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC17H05-UP` | -30.0¢/3.1min | yes | 99.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H05-UP) |
 | 6 | 2026-12-17T04:10:00Z | KXNHLSPREAD | `KXNHLSPREAD-26DEC16NYICOL-COL4` | -19.0¢/3.1min | yes | 8.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNHLSPREAD-26DEC16NYICOL-COL4) |
 | 7 | 2026-12-17T04:35:25Z | KXNBAPTS | `KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5` | -12.0¢/25.7min | yes | 52.0¢ | 01a28248-96c8-77cd-bf95-26bb7b63227c | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5) |
-| 8 | 2026-12-17T04:38:14Z | KXNBAPTS | `KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5` | -12.0¢/2.83min | yes | 89.0¢ | 01a2824b-2af0-702b-a563-9ea7b878cc08 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5) |
+| 8 | 2026-12-17T04:38:14Z | KXNBAPTS | `KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5` | -12.0¢/2.83min | yes | 89.0¢ | 01a2824b-2af0-702b-a563-9ea7b878cc08 | settled | yes | 0.1 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5) |
 | 9 | 2026-12-17T04:41:03Z | KXITFWMATCH | `KXITFWMATCH-26DEC16LINAPI-LIN` | -13.0¢/2.82min | yes | 48.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16LINAPI-LIN) |
 
-Settled: 0 · won: 0 · net PnL: **$0** · fees: $0.03 · open: 2 · rejected: 7
+Settled: 1 · won: 1 · net PnL: **$0.1** · fees: $0.03 · open: 1 · rejected: 7
+
+### By topic
+
+| Topic | Settled | Won | PnL $ |
+|---|---|---|---|
+| KXNBAPTS | 1 | 1 | 0.1 |
 
 ## Tamper-evident ledger
 
-- entries: 18 · head `6604de4f247ff0421056995ad9256663b60ab30da70aedab85f169834587940d` · recomputed locally: **VERIFIED**
+- entries: 19 · head `f552158c7ae147f356fb09116c5698580951a8b20f8d3e1b03a67cae620887a6` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
 
-- `insufficient sample (0/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
+- `insufficient sample (1/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
 - This report does not claim profitability; see [Flagged for review](../../flagged.html) for open items.
 
 ## Sources
