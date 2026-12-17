@@ -4,13 +4,12 @@ name: Demo trades (Kalshi demo exchange)
 # only (scripts/demo_trade_run.py). No synthetic inputs — the runner refuses to
 # trade without a signed client and only signals from live exchange snapshots.
 #
-# Credentials: the integration token cannot set repository secrets (HTTP 403 on
-# actions/secrets), so the scheduled pass runs keyless (observe + settle via the
-# public API) and the trading pass takes the key id / private key as
-# workflow_dispatch inputs. Inputs are visible only to repo collaborators
-# (private repo), never enter git history, and are never echoed to logs.
-# If KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are added later, dispatch and
-# schedule pick them up automatically as a fallback.
+# Credentials: key id and private key are read only from repository Actions
+# secrets. Never accept private-key material as workflow_dispatch input: dispatch
+# inputs are not an appropriate secret store. Without configured secrets, the
+# cycle safely falls back to a
+# keyless observe/settle pass. Provision a newly rotated key through GitHub's
+# repository/environment secret settings; do not paste it into a dispatch form.
 on:
   push:
     # Registers the workflow on every push here and on main, running the
@@ -29,14 +28,6 @@ on:
         type: choice
         options: [cycle, settle, observe, probe, report]
         default: cycle
-      key_id:
-        description: "Kalshi demo API key id (leave empty to use repo secret / keyless)"
-        required: false
-        default: ""
-      private_key:
-        description: "Kalshi demo Ed25519 private key, PEM (leave empty for keyless)"
-        required: false
-        default: ""
       poll_minutes:
         description: "Minutes to poll for >=10c jumps (cycle mode)"
         required: false
@@ -81,8 +72,8 @@ jobs:
 
       - name: Run demo trade pass
         env:
-          KALSHI_KEY_ID: ${{ inputs.key_id || secrets.KALSHI_KEY_ID || secrets.KALSHI_ACCESS_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ inputs.private_key || secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID || secrets.KALSHI_ACCESS_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           MODE="${{ inputs.mode || 'settle' }}"       # schedule -> keyless settle

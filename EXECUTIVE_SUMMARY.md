@@ -149,3 +149,14 @@ beyond rotating the Kalshi key and reviewing flagged items.
   `pipeline.cli check-site` ok (25 pages, 20 data files, 94 links, 0 secret
   hits, ledger 23 entries ok, gate_honesty true); `python/site_check.py` ok
   (22 pages validated).
+
+### Correction (post-merge of origin/main 07768d0, same day)
+- A parallel session's `demo_trades.yml` passes at 15:37Z/15:39Z committed
+  `data/demo/summary.json`: 9 trades, 2 settled (1 won), net **−$0.44** incl.
+  $0.03 fees, 7 rejected, gate insufficient sample (2/200). Its own probe says
+  `auth_ok: false` / "no signer", which sits uneasily with its "real orders"
+  disclaimer — flagged for review (F-21 addendum in COORDINATION log), not
+  counted as authenticated execution. The credential-transport audit
+  (PR #79, `reports/audit-2026-12-17-session-259925ea.md`) removed dispatch-input
+  keys entirely; secrets-only from now on. My earlier "no live_demo evidence"
+  referred specifically to `demo_live.yml`/`reports/live_demo/`, which remains absent.
