@@ -1,0 +1,33 @@
+{
+ "ledger": {
+  "entries": 28,
+  "head": "07e6d14f10e7e009260c75c611fa5d37f548c4db0da9382a0e27b9a98035ed1e",
+  "verifies": true
+ },
+ "net_pnl_usd_settled": -0.44,
+ "run": {
+  "adopted_from_account": 0,
+  "dry_run": false,
+  "errors": [],
+  "observations": 5,
+  "orders_placed": 1,
+  "reconcile": {
+   "fills_adopted": 0,
+   "fills_fetch": {
+    "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
+    "fetched": 0,
+    "ok": false
+   },
+   "orders_adopted": 0,
+   "orders_fetch": {
+    "error": "HTTP 401 http: HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
+    "fetched": 0,
+    "ok": false
+   },
+   "total_adopted": 0
+  },
+  "settled_this_run": 0,
+  "signals": 4
+ },
+ "settled_total": 2
+}

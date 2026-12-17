@@ -30,7 +30,7 @@ async function loadAll() {
     setStatus("No market snapshot yet (data/site/kalshi/state.json missing). The scheduled job writes it.", "bad");
   }
   try { ticks = await getLines(TICKS); } catch (e) { ticks = []; }
-  renderTopics(); renderTable(); renderPaper();
+  renderTopics(); renderTable(); renderPaper(); renderAllJumps(); renderPortfolio();
   if (selected) selectMarket(selected);
 }
 
@@ -128,6 +128,48 @@ async function loadOrderbook(ticker) {
     const m = state[ticker] || {};
     el.innerHTML = `<tr><td>top of book (snapshot)</td><td>YES ${fmt(m.yes_ask)} ask</td><td>${m.yes_ask_size ?? "—"} YES · ${m.no_ask_size ?? "—"} NO</td><td>data/site/kalshi/state.json</td></tr>
       <tr><td colspan="4" class="mut">Full depth needs the live API from the browser (blocked here). Showing top-of-book from the snapshot.</td></tr>`;
+  }
+}
+
+function renderAllJumps() {
+  const el = document.getElementById("allJumps"); if (!el) return;
+  const cutoff = Date.now() / 1000 - 86400;
+  const byTicker = {};
+  ticks.forEach(t => { if (t.ticker && t.last != null) (byTicker[t.ticker] = byTicker[t.ticker] || []).push(t); });
+  const out = [];
+  Object.entries(byTicker).forEach(([tk, rows]) => {
+    rows.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    for (let i = 1; i < rows.length; i++) {
+      const t = Date.parse(rows[i].ts) / 1000;
+      if (!(t >= cutoff)) continue;
+      const d = rows[i].last - rows[i - 1].last;
+      if (Math.abs(d) >= JUMP_CENTS) out.push({ tk, ts: rows[i].ts, t, delta: d, title: rows[i].title });
+    }
+  });
+  out.sort((a, b) => b.t - a.t);
+  el.innerHTML = out.length ? out.slice(0, 25).map(x => {
+    const q = encodeURIComponent((x.title || x.tk) + " news");
+    return `<div>⚠️ ${esc(new Date(x.ts).toLocaleString())} · <b>${esc(x.title || x.tk)}</b> · move ${x.delta > 0 ? "+" : ""}${x.delta.toFixed(0)}¢ ·
+      <a href="${LIVE_API}/markets/${encodeURIComponent(x.tk)}" target="_blank" rel="noopener">market</a> ·
+      <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">search news (not verified)</a></div>`;
+  }).join("") : `<span class="mut">No ≥ ${JUMP_CENTS}¢ moves recorded in the last 24 h.</span>`;
+}
+
+const DEMO_SUMMARY = "data/demo/summary.json";
+async function renderPortfolio() {
+  const el = document.getElementById("portfolio"); if (!el) return;
+  try {
+    const s = await getJSON(DEMO_SUMMARY);
+    const won = s.won ?? "—", total = s.trades_total ?? "—";
+    el.innerHTML = `<p>Strategy <b>${esc(s.strategy_id || "—")}</b> · generated ${esc(s.generated_at || "—")} ·
+      orders ${total} · settled <b>${s.settled_total ?? 0}</b> (won ${won}) ·
+      settled net P&amp;L <b>$${(s.net_pnl_usd_settled ?? 0).toFixed(2)}</b> · open ${s.open_total ?? 0} ·
+      gate: <b>${esc(s.gates?.status || "—")}</b></p>
+      <p class="mut">Ledger ${s.ledger?.entries ?? "—"} entries, head <code>${esc(String(s.ledger?.head || "").slice(0, 12))}…</code>,
+      verifies ${s.ledger?.verifies ? "✓" : "—"}. <a href="demo-trades.html">Per-order ledger →</a></p>
+      <p class="mut">${esc(s.disclaimer || "")}</p>`;
+  } catch (e) {
+    el.innerHTML = `<span class="mut">No demo summary yet (<code>data/demo/summary.json</code> is written by the signed demo cycle).</span>`;
   }
 }
 

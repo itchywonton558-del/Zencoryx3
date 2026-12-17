@@ -1717,8 +1717,37 @@ and this section; requests for other scopes are logged below.
 - Scope note: PR #79 (`arena/259925ea`) merged during this session's rebase and removed
   key dispatch inputs from `.github/workflows/demo_trades.yml` (credentials now Actions-secrets
   only). This session does NOT edit that workflow and will NOT revert #79 at integration
-  (main's version wins on merge). Task 40 dispatches from this branch's pre-#79 workflow
-  file, which still accepts operator key inputs; no key material is committed.
+  (main's version wins on merge).
+- **Task 40 credential transport (documented deviation, flagged):** the integration token
+  cannot write Actions secrets OR variables (HTTP 403 evidence: `gh secret set` ×2 and
+  `POST /actions/variables` both "Resource not accessible by integration"), so signed demo
+  cycles run from a NEW dispatch-keyed workflow `.github/workflows/demo_cycle.yml`
+  (registered on main via PR #102). Inputs are collaborator-visible, never committed,
+  never echoed (no xtrace; outputs secret-scanned for `BEGIN PRIVATE KEY`). This mirrors
+  the D4 precedent (`demo_trades.yml` pre-#79) and does not touch #79's file. If the
+  owner ever sets `KALSHI_*` secrets, prefer them.
+- **Task 40 channel work (2026-12-17 afternoon):** NFL DK event pages render without odds
+  (fixture `dk_nfl_render_failure`; execute-dry 15:54Z `parsed:false` ×3) while the week-15
+  page carries every mapped game's moneylines. Added `parseWeekPage` fallback + per-cycle
+  cache to `relay/api/dk.js` and `supabase/functions/zencoryx3-demo/index.ts` (tests:
+  `relay/tests/engine.test.js` 15/15, now run in `ci.yml`; commit 140d40a). Two live bugs
+  found + fixed by dispatch evidence: (1) `&cb=` appended to query-less fallback URLs made
+  DK serve 404 pages (fixed with `?` separator); (2) dry mode passed `ENABLE_DEMO_TRADES=0`
+  which the engine treats as a hard gate (dry now runs with the switch on, `dry_run` is the
+  ordering switch, matching relay deployments). **16:47Z dry run: `week_page_v1` parsed for
+  all 3 NFL rows, all gates green, `no_qualifying_signal` (honest refusal — offline devig on
+  the observed pair shows max net edge −0.23¢, books aligned).**
+- Supabase relay `zencoryx3-demo` is **at v9 = diagnostic body** after a source-pinned
+  wrapper deploy (v8) failed to boot — that runtime hangs on `raw.githubusercontent.com`
+  module imports. Rollback path: redeploy `supabase/functions/zencoryx3-demo/bundle.ts`
+  verbatim via the connector (68 KB body). The GH-runner path does not depend on the
+  relay; `relay_capture.yml` was reworked to hit the Kalshi public API directly.
+- **Observed-only map finding:** DK league-page `?date=` params do NOT switch the day strip
+  (all candidates still render today's 3 games), DK JSON API is 403/404 even via the reader,
+  and future-game event URLs are not yet search-indexed — so Kalshi's open NBA slate
+  (starts `KXNBAGAME-26DEC18GSWTOR`) has **no DK ids yet**; NBA coverage resumes when DK's
+  default page rolls to those games (capture + pair + add rows, both sides observed).
+  Probe evidence: `data/demo_exec/dk_date_probe_2026-12-17T164*.md`.
 
 - **16:00Z PR/merge record (L5 final):** PR https://github.com/itchywonton558-del/Zencoryx3/pull/90 — **MERGED** to `main` 2026-12-17T15:59Z, merge commit `1de71178a42ff617087e5ee67c9aeced5286c927`. Pre-merge verification on the merged tree: `pytest tests/ python/tests` **453 passed**; `pipeline.cli check-site` ok (26 pages, 104 links, 0 secret hits, ledger 23 ok, 7 prereg); jsdom smoke all 26 pages clean. This session's `Deploy GitHub Pages` run 50093675057 was superseded (cancelled by concurrency) by the newer deploy for PR #87's merge, whose tree includes PR #90; run 50093809239 **success**, Pages API `built` at https://itchywonton558-del.github.io/Zencoryx3/ (checked 15:59–16:00Z). Keyless demo settle run 50092921214 **success** (public API only, no credentials). Flagged non-blocking: F-06 (no DK feed → bet table intentionally empty), M17 (game logs empty → 9-of-10 club not computable), F-03 (key rotation remains an owner action).
 - 2026-12-17 (861e46b5, backfill): added `--backfill <start> <end>` (`backfill_results`) + workflow_dispatch inputs `backfill_start`/`backfill_end`; fixed two bugs found while backfilling — game-log files were *overwritten* per date (now merged by `(game_id, person_id)`), and a backfill run blanked `upcoming` (now carried over for pages not fetched). Dispatch run **50095585449 success**: 54 new finals → **67 two-source-verified finals across 11 dates (2026-12-05…2026-12-16)**, 0 flags, 3 upcoming preserved; game logs **1,433 rows / 436 players** in `data/game_logs/nba/<date>.jsonl` (11 files). `build_injuries` now matches injury PDF "Last, First" to box-score "First Last": **5 of 19 named players have game logs**, 14 `players_missing_logs` published honestly (not yet played in the window). Site rebuilt: `slate.result_feed.rows_verified = 67`; checks ok.

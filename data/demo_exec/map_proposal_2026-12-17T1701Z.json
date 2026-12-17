@@ -1,0 +1,12 @@
+{
+ "generated_at": "2026-12-17T1701Z",
+ "kalshi_capture": "data/demo_exec/capture_kxnbagame_2026-12-17T1553Z.json",
+ "dk_captures": [
+  "data/demo_exec/capture_dk_nfl_2026-12-17T1553Z.md",
+  "data/demo_exec/capture_dk_nba_2026-12-17T1553Z.md"
+ ],
+ "existing_map_rows": 16,
+ "proposals": [],
+ "skipped": [],
+ "_comment": "PROPOSAL ONLY \u2014 add rows to relay/api/dk_event_map.json + supabase/functions/zencoryx3-demo/map.ts only after review; both sides above were observed in the listed captures."
+}

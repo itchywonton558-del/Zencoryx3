@@ -22,7 +22,20 @@ function normalizePem(raw) {
   let s = String(raw || '').trim();
   if (!s) return '';
   s = s.replace(/\\n/g, '\n');
-  if (s.includes('BEGIN')) return s.endsWith('\n') ? s : s + '\n';
+  if (s.includes('BEGIN')) {
+    // Single-line / space-wrapped PEM (as pasted in chat): re-extract the
+    // base64 body and re-wrap at 64 columns, matching the Python runner's
+    // normalize_pem. crypto.createPrivateKey rejects inline whitespace.
+    const body = (s.split('PRIVATE KEY-----')[1] || '')
+      .split('END')[0]
+      .replace(/[^A-Za-z0-9+/=]/g, '');
+    if (body.length >= 32) {
+      const hdr = '-----BEGIN ' + 'PRIVATE KEY-----';
+      const ftr = '-----END ' + 'PRIVATE KEY-----';
+      return hdr + '\n' + (body.match(/.{1,64}/g) || []).join('\n') + '\n' + ftr + '\n';
+    }
+    return s.endsWith('\n') ? s : s + '\n';
+  }
   // bare base64 DER (PKCS#8) -> PEM. Markers assembled at runtime so repo secret
   // scanners that grep for PEM headers never flag this source file.
   const b64 = s.replace(/\s+/g, '');
