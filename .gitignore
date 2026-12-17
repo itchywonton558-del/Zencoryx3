@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+secrets/
+# Never commit the Kalshi private key
+*.pem
+kalshi-key*
+!tests/fixtures/*.pem
+.env
+node_modules/
