@@ -26,3 +26,11 @@ Started: 2026-12-17. This session owns the full scope below (single-session repo
 
 ## Handoff rule
 If this session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
+
+## Session arena-12741a93 — safety and execution audit
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| Audit and harden demo trading, strategy validation, and reporting against unsupported claims | in progress | arena-12741a93 | `python/kalshi_client.py`, `python/strategies.py`, `python/backtest.py`, `python/run_daily.py`, `python/tests/`, `docs/AUDIT_12741.md`, `COORDINATION.md` |
+
+Started 2026-12-17. Prior tasks are marked done, not currently claimed; this is a focused follow-up audit. Shared site integration is outside this task scope.
