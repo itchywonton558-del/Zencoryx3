@@ -182,6 +182,10 @@ def build_document(capture_path: str = DEFAULT_CAPTURE,
                 "published" if any(s["verdict"] == "published" for s in signals)
                 else "candidate" if any(s["verdict"] == "candidate" for s in signals)
                 else "blocked"),
+            # Top-level source_url: the repo-wide row auditor
+            # (scripts/verify_session_83f3916d.py) reads source_url/source_link/url
+            # per row; `source` stays the structured provenance object.
+            "source_url": m.get("api_market_url"),
             "source": {
                 "api_market_url": m.get("api_market_url"),
                 "api_event_url": m.get("api_event_url"),

@@ -2,7 +2,7 @@
  "schema": "edge-board/1",
  "version": "1.0.0",
  "data_class": "OBSERVED-LIVE",
- "generated_at": "2026-12-17T16:12:42Z",
+ "generated_at": "2026-12-17T16:28:45Z",
  "capture": {
   "path": "docs/data/kalshi_sports.json",
   "generated_at": "2026-12-17T15:35:20Z",
@@ -10,7 +10,7 @@
   "sha256": "54a4ecefcb5b24a6f0ce6feea4cf8ffa1fe671f98dfbc37f5a66b4b1e3ff9240",
   "freshness": {
    "generated_at": "2026-12-17T15:35:20Z",
-   "age_minutes": 37.36,
+   "age_minutes": 53.42,
    "limit_minutes": 90.0,
    "fresh": true,
    "verdict": "fresh"
@@ -32,9 +32,9 @@
   "data_class": "RECORDED-REPLAY",
   "k_strategies": 7,
   "inputs": {
-   "sha256": "8b43a710eb54bd8a3dd1d7f408a2a4fac6f74fa187215b8ebf456a5130ed64b9",
+   "sha256": "b7a7d13e3a6b93bf5324bcae70b9212eb50c5609d0487304eb0670a5351c0449",
    "parts": {
-    "data/site/kalshi/ticks.jsonl": "e6c959c9291975c4cf257069de01939036035d64e8b6ddbd0668a4b56a63bc78",
+    "data/site/kalshi/ticks.jsonl": "69f471c81228eb1b60fd4df7082a0960f5d684f77b48e5b2be30d0a228b0aa43",
     "data/marketlab/resolutions.json": "f7252b7e1a163689a5042342ddbcd59d73b76bcd31a115af5fc5fb7b4b0dc6e8",
     "candles": {
      "files": 255,
@@ -43,17 +43,17 @@
    }
   },
   "series_stats": {
-   "points_total": 8046,
-   "points_dropped_no_price": 3221,
-   "tickers": 2239,
-   "tickers_multi_point": 768,
+   "points_total": 8773,
+   "points_dropped_no_price": 3521,
+   "tickers": 2632,
+   "tickers_multi_point": 793,
    "by_source": {
-    "snapshot_30m": 6408,
+    "snapshot_30m": 7135,
     "candlestick_60m": 1638,
     "candlestick_1m": 0
    },
    "resolved_tickers": 115,
-   "built_at": "2026-12-17T16:12:41Z"
+   "built_at": "2026-12-17T16:28:45Z"
   },
   "expanded_topics": {
    "eb_jump_fade_sports_v1": [
@@ -73,7 +73,10 @@
     "KXBUNDESLIGA1HTOTAL",
     "KXBUNDESLIGASCORE",
     "KXEPL1H",
+    "KXEPL1HSCORE",
+    "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLSCORE",
     "KXEPLSPREAD",
     "KXESOCCERGAME",
     "KXITFMATCH",
@@ -81,7 +84,10 @@
     "KXITFWMATCH",
     "KXITFWSETWINNER",
     "KXLALIGA1H",
+    "KXLALIGA1HSCORE",
+    "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGASCORE",
     "KXLALIGASPREAD",
     "KXNBA2D",
     "KXNBA3PT",
@@ -159,7 +165,10 @@
     "KXBUNDESLIGA1HTOTAL",
     "KXBUNDESLIGASCORE",
     "KXEPL1H",
+    "KXEPL1HSCORE",
+    "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLSCORE",
     "KXEPLSPREAD",
     "KXESOCCERGAME",
     "KXITFMATCH",
@@ -167,7 +176,10 @@
     "KXITFWMATCH",
     "KXITFWSETWINNER",
     "KXLALIGA1H",
+    "KXLALIGA1HSCORE",
+    "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGASCORE",
     "KXLALIGASPREAD",
     "KXNBA2D",
     "KXNBA3PT",
@@ -277,9 +289,9 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 113,
+   "n_trades": 116,
    "n_graded": 55,
-   "n_open": 58,
+   "n_open": 61,
    "net_pnl_cents": -400.51,
    "staked_cents": 2240.0,
    "roi": -0.178799,
@@ -328,9 +340,9 @@
     "longshot_ask_cents": 15.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 483,
+   "n_trades": 565,
    "n_graded": 60,
-   "n_open": 423,
+   "n_open": 505,
    "net_pnl_cents": 60.14,
    "staked_cents": 5721.9,
    "roi": 0.01051,
@@ -380,9 +392,9 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 84,
+   "n_trades": 86,
    "n_graded": 43,
-   "n_open": 41,
+   "n_open": 43,
    "net_pnl_cents": -191.31,
    "staked_cents": 1744.0,
    "roi": -0.109696,
@@ -432,9 +444,9 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 156,
+   "n_trades": 159,
    "n_graded": 60,
-   "n_open": 96,
+   "n_open": 99,
    "net_pnl_cents": -891.24,
    "staked_cents": 4434.0,
    "roi": -0.201001,
@@ -536,7 +548,10 @@
     "KXBUNDESLIGA1HTOTAL",
     "KXBUNDESLIGASCORE",
     "KXEPL1H",
+    "KXEPL1HSCORE",
+    "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLSCORE",
     "KXEPLSPREAD",
     "KXESOCCERGAME",
     "KXITFMATCH",
@@ -544,7 +559,10 @@
     "KXITFWMATCH",
     "KXITFWSETWINNER",
     "KXLALIGA1H",
+    "KXLALIGA1HSCORE",
+    "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGASCORE",
     "KXLALIGASPREAD",
     "KXNBA2D",
     "KXNBA3PT",
@@ -620,9 +638,9 @@
     "longshot_ask_cents": 15.0
    },
    "post_hoc_variant_note": "Variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results (+60.14c raw, G3/G4 fail). Selection risk is real: this family's Bonferroni k counts all 7 strategies, and any positive result must still clear G3-G5 and accumulate out-of-sample data before promotion.",
-   "n_trades": 472,
+   "n_trades": 551,
    "n_graded": 59,
-   "n_open": 413,
+   "n_open": 492,
    "net_pnl_cents": 60.05,
    "staked_cents": 5622.0,
    "roi": 0.010681,
@@ -672,7 +690,10 @@
     "KXBUNDESLIGA1HTOTAL",
     "KXBUNDESLIGASCORE",
     "KXEPL1H",
+    "KXEPL1HSCORE",
+    "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLSCORE",
     "KXEPLSPREAD",
     "KXESOCCERGAME",
     "KXITFMATCH",
@@ -680,7 +701,10 @@
     "KXITFWMATCH",
     "KXITFWSETWINNER",
     "KXLALIGA1H",
+    "KXLALIGA1HSCORE",
+    "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGASCORE",
     "KXLALIGASPREAD",
     "KXNBA2D",
     "KXNBA3PT",
@@ -756,9 +780,9 @@
     "longshot_ask_cents": 10.0
    },
    "post_hoc_variant_note": "Threshold variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results. Selection risk applies; Bonferroni k counts all 7 strategies.",
-   "n_trades": 380,
+   "n_trades": 425,
    "n_graded": 52,
-   "n_open": 328,
+   "n_open": 373,
    "net_pnl_cents": -45.07,
    "staked_cents": 5033.9,
    "roi": -0.008953,
@@ -834,6 +858,7 @@
    "history_points": 21,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC17ATLDEN-ATLOOKONGWU17-4",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC17ATLDEN-ATLOOKONGWU17-4",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAAST-26DEC17ATLDEN",
@@ -880,6 +905,7 @@
    "history_points": 14,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC17DALPHI-PHIJEMBIID21-6",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC17DALPHI-PHIJEMBIID21-6",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAAST-26DEC17DALPHI",
@@ -926,6 +952,7 @@
    "history_points": 25,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC17PORIND-PORTCAMARA33-4",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC17PORIND-PORTCAMARA33-4",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAAST-26DEC17PORIND",
@@ -972,6 +999,7 @@
    "history_points": 10,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC17ATLDEN-ATLKFLEMINGS4-2",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC17ATLDEN-ATLKFLEMINGS4-2",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC17ATLDEN",
@@ -1018,6 +1046,7 @@
    "history_points": 13,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC17ATLDEN-DENCJOHNSON23-2",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC17ATLDEN-DENCJOHNSON23-2",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC17ATLDEN",
@@ -1064,6 +1093,7 @@
    "history_points": 11,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC17DALPHI-DALCMARTIN16-2",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC17DALPHI-DALCMARTIN16-2",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC17DALPHI",
@@ -1110,6 +1140,7 @@
    "history_points": 623,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18INDBYU",
@@ -1156,6 +1187,7 @@
    "history_points": 625,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18INDBYU",
@@ -1287,6 +1319,7 @@
     }
    ],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19BSUTEX",
@@ -1410,6 +1443,7 @@
     }
    ],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19BSUTEX",
@@ -1456,6 +1490,7 @@
    "history_points": 205,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19IOWATENN",
@@ -1502,6 +1537,7 @@
    "history_points": 208,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19IOWATENN",
@@ -1548,6 +1584,7 @@
    "history_points": 580,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19TTUMIA",
@@ -1594,6 +1631,7 @@
    "history_points": 593,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19TTUMIA",
@@ -1640,6 +1678,7 @@
    "history_points": 624,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
@@ -1686,6 +1725,7 @@
    "history_points": 627,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-CHI",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-CHI",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
@@ -1732,6 +1772,7 @@
    "history_points": 616,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
@@ -1778,6 +1819,7 @@
    "history_points": 617,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-JAC",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-JAC",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
@@ -1824,6 +1866,7 @@
    "history_points": 25,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-10",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-10",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
@@ -1870,6 +1913,7 @@
    "history_points": 5,
    "signals": [],
    "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-20",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-20",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
