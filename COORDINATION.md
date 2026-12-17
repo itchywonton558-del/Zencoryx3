@@ -529,3 +529,22 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 
 ### Log
 - 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
+
+---
+
+## Current session claim — `arena/6052904a-zencoryx3` (2026-12-17)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | done | arena/6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
+
+Scope is limited to the credential-bearing daily workflow plus a test that prevents the unsafe route from returning. Current branch fixed by Arena; no alternate branch/worktree used. No Kalshi key is used or copied into files.
+
+### S01 findings and verification
+
+- `daily.yml` previously supplied Kalshi credential secrets to a scheduled job and called `src.paper.trader`; it also referenced absent `scripts/run_backtest.py` and swallowed errors with `|| true`. That made the advertised daily cycle misleading and created an unnecessary credential-bearing order-capable path.
+- Replaced it with read-only scheduled research checks: tests, public-source reachability probe, frozen preregistration verification, gated build/check, and evidence artifact upload. Removed all key references, account access, order execution, write permissions, and direct pushes.
+- Added `tests/test_workflow_safety.py` to prevent reintroducing credential references, order runner invocations, or write permissions, and to assert the probes/gates remain in the scheduled workflow.
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` → 253 passed; `node scripts/check-site.mjs` → 21 pages and credentials scan pass; `python -m pipeline.cli check-site` → 21 pages, 70 local links, 23-entry ledger verified, 7 preregistrations verified, 0 secret hits; `python/site_check.py` → 21 pages. `git diff --check` and JS syntax checks passed.
+- `python -m pipeline.cli build` produced 0 publishable datasets, 0 picks, and 0 projections; these generated timestamped artifacts were reverted after checking, so this work does not alter published data. No external sports/Kalshi fetch or trade was attempted. The key supplied in chat remains an exposure concern; rotate it outside this code change before future use.
+- Manual source review links: GitHub Actions workflow syntax/permissions reference https://docs.github.com/actions/writing-workflows/workflow-syntax-for-github-actions ; official Kalshi demo API documentation https://docs.kalshi.com/ (no authenticated endpoint was contacted).
