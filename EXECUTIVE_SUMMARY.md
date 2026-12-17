@@ -93,9 +93,11 @@ beyond rotating the Kalshi key and reviewing flagged items.
   publishes `publication: blocked` with the exact missing artifacts (schedule, standings, stats,
   injuries, results). No value is inferred; the props maths (9-of-10, ρ-priced parlays, luck-z)
   is unit-tested against synthetic fixtures only.
-- **Kalshi paper strategy v2: 3 real public snapshots, 1 spec-valid pair, 0 entries.** The
-  jump detector was verified (max |Δ| = 6¢ in the valid pair; the only ≥10¢ moves occurred
-  across a 194-minute gap the frozen spec excludes). Gate status: insufficient sample (0/200).
+- **Kalshi paper strategy v2: 5 real public snapshots → 3 paper entries, 0 settled.** The
+  first valid pairs produced real entries (NHL spread YES@15¢, NBA prop YES@31¢, demo-BTC
+  hourly YES@99¢ — all spec-frozen signals, fees per the official formula, no orders sent).
+  Open mark-to-bid at last snapshot: −89¢. Gate status: insufficient sample (0/200 settled).
+  Full table: `reports/b03_paper_strategy_status.md`. No profitability claim.
 - **The repository's scheduler is dead.** 431 Actions runs, **0** `schedule` events (F-19).
   A push-triggered snapshot watchdog keeps data fresh while merges are active; fixing the
   scheduler is an owner action (QUESTIONS Q11).
