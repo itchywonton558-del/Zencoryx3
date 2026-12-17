@@ -485,3 +485,15 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+---
+
+## Current session — `arena/79f523d8-zencoryx3` (2026-12-17)
+
+The assigned Arena branch is fixed; no alternate branch or worktree is created. GitHub only; no connector calls. The Kalshi private key included in the request is treated as exposed: do not store, echo, test, or use it.
+
+| Task | Status | Owner | File scope |
+|---|---|---|---|
+| Review and harden the current Kalshi paper/live order boundary; verify locally with tests and add a factual audit record | in progress | arena-79f523d8 | `pipeline/kalshi/`, `tests/test_kalshi_order_schema.py`, `tests/test_paper.py`, `docs/AUDIT-2026-12-17-79f523d8.md`, this coordination entry |
+
+No active owner for these paths is recorded above. Prior sessions marked related work done, but this claim concerns a fresh fail-closed/security review on the current main snapshot. Scope does not include shared nav, public-data tables, or pages integration.
