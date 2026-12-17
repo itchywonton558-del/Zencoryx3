@@ -868,3 +868,34 @@ price, schedule, injury or Kalshi response was fetched or claimed.
 ### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
+While this branch was being finalized, `main` advanced through PRs #32, #35 and
+#38 (`13b1a34`). A `git pull --rebase` replayed this branch's 8 commits onto the new
+tip. Two conflicts, both resolved as union with no work discarded:
+- `COORDINATION.md`: kept main's new board sections, re-appended this session's claim.
+- `pipeline/kalshi/client.py`: kept PR #38's `allow_demo_mutations` guard
+  (`_mutations_enabled`, safety refusal, stricter validation) AND this session's
+  `min_interval` pacing (`_pace`), `get_order`, `find_order_by_client_id`.
+Post-rebase verification: `pytest tests/` **324 passed, 0 skipped** (the PR #38
+composition test activated and passes; +18 from newly merged tests), legacy suite
+ALL PASSED, check-site ok (21 pages), smoke 21/21 clean, `paper-sim` re-run clean
+(12 SIM trades, all `settlement_data_class: SIMULATED` via the new explicit opt-in).
+Remote updated with `push --force-with-lease` (branch owned solely by this session;
+no other session pushes here). REQ-898-03 remains open as a naming-alignment request.
+- Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. A later Pages deploy run 49968716437 also succeeded; at the latest check, Pages API status was `built` and URL was https://itchywonton558-del.github.io/Zencoryx3/.
+- Open cross-session request REQ-A02 → owner of PR #50 (`arena/62bde679`): review `docs/data/flagged.json` F-10. Its current `next_step` instructs a user to “Place one demo order in --mode live,” despite the API schema not being accepted by Kalshi and the exposed key needing rotation. This is unsafe/misleading; replace it with a fail-closed verification step and explicitly say not to place an order until the live gates pass. The file is being modified in PR #50, so this session did not edit it. See https://github.com/itchywonton558-del/Zencoryx3/pull/50.
+
+### Merge record — arena-898286d3 (2026-12-17)
+
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/47
+  (`arena/898286d3-zencoryx3` → `main`) — **MERGED** 2026-12-17T03:39:01Z,
+  merge commit `5ac2506a5a2f36fd090dc3ea0b7f998da2b512dd` (`--merge`).
+- Pre-merge CI on the PR: `tests + site checks` pass (runs 49968714160,
+  49969072990 after merging main PRs #46/#49; COORDINATION-only union).
+- Post-merge on `main` @ `5ac2506`: `tests + site checks` completed/success,
+  Pages `build` + `deploy` completed/success.
+- Pages: `built` for commit `5ac2506a` at 2026-12-17T03:39:02Z, no error;
+  site status `built`, URL https://itchywonton558-del.github.io/Zencoryx3/.
+  (Sandbox cannot curl github.io — status confirmed via GitHub API, as before.)
+- Task board 898286d3-T1…T7: **done**. Open items handed to owners/integration:
+  REQ-898-01 (live-feed producer), REQ-898-02 (empty-book check), REQ-898-03
+  (env naming alignment), F-898-04/05 (runner proof), F-898-08 (key rotation).
