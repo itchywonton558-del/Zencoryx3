@@ -401,6 +401,8 @@ shared `docs/assets/js/site.js` nav array (one appended link).
   → ok (0 broken links, ledger chain ok, 0 secret hits); `python scripts/verify_sources.py` → 0
   broken links; `python scripts/run_pipeline.py --mode simulated` → ledger verify ok;
   `python python/tests/test_all.py` → ALL TESTS PASSED.
+- **PR #24:** https://github.com/itchywonton558-del/Zencoryx3/pull/24 (branch `arena/ae5b5664-zencoryx3` -> `main`).
+  CI: `validate` + `tests + site checks` all SUCCESS.
 - **Open:** F-10 — the v2 order schema is confirmed by a third-party repo, not by Kalshi's docs or
   the demo host. Kalshi + sports hosts remain unreachable from the sandbox. Key rotation still
   required (F-03 / X24-37).
