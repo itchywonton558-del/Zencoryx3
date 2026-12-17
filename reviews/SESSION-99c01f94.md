@@ -1,7 +1,9 @@
 # Session review — direct legacy demo-trading path
 
-**Date:** 2026-12-17 (UTC)  
-**Branch:** `arena/99c01f94-zencoryx3`  
+**Date:** 2026-12-17 (UTC)
+
+**Branch:** `arena/99c01f94-zencoryx3`
+
 **Scope:** direct execution guard in `src/paper/trader.py` and regression tests. No external sports, DraftKings, or Kalshi API verification was performed.
 
 ## Executive summary
