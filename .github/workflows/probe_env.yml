@@ -1,0 +1,34 @@
+name: Probe env (presence booleans only, no values)
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/561458a0-zencoryx3
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report secret presence (never values)
+        env:
+          A: ${{ secrets.KALSHI_ACCESS_KEY_ID }}
+          B: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          C: ${{ secrets.KALSHI_KEY_ID }}
+          D: ${{ secrets.KALSHI_API_KEY_ID }}
+        run: |
+          echo "KALSHI_ACCESS_KEY_ID set: $([ -n "$A" ] && echo true || echo false)"
+          echo "KALSHI_PRIVATE_KEY set: $([ -n "$B" ] && echo true || echo false)"
+          echo "KALSHI_KEY_ID set: $([ -n "$C" ] && echo true || echo false)"
+          echo "KALSHI_API_KEY_ID set: $([ -n "$D" ] && echo true || echo false)"
+      - name: Egress probe from GitHub runner
+        run: |
+          for u in \
+            "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status" \
+            "https://demo-api.kalshi.co/trade-api/v2/exchange/status" \
+            "https://sportsbook.draftkings.com/leagues/basketball/nba" \
+            "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json" \
+            "https://www.ncaa.com/scores" \
+            "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" \
+            "https://api.nfl.com/football/v2/teams" ; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$u" || echo "ERR")
+            echo "$code  $u"
+          done
