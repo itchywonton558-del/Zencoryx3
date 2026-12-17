@@ -12,6 +12,9 @@ KALSHI_KEY_ID=... KALSHI_PRIVATE_KEY=... python python/run_daily.py
 python -m http.server 8000          # open http://localhost:8000
 ```
 
+## Scheduled data (GitHub runners)
+`.github/workflows/daily.yml` runs every 30 min: NBA official results (two-source verified; currently blocked from the runner, see F-10), Kalshi demo public snapshot + paper trades (`python/kalshi_paper.py`), props scan. Results land in `data/`, and the job commits them to this branch.
+
 ## ⚠️ Security
 Never commit a Kalshi private key. If one was ever pasted in chat, rotate it first.
 Credentials live only in env vars / GitHub secrets.

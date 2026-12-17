@@ -8,7 +8,11 @@
 <h1>Official Results Feed</h1>
 <div class="card"><p class="mut">One row per game: date, teams, final score, quarter scores. Settlement happens only after final scores are verified (two-source agreement). The settlement stamp stays visible per row.</p>
 <div id="res"></div></div>
-<script>fetch("data/results/results.jsonl").then(r=>r.text()).then(t=>{
-const rows=t.trim()?t.trim().split("\n").map(l=>JSON.parse(l)):[];
-document.getElementById("res").innerHTML=rows.length?`<table><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Final</th><th>Quarters</th><th>Source</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.date}</td><td>${r.away_team}</td><td>${r.home_team}</td><td>${r.away_score}–${r.home_score}</td><td>${JSON.stringify(r.quarters)}</td><td><a href="${r.source_url}">source</a></td></tr>`).join("")}</tbody></table>`:`<p class="mut">No verified results yet.</p>`;
-}).catch(()=>{document.getElementById("res").innerHTML='<p class="mut">No verified results yet.</p>';});</script></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>
+<script>
+fetch("data/site/results.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  const rows=j.rows||[];
+  const meta=`<p class="mut">Source: <a href="${j.source}">NBA official schedule (cdn.nba.com)</a> + per-game boxscore (cdn.nba.com). Generated ${j.generated_at}. A row appears only when both feeds agree on the final score.</p>`;
+  document.getElementById("res").innerHTML = meta + (rows.length?`<table><thead><tr><th>Date (ET)</th><th>Away</th><th>Home</th><th>Final (A–H)</th><th>Away quarters</th><th>Home quarters</th><th>Settlement stamp</th><th>Sources</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.date_et}</td><td>${r.away_team}</td><td>${r.home_team}</td><td>${r.away_score}–${r.home_score}</td><td>${r.away_periods}</td><td>${r.home_periods}</td><td>${r.verification} · ${r.retrieved_at}</td><td><a href="${r.schedule_source}">schedule</a> · <a href="${r.boxscore_source}">boxscore</a></td></tr>`).join("")}</tbody></table>`
+    :`<p class="mut"><b>No verified results yet.</b> The official NBA CDN returned HTTP 403 to the GitHub-hosted job runner (see <a href="flagged.html">Flagged F-10</a>). Nothing is inferred or filled in.</p>`);
+}).catch(()=>{document.getElementById("res").innerHTML='<p class="mut">No results file yet.</p>';});
+</script></main><footer>Zencoryx3 · Every value must trace to an official source or it is flagged unverified. No hallucinations.</footer></body></html>

@@ -11,6 +11,9 @@
 | Q6 | Who verifies official finals before settlement? | Settlement integrity. | Automated: two-source agreement required in pipeline. | ANSWERED (design) |
 | Q7 | Where should the ledger be published (repo, Notion, both)? | Tamper-evidence visibility. | Default: repo + site; Notion mirror suggested. | OPEN |
 | Q8 | Is the pasted Kalshi key rotated? | Security. | Owner must rotate in Kalshi dashboard. | OPEN — ACTION REQUIRED |
+| Q9 | Add Kalshi demo credentials as GitHub Actions secrets (so demo orders can run)? | Without them the account is not used. | Owner: repo Settings → Secrets → Actions. Then set `KALSHI_DEMO_TRADING=1` after the order shape is verified (F-09). | OPEN — ACTION REQUIRED |
+| Q10 | Which route can the NBA results feed use from GitHub runners (cdn.nba.com returns 403)? | Settlement of NBA results is blocked. | Owner decision: self-hosted runner from an allowed network, or an alternative official source approved by owner. | OPEN |
+| Q11 | Is a 30-min snapshot cadence acceptable for a jump strategy? | Shorter windows cannot be observed at this cadence. | Default: 30 min. Owner may request a faster cadence (costs repo growth; see L-14). | OPEN (default) |
 
 ## Information we have vs. do not have
 - **Have:** full system design, Kalshi demo API client (mock-tested), strategy gates, ledger, dashboard, pipeline code.

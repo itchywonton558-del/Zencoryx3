@@ -268,7 +268,9 @@ def run(session=None, client=None, now: Optional[datetime] = None, base: str = D
     write_jsonl(TRADES_PATH, trades)
 
     # 4. summary (MTM open positions at current bid for reporting only)
-    summary = summarize(trades, cur_rows, strategy, ts, markets_seen=len(markets))
+    summary = summarize(trades, cur_rows, strategy, ts, markets_seen=len(cur_rows))
+    summary["snapshot_truncated"] = bool(markets) and len(markets) >= 20000  # page cap reached
+    summary["universe_raw_markets"] = len(markets)
     summary["new_entries"] = new
     summary["settled_this_run"] = settled_now
     os.makedirs(os.path.dirname(SUMMARY_PATH), exist_ok=True)

@@ -11,19 +11,24 @@
 <p id="status" class="mut">Loading…</p>
 <div class="card">
   <h3>Topics</h3><div id="topics"></div>
-  <p class="mut">Events within a topic stay grouped. Click a market to chart it. <button id="pause">Pause</button></p>
-  <table><thead><tr><th>Market</th><th>Topic</th><th>Last</th><th>Yes bid/ask</th><th>Volume</th><th>Status/Result</th></tr></thead>
+  <p class="mut">Topic = Kalshi series (event-ticker prefix). Click a market to chart it. Top 300 by volume. Refreshes every 60 s. <button id="pause">Pause</button></p>
+  <table><thead><tr><th>Market</th><th>Topic</th><th>Last</th><th>Yes bid / ask</th><th>Ask size (YES / NO)</th><th>Volume</th><th>Status/Result</th></tr></thead>
   <tbody id="markets"></tbody></table>
 </div>
 <div class="card">
   <h3>Price chart — <span id="selTitle">select a market</span></h3>
-  <label>Window: <select id="window"><option value="60">seconds (1m)</option><option value="3600" selected>minutes (1h)</option><option value="86400">hours (24h)</option></select></label>
+  <label>Window: <select id="window"><option value="600">10 minutes</option><option value="3600" selected>1 hour</option><option value="86400">24 hours</option><option value="604800">7 days</option></select></label>
   <canvas id="chart"></canvas>
-  <h4>Price jumps ≥ $0.10</h4><div id="jumps"><span class="mut">Select a market.</span></div>
+  <h4>Recorded moves ≥ 10¢ (linked to news search — not verified causes)</h4><div id="jumps"><span class="mut">Select a market.</span></div>
 </div>
 <div class="card">
-  <h3>Order book — liquidity (contracts available per price)</h3>
+  <h3>Liquidity — order book (live API when reachable; otherwise top-of-book from snapshot)</h3>
   <table><thead><tr><th>Side</th><th>Price</th><th>Contracts</th></tr></thead><tbody id="book"></tbody></table>
+</div>
+<div class="card">
+  <h3>Paper trades — jump fade (simulated, demo data)</h3>
+  <div id="paper"><span class="mut">Loading…</span></div>
+  <p class="mut">Simulated fills at the displayed ask, Kalshi taker fee formula (<a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener">fee schedule PDF</a>). Pre-registered spec: <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/arena/745a368d-zencoryx3/data/strategies/kalshi_jump_reversion_v2.json" target="_blank" rel="noopener">kalshi_jump_reversion_v2.json</a>.</p>
 </div>
 <div class="card">
   <h3>Portfolio (demo)</h3>
