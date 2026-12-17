@@ -47,3 +47,4 @@
 If a session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
 
 - Integration audit: local mock suite and static HTML link check passed. Live feed validation, automated settlement, account trading and connector writes remain needs review; see F-07 and docs/LIMITATIONS.md.
+- Rebase conflicted on shared coordination files; aborted and merged main, preserving the earlier union resolution.
