@@ -82,9 +82,22 @@
     </div>
   </div>
 
+  <h2>Can the gates fail?</h2>
+  <div class="card" style="border-color:rgba(251,191,36,.35)">
+    <h3>Falsification audit <span class="badge simulated">SIMULATED</span></h3>
+    <p class="card-sub" id="fal-summary">loading…</p>
+    <p class="small">
+      Three worlds where the right answer is known: one where the fixture builds the edge in by
+      construction, one where the price <em>is</em> the true probability, and one with a real edge
+      planted in the model's direction. The same unmodified strategies and gates run against all
+      three. <a href="falsification.html">Read the audit →</a>
+    </p>
+  </div>
+
   <h2>What to read first</h2>
   <div class="prose">
     <ul>
+      <li><a href="falsification.html">Falsification audit</a> — whether any published number measures skill or the generator.</li>
       <li><a href="executive-summary.html">Executive summary</a> — the state of the project in one page.</li>
       <li><a href="questions.html">Open questions</a> — what must be answered before any decision.</li>
       <li><a href="limitations.html">Limitations</a> — what this environment and these connections cannot do.</li>
@@ -107,6 +120,7 @@
     const lab = await Z.data("strategies.json");
     const val = await Z.data("validation.json");
     const paper = await Z.data("paper.json");
+    const fal = await Z.data("falsification.json");
 
     const c = status.counts;
     Z.stats(Z.q("top-stats"), [
@@ -149,13 +163,22 @@
       rep.open_trades + " open, " + rep.graded_trades + " graded). ROI " + Z.fmt.pct(rep.roi) +
       ", luck z " + Z.fmt.num(rep.luck.z, 2) + ". Every fill is simulated and labelled as such.";
 
+    const fh = fal.headline || {};
+    Z.q("fal-summary").textContent = fal.status === "run"
+      ? ("On a calibrated null the gates accepted " + Z.fmt.pct(fh.null_false_positive_rate ?? 0, 1) +
+         " of strategies across " + fh.seeds + " seeds (expected: 0). On a world with a real " +
+         "planted edge they accepted " + Z.fmt.pct(fh.planted_detection_rate, 1) +
+         " — so they fail closed, but they are underpowered. The fixture's own +P&L is a plumbing " +
+         "result, not evidence.")
+      : "The harness has not been run in this build.";
+
     const ranked = lab.leaderboard;
     const s0 = ranked.find((r) => r.strategy_id === "S0_null_control");
     Z.q("lab-summary").textContent =
       ranked.length + " strategies graded, " + lab.prereg_verified + " pre-registrations verified. " +
       (s0 ? "The null control fails the edge gate (" +
         (s0.gates.find((g) => g.name === "G2_wilson_edge").passed ? "did not" : "correctly rejected") +
-        "), which is the check that the gates have teeth." : "");
+        "); see the falsification audit for the power measurement behind that claim." : "");
 
     const cal = val.gate_calibration || {};
     Z.q("val-summary").textContent =

@@ -116,6 +116,18 @@
       n = 1200. Conservative gates cost opportunities; that is the intended trade.</li>
     <li><strong>ρ is measured on co-outcomes, not on the market's own joint prices.</strong> With no
       market feed, the ρ shown anywhere on this site comes from a synthetic fixture.</li>
+    <li><strong>The fixture proves the plumbing, not an edge.</strong> <code>src/data/fixtures.py</code>
+      hands the model the latent probability (<code>raw_p = p_true + noise</code>) and makes the market
+      blind to the minutes/rotation component, so the "+$2,965.28 / 6 of 7 gates" figures elsewhere in
+      the repository are guaranteed by the generator. See
+      <a href="falsification.html">the falsification audit</a> (F-14).</li>
+    <li><strong>The gate stack fails closed but is underpowered.</strong> On a calibrated null it
+      accepted 0 of 7 strategies in 8 of 8 seeds; on a real 6¢ edge planted in the model's direction it
+      accepted 21%, rejecting a rule with +9.0% ROI over 3,263 settled bets in every seed. G3 is the
+      main cause and is scored only on the bets the model selected (F-16).</li>
+    <li><strong>Sample size, not conviction, decides what is knowable.</strong> A 2¢ edge at 50¢ needs
+      ~3,858 settled bets for 80% power, so the "few strong picks a day" cadence cannot confirm a small
+      edge within a season (F-17).</li>
   </ul>
 
   <h2>4 · Security limitations</h2>
@@ -151,6 +163,8 @@
         <tr><td class="mono">2026-12-17 00:08</td><td><code>pipeline.cli build</code> with no verified sources</td><td>14 data files built, 0 publishable datasets, 0 picks, ledger verifies</td><td>expected state until sources validate</td></tr>
         <tr><td class="mono">2026-12-17 00:28</td><td><code>pytest tests/ -q</code></td><td>151 passed (134 here + 17 from the merged earlier suite)</td><td>keep green in CI</td></tr>
         <tr><td class="mono">2026-12-17 00:13</td><td>Linear + Notion connected apps</td><td>5 issues created (X24-37…41); review page created</td><td>mirror status weekly</td></tr>
+        <tr><td class="mono">2026-12-17 03:31</td><td><code>python3 tools/falsify.py --days 60 --seeds 8</code>: same strategies and gates against a generator world, a calibrated null, and planted-edge worlds</td><td>generator 71.4% acceptance (tautological), null 0.0%, planted 6¢ edge 21.4%; Monte Carlo power check 80.2% at n=960</td><td>publish on <a href="falsification.html">Falsification audit</a>; fix G3 scoring (F-16)</td></tr>
+        <tr><td class="mono">2026-12-17 03:33</td><td><code>pytest tests/ python/tests -q</code> after adding the harness tests</td><td>259 passed</td><td>keep green in CI</td></tr>
       </tbody>
     </table>
   </div>

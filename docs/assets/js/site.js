@@ -19,6 +19,7 @@
       ["rotations.html", "Rotations"],
     ]},
     { label: "Markets", links: [
+      ["live-sports.html", "Live sports board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
@@ -27,6 +28,7 @@
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
       ["validation.html", "Validation & robustness"],
+      ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],
     ]},
     { label: "Project", links: [

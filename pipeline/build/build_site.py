@@ -78,6 +78,27 @@ def build_sources() -> dict[str, Any]:
             s["http_status"] = p.get("http_status")
             s["sha256"] = p.get("sha256")
             s["url_validated"] = bool(p.get("reachable") and p.get("http_status") == 200)
+    # Collector evidence upgrades candidates to validated when a real fetch succeeded.
+    # NBA CDN schedule (two-source verified results feed)
+    nba = _load_artifact("nba_results.json")
+    if nba and nba.get("schedule_http_status") == 200 and nba.get("schedule_sha256"):
+        for s in reg["sources"]:
+            if s["id"] in ("nba_schedule", "nba_player_gamelogs"):
+                s["retrieved_at"] = nba.get("schedule_retrieved_at") or nba.get("generated_at")
+                s["http_status"] = nba.get("schedule_http_status")
+                s["sha256"] = nba.get("schedule_sha256")
+                s["url_validated"] = True
+                s["collector"] = "pipeline/collectors/nba_cdn.py"
+    # Kalshi demo live markets (public snapshot)
+    kl = _load_artifact("kalshi_live.json")
+    if kl and kl.get("fetch", {}).get("ok") and kl.get("fetch", {}).get("http_status") == 200:
+        for s in reg["sources"]:
+            if s["id"] in ("kalshi_demo_markets", "kalshi_demo_status"):
+                s["retrieved_at"] = kl.get("fetch", {}).get("retrieved_at") or kl.get("generated_at")
+                s["http_status"] = kl.get("fetch", {}).get("http_status")
+                s["sha256"] = kl.get("fetch", {}).get("sha256")
+                s["url_validated"] = True
+                s["collector"] = "pipeline/collectors/kalshi_live.py"
     reg["validated"] = sum(1 for s in reg["sources"] if s["url_validated"])
     _write("sources.json", reg)
     return reg
@@ -104,10 +125,62 @@ RESULT_FEED_COLUMNS = ["date", "league", "away_team", "home_team", "away_final",
 
 def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
     srcs = load_sources(sources_reg["sources"])
+    # NBA results feed from collector (two-source verified). Only rows that passed
+    # schedule+boxscore agreement and period-sum checks are in the artifact.
+    nba = _load_artifact("nba_results.json") or {}
+    nba_rows = nba.get("rows", []) if isinstance(nba, dict) else []
+    # Map to the slate result_feed contract: date, league, away/home, finals, quarters, ot, source
+    feed_rows = []
+    for r in nba_rows:
+        ap = str(r.get("away_periods", "")).split("-") if r.get("away_periods") else []
+        hp = str(r.get("home_periods", "")).split("-") if r.get("home_periods") else []
+        def _q(parts, i):
+            try:
+                return int(parts[i]) if len(parts) > i else None
+            except (ValueError, IndexError):
+                return None
+        feed_rows.append({
+            "date": r.get("date_et"),
+            "league": "NBA",
+            "away_team": r.get("away_team"),
+            "home_team": r.get("home_team"),
+            "away_final": r.get("away_score"),
+            "home_final": r.get("home_score"),
+            "q1": _q(ap, 0), "q2": _q(ap, 1), "q3": _q(ap, 2), "q4": _q(ap, 3),
+            "ot": r.get("ot_periods"),
+            "verified_source": r.get("boxscore_source") or r.get("schedule_source"),
+            "schedule_sha256": r.get("schedule_sha256"),
+            "boxscore_sha256": r.get("boxscore_sha256"),
+            "retrieved_at": r.get("retrieved_at"),
+            "verification": r.get("verification", "two-source verified"),
+        })
+    feed_rows.sort(key=lambda x: (x.get("date") or "", x.get("away_team") or ""), reverse=True)
+    has_feed = len(feed_rows) > 0
     rows = []
     for dataset, purpose, sid in DATASETS:
         src = srcs.get(sid)
         g = freshness_gate(dataset, src)
+        # game_results is publishable when the NBA feed has verified rows and the
+        # schedule source is live (collector evidence). Other datasets stay gated
+        # until their own collectors land — never infer them from the results feed.
+        if dataset == "game_results" and has_feed and src is not None and src.is_live:
+            cell = Cell(value=len(feed_rows), status=VERIFIED, source_id=sid,
+                        reason="two-source verified NBA finals from collector")
+            prov = provenance_gate({dataset: cell}, srcs)
+            rows.append({
+                "dataset": dataset,
+                "purpose": purpose,
+                "window_hours": FRESHNESS_HOURS.get(dataset),
+                "source_id": sid,
+                "source_url": src.url if src else None,
+                "freshness_gate": g.to_dict(),
+                "provenance_gate": prov.to_dict(),
+                "publishable": g.passed and prov.passed,
+                "value": len(feed_rows),
+                "status": VERIFIED if (g.passed and prov.passed) else UNVERIFIED,
+                "reason": "" if (g.passed and prov.passed) else "; ".join(g.reasons + prov.reasons),
+            })
+            continue
         cell = Cell(value=None, status=UNVERIFIED, source_id=sid,
                     reason="; ".join(g.reasons) or "no payload parsed")
         prov = provenance_gate({dataset: cell}, srcs)
@@ -133,15 +206,22 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
         "publishability": pub,
         "result_feed": {
             "columns": RESULT_FEED_COLUMNS,
-            "rows": [],
+            "rows": feed_rows,
             "row_contract": ("one row per game: date, teams, final score, quarter scores; "
                              "a row is written only after the final score is VERIFIED"),
-            "rows_verified": 0,
-            "status": UNVERIFIED,
-            "reason": "no official final-score payload was fetched in this environment",
+            "rows_verified": len(feed_rows),
+            "status": VERIFIED if has_feed else UNVERIFIED,
+            "reason": (f"{len(feed_rows)} two-source verified NBA finals "
+                       f"(schedule {nba.get('schedule_sha256', '')[:12]}…)" if has_feed
+                       else "no official final-score payload was fetched in this environment"),
+            "collector": "pipeline/collectors/nba_cdn.py" if has_feed else None,
         },
         "hca": home_court_advantage(0, 0, 0, 0),
-        "note": ("Every gate above fails for the same reason: no official payload was fetched. "
+        "note": (f"{len(feed_rows)} verified result rows from the NBA CDN collector; "
+                 "all other gates still fail until their own collectors land. "
+                 "The gate engine is exercised, the values stay blank where unverified."
+                 if has_feed else
+                 "Every gate above fails for the same reason: no official payload was fetched. "
                  "The gate engine is exercised, the values stay blank."),
     }
     _write("slate.json", out)
@@ -624,6 +704,8 @@ def build_paper() -> dict[str, Any]:
         if e.get("prices"):
             marks[e["market_ticker"]] = e["prices"][-1]["yes_price"]
     rep = acct.report(marks)
+    # Live paper account (simulated fills on live demo quotes), if present
+    live = _load_artifact("paper_live.json")
     out = {
         "generated_at": _now(),
         "data_class": "SIMULATED",
@@ -636,6 +718,10 @@ def build_paper() -> dict[str, Any]:
                           "partial", "seal_hash"],
         "note": ("Paper account, simulated fills, simulated resolutions. No demo order was sent: "
                  "the demo API host is unreachable from the build environment."),
+        "live": live,
+        "live_note": ("Live-quote paper account (simulated fills at displayed ask on real demo "
+                      "quotes). See paper_live.json for equity, by-topic P&L and trades."
+                      if live else "No live-quote paper run yet: run `collect-kalshi` then `paper-live` on a host with egress."),
     }
     _write("paper.json", out)
     return out
@@ -670,7 +756,12 @@ def build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json) -> 
             "bet": {"publishable": False,
                     "reason": "no verified inputs, no measured rho, no priced edge"},
         },
-        "kalshi": {"reachable": None, "note": "see sources.json probe block"},
+        "kalshi": (lambda kl: {
+            "reachable": bool(kl and kl.get("fetch", {}).get("ok")),
+            "markets_quoted": kl.get("markets_quoted") if kl else None,
+            "jumps_detected": kl.get("jumps_detected") if kl else None,
+            "note": "see sources.json probe block + artifacts/kalshi_live.json",
+        })(_load_artifact("kalshi_live.json")),
         "paper_headline": {
             "equity": paper_json["report"]["equity"],
             "roi": paper_json["report"]["roi"],
@@ -684,6 +775,135 @@ def build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json) -> 
     }
     out["build_hash"] = sha256_obj({k: v for k, v in out.items() if k != "build_hash"})
     _write("status.json", out)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# 9b. falsification harness — can the gates fail?
+# --------------------------------------------------------------------------------------
+
+FALSIFY_PATH = os.path.join(ROOT, "data", "falsification.json")
+
+
+def _falsify_control_rows(control: dict[str, Any]) -> list[dict[str, Any]]:
+    summary = control.get("summary") or {}
+    rows = []
+    for sid, row in (summary.get("strategies") or {}).items():
+        rows.append({
+            "strategy_id": sid,
+            "seeds_passed": row.get("seeds_passed_all_gates"),
+            "seeds": row.get("seeds"),
+            "roi_mean": row.get("roi_mean"),
+            "roi_min": row.get("roi_min"),
+            "roi_max": row.get("roi_max"),
+            "n_bets_median": row.get("n_bets_median"),
+            "gate_failures": [{"gate": g, "seeds": n}
+                              for g, n in (row.get("gate_failures") or {}).items()],
+        })
+    rows.sort(key=lambda r: (r["roi_mean"] is None, -(r["roi_mean"] or 0)))
+    return rows
+
+
+def build_falsification() -> dict[str, Any]:
+    """Copy the falsification harness output into the site, with the derived
+    verdicts computed here rather than typed into the page."""
+    raw = None
+    if os.path.exists(FALSIFY_PATH):
+        with open(FALSIFY_PATH, encoding="utf-8") as fh:
+            raw = json.load(fh)
+
+    base = {
+        "generated_at": _now(),
+        "data_class": "SIMULATED",
+        "surface": "research",
+        "source_tool": "tools/falsify.py",
+        "command": "python3 tools/falsify.py --days 60 --seeds 8",
+    }
+
+    if not raw:
+        out = {**base, "status": "not_run",
+               "note": ("data/falsification.json is missing, so this page shows nothing. "
+                        "Run the harness; it is deliberately not summarised from memory."),
+               "controls": [], "headline": None, "power": None}
+        _write("falsification.json", out)
+        return out
+
+    controls = []
+    for key, block in (raw.get("controls") or {}).items():
+        summary = block.get("summary") or {}
+        controls.append({
+            "key": key,
+            "label": block.get("label"),
+            "expected": block.get("expected"),
+            "accepted_per_seed": summary.get("accepted_per_seed"),
+            "acceptance_rate": summary.get("acceptance_rate"),
+            "false_positive_rate": summary.get("false_positive_rate"),
+            "rows": _falsify_control_rows(block),
+        })
+
+    by_key = {c["key"]: c for c in controls}
+    null_c = by_key.get("null_calibrated") or {}
+    plant_c = by_key.get("planted_model") or {}
+    gen_c = by_key.get("generator_edge") or {}
+    seeds = (raw.get("params") or {}).get("seeds")
+
+    gate_totals: dict[str, int] = {}
+    for c in controls:
+        for row in c["rows"]:
+            for gf in row["gate_failures"]:
+                gate_totals[gf["gate"]] = gate_totals.get(gf["gate"], 0) + gf["seeds"]
+    gate_totals = dict(sorted(gate_totals.items(), key=lambda kv: -kv[1]))
+
+    null_fp = null_c.get("false_positive_rate") or 0.0
+    plant_rate = plant_c.get("acceptance_rate")
+    gen_rate = gen_c.get("acceptance_rate")
+    if plant_rate is None:
+        verdict = "not_run"
+    elif null_fp == 0 and plant_rate < 0.5:
+        verdict = ("fails_closed_underpowered: the gates invented nothing on a calibrated null, "
+                   "but they detect a real planted edge less than half the time")
+    elif null_fp == 0 and plant_rate >= 0.5:
+        verdict = "fails_closed, adequate power"
+    elif null_fp > 0:
+        verdict = "false_positives_observed"
+    else:
+        verdict = "inconclusive"
+
+    out = {
+        **base,
+        "status": "run",
+        "params": raw.get("params"),
+        "controls": controls,
+        "headline": {
+            "verdict": verdict,
+            "null_false_positive_rate": null_fp,
+            "null_accepted_per_seed": null_c.get("accepted_per_seed"),
+            "planted_detection_rate": plant_rate,
+            "planted_accepted_per_seed": plant_c.get("accepted_per_seed"),
+            "generator_acceptance_rate": gen_rate,
+            "generator_accepted_per_seed": gen_c.get("accepted_per_seed"),
+            "seeds": seeds,
+        },
+        "gate_failure_totals": [{"gate": g, "seeds": n} for g, n in gate_totals.items()],
+        "power": raw.get("power"),
+        "note": raw.get("note"),
+        "interpretation": {
+            "generator": ("src/data/fixtures.py hands the model the latent probability "
+                          "(raw_p = p_true + noise) and makes the market blind to the minutes "
+                          "component. A positive ROI in that world is guaranteed by the "
+                          "generator, so the published +$2,965.28 / 6-of-7-gates headline is a "
+                          "plumbing test, not evidence of an edge."),
+            "null": ("Redrawing the outcome from the price makes the price perfectly calibrated "
+                     "and the model uninformative. Expected ROI is then exactly zero for every "
+                     "rule, so any acceptance would be a false positive. Permuting outcomes "
+                     "instead would NOT be a valid null here: it destroys calibration and makes "
+                     "every cheap contract free money."),
+            "planted": ("Redrawing the outcome `delta` away from the price in the model's own "
+                        "direction creates a real edge that a rule following the model can "
+                        "harvest. Rejections here are power failures, not prudence."),
+        },
+    }
+    _write("falsification.json", out)
     return out
 
 
@@ -779,6 +999,51 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                    "pages, so the landing page can lag the dashboard.",
          "next_step": "Point the root index.html at docs/index.html or consolidate the trees.",
          "link": "index.html", "blocks_merge": False},
+        {"id": "F-14", "severity": "high", "area": "research",
+         "item": "The published +$2,965.28 and 6-of-7-gates result is manufactured by the "
+                 "fixture generator",
+         "detail": "src/data/fixtures.py sets the model's input to the latent probability "
+                   "(raw_p = p_true + noise) and makes the market blind to the minutes/rotation "
+                   "component. A positive ROI is therefore guaranteed by construction, so the "
+                   "figure measures the generator, not skill. Re-running the same strategy and "
+                   "gate code against a calibrated null and a planted-edge control is on "
+                   "docs/falsification.html.",
+         "next_step": "Read falsification.html before quoting any figure from reports/ or "
+                      "site/. Replace the fixture with verified official data and re-run; do not "
+                      "stake on a number produced by a generator with the edge built in.",
+         "link": "docs/falsification.html", "blocks_merge": False},
+        {"id": "F-15", "severity": "medium", "area": "research",
+         "item": "The research site's executive summary stated a ROI that contradicts its own "
+                 "performance report (29.8% vs 16.21%)",
+         "detail": "reports/performance.md computes 2,965.28 / 18,291.01 = 16.21% on staked "
+                   "contracts; site/content/executive_summary.json said 29.8% (which is "
+                   "2,965.28 / 10,000, i.e. PnL over bankroll, not over amount staked). Both "
+                   "are SIMULATED. The wording is corrected in this session and the arithmetic "
+                   "is stated explicitly.",
+         "next_step": "Quote ROI only with its denominator. The site now prints 'staked' and "
+                      "'bankroll' separately.",
+         "link": "site/performance.html", "blocks_merge": False},
+        {"id": "F-16", "severity": "medium", "area": "gates",
+         "item": "G3 compares model and market log-loss only on the bets the model selected",
+         "detail": "On the selected subset the model is more extreme than the market by "
+                   "construction, so G3 systematically penalises exactly the bets a strategy "
+                   "chose. In the falsification harness a rule with a real planted edge and a "
+                   "positive, significant ROI was still rejected by G3 in every seed. G3 is "
+                   "neither necessary nor sufficient for profitability.",
+         "next_step": "Score calibration over the whole out-of-sample universe, not the "
+                      "selected subset, and keep G2 (ROI confidence interval) as the primary "
+                      "profitability gate. Any change is a new pre-registration.",
+         "link": "docs/falsification.html", "blocks_merge": False},
+        {"id": "F-17", "severity": "medium", "area": "research",
+         "item": "A 2-cent edge needs ~3,858 settled bets to detect at 80% power",
+         "detail": "n = (z_{1-a} + z_power)^2 p(1-p) / delta^2, cross-checked by Monte Carlo on "
+                   "docs/falsification.html. At 2 cents and 50 cents that is about 3.9k settled "
+                   "bets; the brief's 'a few strong picks a day' cadence cannot confirm an edge "
+                   "that small inside a season.",
+         "next_step": "Pre-commit to a sample size per strategy before judging it, or focus on "
+                      "the subset of markets where the modelled edge is large enough (>8c) to be "
+                      "detectable in months.",
+         "link": "docs/falsification.html", "blocks_merge": False},
         {"id": "F-13", "severity": "medium", "area": "ci",
          "item": "Scheduled refresh writes data straight to main",
          "detail": "refresh.yml commits and pushes refreshed docs/data on a cron, bypassing pull "
@@ -843,6 +1108,7 @@ def build_all() -> dict[str, Any]:
     status = build_status(sources_reg, slate, injuries, lab, paper_json, ledger_json)
     status["counts"]["strategies_preregistered"] = strategies["prereg_count"]
     _write("status.json", status)
+    falsification = build_falsification()
     flagged = build_flagged(sources_reg)
 
     report = {
@@ -859,6 +1125,7 @@ def build_all() -> dict[str, Any]:
             "lab_rows": len(lab["ranked"]),
             "rotations_rows": len(rotations["rows"]),
             "validation_sections": len(validation),
+            "falsification_verdict": (falsification.get("headline") or {}).get("verdict"),
         },
     }
     json.dump(report, open(os.path.join(ART_DIR, "build_report.json"), "w", encoding="utf-8"),

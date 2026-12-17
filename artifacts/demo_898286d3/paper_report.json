@@ -1,0 +1,175 @@
+{
+  "by_category": [
+    {
+      "category": "paper-sim-898286d3",
+      "fees": 1.87,
+      "graded": 12,
+      "pnl": 16.13,
+      "returned": 60.0,
+      "roi": 0.4286,
+      "staked": 42.0,
+      "trades": 12,
+      "win_rate": 0.5,
+      "wins": 6
+    }
+  ],
+  "by_league": [
+    {
+      "fees": 0.35,
+      "graded": 2,
+      "league": "canvas",
+      "pnl": 1.25,
+      "returned": 10.0,
+      "roi": 0.1905,
+      "staked": 8.4,
+      "trades": 2,
+      "win_rate": 0.5,
+      "wins": 1
+    },
+    {
+      "fees": 0.33,
+      "graded": 2,
+      "league": "nba",
+      "pnl": 2.17,
+      "returned": 10.0,
+      "roi": 0.3333,
+      "staked": 7.5,
+      "trades": 2,
+      "win_rate": 0.5,
+      "wins": 1
+    },
+    {
+      "fees": 0.21,
+      "graded": 2,
+      "league": "ncaab-m",
+      "pnl": 6.09,
+      "returned": 10.0,
+      "roi": 1.7027,
+      "staked": 3.7,
+      "trades": 2,
+      "win_rate": 0.5,
+      "wins": 1
+    },
+    {
+      "fees": 0.34,
+      "graded": 2,
+      "league": "ncaab-w",
+      "pnl": 1.86,
+      "returned": 10.0,
+      "roi": 0.2821,
+      "staked": 7.8,
+      "trades": 2,
+      "win_rate": 0.5,
+      "wins": 1
+    },
+    {
+      "fees": 0.29,
+      "graded": 2,
+      "league": "ncaaf",
+      "pnl": 3.91,
+      "returned": 10.0,
+      "roi": 0.7241,
+      "staked": 5.8,
+      "trades": 2,
+      "win_rate": 0.5,
+      "wins": 1
+    },
+    {
+      "fees": 0.35,
+      "graded": 2,
+      "league": "nfl",
+      "pnl": 0.85,
+      "returned": 10.0,
+      "roi": 0.1364,
+      "staked": 8.8,
+      "trades": 2,
+      "win_rate": 0.5,
+      "wins": 1
+    }
+  ],
+  "by_market_type": [
+    {
+      "fees": 1.87,
+      "graded": 12,
+      "market_type": "moneyline",
+      "pnl": 16.13,
+      "returned": 60.0,
+      "roi": 0.4286,
+      "staked": 42.0,
+      "trades": 12,
+      "win_rate": 0.5,
+      "wins": 6
+    }
+  ],
+  "by_settlement_data_class": [
+    {
+      "fees": 1.87,
+      "graded": 12,
+      "pnl": 16.13,
+      "returned": 60.0,
+      "roi": 0.4286,
+      "settlement_data_class": "SIMULATED",
+      "staked": 42.0,
+      "trades": 12,
+      "win_rate": 0.5,
+      "wins": 6
+    }
+  ],
+  "by_strategy": [
+    {
+      "fees": 1.87,
+      "graded": 12,
+      "pnl": 16.13,
+      "returned": 60.0,
+      "roi": 0.4286,
+      "staked": 42.0,
+      "strategy_id": "edge-sim-edge-plus7",
+      "trades": 12,
+      "win_rate": 0.5,
+      "wins": 6
+    }
+  ],
+  "cash": 1016.13,
+  "data_class": "SIMULATED",
+  "equity": 1016.13,
+  "fee_breakdown": [
+    {
+      "coefficient": 0.0,
+      "fees": 0.0,
+      "net": 16.13,
+      "note": "fee schedule unverified against Kalshi's published table"
+    },
+    {
+      "coefficient": 0.035,
+      "fees": 0.96,
+      "net": 15.17,
+      "note": "fee schedule unverified against Kalshi's published table"
+    },
+    {
+      "coefficient": 0.07,
+      "fees": 1.87,
+      "net": 14.26,
+      "note": "fee schedule unverified against Kalshi's published table"
+    }
+  ],
+  "graded_trades": 12,
+  "luck": {
+    "expected": 4.925,
+    "n": 12.0,
+    "p_value": 0.5180822672196992,
+    "wins": 6.0,
+    "z": 0.6463043562754646
+  },
+  "note": "Harness check on synthetic markets with fair-coin settlement. Not strategy evidence. Not tradeable.",
+  "open_trades": 0,
+  "partial_fills": 0,
+  "realized_pnl": 16.13,
+  "returned": 60.0,
+  "roi": 0.3677,
+  "seed": 898286,
+  "staked": 43.87,
+  "starting_cash": 1000.0,
+  "total_fees": 1.87,
+  "trades": 12,
+  "wins": 6
+}

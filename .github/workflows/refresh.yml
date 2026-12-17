@@ -54,6 +54,15 @@ jobs:
       - name: Kalshi demo status (signed; records the result either way)
         run: python -m pipeline.cli kalshi-status --env demo || true
 
+      - name: Collect NBA official results (two-source verified, fail-closed)
+        run: python -m pipeline.cli collect-nba || true
+
+      - name: Collect Kalshi demo live markets (public snapshot → docs/data/live/)
+        run: python -m pipeline.cli collect-kalshi || true
+
+      - name: Paper trades on live quotes (simulated fills, no demo orders)
+        run: python -m pipeline.cli paper-live || true
+
       - name: Gate check
         id: gates
         run: |
