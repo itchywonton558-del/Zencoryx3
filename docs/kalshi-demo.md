@@ -2,7 +2,7 @@
 
 ## What is included
 
-The site contains a browser-side, unauthenticated, read-only market refresh attempt against the two demo REST base URLs supplied by the user. It is an optional UI action, not an automated account connection. The browser must not receive a private signing key. A chart only accumulates observations after successful responses in that browser's local storage; this is not a durable, shared or authoritative ledger.
+The site contains a browser-side, unauthenticated, read-only market refresh attempt against the two demo REST base URLs supplied by the user. It is an optional UI action, not an automated account connection. The browser must not receive a private signing key. Charts, tracked tickers, and non-causal jump alerts use this browser's local storage; event refresh is manual and nothing is a durable, shared or authoritative ledger. A YES/NO value is labeled as API-reported and remains unverified unless its payload and settlement rule are independently checked.
 
 The event page's request paths and response normalization are explicitly unverified until checked against current Kalshi API documentation. If the browser cannot reach the demo endpoint (including CORS, host, schema, or connectivity errors), the page must report that and display no fabricated values.
 

@@ -17,6 +17,10 @@ PAGES = [
     "signal-strategies.html", "signal-portfolio.html", "signal-injuries.html",
     "signal-research.html", "signal-sources.html", "signal-suggestions.html", "signal-review.html",
 ]
+DOCS = [
+    "data-contracts.md", "kalshi-demo.md", "ledger.md", "limitations.md",
+    "signal-desk.md", "site-deployment.md", "strategy-hypotheses.md", "suggestions.md",
+]
 
 
 def build(output: Path) -> None:
@@ -33,7 +37,10 @@ def build(output: Path) -> None:
     for asset in ("site.css", "site.js"):
         shutil.copy2(ROOT / "assets" / asset, assets_dir / asset)
     shutil.copytree(ROOT / "data/site/signal-desk", destination / "data/site/signal-desk")
-    shutil.copytree(ROOT / "docs", destination / "docs")
+    docs_dir = destination / "docs"
+    docs_dir.mkdir()
+    for doc in DOCS:
+        shutil.copy2(ROOT / "docs" / doc, docs_dir / doc)
     (destination / ".nojekyll").write_text("", encoding="utf-8")
 
 

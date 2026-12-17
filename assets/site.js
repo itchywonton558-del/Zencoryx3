@@ -323,10 +323,10 @@
           <button class="button" id="refresh-events" type="button">↻ Refresh events</button>
         </div>
         <p id="events-status" class="small-note" role="status" aria-live="polite">No request has been made. Market status is not loaded.</p>
-        <div id="events-table-wrap" class="table-wrap"><table><thead><tr><th>Topic</th><th>Event / market</th><th>Event status</th><th>Ticker</th><th>YES bid / ask</th><th>Resolution</th><th>Source</th><th>Book</th><th>Track</th></tr></thead><tbody id="events-table-body"><tr><td colspan="9"><div class="empty-state"><strong>No market events loaded</strong><p>Select Refresh events to attempt a read-only demo API request.</p></div></td></tr></tbody></table></div>
+        <div id="events-table-wrap" class="table-wrap"><table><thead><tr><th>Topic</th><th>Event / market</th><th>Event status</th><th>Ticker</th><th>YES bid / ask</th><th>API-reported result</th><th>Source</th><th>Book</th><th>Track</th></tr></thead><tbody id="events-table-body"><tr><td colspan="9"><div class="empty-state"><strong>No market events loaded</strong><p>Select Refresh events to attempt a read-only demo API request.</p></div></td></tr></tbody></table></div>
       </section>
-      <section class="panel"><div class="panel-header"><div><p class="panel-kicker">Browser-local watchlist</p><h2>Track markets until resolution</h2><p>Tracking state stays in this browser only; manual event refresh is required (no background event poll is configured). A result is marked YES/NO only when the returned market payload explicitly contains it.</p></div></div>
-        <div class="table-wrap"><table><thead><tr><th>Topic</th><th>Event / market</th><th>Ticker</th><th>Last status</th><th>Resolution</th><th>First tracked</th><th>Last observed</th><th>Source</th></tr></thead><tbody id="tracked-events-body"><tr><td colspan="8" class="small-note">No tracked markets in this browser.</td></tr></tbody></table></div>
+      <section class="panel"><div class="panel-header"><div><p class="panel-kicker">Browser-local watchlist</p><h2>Track markets until resolution</h2><p>Tracking state stays in this browser only; manual event refresh is required (no background event poll is configured). Any YES/NO value is only reported by the requested API payload and is not independently verified.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Topic</th><th>Event / market</th><th>Ticker</th><th>Last status</th><th>API-reported result</th><th>First tracked</th><th>Last observed</th><th>Source</th></tr></thead><tbody id="tracked-events-body"><tr><td colspan="8" class="small-note">No tracked markets in this browser.</td></tr></tbody></table></div>
       </section>
       <section class="panel"><div class="panel-header"><div><p class="panel-kicker">Selected market</p><h2>Price history and available liquidity</h2><p>The graph is populated only by successful order-book snapshots. Prices are shown in dollars per contract; quantities are reported as contracts if the API supplies them.</p></div><span id="book-status-pill">${statusPill("NO BOOK", "muted")}</span></div>
         <div class="control-row">
@@ -338,13 +338,15 @@
         </div>
         <div class="grid-2">
           <div><div class="chart-frame"><canvas id="price-chart" aria-label="Selected Kalshi YES contract price over time"></canvas><div id="chart-placeholder" class="chart-placeholder"><div><strong>No price samples</strong><span>Choose a market and start updates.</span></div></div></div><div class="chart-note"><span>X axis: timestamp</span><span>Y axis: YES price ($0.00–$1.00)</span></div></div>
-          <div><div class="panel-header"><div><h3>Order-book levels</h3><p id="book-caption">Available contracts by reported price level.</p></div></div><div class="table-wrap"><table style="min-width:360px"><thead><tr><th>Side</th><th>YES price</th><th>Contracts available</th></tr></thead><tbody id="book-table-body"><tr><td colspan="3" class="small-note">No verified order book has been loaded.</td></tr></tbody></table></div><p id="book-source" class="small-note" style="margin-top:9px">Source endpoint not yet requested.</p></div>
+          <div><div class="panel-header"><div><h3>Order-book levels</h3><p id="book-caption">Available contracts by reported price level.</p></div></div><div class="table-wrap"><table style="min-width:360px"><thead><tr><th>Side</th><th>YES price</th><th>Contracts available</th><th>Source</th></tr></thead><tbody id="book-table-body"><tr><td colspan="4" class="small-note">No verified order book has been loaded.</td></tr></tbody></table></div><p id="book-source" class="small-note" style="margin-top:9px">Source endpoint not yet requested.</p></div>
         </div>
       </section>
       <section class="panel"><div class="panel-header"><div><p class="panel-kicker">Move alerts</p><h2>Price changes ≥ $0.10</h2><p>Detection is based on consecutive browser snapshots; cause is unverified unless a separate source is added.</p></div></div><div id="jump-alerts" class="jump-list"><div class="empty-state"><strong>No price-jump records</strong><p>No price history has been captured.</p></div></div></section>
       <p class="small-note">Endpoint reference: ${sourceLink("kalshi-demo-api", "Kalshi demo REST host B")} · ${sourceLink("kalshi-demo-api-external", "host A")} · ${sourceLink("kalshi-canvas", "Pro Canvas")}. See <a href="./docs/kalshi-demo.md">integration boundary</a>.</p>`;
     bindEventControls();
     renderTrackedEvents();
+    appState.alerts = readJumpAlerts();
+    renderJumpAlerts();
   }
 
   function classifyTopic(event, market) {
@@ -409,6 +411,24 @@
   }
 
   const TRACKED_EVENTS_KEY = "zencoryx.signalDesk.trackedEvents";
+  const JUMP_ALERTS_KEY = "zencoryx.signalDesk.jumpAlerts";
+
+  function safeHttpsUrl(value) {
+    try {
+      const url = new URL(String(value));
+      return url.protocol === "https:" ? url.href : "";
+    } catch (_) { return ""; }
+  }
+
+  function readJumpAlerts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(JUMP_ALERTS_KEY) || "[]");
+      if (!Array.isArray(saved)) return [];
+      return saved.filter((row) => row && typeof row.ticker === "string" &&
+        Number.isFinite(row.ts) && Number.isFinite(row.before) && Number.isFinite(row.after) &&
+        Number.isFinite(row.delta) && Math.abs(row.delta) >= 0.10 && safeHttpsUrl(row.source)).slice(0, 30);
+    } catch (_) { return []; }
+  }
 
   function readTrackedEvents() {
     try {
@@ -455,7 +475,10 @@
       tbody.innerHTML = `<tr><td colspan="8" class="small-note">No tracked markets in this browser.</td></tr>`;
       return;
     }
-    tbody.innerHTML = tracked.map((item) => `<tr><td>${esc(item.topic || "Other / unclassified")}</td><td>${esc(item.title || "Untitled event")}</td><td class="ticker">${esc(item.ticker)}</td><td>${esc(item.last_status || "unknown")}${item.resolved ? " · resolved" : " · awaiting result"}</td><td>${esc(item.resolution || "—")}</td><td>${esc(dateText(item.first_tracked_at_utc))}</td><td>${esc(dateText(item.last_observed_at_utc))}</td><td>${item.source_url ? `<a href="${esc(item.source_url)}" target="_blank" rel="noopener noreferrer">API source ↗</a>` : "—"}</td></tr>`).join("");
+    tbody.innerHTML = tracked.map((item) => {
+      const sourceUrl = safeHttpsUrl(item.source_url);
+      return `<tr><td>${esc(item.topic || "Other / unclassified")}</td><td>${esc(item.title || "Untitled event")}</td><td class="ticker">${esc(item.ticker)}</td><td>${esc(item.last_status || "unknown")}${item.resolved ? " · API result present" : " · awaiting API result"}</td><td>${esc(item.resolution || "—")}</td><td>${esc(dateText(item.first_tracked_at_utc))}</td><td>${esc(dateText(item.last_observed_at_utc))}</td><td>${sourceUrl ? `<a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">API source ↗</a>` : "—"}</td></tr>`;
+    }).join("");
   }
 
   function trackMarket(row) {
@@ -617,6 +640,7 @@
     if (previous && Math.abs(sample.price - previous.price) >= 0.10) {
       appState.alerts.unshift({ ticker, before: previous.price, after: sample.price, delta: sample.price - previous.price, ts: sample.ts, source: sample.source });
       appState.alerts = appState.alerts.slice(0, 30);
+      try { localStorage.setItem(JUMP_ALERTS_KEY, JSON.stringify(appState.alerts)); } catch (_) { /* Browser storage may be disabled/full. */ }
       renderJumpAlerts();
     }
     return filtered;
@@ -695,9 +719,9 @@
     const pill = document.getElementById("book-status-pill");
     if (!tbody) return;
     if (!book.rows.length) {
-      tbody.innerHTML = `<tr><td colspan="3"><div class="empty-state"><strong>Order-book levels unavailable</strong><p>The response contained no recognized YES/NO depth values.</p></div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><strong>Order-book levels unavailable</strong><p>The response contained no recognized YES/NO depth values.</p></div></td></tr>`;
     } else {
-      tbody.innerHTML = book.rows.slice(0, 50).map((row) => `<tr><td>${esc(row.side)}</td><td>${fmtMoney(row.price)}</td><td>${Number(row.quantity).toLocaleString()}</td></tr>`).join("");
+      tbody.innerHTML = book.rows.slice(0, 50).map((row) => `<tr><td>${esc(row.side)}</td><td>${fmtMoney(row.price)}</td><td>${Number(row.quantity).toLocaleString()}</td><td><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">API source ↗</a></td></tr>`).join("");
     }
     if (caption) caption.textContent = `Current ${book.method || "price unavailable"}; quantities shown only when supplied by the API.`;
     if (source) source.innerHTML = `Source: <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(ticker)} order-book endpoint ↗</a>`;
@@ -744,7 +768,10 @@
       container.innerHTML = `<div class="empty-state"><strong>No price-jump records</strong><p>Moves can only be detected after at least two price observations.</p></div>`;
       return;
     }
-    container.innerHTML = appState.alerts.map((alert) => `<article class="jump-item"><strong>${esc(alert.ticker)} · ${alert.delta >= 0 ? "+" : "−"}${fmtMoney(Math.abs(alert.delta))} (${fmtMoney(alert.before)} → ${fmtMoney(alert.after)})</strong><span>${esc(dateText(new Date(alert.ts).toISOString()))} · possible move; causal source not verified · <a href="${esc(alert.source)}" target="_blank" rel="noopener noreferrer">market endpoint ↗</a></span></article>`).join("");
+    container.innerHTML = appState.alerts.map((alert) => {
+      const sourceUrl = safeHttpsUrl(alert.source);
+      return `<article class="jump-item"><strong>${esc(alert.ticker)} · ${alert.delta >= 0 ? "+" : "−"}${fmtMoney(Math.abs(alert.delta))} (${fmtMoney(alert.before)} → ${fmtMoney(alert.after)})</strong><span>${esc(dateText(new Date(alert.ts).toISOString()))} · possible move; causal source not verified · <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">market endpoint ↗</a></span></article>`;
+    }).join("");
   }
 
   async function refreshEvents() {

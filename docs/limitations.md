@@ -12,7 +12,7 @@
 8. **Correlation risk:** the parlay price helper uses a Gaussian copula over a measured correlation matrix. It is not yet compared against empirical joint bootstrap or tail-sensitive alternatives. The helper refuses invalid matrices, but no rho has been estimated from real data.
 9. **Price-jump attribution:** snapshots and verified news links are not connected. The page can label a measured move, but must not claim a cause from timing alone.
 10. **Other connected apps:** this session used only the GitHub repository/branch, per the user's "Use only GitHub" instruction. Google Docs/Drive/Sheets/Slides, Linear, Notion, Supabase, and Vercel were not accessed or configured. Their status, schemas, credentials, and integrations were not tested.
-11. **GitHub Pages deployment:** the repo contains a Pages workflow, but deployment still depends on repository Pages settings, Actions permissions, and a successful GitHub-hosted run. This environment has not yet proven that the public GitHub Pages site is enabled or deployed.
+11. **This branch's Pages deployment:** GitHub's Pages API reported the existing `main` root-site deployment as enabled with status `built` before this branch is merged. That does not confirm that the Signal Desk has deployed; its inclusion still requires a merged change and successful GitHub Actions/Pages run. Record the post-merge result in `COORDINATION.md`.
 
 ## Questions that must be answered before a decision is reasonable
 
