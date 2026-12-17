@@ -1,0 +1,468 @@
+/* Live sports board.
+ *
+ * Reads ONE document — data/kalshi_sports.json, written by scripts/kalshi_sports.py on a GitHub
+ * runner — and renders it. The page never invents a price, a headline for a price move, or a
+ * resolution: a field that is absent from the document renders as "—" with an unverified badge.
+ *
+ * If the document is missing (a fresh checkout before the first capture) the page says so in a
+ * neutral notice. That is a state, not an error: nothing is broken, there is simply nothing yet.
+ */
+(function () {
+  "use strict";
+
+  const WINDOWS = [
+    { label: "5m", ms: 5 * 60 * 1000 },
+    { label: "15m", ms: 15 * 60 * 1000 },
+    { label: "1h", ms: 60 * 60 * 1000 },
+    { label: "6h", ms: 6 * 60 * 60 * 1000 },
+    { label: "24h", ms: 24 * 60 * 60 * 1000 },
+    { label: "72h", ms: 72 * 60 * 60 * 1000 },
+    { label: "All", ms: Infinity },
+  ];
+
+  const state = {
+    doc: null,
+    league: "all",
+    ticker: null,
+    windowMs: 24 * 60 * 60 * 1000,
+    chart: null,
+  };
+
+  const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
+  const cents = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : (Number(v) * 100).toFixed(0) + "¢");
+  const size = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }));
+  const shortHash = (v) => (v ? v.slice(0, 12) + "…" : "—");
+
+  function clock(ms) {
+    if (!ms) return "—";
+    const d = new Date(ms);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toISOString().replace("T", " ").replace(".000Z", "Z").replace("Z", " UTC");
+  }
+
+  function extLink(url, label) {
+    return Z.el("a", { href: url, target: "_blank", rel: "noopener", text: label || url });
+  }
+
+  // ------------------------------------------------------------------ document + empty states
+
+  async function loadDocument(force) {
+    // Z.data caches per page load; a forced refresh bypasses the cache with a timestamped URL.
+    if (state.doc && !force) return state.doc;
+    const url = "data/kalshi_sports.json" + (force ? "?t=" + Date.now() : "");
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) {
+      const error = new Error("kalshi_sports.json: HTTP " + response.status);
+      error.status = response.status;
+      throw error;
+    }
+    state.doc = await response.json();
+    return state.doc;
+  }
+
+  function renderNotice(host, title, lines, tone) {
+    if (!host) return;
+    host.textContent = "";
+    const card = Z.el("div", { class: "card" });
+    card.appendChild(Z.el("h3", { text: title }));
+    const ul = Z.el("ul", { class: "prose" });
+    (lines || []).forEach((line) => ul.appendChild(Z.el("li", { text: line })));
+    card.appendChild(ul);
+    if (tone) card.style.borderColor = "var(--warn)";
+    host.appendChild(card);
+  }
+
+  // ------------------------------------------------------------------------------- rendering
+
+  function renderBadge(doc) {
+    const badge = Z.q("capture-badge");
+    const note = Z.q("capture-note");
+    if (!badge) return;
+    const live = doc && doc.data_class === "LIVE" && doc.generated_at;
+    const synthetic = doc && doc.data_class && doc.data_class !== "LIVE" && (doc.markets || []).length;
+    badge.className = "badge " + (live ? "verified" : "unverified");
+    badge.textContent = live
+      ? "LIVE capture · " + doc.environment
+      : synthetic
+        ? doc.data_class + " fixture · not exchange data"
+        : "no capture yet";
+
+    const counts = (doc && doc.counts) || {};
+    const exchange = (doc && doc.exchange) || {};
+    if (note) {
+      note.textContent = synthetic
+        ? (doc.note || "synthetic fixture: these rows are not exchange data")
+        : live
+        ? `captured ${clock(Date.parse(doc.generated_at))} · ${counts.markets_published || 0} markets · ` +
+          `${counts.resolutions || 0} resolutions · ${counts.requests_ok || 0}/${counts.requests || 0} requests ok · ` +
+          `exchange_active=${exchange.exchange_active}` +
+          (doc.truncation && doc.truncation.markets_seen
+            ? ` · ${doc.truncation.markets_seen} open markets seen, top ${doc.truncation.markets_published} published`
+            : "")
+        : "the capture job has not published a document yet — run the “Kalshi sports capture” workflow";
+    }
+  }
+
+  function renderStats(doc) {
+    const counts = (doc && doc.counts) || {};
+    const jumps = (doc && doc.jumps) || [];
+    const resolutions = (doc && doc.resolutions) || [];
+    const resolvedYes = resolutions.filter((r) => r.result === "yes").length;
+    const resolvedNo = resolutions.filter((r) => r.result === "no").length;
+    Z.stats(Z.q("board-stats"), [
+      { label: "Markets published", value: counts.markets_published || 0, sub: "highest 24h volume" },
+      { label: "Jumps ≥ $0.10", value: jumps.length, sub: "in the captured window", tone: jumps.length ? "warn" : "" },
+      { label: "Resolved yes / no", value: resolvedYes + " / " + resolvedNo, sub: resolutions.length + " settled rows" },
+      { label: "Series found", value: (counts.series_found || 0) + "/" + (counts.series_checked || 0), sub: "404s recorded, not invented" },
+    ]);
+  }
+
+  function renderChips(doc) {
+    const host = Z.q("league-chips");
+    if (!host) return;
+    host.textContent = "";
+    const leagues = (doc && doc.leagues) || [];
+    const make = (key, label, count) => {
+      const button = Z.el("button", {
+        type: "button",
+        class: "badge " + (state.league === key ? "verified" : "neutral"),
+        text: label + (count !== undefined ? " · " + count : ""),
+        style: "cursor:pointer",
+      });
+      button.addEventListener("click", () => {
+        state.league = key;
+        renderChips(state.doc);
+        renderMarkets(state.doc);
+      });
+      host.appendChild(button);
+    };
+    const total = ((doc && doc.markets) || []).length;
+    make("all", "All topics", total);
+    leagues.forEach((l) => make(l.key, l.label, l.markets || 0));
+  }
+
+  function visibleMarkets(doc) {
+    const markets = (doc && doc.markets) || [];
+    return state.league === "all" ? markets : markets.filter((m) => m.league === state.league);
+  }
+
+  function leagueLabel(doc, key) {
+    const league = ((doc && doc.leagues) || []).find((l) => l.key === key);
+    return league ? league.label : key || "—";
+  }
+
+  function renderMarkets(doc) {
+    const rows = visibleMarkets(doc);
+    const labelFor = (key) => leagueLabel(doc, key);
+    Z.table(Z.q("market-table"), {
+      empty: "No open markets in this topic in the current capture.",
+      rowClass: (row) => (row.ticker === state.ticker ? "is-selected" : ""),
+      columns: [
+        { label: "Market", render: (row) => {
+            const wrap = Z.el("div");
+            wrap.appendChild(Z.el("button", {
+              type: "button",
+              class: "badge neutral",
+              text: "chart",
+              style: "cursor:pointer;margin-right:6px",
+              onclick: () => selectMarket(row.ticker),
+            }));
+            wrap.appendChild(Z.el("span", { text: row.ticker }));
+            return wrap;
+          }, sub: (row) => row.title || "" },
+        { label: "Topic", render: (row) => labelFor(row.league) },
+        { label: "YES bid / ask", num: true, render: (row) => money(row.yes_bid) + " / " + money(row.yes_ask) },
+        { label: "Spread", num: true, render: (row) => (row.spread === null || row.spread === undefined ? "—" : cents(row.spread)) },
+        { label: "Ask size", num: true, render: (row) => size(row.yes_ask_size) },
+        { label: "Bid size", num: true, render: (row) => size(row.yes_bid_size) },
+        { label: "Open interest", num: true, render: (row) => size(row.open_interest) },
+        { label: "24h volume", num: true, render: (row) => size(row.volume_24h) },
+        { label: "Settles", render: (row) => (row.close_time ? row.close_time.slice(0, 16).replace("T", " ") : "—") },
+        { label: "Record", render: (row) => (row.api_market_url ? extLink(row.api_market_url, "API") : "—") },
+      ],
+      rows,
+    });
+  }
+
+  function selectMarket(ticker) {
+    state.ticker = ticker;
+    renderMarkets(state.doc);
+    renderChart();
+    renderLadder();
+  }
+
+  function renderWindowButtons() {
+    const host = Z.q("window-buttons");
+    if (!host) return;
+    host.textContent = "";
+    WINDOWS.forEach((w) => {
+      const button = Z.el("button", {
+        type: "button",
+        class: "badge " + (state.windowMs === w.ms ? "verified" : "neutral"),
+        text: w.label,
+        style: "cursor:pointer",
+      });
+      button.addEventListener("click", () => {
+        state.windowMs = w.ms;
+        renderWindowButtons();
+        applyWindow();
+      });
+      host.appendChild(button);
+    });
+  }
+
+  function applyWindow() {
+    if (!state.chart) return;
+    state.chart.setWindow(state.windowMs);
+    const visible = state.chart.visible();
+    const note = Z.q("chart-note");
+    if (note) {
+      const first = visible.length ? visible[0].t : null;
+      const last = visible.length ? visible[visible.length - 1].t : null;
+      note.textContent = visible.length
+        ? `${visible.length} points in view` +
+          (first && last ? ` · ${clock(first)} → ${clock(last)}` : "") +
+          " · window is drawn from captured points only; no point is interpolated"
+        : "No captured points in this window yet — widen the window or wait for the next capture.";
+    }
+  }
+
+  function renderChart() {
+    if (!window.PriceChart) return;
+    const canvas = Z.q("price-chart");
+    if (!canvas) return;
+    const doc = state.doc || {};
+    const markets = doc.markets || [];
+    const ticker = state.ticker || (markets[0] && markets[0].ticker);
+    const market = markets.find((m) => m.ticker === ticker) || null;
+    const title = Z.q("chart-title");
+    const meta = Z.q("chart-meta");
+    // The capture stores epoch SECONDS (the exchange's own unit); the chart draws in
+    // milliseconds, so the conversion happens here and nowhere else.
+    const points = ((doc.history || {})[ticker] || [])
+      .filter((p) => p && typeof p.t === "number" && typeof p.px === "number")
+      .map((p) => ({ t: p.t * 1000, v: p.px, src: p.px_src }));
+
+    if (title) title.textContent = market ? market.ticker : "Select a market";
+    if (meta) {
+      meta.textContent = market
+        ? `${market.title || ""} · ${market.status || ""} · bid ${money(market.yes_bid)} / ask ${money(market.yes_ask)} · OI ${size(market.open_interest)}`
+        : "No market selected in this capture.";
+    }
+
+    if (!state.chart) {
+      state.chart = new window.PriceChart(canvas, { windowMs: state.windowMs, yMin: 0, yMax: 1 });
+    }
+    state.chart.setData(points);
+    const jumps = (doc.jumps || []).filter((j) => j.ticker === ticker);
+    state.chart.setMarkers(jumps.map((j) => ({ t: j.t * 1000, delta: j.delta })));
+    applyWindow();
+  }
+
+  function renderLadder() {
+    const host = Z.q("ladder");
+    const meta = Z.q("book-meta");
+    const badge = Z.q("book-badge");
+    if (!host) return;
+    const doc = state.doc || {};
+    const markets = doc.markets || [];
+    const ticker = state.ticker || (markets[0] && markets[0].ticker);
+    const book = ((doc.liquidity || {})[ticker]) || null;
+    host.textContent = "";
+
+    if (!book || (!book.yes.length && !book.no.length)) {
+      if (badge) { badge.className = "badge unverified"; badge.textContent = "no book in capture"; }
+      if (meta) meta.textContent = "The capture did not include a book for this market.";
+      return;
+    }
+    if (badge) { badge.className = "badge verified"; badge.textContent = book.source || "orderbook"; }
+    if (meta) {
+      meta.textContent =
+        `best bid ${money(book.best_bid)} · best ask ${money(book.best_ask)} · spread ${cents(book.spread)} · ` +
+        `${book.levels ? book.levels.yes + book.levels.no : book.yes.length + book.no.length} levels captured`;
+    }
+
+    const max = Math.max(1, ...book.yes.map((r) => r[1]), ...book.no.map((r) => r[1]));
+    const row = (price, contracts, side, mirrored) => {
+      const wrap = Z.el("div", { class: "ladder-row", style: "display:grid;grid-template-columns:64px 1fr 96px;gap:8px;align-items:center;font-size:12.5px;margin:3px 0" });
+      wrap.appendChild(Z.el("span", { class: "mono", text: money(price), style: "color:" + (side === "yes" ? "var(--accent)" : "var(--danger)") }));
+      const bar = Z.el("div", { style: "height:9px;border-radius:3px;background:" + (side === "yes" ? "rgba(74,222,128,.25)" : "rgba(248,113,113,.25)") + ";width:" + Math.max(2, (contracts / max) * 100) + "%" });
+      wrap.appendChild(bar);
+      wrap.appendChild(Z.el("span", { class: "mono", text: size(contracts) + (mirrored ? " NO" : " YES"), style: "text-align:right;color:var(--text-2)" }));
+      return wrap;
+    };
+
+    host.appendChild(Z.el("div", { class: "small muted", text: "YES bids (best last)" }));
+    book.yes.slice().reverse().forEach((r) => host.appendChild(row(r[0], r[1], "yes", false)));
+    host.appendChild(Z.el("div", { class: "small muted", text: "NO bids — each is a YES ask at 1 − price", style: "margin-top:8px" }));
+    book.no.slice().reverse().forEach((r) => host.appendChild(row(r[0], r[1], "no", true)));
+  }
+
+  function renderJumps(doc) {
+    const jumps = (doc && doc.jumps) || [];
+    Z.table(Z.q("jump-table"), {
+      empty: "No move of $0.10 or more in the captured window. That is a real result, not a missing row.",
+      columns: [
+        { label: "When", mono: true, render: (row) => clock(row.t * 1000) },
+        { label: "Market", render: (row) => row.ticker },
+        { label: "Topic", render: (row) => leagueLabel(doc, row.league) },
+        { label: "From → to", num: true, render: (row) => money(row.from) + " → " + money(row.to) },
+        { label: "Move", num: true, render: (row) => (row.delta > 0 ? "+" : "") + cents(row.delta) },
+        { label: "Basis", render: (row) => row.px_src },
+        { label: "Cause", render: () => Z.el("span", { class: "badge unverified", text: "unverified" }) },
+        { label: "Record", render: (row) => (row.api_market_url ? extLink(row.api_market_url, "API") : "—") },
+      ],
+      rows: jumps,
+    });
+  }
+
+  function renderResolutions(doc) {
+    const rows = (doc && doc.resolutions) || [];
+    Z.table(Z.q("resolution-table"), {
+      empty: "No settled market in the current capture window.",
+      columns: [
+        { label: "Settled (UTC)", mono: true, render: (row) => (row.settlement_ts || "—").replace("T", " ").slice(0, 19) },
+        { label: "Event", render: (row) => row.event_ticker },
+        { label: "Market", render: (row) => row.title || row.ticker, sub: (row) => row.ticker },
+        { label: "Topic", render: (row) => leagueLabel(doc, row.league) },
+        { label: "Resolved", render: (row) => {
+            const result = String(row.result || "").toLowerCase();
+            const cls = result === "yes" ? "verified" : result === "no" ? "danger" : "unverified";
+            return Z.el("span", { class: "badge " + cls, text: result ? result.toUpperCase() : "—" });
+          } },
+        { label: "YES pays", num: true, render: (row) => money(row.settlement_value_dollars) },
+        { label: "Settlement source", render: (row) => {
+            const sources = row.settlement_sources || [];
+            if (!sources.length) return "—";
+            const span = Z.el("span");
+            sources.slice(0, 2).forEach((s, i) => {
+              if (i) span.appendChild(document.createTextNode(" · "));
+              span.appendChild(extLink(s.url, s.name || s.url));
+            });
+            return span;
+          } },
+        { label: "Record", render: (row) => (row.api_market_url ? extLink(row.api_market_url, "API") : "—") },
+      ],
+      rows,
+    });
+  }
+
+  function renderProvenance(doc) {
+    const host = Z.q("provenance-card");
+    if (!host) return;
+    host.textContent = "";
+    const rows = (doc && doc.provenance) || [];
+    const errors = (doc && doc.errors) || [];
+    const card = Z.el("div", { class: "card" });
+    const counts = (doc && doc.counts) || {};
+    card.appendChild(Z.el("p", {
+      class: "card-sub",
+      text:
+        `${counts.requests || rows.length} requests · ${counts.requests_ok || 0} answered 200 · ` +
+        `${errors.length} recorded errors · document generated ${doc && doc.generated_at ? clock(Date.parse(doc.generated_at)) : "never"}`,
+    }));
+    host.appendChild(card);
+    // Z.table clears its container, so it gets its own host rather than the card's parent.
+    const tableHost = Z.el("div");
+    host.appendChild(tableHost);
+    Z.table(tableHost, {
+      empty: "No capture has been made yet, so there is nothing to trace.",
+      columns: [
+        { label: "URL", render: (row) => extLink(row.url, Z.fmt.short(row.url.replace(/^https?:\/\//, ""), 64)) },
+        { label: "Status", num: true, render: (row) => String(row.status) },
+        { label: "Retrieved (UTC)", mono: true, render: (row) => row.retrieved_at },
+        { label: "Bytes", num: true, render: (row) => size(row.bytes) },
+        { label: "SHA-256", mono: true, render: (row) => shortHash(row.sha256) },
+      ],
+      rows: rows.slice(0, 40),
+    });
+    if (rows.length > 40) {
+      const details = Z.el("details", { style: "margin-top:8px" });
+      details.appendChild(Z.el("summary", { class: "small muted", text: `show all ${rows.length} requests` }));
+      const all = Z.el("div");
+      Z.table(all, {
+        columns: [
+          { label: "URL", render: (row) => extLink(row.url, Z.fmt.short(row.url.replace(/^https?:\/\//, ""), 64)) },
+          { label: "Status", num: true, render: (row) => String(row.status) },
+          { label: "Retrieved (UTC)", mono: true, render: (row) => row.retrieved_at },
+          { label: "SHA-256", mono: true, render: (row) => row.sha256 },
+        ],
+        rows,
+      });
+      details.appendChild(all);
+      host.appendChild(details);
+    }
+    if (errors.length) {
+      const details = Z.el("details", { style: "margin-top:8px" });
+      details.appendChild(Z.el("summary", { class: "small muted", text: `${errors.length} recorded request errors` }));
+      const list = Z.el("ul", { class: "prose" });
+      errors.slice(0, 25).forEach((e) => list.appendChild(Z.el("li", { text: `${e.url} — ${e.detail}` })));
+      details.appendChild(list);
+      host.appendChild(details);
+    }
+  }
+
+  function renderAll(doc) {
+    renderBadge(doc);
+    renderStats(doc);
+    renderChips(doc);
+    renderMarkets(doc);
+    renderWindowButtons();
+    renderChart();
+    renderLadder();
+    renderJumps(doc);
+    renderResolutions(doc);
+    renderProvenance(doc);
+  }
+
+  function renderEmpty(error) {
+    renderBadge(null);
+    renderStats(null);
+    const host = Z.q("market-table");
+    renderNotice(host, "No capture document yet", [
+      "This page reads data/kalshi_sports.json, which the scheduled “Kalshi sports capture” workflow writes from a GitHub runner.",
+      error && error.status === 404
+        ? "That file is not present in this checkout, so no market is shown — an empty board, not a broken one."
+        : "The document could not be read: " + (error ? error.message : "unknown error"),
+      "Nothing is filled in from memory or from a previous page load. Blank means unverified.",
+    ], true);
+    Z.q("chart-title") && (Z.q("chart-title").textContent = "Select a market");
+    Z.q("book-meta") && (Z.q("book-meta").textContent = "No book captured.");
+    Z.q("ladder") && (Z.q("ladder").textContent = "");
+    renderJumps(null);
+    renderResolutions(null);
+    renderProvenance(null);
+    renderWindowButtons();
+  }
+
+  async function start(force) {
+    try {
+      const doc = await loadDocument(force);
+      // Render whenever the document carries rows; the badge (not the presence of a table)
+      // tells the reader whether those rows came from the exchange or from a fixture.
+      if (!doc || !(doc.markets || []).length) {
+        renderEmpty(null);
+        if (doc && doc.note) {
+          const note = Z.q("capture-note");
+          if (note) note.textContent = doc.note;
+        }
+        return;
+      }
+      renderAll(doc);
+    } catch (error) {
+      // A missing document is a state, not an exception to shout about: render it calmly.
+      renderEmpty(error);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = Z.q("reload-btn");
+    if (button) {
+      button.addEventListener("click", () => {
+        state.doc = null;
+        start(true);
+      });
+    }
+    start(false);
+  });
+})();
