@@ -7,8 +7,9 @@ name: Kalshi sports capture (public market data)
 # Output: docs/data/kalshi_sports.json  (markets, order books, candlesticks, resolutions,
 # jumps, and one provenance row per HTTP request).
 #
-# The commit does NOT carry [skip ci]: the data has to reach the live site, which is served from
-# this branch, so a normal push lets the Pages deploy run.
+# The data commit carries [skip ci] so a twice-hourly data write does not re-run the whole CI
+# matrix; the deploy is requested explicitly instead, and pages.yml runs the tests before it
+# builds, so a red tree still cannot publish.
 
 on:
   schedule:
@@ -21,6 +22,10 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # to dispatch the Pages deploy after a data commit
+
+# Note: a push made with the workflow's own GITHUB_TOKEN does not trigger other workflows, so the
+# data commit alone would never redeploy the site. The last step dispatches pages.yml explicitly.
 
 jobs:
   capture:
@@ -86,6 +91,15 @@ jobs:
             echo "capture identical to the committed document; nothing to do"
             exit 0
           fi
-          git commit -m "data: Kalshi sports capture $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "data: Kalshi sports capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Redeploy the site so the new capture is what visitors see
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # The token push above does not trigger pages.yml on its own; ask for it explicitly.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME}" && echo "dispatched pages.yml on ${GITHUB_REF_NAME}"
