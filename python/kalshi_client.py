@@ -15,6 +15,7 @@ Never commit a private key. If a key was ever pasted in chat, rotate it first.
 from __future__ import annotations
 import base64, json, os, time
 from typing import Any, Optional
+from urllib.parse import urlparse
 
 try:
     import requests
@@ -106,9 +107,20 @@ class KalshiClient:
 
     def place_order(self, ticker: str, side: str, count: int, yes_price: int,
                     no_price: Optional[int] = None, **extra) -> dict:
-        """side: 'bid'|'ask'; prices in cents. Demo only — never call live base."""
-        if "demo" not in self.base and "external" not in self.base:
-            raise KalshiError("Refusing to trade: base URL is not a demo endpoint.")
+        """Place an order only on Kalshi's explicitly allowlisted demo hosts."""
+        parsed = urlparse(self.base)
+        demo_hosts = {"demo-api.kalshi.co", "external-api.demo.kalshi.co"}
+        if parsed.scheme != "https" or parsed.hostname not in demo_hosts or parsed.path.rstrip("/") != "/trade-api/v2":
+            raise KalshiError("Refusing to trade: base URL must be an allowlisted Kalshi demo endpoint.")
+        if not self.key_id or not self._pk:
+            raise KalshiError("Refusing to trade without authenticated demo credentials.")
+        if not ticker or side not in {"bid", "ask"}:
+            raise KalshiError("Invalid ticker or side; side must be 'bid' or 'ask'.")
+        if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+            raise KalshiError("count must be a positive integer.")
+        for label, price in (("yes_price", yes_price), ("no_price", no_price)):
+            if price is not None and (not isinstance(price, int) or isinstance(price, bool) or not 1 <= price <= 99):
+                raise KalshiError(f"{label} must be an integer from 1 to 99 cents.")
         body = {"ticker": ticker, "side": side, "count": count, "yes_price": yes_price}
         if no_price is not None:
             body["no_price"] = no_price

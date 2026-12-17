@@ -70,7 +70,30 @@ def test_place_order_demo_only():
         raise AssertionError("live base must be refused")
     except KalshiError:
         pass
-    print("PASS demo-only guard")
+    for unsafe in (
+        "https://attacker-demo.example/trade-api/v2",
+        "https://demo-api.kalshi.co.attacker.example/trade-api/v2",
+        "http://demo-api.kalshi.co/trade-api/v2",
+    ):
+        try:
+            KalshiClient(base=unsafe, key_id="k", private_key=Ed25519PrivateKey.generate(),
+                         session=FakeSession()).place_order("X", "bid", 1, 50)
+            raise AssertionError(f"unsafe demo-like host accepted: {unsafe}")
+        except KalshiError:
+            pass
+    for invalid in (("X", "buy", 1, 50), ("X", "bid", 0, 50), ("X", "bid", 1, 100)):
+        try:
+            c.place_order(*invalid)
+            raise AssertionError(f"invalid order accepted: {invalid}")
+        except KalshiError:
+            pass
+    try:
+        KalshiClient(base="https://demo-api.kalshi.co/trade-api/v2", key_id="k",
+                     private_key=None, session=FakeSession()).place_order("X", "bid", 1, 50)
+        raise AssertionError("missing credential accepted")
+    except KalshiError:
+        pass
+    print("PASS demo-only guard and validation")
 
 
 def test_ledger_tamper_evident():
