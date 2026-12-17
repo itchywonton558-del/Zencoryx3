@@ -261,6 +261,38 @@ def create_app(engine: SimEngine, key_id: str, private_key_pem: str,
         t = engine.advance(secs)
         return jsonify({"sim_epoch": t, "advanced_by": secs})
 
+    @app.post(f"{API_PREFIX}/sim/load_slate")
+    def load_slate():
+        """Create markets from signal rows (sim-only control).
+
+        Row contract (produced by src/paper/trader.py):
+          {ticker, event_ticker, title, category, market_p, p_true_demo, close_ts}
+        `market_p` seeds the opening mid (the quoted/shaded price the trader
+        faces); `p_true_demo` is the latent settlement coin (documented as
+        full-info model view in SIM mode)."""
+        b = request.get_json(silent=True) or {}
+        rows = b.get("rows", [])
+        created = 0
+        for r in rows:
+            tk = r["ticker"]
+            if tk in engine.markets:
+                continue
+            if r.get("event_ticker") and r["event_ticker"] not in engine.events:
+                engine.add_event(r["event_ticker"], r.get("event_title", tk),
+                                 r.get("category", "?"), engine.sim_epoch,
+                                 float(r.get("close_ts", engine.sim_epoch + 21600)))
+            m = engine.add_market(
+                ticker=tk, event_ticker=r.get("event_ticker", "SIM-SLATE"),
+                title=r["title"], category=r.get("category", "?"),
+                p_true=float(r["p_true_demo"]),
+                close_ts=float(r.get("close_ts", engine.sim_epoch + 21600)),
+                subcategory=r.get("subcategory", ""),
+                mid=float(r.get("market_p", 0.5)))
+            m.mid = float(r.get("market_p", 0.5))
+            created += 1
+        engine.save()
+        return jsonify({"created": created, "total_markets": len(engine.markets)})
+
     @app.get(f"{API_PREFIX}/sim/state")
     def sim_state():
         return jsonify({

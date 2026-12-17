@@ -1,0 +1,28 @@
+{
+  "author": "arena-1936f527",
+  "backtest_snapshot": {
+    "data_mode": "SIMULATED",
+    "n_bets": 2885,
+    "roi": 0.1882
+  },
+  "created_utc": "2026-12-17T00:41:34Z",
+  "frozen_hash": "2e5872a460aa8308cf7fd72d1ea5622c8bd9c4d99a2b73b80f5fcc044d35cc22",
+  "frozen_utc": "2026-12-17T00:41:34Z",
+  "hypothesis_ref": "docs/HYPOTHESIS.md#minutes_redistribution",
+  "revision": 0,
+  "settlement_rule": "Kalshi contract settles YES iff the official final result meets the market condition (official league final stats / final score only). Our outcome column mirrors that rule: outcome=1 iff the player cleared the posted line (or the backed side won). One settlement row per game: date, teams, final score, quarter scores.",
+  "signal": "p = market price + frozen beta * projected minutes shift (market slow to rotation news); estimator agreement required; edge >= threshold",
+  "sizing": {
+    "max_contracts": 200,
+    "max_usd": 50.0,
+    "pct_equity": 0.02
+  },
+  "strategy_id": "minutes_redistribution",
+  "thresholds": {
+    "edge": 0.04,
+    "min_shift": 1.5,
+    "resid_sd": 6.0
+  },
+  "tuning_note": "Thresholds tuned on the SIMULATED sandbox fixture during research (pre-freeze). Frozen now, before first bet; must re-pass all gates on official data before any LIVE publication.",
+  "universe": "Player props on the injury/rotation report with |minutes_shift| >= min_shift"
+}

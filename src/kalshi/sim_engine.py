@@ -160,10 +160,12 @@ class SimEngine:
 
     def add_market(self, ticker: str, event_ticker: str, title: str, category: str,
                    p_true: float, close_ts: float, open_ts: Optional[float] = None,
-                   subcategory: str = "") -> Market:
+                   subcategory: str = "", mid: Optional[float] = None) -> Market:
         seed = _seed_from(ticker, str(self.seed))
         rng = random.Random(seed)
-        mid = min(0.97, max(0.03, p_true + rng.gauss(0, 0.04)))
+        if mid is None:
+            mid = p_true + rng.gauss(0, 0.04)
+        mid = min(0.97, max(0.03, mid))
         mid_c = int(round(mid * 100))
         m = Market(
             ticker=ticker, event_ticker=event_ticker, title=title, category=category,
