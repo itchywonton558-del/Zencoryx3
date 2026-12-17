@@ -359,6 +359,25 @@ def test_merge_previous_ticks_only_reuses_live_points():
     assert [p["t"] for p in document2["history"]["T"]] == [300]
 
 
+def test_prop_strike_and_participant_are_captured():
+    """A player-prop row is meaningless without its line; the strike must survive the parse."""
+    prop = dict(NBA_MARKET)
+    prop.update({
+        "ticker": "KXNBAPRA-26DEC16GSWIND-INDANEMBHARD2-15",
+        "title": "Andrew Nembhard: 15+ combined points, rebounds, and assists",
+        "strike_type": "greater",
+        "floor_strike": 14.5,
+        "primary_participant_key": "basketball_player",
+        "custom_strike": {"basketball_player": "ebe58f63", "basketball_team": "d059bab2"},
+    })
+    row = ks.parse_market(prop, series_ticker="KXNBAPRA", league="nba", base="b")
+    assert row["floor_strike"] == 14.5
+    assert row["cap_strike"] is None
+    assert row["strike_type"] == "greater"
+    assert row["primary_participant_key"] == "basketball_player"
+    assert row["custom_strike_keys"] == ["basketball_player", "basketball_team"]
+
+
 def test_capture_output_is_json_serialisable(mock_exchange):
     document = ks.capture(mock_exchange, top=1, max_points=20)
     encoded = json.dumps(document)
