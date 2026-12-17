@@ -1064,6 +1064,30 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                       "workflow to artifact uploads.",
          "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
          "blocks_merge": False},
+        # F-XV3-1..4 (session arena-561458a0, 2026-12-17): these rows were
+        # hand-added to docs/data/flagged.json but missing from this generator,
+        # so every `pipeline.cli build` silently dropped them (34 -> 30 items,
+        # reproduced by arena-ec1f7a32). They live here now; REQ-M3 closed.
+        {"id": "F-XV3-1", "severity": "medium", "area": "market-data",
+         "item": "DraftKings odds channel is flaky: NFL event pages render with no odds (systematic) and NBA event-page odds hydrate only intermittently",
+         "detail": "Verified 2026-12-17: SEA@PHI game-lines render contained Spread/Total/Moneyline headings but zero price tokens (both parser paths correctly returned null); the DAL@PHI page that had produced +229/-280 in the morning fixture returned an empty odds widget later. The relay refuses to trade on a render it cannot parse - no prices are ever invented.",
+         "next_step": "Add a second reader or DK-side source, and retry with backoff; keep fail-closed refusal until an official price is read twice.",
+         "link": "https://sportsbook.draftkings.com/", "blocks_merge": False},
+        {"id": "F-XV3-2", "severity": "medium", "area": "infra",
+         "item": "Vercel relay deployment is quota-blocked (402 api-deployments-free-per-day) and git auto-deploy is disabled for the API-created project",
+         "detail": "Two Vercel deploys were attempted 2026-12-17: project prj_wCLziPNrRCTC3Jxx71lknPbzAhDj exists with env vars but create_deployment returns 402, and git push produces no deployment (createDeployments disabled). The signed demo relay therefore runs on Supabase Edge (project zencoryx-kalshi-demo, function zencoryx3-demo) instead; Vercel remains configured for a later retry.",
+         "next_step": "After the daily quota resets, redeploy root_directory=relay or enable git deployments; until then cite Supabase Edge as the live host.",
+         "link": "coordination.html", "blocks_merge": False},
+        {"id": "F-XV3-3", "severity": "medium", "area": "demo-trading",
+         "item": "First gated demo order not yet placed: no both-sides pair exists right now (Kalshi has no Dec 17 NBA events; DraftKings has not posted Dec 18 NBA lines)",
+         "detail": "Verified 2026-12-17 ~05:45Z: Kalshi KXNBAGAME open events start at Dec 18 (GSW@TOR, NYK@WAS) while DK league/event pages show no posted prices for those games (third-party line trackers also show zero book prices); Dec 16 games have started and are excluded by the pre-game gate. Live execute runs completed with all gates HTTP 200 and the correct refusal no_qualifying_signal.",
+         "next_step": "When DK posts Dec 18 lines (or an NFL render carries odds), re-run GET ?action=execute&max=1; the engine places at most one idempotent xv1:* order per event per day after the same gates pass.",
+         "link": "coordination.html", "blocks_merge": False},
+        {"id": "F-XV3-4", "severity": "low", "area": "demo-trading",
+         "item": "The Kalshi demo account is shared across sessions - other sessions' orders and fills interleave with this relay's reads",
+         "detail": "Orders read-back on 2026-12-17 showed zen-* and DB8-* client_order_ids from other sessions (and a moving balance, 4988.62 -> 4992.62 dollars) alongside this relay's xv1:* namespace. Balance/positions gates therefore measure the combined account, and one session's fill can change another's available balance.",
+         "next_step": "Keep client_order_id namespaces disjoint (xv1:*) and treat account-level caps as shared; document the sharing in any PnL attribution.",
+         "link": "coordination.html", "blocks_merge": False},
     ]
     # Links are rendered from docs/*.html, so a "docs/" prefix would resolve to
     # docs/docs/... (a 404). Normalise here, where the link is written, rather
