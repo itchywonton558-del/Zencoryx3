@@ -17,9 +17,9 @@
     <h1>Can the gates fail?</h1>
     <p class="lede">
       A gate stack that has never been asked to reject anything is decoration. This page runs the
-      <em>unmodified</em> strategy and gate code against three worlds where the right answer is
+      <em>unmodified</em> strategy and gate code against four worlds where the right answer is
       known in advance — one where profit is guaranteed by the generator, one where the price is
-      perfectly calibrated, and one where a real edge is planted. What comes back is the honest
+      perfectly calibrated, and two where a real edge is planted. What comes back is the honest
       answer to "is the headline number evidence of skill?"
     </p>
   </section>
@@ -31,7 +31,7 @@
   <h2>1 · Why the published result cannot be evidence</h2>
   <p class="prose" id="why"></p>
 
-  <h2>2 · The three controls</h2>
+  <h2>2 · The four controls</h2>
   <p class="prose">
     Each control takes the same generated rows and re-draws one thing. The strategies, the
     backtest folds and the nine gates are untouched; only the world changes.
@@ -96,7 +96,7 @@ python3 -m pipeline.cli build                     # copies it into docs/data/</c
 
     Z.banner(Z.q("fal-banner"), {
       tone: "sim",
-      title: "SIMULATED — three synthetic controls, no sports data, no track record",
+      title: "SIMULATED — four synthetic controls, no sports data, no track record",
       text: "Nothing on this page is a market observation. It is an audit of the strategy and gate " +
             "code using worlds whose right answer is known by construction.",
     });

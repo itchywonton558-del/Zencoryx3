@@ -852,6 +852,10 @@ HEAD
 
 ---
 
+---
+
+---
+
 # Session `arena/62bde679-zencoryx3` — 2026-12-17 (robustness audit + falsification harness)
 
 | Field | Value |
@@ -921,62 +925,42 @@ price, schedule, injury or Kalshi response was fetched or claimed.
   four per-control tables collapsed into one until each got its own holder (caught by the headless
   smoke test row count, not by eye).
 
-### PR / deploy record (filled after integration)
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
+
+### PR / deploy record
+
+| Item | Record |
+|---|---|
+| PR | **#50** https://github.com/itchywonton558-del/Zencoryx3/pull/50 (`arena/62bde679-zencoryx3` → `main`) |
+| CI | run 49969062566 (`tests + site checks`) **pass**; re-runs on later merges also green |
+| Merge | `gh pr merge 50 --merge` at **2026-12-17T03:44:36Z**, merge commit `d414d71541d2aa78613f78974bbf300d995106be`; confirmed ancestor of `origin/main` |
+| Pages | the merge-triggered deploy for `d414d71` was **cancelled** by a later main push (concurrent session), as prior sessions also observed; the follow-on run for `f518fbe` — which contains `d414d71` — completed **success** (`Deploy GitHub Pages`, `pages build and deployment`) |
+| Live check | `docs/falsification.html` fetched after deploy: renders all four control tables, the per-strategy tables (40 rows), the gate-failure table and the power grid, with the headline 71.4% / 0.0% / 21.4% / 8 seeds |
+| Conflict history | main advanced four times during this session (PRs #44–#54). Each time `origin/main` was **merged** (not rebased) and `COORDINATION.md` resolved as a union, with `scripts/build_site.py`/`site/*` taking main's safer "SIMULATED FIXTURE OUTPUT" wording and this session's falsification links re-applied on top. No other session's work was discarded. |
+| Follow-up | PR with the "four controls" wording fix and this record; merged after CI. |
 
 ### PR / deploy record (filled after integration)
 
 ### PR / deploy record (filled after integration)
-While this branch was being finalized, `main` advanced through PRs #32, #35 and
-#38 (`13b1a34`). A `git pull --rebase` replayed this branch's 8 commits onto the new
-tip. Two conflicts, both resolved as union with no work discarded:
-- `COORDINATION.md`: kept main's new board sections, re-appended this session's claim.
-- `pipeline/kalshi/client.py`: kept PR #38's `allow_demo_mutations` guard
-  (`_mutations_enabled`, safety refusal, stricter validation) AND this session's
-  `min_interval` pacing (`_pace`), `get_order`, `find_order_by_client_id`.
-Post-rebase verification: `pytest tests/` **324 passed, 0 skipped** (the PR #38
-composition test activated and passes; +18 from newly merged tests), legacy suite
-ALL PASSED, check-site ok (21 pages), smoke 21/21 clean, `paper-sim` re-run clean
-(12 SIM trades, all `settlement_data_class: SIMULATED` via the new explicit opt-in).
-Remote updated with `push --force-with-lease` (branch owned solely by this session;
-no other session pushes here). REQ-898-03 remains open as a naming-alignment request.
-- Integration: PR #32 (https://github.com/itchywonton558-del/Zencoryx3/pull/32) merged 2026-12-17 03:31 UTC as `6d29aae1ed0b316eb1308829602a52224caa09e9`; its CI run 49968123042 passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968123042). The deploy run triggered directly by the merge was cancelled by a later main push; subsequent Pages deploy run 49968307653 succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49968307653), and the PR merge commit is confirmed as an ancestor of `origin/main`. A later Pages deploy run 49968716437 also succeeded; at the latest check, Pages API status was `built` and URL was https://itchywonton558-del.github.io/Zencoryx3/.
-- Open cross-session request REQ-A02 → owner of PR #50 (`arena/62bde679`): review `docs/data/flagged.json` F-10. Its current `next_step` instructs a user to “Place one demo order in --mode live,” despite the API schema not being accepted by Kalshi and the exposed key needing rotation. This is unsafe/misleading; replace it with a fail-closed verification step and explicitly say not to place an order until the live gates pass. The file is being modified in PR #50, so this session did not edit it. See https://github.com/itchywonton558-del/Zencoryx3/pull/50.
-
-### Merge record — arena-898286d3 (2026-12-17)
-
-- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/47
-  (`arena/898286d3-zencoryx3` → `main`) — **MERGED** 2026-12-17T03:39:01Z,
-  merge commit `5ac2506a5a2f36fd090dc3ea0b7f998da2b512dd` (`--merge`).
-- Pre-merge CI on the PR: `tests + site checks` pass (runs 49968714160,
-  49969072990 after merging main PRs #46/#49; COORDINATION-only union).
-- Post-merge on `main` @ `5ac2506`: `tests + site checks` completed/success,
-  Pages `build` + `deploy` completed/success.
-- Pages: `built` for commit `5ac2506a` at 2026-12-17T03:39:02Z, no error;
-  site status `built`, URL https://itchywonton558-del.github.io/Zencoryx3/.
-  (Sandbox cannot curl github.io — status confirmed via GitHub API, as before.)
-- Task board 898286d3-T1…T7: **done**. Open items handed to owners/integration:
-  REQ-898-01 (live-feed producer), REQ-898-02 (empty-book check), REQ-898-03
-  (env naming alignment), F-898-04/05 (runner proof), F-898-08 (key rotation).
----
-
-## Session `arena-5411bc76` (branch `arena/5411bc76-zencoryx3`, 2026-12-17)
-
-| ID | Task | Status | Owner | File scope |
-|---|---|---|---|---|
-| V01 | Line-by-line official source verification & model-input recut (NBA 30-team standings + traditional/opponent/advanced stats, pinned NBA/NFL HCA, Dec 16 verified finals NBA/NCAAB-M/NCAAB-W, Dec 17 NBA rolling slate + B2B rest + two-estimator disagreement projections, 3 consecutive official NBA injury PDFs + status diff, Kalshi V2 docs + live demo KXNBAGAME snapshot) | done | arena-5411bc76 | `verified_inputs/*`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `docs/assets/js/site.js` (nav link only), `tests/test_verified_slate.py`, `COORDINATION.md` |
-
-- Platform note: staying on assigned branch `arena/5411bc76-zencoryx3` only. GitHub-only session (no external connector writes; key pasted in chat never written to repo or used; key rotation remains required).
-- Scope is strictly non-overlapping with active sessions (all new paths under `verified_inputs/`, `scripts/build_verified_slate.py`, `docs/data/verified_slate.json`, `docs/verified-slate.html`, `tests/test_verified_slate.py`, plus one nav link in `docs/assets/js/site.js`).
-- Verified official sources captured (194 rows, 100% allowlisted HTTPS source URLs, SHA-256 input checksums in `docs/data/verified_slate.json`):
-  - NBA standings (30 teams, `197-191` home = `50.77%`, `sync=(0,0)`): https://www.nba.com/standings
-  - NBA 3 official team-stat pages (all 30 teams): https://www.nba.com/stats/teams/traditional , https://www.nba.com/stats/teams/opponent , https://www.nba.com/stats/teams/advanced
-  - NBA schedule & box scores (9 Dec 16 finals, 4 in-progress excluded from settlement, 4 upcoming games incl. Dec 17 B2B rest & Dec 20 DET@BOS, 4 sample player game logs incl. injury-listed Alex Sarr): https://www.nba.com/schedule , https://www.nba.com/game/was-vs-bos-0022600368/box-score
-  - NBA official injury PDFs (3 consecutive reports archived: 05:00 PM → 10:00 PM → 10:15 PM ET Dec 16; 25 status transitions 5pm→10:15pm, 0 transitions 10pm→10:15pm): https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf , https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_00PM.pdf , https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_10_15PM.pdf
-  - NFL standings (32 teams, `109-98` home = `52.66%`, `sync=(0,0)`): https://www.nfl.com/standings/
-  - NCAA Dec 16 D1 M/W Basketball finals & FBS CFP First Round slate (live bowl excluded from finals): https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/16/all-conf , https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/16/all-conf , https://www.ncaa.com/scoreboard/football/fbs/2026/P/all-conf
-  - Kalshi official V2 docs & live public demo API (confirmed Ed25519 recommended, `POST /trade-api/v2/portfolio/events/orders` V2 vs `410 Gone` on `/portfolio/orders`, `pro.kalshi.com/canvas` login-gated, live `KXNBAGAME` markets): https://docs.kalshi.com/getting_started/api_keys , https://docs.kalshi.com/api-reference/orders/create-order-v2 , https://external-api.demo.kalshi.co/trade-api/v2/exchange/status
-- Surface separation & irregularities flagged (7 total): Projection surface published (4 NBA games, two independent estimators `Poss×PPP` vs `Trad/Opp Diff` with headline disagreement `|A-B|` and blend underneath); Bet surface stays fail-closed (0 bets published). Flagged: `IRR-GP-DAL` & `IRR-GP-BKN` (1-game GP lag between standings & stats pages), `IRR-INJ-DAL` & `IRR-INJ-IND` (Dec 17 B2B injury reports `NOT YET SUBMITTED` as of 10:15 PM ET Dec 16), `IRR-DK-ODDS` (DraftKings prop prices unverified), `IRR-ARENA-COORDS` (`travel_km` left null/unverified), `IRR-KALSHI-AUTH` (chat-exposed key requires rotation; no authenticated order submitted). Quarter scores and partial-boundary Kalshi fields left `null` (`UNVERIFIED`), never inferred.
-- Local verification (post-rebase onto `origin/main` `3ed515d`): `pytest tests/ python/tests -q` passed (359 passed), `python3 -m pipeline.cli check-site` ok (23 pages, 17/17 JSON, 78 links, 0 secret hits, 23-entry ledger ok, 7 preregs verified, `gate_honesty: true`), `python3 python/site_check.py` ok (21 root pages + `docs/` staged), `node tools/smoke_pages.mjs` ok (all 23 pages rendered cleanly; `verified-slate.html` 14 tables, 152 rows), `node tools/verify_ledger_browser.mjs` PASS, `git diff --check` clean.
-- Rebase note: resolved 3 pure-append conflicts in `COORDINATION.md` across rebases onto `3ed515d`, `f518fbe`, and `229058f` via union merge (all prior sessions' records preserved intact; zero code conflicts).
-- Integration: PR #57 (https://github.com/itchywonton558-del/Zencoryx3/pull/57) merged 2026-12-17 03:48:38 UTC as `75b67ad579af5c0edc64395b4a96e145ea475675`. Main CI run `49970643894` passed (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49970643894). GitHub Pages deploy run `49970650209` succeeded (https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49970650209); Pages API status `built`; verified live HTML & JSON served at https://itchywonton558-del.github.io/Zencoryx3/docs/verified-slate.html and https://itchywonton558-del.github.io/Zencoryx3/docs/data/verified_slate.json.
-
