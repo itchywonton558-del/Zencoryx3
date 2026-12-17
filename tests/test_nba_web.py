@@ -326,3 +326,64 @@ def test_collect_results_survives_games_page_failure(tmp_path, monkeypatch):
     assert res["flags_this_run"] == 1
     doc = json.load(open(tmp_path / "results.json"))
     assert doc["rows"] == []
+
+
+# --- token-stream parsing (pypdf emits one token per line, words split mid-token, columns interleaved)
+
+TOKEN_STREAM = (
+    "Injury Report: 12/17/26 12:45 AM Page 1 of 3 Game Date Game Time Matchup Team Player Name "
+    "Current Status Reason 12/17/2026 07:00 (ET) DAL@PHI Dallas Mavericks NOT YET SUBMITTED "
+    "Philadelphia 76ers Brown, Jaylen Questionable Injury/Illness - Left Hamstring Injury Management "
+    "Hukporti, Ariel Out Injury/Illness - Right Achilles Tendon Rupture / Tear "
+    "Philon Jr., Labaron Questionable Injury/Illness - Illness "
+    "09:00 (ET) ATL@DEN Atlanta Hawks Castro, Rafael Doubtful G League - Two- Way "
+    "Gueye, Mouhamed Out Injury/Illness - Left Foot Fracture Johnson, Jalen Out Injury/Illness - Left Ankle Sprain "
+    "Injury Report: 12/17/26 12:45 AM Page 2 of 3 McCollum, CJ Out Injury/Illness - Left Calf Strain "
+    "Denver Nuggets Holmes II, DaRon Out G League - On Assignment "
+    "12/18/2026 07:00 (ET) GSW@TOR Golden State Warriors NOT YET SUBMITTED Toronto Raptors NOT YET SUBMITTED"
+)
+
+
+def test_parse_injury_text_token_stream_multi_player_team_and_page_break():
+    rows = nba_web.parse_injury_text(TOKEN_STREAM)
+    players = [r for r in rows if r["player"]]
+    # every player keeps its own status/reason; the team/date/time/matchup carry forward
+    by = {r["player"]: r for r in players}
+    assert by["Brown, Jaylen"]["status"] == "Questionable"
+    assert by["Brown, Jaylen"]["team"] == "Philadelphia 76ers"
+    assert by["Brown, Jaylen"]["reason"] == "Injury/Illness - Left Hamstring Injury Management"
+    assert by["Hukporti, Ariel"]["reason"] == "Injury/Illness - Right Achilles Tendon Rupture / Tear"
+    assert by["Philon Jr., Labaron"]["status"] == "Questionable"
+    assert by["Gueye, Mouhamed"]["team"] == "Atlanta Hawks"
+    assert by["Gueye, Mouhamed"]["game_date"] == "12/17/2026"
+    # McCollum follows a page break inside the same team block: context carries forward
+    assert by["McCollum, CJ"]["team"] == "Atlanta Hawks"
+    assert by["McCollum, CJ"]["reason"] == "Injury/Illness - Left Calf Strain"
+    assert by["Holmes II, DaRon"]["team"] == "Denver Nuggets"
+    assert by["Holmes II, DaRon"]["matchup"] == "ATL@DEN"
+    # the G League hyphen split ("Two- Way") is preserved as a reason, not read as a word break
+    assert by["Castro, Rafael"]["reason"] == "G League - Two- Way"
+    # placeholder rows keep no player, and the next game block advances the context
+    blanks = [r for r in rows if r["status"] == "NOT YET SUBMITTED"]
+    assert len(blanks) == 3 and all(r["player"] is None for r in blanks)
+    gsw = [r for r in rows if r["team"] == "Golden State Warriors"][0]
+    assert gsw["game_date"] == "12/18/2026" and gsw["matchup"] == "GSW@TOR"
+    # nothing is left unplaced
+    assert not [r for r in rows if r.get("unparsed_leftover")]
+
+
+def test_parse_injury_text_real_stored_revision_matches_layout_counts():
+    import os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "data", "injuries", "nba", "pdfs", "Injury-Report_2026-12-17_12_45AM.txt")
+    if not os.path.exists(path):
+        pytest.skip("stored revision text not in checkout")
+    rows = nba_web.parse_injury_text(open(path, encoding="utf-8").read())
+    from collections import Counter
+    c = Counter(r["status"] for r in rows)
+    # counts cross-checked against pypdf layout-mode extraction of the same PDF
+    assert c["NOT YET SUBMITTED"] == 26
+    assert c["Questionable"] == 3 and c["Doubtful"] == 2 and c["Out"] == 14
+    assert sum(1 for r in rows if r["player"]) == 19
+    assert len({r["team"] for r in rows}) == 30
+    assert not [r for r in rows if r.get("unparsed_leftover")]

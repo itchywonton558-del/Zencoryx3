@@ -8,3 +8,4 @@ pynacl>=1.5          # src/kalshi Ed25519 request signing
 flask>=3.0           # src/dashboard + local Kalshi emulator
 cryptography>=42.0   # pipeline/kalshi/signing.py (Ed25519)
 pytest>=8.0          # both test suites (tests/, python/tests/)
+pypdf>=5.0           # pipeline/collectors/nba_web.py (official injury-report PDF text)

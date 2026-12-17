@@ -339,38 +339,156 @@ def extract_injury_pdf_links(html: str) -> list[dict[str, Any]]:
     return sorted(out.values(), key=key)
 
 
+#: Official franchise names as printed on the NBA injury-report PDFs.
+#: Source list: https://www.nba.com/teams and the PDFs in data/injuries/nba/pdfs/.
+TEAM_NAMES = (
+    "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
+    "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons",
+    "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "LA Clippers",
+    "Los Angeles Clippers", "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat",
+    "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks",
+    "Oklahoma City Thunder", "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns",
+    "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors",
+    "Utah Jazz", "Washington Wizards",
+)
+
+STATUS_RE = re.compile(
+    r"(NOT YET SUBMITTED|Game Time Decision|Questionable|Doubtful|Probable|Available|Out)"
+)
+_DATE_RE = re.compile(r"\b(\d{1,2}/\d{1,2}/\d{4})\b")
+_TIME_RE = re.compile(r"\b(\d{1,2}:\d{2})\s*\(ET\)")
+_MATCHUP_RE = re.compile(r"\b([A-Z]{2,4}@[A-Z]{2,4})\b")
+_HEADER_RE = re.compile(
+    r"Injury\s+Report:.*?Page\s+\d+\s+of\s+\d+", re.S,
+)
+_PAGE_HEADER_ONLY = re.compile(r"Injury\s+Report:\s*\d{1,2}/\d{1,2}/\d{2}\s+\d{1,2}:\d{2}\s*(?:AM|PM)",
+                               re.I)
+
+
+_CTX_RE = re.compile(
+    r"(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2})\s*\(ET\)\s+([A-Z]{2,4}@[A-Z]{2,4})"
+)
+_PLAYER_AT_END = re.compile(
+    r"([A-Z][A-Za-z'.\-]*(?:\s+(?:Jr\.|Sr\.|II|III|IV))?,\s*[A-Z][A-Za-z'.\-]*(?:\s+[A-Z][A-Za-z'.\-]*)*)\s*$"
+)
+_DATE_AT_END = re.compile(r"(\d{1,2}/\d{1,2}/\d{4})\s*$")
+_TIME_AT_END = re.compile(r"(\d{1,2}:\d{2})\s*\(ET\)\s*$")
+_MATCHUP_AT_END = re.compile(r"([A-Z]{2,4}@[A-Z]{2,4})\s*$")
+
+
+def _flatten_pdf_text(text: str) -> str:
+    """pypdf emits the table one token per line. Flatten so multi-word cells rejoin,
+    and replace the repeated page header / column header with a space."""
+    flat = re.sub(r"\s+", " ", text)
+    flat = re.sub(
+        r"Injury\s+Report:\s*\d{1,2}/\d{1,2}/\d{2}\s+\d{1,2}:\d{2}\s*(?:AM|PM)\s*"
+        r"Page\s+\d+\s+of\s+\d+", " ", flat, flags=re.I)
+    flat = re.sub(
+        r"Game\s+Date\s+Game\s+Time\s+Matchup\s+Team\s+Player\s+Name\s+Current\s+Status\s+Reason",
+        " ", flat)
+    return flat
+
+
+def _team_at_end(seg: str) -> str | None:
+    s = seg.rstrip()
+    for name in sorted(TEAM_NAMES, key=len, reverse=True):
+        if s.endswith(name):
+            return name
+    return None
+
+
+def _parse_segment(seg: str) -> dict[str, Any]:
+    """Split the text between two status tokens into {player, team, matchup, time, date, reason}.
+
+    Right-to-left: the next row's player is the trailing 'Last, First' cell; then its team
+    (printed only when the team changes), then its matchup / time / date (printed only when
+    the game block changes). Whatever remains at the left is the previous row's reason.
+    """
+    out: dict[str, Any] = {"player": None, "team": None, "matchup": None, "time": None,
+                           "date": None, "reason": None}
+    s = seg.strip()
+    m = _PLAYER_AT_END.search(s)
+    if m:
+        out["player"] = re.sub(r"\s+", " ", m.group(1)).strip()
+        s = s[:m.start()].rstrip()
+    team = _team_at_end(s)
+    if team:
+        out["team"] = team
+        s = s[: len(s) - len(team)].rstrip()
+    m = _MATCHUP_AT_END.search(s)
+    if m:
+        out["matchup"] = m.group(1)
+        s = s[:m.start()].rstrip()
+    m = _TIME_AT_END.search(s)
+    if m:
+        out["time"] = m.group(1) + "(ET)"
+        s = s[:m.start()].rstrip()
+    m = _DATE_AT_END.search(s)
+    if m:
+        out["date"] = m.group(1)
+        s = s[:m.start()].rstrip()
+    left = re.sub(r"\s+", " ", s).strip(" |")
+    out["reason"] = left or None
+    return out
+
+
 def parse_injury_text(text: str) -> list[dict[str, Any]]:
     """Parse extracted NBA injury-report PDF text into rows.
 
-    The official table is: Game Date | Game Time | Matchup | Team | Player Name | Current Status | Reason
-    PDF text extraction yields the cells in reading order, often one per line. This
-    parser is tolerant: it scans for a matchup token (AAA@BBB), then the next
-    team-looking cell, optional player ("Last, First"), then a status word.
-    Rows are only emitted when a status is present; nothing is guessed.
+    Official table: Game Date | Game Time | Matchup | Team | Player Name | Current Status | Reason.
+    pypdf emits one token per line, so the flattened stream is a sequence of rows:
+
+        [date time (ET) A@B] [Team] [Last, First] <Status> <Reason>
+
+    where the bracketed cells are printed only when they change (date/time/matchup once per
+    game block, team once per team block). The parser splits the text between two status
+    tokens right-to-left: the trailing player / team / context belong to the *next* row and
+    whatever remains at the left is the *current* row's reason. Context carries forward when
+    not repeated. A section with no status token is skipped; nothing is guessed.
     """
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    row_re = re.compile(
-        r"^(?P<date>\d{1,2}/\d{1,2}/\d{4})\s+(?P<time>\d{1,2}:\d{2}\s*\(ET\))\s+"
-        r"(?P<mkt>[A-Z]{2,4}@[A-Z]{2,4})\s+(?P<team>.+?)\s+(?P<player>[A-Z][A-Za-z'.\-]+,\s*[A-Za-z'.\- ]+?)?\s*"
-        r"(?P<status>NOT YET SUBMITTED|Out|Doubtful|Questionable|Probable|Available)\s*(?P<reason>.*)$"
-    )
+    flat = _flatten_pdf_text(text)
     rows: list[dict[str, Any]] = []
-    for ln in lines:
-        m = row_re.match(ln)
-        if not m:
-            continue
-        player = (m.group("player") or "").strip() or None
-        status = m.group("status").strip()
-        rows.append({
-            "game_date": m.group("date"),
-            "game_time": m.group("time").replace(" ", ""),
-            "matchup": m.group("mkt"),
-            "team": m.group("team").strip(),
-            "player": player,
-            "status": status,
-            "reason": (m.group("reason") or "").strip() or None,
-        })
+    tokens = list(STATUS_RE.finditer(flat))
+    if not tokens:
+        return rows
+    cur = {"date": None, "time": None, "matchup": None, "team": None}
+
+    lead = _parse_segment(flat[:tokens[0].start()])
+    for k in ("date", "time", "matchup", "team"):
+        if lead[k]:
+            cur[k] = lead[k]
+    pending_player = lead["player"]
+    lead_leftover = lead["reason"]
+
+    for i, st in enumerate(tokens):
+        status = st.group(1).strip()
+        player = None if status == "NOT YET SUBMITTED" else pending_player
+        row: dict[str, Any] = {
+            "game_date": cur["date"], "game_time": cur["time"], "matchup": cur["matchup"],
+            "team": cur["team"], "player": player, "status": status, "reason": None,
+        }
+        if i == 0 and lead_leftover:
+            row["unparsed_leftover"] = lead_leftover
+        rows.append(row)
+        seg_end = tokens[i + 1].start() if i + 1 < len(tokens) else len(flat)
+        seg = _parse_segment(flat[st.end():seg_end])
+        leftover = seg["reason"]
+        if status == "NOT YET SUBMITTED":
+            # this row has no reason cell; any leftover is text the parser could not place
+            if leftover:
+                row["unparsed_leftover"] = leftover
+        else:
+            row["reason"] = leftover
+        for k in ("date", "time", "matchup", "team"):
+            if seg[k]:
+                cur[k] = seg[k]
+        pending_player = seg["player"]
     return rows
+
+
+def _clean_reason(raw: str) -> str | None:
+    s = re.sub(r"\s+", " ", raw).strip(" |")
+    return s or None
 
 
 def diff_injury_rows(prev_rows: list[dict[str, Any]], new_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -689,6 +807,57 @@ def collect_injuries(fetch_fn: Callable[..., dict[str, Any]] = fetch,
     return summary
 
 
+def reparse_stored_injuries() -> dict[str, Any]:
+    """Re-parse every stored injury-report text file with the current parser (no network).
+
+    Used once to repair a manifest whose rows were produced by an earlier parser. Existing
+    manifest fields (url, sha256, retrieved_at, revision_label) are preserved; only
+    ``rows_parsed`` and ``text_chars`` are refreshed. Rebuilds ``latest.json`` from the most
+    recent revision and recomputes the diff against the revision before it.
+    """
+    entries = _load_jsonl(INJ_MANIFEST)
+    out: list[dict[str, Any]] = []
+    parsed_rows: list[list[dict[str, Any]]] = []
+    for e in entries:
+        text_path = os.path.join(ROOT, e.get("text_path", ""))
+        if not e.get("text_path") or not os.path.exists(text_path):
+            out.append(e)
+            parsed_rows.append([])
+            continue
+        text = open(text_path, encoding="utf-8").read()
+        rows = parse_injury_text(text)
+        e = dict(e)
+        e["text_chars"] = len(text)
+        e["rows_parsed"] = len(rows)
+        out.append(e)
+        parsed_rows.append(rows)
+    with open(INJ_MANIFEST, "w", encoding="utf-8") as fh:
+        for e in out:
+            fh.write(json.dumps(e, sort_keys=True) + "\n")
+    if not out:
+        return {"reparsed": 0}
+    last, prev = out[-1], (out[-2] if len(out) > 1 else None)
+    last_rows = parsed_rows[-1]
+    prev_rows = parsed_rows[-2] if len(parsed_rows) > 1 else []
+    changes = diff_injury_rows(prev_rows, last_rows) if prev_rows else []
+    doc = {
+        "generated_at": now_iso(),
+        "league": "NBA",
+        "revision_label": last.get("revision_label"),
+        "pdf_url": last.get("url"),
+        "pdf_sha256": last.get("sha256"),
+        "retrieved_at": last.get("retrieved_at"),
+        "hub_url": INJURY_HUB_URL,
+        "previous_revision_label": prev.get("revision_label") if prev else None,
+        "rows": last_rows,
+        "changes_vs_previous": changes,
+    }
+    _write_json(INJ_LATEST, doc)
+    return {"reparsed": len(out), "rows_latest": len(last_rows),
+            "revision_label": doc["revision_label"], "changes_vs_prev": len(changes),
+            "rows_by_revision": {e.get("revision_label"): e.get("rows_parsed") for e in out}}
+
+
 def run(fetch_fn: Callable[..., dict[str, Any]] = fetch,
         text_fn: Callable[[bytes], str] = extract_pdf_text) -> dict[str, Any]:
     """Full pass: results feed, player game logs, injury reports. Never raises on fetch failure."""
@@ -707,4 +876,8 @@ def run(fetch_fn: Callable[..., dict[str, Any]] = fetch,
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    if "--reparse-injuries" in sys.argv:
+        print(json.dumps(reparse_stored_injuries()))
+    else:
+        run()

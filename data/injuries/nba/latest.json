@@ -1,13 +1,418 @@
 {
  "changes_vs_previous": [],
- "generated_at": "2026-12-17T15:50:00Z",
- "hub_sha256": "ee5122f8b594ba0de3a1cd8022b2ba93e68e8cac75a445cc7eae50446bbb3ceb",
+ "generated_at": "2026-12-17T15:54:34Z",
  "hub_url": "https://www.nba.com/players/injury-report",
  "league": "NBA",
  "pdf_sha256": "48417e0207926f62e8e3c13cc3d472c01bf073307d94797ceb825061d83b31d4",
  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45AM.pdf",
- "previous_revision_label": null,
+ "previous_revision_label": "2026-12-17 12:30 AM ET",
  "retrieved_at": "2026-12-17T15:50:01Z",
  "revision_label": "2026-12-17 12:45 AM ET",
- "rows": []
+ "rows": [
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Dallas Mavericks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Brown, Jaylen",
+   "reason": "Injury/Illness - Left Hamstring Injury Management",
+   "status": "Questionable",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Hukporti, Ariel",
+   "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear",
+   "status": "Out",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Philon Jr., Labaron",
+   "reason": "Injury/Illness - Illness",
+   "status": "Questionable",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Wade, Dean",
+   "reason": "Injury/Illness - Left Hamstring Injury Management",
+   "status": "Questionable",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Holiday, Jrue",
+   "reason": "Injury/Illness - Left Shoulder Strain",
+   "status": "Doubtful",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Krejci, Vit",
+   "reason": "Injury/Illness - Left Ankle Fracture",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Lillard, Damian",
+   "reason": "Injury/Illness - Right Calf Injury Management",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Sharpe, Shaedon",
+   "reason": "Injury/Illness - Right Meniscus Surgery",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Yang, Hansen",
+   "reason": "Injury/Illness - Left Ankle Sprain",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Indiana Pacers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Castro, Rafael",
+   "reason": "G League - Two- Way",
+   "status": "Doubtful",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Gueye, Mouhamed",
+   "reason": "Injury/Illness - Left Foot Fracture",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Johnson, Jalen",
+   "reason": "Injury/Illness - Left Ankle Sprain",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "McCollum, CJ",
+   "reason": "Injury/Illness - Left Calf Strain",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Newell, Asa",
+   "reason": "Injury/Illness - Left Great toe surgery",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Veesaar, Henri",
+   "reason": "Injury/Illness - Right ACL Repair / Surgery",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Holmes II, DaRon",
+   "reason": "G League - On Assignment",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Hopkins, Bryce",
+   "reason": "G League - Two- Way",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Jones, Spencer",
+   "reason": "Injury/Illness - Left Thumb Sprain",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Whitmore, Cam",
+   "reason": "G League - Two- Way",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "GSW@TOR",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Golden State Warriors"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "GSW@TOR",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Toronto Raptors"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "NYK@WAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "New York Knicks"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "NYK@WAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Washington Wizards"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "OKC@CHA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Oklahoma City Thunder"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "OKC@CHA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Charlotte Hornets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "CLE@DET",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Cleveland Cavaliers"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "CLE@DET",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Detroit Pistons"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "ORL@BKN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Orlando Magic"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "ORL@BKN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Brooklyn Nets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "UTA@BOS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Utah Jazz"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "UTA@BOS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Boston Celtics"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "CHI@SAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Chicago Bulls"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "CHI@SAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "San Antonio Spurs"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "HOU@MEM",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Houston Rockets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "HOU@MEM",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Memphis Grizzlies"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "LA Clippers"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Miami Heat"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAL@MIN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Los Angeles Lakers"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAL@MIN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Minnesota Timberwolves"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "PHX@MIL",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Phoenix Suns"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "PHX@MIL",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Milwaukee Bucks"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "SAC@NOP",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Sacramento Kings"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "SAC@NOP",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "New Orleans Pelicans"
+  }
+ ]
 }
