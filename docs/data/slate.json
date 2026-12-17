@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T15:55:25Z",
+ "generated_at": "2026-12-17T15:56:56Z",
  "data_class": "GATED",
  "gates": [
   {
@@ -10,38 +10,32 @@
    "source_url": "https://www.nba.com/schedule",
    "freshness_gate": {
     "name": "freshness:schedule",
-    "passed": false,
-    "reasons": [
-     "source URL not validated: https://www.nba.com/schedule",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ],
+    "passed": true,
+    "reasons": [],
     "details": {
-     "age_hours": null,
+     "age_hours": 0.203,
      "window_hours": 12.0,
      "source_id": "nba_schedule",
      "url": "https://www.nba.com/schedule"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
     "passed": false,
     "reasons": [
-     "schedule: UNVERIFIED (source URL not validated: https://www.nba.com/schedule; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+     "schedule: UNVERIFIED (no payload parsed)"
     ],
     "details": {
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
    "status": "UNVERIFIED",
-   "reason": "source URL not validated: https://www.nba.com/schedule; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+   "reason": "no payload parsed"
   },
   {
    "dataset": "standings",
@@ -51,38 +45,32 @@
    "source_url": "https://www.nba.com/standings",
    "freshness_gate": {
     "name": "freshness:standings",
-    "passed": false,
-    "reasons": [
-     "source URL not validated: https://www.nba.com/standings",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ],
+    "passed": true,
+    "reasons": [],
     "details": {
-     "age_hours": null,
+     "age_hours": 0.203,
      "window_hours": 24.0,
      "source_id": "nba_standings",
      "url": "https://www.nba.com/standings"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
     "passed": false,
     "reasons": [
-     "standings: UNVERIFIED (source URL not validated: https://www.nba.com/standings; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+     "standings: UNVERIFIED (no payload parsed)"
     ],
     "details": {
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
    "status": "UNVERIFIED",
-   "reason": "source URL not validated: https://www.nba.com/standings; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+   "reason": "no payload parsed"
   },
   {
    "dataset": "team_stats_traditional",
@@ -92,38 +80,32 @@
    "source_url": "https://www.nba.com/stats/teams/traditional",
    "freshness_gate": {
     "name": "freshness:team_stats_traditional",
-    "passed": false,
-    "reasons": [
-     "source URL not validated: https://www.nba.com/stats/teams/traditional",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ],
+    "passed": true,
+    "reasons": [],
     "details": {
-     "age_hours": null,
+     "age_hours": 0.203,
      "window_hours": 24.0,
      "source_id": "nba_stats_traditional",
      "url": "https://www.nba.com/stats/teams/traditional"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
     "passed": false,
     "reasons": [
-     "team_stats_traditional: UNVERIFIED (source URL not validated: https://www.nba.com/stats/teams/traditional; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
+     "team_stats_traditional: UNVERIFIED (no payload parsed)"
     ],
     "details": {
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
    "status": "UNVERIFIED",
-   "reason": "source URL not validated: https://www.nba.com/stats/teams/traditional; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+   "reason": "no payload parsed"
   },
   {
    "dataset": "team_stats_opponent",
@@ -147,7 +129,7 @@
      "source_id": "nba_stats_opponent",
      "url": "https://www.nba.com/stats/teams/opponent"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -159,7 +141,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
@@ -188,7 +170,7 @@
      "source_id": "nba_stats_advanced",
      "url": "https://www.nba.com/stats/teams/advanced"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -200,7 +182,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
@@ -229,7 +211,7 @@
      "source_id": "nba_injury_report",
      "url": "https://official.nba.com/"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -241,7 +223,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
@@ -270,7 +252,7 @@
      "source_id": "nba_player_gamelogs",
      "url": "https://www.nba.com/stats/players/boxscores"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
@@ -282,7 +264,7 @@
      "verified": 0,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "publishable": false,
    "value": null,
@@ -297,75 +279,37 @@
    "source_url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
    "freshness_gate": {
     "name": "freshness:game_results",
-    "passed": false,
-    "reasons": [
-     "source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ],
+    "passed": true,
+    "reasons": [],
     "details": {
-     "age_hours": null,
+     "age_hours": 0.203,
      "window_hours": 12.0,
      "source_id": "ncaa_mbb_scores",
      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
    "provenance_gate": {
     "name": "provenance",
-    "passed": false,
-    "reasons": [
-     "game_results: UNVERIFIED (source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown)"
-    ],
+    "passed": true,
+    "reasons": [],
     "details": {
-     "verified": 0,
+     "verified": 1,
      "total": 1
     },
-    "checked_at": "2026-12-17T15:55:25Z"
+    "checked_at": "2026-12-17T15:56:56Z"
    },
-   "publishable": false,
-   "value": null,
-   "status": "UNVERIFIED",
-   "reason": "source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown"
+   "publishable": true,
+   "value": 13,
+   "status": "VERIFIED",
+   "reason": ""
   }
  ],
  "publishability": {
   "publishable": false,
   "checked": 9,
-  "failed": 9,
+  "failed": 5,
   "blocking": [
-   {
-    "gate": "freshness:schedule",
-    "reasons": [
-     "source URL not validated: https://www.nba.com/schedule",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ]
-   },
-   {
-    "gate": "freshness:standings",
-    "reasons": [
-     "source URL not validated: https://www.nba.com/standings",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ]
-   },
-   {
-    "gate": "freshness:team_stats_traditional",
-    "reasons": [
-     "source URL not validated: https://www.nba.com/stats/teams/traditional",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ]
-   },
    {
     "gate": "freshness:team_stats_opponent",
     "reasons": [
@@ -407,16 +351,6 @@
     ]
    },
    {
-    "gate": "freshness:game_results",
-    "reasons": [
-     "source URL not validated: https://www.ncaa.com/scoreboard/basketball-men/d1",
-     "never retrieved in this run (retrieved_at is null)",
-     "last HTTP status None (need 200)",
-     "payload hash missing (nothing parsed)",
-     "age unknown"
-    ]
-   },
-   {
     "gate": "provenance",
     "reasons": [
      "slate: UNVERIFIED (no verified payloads)"
@@ -424,7 +358,7 @@
    }
   ],
   "stamp": "BLOCKED",
-  "hash": "8efb68d4e6d638891e0c4ab2413444ea33fa8eb09710a123b30ecf42e2b9de05"
+  "hash": "666405c44381d0db27ce2e893fb40cc91863cdf88e81e7629548781748b7ba24"
  },
  "result_feed": {
   "columns": [
@@ -743,9 +677,9 @@
    "https://www.nba.com/games?date=2026-12-16"
   ],
   "counts": {
-   "finals_checked_this_run": 13,
+   "finals_checked_this_run": 0,
    "flags_this_run": 0,
-   "new_verified_this_run": 13,
+   "new_verified_this_run": 0,
    "rows_total": 13,
    "upcoming": 3
   },

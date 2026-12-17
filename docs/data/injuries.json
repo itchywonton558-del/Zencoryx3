@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-17T15:55:25Z",
+ "generated_at": "2026-12-17T15:56:56Z",
  "data_class": "OBSERVED",
  "banner": {
-  "report_revision_time": "2026-12-17 12:45 AM ET",
-  "retrieval_time": "2026-12-17T15:50:01Z",
-  "report_sha256": "48417e0207926f62e8e3c13cc3d472c01bf073307d94797ceb825061d83b31d4",
-  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45AM.pdf",
+  "report_revision_time": "2026-12-17 10:45 AM ET",
+  "retrieval_time": "2026-12-17T15:55:08Z",
+  "report_sha256": "586bffd98381cab8fc0658b7d6b5e24663f15b2dd234659dbd8eff9ea561d83d",
+  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
   "hub_url": "https://www.nba.com/players/injury-report",
   "status": "VERIFIED",
   "reason": "official NBA injury report retrieved and parsed; both the report's own revision time and our retrieval time are shown",
@@ -47,6 +47,42 @@
    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45AM.pdf",
    "rows_parsed": 45,
    "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_12_45AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_00AM.pdf",
+   "report_revision_time": "2026-12-17 10:00 AM ET",
+   "retrieved_at": "2026-12-17T15:55:07Z",
+   "sha256": "59de5a611c967d146e934f950e42ed75f96afd07e95453ba9fd73ee9e9009359",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_00AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_00AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_15AM.pdf",
+   "report_revision_time": "2026-12-17 10:15 AM ET",
+   "retrieved_at": "2026-12-17T15:55:08Z",
+   "sha256": "bbf0b6d992b3c25f4b8f8dce4efb44a5ddeb7b11ff5e88ffd3e8a07900f91bb7",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_15AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_15AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_30AM.pdf",
+   "report_revision_time": "2026-12-17 10:30 AM ET",
+   "retrieved_at": "2026-12-17T15:55:08Z",
+   "sha256": "f4f903bdf22bdf60f7fdf80e41d3fbbbbde62d1123e7c257af213f6c862f7f59",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_30AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_30AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_45AM.pdf",
+   "report_revision_time": "2026-12-17 10:45 AM ET",
+   "retrieved_at": "2026-12-17T15:55:08Z",
+   "sha256": "586bffd98381cab8fc0658b7d6b5e24663f15b2dd234659dbd8eff9ea561d83d",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_45AM.txt"
   }
  ],
  "latest_rows": [
@@ -499,5 +535,5 @@
   "Whitmore, Cam",
   "Yang, Hansen"
  ],
- "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 4 stored revisions, each with retrieval time + sha256."
+ "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 8 stored revisions, each with retrieval time + sha256."
 }

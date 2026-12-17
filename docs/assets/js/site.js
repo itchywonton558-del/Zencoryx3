@@ -35,6 +35,7 @@
       ["verification.html", "Verification audit"],
     ]},
     { label: "Project", links: [
+      ["sources.html", "Source registry & reachability"],
       ["questions.html", "Open questions"],
       ["suggestions.html", "Suggestions"],
       ["limitations.html", "Limitations"],

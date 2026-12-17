@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T15:55:25Z",
+ "generated_at": "2026-12-17T15:56:57Z",
  "data_class": "FLAGGED",
  "items": [
   {
@@ -183,36 +183,6 @@
    "blocks_merge": false
   },
   {
-   "id": "F-URL-nba_schedule",
-   "severity": "medium",
-   "area": "source-url",
-   "item": "Unvalidated source URL: NBA official schedule",
-   "detail": "https://www.nba.com/schedule",
-   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.nba.com/schedule",
-   "blocks_merge": false
-  },
-  {
-   "id": "F-URL-nba_standings",
-   "severity": "medium",
-   "area": "source-url",
-   "item": "Unvalidated source URL: NBA official standings",
-   "detail": "https://www.nba.com/standings",
-   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.nba.com/standings",
-   "blocks_merge": false
-  },
-  {
-   "id": "F-URL-nba_stats_traditional",
-   "severity": "medium",
-   "area": "source-url",
-   "item": "Unvalidated source URL: NBA team stats \u2014 traditional",
-   "detail": "https://www.nba.com/stats/teams/traditional",
-   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.nba.com/stats/teams/traditional",
-   "blocks_merge": false
-  },
-  {
    "id": "F-URL-nba_stats_opponent",
    "severity": "medium",
    "area": "source-url",
@@ -263,26 +233,6 @@
    "blocks_merge": false
   },
   {
-   "id": "F-URL-nfl_standings",
-   "severity": "medium",
-   "area": "source-url",
-   "item": "Unvalidated source URL: NFL official standings",
-   "detail": "https://www.nfl.com/standings/",
-   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.nfl.com/standings/",
-   "blocks_merge": false
-  },
-  {
-   "id": "F-URL-nfl_injuries",
-   "severity": "medium",
-   "area": "source-url",
-   "item": "Unvalidated source URL: NFL official injury reports",
-   "detail": "https://www.nfl.com/injuries/",
-   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.nfl.com/injuries/",
-   "blocks_merge": false
-  },
-  {
    "id": "F-URL-nfl_player_stats",
    "severity": "medium",
    "area": "source-url",
@@ -293,13 +243,63 @@
    "blocks_merge": false
   },
   {
-   "id": "F-URL-ncaa_fbs_scores",
+   "id": "F-URL-ncaa_fbs_stats",
    "severity": "medium",
    "area": "source-url",
-   "item": "Unvalidated source URL: NCAA official FBS scoreboard",
-   "detail": "https://www.ncaa.com/scoreboard/football/fbs",
+   "item": "Unvalidated source URL: NCAA official FBS team stats",
+   "detail": "https://www.ncaa.com/stats/football/fbs/current/team/28",
    "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-   "link": "https://www.ncaa.com/scoreboard/football/fbs",
+   "link": "https://www.ncaa.com/stats/football/fbs/current/team/28",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-ncaa_mbb_standings",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NCAA official men's basketball standings",
+   "detail": "https://www.ncaa.com/standings/basketball-men/d1",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.ncaa.com/standings/basketball-men/d1",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-ncaa_mbb_stats",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NCAA official men's basketball team stats",
+   "detail": "https://www.ncaa.com/stats/basketball-men/d1/current",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.ncaa.com/stats/basketball-men/d1/current",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-ncaa_wbb_standings",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NCAA official women's basketball standings",
+   "detail": "https://www.ncaa.com/standings/basketball-women/d1",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.ncaa.com/standings/basketball-women/d1",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-ncaa_wbb_stats",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NCAA official women's basketball team stats",
+   "detail": "https://www.ncaa.com/stats/basketball-women/d1/current",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.ncaa.com/stats/basketball-women/d1/current",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-kalshi_demo_status",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: Kalshi demo API \u2014 exchange status",
+   "detail": "https://demo-api.kalshi.co/trade-api/v2/exchange/status",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://demo-api.kalshi.co/trade-api/v2/exchange/status",
    "blocks_merge": false
   }
  ],

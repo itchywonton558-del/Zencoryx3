@@ -118,6 +118,23 @@ def build_sources() -> dict[str, Any]:
                 s["sha256"] = nba.get("schedule_sha256")
                 s["url_validated"] = True
                 s["collector"] = "pipeline/collectors/nba_cdn.py"
+    # Runner-egress probe: evidence captured on a GitHub runner (the build sandbox has no
+    # egress allowlist for these hosts). One row per (url, profile); a row is only a 200 with
+    # a non-empty body. Matched to the registry by exact URL, so the registry is unchanged.
+    rp = _load_data("data/verification/runner_sources_probe.json") or {}
+    rp_rows = rp.get("rows", []) if isinstance(rp, dict) else []
+    rp_ok: dict[str, dict[str, Any]] = {}
+    for row in rp_rows:
+        if row.get("ok") and row.get("http_status") == 200:
+            rp_ok.setdefault(row.get("url"), row)
+    for s in reg["sources"]:
+        hit = rp_ok.get(s["url"])
+        if hit:
+            s["retrieved_at"] = rp.get("probed_at")
+            s["http_status"] = hit.get("http_status")
+            s["sha256"] = hit.get("sha256_of_read_bytes") or hit.get("sha256")
+            s["url_validated"] = True
+            s["collector"] = "github-runner probe (data/verification/runner_sources_probe.json)"
     # Kalshi demo live markets (public snapshot)
     kl = _load_artifact("kalshi_live.json")
     if kl and kl.get("fetch", {}).get("ok") and kl.get("fetch", {}).get("http_status") == 200:
@@ -128,6 +145,13 @@ def build_sources() -> dict[str, Any]:
                 s["sha256"] = kl.get("fetch", {}).get("sha256")
                 s["url_validated"] = True
                 s["collector"] = "pipeline/collectors/kalshi_live.py"
+    reg["runner_probe"] = {
+        "probed_at": rp.get("probed_at") if isinstance(rp, dict) else None,
+        "rows": rp_rows,
+        "note": rp.get("note") if isinstance(rp, dict) else None,
+        "profiles": rp.get("profiles") if isinstance(rp, dict) else None,
+        "source": "data/verification/runner_sources_probe.json",
+    }
     reg["validated"] = sum(1 for s in reg["sources"] if s["url_validated"])
     _write("sources.json", reg)
     return reg
