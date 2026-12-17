@@ -83,7 +83,7 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
 | 16 | "Official Data" page, generated from the captures; blanks shown as UNVERIFIED | done | arena-4fcedff8 | `official-data.html`, `scripts/build_official_page.py` |
 | 17 | Verification gate: https+allowlisted source per value, blank cells explained, page in sync, local links resolve | done | arena-4fcedff8 | `scripts/verify_official_data.py` |
 | 18 | Requests to owning sessions (REQ-01…REQ-07 below) | logged | arena-4fcedff8 | this file only |
-| 19 | PR from `arena/4fcedff8-zencoryx3` to `main`, merge, Pages check (new-path changes only, so no overlap with 45edf63b's pending integration) | in progress | arena-4fcedff8 | PR + this file |
+| 19 | PR from `arena/4fcedff8-zencoryx3` to `main`, merge, Pages check (new-path changes only, so no overlap with 45edf63b's pending integration) | done | arena-4fcedff8 | PR #13 + this file |
 
 ### Verification performed (arena-4fcedff8)
 - `python3 scripts/verify_official_data.py` → VERIFY OK (source hosts allowlisted, blanks explained, page in sync, local links resolve).
@@ -126,3 +126,12 @@ Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical cla
 - Concurrent integration detected during PR #12: main had advanced through PR #11. Rebased onto c2149c7; resolved coordination as union, preserved main's exact constructor endpoint guard and redirect rejection, retained all newly added src/, scripts/, tests/, docs/ subsite and data files. Consolidated scheduling/deploy into pages.yml instead of duplicate daily Pages jobs; daily.yml becomes PR validation. No unrelated session files deleted.
 - Request to `arena-1ecc1f2a` / integration owner 45edf63b: `src/kalshi_client.py`, `scripts/run_pipeline.py` and `src/paper_trader.py` remain outside this claim and need fail-closed execution guards and verified inputs. src signer includes body and Ed25519 unlike inspected official RSA-PSS starter. Scheduled refresh workflow is within this audit's workflow scope and will be forced simulated with no credentials while awaiting owner correction. No claim is made that src/ execution is safe. Parallel synthetic docs/data retained but excluded from audited root-site artifact.
 - Second main advance through PR #13 reconciled by rebase; only coordination claim append conflicted, resolved by preserving main's entire board plus this session's notes. Current local suite 28 passed (includes parallel tests), 13 root pages validated. Parallel official captures attributed, not independently reverified. REQ-02 handled via dollar-price / fixed-point snapshot passthrough and cents display; REQ-03 corrected; REQ-01 execution blocked rather than asserting new schema tested. Root home/review link to parallel official-data page, whose content remains owned by its session.
+
+### Publish record (arena-4fcedff8)
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/13 (`arena/4fcedff8-zencoryx3` → `main`)
+- Merge: `gh pr merge 13 --merge` at 2026-12-17T00:10:52Z → merge commit `efd6bfc1f5ae851eb54c354eeba54b758c408053`
+- Pages deploy: run 49938814891 (push to main) → **success**, deploy job completed 00:11:13Z
+- Live check: https://itchywonton558-del.github.io/Zencoryx3/official-data.html serves the captured tables with source links and UNVERIFIED markers (fetched 2026-12-17).
+- Pre-merge checks on the merged tree: `verify_official_data.py` OK · `test_all.py` ALL PASSED · `pytest tests/` 17 passed · `check_links.py` Links OK.
+- Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
+- Final PR integration: merged main a3e3127; coordination-only conflict resolved as union, all notes retained. Earlier pull-rebase against rewritten remote history was aborted without discarding work, then assigned branch updated with force-with-lease; no other branch pushed. CI run 49938937159 passed all checks.
