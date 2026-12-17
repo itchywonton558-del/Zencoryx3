@@ -1,0 +1,38 @@
+{
+  "id": "eb_longshot_strong_v1",
+  "title": "Strong-longshot fade (<=10c longshot ask, all topics)",
+  "frozen_at": "2026-12-17T16:05:00Z",
+  "hypothesis": "Longshot bias should grow with longshot-ness: at a <=10c ask the longshot is priced at a 10x-or-worse payout, which retail flow overweights relative to its true probability. Buying the favorite at a <=10c longshot ask (all topics) is the stricter-level variant of longshot_fade_v1: fewer entries, higher win rate per entry, same hold-to-settlement economics after taker fees.",
+  "signal": {
+    "rule": "longshot_fade",
+    "text": "Level rule (prev unused): if the NO ask <= longshot_ask_cents buy YES at the YES ask; if the YES ask <= longshot_ask_cents buy NO at the NO ask. Applied per recorded point; first qualifying point per (strategy, ticker) wins."
+  },
+  "thresholds": {
+    "longshot_ask_cents": 10.0
+  },
+  "universe": {
+    "topics": null,
+    "topic_prefixes": null,
+    "note": "All recorded topics except those the replay universe already excludes; no prefix filter (contrast eb_longshot_sports_v1)."
+  },
+  "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
+  "entry_model": {
+    "side": "taker",
+    "contracts": 1,
+    "price": "recorded ask of the chosen side at the signal point",
+    "liquidity": "recorded ask size must be >= 1 when present; size 0 = no fill; missing size fills as liquidity_unverified",
+    "fee": "taker fee = ceil_up_to_centicent(0.07 * C * P * (1-P)), source https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "look_ahead": "signal at point i uses only points <= i"
+  },
+  "gates": {
+    "min_graded_trades": 30,
+    "min_bootstrap_n": 10,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261217,
+    "max_topic_share": 0.8,
+    "promotion": "G1-G5 all pass; 'robust' additionally requires the Bonferroni (alpha=0.05/k) one-sided bootstrap lower bound > 0 over the whole tested family (marketlab 4 + edgeboard 3 = 7)"
+  },
+  "family": "edgeboard-1",
+  "post_hoc_variant_note": "Threshold variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results. Selection risk applies; Bonferroni k counts all 7 strategies.",
+  "created_before_first_replay": true
+}
