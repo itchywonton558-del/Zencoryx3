@@ -1516,3 +1516,54 @@ Claim scope is limited to the files listed above. No credential values will be u
 - Verification: `node scripts/check-site.mjs` PASS (22 pages, all local links/assets and JSON fixtures, tracked-file scan); `.venv/bin/python -m pytest tests/ python/tests -q` — **447 passed**; `python -m pipeline.cli check-site` PASS (25 pages, 0 secret-scan hits, ledger and 7 preregistrations verified); `git diff --check` clean.
 - Source: repository code inspection only; no external factual claims were added. Irregularity: the scanner detects parseable private-key PEM blocks, not every possible secret format; this scope is explicit in code and the existing broader secret-scan checks remain intact.
 
+### Session `arena-ec1f7a32` (branch `arena/ec1f7a32-zencoryx3`, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| E01 | REQ-M3: persist F-XV3-1..4 in `build_flagged()` generator so `pipeline.cli build` does not drop flagged rows; regression test | in progress | arena-ec1f7a32 | `pipeline/build/build_site.py` (build_flagged only), `docs/data/flagged.json` (regenerated), `tests/test_flagged_links.py` (extend only), `COORDINATION.md` |
+| E02 | Morning execution cycle (2026-12-17): dispatch Kalshi sports capture + data refresh + demo-trades settle/observe on `main` via GitHub Actions; verify commits landed; record results, no inferred values | in progress | arena-ec1f7a32 | no branch file edits (workflow dispatch only); results recorded in this file |
+| E03 | Connector inventory re-verification (Supabase/Vercel/Linear/Notion/Google enabled per Arena note) + limitations log update | in progress | arena-ec1f7a32 | `data/connections.json`, `LIMITATIONS.md` (append section only), `COORDINATION.md` |
+| E04 | Line-by-line audit vs request checklist; verify dashboard chart/orderbook/jump features exist; flag gaps on Flagged page via generator | in progress | arena-ec1f7a32 | `pipeline/build/build_site.py` (only if a gap is proven), `COORDINATION.md` |
+
+- Baseline verified at claim: `pytest tests/ python/tests` = **445 passed** (after installing requirements in sandbox). Working tree clean on base `74a28f49`.
+- Scheduler re-check (executed via GitHub API 2026-12-17T15:35Z): `event=schedule` total_count is now **7** (all on `main`, all success, latest 13:37Z) — GitHub schedules are firing today; F-19's "0 schedule events" evidence is superseded but cadence remains push/workflow_run-assisted. REQ-M1/M2 workflow_run fallbacks for data_refresh/kalshi_sports are NOT implemented (only marketlab.yml has one) — logged as request, not edited here (workflow scope owned by prior sessions; see E04 finding).
+- Sandbox egress (github/npm/pypi only per platform) still blocks direct Kalshi/NBA/DK fetches; live execution must go through GitHub-hosted runners. The chat-pasted Kalshi private key is compromised (F-03) and is NOT used or written by this session.
+
+### Session `arena-ec1f7a32` results (2026-12-17, executed)
+
+- **E01 DONE — REQ-M3 closed.** Reproduced: `pipeline.cli build` dropped flagged 34→30.
+  F-XV3-1..4 moved into `build_flagged()`; rebuild now yields 34 items including all four;
+  `tests/test_flagged_links.py` gained `test_xv3_rows_survive_a_rebuild`. Full suites:
+  `pytest tests/ python/tests` **446 passed**, `python/tests/test_all.py` ALL PASSED,
+  `pipeline.cli check-site` ok (25 pages, 93 links, 0 secret hits, ledger 23 entries ok).
+- **E02 DONE — morning execution cycle dispatched on `main` (GitHub-hosted runners).**
+  Landings verified by commit: kalshi_sports capture `d72e40e` (2026-12-17T15:35Z:
+  20 markets, 2,949 chart points, 14 jumps ≥$0.10, 50 resolutions); data refresh `cc80c62`;
+  marketlab replay `11d66c6` (15:36Z: 825 trades, 218 graded, net **−1,422.92¢**, ROI −10.06%,
+  0 promising/robust — jump_fade −400.51¢, momentum −891.24¢, mean_reversion −191.31¢,
+  longshot_fade +60.14¢ with Bonferroni lower bound −294.71¢, i.e. **not** robust);
+  demo-trades run 50090504117 success but **keyless settle fallback** ("no signer"):
+  0 new orders, settled unchanged at 2 trades / net −$0.44. Props scan: `data/picks.json`
+  still `not_connected`, 0 picks — fail-closed is the correct output while DraftKings
+  prices + 10-game logs remain unverified (F-06/X24-40, F-XV3-1/3).
+- **E03 DONE.** Connector inventory re-verified by executed reads and written to
+  `data/connections.json` + LIMITATIONS §11 (L-23…L-25). Headlines: Supabase
+  `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel projects exist but the relay project is
+  linked to the Zencoryx2 repo and site hosting is GitHub Pages; Linear X24-37…42 still
+  Backlog; Google Drive Zencoryx files are all 2026-12-15 snapshots (stale, not mirrors).
+- **E04 DONE.** Checklist audit executed: chart window selector (`docs/assets/js/chart.js`,
+  seconds→hours→all), order-book ladder + ask-size liquidity (`docs/live-sports.html`,
+  `docs/kalshi.html`), ≥$0.10 jumps with per-market API links (`kalshi_sports.json:jumps`),
+  projection/bet split, disagreement headline, ρ vs naive parlay pricing, rotation
+  availability column, pinned HCA, luck-z, poss×PPP totals, pre-registration freeze,
+  hash-before-tip ledger, injury revision+retrieval banner — all present in code/tests.
+  Open gaps remain exactly the flagged ones: DK price feed (F-06), official ingestion
+  adapters for the `python/` props path (F-22/L-22), key rotation + repo secrets
+  (F-03/X24-37 — this session's cycle proved secrets are absent), REQ-M1/M2 workflow_run
+  fallbacks. None were papered over with inferred values.
+- **Profitability critique (the honest headline):** every strategy with graded evidence
+  loses money after fees on recorded real demo prices, and the one live-demo settled pair
+  is −$0.44. The system's value today is that it refuses to call any of this an edge.
+  Next profitable-strategy work must be a NEW pre-registration (e.g. longshot-fade with a
+  minimum-price/liquidity filter, judged only after ≥200 graded), not a threshold tweak.
+- Clarification for `arena-259925ea`'s note on run 50090504117 (dispatched by this session): mode=cycle was dispatched with **empty** key_id/private_key inputs (repo-secret fallback only); the run completed in 28s as keyless settle ("no signer"), placed no orders, and committed pass `4ee961e` on main. No credential values were supplied, logged, or inspected. PR #79's removal of dispatch credential inputs is noted with approval.
