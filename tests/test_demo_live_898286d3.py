@@ -398,3 +398,23 @@ def test_emulator_v2_round_trip_signed():
     # unsigned request is still rejected
     r = tc.post("/trade-api/v2/portfolio/events/orders", json=payload)
     assert r.status_code == 401
+
+
+# --------------------------------------------------------------------------
+# paper-sim harness
+# --------------------------------------------------------------------------
+
+def test_paper_sim_runs_offline_and_gates_edges(tmp_path):
+    from pipeline.kalshi.demo_live import run_paper_sim
+    out = run_paper_sim(seed=898286, out_dir=str(tmp_path), per_category=1)
+    assert out["data_class"] == "SIMULATED"
+    assert out["markets"] == 6  # 6 categories x 1
+    assert out["decisions"] == out["trades"] == out["graded_trades"]
+    # only the +7 scenario clears the 0.05 edge gate: 1 trade per market
+    assert out["trades"] == 6
+    assert (tmp_path / "paper_report.json").exists()
+    assert (tmp_path / "trades.jsonl").exists()
+    assert (tmp_path / "decisions.jsonl").exists()
+    sids = {t["strategy_id"] for t in
+            (json.loads(line) for line in open(tmp_path / "trades.jsonl"))}
+    assert sids == {"edge-sim-edge-plus7"}

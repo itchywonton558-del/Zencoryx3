@@ -320,6 +320,85 @@ def reconcile_by_client_id(client: KalshiClient,
 
 
 # ---------------------------------------------------------------------------
+# paper-sim: harness check on simulated markets (no creds, no network)
+# ---------------------------------------------------------------------------
+
+def run_paper_sim(*, seed: int = 898286,
+                  out_dir: str = os.path.join("artifacts", "demo_898286d3"),
+                  per_category: int = 2,
+                  contracts: int = 10) -> dict[str, Any]:
+    """Exercise the paper engine + edge gate on a SIMULATED slate.
+
+    Sensitivity scenarios (model = market + fixed offset) prove the harness
+    buys only when the edge gate passes and settles every trade; the P&L
+    numbers are mechanics checks, **not** strategy evidence.
+    """
+    import random as _random
+
+    from ..sim import market_sim
+    from .paper import PaperAccount
+
+    os.makedirs(out_dir, exist_ok=True)
+    policy = DemoPolicy()
+    slate = market_sim.simulate_slate(seed=seed, per_category=per_category,
+                                      ticks=120)
+    rng = _random.Random(seed + 1)
+    acct = PaperAccount()
+    decisions = 0
+    for m in slate["markets"]:
+        last = m["last"]
+        ask = float(last["yes_ask"])
+        bid = float(last["yes_bid"])
+        for scenario, offset in (("edge-plus7", 0.07), ("edge-plus2", 0.02),
+                                 ("edge-minus3", -0.03)):
+            model = min(0.97, max(0.03, round(last["yes_price"] + offset, 4)))
+            side = None
+            price = 0.0
+            if model - ask >= policy.min_edge_vs_market:
+                side, price = "YES", ask
+            elif (1 - model) - (1 - bid) >= policy.min_edge_vs_market:
+                side, price = "NO", round(1 - bid, 4)
+            else:
+                continue
+            price = min(0.99, max(0.01, price))
+            r = acct.buy(ticker=m["market_ticker"], event_ticker=m["event_ticker"],
+                         league=m["category"], market_type="moneyline", side=side,
+                         price=price, contracts=contracts,
+                         strategy_id=f"edge-sim-{scenario}",
+                         category="paper-sim-898286d3",
+                         quote_size=int(last["contracts_available"]),
+                         model_prob=model, ts=m["window"]["to"])
+            decisions += 1
+            append_decision({"ts": _utcnow(), "mode": "paper-sim",
+                             "scenario": scenario, "ticker": m["market_ticker"],
+                             "side": side, "price": price, "model_prob": model,
+                             "edge": round(model - price if side == "YES"
+                                           else (1 - model) - price, 4),
+                             "filled": r.get("filled", 0),
+                             "data_class": "SIMULATED"},
+                            os.path.join(out_dir, "decisions.jsonl"))
+    # Settle every event on a seeded fair coin (harness mechanics only).
+    for m in slate["markets"]:
+        resolution = "YES" if rng.random() < 0.5 else "NO"
+        acct.settle_event(m["event_ticker"], resolution)
+    report = acct.report()
+    report["data_class"] = "SIMULATED"
+    report["seed"] = seed
+    report["note"] = ("Harness check on synthetic markets with fair-coin "
+                      "settlement. Not strategy evidence. Not tradeable.")
+    with open(os.path.join(out_dir, "paper_report.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(report, fh, indent=2, sort_keys=True)
+    with open(os.path.join(out_dir, "trades.jsonl"), "w",
+              encoding="utf-8") as fh:
+        for t in acct.trades:
+            fh.write(json.dumps(t.to_dict(), sort_keys=True) + "\n")
+    report["markets"] = len(slate["markets"])
+    report["decisions"] = decisions
+    return report
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -340,9 +419,11 @@ def _client_from_env(env: str) -> KalshiClient:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Fail-closed Kalshi demo trading")
-    ap.add_argument("mode", choices=["preflight", "place", "reconcile"],
+    ap.add_argument("mode", choices=["preflight", "place", "reconcile",
+                                     "paper-sim"],
                     help="preflight=read-only auth check; place=gated order; "
-                         "reconcile=look up a client_order_id")
+                         "reconcile=look up a client_order_id; "
+                         "paper-sim=simulated harness run (no creds)")
     ap.add_argument("--env", default="demo", choices=list(ALLOWED_ENVS))
     ap.add_argument("--intent", default="",
                     help="JSON file with the OrderIntent fields (place mode)")
@@ -354,6 +435,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="directory for evidence JSON")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
+    if args.mode == "paper-sim":
+        result = run_paper_sim(out_dir=args.out)
+        print(json.dumps({k: result[k] for k in
+                          ("trades", "graded_trades", "wins", "realized_pnl",
+                           "roi", "markets", "decisions", "data_class")},
+                         indent=2, sort_keys=True))
+        return 0
     client = _client_from_env(args.env)
 
     if args.mode == "preflight":
