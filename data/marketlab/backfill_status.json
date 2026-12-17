@@ -1,7 +1,7 @@
 {
  "base": "https://demo-api.kalshi.co/trade-api/v2",
  "candle_files": 150,
- "candle_points": 1052,
+ "candle_points": 1039,
  "credentials_used": false,
  "endpoint_evidence": {
   "GET /markets/candlesticks": {
@@ -12,12 +12,12 @@
   }
  },
  "errors": [],
- "fetched_at": "2026-12-17T15:36:12Z",
+ "fetched_at": "2026-12-17T16:33:32Z",
  "read_only": true,
  "resolutions_recorded": 150,
- "resolutions_resolved": 115,
+ "resolutions_resolved": 112,
  "spec_evidence": "https://github.com/Foxnet-Lab/kalshi/blob/main/specs/openapi.yaml",
- "started_at": "2026-12-17T15:35:14Z",
+ "started_at": "2026-12-17T16:32:34Z",
  "status": "ok",
  "tickers_selected": 150
 }
