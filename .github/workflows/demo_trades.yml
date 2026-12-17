@@ -13,10 +13,13 @@ name: Demo trades (Kalshi demo exchange)
 # schedule pick them up automatically as a fallback.
 on:
   push:
-    # scoped to this branch so GitHub evaluates (registers) the workflow on
-    # every push here; runs the keyless settle pass. After merge the hourly
-    # schedule takes over on main.
-    branches: [arena/ad1e66d8-zencoryx3]
+    # Registers the workflow on every push here and on main, running the
+    # keyless settle pass (public API only). Push events are the reliable
+    # trigger in this repo — scheduled runs have never fired (see the
+    # schedule-starvation finding in COORDINATION.md), so main gets
+    # push-driven settles too. Settle commits carry [skip ci], which stops
+    # the push -> settle -> push chain after one hop.
+    branches: [arena/ad1e66d8-zencoryx3, main]
   schedule:
     - cron: "47 * * * *"        # hourly: observe (public) + settle + report
   workflow_dispatch:
