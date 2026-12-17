@@ -1699,3 +1699,14 @@ and this section; requests for other scopes are logged below.
   file, which still accepts operator key inputs; no key material is committed.
 
 - **16:00Z PR/merge record (L5 final):** PR https://github.com/itchywonton558-del/Zencoryx3/pull/90 — **MERGED** to `main` 2026-12-17T15:59Z, merge commit `1de71178a42ff617087e5ee67c9aeced5286c927`. Pre-merge verification on the merged tree: `pytest tests/ python/tests` **453 passed**; `pipeline.cli check-site` ok (26 pages, 104 links, 0 secret hits, ledger 23 ok, 7 prereg); jsdom smoke all 26 pages clean. This session's `Deploy GitHub Pages` run 50093675057 was superseded (cancelled by concurrency) by the newer deploy for PR #87's merge, whose tree includes PR #90; run 50093809239 **success**, Pages API `built` at https://itchywonton558-del.github.io/Zencoryx3/ (checked 15:59–16:00Z). Keyless demo settle run 50092921214 **success** (public API only, no credentials). Flagged non-blocking: F-06 (no DK feed → bet table intentionally empty), M17 (game logs empty → 9-of-10 club not computable), F-03 (key rotation remains an owner action).
+---
+
+## Session arena/99c01f94 — 2026-12-17
+
+| Task | Status | Files |
+|---|---|---|
+| Harden direct legacy trader against fixture-derived remote orders | in progress | `src/paper/trader.py`, `tests/test_paper_trader.py`, `reviews/SESSION-99c01f94.md`, `COORDINATION.md` |
+
+- Main merged PR #33 while this session was active. PR #33 already replaced the credential-bearing scheduled workflow with read-only research checks; that upstream workflow change is retained and is not part of this task.
+- The separate direct `src.paper.trader` path still constructs its signal rows from `src.data.fixtures` for every mode, and `execute` can submit through the client. This task adds a code-level guard for direct/manual callers: `LIVE_DEMO` is rejected; `SIMULATED` is restricted to loopback; the guard is repeated at `execute`.
+- Verification plan: add regression tests and a scoped review report. No official sports/Kalshi data will be fetched, and no account request or order will be made. The disclosed key remains compromised and requires rotation; no key material is copied here.
