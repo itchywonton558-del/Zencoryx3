@@ -1,26 +1,21 @@
-# Zencoryx3
+# Zencoryx3 — Research-only strategy lab
 
-Research prototype for NBA, NFL, NCAAF men's, and NCAAB men's & women's player props, plus a Kalshi demo dashboard, strategy gates, and tamper-evident ledger scaffolding. Live sports-source ingestion is not implemented; daily runs currently scan only locally supplied `data/inputs/*.json` and must not be treated as a complete live picks service.
+**No verified picks, demonstrated edge or demo trades. Execution in the audited python/ client is disabled; the separate src/ pipeline remains unvalidated and must not receive credentials.**
 
-**Live site:** https://itchywonton558-del.github.io/Zencoryx3/ (after Pages deploy)
+- Site: https://itchywonton558-del.github.io/Zencoryx3/
+- [Executive audit / evidence / test plan](docs/AUDIT-2026-12-17.md)
+- [Coordination and deployment log](COORDINATION.md)
+- [Public review register](https://itchywonton558-del.github.io/Zencoryx3/audit.html)
 
-## Quick start
-```bash
-pip install -r python/requirements.txt
-python python/tests/test_all.py     # mock-tested, no network needed
-KALSHI_KEY_ID=... KALSHI_PRIVATE_KEY=... python python/run_daily.py
-python -m http.server 8000          # open http://localhost:8000
+## Local checks
+
+```sh
+python -m venv .venv
+.venv/bin/pip install -r python/requirements.txt pytest
+.venv/bin/python -m pytest python/tests -q
+.venv/bin/python python/site_check.py
 ```
 
-## ⚠️ Security
-Never commit a Kalshi private key. If one was ever pasted in chat, rotate it first.
-Credentials live only in env vars / GitHub secrets.
+`python/run_daily.py` performs an unauthenticated public demo snapshot attempt and writes fail-closed picks/status. It does not refresh official sports feeds or trade. GitHub Pages workflow runs tests, refreshes the snapshot and publishes only staged public assets. Scheduled at 23:00 UTC (07:00 Singapore), best effort. Browser polling every 15 seconds is separate from scheduled builds.
 
-## Docs
-- `docs/EXECUTIVE_SUMMARY.md` — what was built and why no picks are published yet
-- `docs/HYPOTHESIS.md` — strategy hypotheses + validation gates
-- `docs/METHODOLOGY.md` — daily scan, estimators, rho pricing, settlement
-- `docs/LIMITATIONS.md` — connected-tool limitations + issue log
-- `docs/SUGGESTIONS.md` — improvement suggestions for review
-- `docs/QUESTIONS.md` — open questions blocking decisions
-- `COORDINATION.md` — task board / session log
+Credentials must never appear in files or browser code. The chat-exposed key must be rotated; its type does not match the official RSA-PSS starter inspected for this audit. No secret is needed for current workflows. Never interpret local mock tests or synthetic paper accounting as exchange authentication or profitable performance.

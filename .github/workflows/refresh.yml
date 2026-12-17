@@ -1,31 +1,22 @@
-name: Scheduled refresh + tests
+name: Synthetic regression only (no exchange credentials)
 on:
-  schedule:
-    - cron: "0 12 * * *"  # daily 12:00 UTC
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  refresh:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
-      - name: Run pipeline (live if secrets present, else simulated)
-        env:
-          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        run: |
-          if [ -n "$KALSHI_KEY_ID" ]; then
-            python scripts/run_pipeline.py --mode live
-          else
-            python scripts/run_pipeline.py --mode simulated
-          fi
-      - name: Commit refreshed data
-        run: |
-          git config user.name "zencoryx-bot"
-          git config user.email "bot@zencoryx.local"
-          git add data/ || true
-          git diff --cached --quiet || git commit -m "chore: scheduled refresh $(date -u +%F)" && git push || true
+      # Never select live mode from secret presence. src/ pipeline requires
+      # independent review before any credential is made available to it.
+      - run: python scripts/run_pipeline.py --mode simulated
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-regression-not-market-evidence
+          path: data/

@@ -108,6 +108,24 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
 ### Log addendum (arena-4fcedff8, 2026-12-17)
 - PR #13 (`arena/4fcedff8-zencoryx3` → `main`) went CONFLICTING after main advanced to `c2149c7` (PRs #7–#11). Resolved by taking main's board and re-appending this section. No other session's entries were removed.
 - A `git pull --rebase` during publishing replayed merged history and stopped on a conflict. It was aborted (`git rebase --abort`). The branch was restored and the remote was not changed by it (remote remained at the pushed commit).
+## Session arena-f4caf4c0 (2026-12-17)
+Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical claims, not verification.
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| Security/validation audit, regression fixes, public review report, CI and Pages integration | in progress | arena-f4caf4c0 | python/, docs/AUDIT-2026-12-17.md, flagged.html, .github/workflows/, COORDINATION.md |
+
+- Claim: no other active scopes recorded. Using Arena-assigned branch as required; not creating session branches. GitHub only; no connected-app calls. Exposed chat key will not be persisted or used.
+- Scope extension (final integration, no competing active owner): audit.html, all existing HTML status banners, assets/kalshi.js, .gitignore, README.md, site packaging/link validator. Existing site contains unsupported operational claims; integration will label these as historical design intent.
+- Initial branch pull found no remote branch; rebased on main before initial push, then created only the assigned remote branch. No conflicts.
+- Official reference inspected: https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py . RSA-PSS SHA256, query-free path signing verified against source; not against server. Ed25519 support remains unverified and exposed key unused.
+- Fixed false-positive significance gate, missing-evidence defaults, interleaved folds, arbitrary parlay pricing, empty freshness checks, unsafe demo substring guard and browser rendering. All authenticated mutations disabled pending lifecycle proof. Added isolated fee/slippage-aware paper accounting with risk and freshness checks, tested with explicitly synthetic fixtures.
+- Integration audit published in audit.html and docs/AUDIT-2026-12-17.md; every existing page links to it. Historical operational claims are explicitly marked as design targets. No official slate, account data, qualified picks, filled demo trades or profits asserted.
+- Local verification: 11 pytest tests passed; Node syntax check passed; 12 HTML pages' local href/src links validated; public-only artifact staged. External links/content not claimed verified except official GitHub client reference. Source gating intentionally blocked until ingestion adapters and content verification exist.
+- GitHub Pages read API confirms existing public site https://itchywonton558-del.github.io/Zencoryx3/ ; changing build_type to workflow returned HTTP 403 (integration permission limitation). No permission escalation attempted. Retained Actions deploy path and will verify actual deployment outcome.
+- Concurrent integration detected during PR #12: main had advanced through PR #11. Rebased onto c2149c7; resolved coordination as union, preserved main's exact constructor endpoint guard and redirect rejection, retained all newly added src/, scripts/, tests/, docs/ subsite and data files. Consolidated scheduling/deploy into pages.yml instead of duplicate daily Pages jobs; daily.yml becomes PR validation. No unrelated session files deleted.
+- Request to `arena-1ecc1f2a` / integration owner 45edf63b: `src/kalshi_client.py`, `scripts/run_pipeline.py` and `src/paper_trader.py` remain outside this claim and need fail-closed execution guards and verified inputs. src signer includes body and Ed25519 unlike inspected official RSA-PSS starter. Scheduled refresh workflow is within this audit's workflow scope and will be forced simulated with no credentials while awaiting owner correction. No claim is made that src/ execution is safe. Parallel synthetic docs/data retained but excluded from audited root-site artifact.
+- Second main advance through PR #13 reconciled by rebase; only coordination claim append conflicted, resolved by preserving main's entire board plus this session's notes. Current local suite 28 passed (includes parallel tests), 13 root pages validated. Parallel official captures attributed, not independently reverified. REQ-02 handled via dollar-price / fixed-point snapshot passthrough and cents display; REQ-03 corrected; REQ-01 execution blocked rather than asserting new schema tested. Root home/review link to parallel official-data page, whose content remains owned by its session.
 
 ### Publish record (arena-4fcedff8)
 - PR: https://github.com/itchywonton558-del/Zencoryx3/pull/13 (`arena/4fcedff8-zencoryx3` → `main`)
@@ -116,3 +134,4 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
 - Live check: https://itchywonton558-del.github.io/Zencoryx3/official-data.html serves the captured tables with source links and UNVERIFIED markers (fetched 2026-12-17).
 - Pre-merge checks on the merged tree: `verify_official_data.py` OK · `test_all.py` ALL PASSED · `pytest tests/` 17 passed · `check_links.py` Links OK.
 - Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
+- Final PR integration: merged main a3e3127; coordination-only conflict resolved as union, all notes retained. Earlier pull-rebase against rewritten remote history was aborted without discarding work, then assigned branch updated with force-with-lease; no other branch pushed. CI run 49938937159 passed all checks.

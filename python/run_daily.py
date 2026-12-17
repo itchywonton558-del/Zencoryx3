@@ -8,6 +8,7 @@ from __future__ import annotations
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from props_engine import scan_slate  # noqa: E402
+from data_pipeline import check_gates
 from ledger import append_pick  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -24,7 +25,15 @@ def main() -> int:
         for f in sorted(os.listdir(inputs)):
             if f.endswith(".json"):
                 all_props.extend(json.load(open(os.path.join(inputs, f))))
-    result = scan_slate(all_props)
+    # Ingestion adapters and official provenance checks are not implemented.
+    # Do not turn locally supplied arbitrary URLs into published projections.
+    gates = check_gates([])
+    result = {"projection": [], "bets": [],
+              "unverified": [{"flag": "official ingestion/provenance gates unavailable", "count": len(all_props)}],
+              "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "gates": gates}
+    with open(os.path.join(SITE_DATA, "status.json"), "w") as f:
+        json.dump({"publication": "blocked", "demo_execution": "disabled", "gates": gates}, f, indent=2)
     with open(os.path.join(SITE_DATA, "picks.json"), "w") as f:
         json.dump(result, f, indent=2)
 

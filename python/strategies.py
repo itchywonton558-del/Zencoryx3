@@ -60,7 +60,8 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
 
     # G3 walk-forward stability (4 folds)
     if n >= 40:
-        folds = [settled[i::4] for i in range(4)]
+        ordered = sorted(settled, key=lambda t: t["ts"])
+        folds = [ordered[i*n//4:(i+1)*n//4] for i in range(4)]
         fold_pnl = [sum(t["pnl_cents"] for t in f) for f in folds]
         total = sum(fold_pnl) or 1
         gates["walk_forward"] = sum(1 for p in fold_pnl if p > 0) >= 3 and max(fold_pnl) / total <= 0.4
@@ -69,13 +70,15 @@ def evaluate_gates(strategy_id: str, trades: Optional[list] = None) -> dict:
 
     # G4 multiple-testing correction (Bonferroni across all strategies in dir)
     all_ids = [f[:-5] for f in os.listdir(STRATEGY_DIR) if f.endswith(".json")]
-    gates["multiple_testing"] = n >= s["gates"]["min_settled_bets"] and (0.05 / max(len(all_ids), 1)) > 0
+    # No valid clustered/null-resampling test implemented: do not fabricate a p-value.
+    gates["multiple_testing"] = False
+    gates["independent_oos_evidence"] = False
 
     # G5 luck z-score within noise band
-    gates["luck_band"] = all(abs(t.get("luck_z", 0)) < 2 for t in settled) if settled else False
+    gates["luck_band"] = all(abs(t.get("luck_z", float("inf"))) < 2 for t in settled) if settled else False
 
     # G6 estimator disagreement within tolerance
-    gates["disagreement"] = all(t.get("disagreement", 0) <= s["thresholds"]["max_disagreement"] for t in settled) if settled else False
+    gates["disagreement"] = all(t.get("disagreement", float("inf")) <= s["thresholds"]["max_disagreement"] for t in settled) if settled else False
 
     # G7 paper-trade probation: >=30 demo trades, positive net after fees
     gates["probation"] = n >= 30 and sum(t["pnl_cents"] for t in settled) > 0
@@ -97,7 +100,7 @@ def maybe_trade(strategy_id: str, signal: dict, client: Any = None) -> dict:
         return {"placed": False, "reason": "disagreement too high"}
     if abs(signal["luck_z"]) >= 2:
         return {"placed": False, "reason": "luck outside noise band"}
-    edge = abs(signal["model_prob"] - signal["market_prob"])
+    edge = signal["model_prob"] - signal["market_prob"]
     if edge < s["thresholds"]["min_edge"]:
         return {"placed": False, "reason": "edge below threshold"}
     if client is None:

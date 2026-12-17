@@ -18,7 +18,7 @@ def hit_rate(last10: list) -> float:
 
 
 def estimator_e1(game_log: list, line: float) -> float:
-    """E1: possessions x PPP team model -> player share projection."""
+    """Research-only empirical last-ten hit frequency; not a possession model."""
     if not game_log:
         return 0.5
     clears = sum(1 for g in game_log[-10:] if g["stat"] > line)
@@ -57,27 +57,34 @@ def implied_prob(american_odds: int) -> float:
 def measured_rho(leg_a: list, leg_b: list) -> float:
     """Correlation of two legs' clear indicators from historical game logs."""
     n = min(len(leg_a), len(leg_b))
-    if n < 10:
-        return 0.0
+    if len(leg_a) != len(leg_b) or n < 10:
+        return None
     a, b = leg_a[:n], leg_b[:n]
     ma, mb = sum(a) / n, sum(b) / n
     cov = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / n
     va = sum((x - ma) ** 2 for x in a) / n
     vb = sum((y - mb) ** 2 for y in b) / n
     if va == 0 or vb == 0:
-        return 0.0
+        return None
     return cov / math.sqrt(va * vb)
 
 
 def parlay_price(legs: list, rho: float) -> dict:
-    """Price a parlay with measured rho; print naive product beside it.
-    Gaussian-copula approximation for the joint probability."""
-    naive = 1.0
-    for p in legs:
-        naive *= p
-    # rho-adjusted: shift joint prob by rho * avg pairwise covariance proxy
-    adj = naive + rho * 0.02 * len(legs)
-    return {"naive_product": round(naive, 4), "rho_adjusted": round(min(max(adj, 0), 1), 4), "rho": round(rho, 3)}
+    """Two Bernoulli legs: exact joint from aligned, measured correlation.
+
+    More than two legs require higher-order dependence, not a scalar rho.
+    Missing/invalid evidence leaves the adjusted price blank.
+    """
+    if not legs or any(not math.isfinite(p) or not 0 <= p <= 1 for p in legs):
+        raise ValueError("probabilities must be finite and in [0,1]")
+    naive = math.prod(legs)
+    result = {"naive_product": naive, "rho_adjusted": None, "rho": rho}
+    if len(legs) == 2 and rho is not None and math.isfinite(rho) and -1 <= rho <= 1:
+        a, b = legs
+        joint = naive + rho * math.sqrt(a * (1-a) * b * (1-b))
+        if max(0, a+b-1) - 1e-12 <= joint <= min(a,b) + 1e-12:
+            result["rho_adjusted"] = joint
+    return result
 
 
 def scan_slate(props: list, min_edge: float = 0.03, max_disagreement: float = 0.15) -> dict:
@@ -104,7 +111,8 @@ def scan_slate(props: list, min_edge: float = 0.03, max_disagreement: float = 0.
                "rotation_availability": p.get("rotation_availability", "unverified")}
         projection.append(row)
         # Bet surface: 9-of-10 rule + beats the price + estimators agree + luck in band
-        if hr >= 0.9 and (blend - ip) >= min_edge and disagreement <= max_disagreement and abs(lz) < 2:
-            bets.append(row)
+        # These prototypes share the same logs and are NOT independent,
+        # calibrated estimators. No row is eligible for publication as a bet.
+        row["validation_status"] = "research_only: independent estimators, official feed verification and OOS evidence missing"
     return {"projection": projection, "bets": bets, "unverified": unverified,
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

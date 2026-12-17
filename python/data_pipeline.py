@@ -8,6 +8,7 @@ never shows stale data as fresh.
 """
 from __future__ import annotations
 import hashlib, json, os, time
+from datetime import datetime, timezone
 from typing import Optional
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -44,11 +45,22 @@ def diff_injury_reports(prev: bytes, curr: bytes) -> list:
 def check_gates(manifest_entries: list) -> dict:
     """Freshness + provenance gates. Returns {pass: bool, failures: [...]}."""
     failures = []
+    required = set(MAX_AGE_HOURS)
+    present = {e.get("kind") for e in manifest_entries}
+    failures.extend("missing required artifact: " + kind for kind in sorted(required - present))
     now = time.time()
     for e in manifest_entries:
         if not e.get("source_url"):
             failures.append(f"{e['kind']}/{e['name']}: missing source_url")
-        ts = time.mktime(time.strptime(e["retrieved_at"], "%Y-%m-%dT%H:%M:%SZ"))
+        try:
+            ts = datetime.strptime(e["retrieved_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+        except (KeyError, ValueError, TypeError):
+            failures.append("invalid retrieval timestamp")
+            continue
+        if ts > now:
+            failures.append("future retrieval timestamp")
+        # Source URL presence alone is not verification of official provenance.
+        failures.append("official provenance and content integrity verification not implemented")
         age_h = (now - ts) / 3600
         if age_h > MAX_AGE_HOURS.get(e["kind"], 24):
             failures.append(f"{e['kind']}/{e['name']}: stale ({age_h:.1f}h)")
