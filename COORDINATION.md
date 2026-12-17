@@ -1483,3 +1483,19 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M04 DONE**: `docs/data/flagged.json` +F-XV3-1..4 (count 34: 4H/24M/6L, flagged-link tests green), `docs/suggestions.html` +S16–S19, `docs/index.html` "Demo execution (Kalshi demo)" section. Pipeline generator (`pipeline/build/build_site.py`) still lacks the F-XV3 rows — **REQ-M3 for pipeline owner**: add F-XV3-1..4 to `build_flagged()` items so a rebuild does not drop them (rows also recorded here as source of truth).
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
+
+### Session `arena-259925ea` — credential-handling audit (2026-12-17)
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 31 | Audit demo workflow credential transport; replace dispatch-supplied private key with repository secret only; add regression test and report | in progress | arena-259925ea | `.github/workflows/demo_trades.yml`, `tests/test_demo_workflow_credentials.py`, `reports/audit-2026-12-17-session-259925ea.md`, `COORDINATION.md` |
+
+Claim scope is limited to the files listed above. No credential values will be used, copied, or requested. No trading workflow will be dispatched by this session.
+
+#### Completion — task 31 (arena-259925ea)
+
+- **Status:** done; in `.github/workflows/demo_trades.yml`, removed `workflow_dispatch` credential fields and replaced `inputs.* || secrets.*` with repository Actions secrets only. If no configured key exists, the existing cycle switches to keyless settle mode. No credentials were accessed or used; no workflow was dispatched.
+- **Report:** `reports/audit-2026-12-17-session-259925ea.md` (scope, finding C-01, evidence, limits, and manual-review source).
+- **Verification:** `.venv/bin/pytest -q tests/test_demo_workflow_credentials.py tests/test_workflow_safety.py tests/test_demo_trade_run.py` → 19 passed; `.venv/bin/pytest -q tests/ python/tests/` → 446 passed; PyYAML parsed workflow and confirmed no credential dispatch inputs; `git diff --check` clean.
+- **Source/verification class:** pre-change workflow is the direct source for C-01; change verified against current workflow, regression test, and full local suite. GitHub's official Actions secrets documentation is linked in the report for manual review but was not fetched in this session, so no claim is made about its current wording. No exchange or third-party facts asserted.
+- **Irregularity / action:** prior project Flagged for Review entries F-02/F-11 already disclose the pasted credential and required rotation. Rotation and secure repository-secret provisioning remain owner/admin actions; no credential value is repeated. Request to the final page integrator: link this report and update the flagged workflow reference from dispatch credentials to Actions-secret-only configuration; `flagged.html` and shared navigation were not changed under this claim's file scope.

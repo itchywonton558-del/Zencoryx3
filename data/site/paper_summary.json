@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T13:37:16Z",
+ "generated_at": "2026-12-17T15:35:12Z",
  "strategy_id": "kalshi_jump_reversion_v2",
- "markets_seen": 340,
+ "markets_seen": 397,
  "entries_total": 10,
  "settled_total": 10,
  "open_total": 0,
@@ -46,5 +46,5 @@
  "snapshot_truncated": true,
  "universe_raw_markets": 20000,
  "new_entries": 0,
- "settled_this_run": 4
+ "settled_this_run": 0
 }
