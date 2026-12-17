@@ -496,8 +496,8 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 |---|---|---|---|
 | U01 | Claim + secret scan (private key absent from repo) | done | COORDINATION.md |
 | U02 | Full verification: both test suites, pipeline all, check-site, site_check, research-site build | done | — |
-| U03 | Live source validation via fetch (Kalshi docs + official sports hubs) | done | docs/data/sources.json (probe evidence only) |
-| U04 | Fix daily.yml: rebuild published docs/data + commit it (currently only src/ site/ refreshed) | done | .github/workflows/daily.yml |
+| U03 | Live source validation via fetch (Kalshi docs + official sports hubs) | done | docs/data/source_validation.json |
+| U04 | Audit scheduled build/publish path; keep daily checks read-only and confirm gate-only docs/data publishing | done | .github/workflows/daily.yml, .github/workflows/refresh.yml |
 | U05 | Connector inventory (Supabase/Vercel/Linear/Notion/Google) → data/connections.json + limitations log | done | data/connections.json, LIMITATIONS.md, docs/limitations.html |
 | U06 | Final integration: PR → main, merge, confirm Pages deploy, record link | in progress | COORDINATION.md |
 
@@ -508,5 +508,72 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 - 2026-12-17: 251 tests pass (both suites); `pipeline.cli all` green (probe 1/7 reachable via bash egress, prereg 7/7 verified, lab gates working, paper 17 SIM trades equity $979.92, ledger ok, check-site ok 21 pages, 0 secret hits).
 - Live validation via fetch path: Kalshi docs signing convention confirmed; demo exchange trading_active=true; demo markets list KXNBAGAME/KXNCAAMBGAME/KXNCAAWBGAME/KXNFLGAME; NBA/NFL/NCAA-MBB/injury hubs all reachable. Evidence: docs/data/source_validation.json. No dataset marked publishable; picks stay 0 by gate design.
 - Connector inventory recorded in data/connections.json (Supabase ACTIVE_HEALTHY, Vercel relay READY bound to Zencoryx2, Linear X24, Notion hub, Google 20 files/8 sheets).
-- daily.yml fixed to rebuild docs/data + commit it.
-- No demo orders placed with the chat-pasted key (deliberate; F-03 rotation first). Execution path = GitHub Actions secrets + Vercel relay env.
+- Workflow reconciliation: daily.yml remains read-only per the main-branch safety fix (it rebuilds locally and uploads evidence); refresh.yml is the existing publishing workflow and commits docs/data only when at least one dataset passes gates. No direct push or order runner was added to daily.yml.
+- No demo orders placed with the chat-pasted key (deliberate; F-03 rotation first). This session configured no order execution. Existing refresh.yml only probes Kalshi status; daily.yml remains read-only. Vercel relay was inventoried only and is bound to Zencoryx2.
+
+## Safety follow-up — arena/0996689c-zencoryx3 (2026-12-17)
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| Prevent synthetic legacy runner inputs from reaching Kalshi demo account | done | arena/0996689c | `scripts/run_pipeline.py`, `tests/test_run_pipeline_safety.py`, `COORDINATION.md` |
+
+- Finding: `scripts/run_pipeline.py --mode live` previously selected `simulated_players()` and generated synthetic odds/books, but still constructed a live Kalshi client and could submit resulting orders. This violates the provenance boundary and could contaminate the demo ledger.
+- Fix: reject `--mode live` before any data writes, client construction, or order placement. The explicitly simulated pathway remains available. Added a regression test.
+- Verification: live-mode guard manually invoked and verified exit code 2 with clear error; `compileall` and `git diff --check` passed. Pytest unavailable in this environment (`No module named pytest`), so the added pytest case was not run here.
+- Sources: internal code-path inspection only; no external facts asserted. Existing official-source limitations remain as listed above. No demo API calls or trades were made.
+
+---
+
+## Session arena-0a40a9d1 (branch `arena/0a40a9d1-zencoryx3`, base `5c55a96`) — 2026-12-17
+
+| Field | Value |
+|---|---|
+| Scope (exclusive) | this section of `COORDINATION.md` only. No code, data, page, or workflow changed. |
+| Status | status-and-blocker log. Nothing claimed from other sessions' scopes. |
+
+### Baseline verification (executed this session)
+- `pytest tests/` in a fresh venv (`requirements.txt` + pytest): **237 passed**.
+- `python -m pipeline.cli check-site`: 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok (23 entries, head `d09a5b2589e1ac58`), 7 prereg verified, gate honesty ok.
+- Egress probe (`artifacts/probe_latest.json`): Kalshi demo, NBA, NFL, DraftKings hosts fail with TLS EOF. Sandbox allowlist is GitHub, npm, PyPI only.
+
+### What the request asks for vs. what this sandbox can do
+| Request item | Status in this sandbox | Why |
+|---|---|---|
+| Daily official slate, schedule, standings, stats, injuries | **Blocked** | NBA/NFL/NCAA hosts unreachable. No official value can be verified, so none is published. |
+| DraftKings price comparison / "beats the price" picks | **Blocked** | `draftkings.com` unreachable. No odds can be verified, so no pick qualifies. |
+| Kalshi demo trades / portfolio tracking | **Blocked** | Demo hosts unreachable. Legacy order endpoint returns 410 (REQ-01, still open). |
+| Placing demo or paper profit-seeking trades | **Not done** | Without verified inputs and a passing gate, any trade would be unsupported. The published strategy gates currently pass nothing. |
+| Connector writes (Supabase, Vercel, Linear, Notion, Google Docs/Sheets) | **Not attempted here** | The repo's own instruction says "GitHub only" for these sessions, which conflicts with the connector request. Needs owner decision (see Questions). |
+| Private key | **Not used, not stored.** | Key pasted in chat is compromised by exposure and must be rotated (REQ-08 / X24-37). |
+
+### Questions for the owner (answers needed before any decision)
+1. Rotate the Kalshi demo key now. The pasted key is in chat history.
+2. Confirm "GitHub only" versus the connector list. Which side wins for Supabase/Vercel/Linear/Notion/Google writes?
+3. Confirm you accept that the sandbox cannot reach sports, odds, or Kalshi hosts. Should the daily refresh run in GitHub Actions instead, where those hosts may be reachable? Its egress is not verified here.
+4. Confirm the sportsbook-use intent and jurisdiction. Betting-line analysis carries legal and responsible-gambling constraints.
+
+### Log
+- 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
+
+---
+
+## Current session claim — `arena/6052904a-zencoryx3` (2026-12-17)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | done | arena/6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
+
+Scope is limited to the credential-bearing daily workflow plus a test that prevents the unsafe route from returning. Current branch fixed by Arena; no alternate branch/worktree used. No Kalshi key is used or copied into files.
+
+### S01 findings and verification
+
+- `daily.yml` previously supplied Kalshi credential secrets to a scheduled job and called `src.paper.trader`; it also referenced absent `scripts/run_backtest.py` and swallowed errors with `|| true`. That made the advertised daily cycle misleading and created an unnecessary credential-bearing order-capable path.
+- Replaced it with read-only scheduled research checks: tests, public-source reachability probe, frozen preregistration verification, gated build/check, and evidence artifact upload. Removed all key references, account access, order execution, write permissions, and direct pushes.
+- Added `tests/test_workflow_safety.py` to prevent reintroducing credential references, order runner invocations, or write permissions, and to assert the probes/gates remain in the scheduled workflow.
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` → 253 passed; `node scripts/check-site.mjs` → 21 pages and credentials scan pass; `python -m pipeline.cli check-site` → 21 pages, 70 local links, 23-entry ledger verified, 7 preregistrations verified, 0 secret hits; `python/site_check.py` → 21 pages. `git diff --check` and JS syntax checks passed.
+- `python -m pipeline.cli build` produced 0 publishable datasets, 0 picks, and 0 projections; these generated timestamped artifacts were reverted after checking, so this work does not alter published data. No external sports/Kalshi fetch or trade was attempted. The key supplied in chat remains an exposure concern; rotate it outside this code change before future use.
+- Manual source review links: GitHub Actions workflow syntax/permissions reference https://docs.github.com/actions/writing-workflows/workflow-syntax-for-github-actions ; official Kalshi demo API documentation https://docs.kalshi.com/ (no authenticated endpoint was contacted).
+
+### Merge conflict record — PR #34 (2026-12-17)
+- `git merge origin/main` conflicted in `.github/workflows/daily.yml` and `COORDINATION.md`. Resolved by retaining the main-branch read-only daily workflow and its regression tests (S01; no credentials, write permissions, or order runner), while preserving this session's U01–U06 evidence and the safety follow-up/coordination entries from main. The previous branch proposal to push scheduled data from `daily.yml` was superseded: `refresh.yml` already commits `docs/data/` only when a dataset passes freshness/provenance gates; daily checks upload evidence only.
+- Required pre-push `git pull --rebase origin arena/01bf323f-zencoryx3` then attempted to replay the already-merged `origin/main` history and conflicted in `COORDINATION.md` at the first safety commit. Aborted the rebase to preserve the explicit merge topology and conflict resolution; verified the remote session branch was still at `bf7682c` (an ancestor of this merge commit), so no remote work was discarded. The `git merge origin/main` conflict itself remains resolved and recorded above.

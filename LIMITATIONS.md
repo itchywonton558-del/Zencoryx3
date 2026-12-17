@@ -131,11 +131,15 @@ executed in *this* session and says so.
   Notion "Zencoryx — Kalshi Demo" hub; Google Drive 20 files / Sheets 8
   spreadsheets / Docs + Slides present. Full record: `data/connections.json`.
 - **Secret scan.** The chat-pasted Ed25519 key fragment is NOT in tracked files
-  (grep exit 1); `BEGIN PRIVATE KEY` hits are code strings + test fixtures only.
-  The key was pasted in chat again this session, so rotation (X24-37) is still
-  required before any authenticated use. This session deliberately did NOT place
-  demo orders with the chat-pasted key; execution stays on GitHub Actions secrets
-  and the Vercel relay env.
-- **Daily workflow fix.** `daily.yml` never rebuilt `docs/data/` (the published
-  site's data). It now runs pipeline prereg → lab → paper → build → check-site and
-  commits `docs/data/` alongside `reports/ data/ site/`.
+  (grep exit 1); PEM header strings are code + test fixtures only. The key was
+  pasted in chat again this session, so rotation (X24-37) is still required before
+  any authenticated use. This session deliberately did NOT place demo orders with
+  the chat-pasted key. No order execution was configured by this session.
+- **Workflow reconciliation after merge with main.** The initial branch edit tried
+  to make `daily.yml` commit refreshed data. The main-branch safety follow-up
+  replaced that design with read-only scheduled checks, backed by
+  `tests/test_workflow_safety.py`; this safer version was retained during PR #34
+  conflict resolution. `daily.yml` rebuilds locally and uploads evidence only.
+  The existing `refresh.yml` is the publishing path: it rebuilds and commits
+  `docs/data/` only if one or more datasets pass freshness/provenance gates. No
+  direct push or order runner is in `daily.yml`.
