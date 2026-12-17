@@ -403,6 +403,7 @@ shared `docs/assets/js/site.js` nav array (one appended link).
   `python python/tests/test_all.py` → ALL TESTS PASSED.
 - **PR #24:** https://github.com/itchywonton558-del/Zencoryx3/pull/24 (branch `arena/ae5b5664-zencoryx3` -> `main`).
   CI: `validate` + `tests + site checks` all SUCCESS.
+- **PR #24 merged** to `main` at 2026-12-17T00:42:57Z, merge commit `96396305b0b5950e3db9b47623740d23b0630bce`. Pages build + deployment run 49943924613 completed success; Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx3/.
 - **Open:** F-10 — the v2 order schema is confirmed by a third-party repo, not by Kalshi's docs or
   the demo host. Kalshi + sports hosts remain unreachable from the sandbox. Key rotation still
   required (F-03 / X24-37).
