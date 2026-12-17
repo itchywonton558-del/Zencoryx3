@@ -2,79 +2,78 @@
   "data_class": "EVIDENCE",
   "session": "arena-bd3765a1",
   "branch": "arena/bd3765a1-zencoryx3",
-  "generated_at": "2026-12-17T16:50:00Z",
+  "updated_at": "2026-12-17T18:15:00Z",
   "strategy": {
     "id": "XVENUE_ML_v1",
     "preregistration": "strategies/demo_lab/xvenue_ml_v1.json",
     "sha256": "5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1",
-    "note": "Same preregistered strategy as relay state data/demo_exec/xv3_relay_state_20261217.json (arena-561458a0); this file records this session's own verbatim observations only."
+    "note": "Same preregistered strategy as data/demo_exec/xv3_relay_state_20261217.json (arena-561458a0); this file records this session's own verbatim observations only."
   },
   "bd01_baseline": {
     "at": "2026-12-17T16:00Z",
-    "pytest tests/": "422 passed in 46.36s",
-    "pytest python/tests": "24 passed in 0.22s",
+    "pytest tests/": "422 passed (477 after origin/main 5086b88 sync)",
+    "pytest python/tests": "24 passed",
     "python python/tests/test_all.py": "ALL TESTS PASSED",
     "python -m pipeline.cli check-site": "PASS:22 pages, local links/assets, JSON fixtures and credential scan",
-    "node scripts/check-site.mjs": "PASS:22 pages, local links/assets, JSON fixtures and credential scan",
-    "note": "After merging origin/main e78270a into this branch."
+    "node scripts/check-site.mjs": "PASS:22 pages (+ tracked-file private-key scan)"
   },
-  "relay_probe_2026_12_17T16_01_14Z": {
-    "action": "health",
-    "verbatim": {"ok": true, "service": "zencoryx3-kalshi-demo-relay", "environment": "demo", "host": "supabase-edge", "base_url": "https://external-api.demo.kalshi.co", "key_configured": true, "trades_enabled": true, "strategy": "XVENUE_ML_v1", "preregistration": "strategies/demo_lab/xvenue_ml_v1.json @ sha256:5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1", "time": "2026-12-17T16:01:14.828Z", "docs": "https://docs.kalshi.com/getting_started/api_environments"}
-  },
-  "relay_probe_2026_12_17T16_01_28Z": {
-    "action": "probe",
-    "public_markets": {"http": 200},
-    "signed_balance": {"http": 200, "balance": 498606, "balance_dollars": "4986.0613", "balance_breakdown": [{"exchange_index": 0, "balance": "4976.0613"}, {"exchange_index": 1, "balance": "0.0000"}, {"exchange_index": 2, "balance": "10.0000"}, {"exchange_index": 3, "balance": "0.0000"}, {"exchange_index": 4, "balance": "0.0000"}]},
-    "note": "Response body was truncated by the page-fetch channel after portfolio_value; the fields above are the verbatim prefix."
-  },
+  "relay_health_probes": [
+    {"at": "2026-12-17T16:01:14.828Z", "action": "health", "verbatim": {"ok": true, "service": "zencoryx3-kalshi-demo-relay", "environment": "demo", "host": "supabase-edge", "base_url": "https://external-api.demo.kalshi.co", "key_configured": true, "trades_enabled": true, "strategy": "XVENUE_ML_v1", "preregistration": "strategies/demo_lab/xvenue_ml_v1.json @ sha256:5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1"}},
+    {"at": "2026-12-17T16:01:28.691Z", "action": "probe", "public_markets_http": 200, "signed_balance_http": 200, "balance": 498606, "balance_dollars": "4986.0613", "balance_breakdown": [{"exchange_index": 0, "balance": "4976.0613"}, {"exchange_index": 1, "balance": "0.0000"}, {"exchange_index": 2, "balance": "10.0000"}, {"exchange_index": 3, "balance": "0.0000"}, {"exchange_index": 4, "balance": "0.0000"}]},
+    {"at": "2026-12-17T18:04:10.952Z", "action": "probe", "signed_balance_http": 200, "balance": 498567, "balance_dollars": "4985.6701", "note": "signed_balance200 confirms Ed25519 (vendored noble) signing path live on edge function v16"}
+  ],
   "dry_run_2026_12_17T16_02_23Z": {
-    "action": "execute&max=1&dry_run=1",
-    "verbatim": {"ok": true, "mode": "kalshi-demo-signed", "dry_run": true, "executed_at": "2026-12-17T16:02:23.901Z", "strategy": {"id": "XVENUE_ML_v1", "preregistration": "strategies/demo_lab/xvenue_ml_v1.json @ sha256:5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1", "demo_rule": "net edge >= 0.05 after taker fee, <= 10 contracts, <= $10, pre-game only, one order per market per day"}, "host": "supabase-edge", "gates": {"trades_enabled": true, "credentials_configured": true, "balance_http": 200, "balance_ok": true, "positions_http": 200, "open_contracts": 0, "positions_cap_ok": true, "orders_http": 200, "universe_KXNBAGAME": 200, "universe_KXNFLGAME": 200, "universe_KXNCAAFGAME": 200, "signal_present": false}, "candidates": [], "refusals": ["dk_render:KXNFLGAME-26DEC19SEAPHI", "no_qualifying_signal"], "dk": [{"event": "KXNFLGAME-26DEC19SEAPHI", "dk_event": "34118079", "result": "no_signal", "attempts": [{"attempt": 1, "http": 429}, {"attempt": 2, "http": 429}]}], "ordered": null},
-    "interpretation": "All gates green (key configured in Supabase XV3_* secrets, balance $4,986.06, positions0/30, all three universes HTTP200). Only the soonest mapped row (NFL SEA@PHI, max=1) was evaluated; the DraftKings reader returned HTTP429 twice -> fail-closed no_signal. No order placed."
+    "channel": "page-fetch (supabase)",
+    "verbatim": {"ok": true, "mode": "kalshi-demo-signed", "dry_run": true, "executed_at": "2026-12-17T16:02:23.901Z", "gates": {"trades_enabled": true, "credentials_configured": true, "balance_http": 200, "balance_ok": true, "positions_http": 200, "open_contracts": 0, "positions_cap_ok": true, "orders_http": 200, "universe_KXNBAGAME": 200, "universe_KXNFLGAME": 200, "universe_KXNCAAFGAME": 200, "signal_present": false}, "refusals": ["dk_render:KXNFLGAME-26DEC19SEAPHI", "no_qualifying_signal"], "dk": [{"event": "KXNFLGAME-26DEC19SEAPHI", "dk_event": "34118079", "result": "no_signal", "attempts": [{"attempt": 1, "http": 429}, {"attempt": 2, "http": 429}]}], "ordered": null}
   },
-  "channel_findings": {
-    "dk_nfl_render": "Event pages render structure but moneyline value cells empty through the reader (systematic, fixture data/strategy_lab/fixtures/dk_nfl_render_failure_20261217.json); retries at16:02Z hit reader HTTP429.",
-    "dk_nba_league_2026_12_17T16_25Z": "sportsbook.draftkings.com/leagues/basketball/nba still lists only Dec17 games (DAL@PHI35200572, POR@IND35200570, ATL@DEN35200573); ?date=2026-12-18 does not switch the slate; Dec18+ Kalshi NBA events remain unpaired (gap kept).",
-    "dk_ncaaf_league_2026_12_17T16_20Z": "leagues/football/ncaaf lists bowls Dec18-Jan2 WITH event URLs (observed chunks0-3); nav_1=fcs lists SDAK@SDST35204548 and SFA@MTST35204551.",
-    "dk_event_pages_checked": ["uconn-%40-florida-atlantic/35157460 (anchors UConn / Florida Atlantic observed)", "cincinnati-%40-alabama/35159059 (anchors Cincinnati / Alabama observed)", "indiana-%40-byu/35153368 (anchors Indiana / BYU observed; ranks render as separate lines before names)"],
-    "fetch_channel_failures": "execute dry-runs at16:11-16:47Z intermittently exceeded the page-fetch timeout while the reader hung (fast HTTP429 responses completed at16:02Z); GitHub git/gh connectivity also failed16:20-16:47Z (gnutls handshake / EOF). health/markets stayed reachable when execute did not."
+  "dispatch_runs_via_workflow": {
+    "workflow": ".github/workflows/bd3765a1-relay.yml (credential-free; curls the public relay execute endpoint; commits report to data/demo_exec/bd3765a1_dispatch_<runid>.json on this branch)",
+    "runs": [
+      {"run": 50119357859, "at": "2026-12-17T17:54:12.758Z", "mode": "dry max=1", "edge_function_version": 14, "result": "CONNFAU first (sort fix live); event page ok/parsed:false x2; fallback leagues/football/ncaaf ok/parsed:false (pre-cb-fix URL); no_signal"},
+      {"run": 50121417907, "at": "2026-12-17T18:04:19.948Z", "mode": "dry max=1", "edge_function_version": 16, "result": "CONNFAU first; attempt1 ok/parsed:false, attempt2 http429, fallback http429 (reader rate-limit); no_signal"},
+      {"run": 50122108128, "at": "2026-12-17T18:07:41.021Z", "mode": "dry max=1", "edge_function_version": 16, "result": "CONNFAU first; event page ok/parsed:false x2; fallback ok/parsed:false (values-less render, probabilistic); no_signal"},
+      {"run": 50122639762, "at": "2026-12-17T18:10:14.156Z", "mode": "dry max=1", "edge_function_version": 16, "result": "FULL PIPELINE SUCCESS: fallback layout=week_page_v1, dk away_ml=-130 home_ml=+110, devig away=0.5427435387673957 home=0.4572564612326044 vig=0.04140786749482395, candidates=[] notes=[] (edge < 0.05 on both sides: CONN yes_ask 0.53 -> net edge -0.0048), refusals=[no_qualifying_signal], ordered=null"},
+      {"run": 50123226256, "at": "2026-12-17T18:13:02.115Z", "mode": "dry max=3", "edge_function_version": 16, "result": "CONNFAU week_page_v1 parsed+evaluated (same no-edge result); refusals include dk_cycle_budget_exhausted (30s budget consumed by event-page attempts before row2); no_signal"}
+    ]
   },
   "ncaaf_both_sides_observed": {
     "kalshi_source": "GET https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNCAAFGAME&status=open&limit=50 (3 chunks, full open list observed)",
-    "dk_source": "https://sportsbook.draftkings.com/leagues/football/ncaaf (+ ?nav_1=fcs)",
+    "dk_source": "https://sportsbook.draftkings.com/leagues/football/ncaaf (+ ?nav_1=fcs), rows observed via fetch_page and via r.jina.ai render",
     "market_suffix_checks": {
       "KXNCAAFGAME-26DEC18CONNFAU": {"markets": ["KXNCAAFGAME-26DEC18CONNFAU-CONN (yes_ask 0.5300, yes_ask_size 317.05)", "KXNCAAFGAME-26DEC18CONNFAU-FAU (yes_ask 0.4800, yes_ask_size 579.87)"], "occurrence_datetime": "2026-12-18T19:00:00Z"},
       "KXNCAAFGAME-26DEC18CINALA": {"markets": ["KXNCAAFGAME-26DEC18CINALA-ALA (yes_ask 0.8600, yes_ask_size 120.00)", "KXNCAAFGAME-26DEC18CINALA-CIN (yes_ask 0.1600, yes_ask_size 48.69)"], "occurrence_datetime": "2026-12-18T22:30:00Z"},
       "KXNCAAFGAME-26DEC18INDBYU": {"markets": ["KXNCAAFGAME-26DEC18INDBYU-IND (yes_ask 0.5300, yes_ask_size 232.74)", "KXNCAAFGAME-26DEC18INDBYU-BYU (yes_ask 0.4800, yes_ask_size 533.73)"], "occurrence_datetime": "2026-12-19T04:00:00Z"}
     },
-    "note": "Prices are point-in-time observations for suffix/structure verification only; the engine reads live prices itself at execute time. Sub_title team codes were observed for every paired event and used as row away/home (fail-closed no_market if a suffix does not exist)."
+    "dk_render_observed_2026_12_17T18_09Z": "r.jina.ai render of leagues/football/ncaaf carries full odds rows, e.g. UConn@FAU: '-2.5 / −108 / O 68.5 / −108−130 / +2.5 / −112 / U 68.5 / −112+110' (away ML −130 = UConn, home ML +110 = FAU), matching week_page_v1 parse used by the engine"
   },
-  "edge_function_state": {
-    "at": "2026-12-17T16:19:11Z (updated_at from get_edge_function)",
-    "function_id": "2d278c7d-d1c3-4867-85a5-ca05554c7a8a",
-    "slug": "zencoryx3-demo",
-    "version": 8,
-    "verify_jwt": false,
-    "deployed_by": "session arena-06b99bf5 (source-pinned wrapper; not in that session's claimed file list)",
-    "body": "import \"https://raw.githubusercontent.com/itchywonton558-del/Zencoryx3/140d40aea0ca60efc5f868004ffde90841860509/supabase/functions/zencoryx3-demo/index.ts\";",
-    "sha_status": "140d40ae... not present in this sandbox's fetched objects at16:20Z (GitHub TLS failures); verify against origin/main before re-pinning",
-    "repo_vs_deployed_note": "Repository supabase/functions/zencoryx3-demo/{index.ts,map.ts,noble_ed25519.ts} parses the max=1..3 param (index.ts lines508-512) and is the declared source of truth (scripts/build_edge_function.mjs)."
+  "edge_function_history_this_session": {
+    "v8/v9": "source-pinned wrapper (arena-06b99bf5, pin140d40ae...) hung every request from this channel (remote https import); diagnosed by control tests (supabase REST/auth/storage respond; function path did not)",
+    "v10": "self-contained probe body — responded instantly, proving diagnosis",
+    "v11": "transient placeholder (superseded immediately)",
+    "v12": "first full-body emission — probe revealed dropped line in ExtendedPoint.double() ('X1 is not defined'); audited against disk",
+    "v13": "corrected emission — probe signed_balance200, health ok, dry-run executed (SEAPHI first — sort bug)",
+    "v14": "bundle with NCAAF rows + occurrence sort fix (markets[0] fallback) — CONNFAU evaluated first",
+    "v15": "transient placeholder (superseded immediately)",
+    "v16": "union bundle:53 rows (arena-06b99bf5 dk_map_pair.py rows +35 NCAAF), cb cache-buster fix (query-less fallback URLs), sort fix — LIVE now; probe200; week_page_v1 parse achieved at18:10Z"
   },
-  "map_update_this_session": {
-    "files": ["relay/api/dk_event_map.json", "supabase/functions/zencoryx3-demo/map.ts", "supabase/functions/zencoryx3-demo/bundle.ts (regenerated)"],
-    "rows_before": 16,
-    "rows_after": 51,
-    "rows_added": 35,
-    "added_league": "NCAAF (bowl games Dec182026 - Jan22027, both sides observed)",
-    "gaps_kept_and_extended": true,
-    "tests": {"node --test relay/tests/engine.test.js": "11/11 pass", "pytest tests/": "422 passed", "pytest python/tests": "24 passed", "node scripts/check-site.mjs": "PASS"},
-    "status": "committed locally; push/PR pending GitHub connectivity"
+  "repo_changes_this_session": [
+    "relay/api/dk_event_map.json:16 ->53 rows (union with arena-06b99bf5 dk_map_pair.py output +35 NCAAF rows, both sides observed), gaps/sources extended",
+    "supabase/functions/zencoryx3-demo/map.ts regenerated; bundle.ts rebuilt (scripts/build_edge_function.mjs)",
+    "supabase/functions/zencoryx3-demo/index.ts + relay/execute.js: sort by event.occurrence_datetime || markets[0].occurrence_datetime (Kalshi events carry occurrence only on nested markets; old sort collapsed to epoch0 = map order)",
+    ".github/workflows/bd3765a1-relay.yml (new, credential-free dispatch; commits reports to data/demo_exec/bd3765a1_dispatch_*.json)",
+    "COORDINATION.md BD01-BD04 claim + extension + security note",
+    "PRs merged: #105 (main work), #107, #108 (workflow readback)"
+  ],
+  "order_state": {
+    "xv1_orders_placed": 0,
+    "reason": "fail-closed: no qualifying signal (net edge >= 0.05) observed on the soonest mapped event across all dry runs; CONNFAU net edge ≈ -0.0048 at 18:10Z",
+    "how_an_order_will_land": "any future execute cycle (page-fetch when the reader responds fast, or `gh workflow run bd3765a1-relay.yml -f mode=live`) places at most one order when a qualifying edge appears; idempotency via client_order_id xv1:<event>:<team>:<side>:<day>; caps enforced server-side",
+    "settlement_tracking_planned": "BD03: after an order lands, poll GET /events/<ticker> (public) or action=settlements (token) for resolution; record result + PnL in this file"
   },
-  "pending": [
-    "Push branch (claim commits6744aca,69d4047 + map commit) and open PR to main; rebase over concurrent COORDINATION.md edits (union-resolve).",
-    "After merge: re-verify140d40ae vs origin/main, redeploy edge function pinned to this branch's merge SHA (update_edge_function wrapper), health check, dry-run execute (expect NCAAF rows evaluated soonest-first).",
-    "If a qualifying signal exists, run live execute (at most one order; engine caps enforced server-side), then track to settlement via public market result (BD03).",
-    "Re-probe signed_balance to capture the truncated portfolio_value field verbatim."
+  "channel_findings": [
+    "DraftKings EVENT pages: NBA rendered moneylines2/2 (fixture), NFL/NCAAF render structure but empty value cells (fail-closed no_signal)",
+    "DraftKings LEAGUE/WEEK pages via r.jina.ai: carry moneylines (NFL week-15 capture by arena-06b99bf5; NCAAF league page observed this session) but render is probabilistic (values sometimes absent) and rate-limited (HTTP429 bursts)",
+    "Page-fetch (platform) channel times out on execute cycles when the reader hangs; GitHub-runner dispatch (240s curl) is the reliable channel",
+    "GitHub sandbox git/gh egress was down16:20-17:35Z (gnutls/EOF), recovered; artifact/log hosts (blob/results-receiver) remained flaky — committed-JSON readback works"
   ]
 }

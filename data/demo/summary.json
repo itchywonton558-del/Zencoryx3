@@ -1,10 +1,5 @@
 {
  "by_topic": {
-  "KXDEMOFUTHOURLY": {
-   "n": 1,
-   "pnl_usd": 0.04,
-   "won": 1
-  },
   "KXNBAPTS": {
    "n": 2,
    "pnl_usd": -0.44,
@@ -16,15 +11,15 @@
  "fees_usd": 0.06,
  "filled_or_open": 4,
  "gate_min_settled": 200,
- "gate_status": "insufficient sample (3/200)",
- "generated_at": "2026-12-17T18:04:54Z",
+ "gate_status": "insufficient sample (2/200)",
+ "generated_at": "2026-12-17T17:54:15Z",
  "ledger": {
-  "entries": 142,
-  "head": "2fe0ba428d38e1d5d4ed79c0a6df03b684fe1bb0a9995023f8aab2e695146e5c",
+  "entries": 141,
+  "head": "cd6651fdf40c4a05e15ce2c47c47f57226dc1c038d69f72afb33b3b448998949",
   "verifies": true
  },
- "net_pnl_usd_settled": -0.4,
- "open_total": 1,
+ "net_pnl_usd_settled": -0.44,
+ "open_total": 2,
  "portfolio": null,
  "probe": {
   "auth_ok": false,
@@ -33,7 +28,7 @@
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T18:04:52Z"
+  "ts": "2026-12-17T17:54:15Z"
  },
  "rejected": 10,
  "run": {
@@ -41,9 +36,9 @@
   "reconcile": {
    "skipped": "no signer"
   },
-  "settled_this_run": 1
+  "settled_this_run": 0
  },
- "settled_total": 3,
+ "settled_total": 2,
  "sources": {
   "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",
   "canvas": "https://pro.kalshi.com/canvas",
@@ -54,5 +49,5 @@
  },
  "strategy_id": "kalshi_jump_reversion_v2",
  "trades_total": 72,
- "won": 2
+ "won": 1
 }
