@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install pypdf (injury PDF text extraction)
-        run: python -m pip install --quiet "pypdf>=5.0"
+        run: python -m pip install --quiet "pypdf>=5.0" "pytest>=8.0"
       - name: Unit tests (offline, fail closed)
         run: python -m pytest tests/test_nba_web.py -q
       - name: Collect official NBA pages (results feed, player logs, injury PDFs)
