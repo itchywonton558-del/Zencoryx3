@@ -160,16 +160,16 @@ def build_index():
     passed = _passed(bt)
     total = len(_strategies(bt))
     body = f"""
-<h2>One screen: what to read, what was traded, what's flagged</h2>
+<h2>One screen: research status, simulated outputs, and review flags</h2>
 <div class="cards">
  <div class="card"><h3>Backtest</h3>
   <p><span class="ok">{len(passed)} of {total}</span>
-  strategies pass all robustness gates on SIMULATED data.
+  strategies pass the synthetic harness gates only; this is not empirical validation.
   <a href="strategies.html">Gate table →</a></p></div>
  <div class="card"><h3>Trading</h3>
-  <p>{fmt_money(perf.get("pnl_usd"))} realized over
-  {perf.get("n_settled", "?")} settled <span class="sim">SIMULATED</span> trades
-  (ROI {fmt_pct(perf.get("roi"))}).
+  <p>Fixture simulation summary: {fmt_money(perf.get("pnl_usd"))} simulated P&amp;L over
+  {perf.get("n_settled", "?")} simulator-resolved rows
+  (simulated stake ROI {fmt_pct(perf.get("roi"))}); not account activity or market evidence.
   <a href="performance.html">Report →</a></p></div>
  <div class="card"><h3>Flagged</h3>
   <p><span class="flag">{len(LIMS.get('incidents', []))}</span> incidents + unverified
@@ -180,8 +180,8 @@ def build_index():
 <ul class="clean">
  <li><a href="projection.html"><b>Projection surface</b></a> — model vs market numbers,
   public and safe to read; estimates with disagreement as confidence.</li>
- <li><a href="bets.html"><b>Bet surface</b></a> — gated: only strategies that cleared
-  every pre-registered check; staking rules and open positions.</li>
+ <li><a href="bets.html"><b>Bet surface</b></a> — intentionally empty unless verified
+  source data and every pre-registered publication gate pass.</li>
  <li><a href="strategies.html"><b>Strategies</b></a> — hypothesis, test, gates,
   and the honest refusals.</li>
  <li><a href="data.html"><b>Data &amp; Verification</b></a> — every dataset with its
@@ -191,7 +191,7 @@ def build_index():
 </ul>
 <div class="note"><b>Honesty rule:</b> every table row links to its official source;
 rows without one are left blank and flagged <span class="flag">UNVERIFIED</span>.
-All current trading numbers come from a clearly-labeled SIMULATED environment.</div>
+Current totals are generated from synthetic fixtures: no real sportsbook quotes, official outcomes, Kalshi demo-account orders, or fills are verified. These figures are not evidence of profitability.</div>
 """
     return page("index.html", "Home", body, "index.html")
 
@@ -283,18 +283,25 @@ def build_performance():
             f"<td>{fmt_money(s.get('max_drawdown_usd'))}</td>"
             f"<td><span class='sim'>SIMULATED</span></td></tr>")
     body = f"""
-<div class="note"><span class="sim">SIMULATED trading</span> —
-Kalshi demo API path, fixture prices. <a href="{REPO}/blob/main/reports/performance.json">raw report</a></div>
+<div class="note"><b class="sim">SIMULATED FIXTURE OUTPUT — NOT DEMO-ACCOUNT PERFORMANCE</b><br>
+The source rows are marked SIMULATED and use synthetic inputs. No Kalshi demo-account orders,
+exchange fills, official game results, or sportsbook quotes are verified by this report. The
+values below are simulator accounting diagnostics only; they are not evidence of a profitable
+strategy. <a href="{REPO}/blob/main/reports/performance.json">Raw report</a> ·
+<a href="{REPO}/blob/main/reports/trades.jsonl">Source rows</a></div>
 <div class="cards">
- <div class="card"><h3>Realized PnL</h3><p class="ok">{fmt_money(ov.get('pnl_usd'))}</p></div>
- <div class="card"><h3>ROI</h3><p class="ok">{fmt_pct(ov.get('roi'))}</p></div>
- <div class="card"><h3>Trades</h3><p>{ov.get('n_settled', '—')} settled · {perf.get('open', '—')} open</p></div>
- <div class="card"><h3>Max drawdown</h3><p class="bad">{fmt_money(ov.get('max_drawdown_usd'))}</p></div>
- <div class="card"><h3>Hit rate</h3><p>{fmt_pct(ov.get('hit_rate'))} ({ov.get('wins', '—')} wins)</p></div>
- <div class="card"><h3>Avg fill edge</h3><p>{fmt_pct(ov.get('avg_fill_edge'))}</p></div>
+ <div class="card"><h3>Simulated P&amp;L (fixture)</h3><p>{fmt_money(ov.get('pnl_usd'))}</p></div>
+ <div class="card"><h3>Simulated ROI on stake</h3><p>{fmt_pct(ov.get('roi'))}</p></div>
+ <div class="card"><h3>Simulator rows</h3><p>{ov.get('n_settled', '—')} simulated resolutions · {perf.get('open', '—')} unresolved rows</p></div>
+ <div class="card"><h3>Simulated drawdown</h3><p>{fmt_money(ov.get('max_drawdown_usd'))}</p></div>
+ <div class="card"><h3>Simulated hit rate</h3><p>{fmt_pct(ov.get('hit_rate'))} ({ov.get('wins', '—')} simulator wins)</p></div>
+ <div class="card"><h3>Modelled edge (synthetic)</h3><p>{fmt_pct(ov.get('avg_fill_edge'))}</p></div>
 </div>
-<h2>By strategy</h2>
-<table><tr><th>Strategy</th><th>Settled</th><th>PnL</th><th>ROI</th><th>Hit</th><th>Max DD</th><th>Data mode</th></tr>
+<p>Nothing on this page is a live or demo-account portfolio record. Do not use these generated
+fixture outcomes to estimate future returns, select stakes, or infer an edge against DraftKings
+or Kalshi prices. Real-world performance remains unmeasured.</p>
+<h2>By strategy · synthetic fixture diagnostics</h2>
+<table><tr><th>Strategy</th><th>Simulator resolutions</th><th>Simulated P&amp;L</th><th>Simulated ROI</th><th>Simulated hit rate</th><th>Simulated DD</th><th>Data mode</th></tr>
 {''.join(rows)}</table>
 """
     return page("performance.html", "Performance", body, "performance.html")
