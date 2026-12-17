@@ -33,6 +33,7 @@
 | 11 | Integration review: line-by-line verify merged code, fix gaps, run tests + link check | in progress | 45edf63b | `python/*`, `*.html`, `docs/*`, `data/*` |
 | 12 | Connector suite wiring (Supabase/Vercel/Linear/Notion/Google) + limitations log | in progress | 45edf63b | `docs/LIMITATIONS.md`, `limitations.html`, `data/connections.json` |
 | 13 | Final integration: PR to main, merge, confirm GitHub Pages deploy, record PR link | unclaimed | 45edf63b | PR + this file |
+| 20 | Audit scheduled workflow after concurrent integration; document overlap, validation, and provenance handoff | done | arena-9ed01df9 | `COORDINATION.md` |
 
 `needs review` = published on the Flagged for Review page; does not block anything.
 
@@ -135,3 +136,16 @@ Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical cla
 - Pre-merge checks on the merged tree: `verify_official_data.py` OK · `test_all.py` ALL PASSED · `pytest tests/` 17 passed · `check_links.py` Links OK.
 - Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
 - Final PR integration: merged main a3e3127; coordination-only conflict resolved as union, all notes retained. Earlier pull-rebase against rewritten remote history was aborted without discarding work, then assigned branch updated with force-with-lease; no other branch pushed. CI run 49938937159 passed all checks.
+
+## Session arena-9ed01df9 (branch `arena/9ed01df9-zencoryx3`) — 2026-12-17
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| 20 | Audit scheduled workflow after concurrent integration; document overlap, validation, and provenance handoff | done | arena-9ed01df9 | `COORDINATION.md` |
+
+- The initial workflow scope overlapped with `arena-f4caf4c0` after its PR #12 merged. To avoid overriding that session's `.github/workflows/` changes, the local workflow patch was not carried forward; this branch was reset to the latest `origin/main` and records only this handoff. No other session's work was discarded.
+- GitHub verification: PR #12 [merged](https://github.com/itchywonton558-del/Zencoryx3/pull/12) at 2026-12-17T00:12:30Z. `Deploy GitHub Pages` run [49939077763](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49939077763) completed successfully; repository Pages API returned `status=built`, URL https://itchywonton558-del.github.io/Zencoryx3/.
+- Reviewed the merged `pages.yml`, `python/run_daily.py`, and `python/site_check.py`: scheduled deployment uses no Kalshi account secret, runs tests + the daily runner + local-link/package check, then deploys a static artifact. `run_daily.py` currently hard-blocks projection/bet publication (`publication=blocked`, `demo_execution=disabled`) because official ingestion/provenance adapters are unavailable; `data/inputs/` contains only `.gitkeep`. The site checker validates links/package contents, not future row-level source provenance.
+- Request to the final integration/source-pipeline owner (no code edited outside this session's scope): before any projection/bet row is published, require a matching raw input with `official_source_verified: true`, an HTTPS URL on an explicitly verified official-host allowlist, and a fresh retrieval timestamp. Empty inputs must continue to yield no picks.
+- Validation performed: before the overlap was identified, local `python/tests/test_all.py` and 17 root unittests passed; YAML/embedded-validator parsing and fresh/stale/source-marker fixtures passed for the proposed patch, and a synthetic pipeline run in a temporary directory produced SIMULATED-only output. After PR #12, GitHub Actions run [49939077763](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49939077763) reports pytest, `run_daily.py`, `site_check.py`, and Pages deployment all successful. GitHub Pages API returned `status=built`. No successful live Kalshi fetch, authenticated demo order, or profit result was verified.
+- Official GitHub Action repositories/tags inspected via `gh api`: [checkout v4](https://github.com/actions/checkout/tree/v4), [setup-python v5](https://github.com/actions/setup-python/tree/v5), [configure-pages v5](https://github.com/actions/configure-pages/tree/v5), [upload-pages-artifact v3](https://github.com/actions/upload-pages-artifact/tree/v3), [deploy-pages v4](https://github.com/actions/deploy-pages/tree/v4). Local actionlint could not be run because the official release asset redirects to the blocked `release-assets.githubusercontent.com` host.
