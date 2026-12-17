@@ -806,6 +806,19 @@ not claimed by any currently active session; this session only edits the files l
 | Tests on the merged tree | `386 passed` (`tests/ python/tests`) |
 | Open blockers (non-blocking) | `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` repo secrets absent (confirmed by `demo-paper.yml` run 49970475715); Kalshi order acceptance still unproven from the sandbox; all trading numbers remain SIMULATED |
 
+### Integration record — PR #84 (real-market intent gate)
+
+| Item | Record |
+|---|---|
+| Pull request | **#84** — https://github.com/itchywonton558-del/Zencoryx3/pull/84 (`arena/5275780a-zencoryx3` → `main`) |
+| CI | `tests + site checks` **SUCCESS** (both check entries, run 50092080341) |
+| Merge | `gh pr merge 84 --merge` at **2026-12-17T15:46:36Z**, merge commit **`312f29749f2cfc4441069d68650812109fdc4055`** |
+| Pages deploy | run **50092664872** → **success** (2m9s) |
+| Tests on the merged tree | `451 passed` (`tests/ python/tests`) after merging `origin/main` (168 files) |
+| External check | **Vercel** status context **FAILURE** — `build-rate-limit` (`vercel.com/vercx?upgradeToPro=build-rate-limit`), a Vercel account free-plan limit, not a code defect. No Vercel deployment is claimed by this session. |
+| Handoff note | `docs/limitations.html` (static, last changed by `65ba944`) still says Vercel/Supabase are "not used". The repo now contains `relay/` (Vercel Functions) and `supabase/functions/zencoryx3-demo/`. That page is outside this session's claimed scope (`docs/`); recorded here for the owner. `LIMITATIONS.md` §1 is updated. |
+| Milestone observed on `main` | commit `39fda29` — another session's `demo_trades.yml` placed **real demo orders** on the Kalshi demo exchange: 9 trades, 2 settled (1 won), net **−$0.44**, fees $0.03, ledger 20 entries head `d617bcd4…` recomputed **VERIFIED**, gate `insufficient sample (2/200)`. First real demo orders in the project. |
+
 ## Session `arena/643c3124` (branch `arena/643c3124-zencoryx3`, base `94c7ab3` → merged `main` `f78ab0c`) — 2026-12-17
 
 **Claim, pushed before the first file change.** Task IDs use the `K` prefix, which no earlier
