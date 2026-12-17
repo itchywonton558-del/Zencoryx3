@@ -1,0 +1,46 @@
+{
+  "frozen": [
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S0_null_control.json",
+      "sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21",
+      "strategy_id": "S0_null_control"
+    },
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S1_nine_of_ten.json",
+      "sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f",
+      "strategy_id": "S1_nine_of_ten"
+    },
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S2_minutes_redistribution.json",
+      "sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c",
+      "strategy_id": "S2_minutes_redistribution"
+    },
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S3_b2b_road_fade.json",
+      "sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3",
+      "strategy_id": "S3_b2b_road_fade"
+    },
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S4_rho_parlay_2leg.json",
+      "sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d",
+      "strategy_id": "S4_rho_parlay_2leg"
+    },
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S5_disagreement_veto.json",
+      "sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef",
+      "strategy_id": "S5_disagreement_veto"
+    },
+    {
+      "frozen_at": "2026-12-17T00:20:00Z",
+      "path": "/home/user/Zencoryx3/prereg/S6_market_anchor_prior.json",
+      "sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31",
+      "strategy_id": "S6_market_anchor_prior"
+    }
+  ]
+}

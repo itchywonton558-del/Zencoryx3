@@ -1,0 +1,141 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "surface": "BET",
+ "data_class": "GATED",
+ "publishable": false,
+ "picks": [],
+ "columns": [
+  "league",
+  "event_start",
+  "player",
+  "market",
+  "line",
+  "side",
+  "dk_price_or_quote",
+  "model_prob",
+  "breakeven_prob",
+  "edge",
+  "disagreement_z",
+  "rotation_availability",
+  "rho_source",
+  "seal_hash",
+  "source"
+ ],
+ "rotation_availability_column": "required on every row; see rotations.json",
+ "blockers": [
+  {
+   "strategy_id": "S1_nine_of_ten",
+   "gates_passed": "8/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ]
+   ]
+  },
+  {
+   "strategy_id": "S2_minutes_redistribution",
+   "gates_passed": "8/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ]
+   ]
+  },
+  {
+   "strategy_id": "S4_rho_parlay_2leg",
+   "gates_passed": "8/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ]
+   ]
+  },
+  {
+   "strategy_id": "S3_b2b_road_fade",
+   "gates_passed": "8/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ]
+   ]
+  },
+  {
+   "strategy_id": "S5_disagreement_veto",
+   "gates_passed": "7/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data",
+    "G2_wilson_edge"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ],
+    [
+     "Wilson lower bound 0.4835 vs break-even 0.5000; raw edge +0.0325 vs required +0.0300"
+    ]
+   ]
+  },
+  {
+   "strategy_id": "S0_null_control",
+   "gates_passed": "7/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data",
+    "G2_wilson_edge"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ],
+    [
+     "Wilson lower bound 0.4686 vs break-even 0.5000; raw edge +0.0175 vs required +0.0300"
+    ]
+   ]
+  },
+  {
+   "strategy_id": "S6_market_anchor_prior",
+   "gates_passed": "5/9",
+   "publishable": false,
+   "blocking": [
+    "G0_observed_data",
+    "G2_wilson_edge",
+    "G3_out_of_sample",
+    "G4_luck_band"
+   ],
+   "reasons": [
+    [
+     "data_class is SIMULATED: simulated results are never publishable"
+    ],
+    [
+     "Wilson lower bound 0.4935 vs break-even 0.5400; raw edge +0.0025 vs required +0.0300"
+    ],
+    [
+     "oos share 0.35 (need 0.30), oos edge -0.0186"
+    ],
+    [
+     "max |luck z| 2.14 outside \u00b12.00: the result leans on noise"
+    ]
+   ]
+  }
+ ],
+ "refusal_reason": "No verified player, injury, schedule or market data was available, so no pick cleared the gates. The Bet surface stays empty rather than inventing edges.",
+ "publication_rule": "a pick is published only when: inputs VERIFIED, pre-registration hash verified, Wilson lower bound > fee-inclusive break-even, |luck z| <= 2, out-of-sample share >= 30%, and the parlay (if any) is priced with a measured rho",
+ "comparison_note": "the request compares model numbers against DraftKings prices. No DraftKings feed is connected, so that comparison cannot be made here; Kalshi demo prices are the executable reference."
+}

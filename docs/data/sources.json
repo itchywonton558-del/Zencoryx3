@@ -1,0 +1,596 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "count": 23,
+ "validated": 0,
+ "datasets": [
+  "game_results",
+  "injury_report",
+  "kalshi_canvas",
+  "kalshi_docs",
+  "kalshi_market",
+  "player_game_log",
+  "schedule",
+  "standings",
+  "team_stats_advanced",
+  "team_stats_opponent",
+  "team_stats_traditional"
+ ],
+ "leagues": [
+  "NBA",
+  "NCAAB-M",
+  "NCAAB-W",
+  "NCAAF",
+  "NFL"
+ ],
+ "note": "URLs are candidates supplied by the operator or taken from each publisher's public site. None were fetched in this environment, so none is validated.",
+ "sources": [
+  {
+   "id": "nba_schedule",
+   "name": "NBA official schedule",
+   "url": "https://www.nba.com/schedule",
+   "publisher": "NBA",
+   "dataset": "schedule",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "Game dates, opponents, home/away for the rolling slate",
+   "verification_note": "Fetch, hash, and confirm the page lists the current season's games before use.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Fetch, hash, and confirm the page lists the current season's games before use.",
+   "probe": {
+    "elapsed_ms": 33,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://www.nba.com/schedule"
+   }
+  },
+  {
+   "id": "nba_standings",
+   "name": "NBA official standings",
+   "url": "https://www.nba.com/standings",
+   "publisher": "NBA",
+   "dataset": "standings",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "W-L records incl. home/away splits used to pin HCA",
+   "verification_note": "Home/away splits drive the pinned home-court advantage; confirm the split table is present, not just the overall record.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Home/away splits drive the pinned home-court advantage; confirm the split table is present, not just the overall record.",
+   "probe": null
+  },
+  {
+   "id": "nba_stats_traditional",
+   "name": "NBA team stats \u2014 traditional",
+   "url": "https://www.nba.com/stats/teams/traditional",
+   "publisher": "NBA",
+   "dataset": "team_stats_traditional",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "Team scoring, pace-adjacent volume stats",
+   "verification_note": "Dynamic page: the collector must call the underlying JSON endpoint and hash it.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Dynamic page: the collector must call the underlying JSON endpoint and hash it.",
+   "probe": null
+  },
+  {
+   "id": "nba_stats_opponent",
+   "name": "NBA team stats \u2014 opponent",
+   "url": "https://www.nba.com/stats/teams/opponent",
+   "publisher": "NBA",
+   "dataset": "team_stats_opponent",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "Opponent scoring allowed (defensive context)",
+   "verification_note": "Required for estimator B's defensive feature.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Required for estimator B's defensive feature.",
+   "probe": null
+  },
+  {
+   "id": "nba_stats_advanced",
+   "name": "NBA team stats \u2014 advanced",
+   "url": "https://www.nba.com/stats/teams/advanced",
+   "publisher": "NBA",
+   "dataset": "team_stats_advanced",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "Off/Def rating, pace",
+   "verification_note": "Pace multiplies the per-minute rate in estimator A.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Pace multiplies the per-minute rate in estimator A.",
+   "probe": null
+  },
+  {
+   "id": "nba_injury_report",
+   "name": "NBA official injury report (PDFs)",
+   "url": "https://official.nba.com/",
+   "publisher": "NBA",
+   "dataset": "injury_report",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "Timestamped injury/availability PDFs per game day",
+   "verification_note": "Season slug must be discovered from the hub each season; store the PDF and its retrieval time, then diff consecutive reports to detect status changes.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Season slug must be discovered from the hub each season; store the PDF and its retrieval time, then diff consecutive reports to detect status changes.",
+   "probe": null
+  },
+  {
+   "id": "nba_player_gamelogs",
+   "name": "NBA player game logs (box scores)",
+   "url": "https://www.nba.com/stats/players/boxscores",
+   "publisher": "NBA",
+   "dataset": "player_game_log",
+   "leagues": [
+    "NBA"
+   ],
+   "what_it_provides": "Per-player minutes/points/rebounds/assists with opponent",
+   "verification_note": "Needed for at least every player who appears on an injury report.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Needed for at least every player who appears on an injury report.",
+   "probe": null
+  },
+  {
+   "id": "nfl_schedule",
+   "name": "NFL official schedules",
+   "url": "https://www.nfl.com/schedules/",
+   "publisher": "NFL",
+   "dataset": "schedule",
+   "leagues": [
+    "NFL"
+   ],
+   "what_it_provides": "Weekly slate, dates, venues",
+   "verification_note": "Confirm the week/slate that is actually upcoming before use.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Confirm the week/slate that is actually upcoming before use.",
+   "probe": {
+    "elapsed_ms": 20,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://www.nfl.com/schedules/"
+   }
+  },
+  {
+   "id": "nfl_standings",
+   "name": "NFL official standings",
+   "url": "https://www.nfl.com/standings/",
+   "publisher": "NFL",
+   "dataset": "standings",
+   "leagues": [
+    "NFL"
+   ],
+   "what_it_provides": "Records incl. home/away splits",
+   "verification_note": "Home/away splits feed the pinned HCA.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Home/away splits feed the pinned HCA.",
+   "probe": null
+  },
+  {
+   "id": "nfl_injuries",
+   "name": "NFL official injury reports",
+   "url": "https://www.nfl.com/injuries/",
+   "publisher": "NFL",
+   "dataset": "injury_report",
+   "leagues": [
+    "NFL"
+   ],
+   "what_it_provides": "Practice/status designations by team",
+   "verification_note": "Designations change on Wed/Thu/Fri; capture timestamp + diff each revision.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Designations change on Wed/Thu/Fri; capture timestamp + diff each revision.",
+   "probe": null
+  },
+  {
+   "id": "nfl_player_stats",
+   "name": "NFL official player stats",
+   "url": "https://www.nfl.com/stats/player-stats/",
+   "publisher": "NFL",
+   "dataset": "player_game_log",
+   "leagues": [
+    "NFL"
+   ],
+   "what_it_provides": "Per-player game logs",
+   "verification_note": "Season scoping must be explicit; do not mix seasons.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Season scoping must be explicit; do not mix seasons.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_fbs_scores",
+   "name": "NCAA official FBS scoreboard",
+   "url": "https://www.ncaa.com/scoreboard/football/fbs",
+   "publisher": "NCAA",
+   "dataset": "game_results",
+   "leagues": [
+    "NCAAF"
+   ],
+   "what_it_provides": "Final scores by week",
+   "verification_note": "Final-score verification source for NCAAF settlement.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Final-score verification source for NCAAF settlement.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_fbs_stats",
+   "name": "NCAA official FBS team stats",
+   "url": "https://www.ncaa.com/stats/football/fbs/current/team/28",
+   "publisher": "NCAA",
+   "dataset": "team_stats_traditional",
+   "leagues": [
+    "NCAAF"
+   ],
+   "what_it_provides": "Team offensive/defensive stat categories",
+   "verification_note": "Stat-category id must be confirmed on the page; ids change between seasons.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Stat-category id must be confirmed on the page; ids change between seasons.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_mbb_scores",
+   "name": "NCAA official men's basketball scoreboard",
+   "url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+   "publisher": "NCAA",
+   "dataset": "game_results",
+   "leagues": [
+    "NCAAB-M"
+   ],
+   "what_it_provides": "Final scores with half/quarter lines",
+   "verification_note": "Settlement source for NCAAB men's markets.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Settlement source for NCAAB men's markets.",
+   "probe": {
+    "elapsed_ms": 27,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+   }
+  },
+  {
+   "id": "ncaa_mbb_standings",
+   "name": "NCAA official men's basketball standings",
+   "url": "https://www.ncaa.com/standings/basketball-men/d1",
+   "publisher": "NCAA",
+   "dataset": "standings",
+   "leagues": [
+    "NCAAB-M"
+   ],
+   "what_it_provides": "Records by conference",
+   "verification_note": "Home/away splits if published.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Home/away splits if published.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_mbb_stats",
+   "name": "NCAA official men's basketball team stats",
+   "url": "https://www.ncaa.com/stats/basketball-men/d1/current",
+   "publisher": "NCAA",
+   "dataset": "team_stats_traditional",
+   "leagues": [
+    "NCAAB-M"
+   ],
+   "what_it_provides": "Team stat categories",
+   "verification_note": "Category ids differ per stat; capture the id used in the run.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Category ids differ per stat; capture the id used in the run.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_wbb_scores",
+   "name": "NCAA official women's basketball scoreboard",
+   "url": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+   "publisher": "NCAA",
+   "dataset": "game_results",
+   "leagues": [
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Final scores",
+   "verification_note": "Settlement source for NCAAB women's markets.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Settlement source for NCAAB women's markets.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_wbb_standings",
+   "name": "NCAA official women's basketball standings",
+   "url": "https://www.ncaa.com/standings/basketball-women/d1",
+   "publisher": "NCAA",
+   "dataset": "standings",
+   "leagues": [
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Records",
+   "verification_note": "Home/away splits if published.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Home/away splits if published.",
+   "probe": null
+  },
+  {
+   "id": "ncaa_wbb_stats",
+   "name": "NCAA official women's basketball team stats",
+   "url": "https://www.ncaa.com/stats/basketball-women/d1/current",
+   "publisher": "NCAA",
+   "dataset": "team_stats_traditional",
+   "leagues": [
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Team stat categories",
+   "verification_note": "Men's and women's pages are separate; never substitute one for the other.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Men's and women's pages are separate; never substitute one for the other.",
+   "probe": null
+  },
+  {
+   "id": "kalshi_demo_status",
+   "name": "Kalshi demo API \u2014 exchange status",
+   "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status",
+   "publisher": "Kalshi",
+   "dataset": "kalshi_market",
+   "leagues": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Liveness check for the demo trade API",
+   "verification_note": "Operator-supplied host. Unreachable from this sandbox (curl 000).",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Operator-supplied host. Unreachable from this sandbox (curl 000).",
+   "probe": {
+    "elapsed_ms": 50,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
+   }
+  },
+  {
+   "id": "kalshi_demo_markets",
+   "name": "Kalshi demo API \u2014 markets",
+   "url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "publisher": "Kalshi",
+   "dataset": "kalshi_market",
+   "leagues": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Market list, prices, liquidity",
+   "verification_note": "Prices expire in minutes; freshness window is 3 minutes by design.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Prices expire in minutes; freshness window is 3 minutes by design.",
+   "probe": null
+  },
+  {
+   "id": "kalshi_docs",
+   "name": "Kalshi API documentation",
+   "url": "https://docs.kalshi.com/",
+   "publisher": "Kalshi",
+   "dataset": "kalshi_docs",
+   "leagues": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Authoritative signing + endpoint schema",
+   "verification_note": "Signing convention implemented but never accepted/rejected by the API here.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Signing convention implemented but never accepted/rejected by the API here.",
+   "probe": {
+    "elapsed_ms": 43,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://docs.kalshi.com/"
+   }
+  },
+  {
+   "id": "kalshi_canvas",
+   "name": "Kalshi Pro Canvas (trending events)",
+   "url": "https://pro.kalshi.com/canvas",
+   "publisher": "Kalshi",
+   "dataset": "kalshi_canvas",
+   "leagues": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "what_it_provides": "Trending-event discovery surface",
+   "verification_note": "Operator-supplied link; scraping it is not attempted \u2014 it is a manual review aid.",
+   "retrieved_at": null,
+   "http_status": null,
+   "sha256": null,
+   "content_length": null,
+   "url_validated": false,
+   "note": "Operator-supplied link; scraping it is not attempted \u2014 it is a manual review aid.",
+   "probe": null
+  }
+ ],
+ "probe": {
+  "checked_at": "2026-12-17T00:15:02Z",
+  "env": {
+   "note": "sandbox egress allowlist: github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org",
+   "python": "3.11.2"
+  },
+  "note": "A 'reachable: false' row with error_kind 'network' means the sandbox could not open a connection. That is a limitation of the environment, not proof the publisher is down.",
+  "probed": 7,
+  "reachable": 1,
+  "results": [
+   {
+    "elapsed_ms": 50,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
+   },
+   {
+    "elapsed_ms": 30,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
+   },
+   {
+    "elapsed_ms": 43,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://docs.kalshi.com/"
+   },
+   {
+    "elapsed_ms": 33,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://www.nba.com/schedule"
+   },
+   {
+    "elapsed_ms": 20,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://www.nfl.com/schedules/"
+   },
+   {
+    "elapsed_ms": 27,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "error_kind": "network",
+    "http_status": null,
+    "reachable": false,
+    "sha256": null,
+    "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+   },
+   {
+    "elapsed_ms": 633,
+    "error": "",
+    "error_kind": "",
+    "http_status": 200,
+    "reachable": true,
+    "sha256": "554f121d725a3400d4b038b816533911e5ee97399e50159a3d39cffcdb183d46",
+    "url": "https://github.com/itchywonton558-del/Zencoryx3"
+   }
+  ]
+ }
+}

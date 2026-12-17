@@ -1,23 +1,139 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ledger — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Zencoryx3</h1><nav>
-<a href="index.html">Home</a><a href="picks.html">Picks (Bet)</a><a href="projection.html">Projection</a>
-<a href="bet.html">Bet (Gated)</a><a href="kalshi.html">Kalshi Live</a><a href="injuries.html">Injuries</a>
-<a href="results.html">Results</a><a href="leaderboard.html">Leaderboard</a><a href="ledger.html">Ledger</a>
-<a href="flagged.html">Flagged for Review</a><a href="suggestions.html">Suggestions</a>
-<a href="executive.html">Executive</a><a href="questions.html">Questions</a><a href="limitations.html">Limitations</a>
-</nav></header><main>
-<h2>Tamper-Evident Ledger</h2>
-<p class="muted">SHA-256 hash chain. Hash published before tip, verified after settlement from official finals. Settlement stamp visible.</p>
-<div class="card"><table><thead><tr><th>Hash</th><th>Prev hash</th><th>Sealed at</th><th>Settled</th><th>Settlement stamp</th></tr></thead>
-<tbody id="ledgerBody"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
-<script>
-fetch('/api/ledger').then(r=>r.json()).then(d=>{
-  const tb=document.getElementById('ledgerBody');
-  if(Array.isArray(d)&&d.length){tb.innerHTML=d.map(e=>`<tr><td>${e.hash.slice(0,12)}…</td><td>${String(e.prev_hash).slice(0,12)}…</td><td>${e.sealed_at}</td><td>${e.settled?'Yes':'No'}</td><td>${e.settlement_stamp||'—'}</td></tr>`).join('');}
-}).catch(()=>{});
-</script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · Zencoryx3</title>
+<meta name="description" content="Tamper-evident hash-chained ledger: every pick sealed before tip, every settlement referencing its seal, verifiable in your browser.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Integrity</p>
+    <h1>Tamper-evident ledger</h1>
+    <p class="lede">
+      Each entry commits to the hash of the entry before it. Change a published pick and every later
+      entry breaks. The head hash is published before tip-off; settlement references the seal's entry
+      hash, so a pick cannot be "improved" after the fact.
+    </p>
+  </section>
+
+  <div id="ledger-banner"></div>
+  <div class="grid cols-4" id="ledger-stats" style="margin-bottom:16px"></div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3>Verify in this browser</h3>
+    <p class="card-sub">
+      Recomputes SHA-256 over every entry exactly as the Python builder does
+      (canonical JSON, sorted keys, no whitespace) and compares the chain and payload hashes.
+      Uses <code>crypto.subtle</code>, so it needs https — GitHub Pages is https.
+    </p>
+    <p><button id="verify-btn" type="button" class="badge neutral" style="cursor:pointer">Recompute the chain</button></p>
+    <div id="verify-result"></div>
+  </div>
+
+  <h2>Entries</h2>
+  <div id="entries-table"></div>
+
+  <h2>What "sealed before tip" means here</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>Seal.</strong> Before an event starts, the pick payload (market, side, price, size,
+        model probability, strategy id) is hashed into the chain and the resulting head hash is
+        published.</li>
+      <li><strong>Settle.</strong> After the official final, a <code>settlement</code> entry records
+        YES/NO and points back at the seal's entry hash. The pair is then independently checkable.</li>
+      <li><strong>Refuse.</strong> If the final score is not VERIFIED, settlement is refused and the
+        event stays resolved-but-unsettled. That refusal is itself recorded — see
+        <a href="events.html">Events</a>.</li>
+      <li><strong>Batch.</strong> A Merkle root over a batch of picks commits to many rows with one
+        hash, so a whole slate can be sealed in a single commit.</li>
+    </ul>
+    <p class="small muted">
+      In this build the entries come from the simulated paper run. The mechanism is real; the picks
+      are not.
+    </p>
+  </div>
 </main>
-<footer>Zencoryx3 · Simulated data labeled · Unverified values blank · Sources linked per row · <a href="https://github.com/itchywonton558-del/Zencoryx3">GitHub</a></footer>
-<script src="assets/app.js"></script></body></html>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/canonical.js"></script>
+<script>
+(async function () {
+  try {
+    const led = await Z.data("ledger.json");
+    const v = led.verification;
+
+    Z.banner(Z.q("ledger-banner"), {
+      tone: v.ok ? "sim" : "blocked",
+      title: v.ok ? "Chain verifies: " + v.entries + " entries, no breaks" : "Chain verification FAILED",
+      text: v.ok
+        ? "Python verification passed at build time. Use the button below to re-verify independently in your browser."
+        : (v.problems || []).join(" · "),
+      items: ["head " + v.head, "merkle root " + (v.merkle_root || "—")],
+    });
+
+    Z.stats(Z.q("ledger-stats"), [
+      { label: "Entries", value: v.entries, sub: "append-only", tone: "sim" },
+      { label: "Sealed picks", value: v.sealed_picks },
+      { label: "Settled picks", value: v.settled_picks, sub: v.unsettled.length + " awaiting official finals" },
+      { label: "Chain", value: v.ok ? "intact" : "broken", tone: v.ok ? "ok" : "bad" },
+    ]);
+
+    Z.table(Z.q("entries-table"), {
+      rows: led.entries.slice().reverse(),
+      empty: "No entries.",
+      columns: [
+        { key: "seq", label: "#", num: true },
+        { key: "ts", label: "Timestamp", mono: true },
+        { key: "kind", label: "Kind", render: (r) => Z.badge(r.kind === "settlement" ? "VERIFIED" : "SIMULATED", r.kind) },
+        { key: "subject", label: "Subject", mono: true },
+        { key: "payload_hash", label: "Payload hash", mono: true, render: (r) => Z.fmt.short(r.payload_hash, 16) },
+        { key: "prev_hash", label: "Prev hash", mono: true, render: (r) => Z.fmt.short(r.prev_hash, 16) },
+        { key: "hash", label: "Entry hash", mono: true, render: (r) => Z.fmt.short(r.hash, 16) },
+      ],
+    });
+
+    const btn = Z.q("verify-btn");
+    btn.addEventListener("click", async () => {
+      const out = Z.q("verify-result");
+      out.textContent = "";
+      if (!window.crypto || !crypto.subtle) {
+        out.appendChild(Z.el("p", { class: "small muted", text: "crypto.subtle unavailable: this page must be served over https." }));
+        return;
+      }
+      let prev = "0".repeat(64);
+      const problems = [];
+      for (const e of led.entries) {
+        const payloadHash = await ZCanonical.sha256Hex(ZCanonical.canonical(e.payload));
+        if (payloadHash !== e.payload_hash) problems.push("entry " + e.seq + ": payload hash mismatch");
+        if (e.prev_hash !== prev) problems.push("entry " + e.seq + ": prev_hash mismatch");
+        const bodyHash = await ZCanonical.sha256Hex(ZCanonical.canonical({
+          seq: e.seq, ts: e.ts, kind: e.kind, subject: e.subject,
+          payload_hash: e.payload_hash, prev_hash: e.prev_hash,
+        }));
+        if (bodyHash !== e.hash) problems.push("entry " + e.seq + ": entry hash mismatch");
+        prev = e.hash;
+      }
+      Z.banner(out, {
+        tone: problems.length ? "blocked" : "ok",
+        title: problems.length
+          ? problems.length + " problem(s) found in " + led.entries.length + " entries"
+          : "All " + led.entries.length + " entries recomputed in your browser and matched",
+        text: problems.length ? "The chain has been altered since it was published. Treat every row as suspect." :
+          "Independent SHA-256 recomputation agrees with the published hashes, including the chain links.",
+        items: problems.slice(0, 8),
+      });
+    });
+  } catch (e) {
+    Z.fail(Z.q("ledger-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

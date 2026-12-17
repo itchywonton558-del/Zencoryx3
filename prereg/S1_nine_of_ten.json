@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "pricing": {
+      "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED)",
+      "market_prior": "blend weight from measured out-of-sample log-loss",
+      "parlay": "gaussian copula with a measured rho, shown next to the naive product",
+      "rho_source": "phi coefficient on co-outcomes, shrunken n/(n+30) toward 0"
+    },
+    "settlement": {
+      "final_marker": "the word FINAL on the official scoreboard plus a box score with all periods present",
+      "rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the event is postponed past the market's close or the player does not appear",
+      "source": "official league box score / scoreboard (see data/sources.json)",
+      "tie_handling": "push/no-action returns the stake where the market rules allow it"
+    },
+    "signal": {
+      "computation": "see pipeline/sim/strategy_lab.py::STRATEGIES and the module each feature is computed in; the frozen hash covers this text",
+      "features": [
+        "last10_clear_rate",
+        "projected_minutes",
+        "per_minute_rate"
+      ],
+      "model": "MinutesRate with empirical-Bayes shrinkage",
+      "summary": "Over on a player prop when 9/10 cleared and model edge >= threshold."
+    },
+    "thresholds": {
+      "breakeven_includes_fees": true,
+      "luck_band_z": 2.0,
+      "min_bets": 150,
+      "min_edge": 0.03,
+      "min_oos_share": 0.3,
+      "wilson_confidence": 0.95
+    },
+    "universe": {
+      "leagues": [
+        "NBA",
+        "NFL",
+        "NCAAF",
+        "NCAAB-M",
+        "NCAAB-W"
+      ],
+      "market_types": [
+        "moneyline",
+        "spread",
+        "total",
+        "player_prop",
+        "parlay"
+      ],
+      "player_filter": "must have a verified game log and appear on the official injury report feed if listed as questionable or worse",
+      "start_date": "first verified slate after 2026-12-17",
+      "venues": [
+        "Kalshi demo (paper), then live if the demo ledger is positive and gated"
+      ]
+    }
+  },
+  "frozen_at": "2026-12-17T00:20:00Z",
+  "sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f",
+  "strategy_id": "S1_nine_of_ten"
+}

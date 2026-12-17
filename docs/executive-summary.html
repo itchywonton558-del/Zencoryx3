@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive summary · Zencoryx3</title>
+<meta name="description" content="One page on what was built, what was verified, what is blocked, and what decision is supported today.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Executive summary · 2026-12-17</p>
+    <h1>Built, tested, and deliberately not publishing</h1>
+    <p class="lede">
+      A working research system with a published dashboard, a validated statistics core and a
+      tamper-evident audit trail. Zero picks are published, because the official data and the demo
+      exchange were unreachable from the build environment, and inventing a number was not an option.
+    </p>
+  </section>
+
+  <div class="grid cols-4" id="es-stats" style="margin-bottom:20px"></div>
+
+  <h2>What exists now</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>State</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td>Statistics core (Wilson, exact binomial, luck z, empirical Bayes, Φ₂, copula, log-loss blend)</td>
+          <td><span class="badge verified">tested</span></td><td>132 unit tests, incl. closed-form checks (Φ₂ = ¼ + arcsin ρ/2π)</td></tr>
+        <tr class="row-ok"><td>Provenance / freshness gates</td><td><span class="badge verified">tested</span></td>
+          <td>freshness windows per dataset; refusal tested for missing, stale, non-200 and unvalidated sources</td></tr>
+        <tr class="row-ok"><td>Two estimators + disagreement headline</td><td><span class="badge verified">implemented</span></td>
+          <td>worked on a synthetic log; z_gap drives publishability</td></tr>
+        <tr class="row-ok"><td>Minutes redistribution, rest/B2B/3-in-4, travel</td><td><span class="badge verified">implemented</span></td>
+          <td>conservation invariant tested to ±0.01 minutes</td></tr>
+        <tr class="row-ok"><td>ρ-priced parlays vs naive product</td><td><span class="badge verified">tested</span></td>
+          <td>copula matches exact 2-leg Φ₂ within Monte-Carlo error</td></tr>
+        <tr class="row-ok"><td>Tamper-evident ledger</td><td><span class="badge verified">verified</span></td>
+          <td>payload/hash/chain tampering all detected; browser re-verification</td></tr>
+        <tr class="row-ok"><td>Pre-registration + 9 gates</td><td><span class="badge verified">frozen</span></td>
+          <td>7 strategies frozen with hashes; null control correctly rejected</td></tr>
+        <tr class="row-ok"><td>Kalshi client (Ed25519)</td><td><span class="badge unverified">untested live</span></td>
+          <td>signature verifies locally; API acceptance never exercised</td></tr>
+        <tr class="row-ok"><td>Paper account</td><td><span class="badge simulated">simulated</span></td>
+          <td>size-capped fills, fee sensitivity, luck z, cuts by strategy/category/type</td></tr>
+        <tr class="row-ok"><td>Dashboard (19 pages)</td><td><span class="badge verified">published</span></td>
+          <td>GitHub Pages; links, JSON and hash chain checked by <code>check-site</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What is blocked, and why it matters</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>1 · Official data</h3>
+      <p class="card-sub">Every sports host returned curl <code>000</code>. No schedule, standings, team
+        stats, injury PDF or game log was verified.</p>
+      <p class="small">Consequence: the projection and bet surfaces are empty, with a per-dataset reason
+        shown on <a href="slate.html">Slate</a>. This is the gate working, not a bug.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Kalshi demo</h3>
+      <p class="card-sub">Both demo hosts unreachable; zero orders placed. Paper trades use simulated
+        fills against a synthetic book.</p>
+      <p class="small">Consequence: no performance claim is made. The portfolio page is watermarked
+        SIMULATED and shows fee sensitivity.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Price comparison</h3>
+      <p class="card-sub">The brief compares model numbers to DraftKings prices; no such feed exists
+        here, and one cannot be reached.</p>
+      <p class="small">Consequence: the Bet surface is defined Kalshi-relative, and the mismatch is
+        logged as F-06 / X24-40 rather than papered over.</p>
+    </div>
+  </div>
+
+  <h2>What the research already says</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>The 9-of-10 rule is not evidence.</strong> Wilson lower bound on 9/10 is 0.596, which
+        straddles a 0.60 break-even; at a true 60% rate ~18 of 400 players clear 9/10 by chance. It is
+        used as a candidate generator only.</li>
+      <li><strong>Parlay independence is expensive.</strong> Two 62% legs price at 38.4% naive and 43.5%
+        with a measured ρ = 0.5 — a 13% relative shift that decides whether the bet exists.</li>
+      <li><strong>Fees decide marginal strategies.</strong> The fee curve peaks at $0.02/contract near
+        $0.50, so a 2-point edge can vanish entirely.</li>
+      <li><strong>The gates have teeth.</strong> In the null control the edge gate rejects a
+        zero-edge strategy; two of six planted edges still failed on sampling noise at n = 1200, which is
+        reported rather than tuned away.</li>
+    </ul>
+  </div>
+
+  <h2>Decisions supported today</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Decision</th><th>Supported?</th><th>Because</th></tr></thead>
+      <tbody>
+        <tr class="row-bad"><td>Place a real bet on any pick on this site</td><td><span class="badge blocked">no</span></td><td>no pick exists; no verified inputs</td></tr>
+        <tr class="row-bad"><td>Call any strategy profitable</td><td><span class="badge blocked">no</span></td><td>every result is simulated; G0 blocks publication</td></tr>
+        <tr class="row-ok"><td>Trust the arithmetic and the audit trail</td><td><span class="badge verified">yes</span></td><td>132 tests, closed-form checks, chain verified in-browser</td></tr>
+        <tr class="row-ok"><td>Trust that blank means unverified, not zero</td><td><span class="badge verified">yes</span></td><td>blank cells are generated by the gate, and <code>check-site</code> fails if that ever changes</td></tr>
+        <tr class="row-warn"><td>Trust the Kalshi integration end to end</td><td><span class="badge unverified">not yet</span></td><td>signature untested against the API; key must be rotated</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The three things to do next</h2>
+  <ol class="prose">
+    <li><strong>Rotate the exposed Kalshi key</strong> and store the new one as a secret (X24-37).</li>
+    <li><strong>Run one refresh with internet egress</strong> (<code>pipeline.cli probe</code> then the
+      collectors) so the dataset gates can pass and real projections appear (X24-38).</li>
+    <li><strong>Decide the DraftKings question</strong> — supply a feed or declare the product
+      Kalshi-relative (X24-40).</li>
+  </ol>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const s = await Z.data("status.json");
+    const p = await Z.data("paper.json");
+    const f = await Z.data("flagged.json");
+    Z.stats(Z.q("es-stats"), [
+      { label: "Picks published", value: s.counts.picks_published, sub: "gated surface", tone: "warn" },
+      { label: "Sources verified", value: s.counts.sources_validated + "/" + s.counts.sources_registered, sub: "official", tone: "bad" },
+      { label: "Paper equity", value: Z.fmt.usd(p.report.equity), sub: p.report.trades + " simulated trades", tone: "sim" },
+      { label: "Flagged items", value: f.count, sub: f.by_severity.high + " high severity", tone: "bad" },
+    ]);
+  } catch (e) {
+    Z.fail(Z.q("es-stats"), e);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+{
+ "generated_at": "2026-12-17T00:18:13Z",
+ "data_class": "FLAGGED",
+ "items": [
+  {
+   "id": "F-01",
+   "severity": "high",
+   "area": "data",
+   "item": "Zero official sports values verified",
+   "detail": "Every table cell that needs an official source is blank. No number was inferred to fill a gap.",
+   "next_step": "Run `python -m pipeline.cli probe` then the collectors on a host with internet egress; validate one URL per dataset before trusting any cell.",
+   "link": "docs/limitations.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-02",
+   "severity": "high",
+   "area": "kalshi",
+   "item": "Kalshi demo API unreachable from the build environment",
+   "detail": "curl to demo-api.kalshi.co returns 000; no order was placed and no portfolio was fetched. Paper trades use simulated fills.",
+   "next_step": "Run with egress and KALSHI_KEY_ID/KALSHI_PRIVATE_KEY_PATH set; `python -m pipeline.cli probe` records the result.",
+   "link": "docs/limitations.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-03",
+   "severity": "high",
+   "area": "security",
+   "item": "Ed25519 private key was pasted in chat",
+   "detail": "The key is not in this repository, but it is exposed in the conversation log. Treat it as compromised.",
+   "next_step": "Rotate the key in the Kalshi demo account; store the new one only as a secret (GitHub Actions secret or env var).",
+   "link": "docs/limitations.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-04",
+   "severity": "medium",
+   "area": "kalshi",
+   "item": "Signing convention not accepted-or-rejected by the API",
+   "detail": "Signature is verified locally against the derived public key only.",
+   "next_step": "Confirm header names and message format against docs.kalshi.com, then call /exchange/status signed and unsigned.",
+   "link": "https://docs.kalshi.com/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-05",
+   "severity": "medium",
+   "area": "fees",
+   "item": "Fee schedule unverified",
+   "detail": "0.07 \u00d7 C \u00d7 p \u00d7 (1-p) implemented with a coefficient parameter; paper P&L shows 0, 0.035 and 0.07 sensitivity.",
+   "next_step": "Check Kalshi's published fee table; update the constant and mark fee_model_verified = true.",
+   "link": "docs/validation.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-06",
+   "severity": "medium",
+   "area": "spec",
+   "item": "Request compares model numbers to DraftKings prices; no DraftKings feed exists",
+   "detail": "The project compares against the price a book is offering. Only a Kalshi demo connection was supplied, and it is unreachable here.",
+   "next_step": "Either supply a licensed odds feed or restate the bet surface as Kalshi-relative.",
+   "link": "docs/questions.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-07",
+   "severity": "low",
+   "area": "data",
+   "item": "Season-specific slugs deliberately not guessed",
+   "detail": "Injury-report and NCAA stat-category URLs change per season; the registry stores hubs, not guessed slugs.",
+   "next_step": "Discover the slug from the hub page during the first live run and store it with the payload hash.",
+   "link": "docs/slate.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-08",
+   "severity": "low",
+   "area": "model",
+   "item": "Two model parameters are assumptions, not estimates",
+   "detail": "core_absorb = 0.75 and minutes_elasticity = 0.90 are pre-registered constants with no fitted value yet.",
+   "next_step": "Fit them on verified game logs once available; any change is a new pre-registration.",
+   "link": "docs/validation.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-09",
+   "severity": "low",
+   "area": "data",
+   "item": "Arena coordinates blank, so travel distance is withheld",
+   "detail": "Haversine is implemented and unit-tested, but no coordinate row is verified.",
+   "next_step": "Source arena coordinates per official team/venue pages and re-run.",
+   "link": "docs/validation.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_schedule",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA official schedule",
+   "detail": "https://www.nba.com/schedule",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/schedule",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_standings",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA official standings",
+   "detail": "https://www.nba.com/standings",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/standings",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_stats_traditional",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA team stats \u2014 traditional",
+   "detail": "https://www.nba.com/stats/teams/traditional",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/teams/traditional",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_stats_opponent",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA team stats \u2014 opponent",
+   "detail": "https://www.nba.com/stats/teams/opponent",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/teams/opponent",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_stats_advanced",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA team stats \u2014 advanced",
+   "detail": "https://www.nba.com/stats/teams/advanced",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/teams/advanced",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_injury_report",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA official injury report (PDFs)",
+   "detail": "https://official.nba.com/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://official.nba.com/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_player_gamelogs",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA player game logs (box scores)",
+   "detail": "https://www.nba.com/stats/players/boxscores",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/players/boxscores",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_schedule",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official schedules",
+   "detail": "https://www.nfl.com/schedules/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/schedules/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_standings",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official standings",
+   "detail": "https://www.nfl.com/standings/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/standings/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_injuries",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official injury reports",
+   "detail": "https://www.nfl.com/injuries/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/injuries/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_player_stats",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official player stats",
+   "detail": "https://www.nfl.com/stats/player-stats/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/stats/player-stats/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-ncaa_fbs_scores",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NCAA official FBS scoreboard",
+   "detail": "https://www.ncaa.com/scoreboard/football/fbs",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.ncaa.com/scoreboard/football/fbs",
+   "blocks_merge": false
+  }
+ ],
+ "count": 21,
+ "by_severity": {
+  "high": 3,
+  "medium": 15,
+  "low": 3
+ },
+ "policy": "nothing on this page blocks publication of the site. It blocks only the claim that a number is real."
+}

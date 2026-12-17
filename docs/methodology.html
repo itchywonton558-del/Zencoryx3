@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · Zencoryx3</title>
+<meta name="description" content="The hypothesis, the two estimators, the gates, the maths, the data classes, and how the whole thing is tested.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">How it works</p>
+    <h1>Methodology</h1>
+    <p class="lede">
+      One hypothesis, two estimators, nine gates, one hash chain. Everything below is implemented in
+      <code>pipeline/</code> and covered by tests; nothing is a plan pretending to be a feature.
+    </p>
+  </section>
+
+  <h2>1 · The hypothesis</h2>
+  <div class="prose">
+    <p>
+      <strong>H1.</strong> In thin player-prop markets, a projection built from a minutes-aware model
+      plus a pinned home-court advantage is systematically closer to the outcome than the price, in the
+      specific subset of cases where (a) the player's recent line-clearing rate is high, (b) the two
+      independent estimators agree, and (c) the fee-inclusive price still leaves an edge.
+    </p>
+    <p>
+      The failure mode this hypothesis must survive is that "9 of 10" is mostly noise. On a 400-player
+      slate at a true 60% rate, about <strong>18 players</strong> clear 9 of 10 with no skill involved
+      (see <a href="validation.html">Validation §1</a>). So the 9-of-10 filter is used only as a
+      <em>candidate generator</em>; publication requires the statistical gates.
+    </p>
+  </div>
+
+  <h2>2 · Data classes, and why they never mix</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>Meaning</th><th>Where it can appear</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td><span class="badge verified">VERIFIED</span></td>
+          <td>Fetched from an official source this run, HTTP 200, SHA-256 recorded, inside its freshness window, URL validated by a human.</td>
+          <td>Projection surface, and the inputs to any Bet-surface row.</td></tr>
+        <tr class="row-warn"><td><span class="badge unverified">UNVERIFIED</span> / <span class="badge stale">STALE</span></td>
+          <td>Could not be confirmed, or was confirmed but is too old for its window. The value is <code>null</code>.</td>
+          <td>Blank cell + reason; listed on Flagged for review.</td></tr>
+        <tr><td><span class="badge simulated">SIMULATED</span></td>
+          <td>Synthetic fixture used to prove the machinery. Never presented as market data.</td>
+          <td>Watermarked on Lab, tracker, paper and validation pages.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3 · Two estimators, one disagreement</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>A — MinutesRate (bottom-up).</strong>
+        <code>rate = (stat + α)/(minutes + α + β)</code> with α, β from method-of-moments empirical Bayes;
+        <code>projection = rate × baseline_minutes × (projected/baseline)^elasticity × pace × defence</code>,
+        elasticity 0.90.</li>
+      <li><strong>B — RidgeContext (top-down).</strong> ridge regression on standardised context
+        features (home, opponent strength, rest) with the intercept reconstructed in raw units. It never
+        sees the player's rate.</li>
+      <li><strong>Disagreement.</strong>
+        <code>z_gap = |μA − μB| / sqrt(sdA² + sdB²)</code>; interval overlap is also reported.
+        <code>z_gap &gt; 1</code> ⇒ not publishable; <code>&gt; 2</code> ⇒ severe.</li>
+      <li><strong>Blend.</strong> precision-weighted mean of A and B, printed underneath — never as the
+        headline.</li>
+      <li><strong>Market anchor.</strong> the blend is blended with the closing line at a weight chosen
+        by grid-searching out-of-sample log-loss. A model that cannot beat the line gets weight zero.</li>
+    </ul>
+  </div>
+
+  <h2>4 · Confidence and edge, stated exactly</h2>
+  <pre class="mono" style="overflow-x:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:12px">
+Wilson lower bound:  (p̂ + z²/2n − z·sqrt(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n)
+break-even prob:     p_be = price + fee_per_contract
+edge:                p̂ − p_be
+expected value:      identical to edge per contract at these prices (pays $1 or $0)
+luck z:              (W − Σp) / sqrt(Σ p(1−p))
+ρ (co-outcomes):     φ = (n11·n00 − n10·n01) / sqrt(n1·n0·n·1·n·0), shrunk n/(n+30) toward 0
+2-leg parlay:        P = Φ₂(Φ⁻¹(p₁), Φ⁻¹(p₂); ρ)   [Gaussian copula, marginals preserved]
+k-leg parlay:        Monte-Carlo copula, 40k draws, fixed seed (reproducible)
+fee (UNVERIFIED):    ceil(0.07 × C × p × (1−p)) , rounded up to the cent</pre>
+
+  <h2>5 · The nine gates</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Gate</th><th>Check</th><th>Why it exists</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">G0_observed_data</td><td>data_class is OBSERVED or LIVE</td><td>a simulated record can never be published as a record</td></tr>
+        <tr><td class="mono">G1_sample_size</td><td>bets ≥ 150 (frozen)</td><td>small samples cannot separate skill from noise</td></tr>
+        <tr><td class="mono">G2_wilson_edge</td><td>Wilson LB &gt; break-even <em>and</em> raw edge ≥ 3 pts</td><td>the point estimate alone is not evidence</td></tr>
+        <tr><td class="mono">G3_out_of_sample</td><td>holdout ≥ 30% and its edge &gt; 0</td><td>in-sample fit is the default failure</td></tr>
+        <tr><td class="mono">G4_luck_band</td><td>max |luck z| ≤ 2</td><td>a strategy riding a hot team is a coin flip with a story</td></tr>
+        <tr><td class="mono">G5_prereg</td><td>frozen file exists and its hash verifies</td><td>thresholds cannot be tuned after the fact</td></tr>
+        <tr><td class="mono">G6_rho_priced</td><td>no parlay quote lacks a measured ρ</td><td>independence is an assumption, and a costly one</td></tr>
+        <tr><td class="mono">G7_provenance</td><td>zero unverified input cells</td><td>a blank input cannot silently become a zero</td></tr>
+        <tr><td class="mono">G8_no_lookahead</td><td>every seal precedes its event start</td><td>the only reliable defence against time travel</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>6 · Tamper-evident publication</h2>
+  <div class="prose">
+    <p>
+      Each pick is hashed into an append-only chain before tip-off; the head hash is published. A
+      settlement entry records YES/NO and points at the seal's entry hash. Changing any published pick
+      breaks every later entry and the verifier names the sequence number. The site recomputes the
+      whole chain in your browser with <code>crypto.subtle</code> so you do not have to trust the build.
+    </p>
+  </div>
+
+  <h2>7 · How the machinery is tested</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>Statistics against closed forms:</strong> Φ₂(0,0;ρ) = ¼ + arcsin(ρ)/2π, exact binomial
+        tail (11/1024 for 9-of-10 at p=0.5), Wilson bounds on a 9/10 run.</li>
+      <li><strong>Ledger tamper tests:</strong> mutate a payload, a hash, delete an entry — each must be
+        detected at the right sequence number.</li>
+      <li><strong>Gate power:</strong> a null control must fail <code>G2</code>; planted edges must clear
+        everything except <code>G0</code>. False negatives are reported, not tuned away.</li>
+      <li><strong>Fill discipline:</strong> a paper fill cannot exceed the quoted size; a settlement is
+        refused when the final score is unverified.</li>
+      <li><strong>Publication honesty:</strong> the site build fails if a gated surface publishes rows
+        without verified inputs, or if any key material appears in <code>docs/</code>.</li>
+      <li><strong>Run it yourself:</strong> <code>python -m pytest tests/ -q</code> (132 tests),
+        <code>python -m pipeline.cli check-site</code> (links, JSON, chain, prereg hashes, secret scan).</li>
+    </ul>
+  </div>
+
+  <h2>8 · Reproducing a build</h2>
+  <pre class="mono" style="overflow-x:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:12px">
+python -m pipeline.cli probe        # reachability evidence → artifacts/probe_*.json
+python -m pipeline.cli prereg       # freeze/verify strategy definitions → prereg/
+python -m pipeline.cli lab          # simulate + grade strategies → artifacts/lab.json
+python -m pipeline.cli paper        # paper trades + ledger entries → artifacts/
+python -m pipeline.cli build        # gates → docs/data/*.json
+python -m pipeline.cli check-site   # links + JSON + chain + secrets; exit 1 on failure</pre>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
