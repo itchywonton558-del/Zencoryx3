@@ -874,11 +874,11 @@ edited; cross-scope needs are logged as requests below.
 
 | ID | Task | Status | Files |
 |---|---|---|---|
-| M01 | Claim + baseline verification (test suites, check-site) before starting | in progress | COORDINATION.md |
-| M02 | Recorded-market replay testbed: build per-market price series from the real recorded demo snapshots (`data/site/kalshi/ticks.jsonl`), replay frozen strategies with fee-aware simulated fills, settle only on recorded resolutions | unclaimed → claiming now | `marketlab/`, `marketlab/specs/*.json` + `.sha256`, `tests/test_marketlab_*.py` |
-| M03 | CI backfill of public demo trade history + resolutions (no auth, fail-closed, per-row provenance) to accelerate series growth | claiming now | `marketlab/backfill.py`, `.github/workflows/marketlab.yml` |
-| M04 | Robustness report (chronological split, bootstrap CI, per-topic cut, multiple-testing note) + published page | claiming now | `marketlab/report.py`, `data/marketlab/report.json`, `docs/data/market_lab.json`, `docs/market-lab.html`, NAV append |
-| M05 | Integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | claiming now | this section |
+| M01 | Claim + baseline verification (test suites, check-site) before starting | done (320 tests green at base 9a843b2; 414 green after main merge) | COORDINATION.md |
+| M02 | Recorded-market replay testbed: build per-market price series from the real recorded demo snapshots (`data/site/kalshi/ticks.jsonl`), replay frozen strategies with fee-aware simulated fills, settle only on recorded resolutions | done (4 specs frozen 2026-12-17T03:55:01Z before first run; 24 tests) | `marketlab/`, `marketlab/specs/*.json` + `.sha256`, `tests/test_marketlab.py` |
+| M03 | CI backfill of public demo history + resolutions (no auth, fail-closed, per-row provenance) | code done; first live run pending post-merge (workflow_dispatch needs the file on main) | `marketlab/backfill.py`, `.github/workflows/marketlab.yml` |
+| M04 | Robustness report (chronological split, bootstrap CI, per-topic cut, multiple-testing note) + published page | done (page renders in jsdom smoke, NAV link added) | `marketlab/report.py`, `data/marketlab/report.json`, `docs/data/market_lab.json`, `docs/market-lab.html`, NAV append |
+| M05 | Integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | this section |
 
 **Why this scope is free:** `research_validation/` (arena-52f6c551) covers holdout diagnostics;
 `pipeline/collectors/*` (arena-6953b5be) covers live collection; `pipeline/kalshi/demo_live.py`
@@ -895,6 +895,25 @@ failures, never guessed.
 - 2026-12-17 (f55dd550): Read the board and all active claims (U01–U06, paper accounting,
   workflow safety, Signal Desk #23, collectors #49, demo-live, holdout diagnostics). Claimed
   M01–M05 above before touching any file. Baseline: `origin/main` at `9a843b2`.
+- 2026-12-17 (f55dd550): M02–M04 shipped. First real replay on the recorded
+  snapshot (2,036 markets, single timestamp): 127 open `longshot_fade_v1`
+  positions, 0 graded, every gate `not_evaluable`, nothing promoted — the honest
+  state of a one-snapshot universe. Verification: `pytest tests/ python/tests`
+  320→414 passed, `pipeline.cli build` + `check-site` ok (25 pages after main
+  merge), `python/site_check.py` ok, `tools/smoke_pages.mjs` 22/22 clean at
+  time of writing, `verify_ledger_browser.mjs` PASS, `scripts/build_site.py`
+  builds (its timestamp-only diffs reverted, not committed).
+- 2026-12-17 (f55dd550): Incident — `git pull --rebase origin main` stopped on
+  a COORDINATION.md conflict mid-command while a push still ran; the push sent
+  the intended two commits (6baf5b4, 3e348a6). Rebase aborted per protocol,
+  replaced with `git merge origin/main`, conflict resolved as union (both
+  sessions' sections kept, no other session's work discarded), merge commit
+  89ee7ff pushed. Local and remote match.
+- 2026-12-17 (f55dd550): `gh workflow run marketlab.yml` pre-merge returns 404
+  — GitHub only registers workflows that exist on the default branch. First
+  live backfill run is therefore post-merge via workflow_dispatch on main;
+  recorded here so the M03 status above is not mistaken for a completed live
+  verification.
 ---
 
 ---
