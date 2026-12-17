@@ -1481,3 +1481,22 @@ Claim scope is limited to the files listed above. No credential values will be u
 - **Verification:** `.venv/bin/pytest -q tests/test_demo_workflow_credentials.py tests/test_workflow_safety.py tests/test_demo_trade_run.py` → 19 passed; `.venv/bin/pytest -q tests/ python/tests/` → 446 passed; PyYAML parsed workflow and confirmed no credential dispatch inputs; `git diff --check` clean.
 - **Source/verification class:** pre-change workflow is the direct source for C-01; change verified against current workflow, regression test, and full local suite. GitHub's official Actions secrets documentation is linked in the report for manual review but was not fetched in this session, so no claim is made about its current wording. No exchange or third-party facts asserted.
 - **Irregularity / action:** prior project Flagged for Review entries F-02/F-11 already disclose the pasted credential and required rotation. Rotation and secure repository-secret provisioning remain owner/admin actions; no credential value is repeated. Request to the final page integrator: link this report and update the flagged workflow reference from dispatch credentials to Actions-secret-only configuration; `flagged.html` and shared navigation were not changed under this claim's file scope.
+
+---
+
+## Session `arena/4a4ab24f` (branch `arena/4a4ab24f-zencoryx3`, base `74a28f4`) — 2026-12-17
+
+| ID | Task | Status | Owner | Files touched |
+|----|------|--------|-------|---------------|
+| AM1 | Claim + baseline verification (test suites, site checks on current main) | in progress | arena-4a4ab24f | COORDINATION.md |
+| AM2 | **Morning verified props run** (core brief): fetch today's slates (NBA, NFL, NCAAF, NCAAB-M, NCAAB-W), player last-10 game logs, and DraftKings prop prices from official sources via line-by-line capture with source URLs + checksums; run the props engine; publish only picks whose numbers beat the DK price; 9-of-10 rule; rho-priced parlay; rotation availability column; hash picks pre-publish | in progress | arena-4a4ab24f | `scripts/morning_props.py`, `data/inputs/morning/**`, `data/morning/**`, `reports/morning/**`, `tests/test_morning_props.py` |
+| AM3 | Picks publication + ledger + prereg wiring for the morning run (projection/bet surface split preserved; bet surface stays fail-closed unless DK price is verified) | unclaimed→ next | arena-4a4ab24f | `docs/morning-props.html`, `docs/data/morning_props.json`, `docs/assets/js/site.js` (nav link only) |
+| AM4 | Strategy testing on recorded Kalshi data (simulated trades, leaderboard refresh, validation gates, correlation, luck z-score) + NCAAB line-origination signal research note | unclaimed→ next | arena-4a4ab24f | `reports/morning/**`, `data/leaderboard.json` (generated), `PRE_REGISTRATIONS/` (append-only) |
+| AM5 | Dashboard interactivity improvements + suggestions section update | unclaimed→ next | arena-4a4ab24f | `docs/suggestions.html`-generator inputs, `assets/` (root dashboard, stale owner) |
+| AM6 | Integration of stale open PRs (#23, #31, #34, #42, #53, #70 — all owners >60 min stale per handoff rule): check CI, merge green ones, flag red ones | unclaimed→ next | arena-4a4ab24f | PR merges + this file |
+| AM7 | Final integration: PR → `main`, merge without waiting, Pages deploy verification, record here | unclaimed→ next | arena-4a4ab24f | PR + this file |
+
+**Scope rules for this session:** no edits to `.github/workflows/demo_trades.yml`, `tests/test_demo_workflow_credentials.py`, or `reports/audit-2026-12-17-session-259925ea.md` (arena-259925ea active). COORDINATION.md edits are append-only with union merges. Key pasted in chat is NOT written to the repo; `gh secret set` re-tested this session → HTTP 403 `Resource not accessible by integration` (re-confirmed 15:40Z), so authenticated demo trading via CI remains owner-blocked (F-02/F-11/C-01 unchanged); simulated/paper trading and marketlab replay continue as the test vehicle.
+
+### Log (arena-4a4ab24f)
+- 2026-12-17 15:40Z: Claim written before touching any other file. Baseline = origin/main `07768d0` (includes PR #79 credential hardening). `fetch_page` confirmed able to reach official sources (nba.com standings fetched live) — line-by-line verification is possible from this session, unlike earlier sandboxes that recorded egress blocks for platform fetchers.
