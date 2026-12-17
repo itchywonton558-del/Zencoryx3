@@ -75,6 +75,13 @@ for (const page of pages) {
   if (deniedRequests.length) errors.push(`external fetch attempts were blocked: ${deniedRequests.join(", ")}`);
   if (!dom.window.document.querySelector("#site-header .main-nav")) errors.push("main navigation did not render");
   if (!dom.window.document.querySelector("#site-footer .footer")) errors.push("footer did not render");
+  if (page === "signal-review.html") {
+    const reviewText = dom.window.document.querySelector("#app")?.textContent || "";
+    if (!reviewText.includes("Open flags: 10")) errors.push("review page open-flag count is not current");
+    if (!reviewText.includes("Legacy synthetic runner refuses live mode") || !reviewText.includes("GUARDED")) {
+      errors.push("resolved legacy-runner safety control is missing from the review page");
+    }
+  }
 
   if (errors.length) {
     failures += 1;
