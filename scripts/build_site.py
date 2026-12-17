@@ -384,7 +384,7 @@ published in full. Unverified data rows are left blank by design.</div>
 {('<p class="muted">None — every registered source has an official URL.</p>' if not unverified
   else '<table><tr><th>Dataset</th></tr>' + "".join(f"<tr><td class='flag'>{esc(n)}</td></tr>" for n in unverified) + "</table>")}
 <h2>Gate refusals</h2>
-<p>Strategies refused by the gate system: <b>{esc(', '.join((BACKTEST or {}).get('refused', [])) or 'none this cycle')}</b>.
+<p>Strategies refused by the gate system: <b>{esc(', '.join(k for k, v in _strategies(BACKTEST).items() if not v['validation'].get('passed')) or 'none this cycle')}</b>.
 Refusals block publication on the Bet surface.</p>
 """
     return page("flagged.html", "Flagged for Review", body, "flagged.html")
