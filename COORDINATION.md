@@ -485,3 +485,13 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 | Connected-apps suite | Linear read+write proven via X24-42 (https://linear.app/x2412/issue/X24-42/) · Notion/Supabase/Vercel/Google Workspace enabled, states documented in site Limitations page |
 | Task board | T01–T12 **done** (T11 verification: spot-checked live pages — every source row links official URLs; unverified rows blank + flagged) |
 | Open flags (non-blocking) | `KALSHI_ACCESS_KEY_ID`/`KALSHI_PRIVATE_KEY` repo secrets need one manual add (integration token lacks actions:write) · official-data fetches pending first CI network cycle · all trading numbers SIMULATED |
+
+---
+
+## Current session claim — `arena/6052904a-zencoryx3` (2026-12-17)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | in progress | arena/6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
+
+Scope is limited to the credential-bearing daily workflow plus a test that prevents the unsafe route from returning. Current branch fixed by Arena; no alternate branch/worktree used. No Kalshi key is used or copied into files.
