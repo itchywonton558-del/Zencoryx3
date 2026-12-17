@@ -1,353 +1,313 @@
 {
-  "generated_at": "2026-12-17T04:05:33Z",
-  "data_class": "FLAGGED",
-  "items": [
-    {
-      "id": "F-01",
-      "severity": "high",
-      "area": "data",
-      "item": "Zero official sports values verified",
-      "detail": "Every table cell that needs an official source is blank. No number was inferred to fill a gap.",
-      "next_step": "Run `python -m pipeline.cli probe` then the collectors on a host with internet egress; validate one URL per dataset before trusting any cell.",
-      "link": "limitations.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-02",
-      "severity": "high",
-      "area": "kalshi",
-      "item": "Kalshi demo API unreachable from the build environment",
-      "detail": "curl to demo-api.kalshi.co returns 000; no order was placed and no portfolio was fetched. Paper trades use simulated fills.",
-      "next_step": "Run with egress and KALSHI_KEY_ID/KALSHI_PRIVATE_KEY_PATH set; `python -m pipeline.cli probe` records the result.",
-      "link": "limitations.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-03",
-      "severity": "high",
-      "area": "security",
-      "item": "Ed25519 private key was pasted in chat",
-      "detail": "The key is not in this repository, but it is exposed in the conversation log. Treat it as compromised.",
-      "next_step": "Rotate the key in the Kalshi demo account; store the new one only as a secret (GitHub Actions secret or env var).",
-      "link": "limitations.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-04",
-      "severity": "medium",
-      "area": "kalshi",
-      "item": "Signing convention not accepted-or-rejected by the API",
-      "detail": "Signature is verified locally against the derived public key only.",
-      "next_step": "Confirm header names and message format against docs.kalshi.com, then call /exchange/status signed and unsigned.",
-      "link": "https://docs.kalshi.com/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-05",
-      "severity": "medium",
-      "area": "fees",
-      "item": "Fee schedule unverified",
-      "detail": "0.07 × C × p × (1-p) implemented with a coefficient parameter; paper P&L shows 0, 0.035 and 0.07 sensitivity.",
-      "next_step": "Check Kalshi's published fee table; update the constant and mark fee_model_verified = true.",
-      "link": "validation.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-06",
-      "severity": "medium",
-      "area": "spec",
-      "item": "Request compares model numbers to DraftKings prices; no DraftKings feed exists",
-      "detail": "The project compares against the price a book is offering. Only a Kalshi demo connection was supplied, and it is unreachable here.",
-      "next_step": "Either supply a licensed odds feed or restate the bet surface as Kalshi-relative.",
-      "link": "questions.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-07",
-      "severity": "low",
-      "area": "data",
-      "item": "Season-specific slugs deliberately not guessed",
-      "detail": "Injury-report and NCAA stat-category URLs change per season; the registry stores hubs, not guessed slugs.",
-      "next_step": "Discover the slug from the hub page during the first live run and store it with the payload hash.",
-      "link": "slate.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-08",
-      "severity": "low",
-      "area": "model",
-      "item": "Two model parameters are assumptions, not estimates",
-      "detail": "core_absorb = 0.75 and minutes_elasticity = 0.90 are pre-registered constants with no fitted value yet.",
-      "next_step": "Fit them on verified game logs once available; any change is a new pre-registration.",
-      "link": "validation.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-09",
-      "severity": "low",
-      "area": "data",
-      "item": "Arena coordinates blank, so travel distance is withheld",
-      "detail": "Haversine is implemented and unit-tested, but no coordinate row is verified.",
-      "next_step": "Source arena coordinates per official team/venue pages and re-run.",
-      "link": "validation.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-10",
-      "severity": "medium",
-      "area": "kalshi",
-      "item": "Order schema rests on a third-party reference, not Kalshi's own docs",
-      "detail": "The client posts to /portfolio/events/orders (unified book: side bid/ask, price = YES-leg dollars, count string) because the legacy /portfolio/orders is documented as HTTP 410. That mapping is taken from ryanfrigo/kalshi-ai-trading-bot @ 2026-12-13 and has not been accepted by the demo host.",
-      "next_step": "Place one demo order in --mode live and record the HTTP status; if the schema is rejected, update _event_order_body and re-run tests/test_kalshi_order_schema.py.",
-      "link": "https://github.com/ryanfrigo/kalshi-ai-trading-bot",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-11",
-      "severity": "medium",
-      "area": "repo",
-      "item": "Three parallel implementations of the same subsystems",
-      "detail": "pipeline/ is the engine the scheduled job runs; src/ and python/ are older trees still imported by scripts/run_pipeline.py and legacy-validate.yml. Fixes landed in one tree do not automatically reach the others.",
-      "next_step": "Pick one tree per subsystem before any live run; until then, treat pipeline/ as authoritative and the others as reference only.",
-      "link": "legacy/index.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-12",
-      "severity": "low",
-      "area": "site",
-      "item": "GitHub Pages serves the repository root, not docs/",
-      "detail": "The current site is docs/*.html; the root still carries the older scaffold pages, so the landing page can lag the dashboard.",
-      "next_step": "Point the root index.html at docs/index.html or consolidate the trees.",
-      "link": "index.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-14",
-      "severity": "high",
-      "area": "research",
-      "item": "The published +$2,965.28 and 6-of-7-gates result is manufactured by the fixture generator",
-      "detail": "src/data/fixtures.py sets the model's input to the latent probability (raw_p = p_true + noise) and makes the market blind to the minutes/rotation component. A positive ROI is therefore guaranteed by construction, so the figure measures the generator, not skill. Re-running the same strategy and gate code against a calibrated null and a planted-edge control is on docs/falsification.html.",
-      "next_step": "Read falsification.html before quoting any figure from reports/ or site/. Replace the fixture with verified official data and re-run; do not stake on a number produced by a generator with the edge built in.",
-      "link": "falsification.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-15",
-      "severity": "medium",
-      "area": "research",
-      "item": "The research site's executive summary stated a ROI that contradicts its own performance report (29.8% vs 16.21%)",
-      "detail": "reports/performance.md computes 2,965.28 / 18,291.01 = 16.21% on staked contracts; site/content/executive_summary.json said 29.8% (which is 2,965.28 / 10,000, i.e. PnL over bankroll, not over amount staked). Both are SIMULATED. The wording is corrected in this session and the arithmetic is stated explicitly.",
-      "next_step": "Quote ROI only with its denominator. The site now prints 'staked' and 'bankroll' separately.",
-      "link": "../site/performance.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-16",
-      "severity": "medium",
-      "area": "gates",
-      "item": "G3 compares model and market log-loss only on the bets the model selected",
-      "detail": "On the selected subset the model is more extreme than the market by construction, so G3 systematically penalises exactly the bets a strategy chose. In the falsification harness a rule with a real planted edge and a positive, significant ROI was still rejected by G3 in every seed. G3 is neither necessary nor sufficient for profitability.",
-      "next_step": "Score calibration over the whole out-of-sample universe, not the selected subset, and keep G2 (ROI confidence interval) as the primary profitability gate. Any change is a new pre-registration.",
-      "link": "falsification.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-17",
-      "severity": "medium",
-      "area": "research",
-      "item": "A 2-cent edge needs ~3,858 settled bets to detect at 80% power",
-      "detail": "n = (z_{1-a} + z_power)^2 p(1-p) / delta^2, cross-checked by Monte Carlo on docs/falsification.html. At 2 cents and 50 cents that is about 3.9k settled bets; the brief's 'a few strong picks a day' cadence cannot confirm an edge that small inside a season.",
-      "next_step": "Pre-commit to a sample size per strategy before judging it, or focus on the subset of markets where the modelled edge is large enough (>8c) to be detectable in months.",
-      "link": "falsification.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-18",
-      "severity": "low",
-      "area": "site",
-      "item": "Flagged rows linked to docs/docs/... (404) on the live site — fixed",
-      "detail": "flagged.html renders its Link column in the browser from flagged.json, so a bad target is invisible to the static href scan and still renders as a link. The builder wrote repository-root paths ('docs/limitations.html') while the page resolves them relative to docs/. Every flagged row 404'd. The builder now normalises the prefix, check-site validates JSON-rendered links, and tests/test_flagged_links.py pins it.",
-      "next_step": "Watch for the same pattern in any new page that builds links from data; the check-site 'data_links' counter covers flagged.json today.",
-      "link": "falsification.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-13",
-      "severity": "medium",
-      "area": "ci",
-      "item": "Scheduled refresh writes data straight to main",
-      "detail": "refresh.yml commits and pushes refreshed docs/data on a cron, bypassing pull request review. A failed gate leaves data untouched, but a passing gate is not reviewed.",
-      "next_step": "Route the scheduled commit through a pull request, or restrict the workflow to artifact uploads.",
-      "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_schedule",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA official schedule",
-      "detail": "https://www.nba.com/schedule",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nba.com/schedule",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_standings",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA official standings",
-      "detail": "https://www.nba.com/standings",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nba.com/standings",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_stats_traditional",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA team stats — traditional",
-      "detail": "https://www.nba.com/stats/teams/traditional",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nba.com/stats/teams/traditional",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_stats_opponent",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA team stats — opponent",
-      "detail": "https://www.nba.com/stats/teams/opponent",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nba.com/stats/teams/opponent",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_stats_advanced",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA team stats — advanced",
-      "detail": "https://www.nba.com/stats/teams/advanced",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nba.com/stats/teams/advanced",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_injury_report",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA official injury report (PDFs)",
-      "detail": "https://official.nba.com/",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://official.nba.com/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nba_player_gamelogs",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NBA player game logs (box scores)",
-      "detail": "https://www.nba.com/stats/players/boxscores",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nba.com/stats/players/boxscores",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nfl_schedule",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NFL official schedules",
-      "detail": "https://www.nfl.com/schedules/",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nfl.com/schedules/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nfl_standings",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NFL official standings",
-      "detail": "https://www.nfl.com/standings/",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nfl.com/standings/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nfl_injuries",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NFL official injury reports",
-      "detail": "https://www.nfl.com/injuries/",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nfl.com/injuries/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-nfl_player_stats",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NFL official player stats",
-      "detail": "https://www.nfl.com/stats/player-stats/",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.nfl.com/stats/player-stats/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-URL-ncaa_fbs_scores",
-      "severity": "medium",
-      "area": "source-url",
-      "item": "Unvalidated source URL: NCAA official FBS scoreboard",
-      "detail": "https://www.ncaa.com/scoreboard/football/fbs",
-      "next_step": "Fetch, confirm content, record sha256 + timestamp.",
-      "link": "https://www.ncaa.com/scoreboard/football/fbs",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-XV3-1",
-      "severity": "medium",
-      "area": "market-data",
-      "item": "DraftKings odds channel is flaky: NFL event pages render with no odds (systematic) and NBA event-page odds hydrate only intermittently",
-      "detail": "Verified this session: SEA@PHI game-lines render contained Spread/Total/Moneyline headings but zero price tokens (both parser paths correctly returned null); the DAL@PHI page that had produced +229/-280 in the morning fixture returned an empty odds widget later. The relay refuses to trade on a render it cannot parse - no prices are ever invented.",
-      "next_step": "Add a second reader or DK-side source, and retry with backoff; keep fail-closed refusal until an official price is read twice.",
-      "link": "https://sportsbook.draftkings.com/",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-XV3-2",
-      "severity": "medium",
-      "area": "infra",
-      "item": "Vercel relay deployment is quota-blocked (402 api-deployments-free-per-day) and git auto-deploy is disabled for the API-created project",
-      "detail": "Two Vercel deploys were attempted 2026-12-17: project prj_wCLziPNrRCTC3Jxx71lknPbzAhDj exists with env vars but create_deployment returns 402, and git push produces no deployment (createDeployments disabled). The signed demo relay therefore runs on Supabase Edge (project zencoryx-kalshi-demo, function zencoryx3-demo) instead; Vercel remains configured for a later retry.",
-      "next_step": "After the daily quota resets, redeploy root_directory=relay or enable git deployments; until then cite Supabase Edge as the live host.",
-      "link": "coordination.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-XV3-3",
-      "severity": "medium",
-      "area": "demo-trading",
-      "item": "First gated demo order not yet placed: no both-sides pair exists right now (Kalshi has no Dec 17 NBA events; DraftKings has not posted Dec 18 NBA lines)",
-      "detail": "Verified 2026-12-17 ~05:45Z: Kalshi KXNBAGAME open events start at Dec 18 (GSW@TOR, NYK@WAS) while DK league/event pages show no posted prices for those games (third-party line trackers also show zero book prices); Dec 16 games have started and are excluded by the pre-game gate. Live execute runs completed with all gates HTTP 200 and the correct refusal no_qualifying_signal.",
-      "next_step": "When DK posts Dec 18 lines (or an NFL render carries odds), re-run GET ?action=execute&max=1; the engine places at most one idempotent xv1:* order per event per day after the same gates pass.",
-      "link": "coordination.html",
-      "blocks_merge": false
-    },
-    {
-      "id": "F-XV3-4",
-      "severity": "low",
-      "area": "demo-trading",
-      "item": "The Kalshi demo account is shared across sessions - other sessions' orders and fills interleave with this relay's reads",
-      "detail": "Orders read-back on 2026-12-17 showed zen-* and DB8-* client_order_ids from other sessions (and a moving balance, 4988.62 -> 4992.62 dollars) alongside this relay's xv1:* namespace. Balance/positions gates therefore measure the combined account, and one session's fill can change another's available balance.",
-      "next_step": "Keep client_order_id namespaces disjoint (xv1:*) and treat account-level caps as shared; document the sharing in any PnL attribution.",
-      "link": "coordination.html",
-      "blocks_merge": false
-    }
-  ],
-  "count": 34,
-  "by_severity": {
-    "high": 4,
-    "medium": 24,
-    "low": 6
+ "generated_at": "2026-12-17T15:55:25Z",
+ "data_class": "FLAGGED",
+ "items": [
+  {
+   "id": "F-01",
+   "severity": "high",
+   "area": "data",
+   "item": "Zero official sports values verified",
+   "detail": "Every table cell that needs an official source is blank. No number was inferred to fill a gap.",
+   "next_step": "Run `python -m pipeline.cli probe` then the collectors on a host with internet egress; validate one URL per dataset before trusting any cell.",
+   "link": "limitations.html",
+   "blocks_merge": false
   },
-  "policy": "nothing on this page blocks publication of the site. It blocks only the claim that a number is real."
+  {
+   "id": "F-02",
+   "severity": "high",
+   "area": "kalshi",
+   "item": "Kalshi demo API unreachable from the build environment",
+   "detail": "curl to demo-api.kalshi.co returns 000; no order was placed and no portfolio was fetched. Paper trades use simulated fills.",
+   "next_step": "Run with egress and KALSHI_KEY_ID/KALSHI_PRIVATE_KEY_PATH set; `python -m pipeline.cli probe` records the result.",
+   "link": "limitations.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-03",
+   "severity": "high",
+   "area": "security",
+   "item": "Ed25519 private key was pasted in chat",
+   "detail": "The key is not in this repository, but it is exposed in the conversation log. Treat it as compromised.",
+   "next_step": "Rotate the key in the Kalshi demo account; store the new one only as a secret (GitHub Actions secret or env var).",
+   "link": "limitations.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-04",
+   "severity": "medium",
+   "area": "kalshi",
+   "item": "Signing convention not accepted-or-rejected by the API",
+   "detail": "Signature is verified locally against the derived public key only.",
+   "next_step": "Confirm header names and message format against docs.kalshi.com, then call /exchange/status signed and unsigned.",
+   "link": "https://docs.kalshi.com/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-05",
+   "severity": "medium",
+   "area": "fees",
+   "item": "Fee schedule unverified",
+   "detail": "0.07 \u00d7 C \u00d7 p \u00d7 (1-p) implemented with a coefficient parameter; paper P&L shows 0, 0.035 and 0.07 sensitivity.",
+   "next_step": "Check Kalshi's published fee table; update the constant and mark fee_model_verified = true.",
+   "link": "validation.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-06",
+   "severity": "medium",
+   "area": "spec",
+   "item": "Request compares model numbers to DraftKings prices; no DraftKings feed exists",
+   "detail": "The project compares against the price a book is offering. Only a Kalshi demo connection was supplied, and it is unreachable here.",
+   "next_step": "Either supply a licensed odds feed or restate the bet surface as Kalshi-relative.",
+   "link": "questions.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-07",
+   "severity": "low",
+   "area": "data",
+   "item": "Season-specific slugs deliberately not guessed",
+   "detail": "Injury-report and NCAA stat-category URLs change per season; the registry stores hubs, not guessed slugs.",
+   "next_step": "Discover the slug from the hub page during the first live run and store it with the payload hash.",
+   "link": "slate.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-08",
+   "severity": "low",
+   "area": "model",
+   "item": "Two model parameters are assumptions, not estimates",
+   "detail": "core_absorb = 0.75 and minutes_elasticity = 0.90 are pre-registered constants with no fitted value yet.",
+   "next_step": "Fit them on verified game logs once available; any change is a new pre-registration.",
+   "link": "validation.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-09",
+   "severity": "low",
+   "area": "data",
+   "item": "Arena coordinates blank, so travel distance is withheld",
+   "detail": "Haversine is implemented and unit-tested, but no coordinate row is verified.",
+   "next_step": "Source arena coordinates per official team/venue pages and re-run.",
+   "link": "validation.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-10",
+   "severity": "medium",
+   "area": "kalshi",
+   "item": "Order schema rests on a third-party reference, not Kalshi's own docs",
+   "detail": "The client posts to /portfolio/events/orders (unified book: side bid/ask, price = YES-leg dollars, count string) because the legacy /portfolio/orders is documented as HTTP 410. That mapping is taken from ryanfrigo/kalshi-ai-trading-bot @ 2026-12-13 and has not been accepted by the demo host.",
+   "next_step": "Place one demo order in --mode live and record the HTTP status; if the schema is rejected, update _event_order_body and re-run tests/test_kalshi_order_schema.py.",
+   "link": "https://github.com/ryanfrigo/kalshi-ai-trading-bot",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-11",
+   "severity": "medium",
+   "area": "repo",
+   "item": "Three parallel implementations of the same subsystems",
+   "detail": "pipeline/ is the engine the scheduled job runs; src/ and python/ are older trees still imported by scripts/run_pipeline.py and legacy-validate.yml. Fixes landed in one tree do not automatically reach the others.",
+   "next_step": "Pick one tree per subsystem before any live run; until then, treat pipeline/ as authoritative and the others as reference only.",
+   "link": "legacy/index.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-12",
+   "severity": "low",
+   "area": "site",
+   "item": "GitHub Pages serves the repository root, not docs/",
+   "detail": "The current site is docs/*.html; the root still carries the older scaffold pages, so the landing page can lag the dashboard.",
+   "next_step": "Point the root index.html at docs/index.html or consolidate the trees.",
+   "link": "index.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-14",
+   "severity": "high",
+   "area": "research",
+   "item": "The published +$2,965.28 and 6-of-7-gates result is manufactured by the fixture generator",
+   "detail": "src/data/fixtures.py sets the model's input to the latent probability (raw_p = p_true + noise) and makes the market blind to the minutes/rotation component. A positive ROI is therefore guaranteed by construction, so the figure measures the generator, not skill. Re-running the same strategy and gate code against a calibrated null and a planted-edge control is on docs/falsification.html.",
+   "next_step": "Read falsification.html before quoting any figure from reports/ or site/. Replace the fixture with verified official data and re-run; do not stake on a number produced by a generator with the edge built in.",
+   "link": "falsification.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-15",
+   "severity": "medium",
+   "area": "research",
+   "item": "The research site's executive summary stated a ROI that contradicts its own performance report (29.8% vs 16.21%)",
+   "detail": "reports/performance.md computes 2,965.28 / 18,291.01 = 16.21% on staked contracts; site/content/executive_summary.json said 29.8% (which is 2,965.28 / 10,000, i.e. PnL over bankroll, not over amount staked). Both are SIMULATED. The wording is corrected in this session and the arithmetic is stated explicitly.",
+   "next_step": "Quote ROI only with its denominator. The site now prints 'staked' and 'bankroll' separately.",
+   "link": "../site/performance.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-16",
+   "severity": "medium",
+   "area": "gates",
+   "item": "G3 compares model and market log-loss only on the bets the model selected",
+   "detail": "On the selected subset the model is more extreme than the market by construction, so G3 systematically penalises exactly the bets a strategy chose. In the falsification harness a rule with a real planted edge and a positive, significant ROI was still rejected by G3 in every seed. G3 is neither necessary nor sufficient for profitability.",
+   "next_step": "Score calibration over the whole out-of-sample universe, not the selected subset, and keep G2 (ROI confidence interval) as the primary profitability gate. Any change is a new pre-registration.",
+   "link": "falsification.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-17",
+   "severity": "medium",
+   "area": "research",
+   "item": "A 2-cent edge needs ~3,858 settled bets to detect at 80% power",
+   "detail": "n = (z_{1-a} + z_power)^2 p(1-p) / delta^2, cross-checked by Monte Carlo on docs/falsification.html. At 2 cents and 50 cents that is about 3.9k settled bets; the brief's 'a few strong picks a day' cadence cannot confirm an edge that small inside a season.",
+   "next_step": "Pre-commit to a sample size per strategy before judging it, or focus on the subset of markets where the modelled edge is large enough (>8c) to be detectable in months.",
+   "link": "falsification.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-18",
+   "severity": "low",
+   "area": "site",
+   "item": "Flagged rows linked to docs/docs/... (404) on the live site \u2014 fixed",
+   "detail": "flagged.html renders its Link column in the browser from flagged.json, so a bad target is invisible to the static href scan and still renders as a link. The builder wrote repository-root paths ('docs/limitations.html') while the page resolves them relative to docs/. Every flagged row 404'd. The builder now normalises the prefix, check-site validates JSON-rendered links, and tests/test_flagged_links.py pins it.",
+   "next_step": "Watch for the same pattern in any new page that builds links from data; the check-site 'data_links' counter covers flagged.json today.",
+   "link": "falsification.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-13",
+   "severity": "medium",
+   "area": "ci",
+   "item": "Scheduled refresh writes data straight to main",
+   "detail": "refresh.yml commits and pushes refreshed docs/data on a cron, bypassing pull request review. A failed gate leaves data untouched, but a passing gate is not reviewed.",
+   "next_step": "Route the scheduled commit through a pull request, or restrict the workflow to artifact uploads.",
+   "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_schedule",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA official schedule",
+   "detail": "https://www.nba.com/schedule",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/schedule",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_standings",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA official standings",
+   "detail": "https://www.nba.com/standings",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/standings",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_stats_traditional",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA team stats \u2014 traditional",
+   "detail": "https://www.nba.com/stats/teams/traditional",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/teams/traditional",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_stats_opponent",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA team stats \u2014 opponent",
+   "detail": "https://www.nba.com/stats/teams/opponent",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/teams/opponent",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_stats_advanced",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA team stats \u2014 advanced",
+   "detail": "https://www.nba.com/stats/teams/advanced",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/teams/advanced",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_injury_report",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA official injury report (PDFs)",
+   "detail": "https://official.nba.com/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://official.nba.com/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nba_player_gamelogs",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NBA player game logs (box scores)",
+   "detail": "https://www.nba.com/stats/players/boxscores",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nba.com/stats/players/boxscores",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_schedule",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official schedules",
+   "detail": "https://www.nfl.com/schedules/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/schedules/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_standings",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official standings",
+   "detail": "https://www.nfl.com/standings/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/standings/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_injuries",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official injury reports",
+   "detail": "https://www.nfl.com/injuries/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/injuries/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-nfl_player_stats",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NFL official player stats",
+   "detail": "https://www.nfl.com/stats/player-stats/",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.nfl.com/stats/player-stats/",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-URL-ncaa_fbs_scores",
+   "severity": "medium",
+   "area": "source-url",
+   "item": "Unvalidated source URL: NCAA official FBS scoreboard",
+   "detail": "https://www.ncaa.com/scoreboard/football/fbs",
+   "next_step": "Fetch, confirm content, record sha256 + timestamp.",
+   "link": "https://www.ncaa.com/scoreboard/football/fbs",
+   "blocks_merge": false
+  }
+ ],
+ "count": 30,
+ "by_severity": {
+  "high": 4,
+  "medium": 21,
+  "low": 5
+ },
+ "policy": "nothing on this page blocks publication of the site. It blocks only the claim that a number is real."
 }
