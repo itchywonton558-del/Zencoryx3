@@ -89,7 +89,7 @@ def _summary_by_id(family: dict) -> dict:
     return {s["id"]: s for s in family["summaries"]}
 
 
-def _strategy_block(spec: dict, summary: dict) -> dict:
+def _strategy_block(spec: dict, summary: dict, expanded=None) -> dict:
     promo = summary.get("promotion") or {}
     return {
         "id": summary["id"],
@@ -110,7 +110,7 @@ def _strategy_block(spec: dict, summary: dict) -> dict:
         "win_rate": summary.get("win_rate"),
         "gates": summary.get("gates"),
         "promotion": promo,
-        "expanded_topics": (family.get("expanded_topics") or {}).get(spec["id"]),
+        "expanded_topics": expanded,
     }
 
 
@@ -196,7 +196,9 @@ def build_document(capture_path: str = DEFAULT_CAPTURE,
     for spec in family.get("specs") or []:
         s = summaries.get(spec["id"])
         if s:
-            strategies_out.append(_strategy_block(spec, s))
+            strategies_out.append(_strategy_block(
+                spec, s,
+                (family.get("expanded_topics") or {}).get(spec["id"])))
 
     published_rows = [r for r in rows_out if r["verdict"] == "published"]
     candidate_rows = [r for r in rows_out if r["verdict"] == "candidate"]
