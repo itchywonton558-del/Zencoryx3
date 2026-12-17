@@ -43,16 +43,16 @@ ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
 <header><h1>Zencoryx3 — Player-Prop Research &amp; Trading</h1><nav><a href="index.html" style=color:var(--text)>Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="performance.html">Performance</a><a href="data.html">Data &amp; Verification</a><a href="flagged.html">Flagged for Review</a><a href="executive-summary.html">Executive Summary</a><a href="suggestions.html">Suggestions</a><a href="qa.html">Q&amp;A</a><a href="limitations.html">Limitations</a></nav></header>
 <main>
 
-<h2>One screen: what to read, what was traded, what's flagged</h2>
+<h2>One screen: research status, simulated outputs, and review flags</h2>
 <div class="cards">
  <div class="card"><h3>Backtest</h3>
   <p><span class="ok">6 of 7</span>
-  strategies pass all robustness gates on SIMULATED data.
+  strategies pass the synthetic harness gates only; this is not empirical validation.
   <a href="strategies.html">Gate table →</a></p></div>
  <div class="card"><h3>Trading</h3>
-  <p>$2,965.28 realized over
-  200 settled <span class="sim">SIMULATED</span> trades
-  (ROI 16.21%).
+  <p>Fixture simulation summary: $2,965.28 simulated P&amp;L over
+  200 simulator-resolved rows
+  (simulated stake ROI 16.21%); not account activity or market evidence.
   <a href="performance.html">Report →</a></p></div>
  <div class="card"><h3>Flagged</h3>
   <p><span class="flag">6</span> incidents + unverified
@@ -63,8 +63,8 @@ ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
 <ul class="clean">
  <li><a href="projection.html"><b>Projection surface</b></a> — model vs market numbers,
   public and safe to read; estimates with disagreement as confidence.</li>
- <li><a href="bets.html"><b>Bet surface</b></a> — gated: only strategies that cleared
-  every pre-registered check; staking rules and open positions.</li>
+ <li><a href="bets.html"><b>Bet surface</b></a> — intentionally empty unless verified
+  source data and every pre-registered publication gate pass.</li>
  <li><a href="strategies.html"><b>Strategies</b></a> — hypothesis, test, gates,
   and the honest refusals.</li>
  <li><a href="data.html"><b>Data &amp; Verification</b></a> — every dataset with its
@@ -74,10 +74,10 @@ ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
 </ul>
 <div class="note"><b>Honesty rule:</b> every table row links to its official source;
 rows without one are left blank and flagged <span class="flag">UNVERIFIED</span>.
-All current trading numbers come from a clearly-labeled SIMULATED environment.</div>
+Current totals are generated from synthetic fixtures: no real sportsbook quotes, official outcomes, Kalshi demo-account orders, or fills are verified. These figures are not evidence of profitability.</div>
 
 </main>
 <footer>Built from repo data by <code>scripts/build_site.py</code> ·
 <a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
- · Generated 2026-12-17 01:45 UTC</footer>
+ · Generated 2026-12-17 03:26 UTC</footer>
 </body></html>

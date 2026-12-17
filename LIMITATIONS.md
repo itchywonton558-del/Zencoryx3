@@ -106,7 +106,30 @@ than being deleted or silently folded into this file. Their findings remain open
 still open; where this document contradicts one of theirs, this document describes what was
 executed in *this* session and says so.
 
-## 8. Live demo execution path — session `arena-5275780a` (2026-12-17)
+## 8. Session `arena/075a2528-zencoryx3` — scheduled execution safety audit (2026-12-17)
+
+- **High-severity workflow irregularity found and contained:** the previous `.github/workflows/daily.yml`
+  passed exchange credentials to `src.paper.trader` even though `README.md` describes `src/` as
+  unvalidated and the trader builds its daily signal set from generated fixtures. It also called
+  `scripts/run_backtest.py`, which is absent from the repository, and passed secret names that do not
+  match the trader's expected environment variable names. That combination could not prove safe,
+  verified demo execution and could fail at runtime.
+- A concurrent session, `arena/6052904a`, merged the stronger fix in PR #33 before this audit's
+  integration: the current daily workflow is read-only, has no exchange credentials or order runner,
+  and runs tests, a registered-source reachability probe, preregistration checks, gated build/site
+  validation, and evidence artifact upload. A workflow regression test was added there. This session's
+  proposed simulated-workflow variant was dropped during rebase so it would not overwrite that work.
+- The automated schedule is therefore a validation cycle, **not** an automated Kalshi demo-account
+  trading system. A local run of the separate `pipeline.cli paper` simulator returned
+  `data_class: SIMULATED`, a valid local ledger, and refused settlement when final-score cells were
+  unverified; that synthetic output is not evidence of profitability. No network call, demo account
+  request, or order was made in this audit. Demo execution remains disabled pending verified live
+  inputs, a vetted execution path, and end-to-end account acceptance. See `COORDINATION.md`.
+- Verification on the rebased checkout: `.venv/bin/python -m pytest -q tests python/tests` →
+  **255 passed**, including the upstream workflow regression test. `python -m pipeline.cli prereg`
+  and `check-site` also passed (7 frozen registrations, 70 internal links, zero secret-scan hits).
+
+## 9. Live demo execution path — session `arena-5275780a` (2026-12-17)
 
 | Item | Status | Evidence |
 |---|---|---|
