@@ -12,6 +12,11 @@ name: Demo trades (Kalshi demo exchange)
 # If KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are added later, dispatch and
 # schedule pick them up automatically as a fallback.
 on:
+  push:
+    # scoped to this branch so GitHub evaluates (registers) the workflow on
+    # every push here; runs the keyless settle pass. After merge the hourly
+    # schedule takes over on main.
+    branches: [arena/ad1e66d8-zencoryx3]
   schedule:
     - cron: "47 * * * *"        # hourly: observe (public) + settle + report
   workflow_dispatch:
