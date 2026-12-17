@@ -1,10 +1,10 @@
 {
  "data_class": "RECORDED-REPLAY",
  "version": "0.1.0",
- "generated_at": "2026-12-17T04:12:07Z",
+ "generated_at": "2026-12-17T04:22:18Z",
  "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice.",
  "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
- "replayed_at": "2026-12-17T04:12:07Z",
+ "replayed_at": "2026-12-17T04:22:18Z",
  "series": {
   "points_total": 2957,
   "points_dropped_no_price": 1804,
@@ -16,7 +16,7 @@
    "candlestick_1m": 0
   },
   "resolved_tickers": 28,
-  "built_at": "2026-12-17T04:12:07Z"
+  "built_at": "2026-12-17T04:22:18Z"
  },
  "backfill": {
   "status": "ok",
@@ -540,6 +540,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16CHAMUE-CHA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -565,6 +566,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16ARASHA-SHA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -590,6 +592,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16HONSUN-HON",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -615,6 +618,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16ARASHA-SHA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -640,6 +644,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16HONSUN-HON",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -665,6 +670,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16CHAMUE-CHA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -690,6 +696,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20SACMIA-MIA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -715,6 +722,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16NYRPHI-NYRALAFRENIERE13-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -740,6 +748,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC17LAGELA-LAG",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -765,6 +774,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16NYRPHI-NYRALAFRENIERE13-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -790,6 +800,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20UTACLE-UTA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -815,6 +826,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16WENBRO-BRO",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -2.14,
    "state": "lost"
@@ -840,6 +852,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -865,6 +878,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16WENBRO-BRO",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 0.93,
    "state": "won"
@@ -890,6 +904,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASTJOHNSON12-5",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -915,6 +930,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -940,6 +956,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16WENBRO-BRO",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 0.93,
    "state": "won"
@@ -965,6 +982,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC17BELMIR-BEL",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -990,6 +1008,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC17PENGSC-PEN",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1015,6 +1034,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1040,6 +1060,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H01-UP",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -99.07,
    "state": "lost"
@@ -1065,6 +1086,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-10",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1090,6 +1112,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-20",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1115,6 +1138,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16ALAUSF-203",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -3.21,
    "state": "lost"
@@ -1140,6 +1164,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-10",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1165,6 +1190,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-20",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1190,6 +1216,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-10",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1215,6 +1242,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16ALAUSF-203",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 1.86,
    "state": "won"
@@ -1240,6 +1268,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16NAUWVU-114",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 0.93,
    "state": "won"
@@ -1265,6 +1294,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16NYRPHI-NYRALAFRENIERE13-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1289,6 +1319,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASADAVIS23-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1313,6 +1344,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASTJOHNSON12-5",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1337,6 +1369,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-INDOTOPPIN1-5",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 4.66,
    "state": "won"
@@ -1361,6 +1394,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1385,6 +1419,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1409,6 +1444,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1433,6 +1469,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1457,6 +1494,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1481,6 +1519,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1505,6 +1544,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1529,6 +1569,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1553,6 +1594,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1577,6 +1619,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1601,6 +1644,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1625,6 +1669,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1649,6 +1694,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1673,6 +1719,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1697,6 +1744,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1721,6 +1769,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1745,6 +1794,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1769,6 +1819,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1793,6 +1844,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1817,6 +1869,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1841,6 +1894,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1865,6 +1919,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1889,6 +1944,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1913,6 +1969,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1937,6 +1994,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16PHXDET-DETDROBINSON55-25",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 11.26,
    "state": "won"
@@ -1961,6 +2019,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -1985,6 +2044,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2009,6 +2069,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2033,6 +2094,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2057,6 +2119,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2081,6 +2144,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2105,6 +2169,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2129,6 +2194,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2153,6 +2219,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2177,6 +2244,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2201,6 +2269,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2225,6 +2294,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2249,6 +2319,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2273,6 +2344,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2297,6 +2369,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2321,6 +2394,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2345,6 +2419,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2369,6 +2444,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2393,6 +2469,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2417,6 +2494,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2441,6 +2519,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2465,6 +2544,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2489,6 +2569,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2513,6 +2594,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2537,6 +2619,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2561,6 +2644,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2585,6 +2669,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2609,6 +2694,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2633,6 +2719,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2657,6 +2744,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2681,6 +2769,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2705,6 +2794,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2729,6 +2819,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2753,6 +2844,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2777,6 +2869,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2801,6 +2894,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2825,6 +2919,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2849,6 +2944,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2873,6 +2969,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2897,6 +2994,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2921,6 +3019,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2945,6 +3044,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2969,6 +3069,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -2993,6 +3094,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3017,6 +3119,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3041,6 +3144,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3065,6 +3169,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3089,6 +3194,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3113,6 +3219,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3137,6 +3244,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3161,6 +3269,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3185,6 +3294,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3209,6 +3319,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3233,6 +3344,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3257,6 +3369,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3281,6 +3394,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3305,6 +3419,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3329,6 +3444,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3353,6 +3469,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3377,6 +3494,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3401,6 +3519,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3425,6 +3544,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3449,6 +3569,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3473,6 +3594,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3497,6 +3619,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3521,6 +3644,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3545,6 +3669,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3569,6 +3694,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3593,6 +3719,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3617,6 +3744,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3641,6 +3769,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3665,6 +3794,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3689,6 +3819,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3713,6 +3844,7 @@
    },
    "result": null,
    "settlement_source": null,
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3737,6 +3869,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASADAVIS23-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3761,6 +3894,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASTJOHNSON12-5",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3785,6 +3919,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-INDOTOPPIN1-5",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 4.66,
    "state": "won"
@@ -3809,6 +3944,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASADAVIS23-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3833,6 +3969,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-WASTJOHNSON12-5",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3857,6 +3994,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-20",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3881,6 +4019,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-INDOTOPPIN1-5",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -55.74,
    "state": "lost"
@@ -3905,6 +4044,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-130",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3929,6 +4069,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-133",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3953,6 +4094,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-140",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -3978,6 +4120,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON31",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -56.74,
    "state": "lost"
@@ -4003,6 +4146,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-20",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4028,6 +4172,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTD-26DEC20NYJARI-ARIKSLOVIS17-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4053,6 +4198,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON31",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -56.74,
    "state": "lost"
@@ -4078,6 +4224,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4103,6 +4250,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20WASBKN-BKN",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4128,6 +4276,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SHUGTWN-140",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 0.93,
    "state": "won"
@@ -4153,6 +4302,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON31",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 36.35,
    "state": "won"
@@ -4178,6 +4328,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16UCHDAN-DAN",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4203,6 +4354,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-130",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4228,6 +4380,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16GSWIND-INDKOUBRE10-20",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -89.69,
    "state": "lost"
@@ -4253,6 +4406,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16UWGAUGA-UGA6",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 1.86,
    "state": "won"
@@ -4278,6 +4432,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16UWGAUGA-UGA7",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 1.86,
    "state": "won"
@@ -4303,6 +4458,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16UWGAUGA-UGA8",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 2.79,
    "state": "won"
@@ -4328,6 +4484,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SHUGTWN-140",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 8.42,
    "state": "won"
@@ -4353,6 +4510,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-130",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4378,6 +4536,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16UCHDAN-DAN",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4403,6 +4562,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20HOUTOR-HOU",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4428,6 +4588,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20HOUTOR-TOR",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4453,6 +4614,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-MEM",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4478,6 +4640,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20WASBKN-WAS",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4503,6 +4666,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-140",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4528,6 +4692,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBUNDESLIGA1HSCORE-26DEC18BMUSVW-BMU2SVW1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4553,6 +4718,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBUNDESLIGA1HTOTAL-26DEC18BMUSVW-4",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4578,6 +4744,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBUNDESLIGASCORE-26DEC18BMUSVW-BMU1SVW1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4603,6 +4770,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBUNDESLIGASCORE-26DEC18BMUSVW-BMU2SVW0",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4628,6 +4796,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBUNDESLIGASCORE-26DEC18BMUSVW-BMU3SVW0",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4653,6 +4822,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC17BELMIR-BEL",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4678,6 +4848,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTD-26DEC20JACHOU-JACLALLEN5-1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4703,6 +4874,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HSCORE-26DEC18LECINT-LEC1INT1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4728,6 +4900,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HSCORE-26DEC18LECINT-LEC1INT2",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4753,6 +4926,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HSPREAD-26DEC18FROLAZ-FRO2",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4778,6 +4952,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HTOTAL-26DEC18LECINT-4",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4803,6 +4978,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-140",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4828,6 +5004,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-133",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4853,6 +5030,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-136",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4878,6 +5056,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16NGXYAN-YAN",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -4903,6 +5082,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16ALAUSF-ALA34",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 0.93,
    "state": "won"
@@ -4928,6 +5108,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16ALAUSF-203",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 6.54,
    "state": "won"
@@ -4953,6 +5134,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16NAUWVU-113",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 3.73,
    "state": "won"
@@ -4978,6 +5160,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16NAUWVU-114",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 3.73,
    "state": "won"
@@ -5003,6 +5186,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-133",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5028,6 +5212,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-136",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5053,6 +5238,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17DELSTON-136",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5078,6 +5264,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO0LAZ2",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5103,6 +5290,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO1LAZ2",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5128,6 +5316,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HTOTAL-26DEC18FROLAZ-4",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5153,6 +5342,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEASCORE-26DEC18FROLAZ-FRO1LAZ1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5178,6 +5368,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEASCORE-26DEC18FROLAZ-FRO1LAZ2",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5203,6 +5394,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEASCORE-26DEC18FROLAZ-FRO2LAZ1",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5228,6 +5420,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEASCORE-26DEC18FROLAZ-FRO2LAZ2",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5253,6 +5446,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16TSANAK-TSA",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5278,6 +5472,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16COPLEK-COP",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5303,6 +5498,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA2D-26DEC16CLEORL-ORLJSUGGS4",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 1.86,
    "state": "won"
@@ -5328,6 +5524,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA2D-26DEC16CLEORL-ORLJSUGGS4",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 1.86,
    "state": "won"
@@ -5353,6 +5550,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16POPCIR-CIR",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5378,6 +5576,7 @@
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA2D-26DEC16CLEORL-ORLJSUGGS4",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": -95.34,
    "state": "lost"
@@ -5403,6 +5602,7 @@
    },
    "result": "yes",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16MARJEO-MAR",
+   "settlement_observed_at": "2026-12-17T04:11:17Z",
    "graded": true,
    "pnl_cents": 0.93,
    "state": "won"
@@ -5428,6 +5628,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16POPCIR-POP",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5453,6 +5654,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16KARBOE-BOE",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5478,6 +5680,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16KARBOE-KAR",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5503,6 +5706,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16POPCIR-POP",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5528,6 +5732,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC16UTACHI-CHITJONES30-4",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
@@ -5553,6 +5758,7 @@
    },
    "result": null,
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16MILHOU-HOUJSMITH10-3",
+   "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
    "state": "open"
