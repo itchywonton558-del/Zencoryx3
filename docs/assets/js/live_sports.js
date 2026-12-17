@@ -478,6 +478,47 @@
     },
   ];
 
+  /* Spot checks are recorded by hand, with what was compared and what came back. They are not
+     generated, because a generated "verified" badge is worth nothing. */
+  const SPOT_CHECKS = [
+    {
+      when: "2026-12-17",
+      market: "KXNBAPRA-26DEC16GSWIND-INDANEMBHARD2-15",
+      compared: "Resolution: result, settlement_ts, settlement_value against GET /markets/{ticker}",
+      found: "result=yes, settlement_ts=2026-12-17T03:02:05.752695Z, settlement_value=1.0000 — identical to the capture",
+      source: ["API record", "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC16GSWIND-INDANEMBHARD2-15"],
+    },
+    {
+      when: "2026-12-17",
+      market: "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+      compared: "Quote recorded at 03:52:41Z (bid 0.23 / ask 0.34) against the exchange's 1-minute candlestick for that minute",
+      found: "Candle 1797479520 (03:52Z): yes_bid close 0.23, yes_ask close 0.34 — matches the capture",
+      source: ["Candlesticks", "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15/candlesticks?period_interval=1&start_ts=1797478100&end_ts=1797480000"],
+    },
+    {
+      when: "2026-12-17",
+      market: "KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15",
+      compared: "Line, open interest, volume, ask/bid size, close time against GET /markets/{ticker}",
+      found: "floor_strike 14.5, strike_type greater, OI 10.00, volume 10.00, sizes 457.80, close 2026-12-19T01:30:00Z — all as published",
+      source: ["API record", "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16MILHOU-MILBBURRIES0-15"],
+    },
+  ];
+
+  function renderSpotChecks() {
+    const host = Z.q("spotcheck-table");
+    if (!host) return;
+    Z.table(host, {
+      columns: [
+        { label: "Date", mono: true, render: (row) => row.when },
+        { label: "Market", render: (row) => row.market },
+        { label: "What was compared", render: (row) => row.compared },
+        { label: "What came back", render: (row) => row.found },
+        { label: "Source", render: (row) => extLink(row.source[1], row.source[0]) },
+      ],
+      rows: SPOT_CHECKS,
+    });
+  }
+
   const QUESTIONS = [
     {
       id: "Q-K1",
@@ -547,6 +588,7 @@
     renderResolutions(doc);
     renderProvenance(doc);
     renderFlags();
+    renderSpotChecks();
     renderQuestions();
   }
 
@@ -568,6 +610,7 @@
     renderResolutions(null);
     renderProvenance(null);
     renderFlags();
+    renderSpotChecks();
     renderQuestions();
     renderWindowButtons();
   }
