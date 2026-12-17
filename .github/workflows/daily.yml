@@ -25,8 +25,8 @@ jobs:
           python-version: "3.11"
       - run: pip install -r python/requirements.txt
       - run: python python/tests/test_all.py
-      # This scans only verified JSON inputs already in data/inputs/. It does
-      # not invent or scrape odds/stats; missing source adapters are flagged.
+      # Scans only verified JSON inputs already in data/inputs/. It does not
+      # invent or scrape odds/stats; missing source adapters remain flagged.
       - run: python python/run_daily.py
       - name: Persist generated site data and ledger
         run: |
