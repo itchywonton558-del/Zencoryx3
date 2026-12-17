@@ -113,15 +113,18 @@ executed in *this* session and says so.
   unvalidated and the trader builds its daily signal set from generated fixtures. It also called
   `scripts/run_backtest.py`, which is absent from the repository, and passed secret names that do not
   match the trader's expected environment variable names. That combination could not prove safe,
-  verified demo execution and could fail at runtime. The daily workflow now passes no exchange
-  credentials and runs the explicitly labeled `SIMULATED` pipeline lab only. No order was placed by
-  this audit.
-- The automated schedule is therefore a validation/simulation cycle, **not** an automated Kalshi
-  demo-account trading system. Strategy performance from the synthetic lab is not evidence of
-  profitability. Demo order execution remains disabled until verified live inputs, a vetted order
-  path, and end-to-end account acceptance are demonstrated.
-- Verification: installed the repository's declared dependencies in the ignored local `.venv` and
-  ran `.venv/bin/python -m pytest -q tests python/tests` → **251 passed**. Also ran the safe
-  `pipeline.cli paper` simulator, which reported `data_class: SIMULATED`, a valid local ledger, and
-  refused settlement when final-score cells were unverified. This confirms simulator behavior only;
-  no network call, demo account request, or order was made. See `COORDINATION.md` for the audit log.
+  verified demo execution and could fail at runtime.
+- A concurrent session, `arena/6052904a`, merged the stronger fix in PR #33 before this audit's
+  integration: the current daily workflow is read-only, has no exchange credentials or order runner,
+  and runs tests, a registered-source reachability probe, preregistration checks, gated build/site
+  validation, and evidence artifact upload. A workflow regression test was added there. This session's
+  proposed simulated-workflow variant was dropped during rebase so it would not overwrite that work.
+- The automated schedule is therefore a validation cycle, **not** an automated Kalshi demo-account
+  trading system. A local run of the separate `pipeline.cli paper` simulator returned
+  `data_class: SIMULATED`, a valid local ledger, and refused settlement when final-score cells were
+  unverified; that synthetic output is not evidence of profitability. No network call, demo account
+  request, or order was made in this audit. Demo execution remains disabled pending verified live
+  inputs, a vetted execution path, and end-to-end account acceptance. See `COORDINATION.md`.
+- Verification on the rebased checkout: `.venv/bin/python -m pytest -q tests python/tests` →
+  **254 passed**, including the upstream workflow regression test. `python -m pipeline.cli prereg`
+  and `check-site` also passed (7 frozen registrations, 70 internal links, zero secret-scan hits).
