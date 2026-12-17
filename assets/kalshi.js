@@ -4,6 +4,14 @@
 const API = "https://demo-api.kalshi.co/trade-api/v2";
 const SNAPSHOT = "data/site/kalshi_snapshot.json";
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function cents(m, key) {
+  const raw = m[key + "_dollars"];
+  if (raw != null && raw !== "") {
+    const n = Number(raw);
+    return Number.isFinite(n) ? (n * 100).toFixed(2) : "—";
+  }
+  return m[key] ?? "—";
+}
 let snapshot = null;
 let markets = [], history = {}, selected = null, windowSec = 3600, paused = false;
 
@@ -57,8 +65,8 @@ function renderTable(topic) {
   const rows = markets.filter(m => !topic || topicOf(m) === topic)
     .map(m => `<tr data-tk="${esc(m.ticker)}">
       <td>${esc(m.title || m.ticker)}</td><td>${esc(topicOf(m))}</td>
-      <td>${esc(m.last_price ?? "—")}</td><td>${esc(m.yes_bid ?? "—")} / ${esc(m.yes_ask ?? "—")}</td>
-      <td>${esc(m.volume ?? "—")}</td><td>${esc(m.result || m.status || "—")}</td></tr>`).join("");
+      <td>${esc(cents(m, "last_price"))}</td><td>${esc(cents(m, "yes_bid"))} / ${esc(cents(m, "yes_ask"))}</td>
+      <td>${esc(m.volume_fp ?? m.volume ?? "—")}</td><td>${esc(m.result || m.status || "—")}</td></tr>`).join("");
   el.innerHTML = rows || `<tr><td colspan="6" class="mut">No markets.</td></tr>`;
   el.querySelectorAll("tr[data-tk]").forEach(tr => tr.onclick = () => selectMarket(tr.dataset.tk));
 }

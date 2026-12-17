@@ -140,6 +140,9 @@ def snapshot_for_dashboard(client: KalshiClient, out_path: str) -> dict:
             "open_interest": m.get("open_interest"),
             "close_time": m.get("close_time"), "status": m.get("status"),
             "result": m.get("result"),
+            **{field: m.get(field) for field in (
+                "yes_bid_dollars", "yes_ask_dollars", "no_bid_dollars", "no_ask_dollars",
+                "last_price_dollars", "volume_fp", "open_interest_fp")},
         })
         try:
             data["orderbooks"][m["ticker"]] = client.orderbook(m["ticker"]).get("orderbook", {})
