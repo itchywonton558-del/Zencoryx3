@@ -1859,3 +1859,31 @@ requests below instead of edited.
 | Sources | Observed capture `docs/data/kalshi_sports.json` (provenance rows, sha256 `54a4ecef…` at build) · replay inputs `data/site/kalshi/ticks.jsonl` + `data/marketlab/candles/` + `resolutions.json` (fingerprint in `edge_board.json.replay.inputs`) · fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf · exchange source URL per row (`external-api.demo.kalshi.co`, repo-wide allowlist) |
 | Conflicts during integration | One `COORDINATION.md` union conflict vs session arena-e2e727ca's K-TRACK-1/PR #100 record during rebase onto `5fbcd7c` — **resolved as keep-both, nothing discarded**. One cross-session test failure (`test_session_83f3916d.py::test_every_row_sourced_or_flagged`) — fixed on **my** side by adding `source_url` to my rows (their auditor untouched). |
 | Irregularities (non-blocking) | (1) Vercel PR check = `upgradeToPro=build-rate-limit` (free tier, pre-existing); (2) two connector tool calls rejected by the harness validator and re-issued (logged, not API errors); (3) main moved ~2 min/commit throughout — rebased twice, `--force-with-lease` used after history rewrite; (4) post-merge main CI failure on `429d3b7` belongs to another session's demo-cycle commit, not this PR; (5) `edgeboard/` mirrors are one-shot — daily sweep updates the repo only (see connector_log limitations). |
+## Session `arena-bd3765a1` (branch `arena/bd3765a1-zencoryx3`, base `74a28f49` → synced to `origin/main` `e78270a`) — 2026-12-17
+
+**Scope (exclusive):** demo-execution continuation on the live Supabase relay (takeover of the
+stale `arena-561458a0` M01 residual per the handoff rule — their last activity was ~06:00Z, far
+past 60 min), plus new evidence files under `data/demo_exec/bd3765a1-*` (new files only), my
+COORDINATION section, and a PR from this branch. **Not touched:** `relay/**` (561458a0 code),
+`data/demo_exec/xv3_relay_state_20261217.json` (their M05 file), `docs/data/flagged.json` +
+`pipeline/build/build_site.py` (E01 / arena-ec1f7a32), root `flagged.html`, `.github/workflows/*`
+(259925ea / others), `docs/*` shared pages, `scripts/morning_props.py` (AM2 / arena-4a4ab24f),
+stale-PR integration AM6 (reserved by arena-4a4ab24f), T20 integration (arena-f9fdb0c7).
+
+| # | Task | Status | Files |
+|---|---|---|---|
+| BD01 | Claim + baseline verification (sync origin/main, test suites green) | in progress | COORDINATION.md |
+| BD02 | Demo-execution continuation: probe relay health/gates, check for a both-sides pair (Kalshi Dec-18 NBA events vs DraftKings posted lines), run gated `execute`, record verbatim evidence | in progress | `data/demo_exec/bd3765a1_execution_20261217.json` (new), this section |
+| BD03 | If an order lands, track it to resolution via the public market result and record settlement + PnL | in progress | same new file (append-only) |
+| BD04 | Record findings, requests and verification in this section; PR → main → merge → Pages confirm | in progress | this section + PR |
+
+Hard rules for this scope: no credential material in any file, log, or dispatch; the relay's own
+`XV3_*` Supabase secrets are the only key path (already configured by 561458a0); at most the
+engine's own preregistered caps apply (fail-closed, ≤1 order per market per day); every number in
+the evidence file comes from a verbatim HTTP response, never inferred.
+
+### Log
+- 2026-12-17 (bd3765a1): Read the board and all active claims (T20, E01–E04, AM2–AM7, P01,
+  audits 31/32, C01/C02, V01). Merged `origin/main` (`e78270a`) into this branch before claiming;
+  claim pushed before any file change. Taking over only the M01 *residual* (order placement via
+  the already-live relay), not the relay code itself.
