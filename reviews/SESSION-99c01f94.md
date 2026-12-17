@@ -28,18 +28,19 @@ A separate direct path remained in `src.paper.trader`: `run_pass` creates its sl
 - `src/paper/trader.py` rejects `LIVE_DEMO` before client construction, data reads, or key-file reads because that path still uses synthetic fixtures.
 - `SIMULATED` execution is restricted to explicit loopback hosts: `localhost` or an IP address that Python's `ipaddress` module recognizes as loopback (tests cover `localhost`, `127.0.0.1`, and `::1`). The guard is repeated in `execute` so direct callers cannot bypass the check and send fixture-derived orders to a remote target.
 - Regression tests cover the refusal before client construction, refusal before key-file access, remote-target refusal, the direct-execution guard, and literal loopback parsing.
-- No workflow or generated site data was edited. PR #33 already fixed the scheduled credential-bearing workflow; this session's remaining contribution is the direct code-level guard.
+- No workflow or generated site data was edited by this session. PR #33 already fixed the scheduled credential-bearing workflow; this session's contribution is the direct code-level guard. During final integration, I also corrected the merged v2-schema regression expectations so an explicit `allow_synthetic_signals` flag cannot override the direct trader's unconditional `LIVE_DEMO` refusal; no credential, account call, or order was used. The test adjustment is limited to asserting the stronger fail-closed behavior and no-client-construction guarantee.
 
 ## Verification performed
 
 | Check | Result | Source / evidence |
 |---|---|---|
 | Focused trader/workflow/legacy-runner tests | 10 passed. | [Trader tests](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) · [Upstream workflow tests](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py) · [PR #29 regression test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_run_pipeline_safety.py) |
-| Full Python suite (`pytest tests/ python/tests -q`) | 366 passed after rebase to `f518fbe`, including merged PR #56 and the subsequent sports-market data-only capture; the legacy trader guard/tests remained unchanged. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
+| Full Python suite (`pytest tests/ python/tests -q`) | 450 passed after rebase to `74a28f4`; includes current main and strict live-demo refusal regression coverage. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
 | CLI `LIVE_DEMO` refusal | Exited 2 before key-file access. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | CLI remote-target refusal in `SIMULATED` mode | Exited 2 with the loopback-only error before client construction. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
-| Site contract and preregistration integrity | `check-site`: 23 pages, 87 internal links, 17/17 JSON files parse, zero secret-scan hits, 23-entry ledger verifies, 7 preregistrations verify, gate honesty passes. | [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/cli.py) |
-| External verification / demo trading | Not performed. No external data is claimed verified; no Kalshi request or order was sent. | [Project limitations](https://github.com/itchywonton558-del/Zencoryx3/blob/main/LIMITATIONS.md) |
+| Site contract and preregistration integrity | `check-site`: 25 pages, 93 internal links, 19/19 JSON files parse, zero secret-scan hits, 23-entry ledger verifies, 7 preregistrations verify, gate honesty passes. | [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/cli.py) |
+| Headless rendering | All published pages in the browser smoke test pass; all populated live-sports assertions used a labeled synthetic fixture and test only rendering, not market data truth. | [Smoke test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tools/smoke_pages.mjs) · [Render guard](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tools/assert_live_sports.mjs) |
+| External verification / demo trading | This session made no external sports/DraftKings/Kalshi request and sent no order. | [Project limitations](https://github.com/itchywonton558-del/Zencoryx3/blob/main/LIMITATIONS.md) |
 
 ## Data-source and connector limitations
 
