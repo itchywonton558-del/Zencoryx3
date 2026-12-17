@@ -32,11 +32,28 @@
 
   <div class="pill-row" style="margin-bottom:12px">
     <span id="capture-badge" class="badge neutral">loading</span>
+    <span id="live-dot" class="live-dot" title="Auto-poll status" aria-hidden="true"></span>
     <span class="small muted" id="capture-note">reading the capture document…</span>
-    <button id="reload-btn" type="button" class="badge neutral" style="cursor:pointer">Refresh capture</button>
+    <span id="ws-badge" class="badge neutral" title="WebSocket probe to the demo exchange">WS: probing…</span>
+    <button id="reload-btn" type="button" class="badge neutral" style="cursor:pointer">Refresh now</button>
+    <button id="pause-btn" type="button" class="badge neutral" aria-pressed="false" style="cursor:pointer">Pause auto-poll</button>
   </div>
+  <p class="small muted" style="margin:-4px 0 12px">
+    This board auto-polls the capture document every 30 seconds and shows its age. The capture itself is
+    rewritten by the scheduled job every 30 minutes, so “live” here means <em>fresh capture, polled</em> —
+    not tick-level streaming. The WebSocket badge reports whether the browser can open the demo feed
+    directly; if it cannot, the page keeps polling the capture and says so. No price is ever invented
+    between captures.
+  </p>
 
   <div class="grid cols-4" id="board-stats" style="margin-bottom:16px"></div>
+
+  <h2>Open events — what settles next</h2>
+  <p class="small muted">
+    Open markets sorted by close time. The countdown is to the exchange's stated close; after it, the
+    market moves to <em>Resolved</em> below with the outcome the exchange records (yes / no).
+  </p>
+  <div id="events-strip"></div>
 
   <h2>Topics</h2>
   <div class="pill-row" id="league-chips" style="margin-bottom:12px"></div>
@@ -88,7 +105,10 @@
   <p class="small muted">
     Detected from consecutive quoted points in the capture, like-for-like (a trade close is only
     compared with the previous trade close). The cause is <em>not</em> asserted: a price move is
-    recorded, an explanation is not invented. Each row links to the exchange record.
+    recorded, an explanation is not invented. Each row links to the exchange record, to the
+    <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Kalshi Canvas</a> trending
+    view, and to a news search for the market title at that time — the search is a <em>candidate</em>
+    starting point for a human to check, never a claim that the headline caused the move.
   </p>
   <div id="jump-table"></div>
 
@@ -134,24 +154,29 @@
   <div id="question-table"></div>
 
   <h2>Suggestions to make this board more live</h2>
-  <p class="small muted">Ordered by what would change a decision soonest. None of them is done yet; each says what would block it.</p>
+  <p class="small muted">Ordered by what would change a decision soonest. Status is honest: <em>done</em> means it is in this build, <em>proposed</em> means it needs a decision or internet egress.</p>
   <ol class="prose">
-    <li><strong>Poll the public endpoints from the browser.</strong> The page already reads a static
-      capture. A 30-second poll of <code>/markets?series_ticker=…</code> would move quotes without a
-      redeploy. <em>Blocker:</em> the exchange's cross-origin policy is unverified from here, so the
-      poll would have to fail softly and fall back to the capture.</li>
-    <li><strong>Subscribe to the WebSocket</strong> (<code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code>)
-      for tick-level updates instead of 30-minute captures. <em>Blocker:</em> same origin question,
-      plus the capture would need to keep a rolling window rather than a full rewrite.</li>
+    <li><strong>Auto-poll the capture from the browser (done).</strong> The page re-reads
+      <code>data/kalshi_sports.json</code> every 30 seconds, shows the capture age, and pauses on demand.
+      <em>Limit:</em> the capture itself is rewritten every 30 minutes by the scheduled job, so the
+      freshest quote is at most ~30 minutes old. Direct browser polling of
+      <code>/markets?series_ticker=…</code> is still blocked by the unverified cross-origin policy.</li>
+    <li><strong>Probe the WebSocket and report honestly (done, fail-soft).</strong> The page attempts
+      <code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code> and shows the result in the
+      <em>WS</em> badge. If the browser cannot open it, the badge says so and the capture poll carries
+      the page. Tick-level streaming still needs the capture to keep a rolling window.</li>
     <li><strong>Keep 24 hours of 1-minute candles and drop the rest.</strong> The document is ~450 KB;
       most of it is history nobody scrolls. <em>No blocker</em> — it is a pruning rule, and the page
       already draws only the selected window.</li>
-    <li><strong>Attach a timestamped news feed to jumps.</strong> The jump list is honest but silent:
-      it says a price moved and refuses to say why. A feed with stable URLs, matched by time and then
-      reviewed by a human, is the only version of that feature that stays honest.</li>
+    <li><strong>Attach a timestamped news feed to jumps (partial).</strong> Each jump now links to a
+      news search for the market title at that time, labelled as a candidate starting point. A feed
+      with stable URLs, matched by time and then reviewed by a human, is the only version of that
+      feature that stays honest.</li>
     <li><strong>Join props to the injury and minutes models.</strong> <code>pipeline/core/minutes.py</code>
       already models top-8 minutes shares and replacement shares. Joining that to a prop's line is the
-      shortest path from "a quote" to "a view", and it still needs verified game logs (K-F6).</li>
+      shortest path from "a quote" to "a view", and it still needs verified game logs (K-F6). The
+      <a href="props.html">daily props board</a> is the first step: it shows every prop with its gate
+      reasons instead of a pick.</li>
   </ol>
 
   <h2>How this page is produced</h2>

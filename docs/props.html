@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily props &amp; parlays · Zencoryx3</title>
+<meta name="description" content="The morning player-props board for the NBA, NFL, NCAAF, NCAAB-M and NCAAB-W: a prop is posted only when the model number beats the price on offer. Most days that is a few strong picks — or none.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Props surface · NBA · NFL · NCAAF · NCAAB-M · NCAAB-W</p>
+    <h1>Daily props &amp; parlays</h1>
+    <p class="lede">
+      Every morning the board covers the day's player props across the five leagues. A prop is posted
+      <strong>only</strong> where the model number beats the price being offered — a few strong picks,
+      never a long list. A board with nothing posted is the normal result, not a failure.
+    </p>
+  </section>
+
+  <div id="board-stats"></div>
+  <div id="board-badge"></div>
+
+  <h2>Morning board</h2>
+  <p class="prose">
+    Captured player props, grouped by league, from the demo-exchange capture. The model number and the
+    DraftKings price are separate columns on purpose: nothing in the edge column is filled until both
+    exist and are sourced. Blank means unverified.
+  </p>
+  <div class="chip-row" id="league-filter"></div>
+  <div id="prop-board"></div>
+
+  <h2>Bet surface — what actually gets posted</h2>
+  <p class="prose">
+    The posting rule, exactly as given: <em>post only the bets where the numbers beat the price
+    DraftKings is offering.</em> Most days that comes down to a few strong picks, not a long list.
+    The bet table below is intentionally separate from the projection board above and never mixes with it.
+  </p>
+  <div id="bet-board"></div>
+  <div id="bet-gate"></div>
+
+  <h2>Daily parlays — the 9-of-10 club</h2>
+  <p class="prose">
+    A parlay candidate is a player who has <strong>cleared their line in 9 of their last 10 games</strong>,
+    evidenced by per-player game logs (minutes, points, rebounds, assists, opponent). Candidates are
+    never inferred from reputation or a single hot week: each leg needs a 10-game ledger or it does not
+    enter the card. Every parlay prints the naive product <em>and</em> the measured-correlation price —
+    the product alone is refused.
+  </p>
+  <div id="parlay-card"></div>
+
+  <h2>How a prop gets from the board to the bet table</h2>
+  <ol class="prose">
+    <li><strong>Line captured.</strong> Player, prop type and strike come from an official feed row
+      (series, ticker, <code>floor_strike</code>, <code>strike_type</code>) with a retrieval time and
+      SHA-256. No row is invented, including for college players.</li>
+    <li><strong>Model number estimated.</strong> Two independent estimators produce a probability of
+      clearing the line; their disagreement is published beside the point estimate.</li>
+    <li><strong>Price compared.</strong> The model price must beat the offered price after fees at the
+      intended size. The comparison is made against the price actually executable — the DraftKings
+      price when a licensed feed is connected, and the gap is tracked as
+      <a href="flagged.html">F-06</a> until then.</li>
+    <li><strong>Availability checked.</strong> Rotation availability is its own column: a prop that
+      ignores who is out is a minutes bet that was never priced.</li>
+    <li><strong>Sealed before tip.</strong> The posted hash goes into the
+      <a href="ledger.html">ledger</a> before the game starts and is verified after settlement.</li>
+  </ol>
+
+  <h2>Provenance</h2>
+  <div id="provenance"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/props.js"></script>
+</body>
+</html>
