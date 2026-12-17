@@ -1,28 +1,560 @@
 {
- "generated_at": "2026-12-17T04:05:33Z",
- "data_class": "GATED",
+ "generated_at": "2026-12-17T16:18:34Z",
+ "data_class": "OBSERVED",
  "banner": {
-  "report_revision_time": null,
-  "retrieval_time": null,
-  "report_sha256": null,
-  "status": "UNVERIFIED",
-  "reason": "no injury PDF retrieved in this environment",
+  "report_revision_time": "2026-12-17 09:45 AM ET",
+  "retrieval_time": "2026-12-17T16:01:55Z",
+  "report_sha256": "b65ed32d2b60dc9628a26415e6e31d371405245ab426747cb6e584fdc524a1bb",
+  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
+  "hub_url": "https://www.nba.com/players/injury-report",
+  "status": "VERIFIED",
+  "reason": "official NBA injury report retrieved and parsed; both the report's own revision time and our retrieval time are shown",
   "display_rule": "show BOTH the report's own revision time and our retrieval time"
  },
- "reports": [],
+ "reports": [
+  {
+   "report_id": "Injury-Report_2026-12-17_12_00AM.pdf",
+   "report_revision_time": "2026-12-17 12:00 AM ET",
+   "retrieved_at": "2026-12-17T15:50:00Z",
+   "sha256": "317c85dbfea0cbfec8290d5a55d69599a10e942990b216d44b504aaf6d6f823d",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_12_00AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_12_15AM.pdf",
+   "report_revision_time": "2026-12-17 12:15 AM ET",
+   "retrieved_at": "2026-12-17T15:50:01Z",
+   "sha256": "218b54a3012619f630224ce4cbe58038d30ce48be16d67a6aaac9aa2426aabef",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_15AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_12_15AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_12_30AM.pdf",
+   "report_revision_time": "2026-12-17 12:30 AM ET",
+   "retrieved_at": "2026-12-17T15:50:01Z",
+   "sha256": "40f110b89cc6d073580bd8af3de5eafff861f401469ccb06cb0c270c86261c6b",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_12_30AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_12_45AM.pdf",
+   "report_revision_time": "2026-12-17 12:45 AM ET",
+   "retrieved_at": "2026-12-17T15:50:01Z",
+   "sha256": "48417e0207926f62e8e3c13cc3d472c01bf073307d94797ceb825061d83b31d4",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_12_45AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_00AM.pdf",
+   "report_revision_time": "2026-12-17 10:00 AM ET",
+   "retrieved_at": "2026-12-17T15:55:07Z",
+   "sha256": "59de5a611c967d146e934f950e42ed75f96afd07e95453ba9fd73ee9e9009359",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_00AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_00AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_15AM.pdf",
+   "report_revision_time": "2026-12-17 10:15 AM ET",
+   "retrieved_at": "2026-12-17T15:55:08Z",
+   "sha256": "bbf0b6d992b3c25f4b8f8dce4efb44a5ddeb7b11ff5e88ffd3e8a07900f91bb7",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_15AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_15AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_30AM.pdf",
+   "report_revision_time": "2026-12-17 10:30 AM ET",
+   "retrieved_at": "2026-12-17T15:55:08Z",
+   "sha256": "f4f903bdf22bdf60f7fdf80e41d3fbbbbde62d1123e7c257af213f6c862f7f59",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_30AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_30AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_10_45AM.pdf",
+   "report_revision_time": "2026-12-17 10:45 AM ET",
+   "retrieved_at": "2026-12-17T15:55:08Z",
+   "sha256": "586bffd98381cab8fc0658b7d6b5e24663f15b2dd234659dbd8eff9ea561d83d",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_45AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_00AM.pdf",
+   "report_revision_time": "2026-12-17 09:00 AM ET",
+   "retrieved_at": "2026-12-17T16:01:54Z",
+   "sha256": "23de631b91a4ee2f78e5e2cff528f23dfa77d12ccce8d02795d9d8c16a913836",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_00AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_00AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_15AM.pdf",
+   "report_revision_time": "2026-12-17 09:15 AM ET",
+   "retrieved_at": "2026-12-17T16:01:54Z",
+   "sha256": "22248d2147dbfdd104bca0efce9b9f6e00009a422eb8a10e50c9f5029eddbebf",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_15AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_15AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_30AM.pdf",
+   "report_revision_time": "2026-12-17 09:30 AM ET",
+   "retrieved_at": "2026-12-17T16:01:54Z",
+   "sha256": "b7afc45fb625f50759342745cc71451836c587249bd725d7efc4423ff3c14b13",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_30AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_30AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_09_45AM.pdf",
+   "report_revision_time": "2026-12-17 09:45 AM ET",
+   "retrieved_at": "2026-12-17T16:01:55Z",
+   "sha256": "b65ed32d2b60dc9628a26415e6e31d371405245ab426747cb6e584fdc524a1bb",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_09_45AM.txt"
+  }
+ ],
+ "latest_rows": [
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Dallas Mavericks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Brown, Jaylen",
+   "reason": "Injury/Illness - Left Hamstring Injury Management",
+   "status": "Questionable",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Hukporti, Ariel",
+   "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear",
+   "status": "Out",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Philon Jr., Labaron",
+   "reason": "Injury/Illness - Illness",
+   "status": "Questionable",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "DAL@PHI",
+   "player": "Wade, Dean",
+   "reason": "Injury/Illness - Left Hamstring Injury Management",
+   "status": "Questionable",
+   "team": "Philadelphia 76ers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Holiday, Jrue",
+   "reason": "Injury/Illness - Left Shoulder Strain",
+   "status": "Doubtful",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Krejci, Vit",
+   "reason": "Injury/Illness - Left Ankle Fracture",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Lillard, Damian",
+   "reason": "Injury/Illness - Right Calf Injury Management",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Sharpe, Shaedon",
+   "reason": "Injury/Illness - Right Meniscus Surgery",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": "Yang, Hansen",
+   "reason": "Injury/Illness - Left Ankle Sprain",
+   "status": "Out",
+   "team": "Portland Trail Blazers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "POR@IND",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Indiana Pacers"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Castro, Rafael",
+   "reason": "G League - Two- Way",
+   "status": "Doubtful",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Gueye, Mouhamed",
+   "reason": "Injury/Illness - Left Foot Fracture",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Johnson, Jalen",
+   "reason": "Injury/Illness - Left Ankle Sprain",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "McCollum, CJ",
+   "reason": "Injury/Illness - Left Calf Strain",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Newell, Asa",
+   "reason": "Injury/Illness - Left Great toe surgery",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Veesaar, Henri",
+   "reason": "Injury/Illness - Right ACL Repair / Surgery",
+   "status": "Out",
+   "team": "Atlanta Hawks"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Holmes II, DaRon",
+   "reason": "G League - On Assignment",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Hopkins, Bryce",
+   "reason": "G League - Two- Way",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Jones, Spencer",
+   "reason": "Injury/Illness - Left Thumb Sprain",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/17/2026",
+   "game_time": "09:00(ET)",
+   "matchup": "ATL@DEN",
+   "player": "Whitmore, Cam",
+   "reason": "G League - Two- Way",
+   "status": "Out",
+   "team": "Denver Nuggets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "GSW@TOR",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Golden State Warriors"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "GSW@TOR",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Toronto Raptors"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "NYK@WAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "New York Knicks"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "NYK@WAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Washington Wizards"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "OKC@CHA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Oklahoma City Thunder"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "OKC@CHA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Charlotte Hornets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "CLE@DET",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Cleveland Cavaliers"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "CLE@DET",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Detroit Pistons"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "ORL@BKN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Orlando Magic"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "ORL@BKN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Brooklyn Nets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "UTA@BOS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Utah Jazz"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "UTA@BOS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Boston Celtics"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "CHI@SAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Chicago Bulls"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "CHI@SAS",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "San Antonio Spurs"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "HOU@MEM",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Houston Rockets"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "HOU@MEM",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Memphis Grizzlies"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "LA Clippers"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Miami Heat"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAL@MIN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Los Angeles Lakers"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAL@MIN",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Minnesota Timberwolves"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "PHX@MIL",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Phoenix Suns"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "PHX@MIL",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Milwaukee Bucks"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "SAC@NOP",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "Sacramento Kings"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "SAC@NOP",
+   "player": null,
+   "reason": null,
+   "status": "NOT YET SUBMITTED",
+   "team": "New Orleans Pelicans"
+  }
+ ],
+ "latest_columns": [
+  "game_date",
+  "game_time",
+  "matchup",
+  "team",
+  "player",
+  "status",
+  "reason"
+ ],
  "status_changes": [],
  "diff_contract": {
-  "key": "(report_id, player_id)",
+  "key": "(matchup, team, player)",
   "compared_fields": [
    "status",
-   "reason",
-   "expected_return"
+   "reason"
   ],
   "emits": "status_change rows with previous/current status + both timestamps",
   "storage": "every PDF stored with retrieval timestamp + sha256; consecutive reports diffed; nothing is overwritten"
  },
  "coverage_requirement": "player game logs are captured for at least every player who appears on an injury report",
- "players_needing_logs": 0,
- "players_with_logs": 0,
- "note": "Table is intentionally empty: the official PDF was not reachable from here."
+ "players_needing_logs": 19,
+ "players_with_logs": 17,
+ "players_missing_logs": [
+  "Hukporti, Ariel",
+  "Krejci, Vit"
+ ],
+ "game_log_rows": 10109,
+ "distinct_players_with_logs": 599,
+ "note": "Latest official revision parsed: 45 rows (19 named players, 26 team placeholders). 12 stored revisions, each with retrieval time + sha256. Game logs: 10109 rows across 599 players (name-matched injury 'Last, First' to box-score 'First Last')."
 }

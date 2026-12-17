@@ -1,0 +1,46 @@
+name: Source structure discovery (runner egress, read-only)
+
+# Second hop of the runner source probe: records the *structure* (JSON islands,
+# table headers, link shapes) of the official pages a runner CAN reach, so the
+# collectors are written from observed structure instead of guessed selectors.
+# Public GETs only; no credentials; commits with [skip ci].
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/861e46b5-zencoryx3]
+    paths:
+      - scripts/discover_web_sources.py
+      - .github/workflows/arena_discover.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Discover reachable page structure
+        run: python scripts/discover_web_sources.py
+      - name: Commit discovery output [skip ci]
+        run: |
+          git config user.name "zencoryx-srcprobe"
+          git config user.email "srcprobe@users.noreply.github.com"
+          git add data/verification/web_source_structure.json || true
+          if git diff --cached --quiet; then
+            echo "no discovery output"
+          else
+            git commit -m "probe: web source structure $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

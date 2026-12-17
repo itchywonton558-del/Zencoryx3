@@ -26,10 +26,15 @@
 
   <div class="grid cols-4" id="inj-stats" style="margin-bottom:16px"></div>
 
+  <h2>Latest revision — official table</h2>
+  <p class="small muted" id="latest-note"></p>
+  <div id="latest-table"></div>
+
   <h2>Report timeline</h2>
   <div id="reports-table"></div>
 
   <h2>Detected status changes</h2>
+  <p class="small muted">Diff of the latest stored revision against the one immediately before it, keyed on (matchup, team, player).</p>
   <div id="changes-table"></div>
 
   <h2>Diff contract</h2>
@@ -62,19 +67,33 @@
     const inj = await Z.data("injuries.json");
     const b = inj.banner;
 
-    Z.banner(Z.q("inj-banner"), {
-      tone: "blocked",
-      title: "No injury report stored — revision time and retrieval time are both unknown",
-      text: b.reason + ". Display rule: " + b.display_rule + ".",
-      items: [
-        "report revision time: " + (b.report_revision_time || "null"),
-        "retrieval time: " + (b.retrieval_time || "null"),
-        "report sha256: " + (b.report_sha256 || "null"),
-      ],
-    });
+    const hasReports = (inj.reports || []).length > 0;
+    Z.banner(Z.q("inj-banner"), hasReports
+      ? {
+          tone: "ok",
+          title: "Official NBA injury report stored — revision " + b.report_revision_time +
+                 ", retrieved " + b.retrieval_time,
+          text: b.reason + ". Display rule: " + b.display_rule + ".",
+          items: [
+            "report revision time: " + b.report_revision_time,
+            "our retrieval time: " + b.retrieval_time,
+            "report sha256: " + b.report_sha256,
+            b.pdf_url ? "official PDF: " + b.pdf_url : "official PDF: —",
+          ],
+        }
+      : {
+          tone: "blocked",
+          title: "No injury report stored — revision time and retrieval time are both unknown",
+          text: b.reason + ". Display rule: " + b.display_rule + ".",
+          items: [
+            "report revision time: " + (b.report_revision_time || "null"),
+            "retrieval time: " + (b.retrieval_time || "null"),
+            "report sha256: " + (b.report_sha256 || "null"),
+          ],
+        });
 
     Z.stats(Z.q("inj-stats"), [
-      { label: "Reports stored", value: inj.reports.length, tone: "warn" },
+      { label: "Reports stored", value: inj.reports.length, tone: hasReports ? "ok" : "warn" },
       { label: "Status changes detected", value: inj.status_changes.length },
       { label: "Players needing logs", value: inj.players_needing_logs },
       { label: "Players with logs", value: inj.players_with_logs, tone: "warn" },
@@ -88,7 +107,28 @@
         { key: "report_revision_time", label: "Report revision time" },
         { key: "retrieved_at", label: "Our retrieval time" },
         { key: "sha256", label: "SHA-256", mono: true },
+        { key: "rows_parsed", label: "Rows parsed", num: true },
         { key: "url", label: "Source", render: (r) => (r.url ? Z.link(r.url, "official PDF") : "—") },
+      ],
+    });
+
+    Z.q("latest-note").textContent = hasReports
+      ? "Parsed from " + b.pdf_url + " — revision " + b.report_revision_time +
+        ", retrieved " + b.retrieval_time + ". Every row carries its source; " +
+        "\"NOT YET SUBMITTED\" rows are teams that had not filed a report at this revision."
+      : "No report stored.";
+
+    Z.table(Z.q("latest-table"), {
+      rows: inj.latest_rows || [],
+      empty: "No parsed injury rows — the official PDF was not retrieved.",
+      columns: [
+        { key: "game_date", label: "Game date" },
+        { key: "game_time", label: "Time" },
+        { key: "matchup", label: "Matchup", mono: true },
+        { key: "team", label: "Team" },
+        { key: "player", label: "Player" },
+        { key: "status", label: "Status" },
+        { key: "reason", label: "Reason" },
       ],
     });
 

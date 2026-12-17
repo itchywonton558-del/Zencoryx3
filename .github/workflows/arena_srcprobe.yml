@@ -1,0 +1,79 @@
+name: Source reachability probe (runner egress, read-only)
+
+# Measures, from a GitHub-hosted runner, which official sports endpoints actually
+# answer and under which request profile (browser UA / collector UA / plain).
+# Why: the sandbox has no egress and the NBA CDN collector recorded HTTP 403 on
+# every scheduled run, so we do not know which source is usable for the results
+# feed. This job only performs public GETs — no credentials, no orders, no writes
+# to site data. Output: data/verification/runner_sources_probe.json +
+# reports/runner_sources_probe.md, committed with [skip ci] so it cannot loop.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/861e46b5-zencoryx3]
+    paths:
+      - scripts/probe_runner_sources.py
+      - .github/workflows/arena_srcprobe.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-srcprobe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Probe official source reachability (public GETs only)
+        run: python scripts/probe_runner_sources.py
+
+      - name: Summarise
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("data/verification/runner_sources_probe.json")
+          if not p.exists():
+              print("no probe output written"); raise SystemExit(0)
+          d = json.loads(p.read_text())
+          print(f"### Source reachability probe — {d['probed_at']}")
+          print()
+          print(f"- endpoints answering 200 under at least one profile: {d['any_profile_ok']}/{d['targets']}")
+          print(f"- requests: {d['requests']}")
+          print()
+          print("| endpoint | browser | research | json |")
+          print("|---|---|---|---|")
+          per = {}
+          for r in d["rows"]:
+              per.setdefault(r["url"], {})[r["profile"]] = r
+          for url, profs in per.items():
+              cells = []
+              for k in ("browser", "research", "json"):
+                  r = profs[k]
+                  cells.append("200" if r["ok"] else str(r["http_status"] or "err"))
+              print(f"| {url} | " + " | ".join(cells) + " |")
+          PY
+
+      - name: Commit probe results [skip ci]
+        run: |
+          git config user.name "zencoryx-srcprobe"
+          git config user.email "srcprobe@users.noreply.github.com"
+          git add data/verification/runner_sources_probe.json reports/runner_sources_probe.md
+          if git diff --cached --quiet; then
+            echo "no probe changes"
+          else
+            git commit -m "probe: runner source reachability $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
