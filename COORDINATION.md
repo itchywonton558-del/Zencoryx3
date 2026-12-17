@@ -1624,3 +1624,38 @@ Scope is additive and does not edit files claimed by other sessions. This sessio
 - Pre-merge CI `tests + site checks` run 50091463425 **success** (446 tests locally; Vercel check fails only on external `build-rate-limit`, documented F-XV3-2, non-required). One COORDINATION.md append conflict vs PR #83 resolved as union; no session's work discarded.
 - Post-merge on `main`: `Deploy GitHub Pages` run 50092250722 **success**; Pages API `status=built`, https://itchywonton558-del.github.io/Zencoryx3/ (sandbox cannot fetch github.io directly — API-level verification, same limitation as prior sessions).
 - Tasks E01–E04: done. Open (non-blocking, flagged): key rotation + repo secrets (F-03/X24-37), DraftKings feed decision (F-06/X24-40), official ingestion adapters (F-22), REQ-M1/M2 workflow_run fallbacks, stale Google mirrors (L-23).
+---
+
+# Session `arena/51ae92d1-zencoryx3` — 2026-12-17 (live board + daily props)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/51ae92d1-zencoryx3` |
+| Base commit | `74a28f49eff693502cd9b79dd6dac33ae6715fd9` (`main`) |
+| Scope (exclusive) | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/assets/css/site.css`, `docs/props.html` (new), `docs/assets/js/props.js` (new), `docs/index.html`, `docs/executive-summary.html`, `docs/suggestions.html`, `docs/assets/js/site.js` (nav link only), `COORDINATION.md` (this section) |
+| Not touched | `pipeline/`, `scripts/`, `.github/workflows/`, `data/`, `docs/data/*` (generated), `src/`, `python/`, `relay/`, `supabase/` — other sessions' trees |
+| Board last updated | 2026-12-17T15:40Z |
+
+## Task board
+
+| # | Task | Status | Files |
+|---|---|---|---|
+| L1 | Live-sports board: auto-poll capture (30s), capture-age badge, pause/resume, WebSocket probe with fail-soft fallback, seconds windows (30s/1m), jump Canvas + news-search links (candidate, never asserted cause), open-events strip with close countdown, depth totals | done | `docs/live-sports.html`, `docs/assets/js/live_sports.js`, `docs/assets/css/site.css` |
+| L2 | Daily props board (new page): today's Kalshi prop markets, 9-of-10 / DraftKings / edge columns (UNVERIFIED with reasons), parlay pool + ρ-vs-naive worked example, demo + market-lab performance strips | done | `docs/props.html`, `docs/assets/js/props.js` |
+| L3 | Nav + front door: props link in shared nav, props card + live-board card on index | done | `docs/assets/js/site.js`, `docs/index.html` |
+| L4 | Refresh executive summary numbers + suggestions D18–D20/M17/P11–P12 (live polling, WS, props board) | done | `docs/executive-summary.html`, `docs/suggestions.html`, `EXECUTIVE_SUMMARY.md`, `SUGGESTIONS.md` |
+| L5 | Verify: pytest, check-site, headless smoke of new/changed pages; keyless demo settle dispatch; PR → merge → Pages confirm | done | — |
+
+## Work log (append-only)
+
+- **15:40Z** Read board + repo. Claimed L1–L5 with non-overlapping scope above; pushed claim before starting. No other active scope covers `docs/live-sports.html` / `docs/props.html` (new) / `docs/assets/js/live_sports.js`.
+- **15:40Z** Baseline: `pytest tests/` 421 passed; `pipeline.cli check-site` ok (19 data files, 93 links, ledger 23 ok, 7 prereg, 25 pages). `docs/data/kalshi_sports.json` generated 2026-12-17T15:35Z: 20 markets (12 games + 8 props), 14 jumps, 50 resolutions, 2,949 history points. `docs/data/market_lab.json` 2026-12-17T15:36Z: 825 trades, 218 graded, net −1422.92¢, ROI −10.06%, 0 promoted. `data/demo/summary.json` 2026-12-17T11:56Z: 2 settled, net −$0.44, gate 2/200.
+- **15:40Z** Secret handling: the Kalshi Ed25519 private key pasted in chat is in **no** file, commit, log or page and will not be used or dispatched. It remains exposed in chat history — rotation still required (F-03). All live calls in this session are keyless/public only.
+- **15:50Z** L1 done. `docs/live-sports.html` + `live_sports.js` + `site.css`: 30s auto-poll (`pollOnce` holds last good capture on failure, counts failures in the badge), pause/resume button, capture-age label + 45-min stale dot, fail-soft `WebSocket` probe to `wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2` (8s timeout → "WS: unavailable — polling capture"; no number ever invented from the socket), open-events strip (top 8 by close time, countdowns, jump-to-chart), jump rows now carry Canvas + news-search candidate links (Google News query from market title + jump date — explicitly labeled starting points, never asserted causes), depth totals per side under the ladder. Source of every displayed number remains `docs/data/kalshi_sports.json` (capture 2026-12-17T15:35:20Z, provenance list with per-URL SHA-256).
+- **15:50Z** L2 done. `docs/props.html` + `docs/assets/js/props.js` (new): morning board over the 8 captured player props (NBA reb/ast, NFL rec yds) with strike lines, books, spread, volume/OI; league filter NBA/NFL/NCAAF/NCAAB-M/NCAAB-W; model-prob / DK-price / edge cells render `unverified` badges and stay blank (F-06 — no DK feed, never substituted); bet table mirrors `docs/data/picks.json` (0 rows + refusal + blockers); 9-of-10 parlay card is an evidence rule over `data/game_logs.json` (empty → card states why and stays empty; ≥10 lined games + ≥9 clears required when logs exist) and prints the ρ-vs-product pricing rule (G6). Sources: `docs/data/kalshi_sports.json` (LIVE 15:35:20Z), `docs/data/picks.json` (SIMULATED, 0 published), `data/game_logs/` (empty — flagged as M17).
+- **15:50Z** L3 done. `docs/assets/js/site.js` nav "Surfaces → Daily props & parlays"; `docs/index.html` front-door cards (props board + live board).
+- **15:50Z** L4 done. `EXECUTIVE_SUMMARY.md` + `docs/executive-summary.html`: session update correcting the stale "demo exchange unreachable" card (runners capture LIVE; sandbox still keyless), props system state, verification numbers. `SUGGESTIONS.md` + `docs/suggestions.html`: D18–D20 done, M17 proposed (per-player game logs), P11–P12 done.
+- **15:50Z** L5 verification: `python3 -m pytest tests/ -q` → **421 passed in 48.32s**. `python3 -m pipeline.cli check-site` → ok, 0 failures, 26 pages, 101 internal links, 0 secret hits, ledger 23 entries ok (head `d09a5b2589e1ac58`), 7 pre-registrations verified, gate_honesty true. `node tools/smoke_pages.mjs` (jsdom) → **all 26 pages render cleanly**, incl. `props.html` (2 tables/16 rows) and `live-sports.html` (9 tables/243 rows). JS syntax-checked (`node --check`) on all touched files.
+- **15:50Z** Irregularities flagged (non-blocking): (a) F-06 stands — no DraftKings feed, bet table intentionally empty; (b) M17 — `data/game_logs/` empty, 9-of-10 club not yet computable; (c) chat-exposed Kalshi private key still requires owner rotation (F-03) — not in any file, log or page; (d) `docs/suggestions.md`/`EXECUTIVE_SUMMARY.md` root docs carry older baselines (259 tests) — superseded by this session's record of 421.
+- **15:55Z** Merge conflict while integrating `origin/main` (11d66c6..3806f21: PRs #80/#84/#85, demo-trade passes, DK price-source probe): both `COORDINATION.md` and `EXECUTIVE_SUMMARY.md` appended session blocks at the same tail. Resolved keeping **both** sides — `arena-f9fdb0c7`/`arena-e2e727ca` blocks first, this session's block last — discarding nothing. Note: main's new `e55f045` probe commit (draftkings price-source candidates) is direct progress on F-06; when a DK feed lands, the props board's blank DK/edge cells are the place it plugs in.
+- **15:58Z** Second merge conflict (origin/main 3806f21..112b693: PRs #81/#86/#89 + merge records): same append-tail collision in `COORDINATION.md`; resolved keeping both sides (PR #85 + arena-ec1f7a32 merge records preserved above this block). Nothing discarded.

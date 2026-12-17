@@ -160,3 +160,26 @@ beyond rotating the Kalshi key and reviewing flagged items.
   (PR #79, `reports/audit-2026-12-17-session-259925ea.md`) removed dispatch-input
   keys entirely; secrets-only from now on. My earlier "no live_demo evidence"
   referred specifically to `demo_live.yml`/`reports/live_demo/`, which remains absent.
+
+## Session update — 2026-12-17 15:35–15:50Z (`arena/51ae92d1`) — props system + live board
+
+- **Daily props board shipped** (`docs/props.html`): the morning board for the NBA, NFL, NCAAF,
+  NCAAB-M and NCAAB-W, built from the 15:35Z demo capture (8 player props with strikes and books).
+  The posting rule is literal — post only where the numbers beat the price DraftKings is offering —
+  so the model-probability, DK-price and edge cells render **blank with an unverified badge** and
+  the bet table stays empty until both a model number and a sourced DK price exist (F-06). A day
+  with nothing posted is the designed result, not a defect.
+- **9-of-10 parlay card is a rule, not a number.** A player enters the daily card only with a
+  10-game log showing the line cleared ≥9 times. Per-player game logs have not been published
+  (`data/game_logs/` is empty), so the card renders its evidence requirement and stays empty;
+  candidates are never inferred. When logs land, every card prints naive product **and** the
+  measured-ρ price (pipeline/core/parlay.py) — a product-only quote is refused (G6).
+- **Live sports board is now actually live**: 30s auto-poll of the capture with pause/resume,
+  capture-age badge (45-min staleness flips the dot), fail-soft WebSocket probe badge, an
+  open-events strip with close countdowns, jump rows linked to Canvas + news-search candidates
+  (explicitly labeled starting points, never claimed causes), and order-book depth totals per side.
+- **Verified before publishing**: 421/421 tests pass; `pipeline.cli check-site` ok
+  (26 pages, 101 internal links, 0 secret hits, ledger 23 entries ok, 7 pre-registrations verified);
+  jsdom smoke test renders all 26 pages cleanly including the two touched pages.
+- **Still 0 picks published, still by design.** No profitability claim anywhere. The chat-exposed
+  Kalshi private key remains outside the repo and must be rotated by the owner (Q14).

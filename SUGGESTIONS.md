@@ -65,3 +65,14 @@
 | P8 | Gate evaluation fails closed on missing/malformed trade fields instead of raising KeyError | done | `python/strategies.py` (`_all_have`, spec_error path) |
 | P9 | Results feed keeps exactly one row per game (upsert, later verified retrieval wins) | done | `python/data_pipeline.py` (`record_result`) |
 | P10 | Daily props runner publishes its blocked status every refresh cycle instead of going stale | done | `python/run_daily.py` step in `.github/workflows/data_refresh.yml` |
+
+### Additions — session `arena/51ae92d1` (2026-12-17)
+
+| # | Suggestion | Status | Implemented in |
+|---|------------|--------|----------------|
+| D18 | Live board: capture-age badge, 30s auto-poll with pause/resume, fail-soft WebSocket probe badge, open-events strip with countdowns, jump rows linked to Canvas + news-search candidates, order-book depth totals | done | docs/live-sports.html, docs/assets/js/live_sports.js, docs/assets/css/site.css |
+| D19 | Daily props & parlays page: per-league morning board (NBA/NFL/NCAAF/NCAAB-M/NCAAB-W), model-prob / DK-price / edge cells left blank and flagged until each is sourced, bet-table gate status, 9-of-10 parlay card with ρ-vs-product pricing rule | done | docs/props.html, docs/assets/js/props.js |
+| D20 | Front-door cards for the props board and the live board; nav entry "Daily props & parlays" | done | docs/index.html, docs/assets/js/site.js |
+| M17 | Publish per-player game logs (date, opponent, minutes, points, rebounds, assists, pre-game line, cleared flag) to docs/data/game_logs.json so the 9-of-10 club becomes computable instead of a rule | proposed | — (data/game_logs/ is empty; collector + builder schema needed) |
+| P11 | Keep the "beats the price" comparison against DraftKings literal: never substitute another book's price into it; hold the bet table empty (F-06) until a licensed feed is connected | done | docs/props.html (posting rule), docs/picks.html §F-06 |
+| P12 | Auto-poll never overwrites a fresher capture and holds the last good document on failure (fail-soft, not fail-silent) | done | docs/assets/js/live_sports.js (`pollOnce`) |
