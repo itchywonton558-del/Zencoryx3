@@ -561,3 +561,12 @@ Scope was intentionally limited to the secondary `site/` publication surfaces, t
 - Verification: `.venv/bin/python -m pytest tests/ python/tests -q` — **253 passed**; `python -m pipeline.cli check-site` — 21 pages, 70 internal links, 15/15 data files parse, 0 secret-scan hits, ledger chain ok; `python scripts/build_site.py` — 11 pages built; focused copy regression — 1 passed; `python scripts/check_links.py` — Links OK; `git diff --check` passed.
 - Source/verification boundary: internal repository evidence only (`reports/performance.json`, `reports/trades.jsonl`, `data/fixtures/props_simulated.jsonl.meta.json`). No current sports, odds, Kalshi account, demo fill, or official result was fetched or claimed. No orders were placed. Key rotation remains an open security item; no key material is part of this change.
 - Coordination/rebase note: two `COORDINATION.md` conflicts occurred while rebasing onto updated `main` (first with the `arena-0a40a9d1` status log, then with `arena-6052904a`'s workflow-safety record). Both were resolved as a union; both sessions' records and this task's claim/log were retained. The remote task branch had only this session's earlier claim commit when checked; no other branch work was overwritten.
+---
+
+## Session `arena/075a2528-zencoryx3` — scoped audit claim (2026-12-17)
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| A-01 Review scheduled workflows for credential exposure and unsafe demo-order invocation; harden execution path and document resulting blockers | in progress | arena/075a2528 | `.github/workflows/daily.yml`, `LIMITATIONS.md`, `COORDINATION.md` |
+
+Claim recorded before edits. This scope does not change data/model inputs, published tables, navigation, or the site index. Existing parallel-session work is retained; no branch switch or worktree created.
