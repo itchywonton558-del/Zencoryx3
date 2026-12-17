@@ -1,0 +1,47 @@
+[
+  {
+    "ticker": "SIM-NBA-GAME",
+    "side": "yes",
+    "count": 10,
+    "price_cents": 52,
+    "strategy": "kalshi-momentum-jump",
+    "type": "single",
+    "league": "NBA",
+    "placed_at": "2026-12-17T00:05:15.190395+00:00",
+    "status": "resolved",
+    "resolution": "yes",
+    "pnl_cents": 480,
+    "mode": "simulated",
+    "category": "kalshi-momentum-jump:single:NBA"
+  },
+  {
+    "ticker": "SIM-NFL-GAME",
+    "side": "yes",
+    "count": 10,
+    "price_cents": 52,
+    "strategy": "kalshi-momentum-jump",
+    "type": "single",
+    "league": "NFL",
+    "placed_at": "2026-12-17T00:05:15.190502+00:00",
+    "status": "open",
+    "resolution": null,
+    "pnl_cents": null,
+    "mode": "simulated",
+    "category": "kalshi-momentum-jump:single:NFL"
+  },
+  {
+    "ticker": "SIM-NCAAF-GAME",
+    "side": "yes",
+    "count": 10,
+    "price_cents": 52,
+    "strategy": "kalshi-momentum-jump",
+    "type": "single",
+    "league": "NCAAF",
+    "placed_at": "2026-12-17T00:05:15.190644+00:00",
+    "status": "open",
+    "resolution": null,
+    "pnl_cents": null,
+    "mode": "simulated",
+    "category": "kalshi-momentum-jump:single:NCAAF"
+  }
+]

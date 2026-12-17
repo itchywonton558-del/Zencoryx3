@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projection — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><h1>Zencoryx3</h1><nav>
+<a href="index.html">Home</a><a href="picks.html">Picks (Bet)</a><a href="projection.html">Projection</a>
+<a href="bet.html">Bet (Gated)</a><a href="kalshi.html">Kalshi Live</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="leaderboard.html">Leaderboard</a><a href="ledger.html">Ledger</a>
+<a href="flagged.html">Flagged for Review</a><a href="suggestions.html">Suggestions</a>
+<a href="executive.html">Executive</a><a href="questions.html">Questions</a><a href="limitations.html">Limitations</a>
+</nav></header><main>
+<h2>Projection — Safe to Publish Now</h2>
+<p class="muted">Model probabilities only. No DraftKings prices. Disagreement is the headline; blend underneath. Never mixed with Bet surface.</p>
+<div class="card"><table><thead><tr><th>Player</th><th>League</th><th>Team</th><th>Model prob</th><th>Disagreement (headline)</th><th>Blend</th><th>Est A (poss×PPP)</th><th>Est B (eff. margin)</th><th>Luck z</th><th>Rotation</th><th>Source</th></tr></thead>
+<tbody id="projBody"><tr><td colspan="11" class="muted">Loading…</td></tr></tbody></table></div>
+<script>
+fetch('/api/projections').then(r=>r.json()).then(d=>{
+  const tb=document.getElementById('projBody');
+  if(d.projections&&d.projections.length){tb.innerHTML=d.projections.map(p=>`<tr><td>${p.player}</td><td>${p.league}</td><td>${p.team}</td><td>${p.model_prob}</td><td><strong>${p.disagreement}</strong></td><td>${p.blend}</td><td>${p.estimator_a}</td><td>${p.estimator_b}</td><td>${p.luck_z}</td><td>${p.rotation_availability}</td><td><a href="${p.source_url}" target="_blank" rel="noopener">source ↗</a></td></tr>`).join('');}
+}).catch(()=>{});
+</script>
+</main>
+<footer>Zencoryx3 · Simulated data labeled · Unverified values blank · Sources linked per row · <a href="https://github.com/itchywonton558-del/Zencoryx3">GitHub</a></footer>
+<script src="assets/app.js"></script></body></html>

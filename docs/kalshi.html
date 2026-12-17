@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalshi Live — Zencoryx3</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><h1>Zencoryx3</h1><nav>
+<a href="index.html">Home</a><a href="picks.html">Picks (Bet)</a><a href="projection.html">Projection</a>
+<a href="bet.html">Bet (Gated)</a><a href="kalshi.html">Kalshi Live</a><a href="injuries.html">Injuries</a>
+<a href="results.html">Results</a><a href="leaderboard.html">Leaderboard</a><a href="ledger.html">Ledger</a>
+<a href="flagged.html">Flagged for Review</a><a href="suggestions.html">Suggestions</a>
+<a href="executive.html">Executive</a><a href="questions.html">Questions</a><a href="limitations.html">Limitations</a>
+</nav></header><main>
+<h2>Kalshi Live — Price, Liquidity, Jumps</h2>
+<p class="muted">X = time (seconds/minutes/hours) · Y = contract price · Depth = contracts available per price · Jumps ≥ $0.10 flagged with context links.</p>
+<div class="card">
+<label>Ticker <select id="tickerSelect"></select></label>
+<label>Window <select id="windowSelect"><option value="seconds">seconds</option><option value="minutes" selected>minutes</option><option value="hours">hours</option></select></label>
+<canvas id="priceChart"></canvas>
+<div id="depth"></div><div id="jumps"></div><div id="markets"></div><div id="portfolio"></div>
+</div>
+<div class="card"><h3>Topics (kept separate, events grouped within topic)</h3>
+<p>NBA · NFL · NCAA Football (Men's) · NCAA Basketball (Men's) · NCAA Basketball (Women's). Select a ticker above to see its topic grouping.</p></div>
+</main>
+<footer>Zencoryx3 · Simulated data labeled · Unverified values blank · Sources linked per row · <a href="https://github.com/itchywonton558-del/Zencoryx3">GitHub</a></footer>
+<script src="assets/app.js"></script></body></html>

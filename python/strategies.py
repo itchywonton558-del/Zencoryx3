@@ -6,7 +6,7 @@ can be waived by hand.
 """
 from __future__ import annotations
 import json, math, os, time
-from typing import Optional
+from typing import Any, Optional
 
 STRATEGY_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "strategies")
 TRADES_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "trades.jsonl")

@@ -35,7 +35,7 @@ def main() -> int:
     # 3) Kalshi snapshot (public data only) for the static dashboard.
     try:
         from kalshi_client import KalshiClient, snapshot_for_dashboard
-        client = KalshiClient()
+        client = KalshiClient(key_id="")
         snapshot_for_dashboard(client, os.path.join(SITE_DATA, "kalshi_snapshot.json"))
     except Exception as e:  # noqa: BLE001 - keep the job alive; flag it
         with open(os.path.join(SITE_DATA, "kalshi_error.txt"), "w") as f:

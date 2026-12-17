@@ -13,3 +13,11 @@
 
 ## Issue log
 - 2026-12-17: L-01 confirmed (curl to demo-api.kalshi.co fails, exit 35). L-02 confirmed (key in chat). No other issues found during build.
+
+## Integration audit — release status
+
+This release is a research scaffold, not an operational betting system. The scheduled workflow uploads an artifact; it does not refresh the public site. The daily runner reads prepared inputs and requests a public demo snapshot. It does not fetch and verify five leagues' inputs, settle bets, or submit orders. Network access alone does not enable those features. No verified prices, profitability results, or account fills are available. Browser polling, order-book compatibility, and resolution tracking are not verified against Kalshi. In particular, polling open markets is not a durable history of resolved events.
+
+GitHub is the only deployment and source of truth. Supabase, Vercel, Linear, and Notion resources were inventoried read-only; no integration writes or relay reuse were performed. Google Docs, Drive, and Sheets were enabled according to session settings, but no synchronization or data access was verified. Before connecting any service, verify account scope, retention and credentials; publish only sanitized data.
+
+Official review references: [Kalshi API](https://docs.kalshi.com/), [NBA traditional](https://www.nba.com/stats/teams/traditional), [NBA opponent](https://www.nba.com/stats/teams/opponent), [NBA advanced](https://www.nba.com/stats/teams/advanced), [NFL stats](https://www.nfl.com/stats/), [NCAA stats](https://www.ncaa.com/stats), [DraftKings Sportsbook](https://sportsbook.draftkings.com/). These links identify sources; they do not establish that a feed was ingested or validated.
