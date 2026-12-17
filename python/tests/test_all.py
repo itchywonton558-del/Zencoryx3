@@ -126,7 +126,29 @@ def test_pipeline_gates():
     print("PASS pipeline gates")
 
 
+def test_parlay_refuses_unidentified_joint_price():
+    result = parlay_price([0.8, 0.7], 0.3)
+    assert result["naive_product"] == 0.56
+    assert result["rho_adjusted"] is None
+    measured = parlay_price([0.8, 0.7], 0.3, empirical_joint_probability=0.61)
+    assert measured["rho_adjusted"] == 0.61
+    print("PASS parlay price requires observed joint outcomes")
+
+
+def test_pipeline_timestamp_validation():
+    for ts in (None, "not-a-time", "2099-01-01T00:00:00Z", "2020-01-01T00:00:00Z"):
+        item = {"kind": "schedule", "name": "x", "source_url": "https://official.example/x"}
+        if ts is not None:
+            item["retrieved_at"] = ts
+        assert not data_pipeline.check_gates([item])["pass"]
+    fresh = {"kind": "schedule", "name": "x", "source_url": "https://official.example/x",
+             "retrieved_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
+    assert data_pipeline.check_gates([fresh])["pass"]
+    print("PASS timezone-aware freshness validation")
+
+
 if __name__ == "__main__":
     test_signing_roundtrip(); test_place_order_demo_only(); test_ledger_tamper_evident()
     test_props_scan(); test_gates_fail_closed(); test_pipeline_gates()
+    test_parlay_refuses_unidentified_joint_price(); test_pipeline_timestamp_validation()
     print("ALL TESTS PASSED")

@@ -7,6 +7,7 @@ If any gate fails, the previous output stays and a flag is written — the site
 never shows stale data as fresh.
 """
 from __future__ import annotations
+import datetime as dt
 import hashlib, json, os, time
 from typing import Optional
 
@@ -46,12 +47,20 @@ def check_gates(manifest_entries: list) -> dict:
     failures = []
     now = time.time()
     for e in manifest_entries:
+        label = f"{e.get('kind', 'unknown')}/{e.get('name', 'unknown')}"
         if not e.get("source_url"):
-            failures.append(f"{e['kind']}/{e['name']}: missing source_url")
-        ts = time.mktime(time.strptime(e["retrieved_at"], "%Y-%m-%dT%H:%M:%SZ"))
-        age_h = (now - ts) / 3600
-        if age_h > MAX_AGE_HOURS.get(e["kind"], 24):
-            failures.append(f"{e['kind']}/{e['name']}: stale ({age_h:.1f}h)")
+            failures.append(f"{label}: missing source_url")
+        try:
+            stamp = dt.datetime.fromisoformat(e["retrieved_at"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                raise ValueError("timestamp must include a timezone")
+            age_h = (dt.datetime.now(dt.timezone.utc) - stamp.astimezone(dt.timezone.utc)).total_seconds() / 3600
+            if age_h < 0:
+                failures.append(f"{label}: retrieval timestamp is in the future")
+            elif age_h > MAX_AGE_HOURS.get(e.get("kind"), 24):
+                failures.append(f"{label}: stale ({age_h:.1f}h)")
+        except (KeyError, TypeError, ValueError) as exc:
+            failures.append(f"{label}: invalid or missing retrieved_at ({exc})")
     return {"pass": not failures, "failures": failures}
 
 

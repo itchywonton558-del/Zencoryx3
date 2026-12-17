@@ -18,11 +18,11 @@ def hit_rate(last10: list) -> float:
 
 
 def estimator_e1(game_log: list, line: float) -> float:
-    """E1: possessions x PPP team model -> player share projection."""
+    """E1: empirical hit frequency. This is a descriptive baseline, not a
+    possessions/PPP model; inputs do not currently contain those features."""
     if not game_log:
         return 0.5
-    clears = sum(1 for g in game_log[-10:] if g["stat"] > line)
-    return clears / 10.0
+    return sum(1 for g in game_log[-10:] if g["stat"] > line) / len(game_log[-10:])
 
 
 def estimator_e2(game_log: list, line: float) -> float:
@@ -69,15 +69,20 @@ def measured_rho(leg_a: list, leg_b: list) -> float:
     return cov / math.sqrt(va * vb)
 
 
-def parlay_price(legs: list, rho: float) -> dict:
-    """Price a parlay with measured rho; print naive product beside it.
-    Gaussian-copula approximation for the joint probability."""
-    naive = 1.0
-    for p in legs:
-        naive *= p
-    # rho-adjusted: shift joint prob by rho * avg pairwise covariance proxy
-    adj = naive + rho * 0.02 * len(legs)
-    return {"naive_product": round(naive, 4), "rho_adjusted": round(min(max(adj, 0), 1), 4), "rho": round(rho, 3)}
+def parlay_price(legs: list, rho: Optional[float] = None,
+                 empirical_joint_probability: Optional[float] = None) -> dict:
+    """Return the independence price and, only when available, an empirically
+    measured joint probability. Pairwise rho alone does not identify a multi-leg
+    joint probability, so never manufacture an adjusted parlay price from it."""
+    naive = math.prod(legs)
+    valid_joint = (empirical_joint_probability is not None and
+                   0 <= empirical_joint_probability <= 1)
+    return {
+        "naive_product": round(naive, 4),
+        "rho_adjusted": round(empirical_joint_probability, 4) if valid_joint else None,
+        "rho": round(rho, 3) if rho is not None else None,
+        "price_status": "empirical joint rate" if valid_joint else "unavailable: paired outcome sample required",
+    }
 
 
 def scan_slate(props: list, min_edge: float = 0.03, max_disagreement: float = 0.15) -> dict:

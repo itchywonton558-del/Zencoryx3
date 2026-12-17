@@ -1,6 +1,6 @@
 # Zencoryx3
 
-Player-props daily picks (NBA, NFL, NCAAF men's, NCAAB men's & women's) + live Kalshi demo dashboard + strategy lab with validation gates and a tamper-evident ledger.
+Prototype for player-prop research (NBA, NFL, NCAAF men's, NCAAB men's & women's) and Kalshi demo-market monitoring. It is not currently a live data feed or automated trading system: picks require local sourced inputs, and no demo orders are placed by the daily job. See `docs/LIMITATIONS.md` before using any output.
 
 **Live site:** https://itchywonton558-del.github.io/Zencoryx3/ (after Pages deploy)
 
