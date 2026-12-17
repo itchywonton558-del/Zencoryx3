@@ -106,6 +106,27 @@
     <li>Demo-exchange liquidity is thin and not real money. A size on the book is not a fill you
       would get.</li>
   </ul>
+
+  <h2 id="flagged">Flagged for review (this board)</h2>
+  <p class="small muted">
+    Each item is a gap in what this page can prove, with the source it would need. None of them
+    blocks publication, because none of them is filled with a guess.
+  </p>
+  <div id="flag-table"></div>
+
+  <h2>Questions that have to be answered before this board drives a decision</h2>
+  <div id="question-table"></div>
+
+  <h2>How this page is produced</h2>
+  <ul class="prose">
+    <li><code>scripts/kalshi_sports.py</code> captures the data on a GitHub runner (the sandbox
+      cannot reach the exchange), writing <code>docs/data/kalshi_sports.json</code>.</li>
+    <li><code>.github/workflows/kalshi_sports.yml</code> runs it every 30 minutes, commits the
+      document only when it changed, and asks for a Pages deploy so this page is current.</li>
+    <li>The chart is <code>assets/js/chart.js</code>; no chart library, no build step.</li>
+    <li>A field the exchange did not return renders as “—” and appears in that row's
+      <code>missing_fields</code>. Nothing is back-filled.</li>
+  </ul>
 </main>
 
 <footer id="page-footer"></footer>
