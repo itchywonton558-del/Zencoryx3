@@ -1,0 +1,590 @@
+{
+  "home_court_pinned": {
+    "folds": [
+      {
+        "n_bets": 605,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 564,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 584,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.0601,
+      "brier_market": 0.2486,
+      "brier_model": 0.2527,
+      "hit_rate": 0.4564,
+      "logloss_market": 0.6904,
+      "logloss_model": 0.6985,
+      "luck_z_worst": [
+        "NCAAB-T1",
+        -2.37
+      ],
+      "pnl_units": -5.704,
+      "roi": -0.0039
+    },
+    "n_bets": 1753,
+    "n_rows": 21000,
+    "strategy_id": "home_court_pinned",
+    "validation": {
+      "gates": [
+        {
+          "detail": "1753 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 1753.0
+        },
+        {
+          "detail": "mean ROI -0.004, 95% CI [-0.055, +0.048]",
+          "gate": "G2_oos_roi_ci",
+          "passed": false,
+          "value": -0.003924168343165255
+        },
+        {
+          "detail": "model 0.6985 vs market 0.6904",
+          "gate": "G3_beats_market_logloss",
+          "passed": false,
+          "value": 0.008102605752144276
+        },
+        {
+          "detail": "worst team NCAAB-T1 z=-2.37 (band \u00b13.19 = Bonferroni over 35 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": -2.365078272802846
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": false,
+      "strategy_id": "home_court_pinned"
+    }
+  },
+  "market_anchored_blend": {
+    "folds": [
+      {
+        "n_bets": 503,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 2101,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 1595,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.0846,
+      "brier_market": 0.2534,
+      "brier_model": 0.2447,
+      "hit_rate": 0.5628,
+      "logloss_market": 0.7004,
+      "logloss_model": 0.6823,
+      "luck_z_worst": [
+        "-",
+        2.35
+      ],
+      "pnl_units": 359.338,
+      "roi": 0.1894
+    },
+    "n_bets": 4199,
+    "n_rows": 21000,
+    "strategy_id": "market_anchored_blend",
+    "validation": {
+      "gates": [
+        {
+          "detail": "4199 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 4199.0
+        },
+        {
+          "detail": "mean ROI +0.189, 95% CI [+0.157, +0.223]",
+          "gate": "G2_oos_roi_ci",
+          "passed": true,
+          "value": 0.18942335637495591
+        },
+        {
+          "detail": "model 0.6823 vs market 0.7004",
+          "gate": "G3_beats_market_logloss",
+          "passed": true,
+          "value": -0.018087980189580577
+        },
+        {
+          "detail": "worst team - z=+2.35 (band \u00b13.20 = Bonferroni over 36 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": 2.3547037666479995
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": true,
+      "strategy_id": "market_anchored_blend"
+    }
+  },
+  "minutes_redistribution": {
+    "folds": [
+      {
+        "n_bets": 961,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 959,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 965,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.1048,
+      "brier_market": 0.2496,
+      "brier_model": 0.2415,
+      "hit_rate": 0.5958,
+      "logloss_market": 0.6923,
+      "logloss_model": 0.6761,
+      "luck_z_worst": [
+        "NFL-T0",
+        -1.92
+      ],
+      "pnl_units": 266.19,
+      "roi": 0.1882
+    },
+    "n_bets": 2885,
+    "n_rows": 21000,
+    "strategy_id": "minutes_redistribution",
+    "validation": {
+      "gates": [
+        {
+          "detail": "2885 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 2885.0
+        },
+        {
+          "detail": "mean ROI +0.188, 95% CI [+0.152, +0.223]",
+          "gate": "G2_oos_roi_ci",
+          "passed": true,
+          "value": 0.18820194103545468
+        },
+        {
+          "detail": "model 0.6761 vs market 0.6923",
+          "gate": "G3_beats_market_logloss",
+          "passed": true,
+          "value": -0.01614374595111101
+        },
+        {
+          "detail": "worst team NFL-T0 z=-1.92 (band \u00b13.19 = Bonferroni over 35 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": -1.9165148498659272
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": true,
+      "strategy_id": "minutes_redistribution"
+    }
+  },
+  "rest_travel": {
+    "folds": [
+      {
+        "n_bets": 2318,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 2255,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 2296,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.0945,
+      "brier_market": 0.2524,
+      "brier_model": 0.245,
+      "hit_rate": 0.5593,
+      "logloss_market": 0.6985,
+      "logloss_model": 0.683,
+      "luck_z_worst": [
+        "NCAAB-T0",
+        -2.09
+      ],
+      "pnl_units": 544.522,
+      "roi": 0.1766
+    },
+    "n_bets": 6869,
+    "n_rows": 21000,
+    "strategy_id": "rest_travel",
+    "validation": {
+      "gates": [
+        {
+          "detail": "6869 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 6869.0
+        },
+        {
+          "detail": "mean ROI +0.177, 95% CI [+0.152, +0.202]",
+          "gate": "G2_oos_roi_ci",
+          "passed": true,
+          "value": 0.17664551545766627
+        },
+        {
+          "detail": "model 0.6830 vs market 0.6985",
+          "gate": "G3_beats_market_logloss",
+          "passed": true,
+          "value": -0.01548826615292953
+        },
+        {
+          "detail": "worst team NCAAB-T0 z=-2.09 (band \u00b13.20 = Bonferroni over 36 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": -2.0948450702871817
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": true,
+      "strategy_id": "rest_travel"
+    }
+  },
+  "streak_9of10": {
+    "folds": [
+      {
+        "n_bets": 79,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 101,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 111,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.077,
+      "brier_market": 0.2529,
+      "brier_model": 0.2433,
+      "hit_rate": 0.5636,
+      "logloss_market": 0.6994,
+      "logloss_model": 0.6794,
+      "luck_z_worst": [
+        "NCAAB-T4",
+        -2.59
+      ],
+      "pnl_units": 21.45,
+      "roi": 0.1697
+    },
+    "n_bets": 291,
+    "n_rows": 21000,
+    "strategy_id": "streak_9of10",
+    "validation": {
+      "gates": [
+        {
+          "detail": "291 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 291.0
+        },
+        {
+          "detail": "mean ROI +0.170, 95% CI [+0.047, +0.291]",
+          "gate": "G2_oos_roi_ci",
+          "passed": true,
+          "value": 0.16965215438439993
+        },
+        {
+          "detail": "model 0.6794 vs market 0.6994",
+          "gate": "G3_beats_market_logloss",
+          "passed": true,
+          "value": -0.01997610547703632
+        },
+        {
+          "detail": "worst team NCAAB-T4 z=-2.59 (band \u00b13.20 = Bonferroni over 36 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": -2.5858980156987963
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": true,
+      "strategy_id": "streak_9of10"
+    }
+  },
+  "totals_ppp": {
+    "folds": [
+      {
+        "n_bets": 72,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 58,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 71,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.2248,
+      "brier_market": 0.2395,
+      "brier_model": 0.1845,
+      "hit_rate": 0.6816,
+      "logloss_market": 0.6739,
+      "logloss_model": 0.5443,
+      "luck_z_worst": [
+        "-",
+        -0.74
+      ],
+      "pnl_units": 40.626,
+      "roi": 0.6288
+    },
+    "n_bets": 201,
+    "n_rows": 21000,
+    "strategy_id": "totals_ppp",
+    "validation": {
+      "gates": [
+        {
+          "detail": "201 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 201.0
+        },
+        {
+          "detail": "mean ROI +0.629, 95% CI [+0.400, +0.865]",
+          "gate": "G2_oos_roi_ci",
+          "passed": true,
+          "value": 0.6287635302482947
+        },
+        {
+          "detail": "model 0.5443 vs market 0.6739",
+          "gate": "G3_beats_market_logloss",
+          "passed": true,
+          "value": -0.1296374975894028
+        },
+        {
+          "detail": "worst team - z=-0.74 (band \u00b12.00 = Bonferroni over 1 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": -0.7386306448265428
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": true,
+      "strategy_id": "totals_ppp"
+    }
+  },
+  "value_edge_v1": {
+    "folds": [
+      {
+        "n_bets": 1793,
+        "test": "2026-10-30..2026-11-13",
+        "train": "2026-10-15..2026-10-29"
+      },
+      {
+        "n_bets": 1735,
+        "test": "2026-11-14..2026-11-28",
+        "train": "2026-10-30..2026-11-13"
+      },
+      {
+        "n_bets": 1784,
+        "test": "2026-11-29..2026-12-13",
+        "train": "2026-11-14..2026-11-28"
+      }
+    ],
+    "metrics": {
+      "avg_edge": 0.0924,
+      "brier_market": 0.2542,
+      "brier_model": 0.244,
+      "hit_rate": 0.5665,
+      "logloss_market": 0.7022,
+      "logloss_model": 0.6809,
+      "luck_z_worst": [
+        "NBA-T9",
+        -1.84
+      ],
+      "pnl_units": 483.358,
+      "roi": 0.2067
+    },
+    "n_bets": 5312,
+    "n_rows": 21000,
+    "strategy_id": "value_edge_v1",
+    "validation": {
+      "gates": [
+        {
+          "detail": "5312 settled bets (need >= 40)",
+          "gate": "G1_sample_size",
+          "passed": true,
+          "value": 5312.0
+        },
+        {
+          "detail": "mean ROI +0.207, 95% CI [+0.177, +0.238]",
+          "gate": "G2_oos_roi_ci",
+          "passed": true,
+          "value": 0.20667196735467183
+        },
+        {
+          "detail": "model 0.6809 vs market 0.7022",
+          "gate": "G3_beats_market_logloss",
+          "passed": true,
+          "value": -0.02133102157295219
+        },
+        {
+          "detail": "worst team NBA-T9 z=-1.84 (band \u00b13.20 = Bonferroni over 36 teams, floor \u00b12.0)",
+          "gate": "G4_luck_z_band",
+          "passed": true,
+          "value": -1.8418307146888628
+        },
+        {
+          "detail": "1 variants tried without p-value correction (need <= 3 or BH)",
+          "gate": "G5_multiple_testing",
+          "passed": true,
+          "value": 1.0
+        },
+        {
+          "detail": "no depth data (backtest assumed fillable)",
+          "gate": "G6_liquidity",
+          "passed": true,
+          "value": null
+        },
+        {
+          "detail": "0 violations",
+          "gate": "G7_no_lookahead",
+          "passed": true,
+          "value": 0.0
+        }
+      ],
+      "passed": true,
+      "strategy_id": "value_edge_v1"
+    }
+  }
+}
