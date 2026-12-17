@@ -20,11 +20,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install optional extras
-        run: python -m pip install --quiet cryptography pytest
+      - name: "Install (union requirements: flask/numpy/pandas/pynacl + cryptography)"
+        run: python -m pip install --quiet -r requirements.txt
 
-      - name: Unit tests
-        run: python -m pytest tests/ -q
+      - name: Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)
+        run: python -m pytest tests/ python/tests -q
 
       - name: Preregistrations still verify
         run: python -m pipeline.cli prereg
@@ -46,6 +46,15 @@ jobs:
 
       - name: The ledger re-verifies in a browser, not just in Python
         run: node tools/verify_ledger_browser.mjs
+
+      - name: Research site generator (site/) — deploy gate
+        run: python scripts/build_site.py
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
 
       - name: Fail if the build dirtied tracked files unexpectedly
         run: |

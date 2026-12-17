@@ -1,0 +1,25 @@
+{
+  "generated": "2026-12-17",
+  "note": "Limitations of the connected tools for manual review of this project, plus the incident log. Everything below was observed in this session.",
+  "tools": [
+    {"tool": "GitHub (repo + Actions + Pages)", "state": "used", "limitation": "Scheduled workflows only run on the default branch after merge to main. Pages deploy is verified post-merge.", "resolution": "PR to main is part of the workflow; deploy status recorded in COORDINATION.md."},
+    {"tool": "Kalshi demo REST API", "state": "blocked-in-sandbox", "limitation": "Sandbox outbound allowlist resets TLS to external-api.demo.kalshi.co (DNS resolves, connection blocked). The key itself works — signing verified against docs.kalshi.com.", "resolution": "Local API-compatible emulator runs the identical signed-HTTP path (12 e2e tests); GitHub Actions has full network and runs the same client against the real demo host."},
+    {"tool": "Kalshi WebSocket feed", "state": "not-wired", "limitation": "wss://external-api-ws.demo.kalshi.co not reachable from sandbox and not yet integrated.", "resolution": "Dashboard polls REST every 3s; WS listed as a suggestion."},
+    {"tool": "Notion", "state": "enabled", "limitation": "Full block/page/database tools available. Not yet populated in this session (context budget); no known API issues.", "resolution": "Mirror of exec summary queued as suggestion."},
+    {"tool": "Linear", "state": "enabled", "limitation": "Issue/project/doc tools available. Not yet populated in this session.", "resolution": "Per-refused-strategy issues queued as suggestion."},
+    {"tool": "Supabase", "state": "enabled", "limitation": "Project/SQL tools available; no project created yet this session.", "resolution": "Nightly trades mirror queued as suggestion."},
+    {"tool": "Vercel", "state": "enabled", "limitation": "Deployment tools available; this project ships on GitHub Pages instead (site lives in-repo, no build step).", "resolution": "Vercel remains optional hosting; not required."},
+    {"tool": "Google Docs / Drive / Sheets / Slides", "state": "enabled", "limitation": "Not exercised this session; Sheets is the natural home for the trade log mirror.", "resolution": "Queued as suggestion."},
+    {"tool": "Official league data (nba.com, nfl.com, ncaa.com)", "state": "blocked-in-sandbox", "limitation": "Fetchers cannot run in the build sandbox; no real schedule/results/injury rows exist yet.", "resolution": "CI fetchers + freshness gates ready (scripts/refresh_slate.py); until they run, data tables show 'pending CI' rows flagged unverified — never filled in."},
+    {"tool": "DraftKings sportsbook", "state": "blocked-in-sandbox", "limitation": "No stored price sample; 'beats the price' compares against devigged market prices in-model only.", "resolution": "DK snapshot fetcher queued as suggestion; flagged until a real sample exists."},
+    {"tool": "News feeds for jump linkage", "state": "sim-only", "limitation": "Emulator serves clearly-labeled [SIMULATED] stories (example.com links).", "resolution": "Real headline wiring queued as suggestion; sim stories are labeled everywhere."}
+  ],
+  "incidents": [
+    {"date": "2026-12-17", "what": "Kalshi TLS blocked in sandbox (allowlist)", "resolution": "Emulator + CI split documented above; logged in COORDINATION.md."},
+    {"date": "2026-12-17", "what": "Client signed short path (/markets) while server saw full path (/trade-api/v2/markets) — caught by first e2e test", "resolution": "Client now signs the full URL path per docs.kalshi.com; regression test in place."},
+    {"date": "2026-12-17", "what": "Slate close timestamps computed on the wrong clock base — markets settled instantly", "resolution": "Server now owns close times (durations only); /sim/reset_clock rebases all timestamps; test covers the full cycle."},
+    {"date": "2026-12-17", "what": "G4 team-z gate flagged profitable strategies as luck (wrong null: market efficiency, even-money variance)", "resolution": "Null redefined to model-expected PnL with per-contract variance + Bonferroni band over teams; exposed and fixed a real double-count bug in minutes_redistribution."},
+    {"date": "2026-12-17", "what": "Freshness gate reported age in seconds as hours", "resolution": "Unit bug fixed; test now asserts hours."},
+    {"date": "2026-12-17", "what": "In-chart jump markers missed moves because bucket-averaging smoothed them", "resolution": "Detection moved to raw series; markers merged within 60s."}
+  ]
+}

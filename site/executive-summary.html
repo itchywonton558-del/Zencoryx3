@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Executive Summary · Zencoryx3</title><style>
+:root { --bg:#0b0f17; --card:#121a26; --line:#1e2a3a; --text:#dbe4f0; --muted:#8b98ab;
+  --accent:#4da3ff; --ok:#3ddc84; --bad:#ff6b6b; --warn:#ffc857; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+header { background:var(--card); border-bottom:1px solid var(--line);
+  padding:14px 24px; position:sticky; top:0; z-index:10; }
+header h1 { margin:0; font-size:19px; display:inline-block; }
+nav { display:inline-block; margin-left:24px; }
+nav a { color:var(--muted); margin-right:14px; font-size:13.5px; }
+nav a:hover { color:var(--text); text-decoration:none; }
+main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+h2 { font-size:20px; margin:34px 0 12px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h3 { font-size:16px; margin:22px 0 8px; }
+p { color:#c3cfe0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.card h3 { margin:0 0 8px; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 24px; }
+th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:#0e1622; color:var(--muted); font-weight:600; }
+tr:nth-child(even) td { background:#0e1521; }
+.flag { color:var(--warn); font-weight:600; }
+.sim { color:var(--warn); font-weight:600; }
+.ok { color:var(--ok); font-weight:600; }
+.bad { color:var(--bad); font-weight:600; }
+.muted { color:var(--muted); }
+.pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px;
+  background:#16233a; border:1px solid var(--line); color:var(--muted); }
+.note { background:#101a2b; border:1px solid var(--line); border-left:3px solid var(--warn);
+  padding:12px 16px; border-radius:8px; margin:14px 0; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;
+  padding:18px 24px; text-align:center; }
+ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
+</style></head>
+<body>
+<header><h1>Zencoryx3 — Player-Prop Research &amp; Trading</h1><nav><a href="index.html">Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="performance.html">Performance</a><a href="data.html">Data &amp; Verification</a><a href="flagged.html">Flagged for Review</a><a href="executive-summary.html" style=color:var(--text)>Executive Summary</a><a href="suggestions.html">Suggestions</a><a href="qa.html">Q&amp;A</a><a href="limitations.html">Limitations</a></nav></header>
+<main>
+<div class="note">Updated 2026-12-17</div>
+<p style="font-size:17px">Pipeline is proven end-to-end on SIMULATED data: 6 of 7 strategies pass all robustness gates, 200 settled demo trades returned +$2,965 on a $10k paper bankroll (+29.8% ROI). No real-money claim is made — official-data CI runs are the next milestone.</p><h3>What this project does</h3><p>Daily NBA/NFL/NCAAF/NCAAB(M&amp;W) player-prop picks where model numbers beat the price, daily parlays from players who cleared the line 9 of the last 10, hypothesis → test → vigorous robustness critique, automated paper trading on the Kalshi demo API, and a live interactive dashboard with charts, liquidity, resolution status, and &gt;=$0.10 jump detection with news links.</p><h3>Robustness, in one table</h3><p>Six independent strategies (5,312 / 4,199 / 6,869 / 2,885 / 291 / 201 trades) each pass all 7 gates: expected-value sign, OOS ROI with 90% bootstrap CI, team-cluster calibration, luck z-score with Bonferroni band, drawdown, slippage, and parameter-precision. Home-court (pinned baseline) is correctly REFUSED — it fails OOS ROI and calibration, and the refusal is published rather than hidden.</p><h3>Trading evidence</h3><p>200 settled SIMULATED trades: +$2,965.28 realized PnL, 29.8% ROI, 64% hit rate, max drawdown $312.06. A second pass placed 167 fresh picks that remain open. Every trade went through the full path: gate check → pre-registration freeze verification → signal → pick-before-order ledger entry → signed order → settlement.</p><h3>Integrity</h3><p>6 pre-registered strategies frozen before any test (SHA-256 sidecars). A tamper-evident pick ledger (860+ entries) verified on every dashboard load. Freshness gates require official-tier sources with stored provenance and sha256 for every dataset.</p><h3>Honest limits</h3><p>All gate-passing results run on clearly-labeled SIMULATED fixture data — the sandbox cannot reach official league feeds or the real Kalshi demo host. The 'beats the price' comparison uses devigged in-model prices, not a stored DraftKings sample. The connected-tool suite (Notion, Linear, Supabase, Vercel, Google Workspace) is enabled and available but not yet populated; see Limitations.</p><h3>What would change the conclusion</h3><p>Two consecutive green CI cycles against real demo-API prices and official data. That single result would move every number on this site from 'demonstrated pipeline' to 'measured edge' — and is the precondition for any stake increase.</p>
+</main>
+<footer>Built from repo data by <code>scripts/build_site.py</code> ·
+<a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
+ · Generated 2026-12-17 01:30 UTC</footer>
+</body></html>

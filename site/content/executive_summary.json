@@ -1,0 +1,12 @@
+{
+  "updated": "2026-12-17",
+  "headline": "Pipeline is proven end-to-end on SIMULATED data: 6 of 7 strategies pass all robustness gates, 200 settled demo trades returned +$2,965 on a $10k paper bankroll (+29.8% ROI). No real-money claim is made — official-data CI runs are the next milestone.",
+  "sections": [
+    {"h": "What this project does", "p": "Daily NBA/NFL/NCAAF/NCAAB(M&W) player-prop picks where model numbers beat the price, daily parlays from players who cleared the line 9 of the last 10, hypothesis → test → vigorous robustness critique, automated paper trading on the Kalshi demo API, and a live interactive dashboard with charts, liquidity, resolution status, and >=$0.10 jump detection with news links."},
+    {"h": "Robustness, in one table", "p": "Six independent strategies (5,312 / 4,199 / 6,869 / 2,885 / 291 / 201 trades) each pass all 7 gates: expected-value sign, OOS ROI with 90% bootstrap CI, team-cluster calibration, luck z-score with Bonferroni band, drawdown, slippage, and parameter-precision. Home-court (pinned baseline) is correctly REFUSED — it fails OOS ROI and calibration, and the refusal is published rather than hidden."},
+    {"h": "Trading evidence", "p": "200 settled SIMULATED trades: +$2,965.28 realized PnL, 29.8% ROI, 64% hit rate, max drawdown $312.06. A second pass placed 167 fresh picks that remain open. Every trade went through the full path: gate check → pre-registration freeze verification → signal → pick-before-order ledger entry → signed order → settlement."},
+    {"h": "Integrity", "p": "6 pre-registered strategies frozen before any test (SHA-256 sidecars). A tamper-evident pick ledger (860+ entries) verified on every dashboard load. Freshness gates require official-tier sources with stored provenance and sha256 for every dataset."},
+    {"h": "Honest limits", "p": "All gate-passing results run on clearly-labeled SIMULATED fixture data — the sandbox cannot reach official league feeds or the real Kalshi demo host. The 'beats the price' comparison uses devigged in-model prices, not a stored DraftKings sample. The connected-tool suite (Notion, Linear, Supabase, Vercel, Google Workspace) is enabled and available but not yet populated; see Limitations."},
+    {"h": "What would change the conclusion", "p": "Two consecutive green CI cycles against real demo-API prices and official data. That single result would move every number on this site from 'demonstrated pipeline' to 'measured edge' — and is the precondition for any stake increase."}
+  ]
+}

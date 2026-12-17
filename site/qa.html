@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q&amp;A · Zencoryx3</title><style>
+:root { --bg:#0b0f17; --card:#121a26; --line:#1e2a3a; --text:#dbe4f0; --muted:#8b98ab;
+  --accent:#4da3ff; --ok:#3ddc84; --bad:#ff6b6b; --warn:#ffc857; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+header { background:var(--card); border-bottom:1px solid var(--line);
+  padding:14px 24px; position:sticky; top:0; z-index:10; }
+header h1 { margin:0; font-size:19px; display:inline-block; }
+nav { display:inline-block; margin-left:24px; }
+nav a { color:var(--muted); margin-right:14px; font-size:13.5px; }
+nav a:hover { color:var(--text); text-decoration:none; }
+main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+h2 { font-size:20px; margin:34px 0 12px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h3 { font-size:16px; margin:22px 0 8px; }
+p { color:#c3cfe0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.card h3 { margin:0 0 8px; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 24px; }
+th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:#0e1622; color:var(--muted); font-weight:600; }
+tr:nth-child(even) td { background:#0e1521; }
+.flag { color:var(--warn); font-weight:600; }
+.sim { color:var(--warn); font-weight:600; }
+.ok { color:var(--ok); font-weight:600; }
+.bad { color:var(--bad); font-weight:600; }
+.muted { color:var(--muted); }
+.pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px;
+  background:#16233a; border:1px solid var(--line); color:var(--muted); }
+.note { background:#101a2b; border:1px solid var(--line); border-left:3px solid var(--warn);
+  padding:12px 16px; border-radius:8px; margin:14px 0; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;
+  padding:18px 24px; text-align:center; }
+ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
+</style></head>
+<body>
+<header><h1>Zencoryx3 — Player-Prop Research &amp; Trading</h1><nav><a href="index.html">Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="performance.html">Performance</a><a href="data.html">Data &amp; Verification</a><a href="flagged.html">Flagged for Review</a><a href="executive-summary.html">Executive Summary</a><a href="suggestions.html">Suggestions</a><a href="qa.html" style=color:var(--text)>Q&amp;A</a><a href="limitations.html">Limitations</a></nav></header>
+<main>
+<div class="note">Questions, information and answers that must be addressed before any decision can be reasonably made. Suggestions for discovering missing information are included.</div>
+<div class="cards"><div class="card"><h3>Is the edge real outside the SIMULATED sandbox?</h3>
+<p>Not yet demonstrated. All current gate-passing results run on clearly-labeled SIMULATED fixture data. The first CI run against the real Kalshi demo API and official league data is the deciding test. Until then every number on this site is a pipeline demonstration, not a betting claim.</p>
+<p class="muted"><b>Status:</b> <span class="bad">open</span><br>
+<b>Missing:</b> Official player game logs, real prop lines (DraftKings), real Kalshi market prices — none reachable from the build sandbox.</p>
+<p class="muted"><b>Suggestion:</b> Run .github/workflows/daily.yml on GitHub (full network) for 2 consecutive weeks; compare gate results against the fixture baseline.</p>
+</div><div class="card"><h3>What is the real hold/margin at DraftKings on the props we target?</h3>
+<p>Unknown. We devig with a power method on two-way prices but have not captured a large sample of actual DK pricing to measure the per-market margin and shading empirically.</p>
+<p class="muted"><b>Status:</b> <span class="bad">open</span><br>
+<b>Missing:</b> A stored dataset of DK odds snapshots with timestamps.</p>
+<p class="muted"><b>Suggestion:</b> Add a DK snapshot fetcher to the CI job (sportsbook.draftkings.com) and store 30 days of two-way prices before trusting any 'beats the price' claim.</p>
+</div><div class="card"><h3>How much of the apparent streak (9-of-10) effect survives opponent and pace adjustment?</h3>
+<p>Tested only on SIMULATED data where the effect was constructed. On real data the honest prior is that streaks are mostly priced in; the strategy exists precisely to measure this, and gates G1/G3 will refuse it if the conditional hit rate does not clear the implied rate.</p>
+<p class="muted"><b>Status:</b> <span class="bad">open</span><br>
+<b>Missing:</b> Real streak conditional hit rates with Wilson confidence intervals.</p>
+<p class="muted"><b>Suggestion:</b> Report the streak table (conditional rate vs implied, with CI) on the Projection page after the first official-data backtest.</p>
+</div><div class="card"><h3>What bankroll and staking rule will actually be used on the demo account?</h3>
+<p>Frozen in each strategy spec: 2% of equity per bet, max $50, max 200 contracts, capped by top-of-book depth. This is pre-registered and in strategies/*.json. It has not been stress-tested against real fills.</p>
+<p class="muted"><b>Status:</b> <span class="warn">partially-answered</span><br>
+<b>Missing:</b> Fill-rate data on the real demo API (slippage, partial fills).</p>
+<p class="muted"><b>Suggestion:</b> The CI paper-trading job records fill price vs quoted price per order; review after 100 orders.</p>
+</div><div class="card"><h3>Are the two estimators genuinely independent?</h3>
+<p>Structurally yes (shrunk baseline vs ridge on different math) but they share raw inputs, so their errors are correlated. That is why disagreement is published as a calibrated signal (bucketed OOS error by disagreement decile) rather than assumed independent.</p>
+<p class="muted"><b>Status:</b> <span class="warn">partially-answered</span><br>
+<b>Missing:</b> Measured error correlation between E1 and E2 on official data.</p>
+<p class="muted"><b>Suggestion:</b> Add an estimator-correlation row to the performance report each backtest run.</p>
+</div><div class="card"><h3>What happens when settlement sources disagree on a final score?</h3>
+<p>The row stays verified=false, is excluded from settlement, and is published on Flagged for Review. Nothing settles on a single unconfirmed source.</p>
+<p class="muted"><b>Status:</b> <span class="ok">answered</span><br>
+<b>Missing:</b> —</p>
+
+</div><div class="card"><h3>How do we know the ledger was not edited after publication?</h3>
+<p>Every pick hash is appended before the order (type=pick), the chain links each entry's hash to the previous one, the tip hash is printed in reports and the dashboard, and verify() recomputes the whole chain. A single edited field breaks verification.</p>
+<p class="muted"><b>Status:</b> <span class="ok">answered</span><br>
+<b>Missing:</b> —</p>
+<p class="muted"><b>Suggestion:</b> Publish the tip hash to an external append-only channel (GitHub release notes) once CI runs, for cross-verification.</p>
+</div><div class="card"><h3>Is home-court advantage being overfit?</h3>
+<p>No — H6 pins it to the measured home-win rate of the train window; it is never freely fit. The pinned baseline currently FAILS gates G2/G3 on the fixture, which is the expected honest outcome and is shown on the Performance page.</p>
+<p class="muted"><b>Status:</b> <span class="ok">answered</span><br>
+<b>Missing:</b> —</p>
+
+</div><div class="card"><h3>What is the plan if the demo API key stops working or is rotated?</h3>
+<p>The CI job fails closed: no data refresh, no rebuild, last good site stays up; the failure appears in the incident log and Flagged for Review. Keys live only in GitHub Actions secrets, never in the repo.</p>
+<p class="muted"><b>Status:</b> <span class="ok">answered</span><br>
+<b>Missing:</b> —</p>
+<p class="muted"><b>Suggestion:</b> Rotate the demo key quarterly from the Kalshi profile page.</p>
+</div><div class="card"><h3>Which decisions currently CANNOT be made from available information?</h3>
+<p>Whether to increase stake size; whether to add a strategy to live publication; whether any strategy is genuinely profitable on real markets; whether DK shading vs Kalshi pricing offers a cross-venue arb. All require official-data runs that the sandbox cannot perform.</p>
+<p class="muted"><b>Status:</b> <span class="bad">open</span><br>
+<b>Missing:</b> 2 weeks of official-data backtests + demo-API fill reports.</p>
+<p class="muted"><b>Suggestion:</b> Gate these decisions on the first two green CI cycles; the decision checklist is re-evaluated automatically in the daily report.</p>
+</div></div>
+</main>
+<footer>Built from repo data by <code>scripts/build_site.py</code> ·
+<a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
+ · Generated 2026-12-17 01:30 UTC</footer>
+</body></html>

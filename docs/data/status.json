@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T00:18:13Z",
+ "generated_at": "2026-12-17T01:30:01Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -45,7 +45,7 @@
  },
  "data_files": {
   "events.json": 443008,
-  "flagged.json": 8445,
+  "flagged.json": 10722,
   "injuries.json": 965,
   "ledger.json": 14178,
   "markets.json": 236873,
@@ -57,7 +57,8 @@
   "sources.json": 18368,
   "status.json": 1442,
   "strategies.json": 37959,
-  "validation.json": 10822
+  "validation.json": 10822,
+  "verification.json": 10316
  },
- "build_hash": "3b20d8ba7d4286f692eba2d71e60cc264ffe66a5bbc280abf11060950cb7ffc7"
+ "build_hash": "e2266053fe3f7451e031e1070d543cfe2400876b962c2069a2274966168044f6"
 }

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Portfolio{% endblock %}
+{% block content %}
+<div class="cards">
+  <div class="card"><div class="k">Cash</div><div class="v" id="p-cash">…</div></div>
+  <div class="card"><div class="k">Positions value</div><div class="v" id="p-val">…</div></div>
+  <div class="card"><div class="k">Realized PnL</div><div class="v" id="p-pnl">…</div></div>
+</div>
+
+<h2>Open positions</h2>
+<div id="pos"><span class="muted">loading…</span></div>
+
+<h2>Recent fills</h2>
+<div id="trades"><span class="muted">loading…</span></div>
+
+<h2>Recent orders</h2>
+<div id="orders"><span class="muted">loading…</span></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function load(){
+  try {
+    const d = await j('/api/portfolio');
+    const b = d.balance;
+    document.getElementById('p-cash').textContent = money(b.balance);
+    document.getElementById('p-val').textContent = money(b.portfolio_value);
+    const pnl = document.getElementById('p-pnl');
+    pnl.textContent = money(b.realized_pnl);
+    pnl.className = 'v ' + (b.realized_pnl>=0?'up':'dn');
+    document.getElementById('pos').innerHTML = d.positions.length
+      ? '<table><tr><th>Market</th><th>Side</th><th>Contracts</th><th>Avg price ¢</th><th>Status</th></tr>' +
+        d.positions.map(p=>`<tr><td><a class="tk" href="/market/${encodeURIComponent(p.ticker)}">${p.ticker}</a></td>
+          <td>${p.side}</td><td>${p.position}</td><td>${p.average_price}</td>
+          <td><span class="pill">${p.market_status}</span></td></tr>`).join('') + '</table>'
+      : '<div class="muted">No open positions.</div>';
+    document.getElementById('trades').innerHTML = d.trades.length
+      ? '<table><tr><th>Time</th><th>Market</th><th>Action</th><th>Side</th><th>Price ¢</th><th>Count</th></tr>' +
+        d.trades.map(t=>`<tr><td class="muted">${new Date(t.ts*1000).toLocaleString([], {hour12:false})}</td>
+          <td><a class="tk" href="/market/${encodeURIComponent(t.ticker)}">${t.ticker}</a></td>
+          <td>${t.action}</td><td>${t.side}</td><td>${t.price}</td><td>${t.count}</td></tr>`).join('') + '</table>'
+      : '<div class="muted">No fills yet.</div>';
+    document.getElementById('orders').innerHTML = d.orders.length
+      ? '<table><tr><th>Time</th><th>Market</th><th>Action</th><th>Side</th><th>Price ¢</th><th>Count</th><th>Status</th></tr>' +
+        d.orders.map(o=>`<tr><td class="muted">${new Date(o.ts*1000).toLocaleString([], {hour12:false})}</td>
+          <td><a class="tk" href="/market/${encodeURIComponent(o.ticker)}">${o.ticker}</a></td>
+          <td>${o.action}</td><td>${o.side}</td><td>${o.price}</td><td>${o.count}</td>
+          <td><span class="pill ${o.status==='filled'?'open':''}">${o.status}</span></td></tr>`).join('') + '</table>'
+      : '<div class="muted">No orders yet.</div>';
+  } catch(e){}
+}
+load(); setInterval(load, 5000);
+</script>
+{% endblock %}

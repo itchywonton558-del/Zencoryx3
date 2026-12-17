@@ -1,17 +1,22 @@
 name: Deploy GitHub Pages
+
+# Merged flow: the pipeline's public artifact (_site/) plus the research site
+# generator output (site/ -> _site/site/) are deployed as ONE artifact.
+# Tests run first — never ship a broken site.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 23 * * *" # 07:00 Singapore; schedule best effort, not real-time
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -23,11 +28,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r python/requirements.txt pytest
-      - run: python -m pytest python/tests tests -q
-      - run: python python/run_daily.py
-      - run: python python/site_check.py
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Tests (fail closed — no deploy on red)
+        run: python -m pytest tests/ python/tests -q
+      - name: Build the pipeline's public site
+        run: |
+          python -m pipeline.cli build
+          python python/site_check.py
+      - name: Build the research site into _site/site/
+        run: |
+          python scripts/build_site.py
+          mkdir -p _site/site
+          cp -r site/. _site/site/
+      - name: Verify the artifact is non-empty (deploy gate)
+        run: test -f _site/index.html && test -f _site/site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

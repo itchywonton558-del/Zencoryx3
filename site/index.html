@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Zencoryx3</title><style>
+:root { --bg:#0b0f17; --card:#121a26; --line:#1e2a3a; --text:#dbe4f0; --muted:#8b98ab;
+  --accent:#4da3ff; --ok:#3ddc84; --bad:#ff6b6b; --warn:#ffc857; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+header { background:var(--card); border-bottom:1px solid var(--line);
+  padding:14px 24px; position:sticky; top:0; z-index:10; }
+header h1 { margin:0; font-size:19px; display:inline-block; }
+nav { display:inline-block; margin-left:24px; }
+nav a { color:var(--muted); margin-right:14px; font-size:13.5px; }
+nav a:hover { color:var(--text); text-decoration:none; }
+main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+h2 { font-size:20px; margin:34px 0 12px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h3 { font-size:16px; margin:22px 0 8px; }
+p { color:#c3cfe0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.card h3 { margin:0 0 8px; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 24px; }
+th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:#0e1622; color:var(--muted); font-weight:600; }
+tr:nth-child(even) td { background:#0e1521; }
+.flag { color:var(--warn); font-weight:600; }
+.sim { color:var(--warn); font-weight:600; }
+.ok { color:var(--ok); font-weight:600; }
+.bad { color:var(--bad); font-weight:600; }
+.muted { color:var(--muted); }
+.pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px;
+  background:#16233a; border:1px solid var(--line); color:var(--muted); }
+.note { background:#101a2b; border:1px solid var(--line); border-left:3px solid var(--warn);
+  padding:12px 16px; border-radius:8px; margin:14px 0; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;
+  padding:18px 24px; text-align:center; }
+ul.clean { padding-left:20px; } ul.clean li { margin:7px 0; }
+</style></head>
+<body>
+<header><h1>Zencoryx3 — Player-Prop Research &amp; Trading</h1><nav><a href="index.html" style=color:var(--text)>Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="performance.html">Performance</a><a href="data.html">Data &amp; Verification</a><a href="flagged.html">Flagged for Review</a><a href="executive-summary.html">Executive Summary</a><a href="suggestions.html">Suggestions</a><a href="qa.html">Q&amp;A</a><a href="limitations.html">Limitations</a></nav></header>
+<main>
+
+<h2>One screen: what to read, what was traded, what's flagged</h2>
+<div class="cards">
+ <div class="card"><h3>Backtest</h3>
+  <p><span class="ok">0 of 7</span>
+  strategies pass all 7 robustness gates on SIMULATED data.
+  <a href="strategies.html">Gate table →</a></p></div>
+ <div class="card"><h3>Trading</h3>
+  <p>— realized over
+  ? settled <span class="sim">SIMULATED</span> trades
+  (ROI —).
+  <a href="performance.html">Report →</a></p></div>
+ <div class="card"><h3>Flagged</h3>
+  <p><span class="flag">6</span> incidents + unverified
+  data rows are published, not hidden.
+  <a href="flagged.html">Review →</a></p></div>
+</div>
+<h2>Start here</h2>
+<ul class="clean">
+ <li><a href="projection.html"><b>Projection surface</b></a> — model vs market numbers,
+  public and safe to read; estimates with disagreement as confidence.</li>
+ <li><a href="bets.html"><b>Bet surface</b></a> — gated: only strategies that cleared
+  every pre-registered check; staking rules and open positions.</li>
+ <li><a href="strategies.html"><b>Strategies</b></a> — hypothesis, test, gates,
+  and the honest refusals.</li>
+ <li><a href="data.html"><b>Data &amp; Verification</b></a> — every dataset with its
+  official source link or an unverified flag.</li>
+ <li><a href="qa.html"><b>Q&amp;A</b></a> — the questions that must be answered
+  before any decision.</li>
+</ul>
+<div class="note"><b>Honesty rule:</b> every table row links to its official source;
+rows without one are left blank and flagged <span class="flag">UNVERIFIED</span>.
+All current trading numbers come from a clearly-labeled SIMULATED environment.</div>
+
+</main>
+<footer>Built from repo data by <code>scripts/build_site.py</code> ·
+<a href="https://github.com/itchywonton558-del/Zencoryx3">source</a> · <span class="sim">SIMULATED results are labeled; no real-money claim</span>
+ · Generated 2026-12-17 01:30 UTC</footer>
+</body></html>

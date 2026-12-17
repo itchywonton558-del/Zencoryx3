@@ -1,0 +1,91 @@
+{
+  "note": "Official source registry. Every table row published by the site must link one of these (or be flagged unverified). Tiers: official = league-owned property; partner = licensed media partner; wire = aggregator, cross-check only.",
+  "sources": {
+    "nba_scoreboard": {
+      "url": "https://www.nba.com/games",
+      "api": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "tier": "official",
+      "league": "NBA"
+    },
+    "nba_schedule": {
+      "url": "https://www.nba.com/schedule",
+      "api": "https://stats.nba.com/js/data/playermovement/NBA_Movement_Latest.json",
+      "tier": "official",
+      "league": "NBA"
+    },
+    "nba_standings": {
+      "url": "https://www.nba.com/standings",
+      "api": "https://cdn.nba.com/static/json/liveData/standings/standings_00.json",
+      "tier": "official",
+      "league": "NBA"
+    },
+    "nba_stats": {
+      "url": "https://www.nba.com/stats",
+      "api": "https://stats.nba.com/stats/leaguegamefinder",
+      "tier": "official",
+      "league": "NBA"
+    },
+    "nba_injuries": {
+      "url": "https://official.nba.com/nba-injury-report/",
+      "api": "https://official.nba.com/nba-injury-report",
+      "tier": "official",
+      "league": "NBA"
+    },
+    "nfl_scores": {
+      "url": "https://www.nfl.com/scores/",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+      "tier": "official",
+      "league": "NFL"
+    },
+    "nfl_standings": {
+      "url": "https://www.nfl.com/standings/",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/standings",
+      "tier": "official",
+      "league": "NFL"
+    },
+    "nfl_injuries": {
+      "url": "https://www.nfl.com/injuries/",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+      "tier": "official",
+      "league": "NFL"
+    },
+    "ncaa_mbb": {
+      "url": "https://www.ncaa.com/basketball/men",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-basketball/scoreboard",
+      "tier": "official",
+      "league": "NCAAB-M"
+    },
+    "ncaa_wbb": {
+      "url": "https://www.ncaa.com/basketball/women",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-basketball/scoreboard",
+      "tier": "official",
+      "league": "NCAAB-W"
+    },
+    "ncaa_fb": {
+      "url": "https://www.ncaa.com/football",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
+      "tier": "official",
+      "league": "NCAAF"
+    },
+    "espn_crosscheck": {
+      "url": "https://www.espn.com/",
+      "api": "https://site.api.espn.com/apis/site/v2/sports/",
+      "tier": "partner",
+      "league": "*",
+      "note": "Second source for final-score verification; never sole source for published rows."
+    },
+    "kalshi_markets": {
+      "url": "https://pro.kalshi.com/canvas",
+      "api": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+      "tier": "official",
+      "league": "*"
+    },
+    "draftkings_props": {
+      "url": "https://sportsbook.draftkings.com/",
+      "api": "",
+      "tier": "partner",
+      "league": "*",
+      "note": "Price comparison target for 'beat the price' bets; scrape blocked in sandbox — CI fetches, else rows stay blank + flagged."
+    }
+  }
+}

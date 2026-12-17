@@ -1,0 +1,20 @@
+{
+  "note": "Dedicated suggestions section — proposed improvements for anyone reviewing the project. Nothing here auto-applies; a human approves each change.",
+  "suggestions": [
+    {"title": "Run the daily CI cycle against the real Kalshi demo API", "why": "Every current result is SIMULATED; the real demo API + official data is the only honest test of the edge. The workflow and signed client are ready.", "area": "validation", "status": "proposed"},
+    {"title": "Snapshot DraftKings prices daily into data/dk/", "why": "'Beats the price' needs a measured DK margin sample; today the comparison target is assumed, not observed.", "area": "data", "status": "proposed"},
+    {"title": "Publish ledger tip hash to GitHub release notes", "why": "Cross-verifies the tamper-evident chain outside the repo itself.", "area": "integrity", "status": "proposed"},
+    {"title": "Add WebSocket price feed (wss://external-api-ws.demo.kalshi.co) to the dashboard", "why": "Polling every 3s is fine for demo; the official WS feed would cut latency and remove emulator-only history endpoints.", "area": "dashboard", "status": "proposed"},
+    {"title": "Show estimator-disagreement decile chart on the Projection page", "why": "H3 claims disagreement predicts error — the chart makes that claim continuously auditable.", "area": "dashboard", "status": "proposed"},
+    {"title": "Add walk-forward parameter-sensitivity heatmap per strategy", "why": "Robustness critique: a strategy that only works at one threshold is curve-fit.", "area": "validation", "status": "proposed"},
+    {"title": "Track rotation availability (start/bench/out) as its own picks-page column", "why": "User requirement — rotation availability drives minutes redistribution signals.", "area": "site", "status": "proposed"},
+    {"title": "Wire real news headlines (league newsroom RSS) to the jump detector", "why": "Sim mode links synthetic stories; real mode should link the actual headline that moved a contract.", "area": "dashboard", "status": "proposed"},
+    {"title": "Supabase mirror of trades + performance for cross-tool analysis", "why": "Connector is enabled; a nightly sync enables SQL analysis and external dashboards.", "area": "integration", "status": "proposed"},
+    {"title": "Linear issue per refused strategy with its failing gates", "why": "Turns gate refusals into a tracked work queue instead of buried log lines.", "area": "integration", "status": "proposed"},
+    {"title": "Notion page mirror of the executive summary", "why": "Connector enabled; gives stakeholders a readable doc outside the repo.", "area": "integration", "status": "proposed"},
+    {"title": "Kelly-capped sizing study: fractional Kelly vs fixed 2%", "why": "Current sizing is deliberately simple; fractional Kelly may improve compounding once the edge is confirmed on real data.", "area": "strategy", "status": "proposed"},
+    {"title": "Add arena-coordinate sourced table + travel model inputs", "why": "H7 rest/travel needs measured distance; coordinates must come from sourced arena pages (currently blank + flagged).", "area": "data", "status": "proposed"},
+    {"title": "Quarter-by-quarter results view on the Data page", "why": "User requirement: one row per game with quarter scores; the schema supports it once CI fetches data.", "area": "site", "status": "proposed"},
+    {"title": "Simplify landing page to three decisions: what to read, what traded, what's flagged", "why": "Continuous simplification so a trader can act in under a minute.", "area": "site", "status": "proposed"}
+  ]
+}

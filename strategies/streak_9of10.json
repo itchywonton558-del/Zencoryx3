@@ -1,0 +1,27 @@
+{
+  "author": "arena-1936f527",
+  "backtest_snapshot": {
+    "data_mode": "SIMULATED",
+    "n_bets": 291,
+    "roi": 0.1697
+  },
+  "created_utc": "2026-12-17T00:41:34Z",
+  "frozen_hash": "e06d04382d30fd07c75ba27c71c5dc3e73eef4922eca50425f8e42bb81020134",
+  "frozen_utc": "2026-12-17T00:41:34Z",
+  "hypothesis_ref": "docs/HYPOTHESIS.md#streak_9of10",
+  "revision": 0,
+  "settlement_rule": "Kalshi contract settles YES iff the official final result meets the market condition (official league final stats / final score only). Our outcome column mirrors that rule: outcome=1 iff the player cleared the posted line (or the backed side won). One settlement row per game: date, teams, final score, quarter scores.",
+  "signal": "Player cleared the line in >=9 of last 10 games; both estimators agree; edge >= threshold on the shaded streak price",
+  "sizing": {
+    "max_contracts": 200,
+    "max_usd": 50.0,
+    "pct_equity": 0.02
+  },
+  "strategy_id": "streak_9of10",
+  "thresholds": {
+    "edge": 0.03,
+    "min_streak": 9
+  },
+  "tuning_note": "Thresholds tuned on the SIMULATED sandbox fixture during research (pre-freeze). Frozen now, before first bet; must re-pass all gates on official data before any LIVE publication.",
+  "universe": "Player props only, streak_hits >= 9"
+}

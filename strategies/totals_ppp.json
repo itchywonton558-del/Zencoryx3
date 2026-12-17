@@ -1,0 +1,27 @@
+{
+  "author": "arena-1936f527",
+  "backtest_snapshot": {
+    "data_mode": "SIMULATED",
+    "n_bets": 201,
+    "roi": 0.6288
+  },
+  "created_utc": "2026-12-17T00:41:34Z",
+  "frozen_hash": "be1b77524dcb4b532d006e4ba93b6fc20b450b7c809821cd08438720e70d44da",
+  "frozen_utc": "2026-12-17T00:41:34Z",
+  "hypothesis_ref": "docs/HYPOTHESIS.md#totals_ppp",
+  "revision": 0,
+  "settlement_rule": "Kalshi contract settles YES iff the official final result meets the market condition (official league final stats / final score only). Our outcome column mirrors that rule: outcome=1 iff the player cleared the posted line (or the backed side won). One settlement row per game: date, teams, final score, quarter scores.",
+  "signal": "total = possessions x PPP; P(over) from normal residuals with train-measured signed sd; bet when edge >= threshold",
+  "sizing": {
+    "max_contracts": 200,
+    "max_usd": 50.0,
+    "pct_equity": 0.02
+  },
+  "strategy_id": "totals_ppp",
+  "thresholds": {
+    "edge": 0.05,
+    "resid_sd": 12.0
+  },
+  "tuning_note": "Thresholds tuned on the SIMULATED sandbox fixture during research (pre-freeze). Frozen now, before first bet; must re-pass all gates on official data before any LIVE publication.",
+  "universe": "Game totals (all four leagues)"
+}

@@ -1,0 +1,26 @@
+{
+  "author": "arena-1936f527",
+  "backtest_snapshot": {
+    "data_mode": "SIMULATED",
+    "n_bets": 5312,
+    "roi": 0.2067
+  },
+  "created_utc": "2026-12-17T00:41:34Z",
+  "frozen_hash": "a8496ca97f5879a77b11df9c19a74778c241773e7bad343a725e118874807181",
+  "frozen_utc": "2026-12-17T00:41:34Z",
+  "hypothesis_ref": "docs/HYPOTHESIS.md#value_edge_v1",
+  "revision": 0,
+  "settlement_rule": "Kalshi contract settles YES iff the official final result meets the market condition (official league final stats / final score only). Our outcome column mirrors that rule: outcome=1 iff the player cleared the posted line (or the backed side won). One settlement row per game: date, teams, final score, quarter scores.",
+  "signal": "Both estimators agree on side of line; worst-of-pair probability exceeds devigged market price by >= edge",
+  "sizing": {
+    "max_contracts": 200,
+    "max_usd": 50.0,
+    "pct_equity": 0.02
+  },
+  "strategy_id": "value_edge_v1",
+  "thresholds": {
+    "edge": 0.05
+  },
+  "tuning_note": "Thresholds tuned on the SIMULATED sandbox fixture during research (pre-freeze). Frozen now, before first bet; must re-pass all gates on official data before any LIVE publication.",
+  "universe": "NBA/NFL/NCAAB/NCAAF player props + game winners, liquidity >= 2% of top-of-book depth"
+}
