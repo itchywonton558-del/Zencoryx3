@@ -5,6 +5,14 @@ const API = "https://demo-api.kalshi.co/trade-api/v2";
 const SNAPSHOT = "data/site/kalshi_snapshot.json";
 let markets = [], history = {}, selected = null, windowSec = 3600, paused = false;
 
+// API responses are external input. Escape all values before interpolating them
+// into HTML; never allow a market title/topic/ticker to become executable markup.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+}
+
 async function loadMarkets() {
   try {
     const r = await fetch(`${API}/markets?status=open&limit=100`);
@@ -38,7 +46,7 @@ function renderTopics() {
   const el = document.getElementById("topics");
   if (!el) return;
   el.innerHTML = topics.map(t =>
-    `<span class="chip" data-t="${t}">${t} (${markets.filter(m => topicOf(m) === t).length})</span>`).join("");
+    `<span class="chip" data-t="${escapeHTML(t)}">${escapeHTML(t)} (${markets.filter(m => topicOf(m) === t).length})</span>`).join("");
   el.querySelectorAll(".chip").forEach(c => c.onclick = () => {
     el.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
     c.classList.add("on");
@@ -50,10 +58,10 @@ function renderTable(topic) {
   const el = document.getElementById("markets");
   if (!el) return;
   const rows = markets.filter(m => !topic || topicOf(m) === topic)
-    .map(m => `<tr data-tk="${m.ticker}">
-      <td>${m.title || m.ticker}</td><td>${topicOf(m)}</td>
-      <td>${m.last_price ?? "—"}</td><td>${m.yes_bid ?? "—"} / ${m.yes_ask ?? "—"}</td>
-      <td>${m.volume ?? "—"}</td><td>${m.result || m.status || "—"}</td></tr>`).join("");
+    .map(m => `<tr data-tk="${escapeHTML(m.ticker)}">
+      <td>${escapeHTML(m.title || m.ticker)}</td><td>${escapeHTML(topicOf(m))}</td>
+      <td>${escapeHTML(m.last_price ?? "—")}</td><td>${escapeHTML(m.yes_bid ?? "—")} / ${escapeHTML(m.yes_ask ?? "—")}</td>
+      <td>${escapeHTML(m.volume ?? "—")}</td><td>${escapeHTML(m.result || m.status || "—")}</td></tr>`).join("");
   el.innerHTML = rows || `<tr><td colspan="6" class="mut">No markets.</td></tr>`;
   el.querySelectorAll("tr[data-tk]").forEach(tr => tr.onclick = () => selectMarket(tr.dataset.tk));
 }
@@ -66,7 +74,7 @@ async function selectMarket(ticker) {
 
 async function loadHistory(ticker) {
   try {
-    const r = await fetch(`${API}/markets/${ticker}/history?limit=1000`);
+    const r = await fetch(`${API}/markets/${encodeURIComponent(ticker)}/history?limit=1000`);
     const j = await r.json();
     history[ticker] = (j.market_history || []).map(h => ({
       t: new Date(h.event_time || h.created_time).getTime() / 1000,
@@ -121,11 +129,11 @@ async function loadOrderbook(ticker) {
   const el = document.getElementById("book");
   if (!el) return;
   try {
-    const r = await fetch(`${API}/markets/${ticker}/orderbook?depth=10`);
+    const r = await fetch(`${API}/markets/${encodeURIComponent(ticker)}/orderbook?depth=10`);
     const j = await r.json();
     const ob = j.orderbook || {};
     const row = (side, arr) => (arr || []).map(([price, qty]) =>
-      `<tr><td>${side}</td><td>${price}</td><td>${qty}</td></tr>`).join("");
+      `<tr><td>${escapeHTML(side)}</td><td>${escapeHTML(price)}</td><td>${escapeHTML(qty)}</td></tr>`).join("");
     el.innerHTML = row("yes", ob.yes) + row("no", ob.no) || `<tr><td colspan="3" class="mut">No book.</td></tr>`;
   } catch (e) { el.innerHTML = `<tr><td colspan="3" class="mut">Orderbook unavailable.</td></tr>`; }
 }

@@ -18,8 +18,11 @@
 
 ## Task board
 
+> **Branch/session reconciliation:** This checkout is `arena/8696ae11-zencoryx3` at `dc20924`, while the inherited board header names `arena/84a5db28-zencoryx3` at `5bdf9a5`. The inherited entries are historical and do not establish ownership on this branch. Current session `arena-8696ae11` is taking the isolated dashboard security-audit scope below; no other active ownership was visible in this checkout.
+
 | # | Task | Status | Owner | Files touched |
-|---|---|---|---|---|
+|---|------|--------|-------|---------------|
+| 14 | Audit dashboard API rendering for injection risks and verify test suite | done | arena-8696ae11 | `assets/kalshi.js`, `docs/REVIEW_AUDIT.md`, `COORDINATION.md` |
 | 1 | Repo scaffold, COORDINATION.md, CI (Pages + daily job) | done | arena-84a5db28 | `.github/workflows/`, `COORDINATION.md` |
 | 2 | Kalshi demo API client (Ed25519 signing, REST + WS) | done | arena-84a5db28 | `python/kalshi_client.py` |
 | 3 | Strategy engine: hypotheses, validation gates, backtest, paper trades | done | arena-84a5db28 | `python/strategies.py`, `python/backtest.py` |
@@ -42,6 +45,9 @@
 - 2026-12-17 (84a5db28): Private key pasted in chat was NOT written to the repo. Must be rotated — it is compromised by being in chat history. See docs/LIMITATIONS.md L-02.
 - 2026-12-17 (84a5db28): No picks published. No official data source was reachable from the sandbox, so per the no-hallucination rule the picks tables are empty with "unverified" flags. The pipeline populates them when run with network access. See Flagged for Review page.
 - 2026-12-17 (45edf63b): Merged `arena/84a5db28-zencoryx3` (07be217) into `arena/45edf63b-zencoryx3`. Conflicts in `.gitignore` + `COORDINATION.md` resolved as union. Connector inventory verified via tools: Supabase `zencoryx-kalshi-demo` (`feaxzaenefobyfiuyyur`, ACTIVE_HEALTHY, 61 tables); Vercel `zencoryx2-demo-relay` + `zencoryx-kalshi-demo` (Kalshi env set, relay live); Linear team `X24` + `Zencoryx Kalshi Demo` projects; Notion Zencoryx workspace. Google Docs/Drive/Sheets/Slides enabled per Arena note (inventory pending — L-07).
+
+## Log
+- 2026-12-17: Session `arena-8696ae11` reconciled the inherited coordination header against the supplied active branch; audited external API rendering and escaped untrusted dashboard values in `assets/kalshi.js` (F-07). Verification: `python/tests/test_all.py` and `python -m compileall -q python` passed in a temporary venv. Audit and unverified items: `docs/REVIEW_AUDIT.md`. No external sports/odds/Kalshi records were reachable, so no live data or profitability claims were verified.
 
 ## Handoff rule
 If a session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
