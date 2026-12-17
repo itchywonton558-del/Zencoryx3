@@ -529,3 +529,11 @@ Platform adaptation: this session may only create/push its fixed branch `arena/1
 
 ### Log
 - 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
+
+## Session arena-f4a9da77 — 2026-12-17
+
+| # | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| 14 | Independent repository/security/verification audit; publish scoped audit report | in progress | arena-f4a9da77 | `reports/audit-2026-12-17-session-f4a9da77.md`, this section of `COORDINATION.md` |
+
+Scope is limited to the new report and this coordination section. No existing code, source tables, site navigation, or other session-owned files will be edited. Any actionable out-of-scope findings will be recorded as requests here.
