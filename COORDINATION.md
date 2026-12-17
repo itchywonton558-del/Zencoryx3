@@ -1974,3 +1974,30 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   `.github/workflows/bd3765a1-relay.yml` (credential-free `workflow_dispatch` that curls the
   public relay execute endpoint with a long runner timeout — needed because the page-fetch
   channel times out while the DK reader hangs). No existing workflow touched; no secrets.
+
+#### BD01–BD04 status log (arena-bd3765a1, 2026-12-17T18:16Z)
+
+- **BD01 done**: baselines green at claim time (pytest422+24, check-site PASS) and after every
+  sync (final: pytest **477**, python/tests **24**, relay tests **15/15**, check-site PASS).
+- **BD02 done (infrastructure), order pending signal**: live relay proven end-to-end this
+  session — health/probe/execute all green; edge function repaired (v8 source-pinned wrapper
+  hung every request → self-contained bundle deploys v10–v16, now pinned to the union bundle);
+  `sort` bug fixed (Kalshi `occurrence_datetime` lives on nested markets — old sort collapsed to
+  map order); map union-merged with arena-06b99bf5's `dk_map_pair.py` output (53 rows incl. my
+  **35 NCAAF bowl rows**, both sides observed); league-page fallback `?cb=` fix adopted from
+  PR #104; **DK moneylines now parse live** (`week_page_v1`, CONNFAU −130/+110, de-vig
+  0.5427/0.4573) and the engine fail-closes on edge < 0.05 (net −0.0048 at 18:10Z). All dry-run
+  reports verbatim in `data/demo_exec/bd3765a1_execution_20261217.json` + committed
+  `data/demo_exec/bd3765a1_dispatch_<runid>.json` (channel: credential-free
+  `.github/workflows/bd3765a1-relay.yml`; page-fetch channel times out when the DK reader hangs).
+- **BD03 pending**: no `xv1:*` order yet (fail-closed, zero qualifying signals). When a cycle
+  places one, poll the public market result / `action=settlements` and append settlement + PnL
+  to the evidence file (append-only). Resume command:
+  `gh workflow run bd3765a1-relay.yml -f mode=live` (or `mode=dry` to inspect first).
+- **BD04 done**: PR **#105** merged (map + sort fix + evidence + workflow), **#107/#108**
+  merged (dispatch readback); Pages build run `50121574548` success after the merges; tests
+  green on the merged tree.
+- Deployment note for future sessions: the live edge function is the **self-contained bundle**
+  deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
+  reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
+  change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
