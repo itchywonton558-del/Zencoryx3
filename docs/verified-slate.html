@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified slate (live) · Zencoryx3</title>
+<meta name="description" content="Line-by-line verified official sports captures (NBA, NFL, NCAA M/W Basketball, NCAA FBS Football) and Kalshi V2 official docs/demo verification with per-row official source links.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Data · Official Verified Captures</p>
+    <h1>Verified slate &amp; official captures (2026-12-17)</h1>
+    <p class="lede">
+      Line-by-line verified data captured directly from official league publishers
+      (<code>nba.com</code>, <code>ak-static.cms.nba.com</code>, <code>nfl.com</code>,
+      <code>ncaa.com</code>, <code>docs.kalshi.com</code>, and
+      <code>external-api.demo.kalshi.co</code>). Every table row links to its official
+      source. Unverified values are left blank and flagged — never inferred.
+    </p>
+  </section>
+
+  <div id="surface-banner"></div>
+  <div id="summary-stats" class="grid stats"></div>
+
+  <h2>1 · Pinned home-court &amp; home-field advantage</h2>
+  <p class="prose">
+    Measured directly from official 2026 season standings home/road splits (all 30 NBA teams,
+    all 32 NFL teams). Home advantage is pinned to the measured win rate — never freely fitted.
+  </p>
+  <div id="hca-table"></div>
+
+  <h2>2 · NBA projection surface (safe to publish) — two independent estimators</h2>
+  <p class="prose">
+    <strong>Headline confidence signal = Disagreement |A − B|</strong> between Estimator A
+    (<code>Possessions × PPP</code> from <code>nba.com/stats/teams/advanced</code>) and
+    Estimator B (<code>Traditional PTS − Opponent PTS</code> from the separate traditional
+    and opponent pages). The equal-weight blend is printed underneath.
+    <strong>Bet surface remains strictly gated (0 bets published)</strong> because DraftKings
+    prop prices and 10-game player logs are unverified.
+  </p>
+  <div id="projections-table"></div>
+
+  <h2>3 · Official NBA injury reports &amp; consecutive-PDF diff</h2>
+  <div id="injury-banner"></div>
+  <h3>Dec 17 slate injury status (10:15 PM ET Dec 16 official PDF)</h3>
+  <div id="injury-slate-table"></div>
+  <h3>Consecutive-report status transitions (05:00 PM → 10:15 PM ET Dec 16)</h3>
+  <div id="injury-diff-table"></div>
+
+  <h2>4 · Verified official finals &amp; postseason slate</h2>
+  <p class="prose">
+    Only verified <code>FINAL</code> games are eligible for ledger settlement. In-progress
+    games at capture time are listed separately and excluded from settlement. Quarter line
+    scores are left blank (<code>UNVERIFIED</code>) where the schedule summary did not expose
+    per-quarter splits.
+  </p>
+  <h3>NBA finals — 2026-12-16 (9 Final; 4 In-Progress excluded)</h3>
+  <div id="nba-finals-table"></div>
+  <h3>Verified NBA player game logs sample (WAS @ BOS box score)</h3>
+  <div id="nba-gamelogs-table"></div>
+  <h3>NCAA Men's D1 Basketball finals — 2026-12-16</h3>
+  <div id="ncaab-m-table"></div>
+  <h3>NCAA Women's D1 Basketball finals — 2026-12-16</h3>
+  <div id="ncaab-w-table"></div>
+  <h3>NCAA FBS Football postseason &amp; CFP First Round slate</h3>
+  <div id="ncaaf-table"></div>
+
+  <h2>5 · Kalshi V2 official documentation &amp; live demo verification</h2>
+  <p class="prose">
+    Verified directly against <code>docs.kalshi.com</code> and public live demo endpoints on
+    <code>external-api.demo.kalshi.co</code>. No authenticated order was placed with the
+    chat-exposed key (rotation required).
+  </p>
+  <div id="kalshi-docs-table"></div>
+  <h3>Live demo KXNBAGAME binary markets</h3>
+  <div id="kalshi-markets-table"></div>
+
+  <h2>6 · NBA 3-page official team inputs &amp; Pythagorean luck z-scores (30 teams)</h2>
+  <p class="prose">
+    Pythagorean expected win% uses exponent 13.91. Teams with <code>|z| &gt; 2.58</code>
+    (99% noise band) are blocked from any publishable strategy. GP lag flags teams where
+    <code>nba.com/standings</code> updated ahead of <code>nba.com/stats/teams/*</code>.
+  </p>
+  <div id="nba-teams-table"></div>
+
+  <h2>7 · Flagged irregularities &amp; unverified gaps</h2>
+  <div id="irregularities-table"></div>
+
+  <h2>8 · Input provenance checksums (SHA-256)</h2>
+  <div id="checksums-table"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  try {
+    const d = await Z.data("verified_slate.json");
+    const s = d.summary;
+
+    Z.banner(Z.q("surface-banner"), {
+      tone: "warn",
+      title: "Surface split enforced — Projection surface published · Bet surface GATED (0 bets)",
+      text: "Captured " + Z.fmt.ts(d.captured_at) + " from official league & Kalshi endpoints. " +
+            d.surface_policy.reason_bets_blocked,
+    });
+
+    Z.stats(Z.q("summary-stats"), [
+      { label: "Verified official rows", value: String(s.total_verified_rows), sub: "100% allowlisted HTTPS links" },
+      { label: "Teams verified", value: s.nba_teams_verified + " NBA · " + s.nfl_teams_verified + " NFL", sub: "Full standings + 3 NBA stat pages" },
+      { label: "NBA projections (safe)", value: String(s.upcoming_nba_projections), sub: "2 independent estimators" },
+      { label: "Bets published (gated)", value: String(s.bets_published), tone: "warn", sub: "Fail-closed until odds + gates pass" },
+      { label: "Injury PDF transitions", value: s.injury_transitions_5pm_to_1015pm + " / " + s.injury_transitions_10pm_to_1015pm, sub: "5pm→10:15pm / 10pm→10:15pm ET" },
+      { label: "Irregularities flagged", value: String(s.irregularities_flagged), tone: "warn", sub: "GP lag, B2B unsubmitted, gaps" },
+    ]);
+
+    Z.table(Z.q("hca-table"), {
+      rows: d.pinned_hca,
+      columns: [
+        { label: "League", key: "league" },
+        { label: "Teams", num: true, key: "teams_count" },
+        { label: "Home W-L", mono: true, render: (r) => r.home_wins + "-" + r.home_losses },
+        { label: "Home Win%", num: true, render: (r) => Z.fmt.pct(r.home_win_rate, 2) },
+        { label: "Road W-L", mono: true, render: (r) => r.road_wins + "-" + r.road_losses },
+        { label: "Logit Offset", num: true, render: (r) => Z.fmt.num(r.logit_offset, 4) },
+        { label: "Pinned HCA (pts)", num: true, render: (r) => Z.fmt.num(r.hca_points, 2) },
+        { label: "Sync Delta", mono: true, render: (r) => r.sync_delta_home_w_minus_road_l + " / " + r.sync_delta_home_l_minus_road_w },
+        { label: "Official Source", render: (r) => Z.link(r.source_url, "standings ↗") },
+      ],
+    });
+
+    Z.table(Z.q("projections-table"), {
+      rows: d.projections,
+      columns: [
+        { label: "Date / Tip", render: (r) => r.date + " · " + r.tip_et },
+        { label: "Matchup", key: "matchup" },
+        { label: "Headline: Disagreement |A−B|", num: true, render: (r) => Z.el("strong", { text: Z.fmt.pct(r.disagreement_p_headline, 2) + " (" + Z.fmt.num(r.disagreement_margin_pts, 2) + " pts)" }) },
+        { label: "Est A (Poss×PPP)", num: true, render: (r) => "Home " + Z.fmt.pct(r.est_a_home_win_p, 1) + " · Tot " + Z.fmt.num(r.est_a_total_pts, 1) },
+        { label: "Est B (Trad/Opp)", num: true, render: (r) => "Home " + Z.fmt.pct(r.est_b_home_win_p, 1) + " · Tot " + Z.fmt.num(r.est_b_total_pts, 1) },
+        { label: "Blend (underneath)", num: true, render: (r) => "Home " + Z.fmt.pct(r.blend_home_win_p_underneath, 1) + " (" + Z.fmt.signed(r.blend_home_margin_underneath, 2) + ")" },
+        { label: "B2B (Away/Home)", mono: true, render: (r) => (r.away_b2b === null ? "—" : (r.away_b2b ? "B2B" : "Rest")) + " / " + (r.home_b2b === null ? "—" : (r.home_b2b ? "B2B" : "Rest")) },
+        { label: "Travel km", render: () => "— (UNVERIFIED)" },
+        { label: "Rotation Availability", key: "rotation_availability" },
+        { label: "Luck z (A/H)", mono: true, render: (r) => Z.fmt.signed(r.away_luck_z, 2) + " / " + Z.fmt.signed(r.home_luck_z, 2) },
+        { label: "DK Price / Bet", render: () => Z.badge("GATED", "UNVERIFIED · 0 bets") },
+        { label: "Kalshi Demo", mono: true, render: (r) => r.kalshi_demo_yes_bid ? ("$" + r.kalshi_demo_yes_bid + " / $" + r.kalshi_demo_yes_ask) : "—" },
+        { label: "Source", render: (r) => Z.link(r.source_url, "nba.com ↗") },
+      ],
+    });
+
+    const ib = d.injury_banner;
+    Z.banner(Z.q("injury-banner"), {
+      tone: "ok",
+      title: "Latest Official NBA Injury Report Revision: " + ib.latest_revision_et + " · Retrieved: " + Z.fmt.ts(ib.retrieved_at),
+      text: "3 consecutive official PDFs archived (" + ib.earlier_baseline_et + " → " + ib.previous_revision_et +
+            " → " + ib.latest_revision_et + "). Transitions: " + ib.diff_5pm_to_1015pm_count +
+            " (5:00 PM → 10:15 PM ET) and " + ib.diff_10pm_to_1015pm_count + " (10:00 PM → 10:15 PM ET).",
+    });
+
+    Z.table(Z.q("injury-slate-table"), {
+      rows: d.injury_slate_dec17,
+      columns: [
+        { label: "Matchup", mono: true, key: "matchup" },
+        { label: "Team", key: "team" },
+        { label: "Player", render: (r) => r.player || "— (team report pending)" },
+        { label: "Status", render: (r) => Z.badge(r.status === "NOT YET SUBMITTED" ? "UNVERIFIED" : "VERIFIED", r.status) },
+        { label: "Official Reason", key: "reason" },
+        { label: "PDF Source", render: (r) => Z.link(r.source_url, "10:15 PM PDF ↗") },
+      ],
+    });
+
+    Z.table(Z.q("injury-diff-table"), {
+      rows: d.injury_changes_5pm_to_1015pm,
+      columns: [
+        { label: "Matchup", mono: true, key: "matchup" },
+        { label: "Team", key: "team" },
+        { label: "Player", key: "player" },
+        { label: "05:00 PM ET", key: "prev_status" },
+        { label: "10:15 PM ET", render: (r) => Z.badge(r.new_status === "Available" ? "VERIFIED" : "FLAGGED", r.new_status) },
+        { label: "Reason", key: "reason" },
+        { label: "PDF Source", render: (r) => Z.link(r.source_url, "PDF ↗") },
+      ],
+    });
+
+    Z.table(Z.q("nba-finals-table"), {
+      rows: d.verified_finals.nba_dec16.concat(d.verified_finals.nba_in_progress_excluded),
+      columns: [
+        { label: "Date", mono: true, key: "date" },
+        { label: "Game ID", mono: true, key: "game_id" },
+        { label: "Matchup", render: (r) => r.away + " @ " + r.home },
+        { label: "Score", mono: true, render: (r) => (r.away_score !== null && r.away_score !== undefined) ? (r.away_score + " – " + r.home_score) : "— (in progress)" },
+        { label: "Quarter Scores", render: () => "— (UNVERIFIED)" },
+        { label: "Status", render: (r) => Z.badge(String(r.status || "").toUpperCase() === "FINAL" ? "VERIFIED" : "UNVERIFIED", r.status) },
+        { label: "Source", render: (r) => Z.link(r.source_url, "nba.com ↗") },
+      ],
+    });
+
+    Z.table(Z.q("nba-gamelogs-table"), {
+      rows: d.verified_player_gamelogs_sample,
+      columns: [
+        { label: "Date", mono: true, key: "date" },
+        { label: "Player", key: "player" },
+        { label: "Team / Opp", mono: true, render: (r) => r.team + " vs " + r.opponent },
+        { label: "MIN", mono: true, key: "min" },
+        { label: "PTS", num: true, key: "pts" },
+        { label: "REB", num: true, key: "reb" },
+        { label: "AST", num: true, key: "ast" },
+        { label: "Injury Context", key: "injury_report_context" },
+        { label: "Box Score", render: (r) => Z.link(r.source_url, "box score ↗") },
+      ],
+    });
+
+    const ncaaCols = [
+      { label: "Date", mono: true, key: "date" },
+      { label: "Away", key: "away" },
+      { label: "Home", key: "home" },
+      { label: "Score", mono: true, render: (r) => (r.away_score !== undefined) ? (r.away_score + " – " + r.home_score) : "—" },
+      { label: "Status", render: (r) => Z.badge(r.status === "FINAL" ? "VERIFIED" : "UNVERIFIED", r.status) },
+      { label: "Official Source", render: (r) => Z.link(r.source_url, "ncaa.com ↗") },
+    ];
+    Z.table(Z.q("ncaab-m-table"), { rows: d.verified_finals.ncaab_men_dec16, columns: ncaaCols });
+    Z.table(Z.q("ncaab-w-table"), { rows: d.verified_finals.ncaab_women_dec16, columns: ncaaCols });
+    Z.table(Z.q("ncaaf-table"), { rows: d.verified_finals.ncaaf_postseason_slate, columns: ncaaCols });
+
+    Z.table(Z.q("kalshi-docs-table"), {
+      rows: d.kalshi_v2.doc_verifications,
+      columns: [
+        { label: "ID", mono: true, key: "id" },
+        { label: "Topic", key: "topic" },
+        { label: "Status", render: (r) => Z.badge(r.status.includes("LOGIN") ? "UNVERIFIED" : "VERIFIED", r.status) },
+        { label: "Verified Finding", key: "summary" },
+        { label: "Official Source", render: (r) => Z.link(r.source_url, "kalshi ↗") },
+      ],
+    });
+
+    Z.table(Z.q("kalshi-markets-table"), {
+      rows: d.kalshi_v2.live_demo_nba_markets,
+      columns: [
+        { label: "Ticker", mono: true, key: "ticker" },
+        { label: "Title", key: "title" },
+        { label: "YES Bid", num: true, render: (r) => r.yes_bid_dollars ? ("$" + r.yes_bid_dollars) : "— (UNVERIFIED)" },
+        { label: "YES Ask", num: true, render: (r) => r.yes_ask_dollars ? ("$" + r.yes_ask_dollars) : "— (UNVERIFIED)" },
+        { label: "Last", num: true, render: (r) => r.last_price_dollars ? ("$" + r.last_price_dollars) : "—" },
+        { label: "Open Interest", num: true, render: (r) => r.open_interest_fp || "—" },
+        { label: "Volume", num: true, render: (r) => r.volume_fp || "— (UNVERIFIED)" },
+        { label: "Demo API Source", render: (r) => Z.link(r.source_url, "demo API ↗") },
+      ],
+    });
+
+    Z.table(Z.q("nba-teams-table"), {
+      rows: d.nba_team_inputs,
+      columns: [
+        { label: "Team", render: (r) => r.abbr + " · " + r.team },
+        { label: "Standings", mono: true, key: "standings_record" },
+        { label: "Home / Road", mono: true, render: (r) => r.home_split + " / " + r.road_split },
+        { label: "GP Lag", mono: true, render: (r) => r.gp_lag_vs_standings ? Z.badge("FLAGGED", "+" + r.gp_lag_vs_standings + " GP") : Z.badge("VERIFIED", "0") },
+        { label: "PTS / OPP", mono: true, render: (r) => Z.fmt.num(r.pts, 1) + " / " + Z.fmt.num(r.opp_pts, 1) },
+        { label: "Off / Def / Net", mono: true, render: (r) => Z.fmt.num(r.off_rtg, 1) + " / " + Z.fmt.num(r.def_rtg, 1) + " / " + Z.fmt.signed(r.net_rtg, 1) },
+        { label: "PACE", num: true, render: (r) => Z.fmt.num(r.pace, 2) },
+        { label: "Pythag%", num: true, render: (r) => Z.fmt.pct(r.pythag_win_pct, 1) },
+        { label: "Luck z", num: true, render: (r) => Z.fmt.signed(r.luck_z, 2) },
+        { label: "Luck Gate", render: (r) => Z.badge(r.luck_outlier ? "FLAGGED" : "VERIFIED", r.luck_outlier ? "OUTLIER" : "in band") },
+        { label: "Source", render: (r) => Z.link(r.source_url, "nba.com ↗") },
+      ],
+    });
+
+    Z.table(Z.q("irregularities-table"), {
+      rows: d.irregularities,
+      columns: [
+        { label: "ID", mono: true, key: "id" },
+        { label: "Severity", render: (r) => Z.badge(r.severity === "high" ? "FLAGGED" : "UNVERIFIED", r.severity) },
+        { label: "Area", mono: true, key: "area" },
+        { label: "Issue", key: "issue" },
+        { label: "Detail", key: "detail" },
+        { label: "Source", render: (r) => Z.link(r.source_url, "official ↗") },
+      ],
+    });
+
+    const csRows = Object.entries(d.input_checksums).map(([file, sha]) => ({ file, sha }));
+    Z.table(Z.q("checksums-table"), {
+      rows: csRows,
+      columns: [
+        { label: "Input File (verified_inputs/)", mono: true, key: "file" },
+        { label: "SHA-256 Digest", mono: true, key: "sha" },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("surface-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>
