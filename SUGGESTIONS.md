@@ -51,3 +51,17 @@
 | P3 | Freshness + provenance gates before rebuild | done (src/scheduler.py) |
 | P4 | Flagged for Review page for unverified/irregular items | done (docs/flagged.html) |
 | P5 | Weekly robustness critique (bootstrap, sensitivity) | proposed — see STRATEGY_HYPOTHESIS.md §6 |
+
+### Additions — session `arena-0beb8db7` (2026-12-17)
+
+| # | Suggestion | Status | Implemented in |
+|---|------------|--------|----------------|
+| D16 | Show snapshot age / cadence badge on the dashboard so a trader can see how stale the book is | proposed | — (watchdog prints `age_min` in Actions logs) |
+| D17 | Surface `paper_summary.json` (entries/settled/gate status) directly on the root dashboard card | proposed | data exists at `data/site/paper_summary.json` |
+| M15 | Pre-register a v3 jump spec (threshold/quote definition) BEFORE any v3 bet; never tune v2 post-hoc | proposed | see QUESTIONS Q13 |
+| M16 | Replay harness over `ticks.jsonl` to measure jump frequency per cadence before choosing a v3 threshold | proposed | ad-hoc analysis done in COORDINATION B03 log; harness not built |
+| P6 | Push-triggered snapshot watchdog while the GitHub scheduler never fires | done | `.github/workflows/snapshot_watchdog.yml`, `tests/test_snapshot_watchdog.py` |
+| P7 | Backtest accepts an explicit trades file (paper trades live in a different ledger than strategy trades) | done | `python/backtest.py` (`python python/backtest.py <id> <path>`) |
+| P8 | Gate evaluation fails closed on missing/malformed trade fields instead of raising KeyError | done | `python/strategies.py` (`_all_have`, spec_error path) |
+| P9 | Results feed keeps exactly one row per game (upsert, later verified retrieval wins) | done | `python/data_pipeline.py` (`record_result`) |
+| P10 | Daily props runner publishes its blocked status every refresh cycle instead of going stale | done | `python/run_daily.py` step in `.github/workflows/data_refresh.yml` |

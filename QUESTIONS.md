@@ -77,3 +77,34 @@
 - **Why:** Prevents premature real-money decisions on small samples.
 - **Discover:** Defaults in validation gates (see STRATEGY_HYPOTHESIS.md §5).
 - **Status:** DEFAULT APPLIED — flagged for owner review.
+
+## Q11. Scheduled workflows — is the repo setting blocking them?
+
+The Actions API shows **0** `schedule`-event runs in the repository's entire history (431 runs
+checked 2026-12-17T04:03Z) although three workflows carry active crons. This session cannot read
+repository settings (HTTP 403 on the settings API). *Needed:* open Settings → Actions → General
+and confirm scheduled workflows are permitted, then watch for a `schedule` run after the next
+cron boundary. Until then only push-triggered refreshes (the snapshot watchdog) keep data fresh.
+
+## Q12. Cadence when merges stop?
+
+`snapshot_watchdog.yml` fires on push to `main`. During active development that approximates the
+intended 30-minute cadence; overnight it does not. *Needed:* either a working scheduler (Q11) or
+an external trigger (a calendar-based webhook, or the owner dispatching `data_refresh.yml`
+manually). The frozen jump-reversion spec's ≤35-minute pair window means any gap >35 min is
+wasted for entry detection.
+
+## Q13. Re-register the jump threshold, or keep v2 untouched?
+
+v2 (≥10¢ in ≤35 min) produced 0 entries in its first valid pair (max observed |Δ| 6¢). Tuning
+the threshold on this same data would be overfitting. *Needed:* a decision — (a) keep v2 frozen
+and wait for enough pairs, or (b) pre-register a v3 with a smaller threshold/best-quote
+definition **before** any v3 bet, evaluated only on data captured after the freeze. The project
+rule (freeze before first bet) applies either way.
+
+## Q14. Who owns the demo-execution workflow dispatch cadence?
+
+A "Demo trades (Kalshi demo exchange)" workflow was observed dispatching at 03:53Z under session
+`arena-ad1e66d8` (D1–D4). *Needed:* confirmation of its fill policy, order sizes, and whether its
+results will land in the shared portfolio/performance surfaces so they are not double-counted
+against the paper-trading numbers reported here.
