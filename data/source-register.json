@@ -1,0 +1,12 @@
+{
+  "policy": "Candidate references only; not independently checked in this repository session. Never treat a URL as verified coverage until fields, timestamps and settlement text are inspected.",
+  "sources": [
+    {"topic":"Kalshi demo Trade API","url":"https://external-api.demo.kalshi.co/trade-api/v2","status":"user-supplied candidate; not tested"},
+    {"topic":"Kalshi Pro Canvas","url":"https://pro.kalshi.com/canvas","status":"user-supplied candidate; not tested"},
+    {"topic":"NBA statistics","url":"https://www.nba.com/stats/teams/traditional","status":"official-site candidate; coverage not validated"},
+    {"topic":"NFL statistics","url":"https://www.nfl.com/stats/players/","status":"official-site candidate; coverage not validated"},
+    {"topic":"NCAA football statistics","url":"https://www.ncaa.com/stats/football/fbs/current/individual/","status":"official-site candidate; division and fields not validated"},
+    {"topic":"NCAA men's basketball statistics","url":"https://www.ncaa.com/stats/basketball-men/d1/current/individual/","status":"official-site candidate; coverage not validated"},
+    {"topic":"NCAA women's basketball statistics","url":"https://www.ncaa.com/stats/basketball-women/d1/current/individual/","status":"official-site candidate; coverage not validated"}
+  ]
+}

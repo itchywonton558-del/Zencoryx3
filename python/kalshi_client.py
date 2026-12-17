@@ -15,6 +15,7 @@ Never commit a private key. If a key was ever pasted in chat, rotate it first.
 from __future__ import annotations
 import base64, json, os, time
 from typing import Any, Optional
+from urllib.parse import quote
 
 try:
     import requests
@@ -77,6 +78,8 @@ class KalshiClient:
                 body: Optional[dict] = None) -> dict:
         if method.upper() not in {"GET", "HEAD"}:
             raise KalshiError("Mutation disabled pending lifecycle validation")
+        if not path.startswith("/") or path.startswith("//") or ".." in path.split("/") or "?" in path:
+            raise KalshiError("Refusing malformed API path")
         url = self.base + path
         r = self._session.request(method, url, headers=self._headers(method, path),
                                   params=params, json=body, timeout=30, allow_redirects=False)
@@ -92,13 +95,13 @@ class KalshiClient:
         return self.request("GET", "/markets", params=params)
 
     def market(self, ticker: str) -> dict:
-        return self.request("GET", f"/markets/{ticker}")
+        return self.request("GET", f"/markets/{quote(ticker, safe='')}")
 
     def market_history(self, ticker: str, **params) -> dict:
-        return self.request("GET", f"/markets/{ticker}/history", params=params)
+        return self.request("GET", f"/markets/{quote(ticker, safe='')}/history", params=params)
 
     def orderbook(self, ticker: str, depth: int = 10) -> dict:
-        return self.request("GET", f"/markets/{ticker}/orderbook", params={"depth": depth})
+        return self.request("GET", f"/markets/{quote(ticker, safe='')}/orderbook", params={"depth": depth})
 
     # --- portfolio (authenticated) ---
     def balance(self) -> dict:

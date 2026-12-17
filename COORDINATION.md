@@ -135,3 +135,38 @@ Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical cla
 - Pre-merge checks on the merged tree: `verify_official_data.py` OK · `test_all.py` ALL PASSED · `pytest tests/` 17 passed · `check_links.py` Links OK.
 - Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
 - Final PR integration: merged main a3e3127; coordination-only conflict resolved as union, all notes retained. Earlier pull-rebase against rewritten remote history was aborted without discarding work, then assigned branch updated with force-with-lease; no other branch pushed. CI run 49938937159 passed all checks.
+
+## Current Arena session — `arena/fb508545-zencoryx3` (2026-12-17)
+
+Workspace instruction fixes this session to the named branch; no alternate branch/worktree was created. PR #4 was opened from this branch. `main` advanced concurrently through PRs #12–#14; the latest `origin/main` commit `3623578` was merged into this branch to preserve shared work and resolve the PR conflict. No session branch was force-pushed.
+
+| Task | Status | Files touched |
+|---|---|---|
+| Build clean evidence-first dashboard pages and source/review/suggestion surfaces, retaining inherited dashboard and audit material | done (static scaffold; data and model gates remain blocked) | `index.html`, `projection.html`, `bet.html`, `events.html`, `review.html`, `suggestions.html`, `assets/app.js`, `assets/styles.css`, `scripts/`, supporting pages |
+| Harden preregistration and research calculations | done (research-only; not profitability evidence) | `python/props_engine.py`, `python/strategies.py`, `data/strategies/registry.json`, strategy configurations, tests |
+| Integrate concurrent upstream audit and official capture contribution without claiming fresh verification | done; capture values are attributed to parallel session and require manual source review | `official-data.html`, `audit.html`, `docs/AUDIT-2026-12-17.md`, `reviews/`, `official_data/` |
+
+### Work and verification
+
+- Added empty source/data contracts and a separate projection/bet surface. Any published `bet` output remains empty absent official provenance, market evidence, calibrated independent estimators and validated settlement rules.
+- Added strategy config hash registry. Current configurations are marked `hypothesis_only`; exact settlement text is not verified, so the `pre_registered` gate is deliberately false.
+- Tightened daily runner to publish blocked/empty sports outputs without a complete verified source manifest. No official fetch adapter has been added; the scheduled workflow is a scaffold, not a daily sports refresh.
+- The inherited Kalshi client was reconciled with main's RSA-PSS implementation and GET-only guard. The user-supplied Ed25519 key does not match the inspected Kalshi starter reference, was never stored or used, and must be rotated. Order placement remains disabled. No demo API call, demo order, or account balance was made/claimed.
+- Kalshi charts show only observed points; no historical backfill/WebSocket is asserted. Jump attribution is left blank until a verified contemporaneous source link exists. Each market/order-book row now links to the candidate API endpoint; this endpoint has not been tested in this session.
+- Candidate links are catalogued in `data/source-register.json`; they were not fetched in this GitHub-only pass. The parallel official-data capture is explicitly attributed and not independently re-fetched here.
+- Final local verification after integrating main: `python -m pytest python/tests tests -q` → 28 passed; `python/site_check.py` → 20 pages validated and public-only artifact staged; `scripts/verify_official_data.py` → VERIFY OK (allowlisted sources, blanks explained, page in sync, local links resolve); `node scripts/check-site.mjs`, `node --check assets/app.js`, `node --check assets/kalshi.js`, JSON parses, and `git diff --check` passed. Verification validates local capture structure/provenance links; it does not re-fetch external source values.
+
+### Important flagged items
+
+- `scripts/run_pipeline.py` and `src/` are a separate inherited simulation path. The main audit flags synthetic players/possible fixed-size paper orders; do not supply credentials or treat its synthetic outputs as sports/market data. The main branch's credential-free refresh workflow is labeled synthetic regression only.
+- `data/ledger.json`, `data/picks.json`, and related files in the main tree may contain explicitly simulated test fixtures. They are not verified market data; the Pages packaging job publishes only `data/site/`, and the audited public picks remain empty.
+- The `official-data.html` values are from session `arena-4fcedff8` capture and are not re-fetched in this session. Do not use as a live slate/strategy input without inspecting its capture metadata and source URLs.
+- Google, Vercel, Supabase, Linear, Notion, and other connected apps were not called in this session per the GitHub-only request. No external sync was built.
+- GitHub Pages has a prior successful main deployment in this board. The current PR deployment must be separately confirmed after merge.
+
+### PR / integration status
+
+- PR #4: https://github.com/itchywonton558-del/Zencoryx3/pull/4 (source branch `arena/fb508545-zencoryx3`, base `main`).
+- PR initially conflicted because `main` advanced through PRs #12–#14. Latest `origin/main` was merged locally into this fixed branch; no other session work was discarded.
+- PR validation run 49939785144 passed: 28 tests; site checker and public-only artifact step succeeded. GitHub emitted a Node.js 20 deprecation annotation for the v4 actions, not a failure.
+- Merge and current-branch Pages deployment result: pending.

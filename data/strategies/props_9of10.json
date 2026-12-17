@@ -1,10 +1,12 @@
 {
   "strategy_id": "props_9of10",
   "name": "Player props 9-of-10 + price edge (H1)",
+  "registration_status": "hypothesis_only",
   "frozen_at": "2026-12-17T00:00:00Z",
-  "signal": "Player cleared line in 9 of last 10 games AND two-estimator blend beats DraftKings implied prob by >= 3pp AND estimators agree AND luck z in noise band",
-  "thresholds": {"min_edge": 0.03, "max_disagreement": 0.15},
-  "universe": "NBA, NFL, NCAAF men's, NCAAB men's & women's player props",
-  "settlement_rule": "Official final stats; push = void; settle same day after finals verified",
-  "gates": {"min_settled_bets": 200}
+  "signal": "Player cleared the predeclared line in at least 9 of the prior 10 eligible games; a separately validated model must show a positive net edge over the timestamped offered price after costs.",
+  "thresholds": {"min_edge": 0.03, "max_disagreement": 0.15, "minimum_history_games": 20},
+  "universe": "NBA, NFL, NCAA football, NCAA men's basketball, NCAA women's basketball player props; exact market IDs and scope remain unverified.",
+  "exact_settlement_rule": "BLOCKED: authoritative sportsbook market rule text is not archived; freeze the exact rule before any prospective bet.",
+  "settlement_rule_verified": false,
+  "gates": {"min_settled_bets": 200, "walk_forward_folds": 4, "min_paper_trades": 30}
 }
