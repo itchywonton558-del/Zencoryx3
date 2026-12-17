@@ -1465,3 +1465,12 @@ PASSED · ledger format-aware verify `[true, 19, f552158c7ae147f3…]` ·
 - **M04 DONE**: `docs/data/flagged.json` +F-XV3-1..4 (count 34: 4H/24M/6L, flagged-link tests green), `docs/suggestions.html` +S16–S19, `docs/index.html` "Demo execution (Kalshi demo)" section. Pipeline generator (`pipeline/build/build_site.py`) still lacks the F-XV3 rows — **REQ-M3 for pipeline owner**: add F-XV3-1..4 to `build_flagged()` items so a rebuild does not drop them (rows also recorded here as source of truth).
 - **M05 DONE**: `data/demo_exec/xv3_relay_state_20261217.json` — version history v1–v7, probe verbatim (signed balance $4,988.6225 @05:26Z), 3 execute runs with refusals, orders read-back (0 `xv1:*`, other sessions' `zen-*`/`DB8-*` present), why-no-order facts. First `xv1:*` order still pending DK posting Dec 18 NBA lines (F-XV3-3).
 - **M06**: merging PR #74 with tests+site checks green; Vercel check fails only on their free-tier build quota (external, documented in F-XV3-2) — not a code failure. probe_env workflow removed as planned.
+
+## Session arena-f9fdb0c7 (branch arena/f9fdb0c7-zencoryx3, 2026-12-17)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| T20 | Integration takeover: re-verify combined site+code, fix top gaps (Demo-trades/bootstraps, Kalshi V2 DEMO_ example schemas, 2026-12-17 fresh verified slate from official sources, PR->main merge, Pages confirm) | in progress | arena-f9fdb0c7 | `COORDINATION.md` (addendum), `verified_inputs/`, `scripts/build_verified_slate.py` (only if schema fix needed), `docs/data/verified_slate.json`, `docs/verified-slate.html`, EXECUTIVE_SUMMARY.md addendum, flagged/limitations addenda if new gaps found |
+
+- Platform note: staying on assigned branch only. GitHub-only for this session (no connector writes). Kalshi key pasted in chat never written to repo; rotation required (L-02/F-21). No demo order placed without gates + rotated key in GitHub Secrets.
+- Pre-claim checks 2026-12-17: origin/main 74a28f4; Pages built; schedules now firing (Data refresh schedule success 50065642848); secrets API 403 (cannot verify/set KALSHI_*); sandbox egress blocks kalshi/nba direct curl - GitHub runners + page fetcher are verified channels.
