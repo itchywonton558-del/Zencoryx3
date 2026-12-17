@@ -12,7 +12,7 @@
  "filled_or_open": 2,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (2/200)",
- "generated_at": "2026-12-17T15:54:43Z",
+ "generated_at": "2026-12-17T15:55:10Z",
  "ledger": {
   "entries": 20,
   "head": "d617bcd4ada5b783465503991d81105ffd67bd3d34ba9a31dd483c03b28e5f25",
@@ -28,7 +28,7 @@
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T15:54:42Z"
+  "ts": "2026-12-17T15:55:10Z"
  },
  "rejected": 7,
  "run": {
