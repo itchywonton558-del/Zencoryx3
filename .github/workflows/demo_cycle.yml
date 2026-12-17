@@ -96,11 +96,15 @@ jobs:
           stamp="$(date -u +%Y-%m-%dT%H%MZ)"
           mkdir -p data/demo_exec
           out="data/demo_exec/cycle_${ENGINE}_${MODE}_${stamp}.json"
+          # The engine gates ALL passes (incl. dry evaluation) on
+          # ENABLE_DEMO_TRADES=1 — the same posture as the relay deployments,
+          # where dry_run is the ordering switch. The xvenue POST is additionally
+          # unreachable in dry mode (runExecute returns before the order call);
+          # the jumpfade runner has its own --dry-run flag (not used here).
+          export ENABLE_DEMO_TRADES=1
           if [ "$MODE" = "live" ]; then
-            export ENABLE_DEMO_TRADES=1
             export KALSHI_ENABLE_DEMO_ORDERS=1
           else
-            export ENABLE_DEMO_TRADES=0
             unset KALSHI_ENABLE_DEMO_ORDERS || true
           fi
           if [ "$ENGINE" = "xvenue" ]; then
