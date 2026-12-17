@@ -1,0 +1,107 @@
+{
+  "dataset": "kalshi_v2_official_verification",
+  "data_class": "OBSERVED",
+  "publisher": "Kalshi",
+  "retrieved_at": "2026-12-17T03:31:00Z",
+  "doc_verifications": [
+    {
+      "id": "KV-01",
+      "topic": "Ed25519 API key authentication",
+      "status": "VERIFIED_OFFICIAL_DOCS",
+      "summary": "Kalshi officially supports and recommends Ed25519 (RFC 8032, PKCS#8 PEM) over RSA-PSS. Pre-sign text is timestamp_ms + METHOD + path_without_query; timestamp tolerance is ±30 seconds.",
+      "resolves": "Supersedes earlier audit claims that Ed25519 support was unverified.",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys"
+    },
+    {
+      "id": "KV-02",
+      "topic": "Create Order (V2) endpoint & deprecation of /portfolio/orders",
+      "status": "VERIFIED_OFFICIAL_DOCS",
+      "summary": "Official Kalshi docs confirm POST /trade-api/v2/portfolio/events/orders (unified book: side=bid|ask, fixed-point dollar price string e.g. '0.5600', count string e.g. '10.00', time_in_force, self_trade_prevention_type). Legacy /portfolio/orders write endpoints removed and return 410 Gone (deprecated_v1_order_endpoint).",
+      "resolves": "Closes F-10 doc-source half (upgraded from third-party repo to official Kalshi docs). Live authenticated order acceptance remains UNVERIFIED until key rotation and egress-enabled execution.",
+      "source_url": "https://docs.kalshi.com/api-reference/orders/create-order-v2"
+    },
+    {
+      "id": "KV-03",
+      "topic": "Kalshi Demo Exchange Status",
+      "status": "VERIFIED_LIVE_PUBLIC",
+      "summary": "GET /trade-api/v2/exchange/status returned exchange_active=true, trading_active=true, intra_exchange_transfers_active=true across default and demo shards 1-2.",
+      "resolves": "Confirms demo REST host external-api.demo.kalshi.co is live and trading_active.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
+    },
+    {
+      "id": "KV-04",
+      "topic": "Kalshi Pro Canvas access",
+      "status": "VERIFIED_LOGIN_GATED",
+      "summary": "https://pro.kalshi.com/canvas redirects to https://pro.kalshi.com/login?redirect=%2Fcanvas — requires interactive authenticated session; cannot be scraped anonymously.",
+      "resolves": "Confirms Pro Canvas is a manual-review surface, not an anonymous ingestion endpoint.",
+      "source_url": "https://pro.kalshi.com/canvas"
+    }
+  ],
+  "live_demo_nba_markets": [
+    {
+      "ticker": "KXNBAGAME-26DEC20DETBOS-DET",
+      "event_ticker": "KXNBAGAME-26DEC20DETBOS",
+      "title": "Detroit wins",
+      "status": "active",
+      "yes_bid_dollars": "0.3100",
+      "yes_ask_dollars": "0.3600",
+      "last_price_dollars": "0.3600",
+      "yes_bid_size_fp": "541.95",
+      "yes_ask_size_fp": "541.95",
+      "open_interest_fp": "2.00",
+      "volume_fp": "90.00",
+      "updated_time": "2026-12-17T01:36:39.703943Z",
+      "rules_primary": "If Detroit wins the Detroit vs Boston Pro Basketball game originally scheduled for Dec 20, 2026, then the market resolves to Yes.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=20"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC20DETBOS-BOS",
+      "event_ticker": "KXNBAGAME-26DEC20DETBOS",
+      "title": "Boston wins",
+      "status": "active",
+      "yes_bid_dollars": "0.6100",
+      "yes_ask_dollars": "0.7200",
+      "last_price_dollars": "0.7200",
+      "yes_bid_size_fp": "581.53",
+      "yes_ask_size_fp": "581.53",
+      "open_interest_fp": "29.00",
+      "volume_fp": "93.00",
+      "updated_time": "2026-12-17T01:36:39.703943Z",
+      "rules_primary": "If Boston wins the Detroit vs Boston Pro Basketball game originally scheduled for Dec 20, 2026, then the market resolves to Yes.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=20"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC21PHXMIN-PHX",
+      "event_ticker": "KXNBAGAME-26DEC21PHXMIN",
+      "title": "Phoenix wins",
+      "status": "active",
+      "yes_bid_dollars": "0.2700",
+      "yes_ask_dollars": "0.3300",
+      "last_price_dollars": "0.3700",
+      "yes_bid_size_fp": "789.98",
+      "yes_ask_size_fp": "789.98",
+      "open_interest_fp": "5.00",
+      "volume_fp": "31.00",
+      "updated_time": "2026-12-17T01:36:39.703943Z",
+      "rules_primary": "If Phoenix wins the Phoenix vs Minnesota Pro Basketball game originally scheduled for Dec 21, 2026, then the market resolves to Yes.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=20"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC21PHXMIN-MIN",
+      "event_ticker": "KXNBAGAME-26DEC21PHXMIN",
+      "title": "Minnesota wins",
+      "status": "active",
+      "yes_bid_dollars": null,
+      "yes_ask_dollars": null,
+      "last_price_dollars": "0.7000",
+      "yes_bid_size_fp": null,
+      "yes_ask_size_fp": null,
+      "open_interest_fp": "43.00",
+      "volume_fp": null,
+      "updated_time": "2026-12-17T01:36:39.703943Z",
+      "note": "Partial JSON chunk at fetch boundary — bid/ask/volume left blank (UNVERIFIED), never inferred.",
+      "rules_primary": "If Minnesota wins the Phoenix vs Minnesota Pro Basketball game originally scheduled for Dec 21, 2026, then the market resolves to Yes.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=20"
+    }
+  ]
+}
