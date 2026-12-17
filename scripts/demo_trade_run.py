@@ -51,6 +51,12 @@ from pipeline.kalshi.fees import trade_fee_usd  # noqa: E402
 DEMO_DIR = os.path.join(REPO_ROOT, "data", "demo")
 STATE_PATH = os.path.join(DEMO_DIR, "state.json")
 TICKS_PATH = os.path.join(DEMO_DIR, "ticks.jsonl")
+# Hard cap on the tick history file: GitHub rejects blobs >100MB, and a run
+# appends several snapshots, so keep well under the limit (drop oldest first).
+TICK_MAX_BYTES = 25 * 1024 * 1024
+# Telemetry from the most recent reconcile_account() call, surfaced in the
+# run summary so silent fetch failures are visible in CI annotations.
+RECONCILE_INFO: Dict[str, Any] = {}
 TRADES_PATH = os.path.join(DEMO_DIR, "trades.jsonl")
 LEDGER_PATH = os.path.join(DEMO_DIR, "ledger.jsonl")
 PORTFOLIO_PATH = os.path.join(DEMO_DIR, "portfolio.json")
@@ -280,7 +286,14 @@ def persist_snapshot(rows: Dict[str, dict], prev_state: Dict[str, dict]) -> List
     kept = [t for t in load_jsonl(TICKS_PATH)
             if parse_iso(t["ts"]) >= dt.datetime.now(dt.timezone.utc)
             - dt.timedelta(days=TICK_RETENTION_DAYS)]
-    append_jsonl(TICKS_PATH, kept + changed)
+    content = kept + changed
+    # Enforce the byte cap by dropping the OLDEST rows first. Never append the
+    # retained history back onto the file — that re-appends everything on every
+    # snapshot and doubles the file (hit 792MB / GH001 in run 49986143830).
+    size = sum(len(json.dumps(t, sort_keys=True)) + 1 for t in content)
+    while content and size > TICK_MAX_BYTES:
+        size -= len(json.dumps(content.pop(0), sort_keys=True)) + 1
+    write_jsonl(TICKS_PATH, content)
     write_json(STATE_PATH, rows)
     return changed
 
@@ -535,7 +548,10 @@ def reconcile_account(client: KalshiClient) -> int:
     demo trade can silently vanish from the report.
     """
     if getattr(client, "_signer", None) is None:
+        RECONCILE_INFO.clear()
+        RECONCILE_INFO["skipped"] = "no signer"
         return 0
+    RECONCILE_INFO.clear()
     trades = load_jsonl(TRADES_PATH)
     known = {(t.get("order") or {}).get("order_id") for t in trades}
     known |= {t.get("order_id") for t in trades}
@@ -543,11 +559,13 @@ def reconcile_account(client: KalshiClient) -> int:
     adopted = 0
 
     # 1) executed fills
-    ok, data, _ = get_with_retry(client, "GET", "/portfolio/fills",
-                                 params={"limit": 200})
+    ok, data, err = get_with_retry(client, "GET", "/portfolio/fills",
+                                   params={"limit": 200})
     fills = []
     if ok and isinstance(data, dict):
         fills = data.get("trades") or data.get("fills") or []
+    RECONCILE_INFO["fills_fetch"] = {"ok": bool(ok), "fetched": len(fills),
+                                     "error": err or None}
     for f in fills:
         oid = f.get("order_id")
         if not oid or oid in known:
@@ -595,11 +613,14 @@ def reconcile_account(client: KalshiClient) -> int:
         adopted += 1
 
     # 2) resting (unfilled) orders
-    ok, data, _ = get_with_retry(client, "GET", "/portfolio/orders")
+    fills_adopted = adopted
+    ok, data, err = get_with_retry(client, "GET", "/portfolio/orders")
     orders = []
     if ok and isinstance(data, dict):
         orders = (data.get("orders") or data.get("market_orders")
                   or data.get("active_orders") or [])
+    RECONCILE_INFO["orders_fetch"] = {"ok": bool(ok), "fetched": len(orders),
+                                      "error": err or None}
     for o in orders:
         oid = o.get("order_id")
         if not oid or oid in known or str(o.get("status", "")).lower() in (
@@ -641,6 +662,9 @@ def reconcile_account(client: KalshiClient) -> int:
 
     if adopted:
         write_jsonl(TRADES_PATH, trades)
+    RECONCILE_INFO["fills_adopted"] = fills_adopted
+    RECONCILE_INFO["orders_adopted"] = adopted - fills_adopted
+    RECONCILE_INFO["total_adopted"] = adopted
     return adopted
 
 
@@ -890,6 +914,7 @@ def do_cycle(client: Optional[KalshiClient], strategy: dict, *,
     summary["run"] = {"observations": observations, "signals": signals,
                       "orders_placed": placed, "settled_this_run": settled_n,
                       "adopted_from_account": adopted,
+                      "reconcile": dict(RECONCILE_INFO),
                       "dry_run": dry_run, "errors": errors}
     write_json(SUMMARY_PATH, summary)
     write_report(summary)
@@ -902,7 +927,9 @@ def do_settle(client: KalshiClient, strategy: dict) -> dict:
     portfolio = portfolio_snapshot(client) if client._signer else None
     probe = load_json(PROBE_PATH) or {}
     summary = summarize(strategy, probe, portfolio)
-    summary["run"] = {"settled_this_run": settled_n, "adopted_from_account": adopted}
+    summary["run"] = {"settled_this_run": settled_n,
+                      "adopted_from_account": adopted,
+                      "reconcile": dict(RECONCILE_INFO)}
     write_json(SUMMARY_PATH, summary)
     write_report(summary)
     return summary
