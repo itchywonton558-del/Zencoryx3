@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:18:34Z",
+ "generated_at": "2026-12-17T17:00:28Z",
  "data_class": "SIMULATED",
  "environment": "paper",
  "kalshi_env": "demo",
@@ -721,6 +721,31 @@
   "seal_hash"
  ],
  "note": "Paper account, simulated fills, simulated resolutions. No demo order was sent: the demo API host is unreachable from the build environment.",
- "live": null,
- "live_note": "No live-quote paper run yet: run `collect-kalshi` then `paper-live` on a host with egress."
+ "live": {
+  "by_topic": {},
+  "data_class": "LIVE",
+  "disclaimer": "Simulated fills at displayed ask on live demo quotes. No market impact modeled. Not evidence of profitability. Demo orders are OFF unless KALSHI_DEMO_TRADING=1.",
+  "entries_total": 0,
+  "equity": 1000.0,
+  "generated_at": "2026-12-17T17:00:28Z",
+  "ledger": {
+   "entries": 24,
+   "head": "19f2fe490ec6fed88d9173144775df4f2a07049401088259385943c28c273d5e",
+   "ok": true
+  },
+  "markets_seen": 682,
+  "net_pnl_settled": 0.0,
+  "new_entries": 0,
+  "open_total": 0,
+  "roi": null,
+  "settled_this_run": 0,
+  "settled_total": 0,
+  "source": {
+   "count": 682,
+   "source": "artifacts/kalshi_state.json"
+  },
+  "strategy_id": "kalshi_jump_reversion_v2",
+  "trades": []
+ },
+ "live_note": "Live-quote paper account (simulated fills at displayed ask on real demo quotes). See paper_live.json for equity, by-topic P&L and trades."
 }

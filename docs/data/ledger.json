@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-17T16:18:34Z",
+ "generated_at": "2026-12-17T17:00:28Z",
  "data_class": "SIMULATED",
  "verification": {
   "ok": true,
-  "entries": 23,
-  "head": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
+  "entries": 24,
+  "head": "19f2fe490ec6fed88d9173144775df4f2a07049401088259385943c28c273d5e",
   "problems": [],
   "sealed_picks": 17,
   "settled_picks": 6,
@@ -27,7 +27,7 @@
    "SIM-PICK-0016",
    "SIM-PICK-0017"
   ],
-  "merkle_root": "35c7aa0c9341c89f028391e43084fc972479b9d9ae4249a0952e8c7ed92334d7"
+  "merkle_root": "7e2e7e4566759aaccdfc82bd880c43507ef4d9c6d6667dc816be290f7f05d736"
  },
  "entries": [
   {
@@ -442,9 +442,25 @@
    },
    "hash": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
    "meta": {}
+  },
+  {
+   "seq": 24,
+   "ts": "2026-12-17T17:00:28Z",
+   "kind": "paper_live_seal",
+   "subject": "kalshi_jump_reversion_v2",
+   "payload_hash": "541853dc60450586d1332e4eeedb8db72cc3c22ce37ed3711e349e44482e77e2",
+   "prev_hash": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
+   "payload": {
+    "data_class": "LIVE",
+    "markets": 682,
+    "seal_hash": "7fc7df18b4f72f0385682129ea3030a07b30540ddb9e985a5440d33d3a664fc4",
+    "source": "artifacts/kalshi_state.json"
+   },
+   "hash": "19f2fe490ec6fed88d9173144775df4f2a07049401088259385943c28c273d5e",
+   "meta": {}
   }
  ],
- "entry_count": 23,
+ "entry_count": 24,
  "seal_before_tip_rule": "the head hash of the ledger is published (site + commit) before the first event start; settlement references the seal entry hash",
  "note": "Entries below come from the simulated paper run, not from real picks."
 }
