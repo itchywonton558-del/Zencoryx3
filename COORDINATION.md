@@ -760,3 +760,12 @@ Claim recorded before edits. This scope does not change data/model inputs, publi
 - Source/verification boundary: this audit made no new official sports/Kalshi claim and fetched no external source. Findings are from repository code; any live-source or exchange claim remains unverified. No network call, demo account request, or order was made.
 - Irregularity for manual review: the public demo key disclosed in chat remains compromised and must be revoked/rotated by the account owner before any future demo integration. This session did not reuse or store private-key material.
 - Rebase/conflict log: main advanced twice during the PR. Both `COORDINATION.md` conflicts were resolved as a union, retaining `arena/0a40a9d1`, `arena/6052904a` and this session's entries. The previously pushed simulated-workflow changes were intentionally removed in favor of the already merged read-only workflow. The branch was updated with `--force-with-lease` only after fetching its feature ref and confirming its commits were this session's own; no concurrent session work was lost.
+
+### Session arena-561458a0 — M01–M06 claims (2026-12-17)
+- **M01** `data/strategy_lab/dk_event_map.json` + `relay/api/dk_event_map.json` — DONE (16 rows both-sides + gaps, committed `7057faf`).
+- **M02** `strategies/demo_lab/xvenue_ml_v1.json` + `.sha256` — DONE FROZEN (`5c65dcd5…345e1`).
+- **M03** `supabase/functions/zencoryx3-demo/**` + `scripts/build_edge_function.mjs` + `data/demo_exec/**` — Supabase Edge relay LIVE: signed Ed25519 (vendored @noble/ed25519) balance $4988.62 verified; execute engine gates+DK adapter running (jina 429s fail-closed); first gated demo order pending.
+- **M04** `docs/flagged.html`, `docs/index.html`, `docs/suggestions.html` + shared tables — NOT STARTED (integration session owns index/nav).
+- **M05** `data/demo_exec/` evidence — pending first order.
+- **M06** PR #74 — open, merge when integration checks pass.
+- Note: Vercel relay blocked (402 daily quota, git deployments disabled) — Supabase Edge is the active host; secrets `XV3_*` namespace only.
