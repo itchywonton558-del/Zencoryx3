@@ -1,31 +1,60 @@
-# Coordination task board
+# COORDINATION.md — Shared Task Board (Zencoryx3)
 
-This repository was empty apart from `README.md` when this task was claimed. No other session claims were present.
+## Sessions
+- `arena-84a5db28` on `arena/84a5db28-zencoryx3` (base `5bdf9a5`) — built the full scaffold
+  (Kalshi client, props engine, ledger, site, docs). **Handoff 2026-12-17:** merged into
+  `arena/45edf63b-zencoryx3` by session `45edf63b` (merge conflicts in `.gitignore` +
+  `COORDINATION.md` resolved as union; no work discarded).
+- `45edf63b` on `arena/45edf63b-zencoryx3` (base `5bdf9a5`) — integration + verification +
+  extension session. Owns final integration (PR to `main`, merge, Pages verification).
+- Other `arena/*-zencoryx3` branches (3f1d5918, 7bf9737c, 870c4881, 9379eb3a, a6a39ddb,
+  b84ac6c6, c8f266c8) hold claim-only commits at time of merge; if they later push file
+  changes, the final integration session reconciles them here (do not edit their scopes
+  directly — log requests below).
+- `7bf9737c` on `arena/7bf9737c-zencoryx3` — began from the stale initial snapshot and drafted a separate static research prototype. After fetching `origin/main`, found PR #5/#6 integration already contains the broader implementation. Reconciled to the current main tree and logged the handoff below; no separate prototype is intended to replace or duplicate the integrated site.
 
-| Task | Status | Owner/session | File scope |
-|---|---|---|---|
-| Establish a truthful initial dashboard, research/validation framework, source register, and review log | needs review | `arena/7bf9737c-zencoryx3` | `COORDINATION.md`, `README.md`, `index.html`, `assets/`, `pages/`, `scripts/`, `.github/workflows/` |
+> Branch note: Arena assigns each session to its `arena/<id>-zencoryx3` branch. Sessions stay
+> on their assigned branch and push only to it. The `session-<id>/<task>` convention in the
+> request is recorded but not used, to avoid orphaning work.
 
-## Claim and constraints
+## Task board
 
-- Claimed on 2026-12-17 after reading the repository root and confirming no prior `COORDINATION.md` existed.
-- Current Arena branch is fixed as `arena/7bf9737c-zencoryx3`; work remains on that branch. No additional worktree/branch is created.
-- This task will not use external connected apps or credentials. The user explicitly requested GitHub-only work for this session.
-- No other session owner or file scope was listed at claim time.
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 1 | Repo scaffold, COORDINATION.md, CI (Pages + daily job) | done | arena-84a5db28 | `.github/workflows/`, `COORDINATION.md` |
+| 2 | Kalshi demo API client (Ed25519 signing, REST + WS) | done | arena-84a5db28 | `python/kalshi_client.py` |
+| 3 | Strategy engine: hypotheses, validation gates, backtest, paper trades | done | arena-84a5db28 | `python/strategies.py`, `python/backtest.py` |
+| 4 | Player-props daily engine (NBA/NFL/NCAAF/NCAAB M+W), 9-of-10 rule, rho pricing | done | arena-84a5db28 | `python/props_engine.py`, `python/run_daily.py` |
+| 5 | Data pipeline: schedule/standings/stats/injuries/results, freshness+provenance gates, injury PDF diff, game logs | done | arena-84a5db28 | `python/data_pipeline.py` |
+| 6 | Tamper-evident ledger (hash-before-tip, verify-after-settle) | done | arena-84a5db28 | `python/ledger.py` |
+| 7 | Live Kalshi dashboard (charts, orderbook, jump alerts, portfolio) | done | arena-84a5db28 | `dashboard.html`, `assets/` |
+| 8 | Site pages: landing, picks (projection/bet split), strategies, ledger, injuries, results, suggestions, limitations, questions, flagged | done | arena-84a5db28 | `*.html` |
+| 9 | Docs: executive summary, hypothesis, methodology, limitations, suggestions, Q&A | done | arena-84a5db28 | `docs/` |
+| 10 | Verification pass: mock API tests, link check, no-hallucination audit | done | arena-84a5db28 | `python/tests/` |
+| 11 | Integration review: line-by-line verify merged code, fix gaps, run tests + link check | in progress | 45edf63b | `python/*`, `*.html`, `docs/*`, `data/*` |
+| 12 | Connector suite wiring (Supabase/Vercel/Linear/Notion/Google) + limitations log | in progress | 45edf63b | `docs/LIMITATIONS.md`, `limitations.html`, `data/connections.json` |
+| 13 | Final integration: PR to main, merge, confirm GitHub Pages deploy, record PR link | unclaimed | 45edf63b | PR + this file |
 
-## Verification and source log
+`needs review` = published on the Flagged for Review page; does not block anything.
 
-- Initial repository review: only `README.md` existed; no application, tests, data, or scheduled jobs were present. `README.md` contained only the repository title. Verified locally at claim time.
-- Implementation verification: `python3 scripts/check_site.py` passes for four HTML pages, all local links/fragments, and a source/reference link in every non-header data table row; `git diff --check` passes. External links are intentionally not fetched by the link checker.
-- Official-source links in the dashboard are candidate research starting points only. They are not represented as checked or as supplying current data. External source access is not used in this session; any factual feed, live market, odds, stats, injury, or game result remains unverified until retrieved and validated from the source.
-- Completed the initial static-site prototype and its documentation/review pages. The broader requested live system (official feed ingestion, model training, verified picks, schedule/injury/results pipeline, market chart streaming, trade execution, demo ledger, actual Pages deployment verification) is not implemented and remains blocked by missing feeds/backend/credentials and the source validation work.
-- GitHub Pages was queried via GitHub API: public URL `https://itchywonton558-del.github.io/Zencoryx3/`, configured to publish from `main` root (legacy). Existing Pages build runs were successful before this change. The site URL and deploy status for this change must still be confirmed after merge.
-- Attempted to switch Pages to Actions publishing, but GitHub returned HTTP 403 `Resource not accessible by integration`; no Pages setting was changed. The repository is left on its existing `main`-branch publishing configuration, and the workflow only checks local links. This deployment configuration limitation is flagged on `pages/flagged-review.html`.
-- This task is marked `needs review` because source URLs and this change's deployment are not externally verified; corresponding limitations are published on `pages/flagged-review.html`.
+## Log
+- 2026-12-17 (84a5db28): Repo was empty (initial commit only). Built everything above in one session.
+- 2026-12-17 (84a5db28): Kalshi demo API unreachable from sandbox (egress allowlist: github/npm/pypi only). Client verified against a local mock server instead. See docs/LIMITATIONS.md L-01.
+- 2026-12-17 (84a5db28): Private key pasted in chat was NOT written to the repo. Must be rotated — it is compromised by being in chat history. See docs/LIMITATIONS.md L-02.
+- 2026-12-17 (84a5db28): No picks published. No official data source was reachable from the sandbox, so per the no-hallucination rule the picks tables are empty with "unverified" flags. The pipeline populates them when run with network access. See Flagged for Review page.
+- 2026-12-17 (45edf63b): Merged `arena/84a5db28-zencoryx3` (07be217) into `arena/45edf63b-zencoryx3`. Conflicts in `.gitignore` + `COORDINATION.md` resolved as union. Connector inventory verified via tools: Supabase `zencoryx-kalshi-demo` (`feaxzaenefobyfiuyyur`, ACTIVE_HEALTHY, 61 tables); Vercel `zencoryx2-demo-relay` + `zencoryx-kalshi-demo` (Kalshi env set, relay live); Linear team `X24` + `Zencoryx Kalshi Demo` projects; Notion Zencoryx workspace. Google Docs/Drive/Sheets/Slides enabled per Arena note (inventory pending — L-07).
 
-## Irregularities / manual review
+## Handoff rule
+If a session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
 
-- The user pasted a Kalshi private signing key in chat. It has not been copied into repository files, commands, logs, or API requests. Treat it as exposed: revoke/rotate it in Kalshi and configure a replacement only in an approved secret manager before enabling any API activity.
-- No Kalshi API key is available in the repository environment; no demo account calls, orders, or trade simulation can be represented as completed.
-- There is no existing site, dataset, backend, database schema, deployment workflow, or verified connection configuration to extend. Static GitHub Pages can host a prototype, but cannot by itself perform live authenticated trading, persist trades, poll feeds, or schedule jobs.
-- Requested scope spans multiple sports, official live feeds, modeling, validated strategies, interactive market charting, automated settlement, and deployment. The initial deliverable will clearly separate available design/research from unverified and unavailable live functions.
+- Integration audit: local mock suite and static HTML link check passed. Live feed validation, automated settlement, account trading and connector writes remain needs review; see F-07 and docs/LIMITATIONS.md.
+- Rebase conflicted on shared coordination files; aborted and merged main, preserving the earlier union resolution.
+
+## Integration log — arena-1ecc1f2a (2026-12-17, update 2)
+- Main advanced again (PR #6, arena-45edf63b). Merged origin/main into arena/1ecc1f2a-zencoryx3; COORDINATION conflict resolved to main's version + this note appended. No other conflicts. Both test suites re-verified before push.
+
+## Handoff log — arena-7bf9737c (2026-12-17)
+- The local checkout at task start contained only the initial README and no coordination file. I created a claim and a separate static dashboard prototype, then pushed it to `arena/7bf9737c-zencoryx3`.
+- A later `git fetch origin main` revealed main had advanced from base `5bdf9a5` through PRs #5 and #6 with the larger site, source/data structures, workflows, and test suites. I stopped changing overlapping implementation files and merged `origin/main` into this branch, resolving `COORDINATION.md`, `README.md`, `index.html`, and `.github/workflows/pages.yml` in favor of the current main versions. Redundant prototype-only files were removed from the merge result; no integrated main work was discarded.
+- The current branch's intended delta from latest main is this coordination note only. No pull request is opened from this branch so the final integration owner can continue without duplicate site changes. The earlier prototype commits remain in this branch history but their files are not part of the resulting tree.
+- Local prototype link checks passed before reconciliation; that check does not validate external official URLs. The final integration owner should re-run the repository's tests and verify its own deployment as recorded in the task board.

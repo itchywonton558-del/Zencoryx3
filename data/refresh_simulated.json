@@ -1,0 +1,51 @@
+{
+  "mode": "SIMULATED",
+  "generated_at": "2026-12-17T00:05:15.148147+00:00",
+  "note": "Synthetic data for pipeline verification only. Not for decisions.",
+  "sources": {
+    "nba_schedule": {
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2026_games.html",
+      "verified": false
+    },
+    "nba_standings": {
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2026_standings.html",
+      "verified": false
+    },
+    "nba_team_traditional": {
+      "source_url": "https://www.basketball-reference.com/teams/BOS/2026.html",
+      "verified": false
+    },
+    "nba_team_opponent": {
+      "source_url": "https://www.basketball-reference.com/teams/BOS/2026_opponent.html",
+      "verified": false
+    },
+    "nba_team_advanced": {
+      "source_url": "https://www.basketball-reference.com/teams/BOS/2026_advanced.html",
+      "verified": false
+    },
+    "nba_injury_pdf": {
+      "source_url": "https://official.nba.com/pdfs/NBA_Injury_Report.pdf",
+      "verified": false
+    },
+    "nba_stats": {
+      "source_url": "https://www.nba.com/stats",
+      "verified": false
+    },
+    "nfl_stats": {
+      "source_url": "https://www.nfl.com/stats",
+      "verified": false
+    },
+    "ncaa_stats": {
+      "source_url": "https://www.ncaa.com/stats",
+      "verified": false
+    },
+    "ncaab_schedule": {
+      "source_url": "https://www.sports-reference.com/cbb/schools/",
+      "verified": false
+    },
+    "kalshi_markets": {
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+      "verified": false
+    }
+  }
+}
