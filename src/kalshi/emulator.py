@@ -69,7 +69,7 @@ def v2_to_legacy_order(body: dict) -> dict:
         "side": "yes",
         "price": cents,
         "count": count,
-        "type": "market" if tif == "immediate_or_cancel" else "limit",
+        "order_type": "market" if tif == "immediate_or_cancel" else "limit",
         "client_order_id": str(body.get("client_order_id", "")),
     }
 

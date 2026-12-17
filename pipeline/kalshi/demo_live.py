@@ -165,17 +165,21 @@ def validate_order_intent(intent: OrderIntent,
     if action not in ("buy", "sell"):
         reasons.append(f"action must be buy/sell, got {intent.action!r}")
 
-    cents = intent.yes_price if side == "yes" else intent.no_price
-    if cents is None:
+    cents_raw = intent.yes_price if side == "yes" else intent.no_price
+    cents = 0
+    if cents_raw is None:
         reasons.append(f"missing {'yes_price' if side == 'yes' else 'no_price'}")
-        cents = 0
-    try:
-        cents = int(cents)
-    except (TypeError, ValueError):
-        reasons.append(f"price must be an integer 1..99 cents, got {cents!r}")
-        cents = 0
-    if cents and not 1 <= cents <= 99:
-        reasons.append(f"price must be 1..99 cents, got {cents}")
+    else:
+        try:
+            cents = int(cents_raw)
+        except (TypeError, ValueError):
+            reasons.append(
+                f"price must be an integer 1..99 cents, got {cents_raw!r}")
+            cents = 0
+        else:
+            if not 1 <= cents <= 99:
+                reasons.append(f"price must be 1..99 cents, got {cents}")
+                cents = 0
 
     if not isinstance(intent.count, int) or intent.count <= 0:
         reasons.append(f"count must be a positive integer, got {intent.count!r}")
