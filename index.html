@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An evidence-first sports and prediction market research dashboard.">
+  <title>Slate / Research desk</title><link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-icon">S</span><span>SLATE <small>RESEARCH DESK</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a href="#overview" data-view="overview">◫ <span>Overview</span></a>
+      <a href="#markets" data-view="markets">◉ <span>Live markets</span></a>
+      <a href="#projections" data-view="projections">⌁ <span>Projections</span></a>
+      <a href="#bets" data-view="bets">◇ <span>Bet desk</span></a>
+      <a href="#strategies" data-view="strategies">▤ <span>Strategies</span></a>
+      <a href="#injuries" data-view="injuries">✚ <span>Injuries &amp; rotation</span></a>
+      <a href="#results" data-view="results">✓ <span>Results &amp; ledger</span></a>
+    </nav>
+    <div class="nav-label">PROJECT</div>
+    <nav aria-label="Project navigation">
+      <a href="#review" data-view="review">⚑ <span>Flagged for review</span></a>
+      <a href="#questions" data-view="questions">? <span>Open questions</span></a>
+      <a href="#suggestions" data-view="suggestions">✧ <span>Suggestions</span></a>
+      <a href="#sources" data-view="sources">↗ <span>Sources &amp; methods</span></a>
+    </nav>
+    <div class="side-footer"><span class="status-dot"></span> Research mode <small>No execution enabled</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="crumb">WORKSPACE</span><span class="slash">/</span><span id="current-page">Overview</span></div><span class="top-status"><span class="status-dot"></span> PAPER RESEARCH</span></header>
+    <div class="content">
+      <div class="notice"><span>!</span><div><strong>Research only. No verified live feed or executable picks.</strong> Prices, positions, results and performance are not connected. <a href="#review">See limitations →</a></div></div>
+      <div id="view-root" aria-live="polite"></div>
+      <footer><span>SLATE / RESEARCH DESK</span><span>Evidence first. No guaranteed returns.</span><a href="https://github.com/itchywonton558-del/Zencoryx3">View repository ↗</a></footer>
+    </div>
+  </main>
+</div>
+</body></html>
