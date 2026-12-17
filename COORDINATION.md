@@ -654,6 +654,64 @@ No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936
 
 ---
 
+## Session `arena-5275780a` (branch `arena/5275780a-zencoryx3`, base `f78ab0c`) — 2026-12-17
+
+**Scope (exclusive):** the live Kalshi demo execution path in the `src/` tree plus its tests, a
+fail-closed scheduled workflow, and three review suggestions. Files: `src/kalshi/client.py`,
+`src/kalshi/emulator.py`, `src/paper/trader.py`, `tests/test_kalshi_v2_schema.py` (new),
+`.github/workflows/demo_live.yml` (new), `site/content/suggestions.json` (three appended rows),
+and this section of `COORDINATION.md`.
+**Not touched:** `pipeline/`, `docs/`, `scripts/`, `python/`, `data/`, root `*.html`, and the
+`docs/live-sports.html` / `docs/data/kalshi_sports.json` capture (reviewed only; findings below).
+
+**Claim:** no other session's files. The `src/` tree was built by `arena-1936f527` (merged) and is
+not claimed by any currently active session; this session only edits the files listed above.
+
+### Tasks
+| # | Task | Status | Files |
+|---|---|---|---|
+| U01 | Verify the user-supplied Ed25519 key loads and derives the published public key | done | none (in-memory only) |
+| U02 | Align `src/kalshi/client.py` with the real v2 order schema (`/portfolio/events/orders`, unified book) and `/markets/{ticker}/orderbook` | done | `src/kalshi/client.py` |
+| U03 | Teach the emulator the same v2 endpoints (aliases) so the signed HTTP path stays testable | done | `src/kalshi/emulator.py` |
+| U04 | Make `LIVE_DEMO` signal provenance explicit and fail closed; never mix synthetic signals into verified reports | done | `src/paper/trader.py` |
+| U05 | Regression tests asserting the exact v2 request payload and emulator aliases | done (269 passed) | `tests/test_kalshi_v2_schema.py` |
+| U06 | Scheduled fail-closed demo-live workflow (uses repo secrets; records evidence, never commits key material) | done | `.github/workflows/demo_live.yml` |
+| U07 | Review the real Kalshi sports capture + live-sports page; log suggestions | done | `site/content/suggestions.json`, this file |
+| U08 | Final integration: PR to `main`, merge, confirm Pages, record | in progress | this file |
+
+### Findings so far
+- The supplied key is valid Ed25519 PKCS#8; derived public key
+  `3d9e7741cf73ab58eaf31f7205b427b3962a505089a2347570185dda9236bfc5` matches
+  `artifacts/signing_selfcheck.json`. Key used in memory only; never written to the repo.
+- **Real bug:** `src/kalshi/client.py::place_order` POSTs `/orders` and `order_book` GETs
+  `/orderbooks/{ticker}` — both are emulator-only paths. Against the real demo host these are not
+  the documented v2 routes (`POST /portfolio/events/orders`, `GET /markets/{ticker}/orderbook`),
+  so the dashboard/paper trader cannot trade live even when credentials exist. The separate
+  top-level `src/kalshi_client.py` already implements the v2 schema; this session aligns the
+  client the dashboard and trader actually use.
+- Sandbox egress still blocks `external-api.demo.kalshi.co` (curl 35), so live calls can only be
+  exercised from a GitHub-hosted runner.
+- Repo secret scope: `gh secret set` fails with `403 Resource not accessible by integration`
+  (token lacks `actions: write`), so no secret can be stored from this session. The workflow is
+  written to run when the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, and to record a
+  `blocked` evidence file instead of failing when they are absent.
+- **Confirmed on main (2026-12-17T03:47Z):** triggered the existing read-only
+  `demo-paper.yml` (`mode=demo-read`, run 49970475715). Annotation: *"KALSHI_* secrets absent —
+  preflight skipped, nothing placed."* So no demo credential exists in the repo and no demo order
+  can be placed by any workflow until the owner adds the two secrets. The run's only red step was
+  its evidence-commit step, not the preflight.
+- **End-to-end proof of the v2 path (local, emulator):** the paper trader placed 8 signed orders
+  through `POST /portfolio/events/orders`, and every pick/trade row carries
+  `signal_source=SIMULATED_FIXTURE`. Tests: `tests/test_kalshi_v2_schema.py` (17 cases) plus the
+  pre-existing emulator suite.
+- **Real capture reviewed (not edited):** `docs/data/kalshi_sports.json` (`data_class: LIVE`,
+  generated 2026-12-17T03:41:08Z) holds 12 markets with books/candles, 50 resolutions, 8 jumps and
+  85 provenance rows (URL + status + retrieval time + SHA-256). `docs/live-sports.html` renders
+  price/depth/jumps/resolutions and labels every jump cause `unverified`. Two gaps logged as
+  suggestions: no seconds-scale window (starts at 5m) and no news-search lead on a jump.
+- **Suggestions added** to `site/content/suggestions.json`: seconds window, jump news-search lead,
+  drive demo intents from the real captured universe (which is `LIVE` and can satisfy the
+  demo-trade provenance gate).
 ## Session `arena/643c3124` (branch `arena/643c3124-zencoryx3`, base `94c7ab3` → merged `main` `f78ab0c`) — 2026-12-17
 
 **Claim, pushed before the first file change.** Task IDs use the `K` prefix, which no earlier

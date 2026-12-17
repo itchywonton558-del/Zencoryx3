@@ -37,6 +37,12 @@ TRADES_PATH = os.path.join(REPORT_DIR, "trades.jsonl")
 BACKTEST_PATH = "data/backtest_report.json"
 
 
+def _trades_path() -> str:
+    """Allow the workflow to redirect the trade journal without touching the
+    committed research report (``reports/trades.jsonl``)."""
+    return os.environ.get("TRADES_PATH", TRADES_PATH)
+
+
 def _today_iso() -> str:
     return dt.date.today().isoformat()
 
@@ -134,9 +140,16 @@ def _top_depth(book: dict, want: str) -> int:
 
 def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
             specs: Dict[str, dict], data_mode: str,
-            rho: float = 0.0) -> List[dict]:
-    """Publish pick -> place order -> log. Returns trade records."""
-    os.makedirs(REPORT_DIR, exist_ok=True)
+            rho: float = 0.0,
+            signal_source: str = "SIMULATED_FIXTURE") -> List[dict]:
+    """Publish pick -> place order -> log. Returns trade records.
+
+    ``signal_source`` is stamped on every pick and trade row. It is
+    ``SIMULATED_FIXTURE`` until an official verified slate adapter exists, and
+    it is never omitted — a row without a provenance tag cannot be confused
+    with a verified pick.
+    """
+    os.makedirs(os.path.dirname(_trades_path()) or ".", exist_ok=True)
     trades: List[dict] = []
     equity = float(client.balance()["balance"])
     seen: set = set()
@@ -158,7 +171,8 @@ def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
                 "model_p": b["model_p"], "quote_price": b["price"],
                 "edge": b["edge"], "league": row.get("league"),
                 "stat": row.get("stat"), "player": row.get("player"),
-                "data_mode": data_mode, "ts": time.time()}
+                "data_mode": data_mode, "signal_source": signal_source,
+                "ts": time.time()}
         entry = ledger.append("pick", pick)
         pick_hash = entry["hash"]
         if tk in seen:
@@ -203,7 +217,8 @@ def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
               "fill_edge": round(fill_edge, 4), "edge": b["edge"],
               "status": "filled" if order.get("status") == "filled"
                         else order.get("status", "unknown"),
-              "data_mode": data_mode, "combo": None}
+              "data_mode": data_mode, "signal_source": signal_source,
+              "combo": None}
         trades.append(tr)
         ledger.append("order", {"pick_hash": pick_hash,
                                 "order_id": tr["order_id"],
@@ -228,7 +243,7 @@ def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
             if tr["ticker"] in leg_tk and tr["strategy_id"] == "streak_9of10":
                 tr["combo"] = {"game_id": gid, **rep}
 
-    with open(TRADES_PATH, "a") as f:
+    with open(_trades_path(), "a") as f:
         for tr in trades:
             f.write(json.dumps(tr, sort_keys=True) + "\n")
     return trades
@@ -236,9 +251,10 @@ def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
 
 def settle(client: KalshiClient, ledger: Ledger) -> List[dict]:
     """Settlement stamp: match open trades against resolved markets."""
-    if not os.path.exists(TRADES_PATH):
+    path = _trades_path()
+    if not os.path.exists(path):
         return []
-    with open(TRADES_PATH) as f:
+    with open(path) as f:
         rows = [json.loads(l) for l in f if l.strip()]
     changed = []
     for tr in rows:
@@ -263,7 +279,7 @@ def settle(client: KalshiClient, ledger: Ledger) -> List[dict]:
                                      "pnl_usd": round(pnl, 2)})
         changed.append(tr)
     if changed:
-        with open(TRADES_PATH, "w") as f:
+        with open(path, "w") as f:
             for tr in rows:
                 f.write(json.dumps(tr, sort_keys=True) + "\n")
     return changed
@@ -302,14 +318,33 @@ def build_slate_rows(today_rows: List[dict], close_in: float = 21600.0,
 
 def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
              settle_after: bool = False, fast_forward: bool = False,
-             n_past_days: int = 60, universe_limit: int = 400) -> dict:
+             n_past_days: int = 60, universe_limit: int = 400,
+             allow_synthetic_signals: bool = False,
+             signal_source: str = "SIMULATED_FIXTURE") -> dict:
     client = KalshiClient(key_id=key_id, private_key_pem=pem, base_url=base_url)
     ledger = Ledger(os.environ.get("LEDGER_PATH", "ledger/picks.jsonl"))
     spec_dir = os.environ.get("STRATEGY_DIR", "strategies")
 
+    # Provenance gate: until an official verified slate adapter exists, every
+    # signal is a synthetic fixture. Placing orders against the real demo host
+    # on synthetic signals is only allowed when the caller says so explicitly;
+    # the trades are still stamped SIMULATED_FIXTURE and are never eligible for
+    # the verified-performance surface.
+    if data_mode == "LIVE_DEMO" and signal_source == "SIMULATED_FIXTURE" \
+            and not allow_synthetic_signals:
+        return {"error": "LIVE_DEMO refused: signal_source is SIMULATED_FIXTURE. "
+                         "Pass allow_synthetic_signals=True to place demo orders "
+                         "on synthetic signals; they remain labelled and are not "
+                         "verified picks.",
+                "blocked": True, "signal_source": signal_source}
+
     passing = load_passing_strategies()
     if not passing:
-        return {"error": "no strategies passed gates (data/backtest_report.json)"}
+        return {"error": "no strategies passed gates (data/backtest_report.json)",
+                "signal_source": signal_source, "data_mode": data_mode,
+                "warning": ("signals are SIMULATED_FIXTURE; no verified pick "
+                            "is published" if signal_source == "SIMULATED_FIXTURE"
+                            else "")}
     specs: Dict[str, dict] = {}
     allowed = []
     for p in passing:
@@ -343,7 +378,8 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
         except KalshiAPIError:
             pass
 
-    trades = execute(client, bets, ledger, specs, data_mode, rho=rho)
+    trades = execute(client, bets, ledger, specs, data_mode, rho=rho,
+                     signal_source=signal_source)
 
     if fast_forward:
         # demo time control: jump precisely to the next market close and settle
@@ -354,10 +390,14 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
             pass
     settled = settle(client, ledger) if (settle_after or fast_forward) else []
 
-    summary = summarize(path=os.environ.get("TRADES_PATH", TRADES_PATH))
+    summary = summarize(path=_trades_path())
     write_markdown(summary, path=os.environ.get("PERF_MD", PERF_MD))
     return {"strategies": allowed, "signals": len(bets),
             "trades": len(trades), "settled": len(settled),
+            "signal_source": signal_source, "data_mode": data_mode,
+            "warning": ("signals are SIMULATED_FIXTURE; trades are labelled and "
+                        "are not verified picks" if signal_source == "SIMULATED_FIXTURE"
+                        else ""),
             "summary": summary}
 
 
@@ -371,6 +411,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--fast-forward", action="store_true",
                     help="sim clock: jump past close and settle (demo only)")
     ap.add_argument("--universe-limit", type=int, default=400)
+    ap.add_argument("--allow-synthetic-signals", action="store_true",
+                    help="explicitly permit LIVE_DEMO orders on SIMULATED_FIXTURE "
+                         "signals; every row is still stamped with its source")
+    ap.add_argument("--signal-source", default="SIMULATED_FIXTURE",
+                    help="provenance tag written to every pick and trade row")
     args = ap.parse_args(argv)
 
     key_id = os.environ.get("KALSHI_KEY_ID", "") or open(
@@ -379,7 +424,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         "secrets/kalshi_demo_key.pem").read()
     out = run_pass(args.base_url, key_id, pem, data_mode=args.data_mode,
                    settle_after=args.settle, fast_forward=args.fast_forward,
-                   universe_limit=args.universe_limit)
+                   universe_limit=args.universe_limit,
+                   allow_synthetic_signals=args.allow_synthetic_signals,
+                   signal_source=args.signal_source)
     print(json.dumps(out, indent=2, sort_keys=True, default=str))
     return 0 if "error" not in out else 1
 
