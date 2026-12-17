@@ -34,11 +34,14 @@ def hit_rate(last10: list) -> float:
 
 
 def estimator_e1(game_log: list, line: float) -> float:
-    """E1 proxy: empirical clear frequency. Not a possession/PPP estimator."""
+    """E1 proxy: empirical clear frequency over up to the last 10 games.
+    Divides by the games actually present (min(len, 10)), so a 3-game log
+    that clears 3/3 scores 1.0, not 0.3. Not a possession/PPP estimator."""
     if not game_log:
         return 0.5
-    clears = sum(1 for g in game_log[-10:] if g["stat"] > line)
-    return clears / 10.0
+    window = game_log[-10:]
+    clears = sum(1 for g in window if g["stat"] > line)
+    return clears / len(window)
 
 
 def estimator_e2(game_log: list, line: float) -> float:

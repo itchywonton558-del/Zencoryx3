@@ -1,0 +1,81 @@
+name: Snapshot watchdog (Kalshi paper cadence when the scheduler is silent)
+
+# Why this exists (B02, session arena-0beb8db7):
+# As of 2026-12-17T03:40Z the repository had ZERO workflow runs with
+# event=schedule across its entire Actions run history, even though
+# data_refresh.yml (cron */30), daily.yml and refresh.yml all carry crons and
+# report state=active. That starves kalshi_jump_reversion_v2 — a frozen spec
+# that needs consecutive snapshots at most 35 minutes apart — of pairs.
+#
+# This watchdog therefore runs on every non-[skip ci] push to main (plus
+# manual dispatch) and refreshes the PUBLIC Kalshi snapshot + paper pass only
+# when the newest stored snapshot is older than 45 minutes. It carries no
+# credentials and places no orders: python/kalshi_paper.py reads public
+# GET /markets only (its demo-order path stays disabled unless an explicit
+# env flag is set, which is never set here).
+#
+# Loop safety: the commit below uses [skip ci], so it cannot re-trigger this
+# workflow or any other push-triggered workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: snapshot-watchdog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-if-stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r python/requirements.txt
+
+      - name: Check age of newest stored snapshot
+        id: age
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json, os, time
+          from datetime import datetime
+          p = "data/site/kalshi/state.json"
+          stale = True
+          age_min = -1.0
+          if os.path.exists(p):
+              try:
+                  st = json.load(open(p))
+                  newest = max((r.get("ts", "") for r in st.values() if isinstance(r, dict)), default="")
+                  if newest:
+                      t = datetime.fromisoformat(newest.replace("Z", "+00:00")).timestamp()
+                      age_min = (time.time() - t) / 60.0
+                      stale = age_min > 45.0
+              except (ValueError, OSError) as e:
+                  print(f"state unreadable ({e}); refreshing")
+          print(f"age_min={age_min:.1f}")
+          print(f"stale={'true' if stale else 'false'}")
+          PY
+
+      - name: Public snapshot + paper pass (no credentials, no orders)
+        if: steps.age.outputs.stale == 'true'
+        run: python python/kalshi_paper.py
+
+      - name: Commit refreshed snapshot [skip ci]
+        if: steps.age.outputs.stale == 'true'
+        run: |
+          git config user.name "zencoryx-data-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/site/kalshi/ data/site/paper_summary.json data/paper_trades.jsonl data/kalshi/ || true
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "data: watchdog snapshot $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

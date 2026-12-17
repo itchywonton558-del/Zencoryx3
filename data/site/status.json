@@ -1,0 +1,14 @@
+{
+  "publication": "blocked",
+  "demo_execution": "disabled",
+  "gates": {
+    "pass": false,
+    "failures": [
+      "missing required artifact: injuries",
+      "missing required artifact: results",
+      "missing required artifact: schedule",
+      "missing required artifact: standings",
+      "missing required artifact: stats"
+    ]
+  }
+}
