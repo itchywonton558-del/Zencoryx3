@@ -35,7 +35,7 @@ A separate direct path remained in `src.paper.trader`: `run_pass` creates its sl
 | Check | Result | Source / evidence |
 |---|---|---|
 | Focused trader/workflow/legacy-runner tests | 10 passed. | [Trader tests](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/tests/test_paper_trader.py) · [Upstream workflow tests](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py) · [PR #29 regression test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_run_pipeline_safety.py) |
-| Full Python suite (`pytest tests/ python/tests -q`) | 358 passed on the code state based on `b04f23c`, including merged PRs #47 and #54; the trader guard and tests remained unchanged by those rebases. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
+| Full Python suite (`pytest tests/ python/tests -q`) | 358 passed after rebase to `3ed515d`; the only change since `b04f23c` was the captured `docs/data/kalshi_sports.json` artifact, and the legacy trader guard/tests were unchanged. | [CI workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/ci.yml) |
 | CLI `LIVE_DEMO` refusal | Exited 2 before key-file access. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | CLI remote-target refusal in `SIMULATED` mode | Exited 2 with the loopback-only error before client construction. | [Trader guard](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/99c01f94-zencoryx3/src/paper/trader.py) |
 | Site contract and preregistration integrity | `check-site`: 22 pages, 76 internal links, 16/16 JSON files parse, zero secret-scan hits, 23-entry ledger verifies, 7 preregistrations verify, gate honesty passes. | [Site checker](https://github.com/itchywonton558-del/Zencoryx3/blob/main/pipeline/cli.py) |
@@ -43,7 +43,7 @@ A separate direct path remained in `src.paper.trader`: `run_pass` creates its sl
 
 ## Data-source and connector limitations
 
-Following the explicit GitHub-only constraint, this review used repository files and GitHub PR/workflow metadata only. No connected-app connector or non-GitHub endpoint was queried. The implementation findings below are code-level observations, not live verification of schedules, injuries, finals, DraftKings prices, or Kalshi market/API behavior. In particular, the legacy ESPN/NFL/NCAA final-score path is not independently verified; its registry tier and same-provider cross-check must be corrected before its results can be called verified.
+Following the explicit GitHub-only constraint, this review used repository files and GitHub PR/workflow metadata only. No connected-app connector or non-GitHub endpoint was queried. The implementation findings below are code-level observations, not live verification of schedules, injuries, finals, DraftKings prices, or Kalshi market/API behavior. In particular, the legacy ESPN/NFL/NCAA final-score path is not independently verified; its registry tier and same-provider cross-check must be corrected before its results can be called verified. Main also now includes a live-sports capture surface and `docs/data/kalshi_sports.json`; the schema/site checks passed after that data-only update, but I did not query its source endpoints or independently audit those captured rows.
 
 ## Manual review / remaining gates
 
