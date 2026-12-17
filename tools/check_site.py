@@ -15,7 +15,17 @@ REQUIRED_PAGES = [
     "signal-desk.html", "signal-events.html", "signal-projection.html", "signal-betting.html", "signal-strategies.html",
     "signal-portfolio.html", "signal-injuries.html", "signal-research.html", "signal-sources.html", "signal-suggestions.html", "signal-review.html",
 ]
-FORBIDDEN_SECRET_MARKERS = ("-----BEGIN" + " PRIVATE KEY-----",)
+# Scan for complete PEM private-key blocks, not marker strings in signing code or
+# ephemeral-key test helpers. The label backreference requires matching BEGIN/END.
+PRIVATE_KEY_PEM_RE = re.compile(
+    r"-----BEGIN (?P<label>(?:[A-Z0-9]+ )*PRIVATE KEY)-----\r?\n"
+    r"(?:[A-Za-z0-9+/]{4,76}={0,2}\r?\n)+"
+    r"-----END (?P=label)-----"
+)
+
+
+def has_private_key_pem(text: str) -> bool:
+    return PRIVATE_KEY_PEM_RE.search(text) is not None
 
 
 class LocalLinkParser(HTMLParser):
@@ -130,9 +140,8 @@ def check_secret_markers() -> list[str]:
             text = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        for marker in FORBIDDEN_SECRET_MARKERS:
-            if marker in text:
-                errors.append(f"credential marker found in {path.relative_to(ROOT)}")
+        if has_private_key_pem(text):
+            errors.append(f"private-key PEM block found in {path.relative_to(ROOT)}")
     return errors
 
 
