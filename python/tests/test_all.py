@@ -4,7 +4,11 @@ Run: python -m pytest python/tests/ -q  (or plain python python/tests/test_all.p
 import base64, json, os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import hashes
+
+def generate_key():
+    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 from cryptography.hazmat.primitives import serialization
 
 from kalshi_client import KalshiClient, sign_request, KalshiError
@@ -26,7 +30,8 @@ class FakeSession:
     def __init__(self):
         self.calls = []
 
-    def request(self, method, url, headers=None, params=None, json=None, timeout=None):
+    def request(self, method, url, headers=None, params=None, json=None, timeout=None, allow_redirects=True):
+        assert allow_redirects is False
         self.calls.append((method, url, headers, json))
         if url.endswith("/exchange/status"):
             return FakeResp({"exchange_status": "active"})
@@ -41,7 +46,7 @@ class FakeSession:
 
 
 def make_client():
-    pk = Ed25519PrivateKey.generate()
+    pk = generate_key()
     sess = FakeSession()
     c = KalshiClient(base="https://demo-api.kalshi.co/trade-api/v2", key_id="test-key",
                      private_key=pk, session=sess)
@@ -55,21 +60,19 @@ def test_signing_roundtrip():
     assert headers["KALSHI-ACCESS-KEY"] == "test-key"
     sig = base64.b64decode(headers["KALSHI-ACCESS-SIGNATURE"])
     msg = f"{headers['KALSHI-ACCESS-TIMESTAMP']}GET/trade-api/v2/exchange/status".encode()
-    pk.public_key().verify(sig, msg)  # raises if invalid
+    pk.public_key().verify(sig, msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())  # raises if invalid
     print("PASS signing")
 
 
 def test_place_order_demo_only():
     c, _, _ = make_client()
-    r = c.place_order("TEST-1", "bid", 5, 50)
-    assert r["order"]["order_id"] == "abc"
-    try:
-        KalshiClient(base="https://api.elections.kalshi.com/trade-api/v2",
-                     key_id="k", private_key=Ed25519PrivateKey.generate(),
-                     session=FakeSession()).place_order("X", "bid", 1, 50)
-        raise AssertionError("live base must be refused")
-    except KalshiError:
-        pass
+    for base in [c.base, "https://demo.evil.invalid/trade-api/v2", "https://api.elections.kalshi.com/trade-api/v2"]:
+        c.base = base
+        try:
+            c.place_order("TEST-1", "bid", 5, 50)
+            raise AssertionError("unvalidated execution must be disabled")
+        except KalshiError:
+            pass
     print("PASS demo-only guard")
 
 

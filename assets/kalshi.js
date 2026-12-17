@@ -1,13 +1,12 @@
 // Kalshi dashboard (demo). Data sources, in order of trust:
-//  1. data/kalshi/state.json  — last snapshot written by the scheduled job (public API, server side)
-//  2. data/kalshi/ticks.jsonl — every recorded price change (drives the price chart + jump alerts)
+//  1. data/site/kalshi/state.json  — last snapshot written by the scheduled job (public API, server side)
+//  2. data/site/kalshi/ticks.jsonl — every recorded price change (drives the price chart + jump alerts)
 //  3. live demo API (browser) — used only for the order book, if CORS allows it
 // Prices are in cents (1c = $0.01). Authenticated data never reaches the browser.
 const LIVE_API = "https://demo-api.kalshi.co/trade-api/v2";
-const STATE = "data/kalshi/state.json";
-const TICKS = "data/kalshi/ticks.jsonl";
+const STATE = "data/site/kalshi/state.json";
+const TICKS = "data/site/kalshi/ticks.jsonl";
 const PAPER = "data/site/paper_summary.json";
-const PAPER_TRADES = "data/paper_trades.jsonl";
 const JUMP_CENTS = 10;
 let state = {}, ticks = [], selected = null, windowSec = 3600, paused = false, snapshotAt = null;
 
@@ -28,7 +27,7 @@ async function loadAll() {
     snapshotAt = Object.values(s).reduce((mx, r) => (r.ts > mx ? r.ts : mx), "");
     setStatus(`Snapshot ${snapshotAt} · ${Object.keys(s).length} quoted markets · refreshed by scheduled job`, "ok");
   } catch (e) {
-    setStatus("No market snapshot yet (data/kalshi/state.json missing). The scheduled job writes it.", "bad");
+    setStatus("No market snapshot yet (data/site/kalshi/state.json missing). The scheduled job writes it.", "bad");
   }
   try { ticks = await getLines(TICKS); } catch (e) { ticks = []; }
   renderTopics(); renderTable(); renderPaper();

@@ -1,0 +1,16 @@
+:root{--bg:#0f1419;--panel:#1a2332;--text:#e6edf3;--muted:#8b98a9;--accent:#2ea043;--warn:#d29922;--bad:#f85149;--border:#30363d}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:#58a6ff}header{background:var(--panel);padding:14px 20px;border-bottom:1px solid var(--border)}
+header h1{margin:0;font-size:20px}nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--text)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600}.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px}
+.badge-sim{background:#6e4a00;color:#ffd60a}.badge-live{background:#0d3d1e;color:#3fb950}.badge-unverified{background:#5a1a1a;color:#ff7b72}.badge-ok{background:#0d3d1e;color:#3fb950}
+.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+canvas{width:100%;height:220px;background:#0d1117;border-radius:6px}
+button{background:#21262d;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 12px;cursor:pointer}
+button.active{background:var(--accent);color:#fff}
+select{background:#21262d;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:12px}

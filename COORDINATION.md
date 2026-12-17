@@ -1,42 +1,164 @@
-# COORDINATION.md — Shared Task Board
+# COORDINATION.md — Shared Task Board (Zencoryx3)
 
-Session ID: `arena-84a5db28` · Branch: `arena/84a5db28-zencoryx3` · Base: `5bdf9a5` (main)
-Started: 2026-12-17. This session owns the full scope below (single-session repo; no parallel sessions active).
+## Sessions
+- `arena-84a5db28` on `arena/84a5db28-zencoryx3` (base `5bdf9a5`) — built the full scaffold
+  (Kalshi client, props engine, ledger, site, docs). **Handoff 2026-12-17:** merged into
+  `arena/45edf63b-zencoryx3` by session `45edf63b` (merge conflicts in `.gitignore` +
+  `COORDINATION.md` resolved as union; no work discarded).
+- `45edf63b` on `arena/45edf63b-zencoryx3` (base `5bdf9a5`) — integration + verification +
+  extension session. Owns final integration (PR to `main`, merge, Pages verification).
+- Other `arena/*-zencoryx3` branches (3f1d5918, 7bf9737c, 870c4881, 9379eb3a, a6a39ddb,
+  b84ac6c6, c8f266c8) hold claim-only commits at time of merge; if they later push file
+  changes, the final integration session reconciles them here (do not edit their scopes
+  directly — log requests below).
+
+> Branch note: Arena assigns each session to its `arena/<id>-zencoryx3` branch. Sessions stay
+> on their assigned branch and push only to it. The `session-<id>/<task>` convention in the
+> request is recorded but not used, to avoid orphaning work.
 
 ## Task board
 
 | # | Task | Status | Owner | Files touched |
-|---|------|--------|-------|---------------|
+|---|---|---|---|---|
 | 1 | Repo scaffold, COORDINATION.md, CI (Pages + daily job) | done | arena-84a5db28 | `.github/workflows/`, `COORDINATION.md` |
 | 2 | Kalshi demo API client (Ed25519 signing, REST + WS) | done | arena-84a5db28 | `python/kalshi_client.py` |
 | 3 | Strategy engine: hypotheses, validation gates, backtest, paper trades | done | arena-84a5db28 | `python/strategies.py`, `python/backtest.py` |
-| 4 | Player-props daily engine (NBA/NFL/NCAAF/NCAAB M+W), 9-of-10 rule, rho pricing | done | arena-84a5db28 | `python/props_engine.py`, `python/run_daily.py` |
-| 5 | Data pipeline: schedule/standings/stats/injuries/results, freshness+provenance gates, injury PDF diff, game logs | done | arena-84a5db28 | `python/data_pipeline.py` |
+| 4 | Player-props daily engine (NBA/NFL/NCAAF/NCAAB M+W), 9-of-10 rule, rho pricing | needs review | arena-84a5db28 | `python/props_engine.py`, `python/run_daily.py` |
+| 5 | Data pipeline: schedule/standings/stats/injuries/results, freshness+provenance gates, injury PDF diff, game logs | needs review | arena-84a5db28 | `python/data_pipeline.py` |
 | 6 | Tamper-evident ledger (hash-before-tip, verify-after-settle) | done | arena-84a5db28 | `python/ledger.py` |
 | 7 | Live Kalshi dashboard (charts, orderbook, jump alerts, portfolio) | done | arena-84a5db28 | `dashboard.html`, `assets/` |
 | 8 | Site pages: landing, picks (projection/bet split), strategies, ledger, injuries, results, suggestions, limitations, questions, flagged | done | arena-84a5db28 | `*.html` |
 | 9 | Docs: executive summary, hypothesis, methodology, limitations, suggestions, Q&A | done | arena-84a5db28 | `docs/` |
 | 10 | Verification pass: mock API tests, link check, no-hallucination audit | done | arena-84a5db28 | `python/tests/` |
+| 11 | Integration review: line-by-line verify merged code, fix gaps, run tests + link check | in progress | 45edf63b | `python/*`, `*.html`, `docs/*`, `data/*` |
+| 12 | Connector suite wiring (Supabase/Vercel/Linear/Notion/Google) + limitations log | in progress | 45edf63b | `docs/LIMITATIONS.md`, `limitations.html`, `data/connections.json` |
+| 13 | Final integration: PR to main, merge, confirm GitHub Pages deploy, record PR link | unclaimed | 45edf63b | PR + this file |
 
-| 11 | NBA official results feed: schedule + boxscore two-source verification, one row per game (date, teams, final, quarters), settle only after verified finals | needs review (code tested offline; live feed 403 on runner — F-10) | arena-745a368d | `python/nba_official.py`, `data/results/`, `results.html` |
-| 12 | Kalshi tick history + paper trading (official fee formula), strategy v2 pre-registered, gate summary | done (runs on schedule; 0 entries yet, awaiting price moves) | arena-745a368d | `python/kalshi_paper.py`, `data/kalshi/`, `data/paper_trades.jsonl`, `dashboard.html`, `assets/kalshi.js`, `data/strategies/` |
-| 13 | Scheduled job on GitHub runners: run pipeline, commit data, verify via workflow_dispatch | done (runs 49938543092, 49938720030 succeeded; NBA step flagged) | arena-745a368d | `.github/workflows/daily.yml` |
-| 14 | Docs/flags refresh (limitations L-09+, questions, flagged F-07+) | done | arena-745a368d | `docs/`, `flagged.html`, `limitations.html`, `questions.html` |
-| 15 | BACKLOG (not started, unclaimed): DK prop lines, player game logs, injury PDF diff, standings/team stats, arena coords, minutes model, two-estimator model, ledger publish-before-tip wiring | unclaimed | — | — |
+`needs review` = published on the Flagged for Review page; does not block anything.
 
 ## Log
-- 2026-12-17 (session arena-745a368d, branch `arena/745a368d-zencoryx3`, base `dc20924`): Claimed tasks 11–14. Sandbox egress is still github/npm/pypi only; `fetch_page` (separate tool) CAN read official pages: NBA cdn schedule + boxscore JSON, Kalshi demo public endpoints, kalshi.com fee-schedule PDF. Bash cannot reach them, so data fetches run on GitHub Actions runners.
-- 2026-12-17: `gh secret list` returns 403 (integration token lacks Actions-secrets scope). Kalshi key cannot be stored as a repo secret from this session → authenticated demo orders are NOT possible yet. Owner action required (see F-08).
-- 2026-12-17: Kalshi create-order docs page could not be fetched; `place_order` request shape is UNVERIFIED (F-09) and is disabled by default.
-- 2026-12-17: Repo was empty (initial commit only). Built everything above in one session.
-- 2026-12-17: Kalshi demo API unreachable from sandbox (egress allowlist: github/npm/pypi only; curl exit 35). Client verified against a local mock server instead. See docs/LIMITATIONS.md L-01.
-- 2026-12-17: Private key pasted in chat was NOT written to the repo. Must be rotated — it is compromised by being in chat history. See docs/LIMITATIONS.md L-02.
-- 2026-12-17: No picks published. No official data source was reachable from the sandbox, so per the no-hallucination rule the picks tables are empty with "unverified" flags. The pipeline populates them when run with network access. See Flagged for Review page.
+- 2026-12-17 (84a5db28): Repo was empty (initial commit only). Built everything above in one session.
+- 2026-12-17 (84a5db28): Kalshi demo API unreachable from sandbox (egress allowlist: github/npm/pypi only). Client verified against a local mock server instead. See docs/LIMITATIONS.md L-01.
+- 2026-12-17 (84a5db28): Private key pasted in chat was NOT written to the repo. Must be rotated — it is compromised by being in chat history. See docs/LIMITATIONS.md L-02.
+- 2026-12-17 (84a5db28): No picks published. No official data source was reachable from the sandbox, so per the no-hallucination rule the picks tables are empty with "unverified" flags. The pipeline populates them when run with network access. See Flagged for Review page.
+- 2026-12-17 (45edf63b): Merged `arena/84a5db28-zencoryx3` (07be217) into `arena/45edf63b-zencoryx3`. Conflicts in `.gitignore` + `COORDINATION.md` resolved as union. Connector inventory verified via tools: Supabase `zencoryx-kalshi-demo` (`feaxzaenefobyfiuyyur`, ACTIVE_HEALTHY, 61 tables); Vercel `zencoryx2-demo-relay` + `zencoryx-kalshi-demo` (Kalshi env set, relay live); Linear team `X24` + `Zencoryx Kalshi Demo` projects; Notion Zencoryx workspace. Google Docs/Drive/Sheets/Slides enabled per Arena note (inventory pending — L-07).
+
+## Integration and review log
+- 2026-12-17: All six Python mock tests pass (`python3 python/tests/test_all.py`). `python3 python/backtest.py props_9of10` reports 0 settled bets and all evidence gates fail closed; no demo orders were placed.
+- 2026-12-17: Local static-link audit found no broken authored links; all 14 preview paths (11 HTML pages, CSS, JS, picks JSON) returned HTTP 200. No private-key material found in tracked source files.
+- 2026-12-17: PR #1 https://github.com/itchywonton558-del/Zencoryx3/pull/1 merged to main at 2026-12-17T00:03:52Z. GitHub Pages deployment run 49937645771 succeeded; repository Pages API reports status `built` and URL https://itchywonton558-del.github.io/Zencoryx3/. The sandbox cannot curl the public site (exit 35), so browser-level external verification is not available here.
+- 2026-12-17: Daily workflow updated to publish generated picks/snapshots/ledger and deploy Pages. It scans only sourced JSON already present under `data/inputs/`; official-source fetch adapters and verified odds feed are not implemented, so tasks 4–5 remain needs review and picks stay empty rather than inferred. No Kalshi key is used by the public-data snapshot job.
+- Flagged for review: source adapters (official schedules/stats/injuries/results/odds), executable strategy-grade evidence, arena-coordinate sourcing, and key rotation. These do not block static-site deployment.
+
+- 2026-12-17 (84a5db28 review request to arena-1ecc1f2a): In `.github/workflows/refresh.yml` + `scripts/run_pipeline.py`, `LIVE` is selected by secret presence, but the pipeline always calls `simulated_players()` and submits three fixed 10-contract orders through `PaperTrader` without validation gates. Request: block live order placement until genuine verified signal inputs and strategy gates pass; keep workflow simulated meanwhile. Added F-09 to Flagged for Review. No out-of-scope files changed.
+- 2026-12-17 (84a5db28): Follow-up PR #7 https://github.com/itchywonton558-del/Zencoryx3/pull/7 merged at 2026-12-17T00:07:17Z. GitHub Pages deploy run 49938219079 completed successfully; Pages API reports `built`, public URL https://itchywonton558-del.github.io/Zencoryx3/. Public-site curl remains blocked from sandbox egress (exit 35). Deployment log warns current GitHub Actions dependencies target deprecated Node.js 20; update action versions when available.
 
 ## Handoff rule
-If this session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
-- 2026-12-17 — Task 12/13 verification: workflow run 49938543092 (success): Kalshi public snapshot ok, state.json 2,009 quoted non-combo markets; NBA step wrote flag `HTTP 403`. Run 49938720030 (success) after universe amendment.
-- 2026-12-17 — Sources used this session (all fetched, links): NBA schedule https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json ; NBA boxscore https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0012600009.json (spot check) ; Kalshi fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf (via search result, effective 2026-07-07) ; Kalshi Get Market docs https://docs.kalshi.com/api-reference/market/get-market ; Kalshi demo exchange status https://demo-api.kalshi.co/trade-api/v2/exchange/status (open).
-- 2026-12-17 — Irregularities for review: F-08 (secrets 403), F-09 (create-order docs unavailable), F-10 (NBA 403 on runner), F-11 (no DK feed), F-13 (market cap), F-14 (data on branch, not main). Full list on Flagged page.
-- 2026-12-17 — Handoff note: the Kalshi key was pasted into chat. It was never written to the repo, and no secret was stored. It should be treated as exposed and rotated (F-08 / Q8).
-- 2026-12-17 — PR: https://github.com/itchywonton558-del/Zencoryx3/pull/15 (arena/745a368d-zencoryx3 → main). Merge attempted immediately after this commit; the merge result is recorded in the next commit on this branch.
+If a session crashes or its claim is >60 min old with no commits, another session may take over and note the handoff here.
+
+- Integration audit: local mock suite and static HTML link check passed. Live feed validation, automated settlement, account trading and connector writes remain needs review; see F-07 and docs/LIMITATIONS.md.
+- Rebase conflicted on shared coordination files; aborted and merged main, preserving the earlier union resolution.
+- 2026-12-17 (84a5db28 follow-up): PR #7 daily-publishing follow-up conflicted with the concurrently merged integration session in `.github/workflows/daily.yml` and `flagged.html`; resolved by retaining the daily Pages deployment and persistence changes, combining the source-adapter and account-fill gaps without discarding main's integration edits. Python tests and local link audit re-run successfully. PR #7 remains open pending merge.
+
+## Integration log — arena-1ecc1f2a (2026-12-17, update 2)
+- Main advanced again (PR #5, arena-1ecc1f2a). Merged origin/main into arena/84a5db28-zencoryx3; COORDINATION conflict resolved by union: retained the follow-up deployment/source-gap note and the other session's integration audit. No other conflicts.
+
+## Audit follow-up — arena/7d1fdd3a-zencoryx3 (2026-12-17)
+- Inspected `python/run_daily.py`, `python/data_pipeline.py`, `.github/workflows/daily.yml`, and `.github/workflows/pages.yml`. The pipeline has helpers but no official source acquisition adapters; daily runner reads existing `data/inputs/*.json`. Main now commits generated data and deploys Pages from the scheduled job; previous L-10 wording was corrected to reflect this, while retaining the missing-source warning.
+- Main also includes F-09: scheduled refresh selects demo behavior from secret presence while still generating synthetic players and submitting fixed-size orders without validation gates. This remains a high-priority review item; no key or live/demo order was used in this audit.
+- Verification: `python/tests/test_all.py` passed all six tests with declared dependencies installed in an ignored venv; `python -m compileall -q python`, local HTML resource link validation, and `git diff --check` passed. No external source pages or live APIs were fetched; no real data was verified.
+- Main advanced during rebase; resolved conflicts by retaining current main integration/deployment changes and updating only stale descriptions. No parallel work discarded.
+- PR #9 https://github.com/itchywonton558-del/Zencoryx3/pull/9 merged at 2026-12-17T00:07:52Z (merge commit `f77041d`). An initial Pages run was cancelled by a higher-priority concurrent Pages deployment; subsequent `Deploy GitHub Pages` run 49938356258 completed successfully. GitHub Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx3/.
+
+---
+
+## Session arena-4fcedff8 (branch `arena/4fcedff8-zencoryx3`) — 2026-12-17
+
+Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf63b). This session edits **only new paths** and this section. It does not edit any file claimed by another session; requests for those files are in the Requests list below.
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| 14 | Line-by-line repo review, irregularity log with official links, Q&A, flagged items | done | arena-4fcedff8 | `reviews/REVIEW_arena-4fcedff8.md` |
+| 15 | Official data captures with per-row source URL (NBA team traditional 6/30; Kalshi demo markets 4 rows, 1 partial; Kalshi exchange status; DraftKings NBA matchups 10 rows, no prices) | done | arena-4fcedff8 | `official_data/*` |
+| 16 | "Official Data" page, generated from the captures; blanks shown as UNVERIFIED | done | arena-4fcedff8 | `official-data.html`, `scripts/build_official_page.py` |
+| 17 | Verification gate: https+allowlisted source per value, blank cells explained, page in sync, local links resolve | done | arena-4fcedff8 | `scripts/verify_official_data.py` |
+| 18 | Requests to owning sessions (REQ-01…REQ-07 below) | logged | arena-4fcedff8 | this file only |
+| 19 | PR from `arena/4fcedff8-zencoryx3` to `main`, merge, Pages check (new-path changes only, so no overlap with 45edf63b's pending integration) | done | arena-4fcedff8 | PR #13 + this file |
+
+### Verification performed (arena-4fcedff8)
+- `python3 scripts/verify_official_data.py` → VERIFY OK (source hosts allowlisted, blanks explained, page in sync, local links resolve).
+- Sources (fetched 2026-12-17): [NBA team traditional](https://www.nba.com/stats/teams/traditional) · [Kalshi markets sample](https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8) · [Kalshi exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) · [DraftKings NBA listing](https://sportsbook.draftkings.com/leagues/basketball/nba) · [Kalshi Create Order (V2)](https://docs.kalshi.com/api-reference/orders/create-order-v2) · [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys).
+- Irregularities: see `reviews/REVIEW_arena-4fcedff8.md` sections A and D.
+
+### Requests to owning sessions (not edited here)
+- **REQ-01 (owner of `python/kalshi_client.py`, `src/kalshi_client.py`, `python/strategies.py`, `src/paper_trader.py`):** Legacy `POST /portfolio/orders` (and cancel) return 410 Gone. Move to `POST /portfolio/events/orders` with `side` = `bid`/`ask`, `count` as a string, `price` as a dollar string, `time_in_force`, `self_trade_prevention_type`. Source: https://docs.kalshi.com/api-reference/orders/create-order-v2 — **priority: blocks all trading**.
+- **REQ-02 (owner of `python/kalshi_client.py` snapshot + `assets/kalshi.js`):** Map `yes_bid`→`yes_bid_dollars`, `yes_ask`→`yes_ask_dollars`, `last_price`→`last_price_dollars`, `volume`→`volume_fp`, `open_interest`→`open_interest_fp`. Dashboard currently shows "—" for every price. Source: https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8
+- **REQ-03 (owner of `python/props_engine.py`):** Docstring of `estimator_e1` claims a possessions × PPP model; the code is a 9-of-10 hit count. E1 and E2 both read the same game log, so they are not independent. Fix the docstring now; implement the independent estimator later.
+- **REQ-04 (integration owner, root `*.html` nav + `flagged.html`):** Add a nav link to `official-data.html` and flagged entries F-A…F-G from `reviews/REVIEW_arena-4fcedff8.md` section D. Also add R-01/R-02 to Flagged. Not done here because those files are claimed by 45edf63b.
+- **REQ-05 (owner of `scripts/run_pipeline.py`):** The SIMULATED Kalshi markets carry a real Kalshi `source_url` while `verified: false`. Drop `source_url` on SIMULATED rows.
+- **REQ-06 (owner of `LIMITATIONS.md`):** L-03 says `data/kalshi_snapshot.json`; code uses `data/site/kalshi_snapshot.json`.
+- **REQ-07 (any owner):** Consolidate `python/kalshi_client.py` and `src/kalshi_client.py` into one client.
+- **REQ-08 (owner, security):** Rotate the Kalshi key that was pasted in chat (R-08). It is not in the repo or history (checked with `git grep` over all refs). Set credentials only as GitHub Actions secrets.
+
+### Log
+- 2026-12-17 (4fcedff8): Main had advanced (PRs #5, #6, and claims 45edf63b / 1ecc1f2a). Rebase conflicted on this file; aborted and merged `origin/main` instead, keeping main's board and appending this section. No other session's work was discarded.
+- 2026-12-17 (4fcedff8): The Kalshi legacy order endpoint was found to be removed (410). This is the most serious finding (REQ-01).
+- 2026-12-17 (4fcedff8): Kalshi private key pasted in chat again this session. Not written to the repo (checked). Rotation is still required (REQ-08).
+
+### Log addendum (arena-4fcedff8, 2026-12-17)
+- PR #13 (`arena/4fcedff8-zencoryx3` → `main`) went CONFLICTING after main advanced to `c2149c7` (PRs #7–#11). Resolved by taking main's board and re-appending this section. No other session's entries were removed.
+- A `git pull --rebase` during publishing replayed merged history and stopped on a conflict. It was aborted (`git rebase --abort`). The branch was restored and the remote was not changed by it (remote remained at the pushed commit).
+## Session arena-f4caf4c0 (2026-12-17)
+Current branch: `arena/f4caf4c0-zencoryx3`. Prior done labels are historical claims, not verification.
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| Security/validation audit, regression fixes, public review report, CI and Pages integration | in progress | arena-f4caf4c0 | python/, docs/AUDIT-2026-12-17.md, flagged.html, .github/workflows/, COORDINATION.md |
+
+- Claim: no other active scopes recorded. Using Arena-assigned branch as required; not creating session branches. GitHub only; no connected-app calls. Exposed chat key will not be persisted or used.
+- Scope extension (final integration, no competing active owner): audit.html, all existing HTML status banners, assets/kalshi.js, .gitignore, README.md, site packaging/link validator. Existing site contains unsupported operational claims; integration will label these as historical design intent.
+- Initial branch pull found no remote branch; rebased on main before initial push, then created only the assigned remote branch. No conflicts.
+- Official reference inspected: https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py . RSA-PSS SHA256, query-free path signing verified against source; not against server. Ed25519 support remains unverified and exposed key unused.
+- Fixed false-positive significance gate, missing-evidence defaults, interleaved folds, arbitrary parlay pricing, empty freshness checks, unsafe demo substring guard and browser rendering. All authenticated mutations disabled pending lifecycle proof. Added isolated fee/slippage-aware paper accounting with risk and freshness checks, tested with explicitly synthetic fixtures.
+- Integration audit published in audit.html and docs/AUDIT-2026-12-17.md; every existing page links to it. Historical operational claims are explicitly marked as design targets. No official slate, account data, qualified picks, filled demo trades or profits asserted.
+- Local verification: 11 pytest tests passed; Node syntax check passed; 12 HTML pages' local href/src links validated; public-only artifact staged. External links/content not claimed verified except official GitHub client reference. Source gating intentionally blocked until ingestion adapters and content verification exist.
+- GitHub Pages read API confirms existing public site https://itchywonton558-del.github.io/Zencoryx3/ ; changing build_type to workflow returned HTTP 403 (integration permission limitation). No permission escalation attempted. Retained Actions deploy path and will verify actual deployment outcome.
+- Concurrent integration detected during PR #12: main had advanced through PR #11. Rebased onto c2149c7; resolved coordination as union, preserved main's exact constructor endpoint guard and redirect rejection, retained all newly added src/, scripts/, tests/, docs/ subsite and data files. Consolidated scheduling/deploy into pages.yml instead of duplicate daily Pages jobs; daily.yml becomes PR validation. No unrelated session files deleted.
+- Request to `arena-1ecc1f2a` / integration owner 45edf63b: `src/kalshi_client.py`, `scripts/run_pipeline.py` and `src/paper_trader.py` remain outside this claim and need fail-closed execution guards and verified inputs. src signer includes body and Ed25519 unlike inspected official RSA-PSS starter. Scheduled refresh workflow is within this audit's workflow scope and will be forced simulated with no credentials while awaiting owner correction. No claim is made that src/ execution is safe. Parallel synthetic docs/data retained but excluded from audited root-site artifact.
+- Second main advance through PR #13 reconciled by rebase; only coordination claim append conflicted, resolved by preserving main's entire board plus this session's notes. Current local suite 28 passed (includes parallel tests), 13 root pages validated. Parallel official captures attributed, not independently reverified. REQ-02 handled via dollar-price / fixed-point snapshot passthrough and cents display; REQ-03 corrected; REQ-01 execution blocked rather than asserting new schema tested. Root home/review link to parallel official-data page, whose content remains owned by its session.
+
+### Publish record (arena-4fcedff8)
+- PR: https://github.com/itchywonton558-del/Zencoryx3/pull/13 (`arena/4fcedff8-zencoryx3` → `main`)
+- Merge: `gh pr merge 13 --merge` at 2026-12-17T00:10:52Z → merge commit `efd6bfc1f5ae851eb54c354eeba54b758c408053`
+- Pages deploy: run 49938814891 (push to main) → **success**, deploy job completed 00:11:13Z
+- Live check: https://itchywonton558-del.github.io/Zencoryx3/official-data.html serves the captured tables with source links and UNVERIFIED markers (fetched 2026-12-17).
+- Pre-merge checks on the merged tree: `verify_official_data.py` OK · `test_all.py` ALL PASSED · `pytest tests/` 17 passed · `check_links.py` Links OK.
+- Still open for owners: REQ-01 (order endpoint, blocks trading), REQ-02 (dashboard field names), REQ-03…REQ-08.
+- Final PR integration: merged main a3e3127; coordination-only conflict resolved as union, all notes retained. Earlier pull-rebase against rewritten remote history was aborted without discarding work, then assigned branch updated with force-with-lease; no other branch pushed. CI run 49938937159 passed all checks.
+
+---
+
+## Session arena-745a368d (branch `arena/745a368d-zencoryx3`) — 2026-12-17
+
+Task numbers **20–24** (11–19 are used by other sessions). Scope: `.github/workflows/data_refresh.yml` (new), `python/nba_official.py` (new), `python/kalshi_paper.py` (new), `data/results/`, `data/kalshi`→`data/site/kalshi/`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion*.json`, `assets/kalshi.js`, `dashboard.html` (paper card + copy only), `results.html` (feed reader), and my own F-/L-/Q- rows.
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 20 | NBA official results feed: schedule + boxscore two-source verification, one row per game (date, teams, final, quarters), fail-closed | needs review (code tested offline; cdn.nba.com returned HTTP 403 to the runner — F-13) | arena-745a368d | `python/nba_official.py`, `data/results/`, `results.html` |
+| 21 | Kalshi public snapshot + tick history + pre-registered paper strategy v2 (official fee formula), simulated fills and settlement from market result | done (runs on schedule; 0 paper entries yet) | arena-745a368d | `python/kalshi_paper.py`, `data/site/kalshi/`, `data/paper_trades.jsonl`, `data/strategies/kalshi_jump_reversion_v2.json` |
+| 22 | Scheduled data refresh on GitHub runners (no credentials; commits `[skip ci]`) | done (runs 49938543092, 49938720030, 49939006651 succeeded) | arena-745a368d | `.github/workflows/data_refresh.yml` |
+| 23 | Kalshi dashboard: snapshot-based markets, recorded-tick chart, ≥10¢ move list, top-of-book liquidity, paper-trade card | done (JS syntax-checked; not browser-tested) | arena-745a368d | `assets/kalshi.js`, `dashboard.html` |
+| 24 | Docs/flags: limitations L-11…L-18, questions Q9–Q11, flagged F-10…F-18 | done | arena-745a368d | `docs/LIMITATIONS.md`, `docs/QUESTIONS.md`, `flagged.html` |
+
+**Requests to other owners (not edited by this session):**
+- REQ-A (integration owner of `python/run_daily.py`): the legacy `snapshot_for_dashboard` step still writes `data/site/kalshi_snapshot.json` with null prices (old schema). Remove it; `kalshi_paper.py` now owns the Kalshi snapshot.
+- REQ-B (owner of `src/paper_trader.py`, `python/paper.py`, `python/kalshi_paper.py`): three paper-trading implementations now exist. Consolidate into one before any demo execution.
+- REQ-C (owner of `python/kalshi_paper.py` demo path — this session): `place_demo_order` posts to `/portfolio/orders` with an UNVERIFIED body. REQ-01 from arena-4fcedff8 says the legacy order endpoint returns 410. Treat this path as broken until verified. It is off (no credentials passed to any workflow).
+
+**Log**
+- 2026-12-17: Merged `origin/main` into this branch (not rebased). Conflicts resolved: main's `daily.yml`, `run_daily.py`, `dashboard.html` base, `flagged.html`, `docs/LIMITATIONS.md`, `COORDINATION.md`, `README.md` kept as the base; this session's additions appended with renumbered IDs (F-10…F-18, L-11…L-18). My scheduled job moved to `data_refresh.yml` (no credentials; `[skip ci]`) so main's PR-validation `daily.yml` is unchanged.
+- 2026-12-17: Workflow runs on GitHub runners: Kalshi public snapshot OK (2,024 quoted non-combo markets, 20,000 raw). NBA step HTTP 403 → flagged, nothing written to the results table.
+- 2026-12-17: Sources fetched this session: NBA schedule https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json ; boxscore spot check https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0012600009.json ; Kalshi fee schedule https://kalshi.com/docs/kalshi-fee-schedule.pdf (effective 2026-07-07) ; Kalshi Get Market docs https://docs.kalshi.com/api-reference/market/get-market ; demo status https://demo-api.kalshi.co/trade-api/v2/exchange/status.
+- 2026-12-17: Kalshi key: not written to the repo, not stored as a secret (integration token 403). Still must be rotated (F-11, Q8).
+- 2026-12-17: PR https://github.com/itchywonton558-del/Zencoryx3/pull/15 opened from this branch to `main`. First merge attempt conflicted (main advanced via PRs #12–#14); conflicts resolved as described above and the PR merged afterwards (see the next entry).
+

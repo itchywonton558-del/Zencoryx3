@@ -5,7 +5,7 @@ data/strategies/kalshi_jump_reversion_v2.json and read at runtime; any trade it
 makes is recorded in data/paper_trades.jsonl with the strategy id.
 
 Pipeline per run (every scheduled run):
-  1. Snapshot all open demo markets (paginated, public GET /markets) -> data/kalshi/ticks.jsonl
+  1. Snapshot all open demo markets (paginated, public GET /markets) -> data/site/kalshi/ticks.jsonl
      Prices are read from the *_dollars fields (official market schema) and stored in cents.
   2. Settle open paper trades whose market has a result ("yes"/"no") -> P&L net of fees.
   3. Detect jumps: |last - previous snapshot| >= 10c within the gap limit -> fade entry
@@ -18,7 +18,7 @@ Fee (taker, official Kalshi fee schedule, effective 2026-07-07):
 
 Demo order placement is OFF unless KALSHI_DEMO_TRADING=1 AND credentials exist.
 The order request shape is UNVERIFIED (Kalshi create-order docs were not reachable);
-see docs/LIMITATIONS.md L-10 / Flagged F-09.
+see docs/LIMITATIONS.md L-12 / Flagged F-12.
 """
 from __future__ import annotations
 
@@ -35,9 +35,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "data")
-TICKS_PATH = os.path.join(DATA, "kalshi", "ticks.jsonl")
+TICKS_PATH = os.path.join(DATA, "site", "kalshi", "ticks.jsonl")  # under data/site so the site build publishes it
 TRADES_PATH = os.path.join(DATA, "paper_trades.jsonl")
-STATE_PATH = os.path.join(DATA, "kalshi", "state.json")
+STATE_PATH = os.path.join(DATA, "site", "kalshi", "state.json")
 PRICE_FIELDS = ("yes_bid", "yes_ask", "no_bid", "no_ask", "last", "yes_ask_size", "no_ask_size", "status", "result")
 STRATEGY_PATH = os.path.join(DATA, "strategies", "kalshi_jump_reversion_v2.json")
 SUMMARY_PATH = os.path.join(DATA, "site", "paper_summary.json")
@@ -177,7 +177,7 @@ def fetch_market(session, ticker: str, base: str = DEMO_BASE) -> dict:
 
 
 def place_demo_order(entry: dict, ticker: str, client=None) -> Optional[dict]:
-    """UNVERIFIED request shape (see F-09). Only runs if KALSHI_DEMO_TRADING=1."""
+    """UNVERIFIED request shape (see F-12). Only runs if KALSHI_DEMO_TRADING=1."""
     if os.environ.get("KALSHI_DEMO_TRADING") != "1" or client is None:
         return None
     price_key = "yes_price" if entry["side"] == "yes" else "no_price"

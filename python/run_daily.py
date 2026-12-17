@@ -8,6 +8,7 @@ from __future__ import annotations
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from props_engine import scan_slate  # noqa: E402
+from data_pipeline import check_gates
 from ledger import append_pick  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -24,7 +25,15 @@ def main() -> int:
         for f in sorted(os.listdir(inputs)):
             if f.endswith(".json"):
                 all_props.extend(json.load(open(os.path.join(inputs, f))))
-    result = scan_slate(all_props)
+    # Ingestion adapters and official provenance checks are not implemented.
+    # Do not turn locally supplied arbitrary URLs into published projections.
+    gates = check_gates([])
+    result = {"projection": [], "bets": [],
+              "unverified": [{"flag": "official ingestion/provenance gates unavailable", "count": len(all_props)}],
+              "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "gates": gates}
+    with open(os.path.join(SITE_DATA, "status.json"), "w") as f:
+        json.dump({"publication": "blocked", "demo_execution": "disabled", "gates": gates}, f, indent=2)
     with open(os.path.join(SITE_DATA, "picks.json"), "w") as f:
         json.dump(result, f, indent=2)
 
@@ -32,7 +41,15 @@ def main() -> int:
     for pick in result["bets"]:
         append_pick(pick)
 
-    # 3) Kalshi snapshot moved to python/kalshi_paper.py (old snapshot used an outdated schema).
+    # 3) Kalshi snapshot (public data only) for the static dashboard.
+    try:
+        from kalshi_client import KalshiClient, snapshot_for_dashboard
+        client = KalshiClient(key_id="")
+        snapshot_for_dashboard(client, os.path.join(SITE_DATA, "kalshi_snapshot.json"))
+    except Exception as e:  # noqa: BLE001 - keep the job alive; flag it
+        with open(os.path.join(SITE_DATA, "kalshi_error.txt"), "w") as f:
+            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {e}\n")
+        print(f"Kalshi snapshot skipped: {e}", file=sys.stderr)
 
     print(f"projection={len(result['projection'])} bets={len(result['bets'])} unverified={len(result['unverified'])}")
     return 0

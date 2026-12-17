@@ -1,52 +1,21 @@
-name: Scheduled data refresh (NBA results, Kalshi snapshot + paper trades, props)
-# GitHub-hosted runners have public internet access; the Arena sandbox does not.
-# Every step fails closed: a gate failure writes a flag file and keeps the previous data.
+name: Validate research and daily artifact
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # every 30 min (GitHub may delay scheduled runs)
+  pull_request:
   workflow_dispatch:
-concurrency:
-  group: data-refresh-${{ github.ref }}
-  cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
 jobs:
-  run:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install -r python/requirements.txt
-      - name: Unit tests (offline)
-        run: python python/tests/test_all.py
-      - name: NBA official results (two-source verified, one row per game)
-        run: python python/nba_official.py
-      - name: Kalshi demo snapshot + paper trades (public data; demo orders only if enabled)
-        run: python python/kalshi_paper.py
-        env:
-          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-          KALSHI_DEMO_TRADING: "0"
-      - name: Props scan (no inputs = no picks)
-        run: python python/run_daily.py
-        env:
-          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-      - name: Commit refreshed data to this branch
-        run: |
-          git config user.name "zencoryx-data-bot"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
-          if git diff --cached --quiet; then
-            echo "no data changes"
-          else
-            git commit -m "data: scheduled refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          python-version: '3.11'
+      - run: pip install -r python/requirements.txt pytest
+      - run: python -m pytest python/tests tests -q
+      - run: python python/site_check.py
       - uses: actions/upload-artifact@v4
         with:
-          name: site-data
-          path: data/site/
+          name: public-site-checked
+          path: _site/
