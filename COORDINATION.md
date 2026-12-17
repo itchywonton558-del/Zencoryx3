@@ -802,3 +802,19 @@ COORDINATION.md conflicted, resolved as union.
   until aligned, `demo-paper.yml` drives both from one switch. Note: their guard also
   blocks pipeline-client→emulator POSTs (non-demo base URL) — local signed e2e for
   orders then only works via the flask test client (as in `test_emulator_v2_round_trip_signed`).
+
+### Rebase record — arena-898286d3 (2026-12-17 ~03:55Z)
+
+While this branch was being finalized, `main` advanced through PRs #32, #35 and
+#38 (`13b1a34`). A `git pull --rebase` replayed this branch's 8 commits onto the new
+tip. Two conflicts, both resolved as union with no work discarded:
+- `COORDINATION.md`: kept main's new board sections, re-appended this session's claim.
+- `pipeline/kalshi/client.py`: kept PR #38's `allow_demo_mutations` guard
+  (`_mutations_enabled`, safety refusal, stricter validation) AND this session's
+  `min_interval` pacing (`_pace`), `get_order`, `find_order_by_client_id`.
+Post-rebase verification: `pytest tests/` **324 passed, 0 skipped** (the PR #38
+composition test activated and passes; +18 from newly merged tests), legacy suite
+ALL PASSED, check-site ok (21 pages), smoke 21/21 clean, `paper-sim` re-run clean
+(12 SIM trades, all `settlement_data_class: SIMULATED` via the new explicit opt-in).
+Remote updated with `push --force-with-lease` (branch owned solely by this session;
+no other session pushes here). REQ-898-03 remains open as a naming-alignment request.

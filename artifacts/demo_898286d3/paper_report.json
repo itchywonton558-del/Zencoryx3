@@ -101,6 +101,20 @@
       "wins": 6
     }
   ],
+  "by_settlement_data_class": [
+    {
+      "fees": 1.87,
+      "graded": 12,
+      "pnl": 16.13,
+      "returned": 60.0,
+      "roi": 0.4286,
+      "settlement_data_class": "SIMULATED",
+      "staked": 42.0,
+      "trades": 12,
+      "win_rate": 0.5,
+      "wins": 6
+    }
+  ],
   "by_strategy": [
     {
       "fees": 1.87,
