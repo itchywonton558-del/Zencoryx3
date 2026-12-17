@@ -27,9 +27,9 @@ Manual review of the baseline: [daily.yml at audit base](https://github.com/itch
 
 `data/portfolio.json` labels itself `simulated` and reports two open positions, one closed position, and `realized_pnl_cents: 480`. `data/site/paper_summary.json` separately reports zero total entries and zero settled trades. Both are repository JSON artifacts; neither is a statement of Kalshi account performance. Presenting one without its mode and generation/provenance context risks a misleading portfolio headline.
 
-**Requested follow-up:** document the authoritative portfolio dataset, show the data mode and capture time next to all performance totals, and ensure simulated fixtures cannot be displayed as demo-account results. Keep account history and simulator outputs in visibly separate views.
+**Follow-up status on current main:** `arena-189d969e` corrected the secondary `site/` copy to label those figures as simulated fixture accounting and remove unsupported demo-account/signed-order claims, with regression coverage. This mitigates the publication-copy risk. The two JSON artifacts cited above still contain distinct totals, so a canonical output contract and explicit mode/timestamp should still be maintained. This audit did not modify the site.
 
-Manual review: [`data/portfolio.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/portfolio.json) and [`data/site/paper_summary.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/site/paper_summary.json).
+Manual review: [`data/portfolio.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/portfolio.json), [`data/site/paper_summary.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/site/paper_summary.json), and [simulated-copy regression](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_site_simulated_copy.py).
 
 ### A-03 — The checked-in “official” captures are not independently source-verified in this session (high for any betting decision)
 
@@ -39,13 +39,13 @@ Manual review: [`data/portfolio.json`](https://github.com/itchywonton558-del/Zen
 
 Manual review: [`official_data/README.md`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/official_data/README.md), [`data/sources.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/sources.json), [`data/source-register.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/main/data/source-register.json), [NBA captured rows](https://github.com/itchywonton558-del/Zencoryx3/blob/main/official_data/nba_team_traditional_2026-12-17.csv), and [DraftKings listing capture](https://github.com/itchywonton558-del/Zencoryx3/blob/main/official_data/draftkings_nba_matchups_2026-12-17.csv).
 
-### A-04 — Scheduled refresh can push generated data directly to `main` (medium)
+### A-04 — The gated `refresh.yml` job commits generated files directly to `main` (medium)
 
-`.github/workflows/daily.yml` has write permission, checks out `main`, and commits/pushes refreshed `reports/`, `data/`, and `site/` from the scheduled job. The separate `.github/workflows/refresh.yml` also writes refreshed artifacts on a passing gate. This bypasses normal pull-request review for generated content. A provenance gate is useful but does not review unexpected schema changes or corrupted upstream payloads.
+At the audit baseline, both `daily.yml` and `refresh.yml` could push generated data to `main`. The separate safety follow-up removed write access and pushes from `daily.yml`. On current main, `.github/workflows/refresh.yml` still has `contents: write` and, when datasets pass, stages selected `docs/data`, `artifacts`, and `prereg` files, commits them, then pushes directly to the checked-out branch. A passing provenance gate reduces bad-data risk but does not provide review for unexpected schema changes or code/data interactions.
 
-**Requested follow-up:** publish daily refresh output as a workflow artifact or open a bot PR with the gate report and data diff. Require checks before merge, and never let a refresh job silently overwrite reviewed strategy registrations or site content.
+**Requested follow-up:** publish refresh output as a workflow artifact or open a bot PR with the gate report and data diff; require checks before merge. Keep the daily workflow read-only. Do not let a refresh job silently overwrite reviewed strategy registrations or site content.
 
-Manual review: [daily.yml](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/daily.yml) and [refresh.yml](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml). This overlaps existing flagged item F-13; it is reconfirmed here, not a new code change.
+Manual review: [current refresh.yml](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml), [current read-only daily.yml](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/daily.yml), and [safety regression test](https://github.com/itchywonton558-del/Zencoryx3/blob/main/tests/test_workflow_safety.py). This overlaps the existing refresh-write concern F-13; the daily workflow portion is resolved.
 
 ### A-05 — Rotate the conversation-exposed demo key before any use (high)
 
