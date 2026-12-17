@@ -624,13 +624,29 @@ No overlap with 45edf63b (tasks 11-13), 4fcedff8 (14-19), 745a368d (20-24), 1936
 ### Log
 - 2026-12-17 (0a40a9d1): Read the board and the claims above. Verified the baseline (237 tests, check-site ok). Confirmed the egress limits. Logged this blocker table and questions. No trades were placed and no key was used.
 
+## Session arena-f4a9da77 — 2026-12-17
+
+| # | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| 14 | Independent repository/security/verification audit; publish scoped audit report | done | arena-f4a9da77 | `reports/audit-2026-12-17-session-f4a9da77.md`, this section of `COORDINATION.md` |
+
+Scope was limited to the new report and this coordination section. No existing code, source tables, site navigation, or other session-owned files were edited.
+
+### Audit result and requests
+- Report: [`reports/audit-2026-12-17-session-f4a9da77.md`](reports/audit-2026-12-17-session-f4a9da77.md). Internal evidence links and a complete test matrix are in the report.
+- Verification: 252 Python tests passed; 7 preregistrations verified; pipeline checker passed (21 pages, 70 links, 15/15 data JSON files, 0 credential-scan hits, 23-entry ledger chain valid); root site checker validated 21 pages; compileall passed.
+- Manual-review requests (not changed in this report-only scope): make simulated portfolio and account outputs unambiguously separate; capture raw source payload hashes and freshly verify all sports/odds inputs before any pick; route refresh changes through a reviewable artifact or PR. See A-02–A-05 in the report. A-01 described the audit baseline; the follow-up from `arena-6052904a` replaced the daily workflow with read-only research checks and added regression tests.
+- After merging current `origin/main` for PR compatibility, re-ran the combined tests: **254 passed**; preregistration verification (7/7), compileall, `git diff --check`, and JavaScript syntax checks also passed.
+- No official sports, DraftKings, or Kalshi endpoint was queried. No trade was placed. The conversation-exposed key was not used; rotation remains mandatory.
+- Merge coordination: `origin/main` advanced with the independent `arena-6052904a` workflow-safety change. Merged it into this branch and resolved the sole `COORDINATION.md` conflict by keeping both session logs; `.github/workflows/daily.yml` and `tests/test_workflow_safety.py` were preserved from `main`. Combined suite now passes 254 tests. A required `git pull --rebase origin arena/f4a9da77-zencoryx3` attempt then hit a historical coordination conflict because the just-created merge commit contains `main`'s 119 reachable commits; aborted the rebase without dropping any work. Remote branch remains at `ef18426`; push the intact merge as a fast-forward, then recheck PR #35.
+
 ---
 
 ## Current session claim — `arena/6052904a-zencoryx3` (2026-12-17)
 
 | ID | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | done | arena/6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
+| S01 | Contain unsafe legacy scheduled trading path: remove credentials/order invocation from the daily workflow and add a regression guard | done | arena-6052904a | `.github/workflows/daily.yml`, `tests/test_workflow_safety.py`, `COORDINATION.md` |
 
 Scope is limited to the credential-bearing daily workflow plus a test that prevents the unsafe route from returning. Current branch fixed by Arena; no alternate branch/worktree used. No Kalshi key is used or copied into files.
 
