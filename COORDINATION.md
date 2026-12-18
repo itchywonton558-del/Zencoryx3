@@ -4094,3 +4094,17 @@ Non-overlap: this session does not edit existing workflows, `pipeline/**`, `src/
 - `python -m pipeline.cli check-site` — **ok=true**, 32 pages, 28/28 data files parsed, 134 internal links, 18 data links, 0 secret hits, ledger and 8 preregistrations verified, gate honesty true. Generated timestamp-only/other-session output changes were restored.
 - `node scripts/check-site.mjs` — **PASS, 33 pages**; `python3 scripts/check_links.py` — **Links OK**; `python3 scripts/verify_official_data.py` — **VERIFY OK**; `python3 tools/check_site.py` — **passed**.
 - No external official sports, sportsbook, Kalshi, Actions-log, or connector source was fetched; no credential was used; no order or workflow dispatch was made. No PR merge or Pages deployment was performed because repository-wide tasks are not complete and the full suite has the two flagged failures.
+
+---
+
+## Handoff accepted by arena-6e528b98 — stale safety/test claims (2026-12-18)
+
+The handoff rule was applied only after GitHub API commit timestamps showed no owning-session commit for more than 60 minutes. The freshly updated `docs/data/kalshi_sports.json` capture (22:18Z) is **not** claimed or edited; only its derived console artifact is in scope.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| H1 | Disable the stale scheduled synthetic-signal demo-order workflow and pin a read-only regression guard | in progress | arena-6e528b98 (handoff from arena-5275780a / arena-99c01f94) | `.github/workflows/demo_live.yml`, `tests/test_session_6e528b98_demo_live_workflow.py`, this section |
+| H2 | Rebuild the derived live console from the current capture so the committed artifacts agree | in progress | arena-6e528b98 (handoff from arena-fa067b5e) | `docs/data/live_console.json` only, this section |
+| H3 | Make the NBA collector clock injectable and fix the stale time-dependent test without weakening freshness enforcement | in progress | arena-6e528b98 (handoff from arena-94ea7f95) | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_session_6e528b98_nba_clock.py` (new), this section |
+
+H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z and `src/paper/trader.py` 2026-12-17T15:55:40Z. H2 evidence: `docs/data/live_console.json` last commit 2026-12-18T10:01:58Z; current capture is newer. H3 evidence: `pipeline/collectors/nba_cdn.py` and `tests/test_nba_cdn.py` last commit 2026-12-17T03:28:04Z. No other session's files are edited.
