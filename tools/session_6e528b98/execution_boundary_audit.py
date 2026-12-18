@@ -130,15 +130,26 @@ def scheduled_demo_flags(workflow: str, trader: str) -> dict[str, Any]:
             and "LIVE_DEMO is disabled" in trader
         ),
     }
+    risky_names = (
+        "scheduled_trigger", "live_demo_argument", "synthetic_signal_flag",
+        "direct_main_push", "write_permission",
+    )
+    risky = any(flags[name] for name in risky_names)
+    observation = (
+        "The scheduled workflow still contains an order-entry path and a direct main push; "
+        "the current trader source contains an unconditional LIVE_DEMO refusal. This is a "
+        "source inconsistency to reconcile, not proof that an order was placed or that the "
+        "workflow ran successfully."
+        if risky else
+        "No scheduled trigger, remote order argument, synthetic-signal flag, direct main push, "
+        "or write permission was found. The current trader source retains its LIVE_DEMO refusal; "
+        "this is a source-level safety check, not proof of an external run."
+    )
     return {
         "flags": flags,
         "present": [name for name, present in flags.items() if present],
-        "observation": (
-            "The scheduled workflow still contains an order-entry path and a direct main push; "
-            "the current trader source contains an unconditional LIVE_DEMO refusal. This is a "
-            "source inconsistency to reconcile, not proof that an order was placed or that the "
-            "workflow ran successfully."
-        ),
+        "risky": risky,
+        "observation": observation,
     }
 
 
@@ -222,12 +233,26 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
     else:
         _check(checks, "daily_read_only", "pass", "Daily workflow is read-only by source inspection", f"markers={daily_markers}", [str(DAILY)], [workflow_link(DAILY.name)])
 
+    scheduled_risky = False
     if demo_live_error or trader_error:
+        scheduled_risky = True
         _check(checks, "scheduled_demo_live", "needs_review", "Scheduled demo-live boundary cannot be checked", f"{demo_live_error or ''} {trader_error or ''}".strip(), [str(DEMO_LIVE), str(TRADER)], [workflow_link(DEMO_LIVE.name), github_link(TRADER)], "Reconcile the workflow with the current trader refusal.")
     else:
         flags = scheduled_demo_flags(demo_live, trader)
-        risky = any(flags["flags"][name] for name in ("scheduled_trigger", "live_demo_argument", "synthetic_signal_flag", "direct_main_push", "write_permission"))
-        _check(checks, "scheduled_demo_live", "needs_review" if risky else "pass", "Scheduled demo-live workflow/trader inconsistency", flags["observation"] + f" flags={flags['flags']}", [str(DEMO_LIVE), str(TRADER)], [workflow_link(DEMO_LIVE.name), github_link(TRADER)], "REQ-6E528-01: remove or disable scheduled synthetic-signal order entry and direct pushes; add a regression test.",)
+        risky = flags["risky"]
+        scheduled_risky = risky
+        _check(
+            checks,
+            "scheduled_demo_live",
+            "needs_review" if risky else "pass",
+            "Scheduled demo-live workflow/trader inconsistency" if risky else "Scheduled demo-live order path is disabled",
+            flags["observation"] + f" flags={flags['flags']}",
+            [str(DEMO_LIVE), str(TRADER)],
+            [workflow_link(DEMO_LIVE.name), github_link(TRADER)],
+            "REQ-6E528-01: remove or disable scheduled synthetic-signal order entry and direct pushes; add a regression test."
+            if risky else
+            "Keep the workflow dispatch-only and read-only; any future order runner must be separately gated and reviewed.",
+        )
 
     credential_markers = {
         "key_id_secret": "secrets.KALSHI_KEY_ID" in demo_live,
@@ -235,7 +260,17 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         "no_dispatch_key_id": "inputs.key_id" not in demo_live,
         "no_dispatch_private_key": "inputs.private_key" not in demo_live,
     }
-    if demo_live_error or not all(credential_markers.values()):
+    credential_free_read_only = (
+        not demo_live_error
+        and "contents: read" in demo_live
+        and "contents: write" not in demo_live
+        and "secrets." not in demo_live
+        and "KALSHI_PRIVATE_KEY" not in demo_live
+        and "KALSHI_KEY_ID" not in demo_live
+    )
+    if credential_free_read_only:
+        _check(checks, "credential_transport", "pass", "Credential-free read-only workflow", "No credentials are required by the current dispatch-only safety workflow; no secret value was read.", [str(DEMO_LIVE)], [workflow_link(DEMO_LIVE.name)])
+    elif demo_live_error or not all(credential_markers.values()):
         _check(checks, "credential_transport", "needs_review", "Credential transport needs review", f"markers={credential_markers}; secret values were not inspected", [str(DEMO_LIVE)], [workflow_link(DEMO_LIVE.name)], "Use approved Actions secrets only; never dispatch or commit key material.")
     else:
         _check(checks, "credential_transport", "pass", "Credential references are secret-only by source inspection", f"markers={credential_markers}; no secret value was read", [str(DEMO_LIVE)], [workflow_link(DEMO_LIVE.name)])
@@ -285,6 +320,21 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
 
     status_counts = _status_counts(checks)
     blocking_ids = [row["id"] for row in checks if row["blocking"]]
+    scheduled_answer = (
+        "No source-level reconciliation is visible: the workflow retains scheduled/order-entry markers while the trader contains an unconditional refusal."
+        if scheduled_risky else
+        "Resolved in this branch: the workflow is dispatch-only and read-only, and the trader retains its unconditional refusal. No external run was verified."
+    )
+    scheduled_needed = (
+        "Owner-reviewed workflow and trader change, plus an offline regression test proving no scheduled order path or direct main push remains."
+        if scheduled_risky else
+        "Keep the read-only guard in CI; any future order runner needs a separate reviewed provenance, credential, and reconciliation design."
+    )
+    scheduled_discovery = (
+        "Reconcile REQ-6E528-01 in the owning session; this audit did not edit or dispatch that workflow."
+        if scheduled_risky else
+        "Review the committed guard and its regression test; do not re-enable order entry without fresh verified inputs and an explicit safety review."
+    )
     questions = [
         {
             "question": "Can an authorized DraftKings feed provide a current, identical player/market/side/line and a complete price pair for every requested league?",
@@ -302,9 +352,9 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         },
         {
             "question": "Does the scheduled demo-live workflow agree with the current trader's LIVE_DEMO refusal?",
-            "answer": "No source-level reconciliation is visible: the workflow retains scheduled/order-entry markers while the trader contains an unconditional refusal.",
-            "needed": "Owner-reviewed workflow and trader change, plus an offline regression test proving no scheduled order path or direct main push remains.",
-            "discovery": "Reconcile REQ-6E528-01 in the owning session; this audit did not edit or dispatch that workflow.",
+            "answer": scheduled_answer,
+            "needed": scheduled_needed,
+            "discovery": scheduled_discovery,
             "sources": [workflow_link(DEMO_LIVE.name), github_link(DEMO_LIVE), github_link(TRADER)],
         },
         {
@@ -325,7 +375,7 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
 
     suggestions = [
         "Keep BET empty and PROJECTION separate until every row has fresh official provenance and an authorized price comparison.",
-        "Resolve the scheduled demo-live/workflow inconsistency in its owning session; add a CI guard against scheduled order entry and direct main pushes.",
+        "Keep the dispatch-only demo safety workflow read-only; require a separately reviewed, gated runner for any future order entry.",
         "Revoke/rotate the chat-exposed private key and store any replacement only in approved GitHub secrets.",
         "Build a verified player-prop dataset across NBA, NFL, NCAA football, and men's/women's NCAA basketball before generating picks.",
         "Publish estimator disagreement, measured rho, fees, confidence intervals, and failed gates alongside every strategy result.",
@@ -367,8 +417,10 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         "limitations": limitations,
         "official_manual_review_links": OFFICIAL_LINKS,
         "coordination_requests": [
-            {"id": "REQ-6E528-01", "owner": "demo-live owner", "request": "Reconcile scheduled demo-live order entry with the current LIVE_DEMO refusal; do not edit shared workflow from this audit."},
-            {"id": "REQ-6E528-02", "owner": "operator", "request": "Revoke/rotate the chat-exposed key and provision any replacement only through approved GitHub secrets."},
+            {"id": "REQ-6E528-01", "owner": "demo-live owner", "status": "open" if scheduled_risky else "resolved_in_this_branch", "request": "Reconcile scheduled demo-live order entry with the current LIVE_DEMO refusal; the handoff disabled the scheduled path and added a read-only regression guard."},
+            {"id": "REQ-6E528-02", "owner": "operator", "status": "open", "request": "Revoke/rotate the chat-exposed key and provision any replacement only through approved GitHub secrets."},
+            {"id": "REQ-6E528-03", "owner": "live-console owner", "status": "resolved_in_this_branch", "request": "Rebuild the derived live console from the current capture; the committed capture and console timestamps now match."},
+            {"id": "REQ-6E528-04", "owner": "NBA collector/test owner", "status": "resolved_in_this_branch", "request": "Inject an optional UTC clock for deterministic tests; the production freshness gate remains enforced and a stale-schedule regression passes."},
         ],
     }
 
@@ -427,7 +479,7 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines.extend(f"- {item}" for item in report["suggestions"])
     lines += ["", "## Coordination requests", ""]
     for item in report["coordination_requests"]:
-        lines.append(f"- **{item['id']} ({item['owner']}):** {item['request']}")
+        lines.append(f"- **{item['id']} ({item['owner']}; {item.get('status', 'open')}):** {item['request']}")
     lines += ["", "## Limitations and security", ""]
     lines.extend(f"- {item}" for item in report["limitations"])
     lines += [

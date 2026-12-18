@@ -24,7 +24,9 @@ class ExecutionBoundaryAuditTests(unittest.TestCase):
         self.assertFalse(report["external_sources_fetched"])
         self.assertEqual(report["summary"]["bet_surface_publishable"], False)
         self.assertEqual(report["summary"]["bet_picks"], 0)
-        self.assertIn("scheduled_demo_live", report["summary"]["blocking_check_ids"])
+        scheduled = next(row for row in report["checks"] if row["id"] == "scheduled_demo_live")
+        self.assertEqual(scheduled["status"], "pass")
+        self.assertNotIn("scheduled_demo_live", report["summary"]["blocking_check_ids"])
         self.assertIn("official_slate_freshness", report["summary"]["blocking_check_ids"])
         self.assertTrue(report["questions"])
         self.assertTrue(report["limitations"])
@@ -39,16 +41,31 @@ class ExecutionBoundaryAuditTests(unittest.TestCase):
         self.assertEqual(report["summary"]["replay"]["totals"], replay.get("totals"))
 
     def test_scheduled_workflow_pattern_is_explicitly_flagged(self):
-        workflow = (ROOT / audit.DEMO_LIVE).read_text(encoding="utf-8")
+        # An unsafe fixture proves the detector still catches the old pattern;
+        # the current workflow is checked separately as safe below.
+        unsafe_workflow = """
+on:
+  schedule:
+    - cron: \"17 */6 * * *\"
+permissions:
+  contents: write
+--data-mode LIVE_DEMO --allow-synthetic-signals
+env:
+  KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+git push origin main
+"""
         trader = (ROOT / audit.TRADER).read_text(encoding="utf-8")
-        result = audit.scheduled_demo_flags(workflow, trader)
+        result = audit.scheduled_demo_flags(unsafe_workflow, trader)
+        self.assertTrue(result["risky"])
         self.assertTrue(result["flags"]["scheduled_trigger"])
         self.assertTrue(result["flags"]["live_demo_argument"])
         self.assertTrue(result["flags"]["synthetic_signal_flag"])
         self.assertTrue(result["flags"]["direct_main_push"])
         self.assertTrue(result["flags"]["current_trader_refuses_live_demo"])
-        safe = audit.scheduled_demo_flags("name: read only\non: workflow_dispatch\n", "if data_mode != \"SIMULATED\":\n    raise RuntimeError('LIVE_DEMO is disabled')\n")
-        self.assertFalse(any(safe["flags"][name] for name in ("scheduled_trigger", "live_demo_argument", "synthetic_signal_flag", "direct_main_push", "write_permission")))
+        current = audit.scheduled_demo_flags(
+            (ROOT / audit.DEMO_LIVE).read_text(encoding="utf-8"), trader
+        )
+        self.assertFalse(current["risky"])
 
     def test_private_key_scanner_returns_no_key_contents(self):
         with tempfile.TemporaryDirectory() as directory:

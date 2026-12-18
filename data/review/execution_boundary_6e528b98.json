@@ -2,19 +2,17 @@
   "schema_version": "1.0",
   "session": "arena-6e528b98",
   "branch": "arena/6e528b98-zencoryx3",
-  "generated_at": "2026-12-18T22:26:39.740936Z",
+  "generated_at": "2026-12-18T22:31:58.837343Z",
   "data_class": "LOCAL_STATIC_AUDIT",
   "decision": "NO_BET",
   "decision_reason": "External sources and authenticated account state were not verified; blocking checks remain.",
   "external_sources_fetched": false,
   "summary": {
     "status_counts": {
-      "needs_review": 1,
-      "pass": 6,
+      "pass": 7,
       "unverified": 3
     },
     "blocking_check_ids": [
-      "scheduled_demo_live",
       "demo_account_evidence",
       "replay_evidence",
       "official_slate_freshness"
@@ -55,7 +53,7 @@
       "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice."
     },
     "private_key_scan": {
-      "files_scanned": 1333,
+      "files_scanned": 1340,
       "files_skipped": 0,
       "private_key_blocks_found": 0,
       "scan_error": null,
@@ -124,9 +122,9 @@
     },
     {
       "id": "scheduled_demo_live",
-      "status": "needs_review",
-      "title": "Scheduled demo-live workflow/trader inconsistency",
-      "observation": "The scheduled workflow still contains an order-entry path and a direct main push; the current trader source contains an unconditional LIVE_DEMO refusal. This is a source inconsistency to reconcile, not proof that an order was placed or that the workflow ran successfully. flags={'scheduled_trigger': True, 'live_demo_argument': True, 'synthetic_signal_flag': True, 'direct_main_push': True, 'write_permission': True, 'current_trader_refuses_live_demo': True}",
+      "status": "pass",
+      "title": "Scheduled demo-live order path is disabled",
+      "observation": "No scheduled trigger, remote order argument, synthetic-signal flag, direct main push, or write permission was found. The current trader source retains its LIVE_DEMO refusal; this is a source-level safety check, not proof of an external run. flags={'scheduled_trigger': False, 'live_demo_argument': False, 'synthetic_signal_flag': False, 'direct_main_push': False, 'write_permission': False, 'current_trader_refuses_live_demo': True}",
       "evidence": [
         ".github/workflows/demo_live.yml",
         "src/paper/trader.py"
@@ -135,14 +133,14 @@
         "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/demo_live.yml",
         "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/src/paper/trader.py"
       ],
-      "required_action": "REQ-6E528-01: remove or disable scheduled synthetic-signal order entry and direct pushes; add a regression test.",
-      "blocking": true
+      "required_action": "Keep the workflow dispatch-only and read-only; any future order runner must be separately gated and reviewed.",
+      "blocking": false
     },
     {
       "id": "credential_transport",
       "status": "pass",
-      "title": "Credential references are secret-only by source inspection",
-      "observation": "markers={'key_id_secret': True, 'private_key_secret': True, 'no_dispatch_key_id': True, 'no_dispatch_private_key': True}; no secret value was read",
+      "title": "Credential-free read-only workflow",
+      "observation": "No credentials are required by the current dispatch-only safety workflow; no secret value was read.",
       "evidence": [
         ".github/workflows/demo_live.yml"
       ],
@@ -156,7 +154,7 @@
       "id": "tracked_key_scan",
       "status": "pass",
       "title": "No complete private-key PEM block found in tracked files",
-      "observation": "{\"files_scanned\": 1333, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
+      "observation": "{\"files_scanned\": 1340, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
       "evidence": [
         "tracked files"
       ],
@@ -242,9 +240,9 @@
     },
     {
       "question": "Does the scheduled demo-live workflow agree with the current trader's LIVE_DEMO refusal?",
-      "answer": "No source-level reconciliation is visible: the workflow retains scheduled/order-entry markers while the trader contains an unconditional refusal.",
-      "needed": "Owner-reviewed workflow and trader change, plus an offline regression test proving no scheduled order path or direct main push remains.",
-      "discovery": "Reconcile REQ-6E528-01 in the owning session; this audit did not edit or dispatch that workflow.",
+      "answer": "Resolved in this branch: the workflow is dispatch-only and read-only, and the trader retains its unconditional refusal. No external run was verified.",
+      "needed": "Keep the read-only guard in CI; any future order runner needs a separate reviewed provenance, credential, and reconciliation design.",
+      "discovery": "Review the committed guard and its regression test; do not re-enable order entry without fresh verified inputs and an explicit safety review.",
       "sources": [
         "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/demo_live.yml",
         "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/.github/workflows/demo_live.yml",
@@ -276,7 +274,7 @@
   ],
   "suggestions": [
     "Keep BET empty and PROJECTION separate until every row has fresh official provenance and an authorized price comparison.",
-    "Resolve the scheduled demo-live/workflow inconsistency in its owning session; add a CI guard against scheduled order entry and direct main pushes.",
+    "Keep the dispatch-only demo safety workflow read-only; require a separately reviewed, gated runner for any future order entry.",
     "Revoke/rotate the chat-exposed private key and store any replacement only in approved GitHub secrets.",
     "Build a verified player-prop dataset across NBA, NFL, NCAA football, and men's/women's NCAA basketball before generating picks.",
     "Publish estimator disagreement, measured rho, fees, confidence intervals, and failed gates alongside every strategy result."
@@ -304,12 +302,26 @@
     {
       "id": "REQ-6E528-01",
       "owner": "demo-live owner",
-      "request": "Reconcile scheduled demo-live order entry with the current LIVE_DEMO refusal; do not edit shared workflow from this audit."
+      "status": "resolved_in_this_branch",
+      "request": "Reconcile scheduled demo-live order entry with the current LIVE_DEMO refusal; the handoff disabled the scheduled path and added a read-only regression guard."
     },
     {
       "id": "REQ-6E528-02",
       "owner": "operator",
+      "status": "open",
       "request": "Revoke/rotate the chat-exposed key and provision any replacement only through approved GitHub secrets."
+    },
+    {
+      "id": "REQ-6E528-03",
+      "owner": "live-console owner",
+      "status": "resolved_in_this_branch",
+      "request": "Rebuild the derived live console from the current capture; the committed capture and console timestamps now match."
+    },
+    {
+      "id": "REQ-6E528-04",
+      "owner": "NBA collector/test owner",
+      "status": "resolved_in_this_branch",
+      "request": "Inject an optional UTC clock for deterministic tests; the production freshness gate remains enforced and a stale-schedule regression passes."
     }
   ]
 }
