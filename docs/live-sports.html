@@ -16,10 +16,11 @@
     <p class="kicker">Market board · public data</p>
     <h1>Live sports markets: price, depth, and how they resolved</h1>
     <p class="lede">
-      These are <strong>real quotes from the Kalshi demo exchange</strong> — the same public endpoints
-      any browser can read — captured by the scheduled job in this repository. X axis is time
-      (choose a window), Y axis is the contract price in dollars. The ladder answers “how many
-      contracts rest at this price”. Every resolved market shows the outcome (<strong>yes</strong> or
+      When the capture is labeled <strong>LIVE</strong>, these are quotes from the Kalshi demo exchange
+      captured by the scheduled job in this repository. Synthetic fixtures are labeled and are not
+      exchange data. X axis is time (choose a window), Y axis is the contract price in dollars. The
+      ladder answers “how many contracts rest at this price” only when the captured book is complete;
+      missing fields stay unverified. Every resolved market shows the outcome (<strong>yes</strong> or
       <strong>no</strong>) and links to the exchange record that states it.
     </p>
     <p class="small muted">
@@ -69,8 +70,9 @@
   <p class="small muted">
     A prop is a line, so the line is shown verbatim as the exchange states it (<code>floor_strike</code>
     with <code>strike_type=greater</code>). These are published as their own group because
-    game-winner volume would otherwise push every prop off the board. No prop <em>pick</em> is
-    published — the 9-of-10 gate needs per-player game logs that are not ingested (see K-F6).
+    game-winner volume would otherwise push every prop off the board. This page is a quote view,
+    not a pick surface: game logs and morning-props projections live on their separate pages, and
+    no projection is mixed into the gated bet surface (see K-F6).
   </p>
   <div id="prop-table"></div>
 
@@ -97,6 +99,7 @@
     <div class="card">
       <h3>Order book <span class="badge neutral" id="book-badge">—</span></h3>
       <p class="card-sub" id="book-meta"></p>
+      <p class="small muted">Missing or invalid sizes are shown as unavailable and are not included in a depth total.</p>
       <div class="ladder" id="ladder"></div>
     </div>
   </div>
@@ -104,8 +107,9 @@
   <h2>Jumps ≥ $0.10</h2>
   <p class="small muted">
     Detected from consecutive quoted points in the capture, like-for-like (a trade close is only
-    compared with the previous trade close). The cause is <em>not</em> asserted: a price move is
-    recorded, an explanation is not invented. Each row links to the exchange record, to the
+    compared with the previous trade close). A cause is <em>not</em> asserted unless the capture
+    explicitly supplies a verified HTTPS source; otherwise it stays unverified. Each row links to
+    the exchange record, to the
     <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Kalshi Canvas</a> trending
     view, and to a news search for the market title at that time — the search is a <em>candidate</em>
     starting point for a human to check, never a claim that the headline caused the move.
@@ -129,10 +133,11 @@
   </p>
   <div id="provenance-card"></div>
 
-  <h2>Spot checks performed against the exchange</h2>
+  <h2>Historical spot checks (2026-12-17; not current verification)</h2>
   <p class="small muted">
-    A capture is only worth publishing if someone re-reads the source. Each row below was checked
-    by hand against the exchange after the page was built, not assumed from the document.
+    These dated rows are retained as manual-review evidence from an earlier capture. They are not
+    re-fetched or represented as verification of the current document; the Provenance section above
+    describes the current capture's requests and hashes.
   </p>
   <div id="spotcheck-table"></div>
 
@@ -140,8 +145,8 @@
   <ul class="prose">
     <li>It does not tell you the exchange price is wrong. A quote is a quote.</li>
     <li>It does not tell you a jump had a cause. Jumps are measurements, not explanations.</li>
-    <li>It does not compare against DraftKings. That feed is not reachable and unverified, so the
-      comparison column is absent rather than filled with a guess.</li>
+    <li>It does not compare against DraftKings unless a separately verified sportsbook capture and
+      a passing bet gate are supplied. No price is inferred here.</li>
     <li>Demo-exchange liquidity is thin and not real money. A size on the book is not a fill you
       would get.</li>
   </ul>

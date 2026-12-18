@@ -25,6 +25,7 @@
   const POLL_MS = 30 * 1000;
   const WS_URL = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2";
   const CANVAS_URL = "https://pro.kalshi.com/canvas";
+  const API_MARKETS_URL = "https://external-api.demo.kalshi.co/trade-api/v2/markets";
 
   const state = {
     doc: null,
@@ -40,10 +41,63 @@
     wsStatus: "probing",
   };
 
-  const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
-  const cents = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : (Number(v) * 100).toFixed(0) + "¢");
-  const size = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 }));
-  const shortHash = (v) => (v ? v.slice(0, 12) + "…" : "—");
+  // The capture is evidence, not a source of defaults. In particular, a missing
+  // depth field is not zero and a numeric-looking string is not silently coerced.
+  const numberOrNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const money = (v) => {
+    const n = numberOrNull(v);
+    return n === null ? "—" : "$" + n.toFixed(2);
+  };
+  const cents = (v) => {
+    const n = numberOrNull(v);
+    return n === null ? "—" : (n * 100).toFixed(0) + "¢";
+  };
+  const size = (v) => {
+    const n = numberOrNull(v);
+    return n === null || n < 0 ? "—" : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  };
+  const countValue = (v) => (numberOrNull(v) === null ? "—" : size(v));
+  const shortHash = (v) => (typeof v === "string" && v ? v.slice(0, 12) + "…" : "—");
+
+  const validPrice = (v) => {
+    const n = numberOrNull(v);
+    return n !== null && n >= 0 && n <= 1;
+  };
+  const validSize = (v) => {
+    const n = numberOrNull(v);
+    return n !== null && n >= 0;
+  };
+
+  /* Return a total only when every supplied level is complete and valid. An
+     explicitly empty side is an observed zero; a missing side or malformed row is
+     unavailable, never a fabricated zero or a silently partial total. */
+  function depthSummary(levels, present) {
+    if (!present || !Array.isArray(levels)) return { total: null, complete: false, invalid: 1 };
+    let total = 0;
+    let invalid = 0;
+    levels.forEach((row) => {
+      if (!Array.isArray(row) || !validPrice(row[0]) || !validSize(row[1])) {
+        invalid += 1;
+        return;
+      }
+      total += row[1];
+    });
+    return { total: invalid ? null : total, complete: invalid === 0, invalid };
+  }
+
+  /* A possible cause is displayed only when the capture explicitly marks it
+     verified and supplies an HTTPS source. Otherwise the UI keeps the move but
+     leaves the cause unverified; a news search is only a review starting point. */
+  function sourcedCauses(row) {
+    const causes = row && Array.isArray(row.possible_causes) ? row.possible_causes : [];
+    return causes.filter((c) => c && typeof c.text === "string" && c.text.trim() &&
+      typeof c.url === "string" && /^https:\/\/[^\s]+$/.test(c.url) && c.verified === true);
+  }
+
+  function historyPointCount(history) {
+    return Object.values(history || {}).reduce(
+      (sum, points) => sum + (Array.isArray(points) ? points.length : 0), 0);
+  }
 
   function clock(ms) {
     if (!ms) return "—";
@@ -138,8 +192,8 @@
       note.textContent = synthetic
         ? (doc.note || "synthetic fixture: these rows are not exchange data")
         : live
-        ? `captured ${clock(Date.parse(doc.generated_at))}${ageLabel(doc)} · ${counts.markets_published || 0} markets · ` +
-          `${counts.resolutions || 0} resolutions · ${counts.requests_ok || 0}/${counts.requests || 0} requests ok · ` +
+        ? `captured ${clock(Date.parse(doc.generated_at))}${ageLabel(doc)} · ${countValue(counts.markets_published)} markets · ` +
+          `${countValue(counts.resolutions)} resolutions · ${countValue(counts.requests_ok)}/${countValue(counts.requests)} requests ok · ` +
           `exchange_active=${exchange.exchange_active}` +
           (state.pollFailures ? ` · ${state.pollFailures} failed poll(s) — holding last capture` : "") +
           (state.paused ? " · auto-poll paused" : ` · auto-poll every ${POLL_MS / 1000}s`) +
@@ -221,10 +275,10 @@
     const resolvedYes = resolutions.filter((r) => r.result === "yes").length;
     const resolvedNo = resolutions.filter((r) => r.result === "no").length;
     Z.stats(Z.q("board-stats"), [
-      { label: "Markets published", value: counts.markets_published || 0, sub: "highest 24h volume" },
+      { label: "Markets published", value: countValue(counts.markets_published), sub: "highest 24h volume" },
       { label: "Jumps ≥ $0.10", value: jumps.length, sub: "in the captured window", tone: jumps.length ? "warn" : "" },
       { label: "Resolved yes / no", value: resolvedYes + " / " + resolvedNo, sub: resolutions.length + " settled rows" },
-      { label: "Series found", value: (counts.series_found || 0) + "/" + (counts.series_checked || 0), sub: "404s recorded, not invented" },
+      { label: "Series found", value: countValue(counts.series_found) + "/" + countValue(counts.series_checked), sub: "404s recorded, not invented" },
     ]);
   }
 
@@ -337,9 +391,18 @@
     if (note) {
       const first = visible.length ? visible[0].t : null;
       const last = visible.length ? visible[visible.length - 1].t : null;
+      const all = state.chart.points || [];
+      const bases = {};
+      all.forEach((p) => {
+        const basis = typeof p.src === "string" && p.src ? p.src : "unlabelled";
+        bases[basis] = (bases[basis] || 0) + 1;
+      });
+      const basisText = Object.entries(bases).map(([k, v]) => `${k}=${v}`).join(", ");
       note.textContent = visible.length
         ? `${visible.length} points in view` +
           (first && last ? ` · ${clock(first)} → ${clock(last)}` : "") +
+          ` · ${all.length} captured points` +
+          (basisText ? ` · price basis: ${basisText}` : " · price basis unlabelled") +
           " · window is drawn from captured points only; no point is interpolated"
         : "No captured points in this window yet — widen the window or wait for the next capture.";
     }
@@ -427,46 +490,82 @@
     const book = ((doc.liquidity || {})[ticker]) || null;
     host.textContent = "";
 
-    if (!book || (!book.yes.length && !book.no.length)) {
+    const yesPresent = Boolean(book && Array.isArray(book.yes));
+    const noPresent = Boolean(book && Array.isArray(book.no));
+    if (!book || (!yesPresent && !noPresent)) {
       if (badge) { badge.className = "badge unverified"; badge.textContent = "no book in capture"; }
       if (meta) meta.textContent = "The capture did not include a book for this market.";
       return;
     }
-    if (badge) { badge.className = "badge verified"; badge.textContent = book.source || "orderbook"; }
+
+    const yesLevels = yesPresent ? book.yes : [];
+    const noLevels = noPresent ? book.no : [];
+    const yesDepth = depthSummary(yesLevels, yesPresent);
+    const noDepth = depthSummary(noLevels, noPresent);
+    const incomplete = !yesPresent || !noPresent || yesDepth.invalid > 0 || noDepth.invalid > 0;
+    if (badge) {
+      badge.className = "badge " + (incomplete ? "unverified" : "verified");
+      badge.textContent = incomplete ? "orderbook · unverified fields" : (book.source || "orderbook");
+    }
     if (meta) {
+      const quality = incomplete ? " · depth totals unavailable; see unverified levels" : "";
       meta.textContent =
         `best bid ${money(book.best_bid)} · best ask ${money(book.best_ask)} · spread ${cents(book.spread)} · ` +
-        `${book.levels ? book.levels.yes + book.levels.no : book.yes.length + book.no.length} levels captured`;
+        `${yesLevels.length + noLevels.length} levels captured${quality}`;
     }
 
-    const max = Math.max(1, ...book.yes.map((r) => r[1]), ...book.no.map((r) => r[1]));
+    const validSizes = [...yesLevels, ...noLevels]
+      .map((r) => (Array.isArray(r) ? numberOrNull(r[1]) : null))
+      .filter((n) => n !== null && n >= 0);
+    const max = Math.max(1, ...validSizes);
     const row = (price, contracts, side, mirrored) => {
-      const wrap = Z.el("div", { class: "ladder-row", style: "display:grid;grid-template-columns:64px 1fr 96px;gap:8px;align-items:center;font-size:12.5px;margin:3px 0" });
-      wrap.appendChild(Z.el("span", { class: "mono", text: money(price), style: "color:" + (side === "yes" ? "var(--accent)" : "var(--danger)") }));
-      const bar = Z.el("div", { style: "height:9px;border-radius:3px;background:" + (side === "yes" ? "rgba(74,222,128,.25)" : "rgba(248,113,113,.25)") + ";width:" + Math.max(2, (contracts / max) * 100) + "%" });
+      const priceValid = validPrice(price);
+      const sizeValid = validSize(contracts);
+      const wrap = Z.el("div", {
+        class: "ladder-row" + (priceValid && sizeValid ? "" : " unverified"),
+        "data-unverified": priceValid && sizeValid ? "false" : "true",
+        style: "display:grid;grid-template-columns:64px 1fr 96px;gap:8px;align-items:center;font-size:12.5px;margin:3px 0",
+      });
+      wrap.appendChild(Z.el("span", { class: "mono", text: priceValid ? money(price) : "—", style: "color:" + (side === "yes" ? "var(--accent)" : "var(--danger)") }));
+      const bar = Z.el("div", { style: "height:9px;border-radius:3px;background:" + (side === "yes" ? "rgba(74,222,128,.25)" : "rgba(248,113,113,.25)") });
+      if (sizeValid && contracts > 0) bar.style.width = Math.max(2, (contracts / max) * 100) + "%";
+      else bar.style.visibility = "hidden";
       wrap.appendChild(bar);
-      wrap.appendChild(Z.el("span", { class: "mono", text: size(contracts) + (mirrored ? " NO" : " YES"), style: "text-align:right;color:var(--text-2)" }));
+      wrap.appendChild(Z.el("span", { class: "mono", text: sizeValid ? size(contracts) + (mirrored ? " NO" : " YES") : "unavailable", style: "text-align:right;color:var(--text-2)" }));
       return wrap;
     };
 
     host.appendChild(Z.el("div", { class: "small muted", text: "YES bids (best last)" }));
-    book.yes.slice().reverse().forEach((r) => host.appendChild(row(r[0], r[1], "yes", false)));
+    yesLevels.slice().reverse().forEach((r) => host.appendChild(row(Array.isArray(r) ? r[0] : null, Array.isArray(r) ? r[1] : null, "yes", false)));
     host.appendChild(Z.el("div", { class: "small muted", text: "NO bids — each is a YES ask at 1 − price", style: "margin-top:8px" }));
-    book.no.slice().reverse().forEach((r) => host.appendChild(row(r[0], r[1], "no", true)));
+    noLevels.slice().reverse().forEach((r) => host.appendChild(row(Array.isArray(r) ? r[0] : null, Array.isArray(r) ? r[1] : null, "no", true)));
 
-    // Depth totals: how many contracts rest on each side in the captured levels.
-    const yesTotal = book.yes.reduce((s, r) => s + (Number(r[1]) || 0), 0);
-    const noTotal = book.no.reduce((s, r) => s + (Number(r[1]) || 0), 0);
+    // A total is shown only for a complete side. Missing sizes are not coerced to zero.
     const totals = Z.el("div", { class: "depth-totals" });
-    const yesBox = Z.el("div", { class: "depth-total" });
-    yesBox.appendChild(Z.el("div", { class: "small muted", text: "YES depth (captured levels)" }));
-    yesBox.appendChild(Z.el("div", { class: "v", text: size(yesTotal) + " contracts" }));
-    const noBox = Z.el("div", { class: "depth-total" });
-    noBox.appendChild(Z.el("div", { class: "small muted", text: "NO depth (captured levels)" }));
-    noBox.appendChild(Z.el("div", { class: "v", text: size(noTotal) + " contracts" }));
-    totals.appendChild(yesBox);
-    totals.appendChild(noBox);
+    const totalBox = (label, depth) => {
+      const box = Z.el("div", { class: "depth-total" });
+      box.appendChild(Z.el("div", { class: "small muted", text: label }));
+      box.appendChild(Z.el("div", { class: "v", text: depth.complete ? size(depth.total) + " contracts" : "unavailable" }));
+      if (!depth.complete) box.appendChild(Z.el("div", { class: "small muted", text: "missing/invalid levels are not summed" }));
+      return box;
+    };
+    totals.appendChild(totalBox("YES depth (captured levels)", yesDepth));
+    totals.appendChild(totalBox("NO depth (captured levels)", noDepth));
     host.appendChild(totals);
+  }
+
+  function renderJumpCause(row) {
+    const causes = sourcedCauses(row);
+    if (!causes.length) {
+      return Z.el("span", { class: "badge unverified", text: "unverified" });
+    }
+    const wrap = Z.el("span");
+    wrap.appendChild(Z.el("span", { class: "badge neutral", text: "possible cause" }));
+    causes.forEach((c, i) => {
+      if (i) wrap.appendChild(document.createTextNode(" · "));
+      wrap.appendChild(extLink(c.url, c.text));
+    });
+    return wrap;
   }
 
   function renderJumps(doc) {
@@ -484,7 +583,7 @@
         { label: "From → to", num: true, render: (row) => money(row.from) + " → " + money(row.to) },
         { label: "Move", num: true, render: (row) => (row.delta > 0 ? "+" : "") + cents(row.delta) },
         { label: "Basis", render: (row) => row.px_src },
-        { label: "Cause", render: () => Z.el("span", { class: "badge unverified", text: "unverified" }) },
+        { label: "Cause", render: renderJumpCause },
         { label: "Check", render: (row) => {
             const span = Z.el("span");
             if (row.api_market_url) span.appendChild(extLink(row.api_market_url, "API"));
@@ -586,28 +685,28 @@
     }
   }
 
-  /* Static, hand-reviewed review items. They are text + links only: no number here is fetched,
-     so nothing here can drift out of sync with a source. */
+  /* General review limitations, not a snapshot of current capture values.
+     Capture-specific counts and request errors come from the document itself. */
   const FLAGS = [
     {
       id: "K-F1",
-      item: "DraftKings price comparison is absent",
-      detail: "No sportsbook price has been verified, so the “beats the price” column does not exist. The board shows the exchange's own quote and nothing else.",
-      needs: "A reachable, permitted DraftKings feed (or a licensed odds vendor) plus a capture that records its URL and payload hash.",
+      item: "DraftKings comparison is not supplied by this board",
+      detail: "This page renders the capture's exchange fields only. It does not infer a sportsbook price or publish a bet; the separate bet surface remains gated.",
+      needs: "A separately verified DraftKings capture with per-row URL/hash and a passing bet gate.",
       source: ["DraftKings NBA", "https://sportsbook.draftkings.com/leagues/basketball/nba"],
     },
     {
       id: "K-F2",
-      item: "Only API record links are published, not kalshi.com page links",
-      detail: "The human-facing web URL for a market or event was not verified from here, so every “API” link points at the documented Trade API host instead of a guessed page path.",
+      item: "Only API record links are published, not guessed web-page links",
+      detail: "The page deliberately uses API record URLs and does not guess a human-facing market-page path.",
       needs: "A verified example of the public market-page URL pattern.",
       source: ["Kalshi Trade API (servers)", "https://docs.kalshi.com/openapi.yaml"],
     },
     {
       id: "K-F3",
-      item: "A jump has no published cause",
-      detail: "Moves of $0.10 or more are measured from the captured series. No news item is attached, because attaching one would be an inference dressed as a fact.",
-      needs: "A timestamped news feed with stable URLs that can be matched to a jump by time, then human review per match.",
+      item: "A jump cause is unverified unless explicitly sourced",
+      detail: "Moves of $0.10 or more are measured from the captured series. Only capture entries marked verified with HTTPS source links are shown as possible causes; a news search is only a review starting point.",
+      needs: "A timestamped source feed with stable URLs, matched to a jump by time and reviewed per match.",
       source: ["Kalshi Trade API — candlesticks", "https://docs.kalshi.com/openapi.yaml"],
     },
     {
@@ -619,16 +718,16 @@
     },
     {
       id: "K-F5",
-      item: "Five candidate series answered 404 and are shown as absent",
-      detail: "On the 2026-12-17T03:41Z capture: KXNBATHREES, KXNFLRUSHYDS, KXNFLRECEPTIONS, KXNCAABPTS and KXNCAAWBPTS did not exist. They are recorded as absent rather than as an empty board.",
-      needs: "An authoritative series list from the exchange instead of a candidate list.",
+      item: "Capture errors are provenance items, not a hard-coded universe",
+      detail: "Request errors and absent series come from the current capture's errors/provenance arrays. No historical 404 count or ticker list is embedded in this page.",
+      needs: "An authoritative complete series list from the exchange instead of a bounded candidate capture.",
       source: ["Series record (example)", "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS"],
     },
     {
       id: "K-F6",
-      item: "No player-prop pick is published",
-      detail: "The 9-of-10 gate needs per-player game logs and an official line to compare against. Neither is ingested, so prop rows show quotes and resolutions but no pick.",
-      needs: "Official box scores (per-game player logs) and a verified sportsbook line, both hash-stamped per capture.",
+      item: "This is a quote view, not a pick surface",
+      detail: "Game logs and morning-props projections are handled on their separate pages. This board does not infer a player pick or mix projection with bet output.",
+      needs: "Use the morning-props projection surface; publish a bet only after the official line, DraftKings price, and every gate pass.",
       source: ["NBA stats", "https://www.nba.com/stats/players/traditional"],
     },
     {
@@ -640,8 +739,8 @@
     },
   ];
 
-  /* Spot checks are recorded by hand, with what was compared and what came back. They are not
-     generated, because a generated "verified" badge is worth nothing. */
+  /* Historical spot checks from 2026-12-17. They are retained as dated manual-review
+     evidence, not represented as a fresh verification of the current capture. */
   const SPOT_CHECKS = [
     {
       when: "2026-12-17",
@@ -685,7 +784,7 @@
     {
       id: "Q-K1",
       question: "Which prop series does the exchange actually list, and per player?",
-      why: "Five candidate tickers 404'd. Without an authoritative list, the board can only show the series it happened to find.",
+      why: "The capture is a bounded selection, not an authoritative complete universe; absent series and request errors are recorded in its provenance.",
       resolution: "Enumerate series from the exchange itself, or ask the exchange for the list.",
     },
     {
@@ -708,9 +807,21 @@
     },
   ];
 
-  function renderFlags() {
+  function renderFlags(doc) {
     const host = Z.q("flag-table");
     if (!host) return;
+    const rows = FLAGS.slice();
+    const declared = doc && doc.counts ? numberOrNull(doc.counts.history_points) : null;
+    const recomputed = doc ? historyPointCount(doc.history) : 0;
+    if (declared !== null && declared !== recomputed) {
+      rows.push({
+        id: "K-F8",
+        item: "Capture history count does not reconcile",
+        detail: `counts.history_points=${declared}; recomputed from the history arrays=${recomputed}. The chart uses the recomputed coverage and leaves the capture unchanged.`,
+        needs: "The capture owner must rebuild the count and its provenance atomically.",
+        source: ["Capture API", API_MARKETS_URL],
+      });
+    }
     Z.table(host, {
       columns: [
         { label: "ID", mono: true, render: (row) => row.id },
@@ -719,7 +830,7 @@
         { label: "What would clear it", render: (row) => row.needs },
         { label: "Source", render: (row) => extLink(row.source[1], row.source[0]) },
       ],
-      rows: FLAGS,
+      rows,
     });
   }
 
@@ -750,7 +861,7 @@
     renderJumps(doc);
     renderResolutions(doc);
     renderProvenance(doc);
-    renderFlags();
+    renderFlags(doc);
     renderSpotChecks();
     renderQuestions();
   }
@@ -799,7 +910,7 @@
     renderJumps(null);
     renderResolutions(null);
     renderProvenance(null);
-    renderFlags();
+    renderFlags(null);
     renderSpotChecks();
     renderQuestions();
     renderWindowButtons();

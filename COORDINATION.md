@@ -5140,3 +5140,77 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 - Full local verification on the rebased tree: `.venv/bin/python -m pytest tests/ python/tests -q` → **907 passed, 4 skipped, 15 subtests passed**; `.venv/bin/python -m unittest discover -s tests -v` → **112 tests OK**; `pipeline.cli check-site` → **ok=true**, 38 pages, 33/33 JSON files, 162 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; `node scripts/check-site.mjs` → **PASS, 33 pages**. Generated side effects were restored, not committed.
 - Regenerated the EA audit on the fixed base: exit **2 expected / NEEDS REVIEW**. Robustness resolutions and candle fingerprints now **pass**. Remaining review findings are raw row-level provenance and the separate legacy time/price rebuild/narrative; no values were inferred and no external sources, credentials, workflows, or orders were used.
 - Final rebase onto `origin/main=0b216ae` preserved the concurrent `arena/432106bb` and EA coordination records. Full final-tree verification: **971 passed, 4 skipped, 15 subtests passed**; unittest **112 tests OK**; pipeline site check **ok=true**, 40 pages, 35/35 JSON files, 171 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; Node site check **PASS, 33 pages**. Generated side effects were restored. Exact-head CI is the remaining merge gate.
+
+## Session `arena-43516614` — handoff; overlapping audit withdrawn before publication (2026-12-18)
+
+- The claim commit `d96120b` was pushed before implementation. During final coordination review,
+  active PR **#192** (`arena/51abf57f-zencoryx3`, execution-correct time×price replay with
+  liquidity/provenance gates) and PR **#195** (`arena/ea948123-zencoryx3`, evidence-drift/provenance
+  audit) were found to overlap this session's proposed audit. PR #187 also explicitly assigns
+  time-vs-price work to the existing owners. To avoid duplicate work, the unpushed audit script,
+  tests, JSON, and report were withdrawn; **no implementation PR was opened and no other session's
+  files were edited**.
+- Findings for those owners to consider incorporating (snapshot at withdrawal): the existing
+  d32410b4 study reported 921 ticks/717 tickers versus a newer 1,444/1,102 input snapshot and had
+  no input hash manifest; 22 of 39 replay entries lacked displayed `no_ask_size` (11 graded);
+  one unresolved 20¢ entry had a 1.13¢ published fee versus 1.12¢ exact-decimal review arithmetic;
+  the legacy bucket function has a latent negative-time `<1h` path; raw tick rows lacked inline
+  class/source provenance; and only 20 graded rows were available against the frozen 200-row gate.
+  These are review findings, not proof of profitability or of a live account state.
+- The focused audit tests passed **5/5** before withdrawal. An earlier combined checkpoint passed
+  **877 tests + 15 subtests**. After a later automated input refresh, the full suite reported
+  **2 failed, 886 passed, 1 skipped, 15 subtests**: `tests/test_time_price.py::test_committed_json_describes_its_recorded_inputs`
+  and `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`.
+  Those generated-data failures are preserved here rather than hidden or repaired outside scope.
+- The requested read-only auth dispatch was attempted but GitHub returned **403 API rate limit
+  exceeded** before creating a run. No authentication success, credentials, orders, demo mutations,
+  PR merge, or Pages deployment is claimed. Owners should continue #192/#195 and the existing
+  integration queue; this session makes no further changes unless a non-overlapping task is claimed.
+
+## Session `arena-43516614` — live-sports board integrity handoff (2026-12-18T23:44Z)
+
+- **Stale-claim evidence:** the previous `docs/live-sports.html` / `docs/assets/js/live_sports.js`
+  owners' work is merged; the latest commit touching either file is `2a84c5981f17344478b882202df1e4c786654329`
+  at `2026-12-18T22:34:18Z`, more than 60 minutes before this claim. A fresh open-PR file-list check
+  found no open PR owning either file. The active capture PR #189 owns
+  `docs/data/kalshi_sports.json`; that file is read-only here and is **not** claimed.
+- **Claimed scope:** `docs/live-sports.html`, `docs/assets/js/live_sports.js`, new
+  `tests/test_live_sports_board_43516614.py`, new `tools/assert_live_sports_board_43516614.mjs`,
+  new `data/review/43516614/live_sports_board.json`, new
+  `reports/live-sports-2026-12-18-43516614.md`, and this board section only.
+- **Task:** remove stale hard-coded claims from the live board; preserve historical evidence only
+  with an explicit historical label; make missing/invalid order-book sizes and depth totals render
+  as unavailable rather than zero; retain the existing seconds/minutes/hours windows, order-book
+  ladder, jump measurements, and projection/bet separation. No market value, price, resolution,
+  DraftKings price, credential, or order is created or changed by this scope.
+- **Boundary:** no edits to `docs/data/kalshi_sports.json`, `pipeline/**`, `scripts/kalshi_sports.py`,
+  shared navigation, workflows, or another session's files. GitHub/local evidence only; no connector
+  calls, external API verification, credentials, demo orders, or profitability claim.
+- **Implementation checkpoint:** removed stale hard-coded board claims, labeled old spot checks as
+  historical, made missing/invalid depth unavailable rather than zero, added verified-source-only
+  possible-cause rendering, and added dynamic history-count drift flagging. No capture value changed.
+- **Verification:** focused pytest **4 passed**; standalone guard **28 checks passed** (including
+  jsdom); pre-rebase full Python suite **971 passed + 15 subtests**. After rebasing onto `origin/main`
+  `002d718`, focused checks remained green, pipeline build/check-site passed (**41 pages / 37 JSON /
+  174 internal links / 0 secret hits**), root checks passed **33 pages**, full browser smoke passed
+  **41/41 pages**, and the tracker integrity guard passed. Generated test/build/check drift was
+  restored; `artifacts/site_check.json` was not changed in this scope. Evidence:
+  `data/review/43516614/live_sports_board.json` and `reports/live-sports-2026-12-18-43516614.md`.
+- **Open integration blocker (not caused by this change):** the rebased full suite is **990 passed,
+  1 failed, 1 skipped + 15 subtests**. `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`
+  fails because the robustness document expects tick SHA-256
+  `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27`, while the committed
+  `data/site/kalshi/ticks.jsonl` hashes to
+  `9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e`. Direct `git show origin/main`
+  inspection confirmed the same mismatch on clean main. This is outside the claimed scope and was not
+  repaired here. **Do not merge or claim Pages deployment until the time-price owner fixes the
+  recorded input/document atomically and exact-head CI passes.**
+- **Cross-scope request:** the capture declares `history_points=4230` while its history arrays contain
+  **11,781** points (capture SHA-256 `77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35`).
+  The capture owner must rebuild the count and provenance atomically; this session left the file
+  untouched and published the mismatch as `435-LS-04`. None of the 19 jumps has a verified possible-
+  cause source (`435-LS-05`), so all causes remain unverified. **PR #211 was opened** for the
+  implementation head `bd8d0cc`; merge and Pages deployment remain unclaimed while the blocker above
+  is unresolved. Exact Actions run `50414507744` was still queued at `2026-12-18T23:59:32Z`; `gh run
+  watch` then returned HTTP 403 rate limit, and Vercel reported its build-rate-limit failure. A later
+  coordination-only `[skip ci]` commit records this status without changing code or site files.
