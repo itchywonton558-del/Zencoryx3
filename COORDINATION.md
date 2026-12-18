@@ -5086,18 +5086,27 @@ Assigned branch `arena/c115ff0d-zencoryx3`, base `3f671ac9ab5966f500c0dbc252e511
 
 ---
 
----
-
----
-
 ## Session `arena/ea948123-zencoryx3` — independent repository verification (2026-12-18)
 
 Claimed before implementation after reading this board. GitHub only: no connected-app calls, credentials, external data inference, orders, or edits to another session's active scope. Existing open PRs are not merged or rewritten by this claim.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| EA-1 | Read-only, line-level review of the current merged tree's evidence/provenance and execution/publication boundaries; reproduce any findings with new offline regression coverage | in progress | arena-ea948123 | new `tools/session_ea948123/**`, new `tests/test_session_ea948123_*.py`, new `data/review/ea948123/**`, new `reports/verification-2026-12-18-ea948123.md`, and this section |
-| EA-2 | Record exact commands, results, source limitations, and cross-scope requests for manual review | pending | arena-ea948123 | the new EA-1 report/data paths and this section only |
+| EA-1 | Read-only, line-level review of the current merged tree's evidence/provenance and execution/publication boundaries; reproduce any findings with new offline regression coverage | done — offline auditor and 7 focused regression tests pass; current artifact findings remain needs review | arena-ea948123 | new `tools/session_ea948123/**`, new `tests/test_session_ea948123_*.py`, new `data/review/ea948123/**`, new `reports/verification-2026-12-18-ea948123.md`, and this section |
+| EA-2 | Record exact commands, results, source limitations, and cross-scope requests for manual review | in progress — local verification passed; PR/CI/merge pending | arena-ea948123 | the new EA-1 report/data paths and this section only |
 
 Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay/**`, `docs/**`, `site/**`, shared data artifact, or existing test is edited by EA-1/EA-2. A finding in those paths is logged as a request, not silently repaired here. The chat-exposed Kalshi key is not read, reproduced, stored, or used; rotation remains an operator/security action.
+
+### EA verification and requests (2026-12-18T23:20Z)
+
+- The assigned branch was rebased onto `origin/main=b3f0064`; the sole coordination conflict was an append-only union with session `arena-d32410b4`, and both sections were retained. The rebased claim was `7d7c0b2`.
+- A later pre-push rebase onto `origin/main=131b106` also preserved the append-only coordination union and the six intended EA files; incoming time-price data rebuilds were retained, not overwritten.
+- Baseline on that tree: `.venv/bin/python -m pytest tests/ python/tests -q` → **854 passed, 4 skipped, 15 subtests passed**; `.venv/bin/python -m unittest discover -s tests -v` → **112 tests OK**; `.venv/bin/python -m pipeline.cli check-site` → **ok=true**, 36 pages, 31/31 JSON files, 153 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; `node scripts/check-site.mjs` → **PASS, 33 pages**. The local `.venv` was created from `requirements.txt` and is ignored.
+- Final local verification after the `131b106` rebase and EA-1/EA-2: `.venv/bin/python -m pytest tests/ python/tests -q` → **875 passed, 4 skipped, 15 subtests passed**; unittest → **112 tests OK**; `check-site` → **ok=true**, 37 pages, 32/32 JSON files, 160 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; `node scripts/check-site.mjs` → **PASS, 33 pages**. Generated side effects from this run were restored again.
+- Test/build side effects were restored, not committed: `artifacts/site_check.json`, `data/marketlab/time_price_stats.json`, `data/morning/report-2026-12-17.json`, `docs/data/flagged.json`, `docs/data/morning_props.json`, `docs/data/sources.json`, and the unrelated `data/time_price_d32410b4.json` touched by an exploratory check.
+- New offline auditor: `.venv/bin/python tools/session_ea948123/evidence_drift_audit.py --output data/review/ea948123/evidence_drift.json --markdown-output reports/verification-2026-12-18-ea948123.md` → **exit 2 expected / NEEDS REVIEW**, with zero network calls, zero credential reads, and zero orders. Focused regression suite: **7 passed**.
+- **Observed raw input:** `data/site/kalshi/ticks.jsonl` has **19,728 rows**, SHA-256 `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27`. Both `docs/data/time_price.json` and `docs/data/time_price_robustness.json` declare that same hash and row count (**pass**). All 19,728 raw rows lack `source_url` and `data_class`; this is recorded as missing row-level provenance, not filled or inferred.
+- **REQ-EA-01 (legacy time/price owner + integration):** `data/marketlab/time_price_stats.json` and `reports/time-price/2026-12-18.md` are stale. A temporary-output run of the unmodified `scripts/time_price_analysis.py` produced **19,728 ticks / 10,838 dust / 1,344 markets / 4,621 deltas**, versus committed **19,106 / 10,375 / 1,322 / 4,576**. Changed sections are `counts`, `family_summary`, `jump_rate_by_hour_utc`, `post_jump_reversion_probe`, and `vol_term_structure_by_time_to_close`. Regenerate JSON and Markdown atomically; do not commit a test-run snapshot.
+- **REQ-EA-02 (same owners):** the legacy Markdown says “Time-to-close is the dominant covariate,” while the current robustness document says time-to-close is not randomly assigned across topics and its all-topic correlation mixes topic and time effects. Qualify or remove the causal wording and link the robustness caveat. No external official page/API was fetched in this audit; all external endpoint links are manual-review references only.
+- New session-scoped files only: `tools/session_ea948123/`, `tests/test_session_ea948123_evidence_drift.py`, `data/review/ea948123/evidence_drift.json`, and `reports/verification-2026-12-18-ea948123.md`. No existing production, workflow, site, or generated data file is changed by this work.
 

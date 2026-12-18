@@ -1,0 +1,132 @@
+{
+  "audit": "arena-ea948123 offline evidence-drift audit",
+  "checks": [
+    {
+      "evidence": {
+        "external_source_fetched_by_this_audit": false,
+        "rows": 19728,
+        "rows_missing_data_class": 19728,
+        "rows_missing_source_url": 19728
+      },
+      "id": "raw_tick_row_provenance",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/site/kalshi/ticks.jsonl",
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+      ],
+      "observation": "Raw tick rows lack per-row source/data-class fields; endpoint-level links are not row-level verification.",
+      "required_action": "The capture owner must add row-level provenance or label the dataset endpoint-level/unverified; do not infer missing sources.",
+      "status": "needs_review"
+    },
+    {
+      "evidence": {
+        "actual_rows": 19728,
+        "actual_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+        "recorded_rows": 19728,
+        "recorded_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27"
+      },
+      "id": "fingerprint:docs/data/time_price.json",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/site/kalshi/ticks.jsonl"
+      ],
+      "observation": "Declared tick fingerprint matches the committed raw input.",
+      "required_action": "Keep this descriptive artifact only after its input hash and row count are regenerated atomically.",
+      "status": "pass"
+    },
+    {
+      "evidence": {
+        "actual_rows": 19728,
+        "actual_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+        "recorded_rows": 19728,
+        "recorded_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27"
+      },
+      "id": "fingerprint:docs/data/time_price_robustness.json",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price_robustness.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/site/kalshi/ticks.jsonl"
+      ],
+      "observation": "Declared tick fingerprint matches the committed raw input.",
+      "required_action": "Keep this descriptive artifact only after its input hash and row count are regenerated atomically.",
+      "status": "pass"
+    },
+    {
+      "evidence": {
+        "changed_top_level_keys": [
+          "counts",
+          "family_summary",
+          "jump_rate_by_hour_utc",
+          "post_jump_reversion_probe",
+          "vol_term_structure_by_time_to_close"
+        ],
+        "committed_counts": {
+          "candle_rows": 2564,
+          "candle_rows_priced": 1686,
+          "delta_obs": 4576,
+          "markets_analyzed": 1322,
+          "tick_rows": 19106,
+          "tick_rows_dust_unpriced": 10375
+        },
+        "fresh_counts": {
+          "candle_rows": 2564,
+          "candle_rows_priced": 1686,
+          "delta_obs": 4621,
+          "markets_analyzed": 1344,
+          "tick_rows": 19728,
+          "tick_rows_dust_unpriced": 10838
+        },
+        "matches_excluding_generated_at": false,
+        "note": "Fresh values are computed from committed inputs; no external value is inferred.",
+        "raw_tick_rows": 19728,
+        "report_contains_committed_row_count": true,
+        "report_contains_current_row_count": false,
+        "report_error": null
+      },
+      "id": "legacy_time_price_rebuild",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/marketlab/time_price_stats.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/reports/time-price/2026-12-18.md",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/scripts/time_price_analysis.py"
+      ],
+      "observation": "Legacy time/price output is stale relative to the current raw input and fresh rebuild.",
+      "required_action": "REQ-EA-01: the owning/integration session must regenerate the legacy JSON and Markdown atomically, then re-check the narrative's causal wording. Do not silently mix a test-run snapshot into a branch.",
+      "status": "needs_review"
+    },
+    {
+      "evidence": {
+        "exact_phrase_present": true,
+        "robustness_note": "RECORDED-OBSERVATION: descriptive statistics over recorded Kalshi demo top-of-book snapshots plus the exchange's own finalized results. No order was placed, nothing is imputed, and no causal or predictive claim is made. Not a track record and not betting advice.",
+        "robustness_reading": [
+          "Read the all-topic time-to-close correlations as descriptive of the recorded feed, not as a clean estimate of how a given contract re-prices as its own event approaches.",
+          "The sensitivity row (spread < 95c) and the capture-wave row are the robustness checks for this confound; both are published next to the primary row.",
+          "The sports cut has (almost) no observations inside 24h of close in this feed, so this study cannot describe near-close sports pricing at all \u2014 that needs a denser capture close to game time (REQ-TP-01)."
+        ],
+        "robustness_why": "time-to-close is NOT randomly assigned across topics: which contracts are observed near close depends on which markets the capture wave happened to sample, so an all-topic correlation mixes a topic effect with a time effect"
+      },
+      "id": "legacy_narrative_causal_wording",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/reports/time-price/2026-12-18.md",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price_robustness.json"
+      ],
+      "observation": "The legacy report contains an unqualified causal phrase while the current robustness study records a composition confound.",
+      "required_action": "REQ-EA-02: qualify or remove 'Time-to-close is the dominant covariate'; do not present an all-topic association as a clean causal time effect.",
+      "status": "needs_review"
+    }
+  ],
+  "credential_values_read": false,
+  "external_sources_fetched": false,
+  "generated_at": "2026-12-18T23:23:51Z",
+  "network_calls": 0,
+  "official_references_not_fetched": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+    "https://demo-api.kalshi.co/trade-api/v2/markets",
+    "https://docs.kalshi.com/api-reference/market/get-market"
+  ],
+  "ok": false,
+  "orders_placed": false,
+  "raw_input": {
+    "error": null,
+    "path": "data/site/kalshi/ticks.jsonl",
+    "rows": 19728
+  },
+  "scope_limit": "This is an offline repository/artifact audit, not fresh official-source verification, account reconciliation, profitability evidence, or trade authorization."
+}
