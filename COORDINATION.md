@@ -4568,3 +4568,8 @@ Claim recorded before any edit (parallel-sessions protocol). Arena-assigned bran
 **Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
 
 **Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
+
+
+### Session arena/c1b9d110 close-out (2026-12-18 23:40Z)
+- PR **#199** MERGED (C11-01/02/03). Note: local branch bases are grafted roots; sync requires `git merge --allow-unrelated-histories origin/main` then plain merges (never `git pull --rebase` across merge commits).
+- docs/data/time_price_robustness.json hash pins race the data bots; regenerate via `python3 scripts/time_price_robustness.py` (their tool) — same fix session 68a699b8 applied on #200.
