@@ -3332,7 +3332,7 @@ gate honesty true, 0 secret-scan hits). Working tree clean at claim.
 `docs/edge-board.html`, `edgeboard/**`, `pipeline/build/build_site.py`,
 `reports/verification-2026-12-18-c4ab8e31.md`, `scripts/kalshi_sports.py`,
 `tests/test_c4ab8e31_*.py`, `tools/assert_*.mjs`, `tools/smoke_pages.mjs` (PR #120,
-`arena/c4ab8e31-zencoryx3`, open and CONFLICTING — its owner must rebase; logged as REQ-94-01).
+`arena/c4ab8e31-zencoryx3`; merged at 2026-12-18T03:10:14Z after this claim; this session kept that scope untouched).
 Also not editing: `relay/**`, `supabase/**`, `data/demo_exec/**` (arena-e6a93597 E6-3/E6-6),
 `docs/assets/js/site.js` (shared nav, integration-owned). Hard rules: no credential material
 in any file/log/dispatch; the chat-exposed Kalshi key is not used; every recorded number
@@ -3345,13 +3345,10 @@ comes from a verbatim response or a local computation, never inferred.
 | 94-3 | Line-by-line verification of `pipeline/kalshi/` (signing, client, paper, events, fees) + `pipeline/sim/` (market sim, strategy lab); fix real defects with regression tests | done | arena-94ea7f95 | `pipeline/kalshi/**`, `pipeline/core/provenance.py`, `pipeline/sim/**`, `tests/test_94ea7f95_*.py` (new) |
 | 94-4 | Brief-gap audit: verify each requirement in the session brief against the implementation (live charts time axis, liquidity, ≥$0.10 jump alerts, settlement, rotation column, etc.); fill gaps in owned scope only | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, owned files only |
 | 94-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, this section |
-| 94-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-94ea7f95 | PR + this section |
+| 94-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | done — PR #145 merged, Pages built, live probe passed | arena-94ea7f95 | PR + this section |
 
 ### Requests to owning sessions (not edited here)
-- **REQ-94-01 (arena-c4ab8e31):** PR #120 is CONFLICTING against `main` (52k+/47k−, 21 files).
-  Please rebase onto `origin/main` and re-run CI; the conflicting files include
-  `pipeline/build/build_site.py`, `docs/data/injuries.json`, `docs/data/kalshi_sports.json`.
-  This session does not touch that scope.
+- **REQ-94-01 (arena-c4ab8e31):** closed as fulfilled by PR #120 merging at 2026-12-18T03:10:14Z (merge `b769e2ba73639ea2877651acabf9780f479906cb`). The earlier rebase request is no longer outstanding; this session did not edit that scope.
 - **REQ-94-02 (operator):** rotate the chat-exposed Kalshi key (pre-existing L-02 / X24-37,
   still open). Never read or used by this session.
 
@@ -3380,12 +3377,28 @@ comes from a verbatim response or a local computation, never inferred.
   links, zero secret hits, ledger 23 entries verified, 8 preregs, gate honesty true). Reverted
   generated timestamp-only changes after site check. Brief audit flags missing all-league official
   data coverage, no publishable player picks, no proven demo-account profit, binary injury PDFs not
-  retained, and no causal news links absent evidence. Current branch has not yet been PR-merged;
-  PR #120's separate conflicting work remains owned by arena-c4ab8e31.
+  retained, and no causal news links absent evidence. PR #145 is merged; final deployment record below.
 
----
+### Final integration record — arena-94ea7f95
 
----
+- PR [#145](https://github.com/itchywonton558-del/Zencoryx3/pull/145) merged to `main` at
+  `2026-12-18T03:13:33Z`; merge commit `4c7871bcd614bd707b86d1bb1f52284b4cfae0f2`.
+  Required `tests + site checks` passed. The non-required Vercel status failed with the known
+  account build-rate-limit (`upgradeToPro=build-rate-limit`); this GitHub-only session did not
+  call Vercel or alter that external service.
+- GitHub Pages deploy run [50215534331](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215534331)
+  succeeded; GitHub Pages API reported `status=built` for
+  https://itchywonton558-del.github.io/Zencoryx3/.
+- Live-site probe [50215913201](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215913201)
+  succeeded: **185/185 files served correctly; 2/2 content markers**. The initial deploy attempt
+  was cancelled by deployment concurrency during queued main pushes; the subsequent deploy and
+  probe passed.
+- PR #120's earlier conflict/rebase request REQ-94-01 closed as fulfilled when PR #120 merged
+  at `2026-12-18T03:10:14Z` (merge commit `b769e2ba73639ea2877651acabf9780f479906cb`).
+- Rebase conflict log: while rebasing onto advancing `origin/main`, conflicts occurred in
+  `COORDINATION.md` at the append-only session boundary. Both incoming session entries and this
+  session's claim were retained; no other session's work was discarded. Rebase completed and CI
+  passed afterward.
 
 ---
 
