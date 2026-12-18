@@ -26,6 +26,11 @@ Rules (repo verification contract):
 
 Usage:  python3 scripts/build_live_console.py            # defaults above
         python3 scripts/build_live_console.py --out docs/data/live_console.json
+        python3 scripts/build_live_console.py --check    # fail if committed output is stale
+
+``--check`` rebuilds in memory and compares every field except its own generation
+timestamp. It never writes the output file, so a stale capture, demo summary,
+trade ledger, props board, or source hash cannot pass as fresh.
 """
 
 from __future__ import annotations
@@ -406,6 +411,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--demo-trades", type=Path, default=DEFAULT_DEMO_TRADES)
     ap.add_argument("--props", type=Path, default=DEFAULT_PROPS)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument(
+        "--check", action="store_true",
+        help="compare a fresh in-memory build with --out; never write; exit 1 if stale",
+    )
     args = ap.parse_args(argv)
 
     capture = _load_json(args.capture) or {}
@@ -432,6 +441,28 @@ def main(argv: list[str] | None = None) -> int:
         generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         source_meta=source_meta,
     )
+    out_name = (str(args.out.relative_to(ROOT)) if args.out.is_relative_to(ROOT)
+                else str(args.out))
+    if args.check:
+        existing = _load_json(args.out)
+        # Only the builder's own wall-clock stamp is allowed to differ. Every
+        # source hash and derived value must match byte-for-byte as JSON data.
+        expected = {k: v for k, v in console.items() if k != "generated_at"}
+        actual = ({k: v for k, v in existing.items() if k != "generated_at"}
+                  if isinstance(existing, dict) else None)
+        if actual != expected:
+            print(json.dumps({
+                "ok": False,
+                "error": "live console is stale; rerun scripts/build_live_console.py",
+                "out": out_name,
+                "committed_capture_generated_at": (existing.get("capture_generated_at")
+                                                    if isinstance(existing, dict) else None),
+                "fresh_capture_generated_at": console["capture_generated_at"],
+            }), file=sys.stderr)
+            return 1
+        print(json.dumps({"ok": True, "out": out_name, "stale": False}))
+        return 0
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
         json.dumps(console, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -439,7 +470,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         json.dumps(
             {
-                "out": str(args.out.relative_to(ROOT)),
+                "out": out_name,
                 "capture_data_class": console["capture_data_class"],
                 "counts": console["counts"],
                 "demo_trade_rows": console["demo"]["trade_rows_total"],

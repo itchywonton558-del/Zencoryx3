@@ -8,8 +8,9 @@ Rules (fail closed, mirrors python/nba_official.py but writes pipeline artifacts
   * A game is written only when gameStatus == 3 ("Final") in BOTH feeds.
   * Final score must match between schedule and boxscore (two-source agreement).
   * Quarter/period scores must sum to the final score.
-  * Freshness gate: schedule meta.time must be 0–36h old, else nothing new is written.
-    Future timestamps are rejected rather than treated as freshly verified data.
+  * Freshness gate: schedule meta.time must be 0–36h old at the schedule fetch's
+    own retrieved_at timestamp (never at a later processing time); future or
+    timezone-less timestamps fail closed, so nothing new is written.
   * Anything that fails is written to artifacts/nba_flags.jsonl, never to the results file.
   * Previously verified rows are kept as-is (cache in artifacts/nba_results.json).
   * Nothing is ever inferred. Every row carries schedule_sha256, boxscore_sha256,
@@ -42,6 +43,23 @@ FINAL_STATUS = 3
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_timestamp(value: Any, field: str) -> datetime:
+    """Parse an ISO-8601 timestamp with an explicit timezone or fail closed."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} is required")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{field} is invalid") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        # Preserve the collector's established meta.time error for existing
+        # callers while giving other evidence fields their own explicit name.
+        if field == "meta.time":
+            raise ValueError("meta.time must include a timezone")
+        raise ValueError(f"{field} must include a timezone")
+    return parsed.astimezone(timezone.utc)
 
 
 def parse_final_games(schedule: dict) -> list[dict]:
@@ -171,14 +189,19 @@ def run(fetch_fn=fetch, sleep_fn=time.sleep, now_fn=None) -> dict:
     summary["schedule_meta_time"] = meta_time
     fresh = False
     try:
-        mt = datetime.fromisoformat(meta_time.replace("Z", "+00:00"))
-        if mt.tzinfo is None:
-            raise ValueError("meta.time must include a timezone")
-        age_h = (current - mt.astimezone(timezone.utc)).total_seconds() / 3600
+        mt = parse_timestamp(meta_time, "meta.time")
+        retrieved = parse_timestamp(sched_fetch.retrieved_at, "schedule retrieved_at")
+        age_h = (retrieved - mt).total_seconds() / 3600
+        # A future official timestamp is not fresh evidence. Comparing with the
+        # fetch timestamp also makes the gate deterministic and measures age when
+        # the bytes were obtained, not whenever a delayed worker happens to run.
+        # now_fn controls generated_at only; it never substitutes for retrieval.
         fresh = 0 <= age_h <= MAX_SCHEDULE_AGE_H
         summary["schedule_age_hours"] = round(age_h, 3)
+        summary["freshness_reference"] = "schedule_fetch.retrieved_at"
     except (ValueError, TypeError):
         summary["schedule_age_hours"] = None
+        summary["freshness_reference"] = "schedule_fetch.retrieved_at"
     summary["schedule_fresh"] = fresh
 
     if not fresh:

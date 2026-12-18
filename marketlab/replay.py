@@ -7,7 +7,10 @@ Fill model (frozen in every spec's `entry_model`):
     is no displayed liquidity and the signal is skipped (reason recorded);
   * when no size is recorded (candle points, null sizes) the fill proceeds and
     is marked `liquidity_unverified` — the report splits on fill quality;
-  * one position per (strategy, ticker): the first qualifying signal wins;
+  * one position per (strategy, ticker): the first qualifying pre-close signal wins;
+    when the exchange supplies `close_time`, a signal at or after it is rejected;
+    missing close evidence stays `entry_before_close: null` and is not promoted
+    by the independent audit;
   * hold to settlement; graded only when an official `result` ('yes'/'no') is
     recorded for the market (backfill GET /markets/{ticker} or the snapshot's
     own result field). Open trades are never counted as P&L.
@@ -23,6 +26,19 @@ from .fees import settlement_pnl_cents, taker_fee_cents
 from .strategies import load_specs, signal_for
 
 MAX_TRADES_PER_STRATEGY = 10_000  # hard cap; report notes if hit
+
+
+def _parse_timestamp(value, field: str) -> datetime:
+    """Return an aware UTC datetime; malformed/naive evidence fails closed."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} is required")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{field} is invalid") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError(f"{field} requires a timezone")
+    return parsed.astimezone(timezone.utc)
 
 
 def _now() -> str:
@@ -48,6 +64,16 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
         topic = points[0].get("topic") or "UNKNOWN"
         if allowed_topics and topic not in allowed_topics:
             continue
+        res = resolutions.get(ticker) or {}
+        close_raw = res.get("close_time")
+        close_dt = None
+        if close_raw is not None:
+            try:
+                close_dt = _parse_timestamp(close_raw, "close_time")
+            except ValueError as exc:
+                skips.append({"ticker": ticker, "ts": points[0].get("ts"),
+                              "reason": f"invalid_close_time: {exc}"})
+                continue
         entered = False
         for i, cur in enumerate(points):
             if entered:
@@ -64,6 +90,21 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
             sig = fn(spec, prev, cur)
             if not sig:
                 continue
+            if close_dt is not None:
+                try:
+                    entry_dt = _parse_timestamp(cur.get("ts"), "entry_ts")
+                except ValueError as exc:
+                    skips.append({"ticker": ticker, "ts": cur.get("ts"),
+                                  "reason": f"invalid_entry_ts: {exc}"})
+                    break
+                # Candle end and exchange close can be the same instant. The
+                # close print is not an executable pre-close quote, so equality
+                # is rejected as well as timestamps strictly after close.
+                if entry_dt >= close_dt:
+                    skips.append({"ticker": ticker, "ts": cur.get("ts"),
+                                  "close_time": close_raw,
+                                  "reason": "entry_at_or_after_close"})
+                    break
             side = sig["side"]
             price = cur.get("yes_ask") if side == "yes" else cur.get("no_ask")
             if price is None or not (0 < float(price) < 100):
@@ -79,7 +120,6 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
             fill_quality = ("liquidity_checked" if size is not None and float(size) >= 1
                             else "liquidity_unverified")
             fee = taker_fee_cents(price, 1)
-            res = resolutions.get(ticker) or {}
             result = res.get("result")
             if result not in ("yes", "no"):
                 # fall back to a result recorded directly in the snapshot
@@ -108,6 +148,9 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
                 "event_ticker": cur.get("event_ticker"),
                 "entry_ts": cur["ts"],
                 "entry_source": cur["source"],
+                "close_time": close_raw,
+                "entry_before_close": True if close_dt is not None else None,
+                "close_time_source": res.get("source_url"),
                 "side": side,
                 "entry_price_cents": price,
                 "fee_cents": fee,

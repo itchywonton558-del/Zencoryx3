@@ -141,7 +141,7 @@ jobs:
             echo "capture identical to the committed document; nothing to do"
             exit 0
           fi
-          git commit -m "data: Kalshi sports capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git commit -m "data: Kalshi sports capture + live console $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
