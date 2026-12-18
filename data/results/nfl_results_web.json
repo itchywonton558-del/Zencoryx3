@@ -5,16 +5,16 @@
   "final_candidates": 16,
   "flags_this_run": 0,
   "games_seen": 16,
-  "new_verified_this_run": 1,
+  "new_verified_this_run": 0,
   "pdf_failures": 0,
-  "player_log_rows": 49,
+  "player_log_rows": 0,
   "rows_total": 1,
   "scoreboard_failures": 0,
   "scoreboards_fetched": 1,
-  "upcoming": 0,
+  "upcoming": 15,
   "weeks_fetched": 3
  },
- "generated_at": "2026-12-18T05:00:56Z",
+ "generated_at": "2026-12-18T05:06:48Z",
  "league": "NFL",
  "rows": [
   {
@@ -64,5 +64,141 @@
   "https://www.nfl.com/schedules/2026/by-week/week-14",
   "https://www.nfl.com/schedules/2026/by-week/week-16"
  ],
- "upcoming": []
+ "upcoming": [
+  {
+   "away_team": "Bears",
+   "date": "2026-12-19",
+   "game_id": "bears-at-bills-2026-reg-15",
+   "home_team": "Bills",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/bears-at-bills-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Seahawks",
+   "date": "2026-12-19",
+   "game_id": "seahawks-at-eagles-2026-reg-15",
+   "home_team": "Eagles",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Bengals",
+   "date": "2026-12-20",
+   "game_id": "bengals-at-panthers-2026-reg-15",
+   "home_team": "Panthers",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Broncos",
+   "date": "2026-12-20",
+   "game_id": "broncos-at-raiders-2026-reg-15",
+   "home_team": "Raiders",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Browns",
+   "date": "2026-12-20",
+   "game_id": "browns-at-giants-2026-reg-15",
+   "home_team": "Giants",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/browns-at-giants-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Colts",
+   "date": "2026-12-20",
+   "game_id": "colts-at-titans-2026-reg-15",
+   "home_team": "Titans",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Cowboys",
+   "date": "2026-12-20",
+   "game_id": "cowboys-at-rams-2026-reg-15",
+   "home_team": "Rams",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Dolphins",
+   "date": "2026-12-20",
+   "game_id": "dolphins-at-packers-2026-reg-15",
+   "home_team": "Packers",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/dolphins-at-packers-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Falcons",
+   "date": "2026-12-20",
+   "game_id": "falcons-at-commanders-2026-reg-15",
+   "home_team": "Commanders",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/falcons-at-commanders-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Jaguars",
+   "date": "2026-12-20",
+   "game_id": "jaguars-at-texans-2026-reg-15",
+   "home_team": "Texans",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/jaguars-at-texans-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Jets",
+   "date": "2026-12-20",
+   "game_id": "jets-at-cardinals-2026-reg-15",
+   "home_team": "Cardinals",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/jets-at-cardinals-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Lions",
+   "date": "2026-12-20",
+   "game_id": "lions-at-vikings-2026-reg-15",
+   "home_team": "Vikings",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Ravens",
+   "date": "2026-12-20",
+   "game_id": "ravens-at-steelers-2026-reg-15",
+   "home_team": "Steelers",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Saints",
+   "date": "2026-12-20",
+   "game_id": "saints-at-buccaneers-2026-reg-15",
+   "home_team": "Buccaneers",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
+   "status_text": "UPCOMING"
+  },
+  {
+   "away_team": "Patriots",
+   "date": "2026-12-21",
+   "game_id": "patriots-at-chiefs-2026-reg-15",
+   "home_team": "Chiefs",
+   "league": "nfl",
+   "source_url": "https://www.nfl.com/games/patriots-at-chiefs-2026-reg-15",
+   "status_text": "UPCOMING"
+  }
+ ]
 }
