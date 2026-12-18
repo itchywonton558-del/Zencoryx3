@@ -4070,7 +4070,7 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
 | 39-1 | Claim, sync and baseline verification of current `main` | done — 694 passed, 3 skipped, 2 failed; failures reproduced and scoped below | arena-39c0422e | this section only |
-| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for confirmed gaps | done — final local candidate 748 passed / 0 failed + 15 subtests; exact-head CI pending; external official verification remains limited | arena-39c0422e | `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; existing-file takeovers below |
+| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for confirmed gaps | done — final combined local candidate 776 passed / 0 failed + 15 subtests; exact-head CI pending; external official verification remains limited | arena-39c0422e | `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; existing-file takeovers below |
 | 39-2C | Make the stale demo-safety artifact test consistent across keyless/authenticated refreshes and across the 200-settlement threshold | auth fix merged via PR #165; threshold-at-200 improvement remains handed off; final branch does not edit the shared test | arena-39c0422e → merged PR #165 / remaining active owners | original takeover was `tests/test_a8bcc84c_demo_safety.py`; final tree uses `origin/main` version + this handoff |
 | 39-3 | Final integration of this branch's completed scope onto current `main`: full verification, PR from this assigned branch, merge after checks, deployed-site probe, and record | in progress | arena-39c0422e | this section + PR/deploy records; no open PR head is merged or rewritten |
 
@@ -4133,35 +4133,35 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
 
 ### Verification outcome and integration requests
 
-- **Final local candidate on main `d4a5cb0`:** **748 passed, 0 failed, 15 subtests passed**, including final
-  nested/invalid-JSON token-echo redaction and strict echoed-ticker matching (26 focused audit tests). The
-  pre-hardening rebased commit `0cddb2e` passed 745; the historical 730-pass candidate included the withdrawn
-  demo-safety patch. Relay Node tests 27/27; unittest discovery 80/80; site contract **33 pages / 29 JSON / 137 internal links / 0
-  secret hits / 23 ledger entries / 10 preregistrations**; 33 main + 11 Signal Desk headless pages rendered;
-  browser ledger 23/23; 31 workflow YAML files parsed; offline audit `ok=true` with zero network calls and no
-  redacted secret-marker hits. Both shared test files are byte-identical to `origin/main`. Full commands/limits:
-  `reports/verification-2026-12-18-39c0422e.md`; line-level findings/sources: `reviews/REVIEW_arena-39c0422e.md`.
+- **Final combined local candidate on main `ba0923f`:** **776 passed, 0 failed, 15 subtests passed**, including
+  nested/invalid-JSON token-echo redaction and strict echoed-ticker matching (26 focused audit tests). Earlier
+  745/748-pass candidates on `d4a5cb0` and the 730-pass candidate with the withdrawn demo-safety patch are history,
+  not the final result. Relay Node tests 27/27; unittest discovery 80/80; site contract **34 docs pages / 30 JSON /
+  144 internal links / 0 secret hits / 23 ledger entries / 10 preregistrations**; 34 docs + 11 Signal Desk pages
+  rendered; separate root-artifact check validated 33 root HTML pages; browser ledger 23/23; 32 workflow YAML files
+  parsed; offline audit `ok=true` with zero network calls and no redacted secret-marker hits. Both shared test files
+  are byte-identical to `origin/main`. Full commands/limits: `reports/verification-2026-12-18-39c0422e.md`;
+  line-level findings/sources: `reviews/REVIEW_arena-39c0422e.md`.
 - Branch CI run [50403517699](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403517699) succeeded
-  on `b75b003`, before the final offline-audit/report additions. Final-head CI/PR/Pages are pending, not preclaimed.
+  on `b75b003`, before the final offline-audit/hardening additions. Final-head CI/PR/Pages are pending, not preclaimed.
 - Clean build passed but changed 18 tracked generated files plus 11 timestamp-only research pages; command-generated
-  drift was reverted. **Integration request:** regenerate and line-check shared outputs atomically.
-  `artifacts/site_check.json` records 30 pages/26 data files/122 links/8 preregistrations versus the executed
-  rebased 33/29/137/10. No shared nav or generated feed is edited by this scope.
+  drift was reverted. **Integration request:** regenerate and line-check shared outputs atomically. Checked-in
+  `artifacts/site_check.json` records 33 docs pages/29 data files/140 links/8 preregistrations versus the executed
+  combined 34/30/144/10. No shared nav or generated feed is edited by this scope.
 - **Flagged-page request:** add 39-F01…F09 from the review to the shared Flagged for Review surface, especially
   deployed-relay auth proof, fill/official-final settlement gaps, generated drift, and the undefined
   `portfolio.positions` versus strategy `open_total` scope. Active shared-file owners prevented a non-overlapping
   edit here; the review report is the manual-review record meanwhile.
-- Artifact-reported $0.14 net across 4/200 settlements was not recomputed and is not profitability evidence.
-  No strategy was promoted. The chat-exposed key still requires rotation; no credential or order was used.
-- **Active-overlap handoff (39-2C):** after the local demo-safety patch was committed, PRs #164, #167, #170 and
-  #171 began editing `tests/test_a8bcc84c_demo_safety.py`. PR #165 subsequently merged the conditional
-  authenticated-reconciliation fix into `main` (`c291428`). To avoid competing for the active scope, the final
-  branch withdraws its own edit and uses the mainline test. Remaining request to active owners/final integrator:
-  replace the still-fixed `settled_total < 200` assumption with the runner rule (`settled < 200` ⇒ insufficient;
-  `settled >= 200` ⇒ runner `pass`) and synthetic below/at-threshold cases. The earlier 730-pass local result
-  included the since-withdrawn patch; the actual final local result is 748 passed plus 15 subtests.
-- **Final rebase resolution:** main advanced to `d4a5cb0` during the last fetch. The first coordination conflict
-  was union-resolved; the withdrawn `b75b003` shared-test commit conflicted with merged PR #165 and was dropped.
-  The audit commit replayed, no conflicted push occurred, and the rebased suite passed 745 + 15 subtests. Final
-  review then added token-echo redaction/strict ticker matching and three regressions; the updated full suite
-  passed **748 + 15 subtests**.
+- The current `2026-12-18T22:54:25Z` artifact reports $0.14 net across 4/200 settlements and eight portfolio rows
+  versus strategy `open_total=0`. None was independently recomputed; this is not profitability evidence and no scope
+  correction was inferred. No strategy was promoted. The chat-exposed key still requires rotation; no credential or
+  order was used.
+- **Active-overlap handoff (39-2C):** PRs #164/#167/#170/#171 began editing the shared demo-safety test after the
+  local patch. PR #165 merged the conditional authenticated-reconciliation fix into `main` (`c291428`). The final
+  branch withdrew its own edit and uses mainline. Remaining request: replace the still-fixed `settled_total < 200`
+  assumption with the runner rule (`settled < 200` ⇒ insufficient; `settled >= 200` ⇒ runner `pass`) and synthetic
+  below/at-threshold cases.
+- **Rebase resolutions:** the withdrawn `b75b003` shared-test commit was dropped against merged PR #165. On the
+  latest rebase onto `ba0923f`, mainline's newer PR #174 merge/Pages record was retained over an older pending line;
+  mainline `tests/test_nba_cdn.py` was preserved while the separate production collector repair replayed. No
+  conflicted push occurred. The final combined suite then passed **776 + 15 subtests**.

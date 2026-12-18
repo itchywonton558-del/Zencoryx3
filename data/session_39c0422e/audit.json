@@ -1,6 +1,6 @@
 {
   "audit": "arena-39c0422e changed-surface offline audit",
-  "generated_at": "2026-12-18T22:56:03Z",
+  "generated_at": "2026-12-18T22:59:02Z",
   "network_calls": 0,
   "credential_values_output": false,
   "ok": true,
@@ -35,7 +35,7 @@
     "basis": "offline committed artifacts; acceptance is not fill or profitability evidence"
   },
   "demo_summary": {
-    "artifact_generated_at": "2026-12-18T22:48:51Z",
+    "artifact_generated_at": "2026-12-18T22:54:25Z",
     "artifact_settled_total": 4,
     "artifact_open_total": 0,
     "artifact_gate_status": "insufficient sample (4/200)",
