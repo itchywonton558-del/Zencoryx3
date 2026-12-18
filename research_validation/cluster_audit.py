@@ -594,6 +594,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=20261218)
     parser.add_argument("--replay-code-sha256")
     parser.add_argument("--replay-code-ref")
+    parser.add_argument("--inputs-fingerprint",
+                        help="content hash shared by a controlled before/after pair")
     args = parser.parse_args(argv)
     try:
         if args.replay_doc:
@@ -615,6 +617,7 @@ def main(argv: list[str] | None = None) -> int:
             "report_sha256": sha256_file(args.report),
             "resolutions_path": str(args.resolutions),
             "resolutions_sha256": sha256_file(args.resolutions),
+            "inputs_fingerprint": args.inputs_fingerprint,
         }
         result = build_audit(replay_doc, load_resolutions(args.resolutions),
                              label=args.label, resamples=args.resamples,
