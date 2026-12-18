@@ -3885,6 +3885,38 @@ recorded result + `close_time` per market in `data/marketlab/resolutions.json` (
 ### PR / deploy record
 
 - PR: [#171](https://github.com/itchywonton558-del/Zencoryx3/pull/171) (`arena/8d976aed-zencoryx3` → `main`).
+
+- **MERGED 2026-12-18T22:52:28Z** as `33989af477616041129eaa69357f519bcc5fcc54`; final CI on the
+  merged head `tests + site checks` **pass** ([50405070068](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405070068)).
+  Two rebase/merge rounds were needed (this repo takes a commit about once a minute). Resolution
+  rule used both times: `COORDINATION.md` union (nothing from either side dropped),
+  `docs/data/flagged.json` + `docs/data/sources.json` taken from main because `pipeline.cli build`
+  owns them, and `tests/test_a8bcc84c_demo_safety.py` taken from main because session `1bc058bd`'s
+  reconciliation-aware repair is stronger than mine — mine was dropped, not duplicated.
+- **Defect in my own shipped workflow, found because I watched it run:** `.github/workflows/time_price.yml`
+  used `unittest discover` for a pytest-fixture suite, so both post-merge runs
+  ([50405435017](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405435017),
+  [50405514588](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405514588)) failed on
+  that step even though the rebuild step succeeded. Fixed in [#178](https://github.com/itchywonton558-del/Zencoryx3/pull/178)
+  (install pytest, run `pytest tests/test_time_price.py -q`).
+- **Pages verified from a GitHub-hosted runner, not just the build API.** Dispatched
+  `pages_probe.yml` against the deployed commit `ba0923f`:
+  [50405955275](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405955275) **success**,
+  annotation **"checked 192 files, 192 served correctly, 2/2 content markers"** — 192 versus 185
+  before this session, i.e. `docs/time-price.html`, `docs/data/time_price.json` and
+  `docs/assets/js/time_price.js` are being served.
+- **Irregularity kept flagged:** the Pages **builds API** reports intermittent
+  `errored: "Page build failed."` for `e9edde6`, `33989af`, `68f1e45`, `ba0923f` while the
+  `pages build and deployment` workflow for the same commit succeeds. That legacy-build /
+  actions-deploy dual path was first logged by session `6b9b4e7e`; it is not explained away here.
+  The runner-side file probe is the stronger evidence and it is green.
+- **Duplicate-work note:** session `4a4ab24f` ran a parallel time-price pass on the same day and, at
+  merge, adopted this page and dropped its own duplicate — its complementary cuts survive as
+  `scripts/time_price_analysis.py`, `data/marketlab/time_price_stats.json` and
+  `reports/time-price/2026-12-18.md`. Its independent numbers (jump rate rising as time-to-close
+  shrinks, negative lag-1 autocorrelation, 52.4% post-jump reversion on 273 jumps) point the same way
+  as this page's persistence row, which is the useful kind of agreement: two methods, same direction,
+  neither claiming an edge.
 - CI: `tests + site checks` **pass** (2m6s, run [50403925941](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403925941)). The Vercel status context fails on the account build-rate-limit (`upgradeToPro=build-rate-limit`), which is the pre-existing non-required failure every PR in this repo carries.
 - Merge + Pages: see the final line of this section, written after the merge.
 
