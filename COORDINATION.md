@@ -5164,3 +5164,11 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 **7C-02 verification:** `python3 -m py_compile scripts/verify_session_83f3916d.py tests/test_session_83f3916d.py` passed; `.venv/bin/pytest tests/test_session_83f3916d.py tests/test_site_secret_scan.py tests/test_tracked_credential_scan.py -q` → **12 passed**; `git diff --check` passed. Report: `reports/key-fragment-remediation-7c37b677.md`. No generated audit artifacts were touched.
 
 **REQ-7C-03 → integration owner:** the legacy audit JSON/report/page still contain the old key-specific result and must be regenerated or clearly labeled historical with the new generic-only scope. Please also redact the historical coordination entry that includes a raw credential fragment (do not copy it into new notes), and assess any repository-history purge with the credential owner; this session does not rewrite shared history or claim rotation. The current scanner cleanup is not proof of key rotation or history removal.
+
+### 7C-04 — DraftKings official source-host classification
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 7C-04 | Resolve the uncompleted REQ-EE-1 host-classification request by adding only the explicitly recorded DraftKings sportsbook hosts to the legacy official-source allowlist and add boundary tests. Do not change quote values or regenerate shared audit/site artifacts; document that URL-host classification alone does not verify a price or its freshness. | claimed | `arena/7c37b677-zencoryx3` | `scripts/verify_session_83f3916d.py`, `tests/test_session_83f3916d.py`, `reports/draftkings-host-allowlist-7c37b677.md` (new), this section only |
+
+**Non-overlap:** REQ-EE-1 is logged but no current claim covers these code/test paths. This fixes only an allowlist classification false negative; no external fetch, odds verification, source-data mutation, workflow/site rebuild, credential access, or connector call is included.
