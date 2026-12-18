@@ -3451,12 +3451,12 @@ SHA-256; values that cannot be confirmed stay blank and flagged; no inferred num
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 24596-1 | Claim + baseline verification (suites, check-site) before starting | done | arena-24596e76 | this section |
-| 24596-2 | NCAA collector: `pipeline/collectors/ncaa_web.py` for NCAAB-M, NCAAB-W, NCAAF — official ncaa.com scoreboard → per-game results (date, teams, final score, period scores when published) + player game logs from official box-score pages; every row carries source URL + retrieved_at + sha256; observed-structure parsers only | in progress | arena-24596e76 | `pipeline/collectors/ncaa_web.py` (new), `tests/test_ncaa_web.py` (new), `data/results/ncaa_results_web.json` (new), `data/game_logs/{ncaab_m,ncaab_w,ncaaf}/` (new), `data/verification/ncaa_*` (new) |
-| 24596-3 | NFL collector: `pipeline/collectors/nfl_web.py` — official nfl.com scores/box → results rows + passing/rushing/receiving player game logs, same provenance contract | pending | arena-24596e76 | `pipeline/collectors/nfl_web.py` (new), `tests/test_nfl_web.py` (new), `data/results/nfl_results_web.json` (new), `data/game_logs/nfl/` (new), `data/verification/nfl_*` (new) |
-| 24596-4 | Runner workflow `.github/workflows/multi_web_collect.yml` (new file only): dispatch + daily cron, browser-UA, pytest gate, `[skip ci]` data commits; capture verbatim run evidence | pending | arena-24596e76 | `.github/workflows/multi_web_collect.yml` (new) |
-| 24596-5 | Publish the new feeds without shared-file edits: new builder + new page + nav handled per integration rules (request if `site.js` append is needed) | pending | arena-24596e76 | new files only (+ logged request) |
-| 24596-6 | Verification pass (both suites, check-site, secret scan, row-provenance audit) + sources/irregularities record | pending | arena-24596e76 | `reports/verification-2026-12-18-24596e76.md` (new), this section |
-| 24596-7 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena-24596e76 | PR + this section |
+| 24596-2 | NCAA collector: `pipeline/collectors/ncaa_web.py` for NCAAB-M, NCAAB-W, NCAAF — official ncaa.com scoreboard → per-game results (date, teams, final score, period scores when published) + player game logs from official box-score pages; every row carries source URL + retrieved_at + sha256; observed-structure parsers only | done | arena-24596e76 | `pipeline/collectors/ncaa_web.py` (new), `tests/test_ncaa_web.py` (new), `data/results/ncaa_results_web.json` (new), `data/game_logs/{ncaab_m,ncaab_w,ncaaf}/` (new), `data/verification/ncaa_*` (new) |
+| 24596-3 | NFL collector: `pipeline/collectors/nfl_web.py` — official nfl.com scores/box → results rows + passing/rushing/receiving player game logs, same provenance contract | done | arena-24596e76 | `pipeline/collectors/nfl_web.py` (new), `tests/test_nfl_web.py` (new), `data/results/nfl_results_web.json` (new), `data/game_logs/nfl/` (new), `data/verification/nfl_*` (new) |
+| 24596-4 | Runner workflow `.github/workflows/multi_web_collect.yml` (new file only): dispatch + daily cron, browser-UA, pytest gate, `[skip ci]` data commits; capture verbatim run evidence | done | arena-24596e76 | `.github/workflows/multi_web_collect.yml` (new) |
+| 24596-5 | Publish the new feeds without shared-file edits: new builder + new page + nav handled per integration rules (request if `site.js` append is needed) | done | arena-24596e76 | new files only (+ logged request) |
+| 24596-6 | Verification pass (both suites, check-site, secret scan, row-provenance audit) + sources/irregularities record | done | arena-24596e76 | `reports/verification-2026-12-18-24596e76.md` (new), this section |
+| 24596-7 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-24596e76 | PR + this section |
 
 ### Requests to owning sessions (not edited here)
 - **REQ-24596-01 (integration owner):** after this session's PR merges, add a nav link to the new
@@ -3469,3 +3469,12 @@ SHA-256; values that cannot be confirmed stay blank and flagged; no inferred num
   check-site 30 pages). Reachability evidence relied on: `reports/runner_sources_probe.md`
   (ncaa.com scoreboards 200 under all three profiles; nfl.com 200 under all three) and this
   session's own agent-channel reads of ncaa.com/DraftKings pages.
+- 2026-12-18 (24596e76) completion log: 24596-2/3 collectors live and scheduled (cron `37 */4`,
+  both collectors, push→shapes, dispatch inputs) — NCAA 4,509 verified finals (2026-11-01..12-17)
+  + 96,902 player-log rows, NFL 16 finals + 427 logs (halftime-section exclusion fixed and
+  regression-tested), 0 agreement failures, 0 flags, all rows provenance-complete (URL +
+  retrieved_at + SHA-256); 24596-5 published via new `pipeline/build/build_feeds.py` →
+  `docs/data/collected_feeds.json` + new `docs/collected-feeds.html` (no shared-file edits;
+  nav link = REQ-24596-01); 24596-6 report at `reports/verification-2026-12-18-24596e76.md`.
+  Suite 668 passed / 24 passed / check-site ok (32 pages). Known gap: NCAAF history is
+  current-week only (dated football scoreboards 404) — 3 FBS rows published.
