@@ -1,12 +1,12 @@
 {
   "session": "arena/e5902e60",
-  "generated_at": "2026-12-18T01:25:18Z",
+  "generated_at": "2026-12-18T01:29:36Z",
   "base_commit": "b51d708748c5a25a8084d644943625dbfd3b9825",
   "scope": "NBA injury-report consecutive-revision provenance and publication gates",
   "integration": {
-    "rebased_onto": "f1c0c71",
+    "rebased_onto": "94525ae (follow-up; initial combined verification on f1c0c71)",
     "concurrent_pr": 111,
-    "conflict": "COORDINATION.md append conflict resolved as a union; both sessions' records retained",
+    "conflict": "Two COORDINATION.md append conflicts resolved without discarding code/evidence; the newer PR #111 merge/Pages record from PR #115 superseded only its outdated pending line",
     "cross_session_regression": "PR #111 requires the legacy source alias; the first combined run was 512 passed / 1 failed",
     "resolution": "Publish source and source_url with the identical verified URL; final combined result 513 passed",
     "incoming_files_edited": false
@@ -103,7 +103,7 @@
   "verification": [
     {
       "command": ".venv/bin/python -m pytest tests/ python/tests/ -q",
-      "result": "513 passed in 48.81s on the combined tree including PR #111"
+      "result": "513 passed in 50.54s on the newest combined tree including PR #111"
     },
     {
       "command": ".venv/bin/python -m pytest tests/test_e5902e60_injuries.py -q",

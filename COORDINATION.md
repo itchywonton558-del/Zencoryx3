@@ -2260,7 +2260,7 @@ The chat-exposed private key is not used or stored. No missing value may be infe
 fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
 files are out of scope; any needed change there will be logged as a request instead.
 
-### E59 completion log (updated 2026-12-18T01:25:18Z)
+### E59 completion log (updated 2026-12-18T01:29:36Z)
 
 - **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
   unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
@@ -2288,6 +2288,11 @@ files are out of scope; any needed change there will be logged as a request inst
   failed because PR #111's new test requires legacy `source`. Without editing their test or files,
   E59 now emits `source` and `source_url` with the identical verified URL; final combined suite:
   **513 passed**. Timestamp-only test side effects were again reverted.
+- **Follow-up rebase log:** rebasing onto `94525ae` conflicted again only in the shared board.
+  The incoming PR #115 record now contained PR #111's completed merge/Pages result, while the
+  replayed older text said it was pending. Kept the newer completed record, removed only that
+  contradictory outdated pending line, and appended the E59 section; no code/evidence from either
+  session was discarded. Main's other changes in this window were demo data, not E59 scope.
 - **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
   reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
   git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
