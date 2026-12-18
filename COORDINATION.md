@@ -3638,3 +3638,23 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+---
+
+## Session claim — `arena/db44294e-zencoryx3` (2026-12-18)
+
+Claimed before any file change. Branch fixed by Arena; all work stays on `arena/db44294e-zencoryx3`.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| DB-01 | Claim + baseline verification (pytest, check-site) before starting | in progress | arena/db44294e | this section |
+| DB-02 | Time–price relationship study: ingest recorded price+time captures (demo ticks, live markets, sports captures), quantify how price / volatility / spread / liquidity / ≥$0.10 jumps relate to time (time-to-expiry, time-of-day, snapshot cadence); publish machine-readable data + report + page | pending | arena/db44294e | `scripts/timeprice_analysis.py` (new), `docs/data/timeprice.json` (new), `docs/timeprice.html` (new), `reports/timeprice-2026-12-18-db44294e.md` (new), this section |
+| DB-03 | Hypothesis + validation: derive a tradable hypothesis from DB-02, test on recorded data with pre-registered gates and a robustness critique (calibrated null, multiple testing, sample size, temporal split); freeze a preregistration only if gates pass | pending | arena/db44294e | `data/strategies/timeprice_*.json` (new), this section |
+| DB-04 | Connected-tools suite pass (github / vercel / supabase / linear / notion / google docs+sheets): publish this session's analysis through the connectors and record verified inventory + limitations for manual review | pending | arena/db44294e | `data/connections_db44294e.json` (new), `reports/connections-2026-12-18-db44294e.md` (new), this section |
+| DB-05 | Demo execution support: dispatch existing demo/relay cycles (no new workflows, no key material), record verbatim results under my namespace | pending | arena/db44294e | `data/demo_exec/db44294e_*` (new), this section |
+| DB-06 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena/db44294e | PR + this section |
+
+**Non-overlap:** not editing existing `.github/workflows/*` (workflow_dispatch only), `pipeline/**`, `relay/**`, `supabase/**`, any pre-existing file under `scripts/`, `docs/assets/js/site.js`, any pre-existing `docs/*.html`, `LIMITATIONS.md`, `SUGGESTIONS.md`, `EXECUTIVE_SUMMARY.md`, or any other session's data. A single nav link for the new time-price page will be added only in the final integration PR and logged here. Hard rules: no credential material in any file, log, or dispatch input; the chat-exposed Kalshi key is not used by this session; every published number carries its source and retrieval time; values that cannot be confirmed stay blank and flagged; no threshold changes after seeing results.
+
+### Log
+- 2026-12-18 (db44294e): Claim pushed before any file change. Baseline to be recorded in DB-01.
