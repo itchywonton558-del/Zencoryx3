@@ -23,7 +23,7 @@
     nba: "NBA", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAB-M", ncaawb: "NCAAB-W", wnba: "WNBA",
   };
 
-  const state = { filter: "all", doc: null, picks: null, gameLogs: null, gameLogsMissing: false };
+  const state = { filter: "all", doc: null, picks: null, gameLogs: null, gameLogsMissing: false, analysis: null };
 
   const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
   const cents = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : (Number(v) * 100).toFixed(0) + "¢");
@@ -203,6 +203,11 @@
     });
   }
 
+  function analysisOf(r) {
+    const rows = (state.analysis && state.analysis.rows) || [];
+    return rows.find((a) => a.ticker === r.ticker) || null;
+  }
+
   function renderPropBoard() {
     const rows = visible(propsOf(state.doc));
     table(
@@ -212,17 +217,50 @@
         { label: "Player", render: (r) => playerOf(r), sub: (r) => (r.close_time ? "closes " + clock(r.close_time) : "") },
         { label: "Prop", render: (r) => propOf(r), sub: (r) => r.rules_primary || "" },
         { label: "Line", mono: true, render: (r) => lineOf(r) },
+        { label: "Cleared in last 10", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || !a.games_logged) return unverified("no logs");
+            const txt = a.clears_last_n + " / " + a.games_logged;
+            return a.nine_of_ten
+              ? el("span", { class: "badge verified", text: txt + " · 9-of-10" })
+              : el("span", { text: txt });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.line_definition ? a.line_definition : "";
+          } },
         { label: "Kalshi demo bid/ask", num: true, render: (r) => money(r.yes_bid) + " / " + money(r.yes_ask), sub: (r) => "spread " + cents(r.spread) },
         { label: "Vol / OI", num: true, render: (r) => size(r.volume) + " / " + size(r.open_interest) },
-        { label: "Model prob (est. A / B)", num: true, render: () => unverified("not estimated") },
+        { label: "Model prob (est. A / B)", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.model_e1 === null) return unverified("not estimated");
+            return el("span", { class: "mono", text: a.model_e1.toFixed(2) + " / " + (a.model_e2 === null ? "—" : a.model_e2.toFixed(2)) });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.estimator_disagreement === null) return "";
+            return "disagreement " + a.estimator_disagreement.toFixed(3) + " (headline confidence signal)";
+          } },
         { label: "DK price", num: true, render: () => unverified("F-06") },
-        { label: "Edge vs price", num: true, render: () => "—" },
+        { label: "Edge vs price", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.edge_vs_ask === null) return "—";
+            return el("span", { class: "mono", text: (a.edge_vs_ask >= 0 ? "+" : "") + cents(a.edge_vs_ask) });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.edge_vs_ask !== null ? "vs Kalshi ask (DK price unverified — F-06)" : "";
+          } },
         { label: "Verdict", render: (r) => {
+            const a = analysisOf(r);
             const hasBook = r.yes_bid !== null && r.yes_ask !== null && (r.yes_ask - r.yes_bid) < 0.5;
+            if (a && a.verdict === "projection-publishable") {
+              return el("span", { class: "badge verified", text: "projection — numbers beat the ask" });
+            }
             return el("span", {
               class: "badge unverified",
               text: hasBook ? "gated — awaiting model + DK price" : "gated — no usable book (spread " + cents(r.spread) + ")",
             });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.reasons && a.reasons.length ? a.reasons.join("; ") : "";
           } },
         { label: "Source", render: (r) => (r.api_market_url ? extLink(r.api_market_url, "API") : "—") },
       ],
@@ -313,22 +351,58 @@
         const games = (p.games || []).filter((g) => g && g.line !== null && g.line !== undefined);
         const clears = games.filter((g) => g.cleared === true).length;
         if (games.length >= 10 && clears >= 9) {
-          club.push({ player: p.player || p.name || "?", league: p.league || "", games: games.length, clears, rate: clears / games.length });
+          club.push({
+            player: p.player || p.name || "?", league: p.league || "",
+            stat: p.stat || "", line: p.line,
+            games: games.length, clears, rate: clears / games.length,
+          });
         }
       });
+      const legs = (state.analysis && state.analysis.rows) || [];
+      const legFor = (c) => legs.find((a) => a.player === c.player && a.threshold === c.line) || null;
       table(
         host,
         [
           { label: "Player", render: (r) => r.player },
           { label: "League", render: (r) => LEAGUE_NAME[r.league] || r.league || "—" },
+          { label: "Line", mono: true, render: (r) => (r.line !== null && r.line !== undefined ? r.line + "+ " + (r.stat || "") : "—") },
           { label: "Lined games", num: true, render: (r) => String(r.games) },
           { label: "Cleared", num: true, render: (r) => String(r.clears) },
           { label: "Clear rate", num: true, render: (r) => (r.rate * 100).toFixed(0) + "%" },
-          { label: "Leg price", num: true, render: () => unverified("model price not estimated") },
+          { label: "Leg price", num: true, render: (r) => {
+              const a = legFor(r);
+              return a && a.conservative_p !== null
+                ? el("span", { class: "mono", text: "$" + a.conservative_p.toFixed(2) })
+                : unverified("model price not estimated");
+            }, sub: (r) => {
+              const a = legFor(r);
+              return a && a.model_e1 !== null ? "conservative min(Wilson E1, E2)" : "";
+            } },
         ],
         club,
         "No player cleared their line in 9 of their last 10 lined games in the published logs — an empty card is the honest result."
       );
+
+      // Parlay quotes: the naive product is printed beside the rho-priced number, never alone.
+      const pairs = (state.analysis && state.analysis.parlay_pool && state.analysis.parlay_pool.pairs) || [];
+      if (pairs.length) {
+        const ph = el("h3", { text: "Parlay quotes (naive product beside the ρ-priced number)" });
+        host.appendChild(ph);
+        table(
+          host,
+          [
+            { label: "Legs", render: (r) => (r.leg_players || []).join(" + ") },
+            { label: "Same game", render: (r) => (r.same_game ? "yes" : "no") },
+            { label: "ρ (measured)", num: true, render: (r) => String(r.rho), sub: (r) => r.rho_how + " · overlap " + r.rho_overlap_games },
+            { label: "P naive (product)", num: true, mono: true, render: (r) => "$" + r.p_naive_product.toFixed(2) },
+            { label: "P ρ-priced", num: true, mono: true, render: (r) => "$" + r.p_rho_priced.toFixed(2) },
+            { label: "Combined ask cost", num: true, render: (r) => "$" + r.combined_ask_cost.toFixed(2) },
+            { label: "EV at ρ per $1", num: true, render: (r) => (r.ev_at_rho_per_dollar >= 0 ? "+" : "") + r.ev_at_rho_per_dollar.toFixed(3) },
+          ],
+          pairs,
+          "No two-leg combination cleared the gates this pass."
+        );
+      }
     }
 
     // The pricing rule is printed whether or not there are legs: it is what every
@@ -409,6 +483,13 @@
     } catch (e) {
       state.gameLogs = null;
       state.gameLogsMissing = true; // a 404 is a state: logs not collected yet
+    }
+    try {
+      // Projection surface: two-estimator model output over sourced inputs. Optional —
+      // absent file means the model pass has not run, and every cell stays unverified.
+      state.analysis = await fetchJson("data/props_9of10.json");
+    } catch (e) {
+      state.analysis = null;
     }
     renderBoardBadge();
     renderFilter();
