@@ -4059,3 +4059,23 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
 
 - PR #164's base advanced with the scheduled demo snapshot to `2c53d4f` while review checks were running. Merged latest main and resolved its single `COORDINATION.md` append conflict by union; no generated data or session record was dropped. The new commit will rerun required CI before merge.
 - Pre-push `git pull --rebase` after the 2c53d4f sync again tried to replay already-integrated time/price work and stopped with coordination/site-check/time-price file conflicts (`6766be6`). Rebase aborted; all integration work remains in the merge commit and `origin/arena/5978f553-zencoryx3` is an ancestor. The fast-forward push preserves main's time/price research and site changes.
+---
+
+## Session `arena-39c0422e` — independent security/evidence audit and integration (2026-12-18)
+
+Current branch: `arena/39c0422e-zencoryx3`; base and initial head `12293012372c2f924d61cffe1bd3315cf276dfb4`.
+The board was read before this claim. Earlier `in progress` labels are historical/stale unless a session has a
+current open PR or a commit within the 60-minute handoff window; they are not treated as verification.
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| 39-1 | Claim, sync and baseline verification of current `main` | in progress | arena-39c0422e | this section only |
+| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for any confirmed gap | unclaimed | arena-39c0422e | new `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; any existing-file repair requires a separate scoped claim below |
+| 39-3 | Final integration of completed work on current `main`: full verification, PR from this assigned branch, merge after checks, deployed-site probe, and record | unclaimed | arena-39c0422e | this section + PR/deploy records; no open PR head is merged or rewritten |
+
+- GitHub only: no connected-app calls, per the session instruction. No credential will be printed, persisted,
+  dispatched, or used. The chat-exposed key is treated as compromised and must be rotated.
+- Scope rule: existing files owned by another active session will not be edited; requests go in this section.
+  Shared navigation/generated site outputs are integration-only and will be changed only after the audit.
+- Initial open PRs at claim time: #150 (`arena/f8e53f17-zencoryx3`) and #140 (`arena/02d5b181-zencoryx3`).
+  They remain independent work and are not represented as merged or verified by this session.
