@@ -212,15 +212,15 @@ def test_document_matches_a_fresh_build():
     failure that would block unrelated pipelines. A stale *script* — inputs
     unchanged, builder changed — still fails here.
     """
-    doc_path = ROOT / "docs" / "data" / "time_price.json"
+    doc_path = ROOT / "docs" / "data" / "time_price_robustness.json"
     if not doc_path.exists():
-        pytest.skip("time_price.json not built")
+        pytest.skip("time_price_robustness.json not built")
     doc = json.loads(doc_path.read_text(encoding="utf-8"))
     for meta in doc.get("inputs", {}).values():
         path = ROOT / meta["path"]
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
-            pytest.skip("inputs moved ahead of docs/data/time_price.json — "
-                        "re-run: python3 scripts/time_price_study.py")
+            pytest.skip("inputs moved ahead of docs/data/time_price_robustness.json — "
+                        "re-run: python3 scripts/time_price_robustness.py")
     assert S.main(["--check"]) == 0
 
 
