@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "session": "arena-6e528b98",
   "branch": "arena/6e528b98-zencoryx3",
-  "generated_at": "2026-12-18T22:44:21.186177Z",
+  "generated_at": "2026-12-18T22:46:28.038171Z",
   "data_class": "LOCAL_STATIC_AUDIT",
   "decision": "NO_BET",
   "decision_reason": "External sources and authenticated account state were not verified; blocking checks remain.",
@@ -22,11 +22,11 @@
     "projection_publishable": false,
     "projection_rows": 0,
     "demo": {
-      "generated_at": "2026-12-18T22:43:17Z",
+      "generated_at": "2026-12-18T22:45:03Z",
       "data_class": "OBSERVED",
       "auth_ok": true,
-      "reachable": false,
-      "http_status": 503,
+      "reachable": true,
+      "http_status": 200,
       "settled_total": 4,
       "gate_min_settled": 200,
       "gate_status": "insufficient sample (4/200)",
@@ -39,13 +39,13 @@
           "fetched": 79,
           "ok": true
         },
-        "orders_adopted": 3,
+        "orders_adopted": 0,
         "orders_fetch": {
           "error": null,
           "fetched": 66,
           "ok": true
         },
-        "total_adopted": 3
+        "total_adopted": 0
       }
     },
     "replay": {
@@ -187,7 +187,7 @@
       "id": "demo_account_evidence",
       "status": "unverified",
       "title": "Demo account state is not independently verified",
-      "observation": "{\"auth_ok\": true, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T22:43:17Z\", \"http_status\": 503, \"net_pnl_usd_settled\": 0.14, \"portfolio_recorded\": true, \"reachable\": false, \"reconcile\": {\"fills_adopted\": 0, \"fills_fetch\": {\"error\": null, \"fetched\": 79, \"ok\": true}, \"orders_adopted\": 3, \"orders_fetch\": {\"error\": null, \"fetched\": 66, \"ok\": true}, \"total_adopted\": 3}, \"settled_total\": 4}",
+      "observation": "{\"auth_ok\": true, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T22:45:03Z\", \"http_status\": 200, \"net_pnl_usd_settled\": 0.14, \"portfolio_recorded\": true, \"reachable\": true, \"reconcile\": {\"fills_adopted\": 0, \"fills_fetch\": {\"error\": null, \"fetched\": 79, \"ok\": true}, \"orders_adopted\": 0, \"orders_fetch\": {\"error\": null, \"fetched\": 66, \"ok\": true}, \"total_adopted\": 0}, \"settled_total\": 4}",
       "evidence": [
         "data/demo/summary.json"
       ],

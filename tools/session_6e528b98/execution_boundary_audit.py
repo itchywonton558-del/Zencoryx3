@@ -38,7 +38,6 @@ LEGACY_RUNNER = Path("scripts/run_pipeline.py")
 TRADER = Path("src/paper/trader.py")
 NBA_COLLECTOR = Path("pipeline/collectors/nba_cdn.py")
 NBA_FIXTURE_TEST = Path("tests/test_nba_cdn.py")
-NBA_CLOCK_REGRESSION = Path("tests/test_session_6e528b98_nba_clock.py")
 
 # Match a complete PEM block, not a documentation reference to a PEM header.
 PRIVATE_KEY_PEM_RE = re.compile(
@@ -201,24 +200,27 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
     trader, trader_error = (_read_text(root, TRADER), None) if (root / TRADER).is_file() else ("", f"{TRADER}: missing")
     nba_collector, nba_collector_error = (_read_text(root, NBA_COLLECTOR), None) if (root / NBA_COLLECTOR).is_file() else ("", f"{NBA_COLLECTOR}: missing")
     nba_fixture, nba_fixture_error = (_read_text(root, NBA_FIXTURE_TEST), None) if (root / NBA_FIXTURE_TEST).is_file() else ("", f"{NBA_FIXTURE_TEST}: missing")
-    nba_clock, nba_clock_error = (_read_text(root, NBA_CLOCK_REGRESSION), None) if (root / NBA_CLOCK_REGRESSION).is_file() else ("", f"{NBA_CLOCK_REGRESSION}: missing")
+    # PR #165 keeps the stale-schedule regression beside the NBA fixture tests.
+    nba_clock = nba_fixture
 
-    artifact_errors = [error for error in (picks_error, projections_error, slate_error, capture_error, console_error, demo_error, replay_error, daily_error, demo_live_error, legacy_error, trader_error, nba_collector_error, nba_fixture_error, nba_clock_error) if error]
+    artifact_errors = [error for error in (picks_error, projections_error, slate_error, capture_error, console_error, demo_error, replay_error, daily_error, demo_live_error, legacy_error, trader_error, nba_collector_error, nba_fixture_error) if error]
     capture_generated_at = capture.get("generated_at")
     console_capture_generated_at = console.get("capture_generated_at")
     console_link_matches = bool(capture_generated_at) and console_capture_generated_at == capture_generated_at
-    fixture_clock = (
-        "FixtureClock" in nba_fixture
-        and 'monkeypatch.setattr(mod, "datetime"' in nba_fixture
-        and "StaleFixtureClock" in nba_clock
-        and 'monkeypatch.setattr(mod, "datetime", StaleFixtureClock)' in nba_clock
+    clock_independent_success = (
+        ("FixtureClock" in nba_fixture and 'monkeypatch.setattr(mod, "datetime"' in nba_fixture)
+        or all("now_fn" in text for text in (nba_collector, nba_fixture))
     )
-    injected_clock = all("now_fn" in text for text in (nba_collector, nba_fixture, nba_clock))
+    stale_regression = (
+        "def test_run_rejects_stale_schedule_without_writing_a_row" in nba_clock
+        or ("StaleFixtureClock" in nba_clock and 'assert summary["schedule_fresh"] is False' in nba_clock)
+    )
     nba_clock_guard = (
-        not (nba_collector_error or nba_fixture_error or nba_clock_error)
+        not (nba_collector_error or nba_fixture_error)
         and "MAX_SCHEDULE_AGE_H = 36" in nba_collector
+        and clock_independent_success
+        and stale_regression
         and 'assert summary["schedule_fresh"] is False' in nba_clock
-        and (fixture_clock or injected_clock)
     )
     checks: list[dict[str, Any]] = []
 
