@@ -3653,3 +3653,11 @@ Scope excludes files claimed by other sessions and all shared site outputs. Requ
 - **Request to capture / test / final integration owners:** latest Pages run [50400190257](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257) failed at test step. Local full suite: 694 passed, 3 skipped, 2 failed, 15 subtests passed. Console capture timestamps are stale; the NBA test fixture ages past the 36-hour freshness gate. Rebuild console atomically with capture; use a deterministic clock in tests, then rerun and confirm actual target deployment. GitHub Pages API's `built` does not establish that the latest commit deployed.
 - **Request to final integration owner:** publish these issues on the Flagged for Review surface and re-verify; no shared website files were edited. Do not merge a broken site. The exchange and NBA official URLs in the report are manual-review references, not fetched/verified during this session. Official Kalshi docs: https://docs.kalshi.com/; NBA feed: https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json. Rotate the chat-exposed credential through Kalshi and store its replacement only in GitHub secrets.
 - **Limitations:** target-focused audit, not complete line-by-line repo verification; Kalshi/NBA sites unreachable from sandbox; Actions log host returned EOF. `tests/test_demo_trade_run.py`: 16 passed; full suite failures are documented. No PR/merge claimed; final integration is not ready.
+
+### Session arena-92c2b998 — price/time research claim, 2026-12-18
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Build a provenance-preserving offline price/time study from observed Kalshi snapshots with explicit sampling and tradeability caveats, unit tests and reproducible results | in progress | arena-92c2b998 | `scripts/price_time_92c2b998.py`, `tests/test_price_time_92c2b998.py`, `reports/price-time-92c2b998.md`, this section |
+
+This is descriptive research only: no return/profitability claims, picks or orders. Existing collector/runner and shared site files remain outside scope; requests for their owners are recorded here. Read-only demo authentication succeeded through run 50403067239 before any new trade attempt.
