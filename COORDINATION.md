@@ -3656,3 +3656,14 @@ Claim recorded before work. Assigned Arena branch `arena/354535cb-zencoryx3` is 
 - Structural checks generated timestamp artifacts in `artifacts/site_check.json`, `docs/data/flagged.json`, and `docs/data/sources.json`; restored after audit. Report is the only additional file.
 - No live data source was queried and no order was placed. Official entry-point links are identified in the report but were not fetched; no current sports data is asserted verified. Chat-disclosed private key remains compromised; rotate it and use approved secret storage only.
 - GitHub-only request honored: no connectors used. Branch claim was committed and pushed to `arena/354535cb-zencoryx3`; remote branch did not exist, so the initial `git pull --rebase origin arena/354535cb-zencoryx3` returned “couldn't find remote ref”; push then created the assigned branch.
+
+## Session arena-354535cb — read-only Kalshi demo authentication probe
+
+Claim before implementation. Assigned branch `arena/354535cb-zencoryx3` remains fixed. Scope: new `.github/workflows/kalshi-readonly-auth.yml`, new `scripts/kalshi_readonly_auth.py`, new `tests/test_kalshi_readonly_auth.py`, and this section only. The workflow will be manual-dispatch only, pass the two named secrets as environment variables, make exactly one authenticated GET to demo `/portfolio/balance`, emit only success/failure (never body, key, signature, or account data), and contain no order/mutation calls.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 354-K1 | Implement read-only demo auth check with no secret/account output | in progress | arena-354535cb | new workflow/script/test + this section |
+| 354-K2 | Test locally with ephemeral Ed25519 key and invoke workflow; record only authentication status | in progress | arena-354535cb | same |
+
+Credential API inventory attempt: GitHub REST `GET /repos/itchywonton558-del/Zencoryx3/actions/secrets` returned 403 Resource not accessible by integration. This reveals no values; the manual workflow run will determine whether secrets are configured and authentication succeeds.
