@@ -1,19 +1,19 @@
 {
  "collector": "pipeline/collectors/nfl_web.py",
  "counts": {
-  "agreement_failures": 15,
+  "agreement_failures": 0,
   "final_candidates": 16,
   "flags_this_run": 0,
   "games_seen": 16,
-  "new_verified_this_run": 0,
+  "new_verified_this_run": 15,
   "pdf_failures": 0,
-  "player_log_rows": 0,
+  "player_log_rows": 752,
   "scoreboard_failures": 0,
   "scoreboards_fetched": 1,
-  "upcoming": 15,
+  "upcoming": 0,
   "weeks_fetched": 3
  },
- "generated_at": "2026-12-18T05:06:48Z",
+ "generated_at": "2026-12-18T05:13:43Z",
  "mode": "collect",
  "window": {
   "end": "2026-12-21",
