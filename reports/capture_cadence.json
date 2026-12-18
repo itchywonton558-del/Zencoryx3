@@ -1,0 +1,76 @@
+{
+  "schema": "capture_cadence/1",
+  "cron_minutes": 30,
+  "thresholds": {
+    "on_cadence_max_gap_min": 60,
+    "degraded_mean_gap_h": 2
+  },
+  "scheduled_runs": 8,
+  "failed_runs": 3,
+  "runs": [
+    {
+      "run_id": 50034715206,
+      "started_utc": "2026-12-17T10:45:32Z",
+      "conclusion": "success",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50034715206"
+    },
+    {
+      "run_id": 50108698524,
+      "started_utc": "2026-12-17T17:03:06Z",
+      "conclusion": "failure",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50108698524"
+    },
+    {
+      "run_id": 50161264969,
+      "started_utc": "2026-12-17T21:25:07Z",
+      "conclusion": "failure",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50161264969"
+    },
+    {
+      "run_id": 50196474368,
+      "started_utc": "2026-12-18T00:53:58Z",
+      "conclusion": "failure",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50196474368"
+    },
+    {
+      "run_id": 50238133690,
+      "started_utc": "2026-12-18T06:12:36Z",
+      "conclusion": "success",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50238133690"
+    },
+    {
+      "run_id": 50302120071,
+      "started_utc": "2026-12-18T13:10:27Z",
+      "conclusion": "success",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50302120071"
+    },
+    {
+      "run_id": 50358478330,
+      "started_utc": "2026-12-18T18:15:51Z",
+      "conclusion": "success",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50358478330"
+    },
+    {
+      "run_id": 50400001349,
+      "started_utc": "2026-12-18T22:17:04Z",
+      "conclusion": "success",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400001349"
+    }
+  ],
+  "status": "stalled",
+  "span_h": 35.53,
+  "gaps_min": [
+    377.6,
+    262.0,
+    208.8,
+    318.6,
+    417.9,
+    305.4,
+    241.2
+  ],
+  "mean_gap_min": 304.5,
+  "max_gap_min": 417.9,
+  "expected_runs": 72.1,
+  "observed_over_expected": 0.111,
+  "source": "gh run list export (see docstring for the command)"
+}

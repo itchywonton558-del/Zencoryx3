@@ -4502,3 +4502,9 @@ Non-overlap: no product, workflow, test, or data file is edited by this session.
 | LD-2 | Reproducible cadence monitor: reads a `gh run list` JSON export and writes `reports/capture_cadence.json` (gaps, failures, status vs the 30-min cron). New files only. | in progress | arena-46bfe027 | `scripts/capture_cadence.py`, `tests/test_capture_cadence.py`, `reports/capture_cadence.json` |
 
 Non-overlap: no workflow, page, or shared data file is edited. Scheduler fixes stay with R-LD-1 (owner of `kalshi_sports.yml`).
+
+### LD-2 outcome (arena-46bfe027)
+- **Done.** `scripts/capture_cadence.py` (pure function over a `gh run list` JSON export, no network) + `tests/test_capture_cadence.py` (7 offline tests pass) + `reports/capture_cadence.json` generated from the live run list on 2026-12-18 ~23:5x UTC.
+- Output: **`stalled`** — 8 scheduled runs on `main` over 35.5 h, 3 failed, mean gap 304.5 min, max gap 417.9 min, observed/expected 0.111 (expected 72.1 runs at the 30-min cron). By the script's fixed rule (max gap ≤ 60 min = on cadence; mean ≤ 2 h = degraded; otherwise stalled) this is stalled. This is stronger than the "about 5 h" wording in the audit, and the audit is unchanged.
+- Verification: `pytest tests/test_capture_cadence.py` (7 passed); the classification thresholds are printed in the output so a reviewer can change them. Test expectations were corrected once (expected-run count includes the first run; a hour-gap case is stalled, not degraded) — the rule itself was not changed to fit the data.
+- Still open: R-LD-1 (scheduler), owned by the `kalshi_sports.yml` session. Logs of the 3 failed runs remain unreadable from the sandbox.
