@@ -223,6 +223,24 @@
     </tbody>
   </table>
 
+  <h2>2026-12-18T23:55Z additions (<code>arena-1b496f4e</code>)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Suggestion</th><th>Status</th><th>Where / notes</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td class="mono">D13</td><td>Trader keyboard shortcuts (<code>1</code>–<code>6</code>)</td><td><span class="badge verified">done</span></td><td><code>docs/assets/js/command_center.js</code></td></tr>
+        <tr class="row-ok"><td class="mono">D15</td><td>JSON export links for review</td><td><span class="badge verified">done</span></td><td><code>docs/index.html</code> (CSV button still proposed)</td></tr>
+        <tr class="row-ok"><td class="mono">D16</td><td>Snapshot age / cadence badge across all key feeds</td><td><span class="badge verified">done</span></td><td><code>scripts/build_command_center.py</code> → <code>docs/index.html</code></td></tr>
+        <tr class="row-ok"><td class="mono">D17</td><td>Surface <code>paper_summary.json</code> beside separate observed demo card</td><td><span class="badge verified">done</span></td><td><code>docs/index.html</code></td></tr>
+        <tr><td class="mono">D18</td><td>Automated Supabase CLI deploy workflow (<code>SUPABASE_ACCESS_TOKEN</code>) + 405/401 probe</td><td><span class="badge unverified">proposed</span></td><td>Eliminates 90 KB inline MCP upload risk (E6-2)</td></tr>
+        <tr><td class="mono">D19</td><td>WebSocket / Supabase Realtime live ticker stream for <code>kalshi.html</code></td><td><span class="badge unverified">proposed</span></td><td>Sub-second updates without reload</td></tr>
+        <tr><td class="mono">D20</td><td>RSS &amp; official injury-diff auto-linker on ≥$0.10 jump pins</td><td><span class="badge unverified">proposed</span></td><td>Source-backed move explanations</td></tr>
+        <tr><td class="mono">D21</td><td>Nightly auto-mirror from <code>command_center.json</code> to Notion &amp; Sheets</td><td><span class="badge unverified">proposed</span></td><td>Prevents mirror drift</td></tr>
+        <tr><td class="mono">D22</td><td>Add 7 <code>index-linked</code> pages to shared <code>site.js</code> NAV + wire <code>build_command_center.py</code> in <code>pages.yml</code></td><td><span class="badge unverified">proposed</span></td><td>Cross-scope request logged in <code>COORDINATION.md</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <h2>Infrastructure proposals</h2>
   <ul class="prose">
     <li><strong>Supabase schema (proposed, not applied):</strong> <code>sources</code>,

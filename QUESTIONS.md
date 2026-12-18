@@ -148,3 +148,19 @@ replay's graded rows cannot be mistaken for a track record.
   pre-registered, not starved of data.
 - **Q-94 (open):** How much of Avdija's 9/10 at 20+ PTS survives POR's five-man absences? His one
   miss was a 15:04 game; the replacement-minutes model is unquantified pending the 5:00 PM report.
+
+
+---
+
+## Status updates & new questions — 2026-12-18T23:55Z (`arena-1b496f4e`)
+
+### Earlier questions updated by observed `2026-12-18` evidence
+- **Q1 (DraftKings odds feed):** *IN FLIGHT* — open PR `#206` (`arena/1242aca9-zencoryx3`) proposes a provenance-verified 5-league DK capture feed (`dk_capture.yml`, `data/dk/*`). On `main`, `morning_props.json` still records `dk_odds_captured: false` (`IRR-DK-ODDS`).
+- **Q2 (Kalshi demo auth & rotation):** *PARTIAL (auth resolved, rotation open)* — signed read auth is verified `HTTP 200` on `main` (`data/demo/probe.json`, balance `$4,982.2201`, `14` exchange positions at `2026-12-18T23:42:26Z`). Owner confirmation that the chat-pasted key (`X24-37` / F-03) was rotated remains **OPEN**.
+- **Q3 / Q4 / Q16 (5-league game logs):** *LARGELY UNBLOCKED* — `docs/data/game_logs.json` (`2026-12-18T23:28:42Z`) now carries `107,542` rows across all 5 leagues (`NBA 10,185 · NFL 427 · NCAAF 73 · NCAAB-M 49,216 · NCAAB-W 47,641`), though single-authority conflict resolution & NFL snap counts remain open.
+- **Q6 (Kalshi sports series):** *PARTIAL* — `edge_board.json` confirmed HTTP 200 series for `KXNBAGAME/PTS/REB/AST/PRA`, `KXNFLGAME/PASSYDS/RECYDS`, `KXNCAAFGAME`, `KXNCAABGAME`, `KXNCAAWBGAME` (and HTTP 404 for `KXNBATHREES`, `KXNFLRUSHYDS`, `KXNFLRECEPTIONS`, `KXNCAABPTS`, `KXNCAAWBPTS`).
+
+### New open questions for owner decision
+- **Q19 (Supabase `zencoryx3-demo` v17 deploy):** Will you run `supabase functions deploy zencoryx3-demo --no-verify-jwt --project-ref feaxzaenefobyfiuyyur` (or add `SUPABASE_ACCESS_TOKEN` for an Actions deploy job)? Live v16 lacks the POST-only + `x-relay-token` gate and `auth_mode: "token"`.
+- **Q20 (Vercel relay SSO protection & legacy projects):** Should `zencoryx3-demo-relay` keep `ssoProtection` enabled (blocking external probes with `302/401`) and retire legacy projects `server` (`ERROR`) and `zencoryx-kalshi-demo` (`BLOCKED`), or standardize solely on Supabase Edge + GitHub runners?
+- **Q21 (`z7_ticks` 762,571-row export, `X24-44`):** Should the Supabase `z7_ticks` dataset be exported into versioned Parquet/external storage for reproducible out-of-sample time–price validation, or left query-only inside Supabase?
