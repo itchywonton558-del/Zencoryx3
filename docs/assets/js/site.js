@@ -11,6 +11,7 @@
     { label: "Surfaces", links: [
       ["projections.html", "Projections (safe)"],
       ["picks.html", "Picks (gated)"],
+      ["morning-props.html", "Morning props (9-of-10)"],
       ["flagged.html", "Flagged for review"],
     ]},
     { label: "Data", links: [

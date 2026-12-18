@@ -1500,3 +1500,48 @@ Claim scope is limited to the files listed above. No credential values will be u
 
 ### Log (arena-4a4ab24f)
 - 2026-12-17 15:40Z: Claim written before touching any other file. Baseline = origin/main `07768d0` (includes PR #79 credential hardening). `fetch_page` confirmed able to reach official sources (nba.com standings fetched live) — line-by-line verification is possible from this session, unlike earlier sandboxes that recorded egress blocks for platform fetchers.
+
+---
+
+## arena/4a4ab24f-zencoryx3 — Morning props run (AM2/AM3), 2026-12-17
+
+**Scope claimed (AM1–AM7 board):** morning player-prop review + picks/ledger/prereg publication,
+marketlab replay usage, dashboard interactivity, stale-PR integration queue, PR→main→Pages. Avoids
+the 3 files of arena-259925ea (logged at claim). This section and the new paths below are this
+session's writes.
+
+**Done this pass:**
+- Captures in `data/inputs/morning/2026-12-17/`: `game_logs.json` (6 NBA players, 90 parity-checked
+  rows from official NBA.com boxscores-traditional; one REB split blanked+flagged per no-inference
+  rule), `injury_report.json` (official 10:00 AM PDF parsed, revision+retrieval times), `board.json`
+  (DK event/player IDs + SGP threshold legs; DK odds IRR-DK-ODDS), `slates.json` (NBA/NFL/NCAAB-M/W/NCAAF).
+- `scripts/morning_props.py` — `--from-captures` runner (wraps `python/props_engine.py`):
+  projection vs bet surface split, S7 gates (edge, disagreement, luck z ≥20g, rotation verified,
+  executable-side book rule), S8 parlay board (9/10 legs, naive vs measured-rho joint).
+- Pre-registrations frozen before first evaluation: `PRE_REGISTRATIONS/S7-prop-singles-price-edge.md`
+  (+.sha256), `PRE_REGISTRATIONS/S8-morning-9of10-parlay.md` (+.sha256), machine `prereg/S7_*` +
+  `prereg/S8_*` via core.prereg.freeze (check-site prereg_verified now 9).
+- Site: `docs/morning-props.html` (+ nav link in `docs/assets/js/site.js`), payload
+  `docs/data/morning_props.json`. Reports: `reports/morning/2026-12-17-props.md`; suggestions
+  S-91..94, questions Q-91..94, limitations appended.
+- Verification: `pytest tests/ python/tests` **454 passed** (8 new: parity, gates, no-invented-prices,
+  prereg seals); `pipeline.cli check-site` ok (26 pages, ledger ok, prereg 9); `node tools/smoke_pages.mjs`
+  all 26 pages clean.
+
+**Board result (2026-12-17):** 0 bets, 1 conditional (Flagg 4+ STOCK, edge +12.4¢, blocked: luck
+sample <20g + DAL report NOT YET SUBMITTED), 6 parlay pairs (projections — DK parlay prices
+IRR-DK-ODDS). Gafford 2+ STOCK 9/10 vetoed: estimator disagreement 0.21 + luck z +4.08. Details:
+`reports/morning/2026-12-17-props.md`.
+
+**REQ (integration owner, `pipeline/build/build_site.py` build_flagged + docs/data/flagged.json):**
+please add flagged rows: F-MP-1 "DK odds unrecoverable (IRR-DK-ODDS) — parity price gap",
+F-MP-2 "Gafford 2+ STOCK 9/10 run luck-flagged (z +4.08) + estimator disagreement 0.21",
+F-MP-3 "DAL/IND injury reports NOT YET SUBMITTED at 10:00 AM revision", and REQ-M3's F-XV3-1..4 so a
+rebuild does not drop them. Not edited here to avoid clashing with claimed scopes.
+
+**REQ-M4 (this session, next pass):** validate a genuinely independent E2 (team pace/defense context
+from verified_inputs) on the captured logs; measure E1/E2 error correlation; until then
+`estimators_independent_validated` stays false and the independence claim is withheld.
+
+**Note for stale-PR queue (AM6):** PRs #23/#31/#34/#42/#53/#70 reviewed for integration next pass;
+no merges performed in this commit.

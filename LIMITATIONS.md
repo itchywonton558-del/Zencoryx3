@@ -174,3 +174,18 @@ Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a
   the runner is correct and fail-closed, but `data/inputs/` has no adapter feeding it, so the
   published picks surface stays empty (F-22). The 9-of-10 / rho-parlay maths is unit-tested
   against synthetic fixtures only.
+
+## 2026-12-17 — Morning props run (arena-4a4ab24f)
+
+- **DraftKings odds values are unrecoverable** through available tooling (SPAs render names but not
+  numeric odds; the two candidate APIs return SPA HTML / 500). DK-derived rows show the captured SGP
+  leg text and an `unverified (IRR-DK-ODDS)` price cell — never a guessed number. Parlays cannot
+  become bets without a verified parlay price (S8).
+- **Sandbox egress** (github.com/npmjs/pypi only) blocks nba.com/kalshi/draftkings from bash — live
+  capture runs through fetch-page tooling now and a `--fetch` CI job (GitHub runners) later; the
+  runner has a documented `--from-captures` mode for exactly this split.
+- **Injury revision timing:** the 10:00 AM official PDF had DAL & IND as NOT YET SUBMITTED; rotation
+  gates for those teams stay closed until a submitted revision. Rows say so rather than assuming
+  active.
+- **One captured cell group was blanked, not guessed** (Gafford 2026-11-02 OREB/DREB split failed
+  parity). REB was retained from the capture; the split cells are null with a capture_flag.
