@@ -23,6 +23,16 @@
     "supabase",
     "vercel"
   ],
+  "cross_scope_blocker": {
+    "actual_resolutions_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
+    "expected_resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
+    "owner_pr": 193,
+    "owner_pr_head": "9fd0ea5e71ee97b7333242067b58a3fea8e566c6",
+    "owner_pr_mergeable": "CONFLICTING",
+    "owner_pr_rebuilt_document_hashes": "ticks and resolutions both match",
+    "owner_pr_required_check": "success",
+    "request": "REQ-862-01"
+  },
   "data_class": "LOCAL-ARITHMETIC-TEST-FIXTURE",
   "fixture_scenarios": [
     {
@@ -526,6 +536,7 @@
     "uncharted_rows": 1
   },
   "generated_at": "2026-12-18T23:28:12Z",
+  "integration_head_at_verification_update": "818ff71958aa10e23c453e7d15bb1268dd1a50d2",
   "is_live_market_evidence": false,
   "legacy_snapshot_audit": {
     "data_class": "LEGACY-UNVERIFIED",
@@ -822,6 +833,23 @@
         "tests/test_kalshi_tracker_page.py"
       ]
     },
+    "current_head_github_ci": {
+      "cause": "cross-scope REQ-862-01 robustness resolutions hash mismatch",
+      "runs": [
+        50410704866,
+        50410731768,
+        50411162391,
+        50411168676
+      ],
+      "status": "failed"
+    },
+    "exact_integration_head": {
+      "diagnostic_with_only_that_assertion_deselected": "897 passed, 1 skipped, 1 deselected, 15 subtests passed",
+      "failed_test": "tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs",
+      "head": "818ff71958aa10e23c453e7d15bb1268dd1a50d2",
+      "remaining_local_ci_battery": "passed: relay, preregistrations, builds, falsification, 112 unittest tests, compile/ledger/site checks, 37/37 pages, tracker, browser ledger",
+      "unmodified_full_suite": "897 passed, 1 skipped, 15 subtests passed, 1 failed"
+    },
     "full_python_suite": {
       "result": "881 passed, 15 subtests passed",
       "scope": "Pre-rebase code-identical worktree; current-head CI remains separately required"
@@ -840,5 +868,6 @@
       "result": "passed",
       "secret_scan_hits": 0
     }
-  }
+  },
+  "verification_updated_at": "2026-12-18T23:36:59Z"
 }
