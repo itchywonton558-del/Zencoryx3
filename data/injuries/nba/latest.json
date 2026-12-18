@@ -1,17 +1,17 @@
 {
  "changes_vs_previous": [],
- "generated_at": "2026-12-18T15:07:46Z",
- "hub_sha256": "43d82316de701c7648bd8ad8d4165c2eea5ffe13940d7b0d923a88957256cbd4",
+ "generated_at": "2026-12-18T20:38:37Z",
+ "hub_sha256": "e6242ab500693d1da00e854ee0b116e87c3f959f2c26bb75f827953633403c93",
  "hub_url": "https://www.nba.com/players/injury-report",
  "league": "NBA",
- "pdf_sha256": "24a0d744de410a25c311c69a59ca36ef9a3e78d97618695e07bd7147482d8ada",
- "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_10_00AM.pdf",
- "previous_pdf_sha256": "3b6846142bc72f6a1531320e606a87c97dcffaa3c58c616fa582e497635fa737",
- "previous_pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_09_45AM.pdf",
- "previous_retrieved_at": "2026-12-18T15:07:47Z",
- "previous_revision_label": "2026-12-18 09:45 AM ET",
- "retrieved_at": "2026-12-18T15:07:47Z",
- "revision_label": "2026-12-18 10:00 AM ET",
+ "pdf_sha256": "b3731e0082d4504f89a77dc3674d12ae7da511d2a27c9abdc51d607607ac75fd",
+ "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_03_30PM.pdf",
+ "previous_pdf_sha256": "e04f27a7e32d792e903b7bb89cb49c7e3c11bc007823883ef6c1e43be958fccc",
+ "previous_pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_03_15PM.pdf",
+ "previous_retrieved_at": "2026-12-18T20:38:39Z",
+ "previous_revision_label": "2026-12-18 03:15 PM ET",
+ "retrieved_at": "2026-12-18T20:38:39Z",
+ "revision_label": "2026-12-18 03:30 PM ET",
  "rows": [
   {
    "game_date": "12/18/2026",
@@ -37,7 +37,7 @@
    "matchup": "GSW@TOR",
    "player": "Green, Draymond",
    "reason": "Injury/Illness - Left Abdominal Injury Management",
-   "status": "Questionable",
+   "status": "Out",
    "team": "Golden State Warriors"
   },
   {
@@ -173,6 +173,15 @@
    "player": "Okpara, Felix",
    "reason": "G League - Two- Way",
    "status": "Out",
+   "team": "Washington Wizards"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:00(ET)",
+   "matchup": "NYK@WAS",
+   "player": "Sarr, Alex",
+   "reason": "Injury/Illness - Illness",
+   "status": "Questionable",
    "team": "Washington Wizards"
   },
   {
@@ -361,7 +370,7 @@
    "matchup": "CLE@DET",
    "player": "Green, Javonte",
    "reason": "Injury/Illness - Left Adductor Strain",
-   "status": "Doubtful",
+   "status": "Out",
    "team": "Detroit Pistons"
   },
   {
@@ -371,6 +380,15 @@
    "player": "Joe, Isaiah",
    "reason": "Injury/Illness - Illness",
    "status": "Questionable",
+   "team": "Detroit Pistons"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "CLE@DET",
+   "player": "Jones, Isaac",
+   "reason": "G League - Two- Way",
+   "status": "Out",
    "team": "Detroit Pistons"
   },
   {
@@ -397,7 +415,7 @@
    "matchup": "CLE@DET",
    "player": "Reed, Paul",
    "reason": "Injury/Illness - Right Ankle Sprain",
-   "status": "Doubtful",
+   "status": "Out",
    "team": "Detroit Pistons"
   },
   {
@@ -416,6 +434,15 @@
    "player": "Bitadze, Goga",
    "reason": "Injury/Illness - Face mask",
    "status": "Available",
+   "team": "Orlando Magic"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "ORL@BKN",
+   "player": "Carter Jr., Wendell",
+   "reason": "Injury/Illness - Left Ankle Sprain",
+   "status": "Questionable",
    "team": "Orlando Magic"
   },
   {
@@ -453,6 +480,15 @@
    "reason": "Injury/Illness - Left Ankle Sprain",
    "status": "Out",
    "team": "Orlando Magic"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "07:30(ET)",
+   "matchup": "ORL@BKN",
+   "player": "Demin, Egor",
+   "reason": "Injury/Illness - Illness",
+   "status": "Questionable",
+   "team": "Brooklyn Nets"
   },
   {
    "game_date": "12/18/2026",
@@ -505,7 +541,7 @@
    "matchup": "ORL@BKN",
    "player": "Wagner, Moritz",
    "reason": "Injury/Illness - Left Knee Injury Management",
-   "status": "Probable",
+   "status": "Available",
    "team": "Brooklyn Nets"
   },
   {
@@ -827,9 +863,45 @@
    "game_date": "12/18/2026",
    "game_time": "08:00(ET)",
    "matchup": "LAC@MIA",
+   "player": "Goldin, Vladislav",
+   "reason": "G League - Two- Way",
+   "status": "Out",
+   "team": "Miami Heat"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": "Johnson, Keshad",
+   "reason": "G League - Two- Way",
+   "status": "Out",
+   "team": "Miami Heat"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
    "player": "Larsson, Pelle",
    "reason": "Injury/Illness - Left Ankle Sprain",
    "status": "Available",
+   "team": "Miami Heat"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": "Mitchell, Davion",
+   "reason": "Injury/Illness - Bilateral Hamstring Soreness",
+   "status": "Doubtful",
+   "team": "Miami Heat"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "LAC@MIA",
+   "player": "Wiggins, Andrew",
+   "reason": "Personal Reasons",
+   "status": "Out",
    "team": "Miami Heat"
   },
   {
@@ -901,7 +973,7 @@
    "matchup": "LAL@MIN",
    "player": "Hyland, Bones",
    "reason": "Injury/Illness - Right Ankle Sprain",
-   "status": "Questionable",
+   "status": "Available",
    "team": "Minnesota Timberwolves"
   },
   {
@@ -910,7 +982,7 @@
    "matchup": "LAL@MIN",
    "player": "Kuminga, Jonathan",
    "reason": "Injury/Illness - Right Foot Inflammation / Soreness Shannon",
-   "status": "Questionable",
+   "status": "Available",
    "team": "Minnesota Timberwolves"
   },
   {
@@ -919,7 +991,7 @@
    "matchup": "LAL@MIN",
    "player": "Jr, Terrence",
    "reason": "Injury/Illness - Left Wrist Contusion",
-   "status": "Questionable",
+   "status": "Out",
    "team": "Minnesota Timberwolves"
   },
   {
@@ -964,7 +1036,7 @@
    "matchup": "PHX@MIL",
    "player": "Ament, Nate",
    "reason": "Injury/Illness - Lumbar Spine Spasm",
-   "status": "Doubtful",
+   "status": "Out",
    "team": "Milwaukee Bucks"
   },
   {
@@ -1000,7 +1072,16 @@
    "matchup": "PHX@MIL",
    "player": "Kuzma, Kyle",
    "reason": "Injury/Illness - Right Adductor Injury Management",
-   "status": "Probable",
+   "status": "Available",
+   "team": "Milwaukee Bucks"
+  },
+  {
+   "game_date": "12/18/2026",
+   "game_time": "08:00(ET)",
+   "matchup": "PHX@MIL",
+   "player": "LeVert, Caris",
+   "reason": "Injury/Illness - Left Knee Soreness",
+   "status": "Questionable",
    "team": "Milwaukee Bucks"
   },
   {
@@ -1117,7 +1198,7 @@
    "matchup": "SAC@NOP",
    "player": "McGowens, Bryce",
    "reason": "Injury/Illness - Flu- Like Symptoms",
-   "status": "Questionable",
+   "status": "Out",
    "team": "New Orleans Pelicans"
   },
   {
