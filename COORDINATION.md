@@ -3419,3 +3419,53 @@ Scope boundaries: no edits to shared site data/navigation, workflows, trading co
 - Irregularities logged: (1) `docs/data/picks.json` is older than the 02:59 props-board artifact and must be rebuilt; (2) current props board contains 8 NFL rows only, no 9-of-10 candidates, no DK prices, no parlay cards, and no other requested league rows; (3) slate gates remain blocked and the injury snapshot is dated Dec 17; (4) replay report has negative aggregate P&L and no robust strategy, while 1,415 replay trades remain open; (5) demo account evidence is only 4/200 settled, auth is false and reconciliation was skipped; (6) chat-exposed key must be revoked/rotated; (7) the Pages API briefly reported a legacy build error during concurrent deployment, then returned `built` for `b98b5a1` at 03:08:25Z and `b3ea8dd` at 03:15Z; public HTTP content remains unverified; (8) non-GitHub connected services were not queried, as required by GitHub-only scope.
 - Sources checked as local artifacts and implementation: `docs/data/{picks,props_board,kalshi_sports,slate,injuries}.json`, `data/marketlab/report.json`, `data/demo/{summary,ledger}.json*`, `pipeline/cli.py`, `scripts/demo_trade_run.py`, and GitHub Pages Actions/API metadata. External sports, sportsbook and Kalshi page contents were not fetched; every official source URL in the report is a manual-review pointer, not a claim of fresh retrieval.
 - No credential material was copied or used; no order was placed; no Vercel/Supabase/Linear/Notion/Google tools were used.
+  retained, and no causal news links absent evidence. Current branch has not yet been PR-merged;
+  PR #120's separate conflicting work remains owned by arena-c4ab8e31.
+---
+
+## Session `arena/24596e76-zencoryx3` — 2026-12-18 (official NCAA + NFL collectors: results feed & player game logs)
+
+Fixed Arena branch: `arena/24596e76-zencoryx3`, based on `1f3fe29` (= `origin/main` at claim
+time; re-integrated with main before the PR). Claimed before any file change. Baseline verified
+before starting: `pytest tests/` **596 passed, 15 subtests**, `pytest python/tests` **24 passed**,
+`pipeline.cli check-site` **ok (30 pages, gate honesty true)**. Working tree clean at claim.
+
+**Why this scope:** the runner source probe validated `ncaa.com` scoreboards (MBB/WBB/FBS) and
+`nfl.com` as reachable, and `pipeline/collectors/nba_web.py` already collects NBA results, player
+game logs and injury PDFs — but there is **no NCAA or NFL collector**, so the official per-game
+result feed, the player-game-log coverage requirement, and the 9-of-10 evidence base stay empty
+outside the NBA (CSV feeds are header-only; `data/game_logs/` has only `nba/`). This session
+builds the missing collectors as new files only.
+
+**Non-overlap statement.** Not editing: `pipeline/collectors/nba_web.py`, `nba_cdn.py`,
+`kalshi_live.py`, `sports_refs.py`; `pipeline/build/build_site.py` (PR #120 conflict zone);
+`docs/assets/js/site.js` (shared nav); any existing `docs/*.html`; existing
+`data/results/nba_*`, `data/game_logs/nba/*`, `data/injuries/**`; `relay/**`, `supabase/**`,
+`data/demo_exec/**` (arena-e6a93597); `edgeboard/**`, `scripts/kalshi_sports.py`,
+`scripts/build_cross_venue.py`, PR #120 files (arena-c4ab8e31); existing workflow files (new
+workflow file only); `python/**`, `src/**`, `LIMITATIONS.md`. Cross-scope needs are logged as
+requests below. Hard rules: no credential material in any file/log/dispatch; the chat-exposed
+Kalshi key is not used; every published row carries its official source URL, retrieval time and
+SHA-256; values that cannot be confirmed stay blank and flagged; no inferred numbers.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 24596-1 | Claim + baseline verification (suites, check-site) before starting | done | arena-24596e76 | this section |
+| 24596-2 | NCAA collector: `pipeline/collectors/ncaa_web.py` for NCAAB-M, NCAAB-W, NCAAF — official ncaa.com scoreboard → per-game results (date, teams, final score, period scores when published) + player game logs from official box-score pages; every row carries source URL + retrieved_at + sha256; observed-structure parsers only | in progress | arena-24596e76 | `pipeline/collectors/ncaa_web.py` (new), `tests/test_ncaa_web.py` (new), `data/results/ncaa_results_web.json` (new), `data/game_logs/{ncaab_m,ncaab_w,ncaaf}/` (new), `data/verification/ncaa_*` (new) |
+| 24596-3 | NFL collector: `pipeline/collectors/nfl_web.py` — official nfl.com scores/box → results rows + passing/rushing/receiving player game logs, same provenance contract | pending | arena-24596e76 | `pipeline/collectors/nfl_web.py` (new), `tests/test_nfl_web.py` (new), `data/results/nfl_results_web.json` (new), `data/game_logs/nfl/` (new), `data/verification/nfl_*` (new) |
+| 24596-4 | Runner workflow `.github/workflows/multi_web_collect.yml` (new file only): dispatch + daily cron, browser-UA, pytest gate, `[skip ci]` data commits; capture verbatim run evidence | pending | arena-24596e76 | `.github/workflows/multi_web_collect.yml` (new) |
+| 24596-5 | Publish the new feeds without shared-file edits: new builder + new page + nav handled per integration rules (request if `site.js` append is needed) | pending | arena-24596e76 | new files only (+ logged request) |
+| 24596-6 | Verification pass (both suites, check-site, secret scan, row-provenance audit) + sources/irregularities record | pending | arena-24596e76 | `reports/verification-2026-12-18-24596e76.md` (new), this section |
+| 24596-7 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena-24596e76 | PR + this section |
+
+### Requests to owning sessions (not edited here)
+- **REQ-24596-01 (integration owner):** after this session's PR merges, add a nav link to the new
+  collected-feeds page (if built) — `docs/assets/js/site.js` is not edited here.
+- **REQ-24596-02 (operator):** rotate the chat-exposed Kalshi key (pre-existing L-02 / F-03);
+  never read or used by this session.
+
+### Log
+- 2026-12-18 (24596e76): Claim committed before any file change; baseline green (596+15 / 24 /
+  check-site 30 pages). Reachability evidence relied on: `reports/runner_sources_probe.md`
+  (ncaa.com scoreboards 200 under all three profiles; nfl.com 200 under all three) and this
+  session's own agent-channel reads of ncaa.com/DraftKings pages.
