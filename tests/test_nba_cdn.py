@@ -2,7 +2,6 @@
 import json
 import os
 import sys
-from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -10,9 +9,9 @@ from pipeline.collectors.base import Fetch
 from pipeline.collectors.nba_cdn import parse_final_games, verify_box, run as nba_run
 
 
-def _schedule_body(meta_time="2026-12-17T00:00:00Z"):
+def _schedule_body():
     return json.dumps({
-        "meta": {"time": meta_time},
+        "meta": {"time": "2026-12-17T00:00:00Z"},
         "leagueSchedule": {
             "seasonYear": "2026-27",
             "gameDates": [
@@ -99,6 +98,13 @@ def test_run_fail_closed_on_network_error(tmp_path, monkeypatch):
 
 def test_run_writes_verified_row(tmp_path, monkeypatch):
     import pipeline.collectors.nba_cdn as mod
+    # Keep the mocked schedule fresh without changing production freshness checks.
+    class FixtureClock(mod.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 17, 1, tzinfo=mod.timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(mod, "datetime", FixtureClock)
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
@@ -107,7 +113,7 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
         if "scheduleLeagueV2" in url:
             return Fetch(url=url, ok=True, status=200,
                          retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
-                         body=_schedule_body(datetime.now(timezone.utc).isoformat()))
+                         body=_schedule_body())
         return Fetch(url=url, ok=True, status=200,
                      retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
                      body=_box_body())
@@ -127,11 +133,14 @@ def test_run_rejects_stale_schedule_metadata(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
     calls = []
 
+    stale_schedule = json.loads(_schedule_body())
+    stale_schedule["meta"]["time"] = "2020-01-01T00:00:00Z"
+
     def fake_fetch(url):
         calls.append(url)
         return Fetch(url=url, ok=True, status=200,
                      retrieved_at="2020-01-01T00:00:00Z", sha256="abc123",
-                     body=_schedule_body("2020-01-01T00:00:00Z"))
+                     body=json.dumps(stale_schedule).encode())
 
     summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
     assert summary["schedule_fresh"] is False
