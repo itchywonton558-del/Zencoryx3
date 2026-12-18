@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "session": "arena-6e528b98",
   "branch": "arena/6e528b98-zencoryx3",
-  "generated_at": "2026-12-18T22:51:56.920023Z",
+  "generated_at": "2026-12-18T22:58:41.516837Z",
   "data_class": "LOCAL_STATIC_AUDIT",
   "decision": "NO_BET",
   "decision_reason": "External sources and authenticated account state were not verified; blocking checks remain.",
@@ -22,7 +22,7 @@
     "projection_publishable": false,
     "projection_rows": 0,
     "demo": {
-      "generated_at": "2026-12-18T22:51:04Z",
+      "generated_at": "2026-12-18T22:54:25Z",
       "data_class": "OBSERVED",
       "auth_ok": true,
       "reachable": true,
@@ -65,7 +65,7 @@
       "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice."
     },
     "private_key_scan": {
-      "files_scanned": 1379,
+      "files_scanned": 1387,
       "files_skipped": 0,
       "private_key_blocks_found": 0,
       "scan_error": null,
@@ -74,7 +74,7 @@
     "handoff_reconciliation": {
       "capture_generated_at": "2026-12-18T22:17:37Z",
       "console_capture_generated_at": "2026-12-18T22:17:37Z",
-      "console_generated_at": "2026-12-18T22:29:20Z",
+      "console_generated_at": "2026-12-18T22:47:43Z",
       "console_link_matches": true,
       "nba_clock_guard_present": true
     },
@@ -173,7 +173,7 @@
       "id": "tracked_key_scan",
       "status": "pass",
       "title": "No complete private-key PEM block found in tracked files",
-      "observation": "{\"files_scanned\": 1379, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
+      "observation": "{\"files_scanned\": 1387, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
       "evidence": [
         "tracked files"
       ],
@@ -187,7 +187,7 @@
       "id": "demo_account_evidence",
       "status": "unverified",
       "title": "Demo account state is not independently verified",
-      "observation": "{\"auth_ok\": true, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T22:51:04Z\", \"http_status\": 200, \"net_pnl_usd_settled\": 0.14, \"portfolio_recorded\": true, \"reachable\": true, \"reconcile\": {\"fills_adopted\": 0, \"fills_fetch\": {\"error\": null, \"fetched\": 79, \"ok\": true}, \"orders_adopted\": 0, \"orders_fetch\": {\"error\": null, \"fetched\": 66, \"ok\": true}, \"total_adopted\": 0}, \"settled_total\": 4}",
+      "observation": "{\"auth_ok\": true, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T22:54:25Z\", \"http_status\": 200, \"net_pnl_usd_settled\": 0.14, \"portfolio_recorded\": true, \"reachable\": true, \"reconcile\": {\"fills_adopted\": 0, \"fills_fetch\": {\"error\": null, \"fetched\": 79, \"ok\": true}, \"orders_adopted\": 0, \"orders_fetch\": {\"error\": null, \"fetched\": 66, \"ok\": true}, \"total_adopted\": 0}, \"settled_total\": 4}",
       "evidence": [
         "data/demo/summary.json"
       ],
@@ -334,7 +334,7 @@
       "id": "REQ-6E528-03",
       "owner": "live-console owner",
       "status": "resolved_in_this_branch",
-      "request": "Capture generated_at=2026-12-18T22:17:37Z matches console capture_generated_at=2026-12-18T22:17:37Z; console generated_at=2026-12-18T22:29:20Z is a separate build timestamp."
+      "request": "Capture generated_at=2026-12-18T22:17:37Z matches console capture_generated_at=2026-12-18T22:17:37Z; console generated_at=2026-12-18T22:47:43Z is a separate build timestamp."
     },
     {
       "id": "REQ-6E528-04",

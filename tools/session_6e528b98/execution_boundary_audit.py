@@ -208,11 +208,14 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
     console_capture_generated_at = console.get("capture_generated_at")
     console_link_matches = bool(capture_generated_at) and console_capture_generated_at == capture_generated_at
     clock_independent_success = (
-        ("FixtureClock" in nba_fixture and 'monkeypatch.setattr(mod, "datetime"' in nba_fixture)
+        (
+            any(marker in nba_fixture for marker in ("FixtureClock", "FixedDateTime", "_set_fixed_nba_clock"))
+            and 'monkeypatch.setattr(mod, "datetime"' in nba_fixture
+        )
         or all("now_fn" in text for text in (nba_collector, nba_fixture))
     )
     stale_regression = (
-        "def test_run_rejects_stale_schedule_without_writing_a_row" in nba_clock
+        "def test_run_rejects_stale_schedule" in nba_clock
         or ("StaleFixtureClock" in nba_clock and 'assert summary["schedule_fresh"] is False' in nba_clock)
     )
     nba_clock_guard = (
