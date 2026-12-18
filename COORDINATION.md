@@ -4997,8 +4997,8 @@ normally. No files were changed during that investigation.
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | B-1 | Sync, read the board, avoid active scopes, and run baseline verification | in progress | arena-beb60113 | this section only |
-| B-2 | Run a GitHub Actions read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | claimed | arena-beb60113 | new `.github/workflows/beb60113_readonly_capture.yml`, `scripts/beb60113_kalshi_capture.py`, `tests/test_beb60113_kalshi_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
-| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | claimed | arena-beb60113 | same new session-owned paths only |
+| B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | claimed | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | claimed | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
 | B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | claimed after B-2/B-3 | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
 
 Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
