@@ -3761,3 +3761,31 @@ from verified_inputs) on the captured logs; measure E1/E2 error correlation; unt
 
 **Note for stale-PR queue (AM6):** PRs #23/#31/#34/#42/#53/#70 reviewed for integration next pass;
 no merges performed in this commit.
+
+### arena/4a4ab24f-zencoryx3 — integration record + time-price research pass (2026-12-18Z)
+
+- **PR #169 MERGED** (morning props run 2026-12-17: captures, frozen S7/S8, runner, picks page).
+  https://github.com/itchywonton558-del/Zencoryx3/pull/169 — merged after 3 union-resolve rounds
+  with main (COORDINATION/LIMITATIONS/QUESTIONS/SUGGESTIONS/LOCKFILE/site.js nav preserved both
+  sides; adopted main's generalized demo-safety probe assertions over this session's simpler edit).
+  Pages deploy triggered on merge (in progress at record time).
+- **Kalshi demo auth: read-only check SUCCEEDED.** `gh workflow run demo_trades.yml -f mode=probe`
+  (run 50404841312, 2026-12-18T22:49:22Z): auth_ok=true, auth_status=200, balance_cents=498615
+  (read-only). No key material printed/saved/committed. Secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY
+  are configured in Actions (owner-provisioned). Demo trade cycles dispatched:
+  demo_trades mode=cycle (jump-fade,1ct) — first dispatch cancelled by push-concurrency, re-run
+  pending; demo_cycle engine=jumpfade mode=live (run 50405019204) in progress.
+- **Time x price research pass (session mandate: price/time relationship for contracts/perps):**
+  `scripts/time_price_analysis.py` over 19,106 tick rows + 2,564 candle rows (1,322 markets, 4,576
+  price deltas). Findings (EXPLORATORY, strategy_claimed=false): (1) volatility term structure —
+  jump rate 3.3% (>24h) → 55.6% (1–6h), median |Δ|/30min 0.0048 → 0.0704; 0–15m n=2 flagged; (2)
+  lag-1 autocorrelation negative in all families (crypto-15m perp-like −0.50 strongest; NCAAB +0.04);
+  (3) post-≥10¢-jump reversion share 52.4% (273 jumps) — thin, NOT an edge alone. Dust rows (10,375)
+  counted, never priced. Outputs: data/marketlab/time_price_stats.json, docs/data/time_price.json,
+  docs/time-price.html (+nav), reports/time-price/2026-12-18.md, tests/test_time_price_analysis.py.
+- **Takeover note (60-min rule):** this session edited tests/test_a8bcc84c_demo_safety.py (stale
+  auth_ok assertion) mid-merge; main's session then landed a better generalized version which was
+  adopted. Original credential-audit claim (06dc612) treated as stale; no other files touched.
+- **S7 ID collision note:** prereg/ now holds S7_prop_singles_price_edge + S8_morning_9of10_parlay
+  (this session) and S7_props_two_estimator (main session). Distinct full IDs, both in LOCKFILE;
+  future numbering should start at S9 to avoid prefix confusion.

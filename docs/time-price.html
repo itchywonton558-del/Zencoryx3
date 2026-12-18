@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time &amp; price · Zencoryx3</title>
+<meta name="description" content="Exploratory analysis of the relationship between time and price for Kalshi event contracts and 15-minute rolling contracts: volatility term structure, jump rates, mean reversion.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research</p>
+    <h1>Time &amp; price</h1>
+    <p class="lede">
+      The project's core measurement question: how does price behave as a function of time for event
+      contracts and 15-minute rolling (perp-like) contracts? Everything on this page is
+      <strong>exploratory</strong> — computed from recorded public-demo market data only, with every
+      dust row excluded from pricing rather than guessed. No strategy is claimed here.
+    </p>
+  </section>
+
+  <div id="tp-banner"></div>
+  <div class="grid cols-4" id="tp-stats" style="margin-bottom:16px"></div>
+
+  <h2>Volatility term structure — |Δprice| vs time to close</h2>
+  <p class="prose">
+    Median absolute price change scaled to a 30-minute step, bucketed by each record's own
+    <code>close_time</code>. Jumps are |Δmid| ≥ $0.10. The action is near the close.
+  </p>
+  <div id="tp-term"></div>
+
+  <h2>Contract families — jump rate and lag-1 autocorrelation</h2>
+  <p class="prose">
+    Consecutive price deltas by family. Negative lag-1 autocorrelation = moves tend to be partially
+    offset at the observed cadences (thin-market quote bounce); the 15m rolling contracts show the
+    strongest reversal and the most jumps.
+  </p>
+  <div id="tp-families"></div>
+
+  <h2>Jump timing by hour (UTC)</h2>
+  <div id="tp-hours"></div>
+
+  <h2>Post-jump reversion probe</h2>
+  <div id="tp-reversion"></div>
+
+  <h2>Sources and method</h2>
+  <div id="tp-sources"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async () => {
+  try {
+    const d = await Z.data("time_price.json");
+    Z.banner(Z.q("tp-banner"), {
+      tone: "sim",
+      title: "Exploratory — not a strategy",
+      items: [
+        "Price rules: two-sided mid (0 < yes_bid, yes_ask < 100) or last trade; " + d.counts.tick_rows_dust_unpriced + " one-sided dust rows counted but never priced.",
+        "Every statistic carries its sample count; under-powered buckets (0-15m, 15-60m) are shown with their n so the gap is visible, not hidden.",
+        "strategy_claimed: false — see reports/time-price/ in the repo for the narrative and caveats.",
+      ],
+    });
+    Z.stats(Z.q("tp-stats"), [
+      { label: "Tick rows", value: d.counts.tick_rows, sub: d.counts.tick_rows_dust_unpriced + " dust" },
+      { label: "Markets analyzed", value: d.counts.markets_analyzed },
+      { label: "Price deltas", value: d.counts.delta_obs },
+      { label: "Jump threshold", value: "$0.10", sub: "per consecutive observations" },
+    ]);
+
+    const ts = d.vol_term_structure_by_time_to_close;
+    Z.table(Z.q("tp-term"), {
+      rows: Object.entries(ts).map(([k, v]) => ({ bucket: k, ...v })),
+      columns: [
+        { key: "bucket", label: "Time to close" },
+        { key: "obs", label: "Obs", num: true },
+        { key: "median_abs_delta_30m", label: "Median |Δ| / 30min", num: true, render: (r) => r.median_abs_delta_30m == null ? null : Z.fmt.num(r.median_abs_delta_30m, 4) },
+        { key: "jump_rate_per_obs", label: "Jump rate", num: true, render: (r) => r.jump_rate_per_obs == null ? null : Z.fmt.pct(r.jump_rate_per_obs) },
+      ],
+    });
+
+    Z.table(Z.q("tp-families"), {
+      rows: Object.entries(d.family_summary).map(([k, v]) => ({ family: k, ...v })),
+      columns: [
+        { key: "family", label: "Family" },
+        { key: "obs", label: "Obs", num: true },
+        { key: "median_abs_delta", label: "Median |Δ|", num: true, render: (r) => Z.fmt.num(r.median_abs_delta, 3) },
+        { key: "jump_rate", label: "Jump rate", num: true, render: (r) => Z.fmt.pct(r.jump_rate) },
+        { key: "autocorr_lag1", label: "Lag-1 autocorr", num: true, render: (r) => r.autocorr_lag1 == null ? Z.badge("unverified", "n<20") : Z.fmt.num(r.autocorr_lag1, 3) },
+      ],
+    });
+
+    Z.table(Z.q("tp-hours"), {
+      rows: Object.entries(d.jump_rate_by_hour_utc).map(([h, n]) => ({ hour: h + ":00", jumps: n })),
+      columns: [
+        { key: "hour", label: "Hour (UTC)", mono: true },
+        { key: "jumps", label: "≥10¢ jumps", num: true },
+      ],
+    });
+
+    const rv = d.post_jump_reversion_probe;
+    Z.table(Z.q("tp-reversion"), {
+      rows: [{
+        jumps: rv.jumps_with_followup,
+        revert: rv.revert_share == null ? null : Z.fmt.pct(rv.revert_share),
+        intervals: rv.followup_intervals,
+      }],
+      columns: [
+        { key: "jumps", label: "Jumps with follow-up", num: true },
+        { key: "intervals", label: "Follow-up intervals", num: true },
+        { key: "revert", label: "Revert share (next ≤3 deltas)", num: true },
+      ],
+    });
+
+    Z.table(Z.q("tp-sources"), {
+      rows: [
+        { what: "Tick snapshots", where: "data/site/kalshi/ticks.jsonl (recorded public Kalshi demo snapshots, ts + book + close_time)", note: d.method.price },
+        { what: "Candlesticks", where: "data/marketlab/candles/*.jsonl (demo-api /markets/candlesticks, 60s periods)", note: "no close_time in candle rows — excluded from ttc buckets" },
+        { what: "Jump rule", where: d.method.jump, note: "gap > 6h between observations is not treated as a comparable interval" },
+      ],
+      columns: [
+        { key: "what", label: "Input" },
+        { key: "where", label: "Source / rule" },
+        { key: "note", label: "Note" },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("tp-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>
