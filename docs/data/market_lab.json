@@ -1,26 +1,26 @@
 {
  "data_class": "RECORDED-REPLAY",
  "version": "0.1.0",
- "generated_at": "2026-12-18T02:44:05Z",
+ "generated_at": "2026-12-18T03:19:57Z",
  "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice.",
  "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
- "replayed_at": "2026-12-18T02:44:04Z",
+ "replayed_at": "2026-12-18T03:19:57Z",
  "series": {
-  "points_total": 13948,
+  "points_total": 13988,
   "points_dropped_no_price": 4421,
   "tickers": 5101,
-  "tickers_multi_point": 1672,
+  "tickers_multi_point": 1709,
   "by_source": {
    "snapshot_30m": 11954,
-   "candlestick_60m": 1994,
+   "candlestick_60m": 2034,
    "candlestick_1m": 0
   },
-  "resolved_tickers": 136,
-  "built_at": "2026-12-18T02:44:04Z"
+  "resolved_tickers": 110,
+  "built_at": "2026-12-18T03:19:57Z"
  },
  "backfill": {
   "status": "ok",
-  "fetched_at": "2026-12-18T02:22:12Z",
+  "fetched_at": "2026-12-18T03:19:57Z",
   "candle_files": 150,
   "resolutions_recorded": 150,
   "endpoint_evidence": {
@@ -35,12 +35,12 @@
  },
  "totals": {
   "strategies": 4,
-  "trades": 1678,
-  "graded": 263,
-  "open": 1415,
-  "net_pnl_cents": -1712.03,
-  "staked_cents": 16595.9,
-  "roi": -0.10316,
+  "trades": 1699,
+  "graded": 204,
+  "open": 1495,
+  "net_pnl_cents": -1310.12,
+  "staked_cents": 13140.9,
+  "roi": -0.099698,
   "promising": 0,
   "robust": 0
  },
@@ -59,67 +59,67 @@
     "max_gap_min": 120.0
    },
    "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'} (GET /markets/{ticker} or the snapshot result field). Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
-   "n_trades": 197,
-   "n_graded": 63,
-   "n_open": 134,
+   "n_trades": 203,
+   "n_graded": 50,
+   "n_open": 153,
    "n_skips": 0,
-   "net_pnl_cents": -908.14,
-   "staked_cents": 2241.0,
-   "returned_cents": 1332.86,
-   "roi": -0.405239,
-   "wins": 14,
-   "losses": 49,
-   "win_rate": 0.2222,
+   "net_pnl_cents": -767.29,
+   "staked_cents": 1913.0,
+   "returned_cents": 1145.71,
+   "roi": -0.401093,
+   "wins": 12,
+   "losses": 38,
+   "win_rate": 0.24,
    "bootstrap": {
-    "n": 63,
+    "n": 50,
     "seed": 20261217,
     "resamples": 10000,
-    "mean": -907.1864,
-    "ci95_lb": -1552.61,
-    "ci95_ub": -243.6,
-    "bonferroni_lb": -1651.71,
+    "mean": -763.7867,
+    "ci95_lb": -1390.28,
+    "ci95_ub": -131.65,
+    "bonferroni_lb": -1470.16,
     "bonferroni_k": 4
    },
    "split": {
-    "first_half_n": 31,
-    "second_half_n": 32,
-    "first_half_pnl": -389.08,
-    "second_half_pnl": -519.06,
-    "split_at": "2026-12-17T05:59:12Z"
+    "first_half_n": 25,
+    "second_half_n": 25,
+    "first_half_pnl": -254.43,
+    "second_half_pnl": -512.86,
+    "split_at": "2026-12-17T05:00:00Z"
    },
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "63 graded >= 30"
+     "detail": "50 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -908.14c <= 0 after fees"
+     "detail": "net -767.29c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1552.61c <= 0"
+     "detail": "95% CI lower bound -1390.28c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -389.1c, second -519.1c \u2014 one half negative"
+     "detail": "first -254.4c, second -512.9c \u2014 one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic ATPCHALLENGERMATCH carries 50% of positive PnL (<= 80%)"
+     "detail": "top topic ATPCHALLENGERMATCH carries 59% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 4,
-    "bonferroni_lb": -1651.71
+    "bonferroni_lb": -1470.16
    },
    "by_topic": [
     {
      "topic": "ATPCHALLENGERMATCH",
-     "n": 5,
-     "pnl_cents": 34.74
+     "n": 4,
+     "pnl_cents": 47.48
     },
     {
      "topic": "NHLSPREAD",
@@ -132,19 +132,14 @@
      "pnl_cents": 7.71
     },
     {
-     "topic": "NBA2D",
-     "n": 1,
-     "pnl_cents": 1.86
-    },
-    {
-     "topic": "KXNCAAWBSPREAD",
-     "n": 1,
-     "pnl_cents": -4.27
-    },
-    {
      "topic": "KXINDSLTOTAL",
      "n": 2,
      "pnl_cents": -11.72
+    },
+    {
+     "topic": "ITFWMATCH",
+     "n": 4,
+     "pnl_cents": -52.54
     },
     {
      "topic": "NCAAMBTOTAL",
@@ -152,9 +147,9 @@
      "pnl_cents": -56.74
     },
     {
-     "topic": "ITFWMATCH",
-     "n": 5,
-     "pnl_cents": -76.78
+     "topic": "KXINXU",
+     "n": 3,
+     "pnl_cents": -103.56
     },
     {
      "topic": "KXNBAPTS",
@@ -163,30 +158,25 @@
     },
     {
      "topic": "INXU",
-     "n": 10,
-     "pnl_cents": -137.04
-    },
-    {
-     "topic": "KXINXU",
-     "n": 9,
-     "pnl_cents": -207.13
+     "n": 6,
+     "pnl_cents": -140.08
     },
     {
      "topic": "KXDEMOFUTHOURLY",
-     "n": 5,
-     "pnl_cents": -363.86
+     "n": 6,
+     "pnl_cents": -362.93
     }
    ],
    "by_fill_quality": [
     {
      "fill_quality": "liquidity_checked",
-     "n": 11,
-     "pnl_cents": 98.33
+     "n": 10,
+     "pnl_cents": 53.08
     },
     {
      "fill_quality": "liquidity_unverified",
-     "n": 52,
-     "pnl_cents": -1006.47
+     "n": 40,
+     "pnl_cents": -820.37
     }
    ],
    "skips_sample": []
@@ -204,72 +194,67 @@
     "longshot_ask_cents": 15.0
    },
    "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
-   "n_trades": 1067,
-   "n_graded": 79,
-   "n_open": 988,
+   "n_trades": 1068,
+   "n_graded": 62,
+   "n_open": 1006,
    "n_skips": 0,
-   "net_pnl_cents": 204.31,
-   "staked_cents": 7467.9,
-   "returned_cents": 7672.21,
-   "roi": 0.027358,
-   "wins": 77,
+   "net_pnl_cents": 96.65,
+   "staked_cents": 5882.9,
+   "returned_cents": 5979.55,
+   "roi": 0.016429,
+   "wins": 60,
    "losses": 2,
-   "win_rate": 0.9747,
+   "win_rate": 0.9677,
    "bootstrap": {
-    "n": 79,
+    "n": 62,
     "seed": 20261217,
     "resamples": 10000,
-    "mean": 205.1291,
-    "ci95_lb": -101.31,
-    "ci95_ub": 425.86,
-    "bonferroni_lb": -152.18,
+    "mean": 95.3232,
+    "ci95_lb": -208.02,
+    "ci95_ub": 315.31,
+    "bonferroni_lb": -268.67,
     "bonferroni_k": 4
    },
    "split": {
-    "first_half_n": 39,
-    "second_half_n": 40,
-    "first_half_pnl": -34.45,
-    "second_half_pnl": 238.76,
-    "split_at": "2026-12-17T04:31:49Z"
+    "first_half_n": 31,
+    "second_half_n": 31,
+    "first_half_pnl": -57.83,
+    "second_half_pnl": 154.48,
+    "split_at": "2026-12-17T04:00:00Z"
    },
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "79 graded >= 30"
+     "detail": "62 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "pass",
-     "detail": "net +204.31c > 0 after fees"
+     "detail": "net +96.65c > 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -101.31c <= 0"
+     "detail": "95% CI lower bound -208.02c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -34.5c, second +238.8c \u2014 one half negative"
+     "detail": "first -57.8c, second +154.5c \u2014 one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXINXU carries 24% of positive PnL (<= 80%)"
+     "detail": "top topic KXINXU carries 12% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 4,
-    "bonferroni_lb": -152.18
+    "bonferroni_lb": -268.67
    },
    "by_topic": [
     {
      "topic": "KXINXU",
-     "n": 9,
-     "pnl_cents": 81.51
-    },
-    {
-     "topic": "INXU",
-     "n": 10,
-     "pnl_cents": 57.04
+     "n": 3,
+     "pnl_cents": 27.19
     },
     {
      "topic": "KXNBAPTS",
@@ -282,9 +267,9 @@
      "pnl_cents": 22.52
     },
     {
-     "topic": "ATPCHALLENGERMATCH",
-     "n": 2,
-     "pnl_cents": 20.62
+     "topic": "INXU",
+     "n": 5,
+     "pnl_cents": 19.59
     },
     {
      "topic": "KXNHLTOTAL",
@@ -312,14 +297,19 @@
      "pnl_cents": 11.26
     },
     {
-     "topic": "KXNCAAWBTOTAL",
-     "n": 4,
-     "pnl_cents": 11.2
+     "topic": "ATPCHALLENGERMATCH",
+     "n": 1,
+     "pnl_cents": 10.31
     },
     {
      "topic": "KXSAUDIPLTOTAL",
      "n": 1,
      "pnl_cents": 10.31
+    },
+    {
+     "topic": "KXNCAAWBTOTAL",
+     "n": 1,
+     "pnl_cents": 7.48
     },
     {
      "topic": "NHLGOAL",
@@ -352,11 +342,6 @@
      "pnl_cents": 2.79
     },
     {
-     "topic": "KXNCAAWBSPREAD",
-     "n": 2,
-     "pnl_cents": 1.86
-    },
-    {
      "topic": "KXTACAPORTTOTAL",
      "n": 1,
      "pnl_cents": 0.93
@@ -375,13 +360,13 @@
    "by_fill_quality": [
     {
      "fill_quality": "liquidity_unverified",
-     "n": 73,
-     "pnl_cents": 162.04
+     "n": 60,
+     "pnl_cents": 83.41
     },
     {
      "fill_quality": "liquidity_checked",
-     "n": 6,
-     "pnl_cents": 42.27
+     "n": 2,
+     "pnl_cents": 13.24
     }
    ],
    "skips_sample": []
@@ -400,61 +385,61 @@
     "max_gap_min": 120.0
    },
    "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
-   "n_trades": 160,
-   "n_graded": 49,
-   "n_open": 111,
+   "n_trades": 164,
+   "n_graded": 36,
+   "n_open": 128,
    "n_skips": 0,
-   "net_pnl_cents": -659.61,
-   "staked_cents": 1706.0,
-   "returned_cents": 1046.39,
-   "roi": -0.386641,
-   "wins": 11,
-   "losses": 38,
-   "win_rate": 0.2245,
+   "net_pnl_cents": -413.19,
+   "staked_cents": 1371.0,
+   "returned_cents": 957.81,
+   "roi": -0.301379,
+   "wins": 10,
+   "losses": 26,
+   "win_rate": 0.2778,
    "bootstrap": {
-    "n": 49,
+    "n": 36,
     "seed": 20261217,
     "resamples": 10000,
-    "mean": -664.5768,
-    "ci95_lb": -1257.0,
-    "ci95_ub": -55.51,
-    "bonferroni_lb": -1343.8,
+    "mean": -413.5467,
+    "ci95_lb": -995.54,
+    "ci95_ub": 176.47,
+    "bonferroni_lb": -1073.62,
     "bonferroni_k": 4
    },
    "split": {
-    "first_half_n": 24,
-    "second_half_n": 25,
-    "first_half_pnl": 13.06,
-    "second_half_pnl": -672.67,
-    "split_at": "2026-12-17T05:59:12Z"
+    "first_half_n": 18,
+    "second_half_n": 18,
+    "first_half_pnl": -32.42,
+    "second_half_pnl": -380.77,
+    "split_at": "2026-12-17T05:00:00Z"
    },
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "49 graded >= 30"
+     "detail": "36 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -659.61c <= 0 after fees"
+     "detail": "net -413.19c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1257.00c <= 0"
+     "detail": "95% CI lower bound -995.54c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first +13.1c, second -672.7c \u2014 one half negative"
+     "detail": "first -32.4c, second -380.8c \u2014 one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic NBAPTS carries 74% of positive PnL (<= 80%)"
+     "detail": "top topic NBAPTS carries 70% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 4,
-    "bonferroni_lb": -1343.8
+    "bonferroni_lb": -1073.62
    },
    "by_topic": [
     {
@@ -464,23 +449,13 @@
     },
     {
      "topic": "ATPCHALLENGERMATCH",
-     "n": 5,
-     "pnl_cents": 34.74
+     "n": 4,
+     "pnl_cents": 47.48
     },
     {
      "topic": "NHLSPREAD",
      "n": 1,
      "pnl_cents": 25.62
-    },
-    {
-     "topic": "NBA2D",
-     "n": 1,
-     "pnl_cents": 1.86
-    },
-    {
-     "topic": "KXNCAAWBSPREAD",
-     "n": 1,
-     "pnl_cents": -4.27
     },
     {
      "topic": "KXINDSLTOTAL",
@@ -493,24 +468,24 @@
      "pnl_cents": -56.74
     },
     {
+     "topic": "ITFWMATCH",
+     "n": 2,
+     "pnl_cents": -59.87
+    },
+    {
+     "topic": "KXINXU",
+     "n": 2,
+     "pnl_cents": -61.88
+    },
+    {
      "topic": "KXNBAPTS",
      "n": 4,
      "pnl_cents": -66.26
     },
     {
-     "topic": "ITFWMATCH",
-     "n": 3,
-     "pnl_cents": -84.11
-    },
-    {
-     "topic": "KXINXU",
-     "n": 8,
-     "pnl_cents": -165.45
-    },
-    {
      "topic": "INXU",
-     "n": 9,
-     "pnl_cents": -243.54
+     "n": 6,
+     "pnl_cents": -140.08
     },
     {
      "topic": "KXDEMOFUTHOURLY",
@@ -526,8 +501,8 @@
     },
     {
      "fill_quality": "liquidity_unverified",
-     "n": 39,
-     "pnl_cents": -725.92
+     "n": 26,
+     "pnl_cents": -479.5
     }
    ],
    "skips_sample": []
@@ -546,77 +521,77 @@
     "max_gap_min": 120.0
    },
    "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
-   "n_trades": 254,
-   "n_graded": 72,
-   "n_open": 182,
+   "n_trades": 264,
+   "n_graded": 56,
+   "n_open": 208,
    "n_skips": 0,
-   "net_pnl_cents": -348.59,
-   "staked_cents": 5181.0,
-   "returned_cents": 4832.41,
-   "roi": -0.067282,
-   "wins": 49,
-   "losses": 23,
-   "win_rate": 0.6806,
+   "net_pnl_cents": -226.29,
+   "staked_cents": 3974.0,
+   "returned_cents": 3747.71,
+   "roi": -0.056943,
+   "wins": 38,
+   "losses": 18,
+   "win_rate": 0.6786,
    "bootstrap": {
-    "n": 72,
+    "n": 56,
     "seed": 20261217,
     "resamples": 10000,
-    "mean": -350.4288,
-    "ci95_lb": -1084.52,
-    "ci95_ub": 363.24,
-    "bonferroni_lb": -1186.38,
+    "mean": -225.8203,
+    "ci95_lb": -875.48,
+    "ci95_ub": 410.21,
+    "bonferroni_lb": -966.42,
     "bonferroni_k": 4
    },
    "split": {
-    "first_half_n": 36,
-    "second_half_n": 36,
-    "first_half_pnl": -208.51,
-    "second_half_pnl": -140.08,
-    "split_at": "2026-12-17T05:59:12Z"
+    "first_half_n": 28,
+    "second_half_n": 28,
+    "first_half_pnl": -203.36,
+    "second_half_pnl": -22.93,
+    "split_at": "2026-12-17T04:40:11Z"
    },
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "72 graded >= 30"
+     "detail": "56 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -348.59c <= 0 after fees"
+     "detail": "net -226.29c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1084.52c <= 0"
+     "detail": "95% CI lower bound -875.48c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -208.5c, second -140.1c \u2014 one half negative"
+     "detail": "first -203.4c, second -22.9c \u2014 one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXINXU carries 59% of positive PnL (<= 80%)"
+     "detail": "top topic KXINXU carries 42% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 4,
-    "bonferroni_lb": -1186.38
+    "bonferroni_lb": -966.42
    },
    "by_topic": [
     {
      "topic": "KXINXU",
-     "n": 10,
-     "pnl_cents": 212.98
-    },
-    {
-     "topic": "ITFWMATCH",
-     "n": 6,
-     "pnl_cents": 65.04
+     "n": 3,
+     "pnl_cents": 91.51
     },
     {
      "topic": "NCAAMBTOTAL",
      "n": 1,
      "pnl_cents": 64.42
+    },
+    {
+     "topic": "ITFWMATCH",
+     "n": 5,
+     "pnl_cents": 44.25
     },
     {
      "topic": "KXNHLTOTAL",
@@ -644,6 +619,11 @@
      "pnl_cents": 1.86
     },
     {
+     "topic": "INXU",
+     "n": 8,
+     "pnl_cents": -7.58
+    },
+    {
      "topic": "NHLGOAL",
      "n": 1,
      "pnl_cents": -11.69
@@ -654,34 +634,19 @@
      "pnl_cents": -29.42
     },
     {
-     "topic": "ATPCHALLENGERMATCH",
-     "n": 5,
-     "pnl_cents": -52.14
-    },
-    {
      "topic": "KXNBAPTS",
      "n": 7,
      "pnl_cents": -57.15
     },
     {
+     "topic": "ATPCHALLENGERMATCH",
+     "n": 4,
+     "pnl_cents": -62.45
+    },
+    {
      "topic": "KXBTC15M",
      "n": 1,
      "pnl_cents": -68.55
-    },
-    {
-     "topic": "KXNCAAWBSPREAD",
-     "n": 1,
-     "pnl_cents": -82.08
-    },
-    {
-     "topic": "NBA2D",
-     "n": 1,
-     "pnl_cents": -95.34
-    },
-    {
-     "topic": "INXU",
-     "n": 13,
-     "pnl_cents": -105.03
     },
     {
      "topic": "NBAPTS",
@@ -697,8 +662,8 @@
     },
     {
      "fill_quality": "liquidity_unverified",
-     "n": 55,
-     "pnl_cents": -325.1
+     "n": 39,
+     "pnl_cents": -202.8
     }
    ],
    "skips_sample": []
@@ -708,47 +673,593 @@
   {
    "a": "jump_fade_v1",
    "b": "longshot_fade_v1",
-   "common_tickers": 33,
-   "pearson": -0.1673,
+   "common_tickers": 22,
+   "pearson": -0.1944,
    "reason": null
   },
   {
    "a": "jump_fade_v1",
    "b": "mean_reversion_v1",
-   "common_tickers": 49,
-   "pearson": 0.8934,
+   "common_tickers": 36,
+   "pearson": 0.9273,
    "reason": null
   },
   {
    "a": "jump_fade_v1",
    "b": "momentum_v1",
-   "common_tickers": 60,
-   "pearson": -0.6606,
+   "common_tickers": 46,
+   "pearson": -0.7043,
    "reason": null
   },
   {
    "a": "longshot_fade_v1",
    "b": "mean_reversion_v1",
-   "common_tickers": 26,
-   "pearson": -0.2547,
+   "common_tickers": 16,
+   "pearson": -0.2026,
    "reason": null
   },
   {
    "a": "longshot_fade_v1",
    "b": "momentum_v1",
-   "common_tickers": 44,
-   "pearson": 0.1504,
+   "common_tickers": 32,
+   "pearson": 0.1387,
    "reason": null
   },
   {
    "a": "mean_reversion_v1",
    "b": "momentum_v1",
-   "common_tickers": 47,
-   "pearson": -0.5589,
+   "common_tickers": 34,
+   "pearson": -0.604,
    "reason": null
   }
  ],
  "trades": [
+  {
+   "strategy_id": "jump_fade_v1",
+   "ticker": "KXDEMOFUTHOURLY-26DEC18H03-UP",
+   "topic": "KXDEMOFUTHOURLY",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 99.0,
+   "fee_cents": 0.07,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "jump_fade +10.0c >= 10.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": "no",
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC18H03-UP",
+   "settlement_observed_at": "2026-12-18T03:19:22Z",
+   "graded": true,
+   "pnl_cents": 0.93,
+   "state": "won"
+  },
+  {
+   "strategy_id": "jump_fade_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 61.0,
+   "fee_cents": 1.67,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "jump_fade -28.0c >= 10.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "jump_fade_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 70.0,
+   "fee_cents": 1.47,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "jump_fade -13.0c >= 10.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "jump_fade_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 99.0,
+   "fee_cents": 0.07,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "jump_fade +39.0c >= 10.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "jump_fade_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 99.0,
+   "fee_cents": 0.07,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "jump_fade +34.0c >= 10.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "jump_fade_v1",
+   "ticker": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5",
+   "topic": "KXNFLRSHYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 77.0,
+   "fee_cents": 1.24,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "jump_fade -27.0c >= 10.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "longshot_fade_v1",
+   "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25",
+   "topic": "KXNFLRECYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 86.0,
+   "fee_cents": 0.85,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "YES longshot ask 15.0c <= 15.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "mean_reversion_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 61.0,
+   "fee_cents": 1.67,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "overshoot -28.0c >= 15.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "mean_reversion_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 99.0,
+   "fee_cents": 0.07,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "overshoot +39.0c >= 15.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "mean_reversion_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 99.0,
+   "fee_cents": 0.07,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "overshoot +34.0c >= 15.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "mean_reversion_v1",
+   "ticker": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5",
+   "topic": "KXNFLRSHYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 77.0,
+   "fee_cents": 1.24,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "overshoot -27.0c >= 15.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 99.0,
+   "fee_cents": 0.07,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum -8.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 50.0,
+   "fee_cents": 1.75,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum -28.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 68.0,
+   "fee_cents": 1.53,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum -13.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 67.0,
+   "fee_cents": 1.55,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum +39.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 12.0,
+   "fee_cents": 0.74,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum +9.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
+   "topic": "KXNFLREC",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 32.0,
+   "fee_cents": 1.53,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum +34.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10",
+   "topic": "KXNFLRECYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 38.0,
+   "fee_cents": 1.65,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum +5.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20",
+   "topic": "KXNFLRECYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 24.0,
+   "fee_cents": 1.28,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum +5.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5",
+   "topic": "KXNFLRSHYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "yes",
+   "entry_price_cents": 44.0,
+   "fee_cents": 1.73,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum +7.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "ticker": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5",
+   "topic": "KXNFLRSHYDS",
+   "event_ticker": null,
+   "entry_ts": "2026-12-18T03:00:00Z",
+   "entry_source": "candlestick_60m",
+   "side": "no",
+   "entry_price_cents": 66.0,
+   "fee_cents": 1.58,
+   "contracts": 1,
+   "fill_quality": "liquidity_unverified",
+   "size_at_ask": null,
+   "reason": "momentum -27.0c >= 5.0c",
+   "provenance": {
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+    "fetched_at": "2026-12-18T03:19:19Z",
+    "endpoint": "GET /markets/candlesticks"
+   },
+   "result": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5",
+   "settlement_observed_at": null,
+   "graded": false,
+   "pnl_cents": null,
+   "state": "open"
+  },
   {
    "strategy_id": "jump_fade_v1",
    "ticker": "KXNBAPTS-26DEC17PORIND-INDTMCCONNELL9-10",
@@ -1193,7 +1704,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC17DALPHI-PHIJEMBIID21-35",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2593,7 +3104,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2618,7 +3129,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2643,7 +3154,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2668,7 +3179,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2693,7 +3204,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2718,7 +3229,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2743,7 +3254,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2768,7 +3279,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFMEVANS5-7",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2793,7 +3304,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFMEVANS5-8",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2818,7 +3329,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLREC-26DEC17SFLAC-SFMEVANS5-9",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2843,7 +3354,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2868,7 +3379,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2893,7 +3404,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2918,7 +3429,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -2943,7 +3454,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -3043,7 +3554,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTEAMTOTAL-26DEC17SFLAC-SF46",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -3068,7 +3579,7 @@
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "result": null,
-   "settlement_source": null,
+   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTEAMTOTAL-26DEC17SFLAC-SF49",
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -3444,7 +3955,7 @@
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
-   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17COPPLIB-137",
+   "settlement_source": null,
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -3470,7 +3981,7 @@
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
-   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17COPPLIB-137",
+   "settlement_source": null,
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -3496,7 +4007,7 @@
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
-   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17COPPLIB-137",
+   "settlement_source": null,
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -3518,7 +4029,7 @@
    "reason": "momentum -9.0c >= 5.0c",
    "provenance": {
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
-    "fetched_at": "2026-12-18T02:21:17Z",
+    "fetched_at": "2026-12-18T03:19:19Z",
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
@@ -3544,7 +4055,7 @@
    "reason": "momentum +6.0c >= 5.0c",
    "provenance": {
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
-    "fetched_at": "2026-12-18T02:21:17Z",
+    "fetched_at": "2026-12-18T03:19:19Z",
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
@@ -3574,7 +4085,7 @@
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
-   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17COPPLIB-137",
+   "settlement_source": null,
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -9725,7 +10236,7 @@
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
-   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17MSMNEB-123",
+   "settlement_source": null,
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -9751,7 +10262,7 @@
     "endpoint": "GET /markets/candlesticks"
    },
    "result": null,
-   "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-2",
+   "settlement_source": null,
    "settlement_observed_at": null,
    "graded": false,
    "pnl_cents": null,
@@ -9773,12 +10284,12 @@
    "reason": "jump_fade +20.0c >= 10.0c",
    "provenance": {
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
-    "fetched_at": "2026-12-18T02:21:17Z",
+    "fetched_at": "2026-12-18T03:19:19Z",
     "endpoint": "GET /markets/candlesticks"
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H23-UP",
-   "settlement_observed_at": "2026-12-18T02:21:20Z",
+   "settlement_observed_at": "2026-12-18T03:19:22Z",
    "graded": true,
    "pnl_cents": 32.42,
    "state": "won"
@@ -9799,12 +10310,12 @@
    "reason": "overshoot +20.0c >= 15.0c",
    "provenance": {
     "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
-    "fetched_at": "2026-12-18T02:21:17Z",
+    "fetched_at": "2026-12-18T03:19:19Z",
     "endpoint": "GET /markets/candlesticks"
    },
    "result": "no",
    "settlement_source": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H23-UP",
-   "settlement_observed_at": "2026-12-18T02:21:20Z",
+   "settlement_observed_at": "2026-12-18T03:19:22Z",
    "graded": true,
    "pnl_cents": 32.42,
    "state": "won"
@@ -12733,531 +13244,6 @@
    "graded": false,
    "pnl_cents": null,
    "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNBATOTAL-26DEC18ORLBKN-237",
-   "topic": "KXNBATOTAL",
-   "event_ticker": "KXNBATOTAL-26DEC18ORLBKN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 90.0,
-   "fee_cents": 0.63,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 13.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNBATOTAL-26DEC18ORLBKN-239",
-   "topic": "KXNBATOTAL",
-   "event_ticker": "KXNBATOTAL-26DEC18ORLBKN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 92.0,
-   "fee_cents": 0.52,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 11.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNBATOTAL-26DEC18ORLBKN-241",
-   "topic": "KXNBATOTAL",
-   "event_ticker": "KXNBATOTAL-26DEC18ORLBKN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 94.0,
-   "fee_cents": 0.4,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 9.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNBATOTAL-26DEC18ORLBKN-243",
-   "topic": "KXNBATOTAL",
-   "event_ticker": "KXNBATOTAL-26DEC18ORLBKN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 95.0,
-   "fee_cents": 0.34,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 8.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNCAAWBTOTAL-26DEC17JACUGA-160",
-   "topic": "KXNCAAWBTOTAL",
-   "event_ticker": "KXNCAAWBTOTAL-26DEC17JACUGA",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 96.0,
-   "fee_cents": 0.27,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 7.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNCAAWBTOTAL-26DEC17JACUGA-165",
-   "topic": "KXNCAAWBTOTAL",
-   "event_ticker": "KXNCAAWBTOTAL-26DEC17JACUGA",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 98.0,
-   "fee_cents": 0.14,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 4.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLFIRSTTD-26DEC19SEAPHI-PHIEMOORE19",
-   "topic": "KXNFLFIRSTTD",
-   "event_ticker": "KXNFLFIRSTTD-26DEC19SEAPHI",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 2.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC19SEAPHI-PHIEMOORE19-1",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC19SEAPHI",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 95.0,
-   "fee_cents": 0.34,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 6.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20INDTEN-INDADULIN16-1",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20INDTEN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 89.0,
-   "fee_cents": 0.69,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 13.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20INDTEN-INDADULIN16-2",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20INDTEN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 2.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20INDTEN-INDSMCGOWAN20-1",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20INDTEN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 90.0,
-   "fee_cents": 0.63,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 15.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20INDTEN-INDSMCGOWAN20-2",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20INDTEN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 3.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20INDTEN-TENTPOLLARD20-3",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20INDTEN",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 98.0,
-   "fee_cents": 0.14,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 6.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20JACHOU-HOUBJORDAN9-2",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20JACHOU",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 2.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20JACHOU-HOUCSTOVER8-2",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20JACHOU",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 2.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20JACHOU-JACLALLEN5-2",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20JACHOU",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 2.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXNFLTD-26DEC20JACHOU-JACNBOERKIRCHER87-2",
-   "topic": "KXNFLTD",
-   "event_ticker": "KXNFLTD-26DEC20JACHOU",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 99.0,
-   "fee_cents": 0.07,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 2.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXSERIEA1HSCORE-26DEC19ROMJUV-ROM1JUV1",
-   "topic": "KXSERIEA1HSCORE",
-   "event_ticker": "KXSERIEA1HSCORE-26DEC19ROMJUV",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 91.0,
-   "fee_cents": 0.58,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 14.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXSERIEA1HSCORE-26DEC19ROMJUV-ROM2JUV0",
-   "topic": "KXSERIEA1HSCORE",
-   "event_ticker": "KXSERIEA1HSCORE-26DEC19ROMJUV",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 96.0,
-   "fee_cents": 0.27,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 10.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXSERIEA1HSPREAD-26DEC19ROMJUV-ROM2",
-   "topic": "KXSERIEA1HSPREAD",
-   "event_ticker": "KXSERIEA1HSPREAD-26DEC19ROMJUV",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 92.0,
-   "fee_cents": 0.52,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 14.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
-  },
-  {
-   "strategy_id": "longshot_fade_v1",
-   "ticker": "KXSERIEASCORE-26DEC19ROMJUV-ROM0JUV0",
-   "topic": "KXSERIEASCORE",
-   "event_ticker": "KXSERIEASCORE-26DEC19ROMJUV",
-   "entry_ts": "2026-12-17T22:39:03Z",
-   "entry_source": "snapshot_30m",
-   "side": "no",
-   "entry_price_cents": 98.0,
-   "fee_cents": 0.14,
-   "contracts": 1,
-   "fill_quality": "liquidity_unverified",
-   "size_at_ask": null,
-   "reason": "YES longshot ask 8.0c <= 15.0c",
-   "provenance": {
-    "job": "data_refresh.yml",
-    "url": "https://demo-api.kalshi.co/trade-api/v2/markets"
-   },
-   "result": null,
-   "settlement_source": null,
-   "settlement_observed_at": null,
-   "graded": false,
-   "pnl_cents": null,
-   "state": "open"
   }
  ],
  "trades_truncated": true,
@@ -13284,5 +13270,5 @@
   }
  ],
  "inputs_fingerprint": "fcd74ad2bf5570352d79d8c558ddb7110118cd8639650ef22c3e9fdfece18b79",
- "fetch_skipped_reason": "last fetch 22 min ago < 55 min interval"
+ "fetch_skipped_reason": null
 }
