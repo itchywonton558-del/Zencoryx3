@@ -3674,6 +3674,39 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 
 The PR CI run [50402299031](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402299031) failed in two existing tests. Taking over only these stale scopes under the stated >60-minute inactivity handoff rule: FA-1's console snapshot at base had `capture_generated_at=2026-12-18T06:13:04Z` while its committed capture was `2026-12-18T22:17:37Z`; the NBA collector task's `tests/test_nba_cdn.py` still hard-coded `2026-12-17T00:00:00Z`, now stale under the production 36-hour gate. Prior owner records showed completion earlier that day / Dec 17; another session `ca10ffdf`'s concurrent work was discovered only when fetching the newly advanced `origin/main` during merge-conflict resolution. The overlap and preserved upstream snapshot/test are documented above and in the ca10ffdf entry. Scope: source-driven snapshot reconciliation and mocked freshness coverage only; no production collector behavior is weakened.
 
+## Session `arena/1d4dc88b-zencoryx3` — 2026-12-18 (branch verification sweep, requests only)
+
+Base: `main` @ `1229301` (relay cycle 50401628163). Scope of this session: **verification and coordination only**. No product file was edited; every defect found is logged as a request to its owning session below.
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| V-1 | Full local test run on this branch, defect triage, request routing | done | arena-1d4dc88b | `COORDINATION.md` (this section), `reports/verification-2026-12-18-1d4dc88b.md` |
+
+### Verification performed
+- Environment: ignored `.venv`, `pip install -r requirements.txt` (cryptography, pypdf, pytest, requests, flask, pynacl, numpy, pandas).
+- `python -m pytest -q` → **694 passed, 3 skipped, 15 subtests passed, 2 failed** (79.8 s).
+- Sandbox egress check: `api.github.com`, `github.com`, `pypi.org`, `registry.npmjs.org` reachable; `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `www.nba.com`, `sportsbook.draftkings.com` **not reachable** (curl exit 35). So this session could not fetch any live market, official stats, or DraftKings price, and could not place a demo order. Live captures come only from GitHub Actions runners.
+- Test runs rewrite `docs/data/flagged.json` and `docs/data/sources.json` `generated_at` stamps; reverted before commit. **Irregularity:** the test suite mutates tracked generated files. Request to the test owner: write these to a temp path in tests.
+- Working tree otherwise clean; no credentials read, written, or printed.
+
+### Failing tests (defects, not sandbox artifacts)
+1. **`tests/test_nba_cdn.py::test_run_writes_verified_row`** — time-bomb. The fixture `_schedule_body()` hard-codes `meta.time = 2026-12-17T00:00:00Z`. The collector's freshness gate (`pipeline/collectors/nba_cdn.py`, `schedule stale or unparsable`) correctly rejects it once the wall clock is >~24 h later (now 46.5 h old), so the test returns `new_verified 0`. **Request to owner `arena-6953b5be` (task 25):** build the fixture's `meta.time` relative to `now` (or monkeypatch the clock). Do not weaken the freshness gate.
+2. **`tests/test_live_console.py::test_committed_console_matches_capture_schema`** — `docs/data/live_console.json` has `capture_generated_at 2026-12-18T06:13:04Z`, but the committed capture `docs/data/kalshi_sports.json` is `2026-12-18T22:17:37Z`. This is the same stale-console defect logged earlier (F5/F6 note). **Request to owner `fa067b5e` (FA-1):** have the capture workflow rebuild `live_console.json` in the same job, or rebuild with the unmodified `scripts/build_live_console.py` after each capture.
+
+### Irregularities for manual review
+- **Key fragment in a tracked script.** `scripts/verify_session_83f3916d.py` line 79 contains `"MC4CAQ" + "AwBQYDK2VwBCIEIP2Rm1lblICPJxVnMHt"` — a fragment of the Ed25519 key pasted in chat (`COMPROMISED_KEY_BODY`). The full key is not in the repo (grep for the full body and `BEGIN PRIVATE KEY` payloads: no match). The fragment is still committed key material. **Request to owner `83f3916d`:** replace it with a hash of the fragment or a fixed sentinel, and rotate the key (the chat-exposed key must be treated as compromised; this session did not use it).
+- Key id `6a77cab2-…` appears in `LIMITATIONS.md`, `docs/limitations.html`, `artifacts/signing_selfcheck.json`, `data/session_83f3916d/verification.json`. Key ids are not secrets, but they link the repo to the exposed key. Logged for manual review only.
+- Three open PRs from other sessions at the time of this check: #161 (`arena/f27e5815`), #150 (`arena/f8e53f17`), #140 (`arena/02d5b181`). Not touched.
+
+### Sources for this session
+- GitHub API status and PR list via `gh pr list` (run 2026-12-18 ~22:30 UTC).
+- Local test output (pytest 8, Python 3 in `.venv`).
+
+### Requests index
+- R-V1 → `arena-6953b5be`: fix time-dependent fixture in `tests/test_nba_cdn.py` (see item 1).
+- R-V2 → `fa067b5e`: keep `docs/data/live_console.json` in sync with the capture (see item 2).
+- R-V3 → `83f3916d`: remove key fragment from `scripts/verify_session_83f3916d.py`; rotate the key.
+- R-V4 → any test owner: stop tests from rewriting tracked generated `docs/data/*.json`.
 ### ca10ffdf — in progress: F5 follow-up, atomic console refresh (.github/workflows/kalshi_sports.yml refresh/staging only, tests/test_capture_refresh.py, this log)
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
 - ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
@@ -3684,4 +3717,30 @@ The PR CI run [50402299031](https://github.com/itchywonton558-del/Zencoryx3/acti
 - During merge of the newly advanced `origin/main` (`9ea102c`), conflict resolution preserved both this session's audit records and the incoming `ca10ffdf` handoff/PR #163 notes. `origin/main` already contains PR #163 and a matching live-console rebuild + fixed-clock test; the integrated branch adopts that current main snapshot, rather than keeping the duplicate 22:33:40Z rebuild, and retains this session's distinct stale-metadata regression test. No main/session work was discarded.
 - The required `git pull --rebase origin arena/5978f553-zencoryx3` was attempted after creating the merge commit but Git tried to flatten already-merged `origin/main` commits and conflicted in `COORDINATION.md` (`33eb294`). Rebase was aborted, preserving the local merge commit; remote feature ref `3d3c02a` is an ancestor of local HEAD, so no remote commit is omitted. Conflict and recovery are recorded; push follows after this resolution.
 - **5978-A5 claim:** A8-01's `tests/test_a8bcc84c_demo_safety.py` froze a mutable probe snapshot at `auth_ok=false`. The latest committed `data/demo/summary.json` now has `auth_ok=true` (HTTP 200), while `settled_total=4 < gate_min_settled=200` and gate remains `insufficient sample (4/200)`. The boolean assertion is stale and unrelated to the sample guard; replace it with a type/safety-invariant assertion so CI checks the gate rather than snapshot auth state. This is a test-only handoff after the A8-01 owner completed hours ago; no credential or API was accessed by this session.
-- **5978-A5 done:** changed the A8 static test to treat `probe.auth_ok` as a mutable boolean observation rather than requiring the old `false` snapshot; retained explicit assertions that settled trades are below the 200 minimum and the gate remains insufficient. No external API or credential access. Targeted suite (audit + NBA + live console + demo safety) **24 passed**; final full suite **703 passed, 3 skipped, 15 subtests passed**. Site check passed as recorded above.
+- **5978-A5 done:** identified that `auth_ok=false` was a stale snapshot assertion while the sample gate stayed insufficient at 4/200. The subsequent latest-main update from session `1bc058bd` adds a stronger conditional check: if auth succeeds, reconciliation fetches must succeed; if auth fails, the run must say `no signer`. This branch adopts that stronger upstream test rather than retaining a duplicate local assertion change. No external API or credential access. Targeted suite (audit + NBA + live console + demo safety) **24 passed**; final full suite **703 passed, 3 skipped, 15 subtests passed**. Site check passed as recorded above.
+
+---
+
+## Current session `arena/1bc058bd-zencoryx3` — final follow-up (2026-12-18)
+
+Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixture repairs and merged as `3d883bcfbe43a9f4650551f2310fe5e43fcee45f`; its GitHub CI run `50402492629` passed and Pages deploy run `50402908574` succeeded. This session reset its local draft to the latest main to remove duplicate implementation commits, then retained only an additional stale-schedule regression and the evidence record. No other session's work was discarded.
+
+| ID | Task | Status | Exclusive file scope |
+|---|---|---|---|
+| 1BC-01 | NBA CDN freshness fixture repair and stale-schedule fail-closed regression | combined fixture repair done in PR #163; additional stale regression in follow-up PR #165 | `tests/test_nba_cdn.py` (only the new stale test in this follow-up) |
+| 1BC-02 | Atomic live-console refresh and deployment | done in PR #163; Pages run `50402908574` succeeded | no files in this follow-up; owner PR #163 |
+| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | local verification done; PR #165 ready for final CI/merge | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
+| 1BC-04 | Handoff: make the demo-summary safety assertion valid for both authenticated and unauthenticated observed states, requiring reconciliation when authenticated | done; focused 11 tests and full 701 tests + 15 subtests passed | `tests/test_a8bcc84c_demo_safety.py` |
+
+**1BC-04 handoff:** the file's last commit was `5000337826` at 2026-12-18T02:59:35Z, over 60 minutes ago, and no open PR touches it. Only the test is in scope; the observed demo summary, workflows, runner, credentials, and orders are not changed.
+
+### 1BC verification (2026-12-18T22:41Z)
+- Focused demo-safety + NBA tests: **11 passed**. Full Python suites: **701 passed, 15 subtests passed**.
+- `pipeline.cli check-site`: ok, 32 pages, 28/28 JSON, zero secret hits, ledger and eight preregistrations verified. Headless smoke: all 32 pages clean; tracker, browser ledger, and link checks passed.
+- No demo data, workflow, credential, strategy, or order behavior was changed by 1BC-04.
+
+Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
+
+### Latest-main conflict resolution (3380b11)
+
+- `origin/main` advanced again to `3380b11` during PR #164 review. The merge conflicted in `COORDINATION.md` and the two already-overlapping tests (`tests/test_nba_cdn.py`, `tests/test_a8bcc84c_demo_safety.py`). Resolved as a union: retained all current-session, `ca10ffdf`, `1d4dc88b`, and `1bc058bd` entries; for test files used current main's stronger fixed-clock / authenticated-reconciliation versions and its stale-schedule regression, not the duplicate local versions. No production code or upstream test coverage was discarded. After resolution, focused four-file suite **24 passed**, full Python suite **703 passed, 3 skipped, 15 subtests passed**, and `check-site` **ok (33 pages / 140 links / 28 JSON / zero secret hits / gates honest)**. Generated checker timestamp-only edits were reverted.

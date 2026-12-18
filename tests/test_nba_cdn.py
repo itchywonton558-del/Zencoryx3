@@ -126,24 +126,25 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
     assert data["rows"][0]["schedule_sha256"] == "abc123"
 
 
-def test_run_rejects_stale_schedule_metadata(tmp_path, monkeypatch):
+def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch):
+    """A stale official payload must fail closed even when its game is final."""
     import pipeline.collectors.nba_cdn as mod
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
-    calls = []
 
-    stale_schedule = json.loads(_schedule_body())
-    stale_schedule["meta"]["time"] = "2020-01-01T00:00:00Z"
+    schedule = json.loads(_schedule_body())
+    schedule["meta"]["time"] = "2000-01-01T00:00:00Z"
+    stale_body = json.dumps(schedule).encode()
 
     def fake_fetch(url):
-        calls.append(url)
         return Fetch(url=url, ok=True, status=200,
-                     retrieved_at="2020-01-01T00:00:00Z", sha256="abc123",
-                     body=json.dumps(stale_schedule).encode())
+                     retrieved_at="2000-01-01T00:00:00Z", sha256="abc123",
+                     body=stale_body)
 
     summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
-    assert summary["schedule_fresh"] is False
     assert summary["new_verified"] == 0
+    assert summary["schedule_fresh"] is False
     assert "stale" in summary["error"]
-    assert len(calls) == 1  # stale schedule must not trigger any box-score lookup
+    data = json.load(open(tmp_path / "nba_results.json"))
+    assert data["rows"] == []
