@@ -19,7 +19,7 @@
       "pnl": 0.0,
       "price": 0.86,
       "quote_size": 760,
-      "seal_hash": "4ab869e1ed62435a10a613574ddc6392d64c9030cc133deca5bcd6eff301b3ba",
+      "seal_hash": "42e3068dec9d52213b9675711e6692617b3763021bc1d23e2c1a9b762fed7868",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -27,8 +27,8 @@
       "state": "open",
       "strategy_id": "S3_b2b_road_fade",
       "ticker": "SIM-NBA-01-YES",
-      "trade_id": "t-0056e3ccdf",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-aae4620478",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "nba",
@@ -45,7 +45,7 @@
       "pnl": 0.0,
       "price": 0.4,
       "quote_size": 841,
-      "seal_hash": "33a4c36cee30a246a3ce6ec880a086195b96e757b68bb6288a7279f007c13b6c",
+      "seal_hash": "9f6a3dd087aa7fb3b06ca5376c4bda729777f66d497cf2a925fe8ba27f987c97",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -53,8 +53,8 @@
       "state": "open",
       "strategy_id": "S6_market_anchor_prior",
       "ticker": "SIM-NBA-02-YES",
-      "trade_id": "t-546acda17f",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-75069962be",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "nfl",
@@ -71,7 +71,7 @@
       "pnl": 0.0,
       "price": 0.71,
       "quote_size": 618,
-      "seal_hash": "fd8baad54cb6be53659f9e5142b1a4c8c752009a7477adef8ff0ad4033009213",
+      "seal_hash": "58f04d6d32a617d76b53e08c22b75977641311e9d54802f21c3f88d16ba8ad23",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -79,8 +79,8 @@
       "state": "open",
       "strategy_id": "S4_rho_parlay_2leg",
       "ticker": "SIM-NFL-01-YES",
-      "trade_id": "t-8aa952a1cf",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-105c963faa",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "nfl",
@@ -97,7 +97,7 @@
       "pnl": 0.0,
       "price": 0.31,
       "quote_size": 618,
-      "seal_hash": "79a49caddaa13b621ed5eb72ab2dae62116d0c0e15a34482d8056dbace5600ca",
+      "seal_hash": "8c46f52272a89dd6a0ce1676345dd610b2c3b37896299c503f7a626595ec69ec",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -105,8 +105,8 @@
       "state": "open",
       "strategy_id": "S5_disagreement_veto",
       "ticker": "SIM-NFL-01-YES",
-      "trade_id": "t-084d5ad8c5",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-fafc0b189a",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "nfl",
@@ -123,7 +123,7 @@
       "pnl": 0.0,
       "price": 0.59,
       "quote_size": 422,
-      "seal_hash": "9a8e36dba53320ecb00227439b2c0703ae9556acfda99b18461698d791e8b991",
+      "seal_hash": "fb235719216ea4d55640f96c63327b511a67341b4762f99eb8bfbe7e6d1a94db",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -131,8 +131,8 @@
       "state": "open",
       "strategy_id": "S4_rho_parlay_2leg",
       "ticker": "SIM-NFL-02-YES",
-      "trade_id": "t-17399b4fd1",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-28232d05b3",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "nfl",
@@ -149,7 +149,7 @@
       "pnl": 0.0,
       "price": 0.59,
       "quote_size": 422,
-      "seal_hash": "e481f89b57636df7ccc248e86eeaa7c25157576483de22e5b67b5de78ce6620e",
+      "seal_hash": "e7d6af1294e1a2c9ab381616976a4cb0952147e9da4d53870d359e44cf64eb86",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -157,8 +157,8 @@
       "state": "open",
       "strategy_id": "S4_rho_parlay_2leg",
       "ticker": "SIM-NFL-02-YES",
-      "trade_id": "t-d1d5cd7972",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-c6ca9a5e8e",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaaf",
@@ -175,7 +175,7 @@
       "pnl": 0.0,
       "price": 0.36,
       "quote_size": 450,
-      "seal_hash": "2aa7f1f27d830c3c159967aa5added3cdbf6c2e23a6ce1bc70fc11e35b0ae798",
+      "seal_hash": "fb86c0f51d2ec9775f30dfb4b2d48698a2306c6c630c74e21a9b7cb5988c3b05",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -183,8 +183,8 @@
       "state": "open",
       "strategy_id": "S6_market_anchor_prior",
       "ticker": "SIM-NCAAF-01-YES",
-      "trade_id": "t-e3d39b5051",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-c87ece9c33",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaaf",
@@ -201,7 +201,7 @@
       "pnl": 0.0,
       "price": 0.43,
       "quote_size": 619,
-      "seal_hash": "6d2dfaed38e97a2c9e15cc3f68eda46294421c6c8697f6349e37e66023d09d3f",
+      "seal_hash": "a5fb61f3967930224e62d3cdd94fd26970b534df85d3d6772bce97e6b2f998eb",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -209,8 +209,8 @@
       "state": "open",
       "strategy_id": "S3_b2b_road_fade",
       "ticker": "SIM-NCAAF-02-YES",
-      "trade_id": "t-1be8016b2e",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-4d21fe705e",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaaf",
@@ -227,7 +227,7 @@
       "pnl": 0.0,
       "price": 0.43,
       "quote_size": 619,
-      "seal_hash": "5889b73e30632be2ad7caf8908abe115a6c680c69782ef0d59e1cf84da49a5bd",
+      "seal_hash": "e8b0e0a1a2a41fc8aa1357a4cf5795ee6805fc0852d032953099df71c071ab68",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -235,8 +235,8 @@
       "state": "open",
       "strategy_id": "S4_rho_parlay_2leg",
       "ticker": "SIM-NCAAF-02-YES",
-      "trade_id": "t-c8c0afb912",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-64892bafa9",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaab-m",
@@ -253,7 +253,7 @@
       "pnl": 0.0,
       "price": 0.25,
       "quote_size": 834,
-      "seal_hash": "90ea1b2c6dab3cd5b40f915721f0ca98cac5fe2d75ca5915916db1a8bd6a0bfa",
+      "seal_hash": "e445af4f64827725e6c509f80b54830617664431daa7a86b8241c58474642588",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -261,8 +261,8 @@
       "state": "open",
       "strategy_id": "S1_nine_of_ten",
       "ticker": "SIM-NCAAB-M-01-YES",
-      "trade_id": "t-9fcdc6f695",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-309a89e491",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaab-m",
@@ -279,7 +279,7 @@
       "pnl": 0.0,
       "price": 0.54,
       "quote_size": 442,
-      "seal_hash": "07cd4ebb68011c2e0826f22367b67b6c67f31b2afc90704ff6d522af128c4888",
+      "seal_hash": "3a9d92b080a92b2275557112af5197629faa9baf7d8d276a621b8fd0bf1f7398",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -287,8 +287,8 @@
       "state": "open",
       "strategy_id": "S1_nine_of_ten",
       "ticker": "SIM-NCAAB-M-02-YES",
-      "trade_id": "t-03fc9e3806",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-3bbef25860",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaab-w",
@@ -305,7 +305,7 @@
       "pnl": 0.0,
       "price": 0.57,
       "quote_size": 746,
-      "seal_hash": "d5f89338c362b54e7af553e87dd9ba50944ca13f4b46650496eb7e931c3fc885",
+      "seal_hash": "fb4295bbb5c8823edcd5969de64acfba6ccd9fefd0ebc739b0fd4482a53d7713",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -313,8 +313,8 @@
       "state": "open",
       "strategy_id": "S6_market_anchor_prior",
       "ticker": "SIM-NCAAB-W-01-YES",
-      "trade_id": "t-709406695c",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-8a955b0175",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "ncaab-w",
@@ -331,7 +331,7 @@
       "pnl": 0.0,
       "price": 0.68,
       "quote_size": 636,
-      "seal_hash": "f7bca0f5f04cbfc3192f0c3e2974cb2341cd1d3946fb70d1a3f70e7805698204",
+      "seal_hash": "df29361f09346649a9dd573481f2e04380ce54eae468640cebb0f4db84fe4629",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -339,8 +339,8 @@
       "state": "open",
       "strategy_id": "S3_b2b_road_fade",
       "ticker": "SIM-NCAAB-W-02-YES",
-      "trade_id": "t-23de3b94a6",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-4689325e26",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "canvas",
@@ -357,7 +357,7 @@
       "pnl": 0.0,
       "price": 0.6,
       "quote_size": 385,
-      "seal_hash": "4fc30eff2e091fc5f2095c31ff9edf78040b4e6e5782c0ffbb6cb44840b3434a",
+      "seal_hash": "194d921def6da0faf70b42ad2d9549176e1e81b803e76473190039c888013c30",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -365,8 +365,8 @@
       "state": "open",
       "strategy_id": "S4_rho_parlay_2leg",
       "ticker": "SIM-CANVAS-01-YES",
-      "trade_id": "t-63b345fc43",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-055df47076",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "canvas",
@@ -383,7 +383,7 @@
       "pnl": 0.0,
       "price": 0.6,
       "quote_size": 385,
-      "seal_hash": "a841e7908733a4340db8c6ef76ba35b321be9794c97aef645d0bcc078fef0c12",
+      "seal_hash": "dca2d6e7fb23a2a660826f580fd0c7a9c5bd211006f156b83b25347c80139883",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -391,8 +391,8 @@
       "state": "open",
       "strategy_id": "S1_nine_of_ten",
       "ticker": "SIM-CANVAS-01-YES",
-      "trade_id": "t-99339b349b",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-313e794394",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "canvas",
@@ -409,7 +409,7 @@
       "pnl": 0.0,
       "price": 0.76,
       "quote_size": 529,
-      "seal_hash": "10379a0ce977eb33ddecec22c09aeb8e34c467526645e5ee9feb2f849822b6cf",
+      "seal_hash": "fef9571b05dca50cb2d287b742c3dfe63a9ecf8edf4914dd34ba16316def1f78",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -417,8 +417,8 @@
       "state": "open",
       "strategy_id": "S5_disagreement_veto",
       "ticker": "SIM-CANVAS-02-YES",
-      "trade_id": "t-335f6d4905",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-47e75ead21",
+      "ts": "2026-12-18T01:39:46Z"
     },
     {
       "category": "canvas",
@@ -435,7 +435,7 @@
       "pnl": 0.0,
       "price": 0.76,
       "quote_size": 529,
-      "seal_hash": "c05b22e01859d24904a1b145db1e8e184c90dd47919b8ad4e9e5cba23e73f47a",
+      "seal_hash": "d61719966ac0176f42b26e6e3a5385f993c672fb171636a253976959ea64f61a",
       "settled_at": null,
       "settlement_data_class": null,
       "settlement_evidence": null,
@@ -443,8 +443,8 @@
       "state": "open",
       "strategy_id": "S5_disagreement_veto",
       "ticker": "SIM-CANVAS-02-YES",
-      "trade_id": "t-4247186f9b",
-      "ts": "2026-12-18T01:35:07Z"
+      "trade_id": "t-420cdd9a0c",
+      "ts": "2026-12-18T01:39:46Z"
     }
   ]
 }

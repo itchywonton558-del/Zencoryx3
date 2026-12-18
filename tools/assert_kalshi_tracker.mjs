@@ -15,8 +15,9 @@
  *
  * Against the synthetic fixture written by tools/fixture_kalshi_sports.py
  * (data_class: SYNTHETIC) it asserts the OPPOSITE: the tracker must refuse the
- * fixture and fall back to the labelled simulator — a fixture must never be
- * charted as exchange data.
+ * fixture and fall back to a *labelled* lower tier — the SIMULATED simulator, or
+ * the LIVE workflow snapshot (data/live/markets.json) when one is present. Either
+ * is honest; what must never happen is the fixture being charted as exchange data.
  *
  *   node tools/assert_kalshi_tracker.mjs
  *
@@ -107,8 +108,9 @@ if (!badge) {
   check(badge.textContent.includes("REAL"), `badge names the REAL tier (got: "${badge.textContent}")`);
   check(badge.classList.contains("verified"), "REAL badge is classed verified");
 } else {
-  check(badge.textContent.includes("SIMULATED"),
-    `fixture/placeholder capture must fall back to the SIMULATED tier (got: "${badge.textContent}")`);
+  check(badge.textContent.includes("SIMULATED") || badge.textContent.includes("LIVE demo feed"),
+    `fixture/placeholder capture must fall back to a labelled lower tier — SIMULATED or ` +
+    `LIVE demo feed (got: "${badge.textContent}")`);
   check(!badge.textContent.includes("REAL"), "fixture is never labelled REAL");
 }
 
