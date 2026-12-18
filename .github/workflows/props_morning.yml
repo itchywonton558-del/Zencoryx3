@@ -1,0 +1,163 @@
+name: Morning props pass (9-of-10 club, projection surface)
+
+# The morning props engine (scripts/morning_props_check.py) turns two committed
+# OBSERVED inputs into a PROJECTION surface:
+#   * data/game_logs/<league>/*.jsonl   — official box scores (nba, nfl, ncaaf,
+#                                         ncaab_m, ncaab_w), each row URL+SHA stamped
+#   * docs/data/kalshi_sports.json      — the twice-hourly public Kalshi capture
+# and writes docs/data/game_logs.json + docs/data/props_9of10.json (the exact contracts
+# props.html reads), plus the append-only pass history and the S7 paper ledger.
+#
+# It was previously only ever run by hand, so the published documents went stale while
+# the capture moved on (game_logs.json stuck at 0 players; props_9of10.json ~20 h old).
+# This job runs it on a schedule in the US-morning window, validates the result
+# fail-closed, and commits ONLY the regenerated documents.
+#
+# Hard rules enforced here:
+#   * READ-ONLY with respect to the exchange: no Kalshi key, no credentials secret,
+#     no order path, no network fetch of market data (the capture job owns that).
+#   * No value is ever inferred: a league or player without an unambiguous verified log
+#     match stays blank with its reason (enforced by the validator step + pytest).
+#   * The data commit carries [skip ci]; the deploy is requested explicitly at the end
+#     and pages.yml runs the full test suite before it builds, so a red tree cannot
+#     publish.
+
+on:
+  schedule:
+    - cron: "23 12 * * *"   # 12:23 UTC — the morning pass before US game days start
+  workflow_dispatch:
+
+concurrency:
+  group: props-morning-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # to dispatch the Pages deploy after a data commit
+
+jobs:
+  morning:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest (the engine is stdlib-only)
+        run: python -m pip install --quiet "pytest>=8.0"
+
+      - name: Offline unit tests for the morning props engine
+        run: python -m pytest tests/test_morning_props_check.py -q
+
+      - name: Run the morning props pass
+        run: python scripts/morning_props_check.py
+
+      - name: Validate the regenerated documents (fail closed)
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, ".")
+          from pipeline.core.ledger import Ledger
+
+          props = json.loads(pathlib.Path("docs/data/props_9of10.json").read_text())
+          logs = json.loads(pathlib.Path("docs/data/game_logs.json").read_text())
+
+          # projection surface is never presented as verified fact
+          assert props["verified"] is False, "projection surface must stay verified=false"
+          assert props["data_class"] == "PROJECTION"
+
+          rows = props["rows"]
+          c = props["counts"]
+          assert c["markets_scanned"] == len(rows), "counts.markets_scanned mismatch"
+          assert c["blank"] == sum(1 for r in rows if r["verdict"] == "blank")
+          assert c["projection_publishable"] == sum(
+              1 for r in rows if r["verdict"] == "projection-publishable")
+          assert c["nine_of_ten"] == sum(1 for r in rows if r.get("nine_of_ten"))
+
+          for r in rows:
+              # every row is source-linked or carries an explicit reason — never silent
+              assert r.get("source_url", "").startswith("http"), r.get("ticker")
+              if r["verdict"] == "blank":
+                  assert r.get("reasons"), f"blank row without a reason: {r.get('ticker')}"
+              if r["verdict"] == "projection-publishable":
+                  assert not r.get("reasons")
+                  assert r.get("conservative_p") is not None and r.get("edge_vs_ask") is not None
+              # the stale NBA-only reason must never come back
+              for reason in r.get("reasons") or []:
+                  assert "game logs cover NBA only" not in reason, r.get("ticker")
+
+          # game_logs.json reconciles with its own players list
+          assert logs["counts"]["players"] == len(logs["players"])
+          assert logs["counts"]["games_rows"] == sum(len(p["games"]) for p in logs["players"])
+          for p in logs["players"]:
+              assert p.get("line_source_url", "").startswith("http"), p.get("player")
+              for g in p["games"]:
+                  assert g.get("source_url", "").startswith("http"), g
+
+          # the S7 paper ledger chain still verifies
+          led = Ledger.load("data/paper/props_edge_ledger.jsonl")
+          v = led.verify()
+          assert v["ok"] is True, f"paper ledger chain broke: {v.get('problems')}"
+          print(f"validator OK: rows={len(rows)} publishable={c['projection_publishable']} "
+                f"nine_of_ten={c['nine_of_ten']} ledger_entries={v['entries']} "
+                f"log_rows_by_league={logs['counts'].get('log_rows_by_league')}")
+          PY
+
+      - name: Install the headless browser harness
+        run: npm install --no-save --no-audit --no-fund jsdom
+
+      - name: The props page renders the fresh documents cleanly
+        run: node tools/smoke_pages.mjs props.html
+
+      - name: Summarise (job log + step summary)
+        if: always()
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("docs/data/props_9of10.json")
+          if not p.exists():
+              print("no projection document written"); raise SystemExit(0)
+          d = json.loads(p.read_text())
+          c = d.get("counts", {})
+          print(f"### Morning props pass — {d.get('generated_at')} ({d.get('data_class')})")
+          print()
+          print(f"- markets scanned: {c.get('markets_scanned')} · publishable: {c.get('projection_publishable')} · 9-of-10: {c.get('nine_of_ten')} · blank: {c.get('blank')}")
+          cov = (d.get("league_coverage") or {}).get("logs_rows_by_league", {})
+          print(f"- verified game-log rows by league: {cov}")
+          for r in d.get("rows", []):
+              if r.get("verdict") == "projection-publishable" or r.get("nine_of_ten"):
+                  print(f"- {r.get('player')} {r.get('stat')} {r.get('threshold')} ({r.get('league')}) — {r.get('verdict')}; clears {r.get('clears_last_n')}/{r.get('games_logged')}")
+          PY
+
+      - name: Commit the regenerated documents (only when they actually changed)
+        run: |
+          git config user.name "zencoryx-props-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/game_logs.json docs/data/props_9of10.json \
+                  data/site/props_9of10.json data/site/props_model_validation.json \
+                  data/site/props_passes.jsonl data/paper/props_edge_ledger.jsonl
+          if git diff --cached --quiet; then
+            echo "morning props documents identical to the committed ones; nothing to do"
+            exit 0
+          fi
+          git commit -m "data: morning props pass $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          # Retry the rebase-push: other bots commit to main on their own schedules.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} lost a race; retrying after rebase"
+            sleep $((attempt * 10))
+          done
+          echo "could not push after 3 attempts" >&2
+          exit 1
+
+      - name: Redeploy the site so the fresh documents are what visitors see
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME}" && echo "dispatched pages.yml on ${GITHUB_REF_NAME}"

@@ -848,20 +848,39 @@ def load_previous(path: Path) -> dict[str, Any] | None:
 
 
 def merge_previous_ticks(document: dict[str, Any], previous: dict[str, Any] | None, cap: int) -> None:
-    """Carry earlier snapshot points forward so a 15-minute job still draws a fine-grained line.
+    """Carry prior quotes for tracked markets and preserve histories through settlement.
 
-    Only points already present in a previous *captured* document are reused, and only for
-    markets that are still quoted now.  No interpolated or extrapolated point is ever added.
+    Open markets carry forward their earlier captured points. When a tracked market settles,
+    its existing history is retained only while its ticker remains in the current bounded
+    resolution feed. This creates a same-ticker pre-close sample for later validation without
+    synthesizing prices or fetching unverified post-settlement data. No other stale history is
+    kept, and the cap applies to both open and just-resolved tickers.
     """
     if not previous or previous.get("data_class") != "LIVE":
         return
     old_history = previous.get("history") or {}
-    for ticker, points in document["history"].items():
+    current_history = document.setdefault("history", {})
+    resolved_tickers = {
+        row.get("ticker") for row in document.get("resolutions", [])
+        if isinstance(row, dict) and row.get("ticker")
+    }
+    retained = set(current_history) | resolved_tickers
+    for ticker in retained:
         previous_points = old_history.get(ticker) or []
         if not isinstance(previous_points, list):
             continue
-        merged = merge_points(previous_points, points)
-        document["history"][ticker] = merged[-cap:] if len(merged) > cap else merged
+        current_points = current_history.get(ticker) or []
+        if not isinstance(current_points, list):
+            current_points = []
+        merged = merge_points(previous_points, current_points)
+        if merged:
+            current_history[ticker] = merged[-cap:] if len(merged) > cap else merged
+    counts = document.get("counts")
+    if isinstance(counts, dict):
+        counts["history_points"] = sum(len(points) for points in current_history.values())
+        counts["resolved_markets_with_history"] = sum(
+            1 for ticker in resolved_tickers if current_history.get(ticker)
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
