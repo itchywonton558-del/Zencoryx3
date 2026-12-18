@@ -8,9 +8,9 @@
 |---|---|---|---|
 | Bet surface | publishable=false, picks=0, snapshot=2026-12-17T23:59:53Z, current=false | `docs/data/picks.json` | [DraftKings Sportsbook](https://sportsbook.draftkings.com/)
 | DraftKings comparison | unavailable per artifact | `docs/data/picks.json` | [DraftKings Sportsbook](https://sportsbook.draftkings.com/) 
-| Kalshi replay | 1169 trades; 263 graded; 906 open | `data/marketlab/report.json` | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2)
-| Replay result | net -1819.77¢; ROI -0.109599; robust strategies=0 | `data/marketlab/report.json` | [Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf)
-| Snapshot age | generated 2026-12-17T22:28:48Z; current for 2026-12-18=false | `data/marketlab/report.json` | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2)
+| Kalshi replay | 1457 trades; 263 graded; 1194 open | `data/marketlab/report.json` | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2)
+| Replay result | net -1712.03¢; ROI -0.10316; robust strategies=0 | `data/marketlab/report.json` | [Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf)
+| Snapshot age | generated 2026-12-18T01:28:36Z; current for 2026-12-18=true | `data/marketlab/report.json` | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2)
 | NBA injury report times | revision=2026-12-17 12:45 PM ET; retrieval=2026-12-17T20:40:15Z | `docs/data/injuries.json` | [NBA injury report](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf)
 
 The replay summary is separate from player-prop performance: these are Kalshi market replay strategies, not DraftKings props. The available sports BET artifact is empty and explicitly non-publishable. No new pick or profitability claim is made.
@@ -21,10 +21,10 @@ All values below are copied from the committed report artifact. Confidence inter
 
 | Strategy | Graded | Net P&L (¢) | ROI | 95% bootstrap CI (¢) | Bonferroni LB (¢) | Failed gates | Promising | Robust | Official source |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
-| `jump_fade_v1` | 63 | -937.77 | -0.412751 | [-1590.11, -281.0] | -1682.2 | G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
-| `longshot_fade_v1` | 77 | 197.78 | 0.027187 | [-105.21, 421.24] | -162.19 | G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
-| `mean_reversion_v1` | 49 | -689.24 | -0.396799 | [-1284.22, -84.97] | -1368.06 | G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
-| `momentum_v1` | 74 | -390.54 | -0.07341 | [-1167.28, 340.35] | -1275.39 | G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
+| `jump_fade_v1` | 63 | -908.14 | -0.405239 | [-1552.61, -243.6] | -1651.71 | G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
+| `longshot_fade_v1` | 79 | 204.31 | 0.027358 | [-101.31, 425.86] | -152.18 | G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
+| `mean_reversion_v1` | 49 | -659.61 | -0.386641 | [-1257.0, -55.51] | -1343.8 | G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
+| `momentum_v1` | 72 | -348.59 | -0.067282 | [-1084.52, 363.24] | -1186.38 | G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split | false | false | [Kalshi demo API](https://demo-api.kalshi.co/trade-api/v2) |
 
 ## Official slate inputs — snapshot status
 

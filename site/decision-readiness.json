@@ -5,8 +5,8 @@
   "decision": "NO_BET",
   "publication_rule": "Do not publish or place a sports player-prop bet without fresh, verified official player/stat/injury data, an independently validated out-of-sample model, and a verified DraftKings market quote.",
   "summary": {
-    "latest_replay_snapshot": "2026-12-17T22:28:48Z",
-    "replay_snapshot_current_for_as_of_date": false,
+    "latest_replay_snapshot": "2026-12-18T01:28:36Z",
+    "replay_snapshot_current_for_as_of_date": true,
     "sports_prop_picks_published": 0,
     "sports_prop_artifact_snapshot": "2026-12-17T23:59:53Z",
     "sports_prop_snapshot_current_for_as_of_date": false,
@@ -15,11 +15,11 @@
     "reason": "the request compares model numbers against DraftKings prices. No DraftKings feed is connected, so that comparison cannot be made here; Kalshi demo prices are the executable reference.",
     "kalshi_replay_data_class": "RECORDED-REPLAY",
     "replay_strategies": 4,
-    "replay_trades": 1169,
+    "replay_trades": 1457,
     "replay_graded": 263,
-    "replay_open": 906,
-    "replay_net_pnl_cents": -1819.77,
-    "replay_roi": -0.109599,
+    "replay_open": 1194,
+    "replay_net_pnl_cents": -1712.03,
+    "replay_roi": -0.10316,
     "promising_strategies": 0,
     "robust_strategies": 0,
     "slate_inputs_verified_in_snapshot": [
@@ -53,14 +53,14 @@
     {
       "strategy_id": "jump_fade_v1",
       "graded": 63,
-      "open": 97,
-      "net_pnl_cents": -937.77,
-      "roi": -0.412751,
+      "open": 98,
+      "net_pnl_cents": -908.14,
+      "roi": -0.405239,
       "bootstrap_95pct": {
-        "lower_cents": -1590.11,
-        "upper_cents": -281.0
+        "lower_cents": -1552.61,
+        "upper_cents": -243.6
       },
-      "bonferroni_lower_cents": -1682.2,
+      "bonferroni_lower_cents": -1651.71,
       "gate_status": {
         "G1_sample": "pass",
         "G2_positive_pnl": "fail",
@@ -75,15 +75,15 @@
     },
     {
       "strategy_id": "longshot_fade_v1",
-      "graded": 77,
-      "open": 597,
-      "net_pnl_cents": 197.78,
-      "roi": 0.027187,
+      "graded": 79,
+      "open": 881,
+      "net_pnl_cents": 204.31,
+      "roi": 0.027358,
       "bootstrap_95pct": {
-        "lower_cents": -105.21,
-        "upper_cents": 421.24
+        "lower_cents": -101.31,
+        "upper_cents": 425.86
       },
-      "bonferroni_lower_cents": -162.19,
+      "bonferroni_lower_cents": -152.18,
       "gate_status": {
         "G1_sample": "pass",
         "G2_positive_pnl": "pass",
@@ -99,14 +99,14 @@
     {
       "strategy_id": "mean_reversion_v1",
       "graded": 49,
-      "open": 79,
-      "net_pnl_cents": -689.24,
-      "roi": -0.396799,
+      "open": 80,
+      "net_pnl_cents": -659.61,
+      "roi": -0.386641,
       "bootstrap_95pct": {
-        "lower_cents": -1284.22,
-        "upper_cents": -84.97
+        "lower_cents": -1257.0,
+        "upper_cents": -55.51
       },
-      "bonferroni_lower_cents": -1368.06,
+      "bonferroni_lower_cents": -1343.8,
       "gate_status": {
         "G1_sample": "pass",
         "G2_positive_pnl": "fail",
@@ -121,15 +121,15 @@
     },
     {
       "strategy_id": "momentum_v1",
-      "graded": 74,
-      "open": 133,
-      "net_pnl_cents": -390.54,
-      "roi": -0.07341,
+      "graded": 72,
+      "open": 135,
+      "net_pnl_cents": -348.59,
+      "roi": -0.067282,
       "bootstrap_95pct": {
-        "lower_cents": -1167.28,
-        "upper_cents": 340.35
+        "lower_cents": -1084.52,
+        "upper_cents": 363.24
       },
-      "bonferroni_lower_cents": -1275.39,
+      "bonferroni_lower_cents": -1186.38,
       "gate_status": {
         "G1_sample": "pass",
         "G2_positive_pnl": "fail",
