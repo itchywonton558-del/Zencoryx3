@@ -38,6 +38,8 @@ HOSTS = [
     "https://demo-api.kalshi.co",           # repo demo host
 ]
 PATH = "/trade-api/v2/portfolio/balance"
+MAX_ATTEMPTS = 4
+BACKOFF_S = [2, 5, 10, 20]
 OUT = Path("artifacts/auth_check/kalshi_auth_check.json")
 
 
@@ -75,6 +77,7 @@ def main() -> int:
         "checked_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "check": "read-only GET /portfolio/balance (demo)",
         "orders_placed": 0,
+        "attempts": 0,
         "auth_ok": False,
         "http_status": None,
         "host": None,
@@ -93,23 +96,37 @@ def main() -> int:
             key = None
         if key is not None:
             for host in HOSTS:
-                try:
-                    resp = requests.get(host + PATH,
-                                        headers=signed_headers(key, key_id, "GET", PATH),
-                                        timeout=20)
-                except requests.RequestException as exc:
-                    result["error_code"] = f"network:{type(exc).__name__}"
-                    continue
-                result["host"] = host
-                result["http_status"] = resp.status_code
-                if resp.status_code == 200:
-                    result["auth_ok"] = True
-                    result["error_code"] = None
+                for attempt in range(1, MAX_ATTEMPTS + 1):
+                    result["attempts"] = result.get("attempts", 0) + 1
+                    try:
+                        resp = requests.get(host + PATH,
+                                            headers=signed_headers(key, key_id, "GET", PATH),
+                                            timeout=20)
+                    except requests.RequestException as exc:
+                        result["error_code"] = f"network:{type(exc).__name__}"
+                        time.sleep(BACKOFF_S[min(attempt - 1, len(BACKOFF_S) - 1)])
+                        continue
+                    result["host"] = host
+                    result["http_status"] = resp.status_code
+                    if resp.status_code == 200:
+                        result["auth_ok"] = True
+                        result["error_code"] = None
+                        break
+                    try:
+                        result["error_code"] = str(resp.json().get("code") or f"http_{resp.status_code}")
+                    except ValueError:
+                        result["error_code"] = f"http_{resp.status_code}"
+                    # Retry only transient failures; a 401/403 is final.
+                    if resp.status_code in (429,) or resp.status_code >= 500:
+                        time.sleep(BACKOFF_S[min(attempt - 1, len(BACKOFF_S) - 1)])
+                        continue
                     break
-                try:
-                    result["error_code"] = str(resp.json().get("code") or f"http_{resp.status_code}")
-                except ValueError:
-                    result["error_code"] = f"http_{resp.status_code}"
+                if result["auth_ok"]:
+                    break
+                status = result["http_status"]
+                # A final (non-transient) answer from one host is not retried on the fallback host.
+                if status is not None and status != 429 and status < 500:
+                    break
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     status = "AUTH OK" if result["auth_ok"] else "AUTH FAILED"
