@@ -1,9 +1,9 @@
 {
   "data_class": "SIMULATED",
-  "equity": 979.92,
+  "equity": 993.07,
   "ledger": {
     "entries": 23,
-    "head": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
+    "head": "c05b22e01859d24904a1b145db1e8e184c90dd47919b8ad4e9e5cba23e73f47a",
     "ok": true,
     "problems": []
   },

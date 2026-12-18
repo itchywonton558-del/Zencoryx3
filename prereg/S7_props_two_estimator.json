@@ -1,0 +1,60 @@
+{
+  "definition": {
+    "pricing": {
+      "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED \u2014 pipeline/kalshi/fees.py)",
+      "market_prior": "not applied to the entry decision (the ask is the price being beaten); reported alongside as context",
+      "parlay": "2-leg pools of projection-publishable 9-of-10 legs; gaussian-copula probability with pairwise rho measured from overlapping game-date hit series (shrunken 3/(n+3) toward 0.25 same-game / 0.05 cross-game), always printed beside the naive product",
+      "rho_source": "Pearson correlation of cleared/not-cleared hit series on shared game dates, shrunk toward the prior; overlap < 6 games refuses a measured claim"
+    },
+    "settlement": {
+      "final_marker": "game enters the log only after the two-source final verification in pipeline/collectors/nba_web.py",
+      "rule": "YES if the player's official box score for the market's game shows stat >= N; NO otherwise; VOID if the player does not appear in the box score or the game is not played (fair-price settlement per the market rules is not simulated)",
+      "source": "official NBA box score (www.nba.com box-score pages, sha256-stamped in data/game_logs/nba/*.jsonl)"
+    },
+    "signal": {
+      "computation": "scripts/morning_props_check.py (frozen by this pre-registration). E1 = empirical-Bayes shrunk clear rate over the player's last 10 games with a 90% Wilson lower bound; E2 = method-of-moments negative-binomial (Poisson without overdispersion) season survival P(X >= N) where N is the market's own strike. conservative_p = min(Wilson_low(E1), E2). Line definition: the market's own strike applied to each recent game (cleared when stat >= N).",
+      "features": [
+        "last10_clear_rate",
+        "wilson_low_e1",
+        "nb_survival_e2",
+        "estimator_disagreement",
+        "kalshi_ask",
+        "book_spread"
+      ],
+      "summary": "Buy YES on a player prop only when the conservative two-estimator probability beats the Kalshi demo ask by >= 5 cents and the estimators agree."
+    },
+    "thresholds": {
+      "breakeven_includes_fees": true,
+      "luck_band_z": 2.0,
+      "max_book_spread": 0.5,
+      "max_estimator_disagreement": 0.15,
+      "min_bets": 150,
+      "min_edge": 0.05,
+      "min_games": 10,
+      "min_games_e2": 5,
+      "min_oos_share": 0.3,
+      "price_context": "pre-game only; any quote captured at/after tip is refused",
+      "wilson_confidence": 0.9
+    },
+    "universe": {
+      "leagues": [
+        "NBA",
+        "NFL",
+        "NCAAF",
+        "NCAAB-M",
+        "NCAAB-W"
+      ],
+      "market_types": [
+        "player_prop"
+      ],
+      "player_filter": "player must have >= 10 verified official box-score game logs with minutes played; injury-report status is carried as context and a player listed OUT is refused",
+      "start_date": "first verified slate after 2026-12-18",
+      "venues": [
+        "Kalshi demo (paper ledger first; demo orders only after the 200-settlement promotion gate)"
+      ]
+    }
+  },
+  "frozen_at": "2026-12-18T01:37:44Z",
+  "sha256": "30880318d12fbc4c265d9ba11178798aed87be9abf75edf79f741559f97d23b2",
+  "strategy_id": "S7_props_two_estimator"
+}
