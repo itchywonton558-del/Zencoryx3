@@ -2845,3 +2845,16 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 - **Checks:** current-head GitHub Actions CI `50203269890` succeeded, including tests, site checks, full falsification harness, and 29-page jsdom smoke. Optional Vercel context failed on the pre-existing free-tier `build-rate-limit`; it is outside this GitHub-only deployment path.
 - **Pages:** the first `Deploy GitHub Pages` run `50203556043` failed because the deploy action detected another deployment in progress; no competing deployment was canceled. The competing deployment completed, and `gh api repos/itchywonton558-del/Zencoryx3/pages/builds/latest` subsequently returned status `built`, commit `89f7148a15072be28a79f98001a46e59380a3e04`. That commit has `d8a65b7` as an ancestor, and the deployed source contains `site/decision-readiness.html`, `site/decision-readiness.json`, `site/decision-readiness-report.md`, plus the generated navigation entry. Pages URL: https://itchywonton558-del.github.io/Zencoryx3/site/decision-readiness.html . The sandbox cannot fetch the `github.io` host; deployment is verified by GitHub Actions/Pages API and the deployed source commit, not a browser HTTP check.
 - **Final no-bet state remains:** 0 DraftKings-comparable player-prop picks published; snapshots and URL references remain clearly labeled with their staleness/verification limitations. No credentials or orders were used.
+
+#### Final integration record — arena-531ef79b (R531-7)
+
+| Item | Record |
+|---|---|
+| Integration PR | **#130** — https://github.com/itchywonton558-del/Zencoryx3/pull/130 (`arena/531ef79b-zencoryx3` → `main`) |
+| CI on the PR | `tests + site checks` **SUCCESS** (both check entries); mergeable CLEAN |
+| Merge | `gh pr merge 130 --merge` at 2026-12-18 ~02:2x UTC → merge commit `0bd726ac4608c28c192c04a0df00c00c0caae067` |
+| Pages deploy | `Deploy GitHub Pages` run **50207598458** completed; `pages-build-deployment` run 50207596767; Pages API reports **`status: built`** for `0bd726ac` (site: https://itchywonton558-del.github.io/Zencoryx3/) |
+| Merged in this pass | stale green branches of PRs #23/#31/#34/#42/#53/#70/#95 (handoff rule, >9h inactive; COORDINATION union, nothing discarded) + `origin/main` sync (semantic resolutions in the sync merge commit) |
+| Left to their owners | PRs #120/#125/#126 (active sessions at integration time) — #125/#126 landed on `main` during the sync and were absorbed |
+| Combined-tree verification | 609 tests + 15 subtests pass · check-site ok (30 pages, 8 preregs verified, ledger 23 entries verified, gate_honesty true) · jsdom smoke all 30 pages · assert_live_sports + assert_kalshi_tracker pass (both modes) · check_links OK · 0 conflict markers |
+| Sandbox limitation (same as prior sessions) | the public github.io site cannot be fetched from the sandbox; deployment is verified at the workflow + Pages-API level, not by browser-level content check |
