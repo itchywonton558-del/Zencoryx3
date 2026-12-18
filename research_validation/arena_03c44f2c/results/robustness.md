@@ -1,8 +1,8 @@
 # Recorded-replay robustness diagnostics — arena-03c44f2c
 
-Generated: **2026-12-18T22:47:29Z** · Data class: **RECORDED-REPLAY**
+Generated: **2026-12-18T23:02:05Z** · Data class: **RECORDED-REPLAY**
 Protocol: `arena-03c44f2c-replay-robustness-v1` · SHA-256: `d094b2f5c0cc1323b7981d026080f7021d5541b60a334afc82c0b8cdfa20295a`
-Input manifest: `f393e529629dcf804c6c25098d17b6e2a97e5697bc8712c55ed553b001682aa8`
+Input manifest: `991deb44a0c652c3cd614fa92d4585cbd75a11994c911fe8629c123dee2b5727`
 Evaluator code manifest: `64c8d0c1ee9eace2599357a02e9eb9a3189c15507294c97a5ea6be914811b8aa`
 
 > **NOT CERTIFIED · NO BET · NO TRADE AUTHORIZATION.** These are simulated fills on recorded demo prices, not an executable track record. Every strategy remains `strategy_promotion=not_implemented`, `publishable_as_bet=false`, and `trading_authorized=false`, even if every diagnostic gate passes.
@@ -21,10 +21,10 @@ Max drawdown is ordered by `settlement_observed_at`, never by eventual PnL at en
 
 | Strategy | Graded | Open | Coverage | Observed net ¢ | ROI on recorded stake | Max drawdown ¢ | All-open worst ¢ | All-open best ¢ | Sources |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `jump_fade_v1` | 65 | 207 | 23.8971% | -572.1600 | -19.0213% | 808.1300 | -12,369.3300 | 8,330.6700 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
-| `longshot_fade_v1` | 87 | 1295 | 6.2952% | -587.3200 | -7.1114% | 685.4500 | -124,116.2600 | 5,383.7400 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
-| `mean_reversion_v1` | 49 | 178 | 21.5859% | -372.1200 | -16.0327% | 835.4700 | -10,670.2300 | 7,129.7700 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
-| `momentum_v1` | 77 | 269 | 22.2543% | -734.2500 | -13.9459% | 746.0000 | -21,997.8600 | 4,902.1400 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
+| `jump_fade_v1` | 65 | 209 | 23.7226% | -572.1600 | -19.0213% | 808.1300 | -12,473.8700 | 8,426.1300 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
+| `longshot_fade_v1` | 87 | 1305 | 6.2500% | -587.3200 | -7.1114% | 685.4500 | -125,068.5800 | 5,431.4200 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
+| `mean_reversion_v1` | 49 | 179 | 21.4912% | -372.1200 | -16.0327% | 835.4700 | -10,676.6300 | 7,223.3700 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
+| `momentum_v1` | 77 | 270 | 22.1902% | -734.2500 | -13.9459% | 746.0000 | -22,093.2000 | 4,906.8000 | [frozen spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) · [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
 
 ## Dependence, time, and execution robustness
 
@@ -43,12 +43,12 @@ Pearson is computed on days where **both** strategies traded; it is conditional 
 
 | Strategy pair | Shared days | Shared-day Pearson | Shared tickers | Ticker Jaccard | Sources |
 |---|---:|---:|---:|---:|---|
-| `jump_fade_v1` / `longshot_fade_v1` | 3 | — | 111 | 0.0719 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [jump_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [longshot_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) |
-| `jump_fade_v1` / `mean_reversion_v1` | 2 | — | 227 | 0.8346 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [jump_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [mean_reversion_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) |
-| `jump_fade_v1` / `momentum_v1` | 3 | — | 260 | 0.7263 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [jump_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [momentum_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) |
-| `longshot_fade_v1` / `mean_reversion_v1` | 2 | — | 88 | 0.0579 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [longshot_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) · [mean_reversion_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) |
-| `longshot_fade_v1` / `momentum_v1` | 3 | — | 154 | 0.0978 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [longshot_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) · [momentum_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) |
-| `mean_reversion_v1` / `momentum_v1` | 2 | — | 218 | 0.6141 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [mean_reversion_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) · [momentum_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) |
+| `jump_fade_v1` / `longshot_fade_v1` | 3 | — | 112 | 0.0721 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [jump_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [longshot_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) |
+| `jump_fade_v1` / `mean_reversion_v1` | 2 | — | 228 | 0.8321 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [jump_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [mean_reversion_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) |
+| `jump_fade_v1` / `momentum_v1` | 3 | — | 261 | 0.7250 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [jump_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/jump_fade_v1.json) · [momentum_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) |
+| `longshot_fade_v1` / `mean_reversion_v1` | 2 | — | 89 | 0.0581 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [longshot_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) · [mean_reversion_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) |
+| `longshot_fade_v1` / `momentum_v1` | 3 | — | 155 | 0.0979 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [longshot_fade_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/longshot_fade_v1.json) · [momentum_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) |
+| `mean_reversion_v1` / `momentum_v1` | 2 | — | 219 | 0.6152 | [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) · [mean_reversion_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/mean_reversion_v1.json) · [momentum_v1 spec](https://github.com/itchywonton558-del/Zencoryx3/blob/main/marketlab/specs/momentum_v1.json) |
 
 ## Provenance and official references
 

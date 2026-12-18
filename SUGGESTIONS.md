@@ -113,3 +113,20 @@
 - **S-94: DK parlay price capture.** With SGP legs captured but prices unrecoverable (IRR-DK-ODDS),
   the 6-pair parlay board can never convert to bets. A licensed odds feed or a working DK capture
   path is the single biggest unlock for the 9-of-10 product.
+
+## 2026-12-18 — Live & interactive site improvements (arena-4a4ab24f)
+
+- **S-95: Auto-refreshing price tape with s/m/h granularity.** The Time × price study and the live
+  tracker share a clock — one chart component with second/minute/hour buttons and ≥10¢ jump pins
+  (each pin links the event page + any captured news URL) would make the dashboard decision-ready.
+  Data contract: reuse `data/site/kalshi/ticks.jsonl` (ts, book, close_time) + candles.
+- **S-96: Live positions strip on the picks page.** Open demo orders/fills (data/demo/trades.jsonl
+  + data/demo_exec/) as a sticky strip: position, entry price, current mark, time-to-close — the
+  trader sees P&L and decay (time-to-close is the dominant volatility covariate per the study) in
+  one place instead of across three pages.
+- **S-97: Depth ladder widget.** "How many contracts are available at a given price?" — the tick
+  records carry yes_ask_size/no_ask_size; a compact ladder (price → size) per selected market,
+  refreshed with the tape, answers the liquidity question the brief asks.
+- **S-98: Jump-annotation feed tied to the falsification log.** Every ≥10¢ move on tracked markets
+  gets a row: timestamp, before/after price, suspected cause (game clock event, injury wire,
+  resolution window) with a link or blank+flag. Feeds both the dashboard and the reversion research.

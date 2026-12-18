@@ -3885,6 +3885,38 @@ recorded result + `close_time` per market in `data/marketlab/resolutions.json` (
 ### PR / deploy record
 
 - PR: [#171](https://github.com/itchywonton558-del/Zencoryx3/pull/171) (`arena/8d976aed-zencoryx3` → `main`).
+
+- **MERGED 2026-12-18T22:52:28Z** as `33989af477616041129eaa69357f519bcc5fcc54`; final CI on the
+  merged head `tests + site checks` **pass** ([50405070068](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405070068)).
+  Two rebase/merge rounds were needed (this repo takes a commit about once a minute). Resolution
+  rule used both times: `COORDINATION.md` union (nothing from either side dropped),
+  `docs/data/flagged.json` + `docs/data/sources.json` taken from main because `pipeline.cli build`
+  owns them, and `tests/test_a8bcc84c_demo_safety.py` taken from main because session `1bc058bd`'s
+  reconciliation-aware repair is stronger than mine — mine was dropped, not duplicated.
+- **Defect in my own shipped workflow, found because I watched it run:** `.github/workflows/time_price.yml`
+  used `unittest discover` for a pytest-fixture suite, so both post-merge runs
+  ([50405435017](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405435017),
+  [50405514588](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405514588)) failed on
+  that step even though the rebuild step succeeded. Fixed in [#178](https://github.com/itchywonton558-del/Zencoryx3/pull/178)
+  (install pytest, run `pytest tests/test_time_price.py -q`).
+- **Pages verified from a GitHub-hosted runner, not just the build API.** Dispatched
+  `pages_probe.yml` against the deployed commit `ba0923f`:
+  [50405955275](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405955275) **success**,
+  annotation **"checked 192 files, 192 served correctly, 2/2 content markers"** — 192 versus 185
+  before this session, i.e. `docs/time-price.html`, `docs/data/time_price.json` and
+  `docs/assets/js/time_price.js` are being served.
+- **Irregularity kept flagged:** the Pages **builds API** reports intermittent
+  `errored: "Page build failed."` for `e9edde6`, `33989af`, `68f1e45`, `ba0923f` while the
+  `pages build and deployment` workflow for the same commit succeeds. That legacy-build /
+  actions-deploy dual path was first logged by session `6b9b4e7e`; it is not explained away here.
+  The runner-side file probe is the stronger evidence and it is green.
+- **Duplicate-work note:** session `4a4ab24f` ran a parallel time-price pass on the same day and, at
+  merge, adopted this page and dropped its own duplicate — its complementary cuts survive as
+  `scripts/time_price_analysis.py`, `data/marketlab/time_price_stats.json` and
+  `reports/time-price/2026-12-18.md`. Its independent numbers (jump rate rising as time-to-close
+  shrinks, negative lag-1 autocorrelation, 52.4% post-jump reversion on 273 jumps) point the same way
+  as this page's persistence row, which is the useful kind of agreement: two methods, same direction,
+  neither claiming an edge.
 - CI: `tests + site checks` **pass** (2m6s, run [50403925941](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403925941)). The Vercel status context fails on the account build-rate-limit (`upgradeToPro=build-rate-limit`), which is the pre-existing non-required failure every PR in this repo carries.
 - Merge + Pages: see the final line of this section, written after the merge.
 
@@ -3983,7 +4015,7 @@ no merges performed in this commit.
 
 ---
 
-## Session `arena-03c44f2c` — recorded-replay robustness (consolidated 2026-12-18)
+## Session `arena-03c44f2c` — recorded-replay robustness (close-out 2026-12-18)
 
 Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`. The original claim was committed and pushed before implementation. GitHub only; no other branch or connector used.
 
@@ -3991,33 +4023,41 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
 |---|---|---|---|---|
 | 03-01 | Audit marketlab recorded replay only; do not duplicate PR #140/#161 live-demo audits | done | arena-03c44f2c | `reviews/arena-03c44f2c-*.md`, `reports/verification-2026-12-18-03c44f2c.md`, this section |
 | 03-02 | Isolated chronological-fold / multiplicity / uncertainty harness; no threshold fitting or promotion | done | arena-03c44f2c | `research_validation/arena_03c44f2c/**`, `tests/test_03c44f2c_robustness.py` |
-| 03-03 | Exercise keyless CI only; no credentialed demo dispatch until exposed-key rotation is proven | in progress | arena-03c44f2c | PR/run metadata + this section; no credential or order files |
-| 03-04 | Scoped/full verification and standalone source-linked review | done locally; remote CI pending | arena-03c44f2c | scopes above + `site/arena-03c44f2c-review.html` |
-| 03-05 | PR, merge if checks pass, Pages verification, and integration record | in progress | arena-03c44f2c | PR/deploy metadata + this section |
+| 03-03 | Exercise keyless CI only; no credentialed demo dispatch by this session | done | arena-03c44f2c | PR/run metadata + this section; no credential or order files |
+| 03-04 | Scoped/full verification and standalone source-linked review | done | arena-03c44f2c | scopes above + `site/arena-03c44f2c-review.html` |
+| 03-05 | PR #175 merge, exact-merge Pages/content verification, and integration record | done | arena-03c44f2c | PR/deploy metadata + this section |
 
-**Boundary:** no edits to existing production code, workflows, tests, shared data/navigation, or another session's claim. The chat-exposed key was not read, copied, logged, committed, used, or dispatched. No external market retrieval or order occurred. `auth_ok=true` in a newer artifact is not treated as proof of key rotation. Shared navigation/data remain a request for the designated final integrator.
+**Boundary:** no edits to existing production code, workflows, tests, shared data/navigation, or another session's claim. The chat-exposed key was not read, copied, logged, committed, used, or dispatched by this session. No external market retrieval or order occurred. `auth_ok=true` in an artifact is not treated as proof of key rotation. Shared navigation/data remain a request for the designated final integrator.
 
 ### Conflict and consolidation log
-- Five pre-push rebases stopped only at shared board append points (`ec89f9f`, `3380b11`, `d4a5cb0`, then `ba0923f`). Each conflict was union-resolved and logged; incoming session text and this claim were retained. The `d4a5cb0` rebase preserved morning-props/NCAAB entries; the `ba0923f` rebase retained the newer NCAAB merge record (superseding its old pending line) and incoming props/time-price work. No marketlab input changed.
+- Five pre-push rebases stopped only at shared board append points (`ec89f9f`, `3380b11`, `d4a5cb0`, then `ba0923f`). Each was union-resolved and logged; incoming session text and this claim were retained. One obsolete NCAAB pending line was superseded by its newer merge record. No incoming work was discarded.
 - Main advanced through PRs #163/#165/#168/#174 and automated artifacts. PR #165 independently fixed the stale authenticated-demo-summary assertion. This session withdrew its duplicate 03-06 handoff and did **not** edit `tests/test_a8bcc84c_demo_safety.py`.
-- To avoid replaying superseded board history, the branch was consolidated onto `3380b118af746b8410b73001b75f5b86d8ecfdd6`; only assigned paths were restored from saved implementation commit `2ee1d35`. No incoming work was discarded. The original claim had already been pushed; this rewrite will use an exact-SHA lease only on the assigned branch.
+- The branch was consolidated onto `3380b118af746b8410b73001b75f5b86d8ecfdd6`; only assigned paths were restored from saved implementation commit `2ee1d35`. Exact-SHA leases rewrote only this assigned branch: `24bb1b6f…` → `c358b5f`, then `c358b5ff8776e3e689603b55951a91b2df657cd8` → `fed1713117783a9061b9a6b53b54b872ef17e02d`.
+- After PR #175 merged, the assigned branch fast-forwarded through later main to `678173171440de8ac9437cc8ea544c9cc177412e` for mandatory combined-data revalidation. Newer marketlab input changed the fingerprint, so all affected metrics were regenerated rather than carried forward.
 
-### Final offline result and verification
-- Manual review `reviews/arena-03c44f2c-robustness.md`; standalone page `site/arena-03c44f2c-review.html`; verification `reports/verification-2026-12-18-03c44f2c.md`; method/corrections `research_validation/arena_03c44f2c/README.md`.
-- Protocol SHA-256 `d094b2f5c0cc1323b7981d026080f7021d5541b60a334afc82c0b8cdfa20295a` verified by sidecar. It discloses prior-summary inspection; this is not prospective pre-registration and thresholds did not change.
-- Final run `2026-12-18T22:47:29Z`: **4 strategies / 2,227 simulated positions / 278 graded / 1,949 open / 12.4832% coverage / 0 all-gates-pass**. Input `f393e529629dcf804c6c25098d17b6e2a97e5697bc8712c55ed553b001682aa8` (389 files); code `64c8d0c1ee9eace2599357a02e9eb9a3189c15507294c97a5ea6be914811b8aa`. Current published display: 500 rows / only 66 graded. Earlier 2,057/257 results are historical only.
+### Current offline result and verification
+- Manual review `reviews/arena-03c44f2c-robustness.md`; standalone page `site/arena-03c44f2c-review.html`; full evidence/fingerprint history `reports/verification-2026-12-18-03c44f2c.md`; method/corrections `research_validation/arena_03c44f2c/README.md`.
+- Protocol SHA-256 `d094b2f5c0cc1323b7981d026080f7021d5541b60a334afc82c0b8cdfa20295a` verified by sidecar. Prior-summary inspection is disclosed; this is not prospective pre-registration and thresholds did not change.
+- **Current run `2026-12-18T23:02:05Z` on `6781731`:** **4 strategies / 2,241 simulated positions / 278 graded / 1,963 open / 12.4052% coverage / 0 all-gates-pass**. Input `991deb44a0c652c3cd614fa92d4585cbd75a11994c911fe8629c123dee2b5727` (389 files); code `64c8d0c1ee9eace2599357a02e9eb9a3189c15507294c97a5ea6be914811b8aa`. Display: 500 rows / only 66 graded.
+- PR #175's earlier `f393e529…` run (2,227 / 278 / 1,949 / 12.4832%) is historical and superseded after 14 additional open rows. Graded outcomes and observed net PnL are unchanged. Earlier 2,057/257 results are also historical only.
 - Decision **NO BET / NOT CERTIFIED**. Every strategy fails coverage/clusters/folds/stress; G4 is not evaluable. Pearson values are blank below five shared days, not zero. No luck z-score is inferred. Outputs forbid trading, bet publication, and promotion.
-- Final rebased full Python suites **739 passed, 15 subtests passed** (no skips reported); scoped **17 passed**; unittest **67 passed**; relay **15 passed**. The prior consolidated `3380b11` run was 715 passed / 3 skipped. Original base had two distinct failures (console/NBA clock), intermediate rebase had one stale auth assertion; PRs #163/#165 resolved those externally. Final green result does not erase that history.
-- Final combined pipeline check-site **ok**: 33 pages, 29/29 JSON, 137 internal links, 18 data links, 0 secret hits, 23 ledger entries, 10 preregistrations. Root checker 33 pages; prereg command seven listed kept. Static Signal Desk 11 pages and public artifact 33 pages passed.
-- Quick falsification passed with venv (calibrated null 0/2 accepted; power 0.802). Headless **11/11 Signal Desk + 33/33 public pages**, tracker assertions, and browser ledger **23/23** passed. Standalone HTML: 4 tables / 23 rows / 56 links / 0 missing local links.
+- Current full Python suites **796 passed, 15 subtests passed** (no skips reported); scoped **17 passed**; unittest **105 passed**; relay **15 passed**. Original base had two distinct failures (console/NBA clock), intermediate rebase had one stale auth assertion; PRs #163/#165 resolved those externally. Historical 715/739-pass runs remain distinct in the verification report.
+- Current combined pipeline check-site **ok**: 34 pages, 30/30 JSON, 144 internal links, 18 data links, 0 secret hits, 23 ledger entries, 10 preregistrations. Root checker 33 pages. Static Signal Desk 11 pages and public artifact 33 pages passed.
+- Quick falsification passed with venv (calibrated null 0/2 accepted; power 0.802). Headless **11/11 Signal Desk + 34/34 public pages**, tracker assertions, and browser ledger **23/23** passed. Standalone HTML: 4 tables / 23 rows / 56 links / 0 missing local links. Pages-probe self-test derives 193 files and includes the review HTML.
 - First-run equal-length moving-block and entry-time drawdown defects were corrected without threshold changes; `robustness.first-run.json` is preserved and explicitly superseded. Generated Markdown hard-break whitespace was fixed in the renderer; redundant first-run Markdown was removed while its complete JSON evidence remains.
 
-### Integration requests / pending evidence
+### PR #175 integration evidence
+- **PR #175** head `fed1713117783a9061b9a6b53b54b872ef17e02d` merged at `2026-12-18T22:58:05Z` as `d59ffa7c2f44a4c7e249ef47aa6cc436ceaeddbc` (parents `ba0923f`, `fed1713`). PR-head CI runs `50405879951` and `50405888755` passed; merge-commit CI `50406172478` passed.
+- Exact-merge **Pages deploy run `50406172486`** succeeded in 1m39s, including fail-closed tests, both site builds, artifact gate, and deploy-pages. Vercel showed the known non-blocking `upgradeToPro=build-rate-limit`; branch-protection readback was 403, so no stronger protection claim is made.
+- **Live content probe run `50406572213`** succeeded in 21s. The workflow's latest-successful-deploy query still returned exact merge run `50406172486` / `d59ffa7`; the newer action deploy was still in progress, so dispatch resolved this merge under its documented logic. The probe covers every `site/` file; the merged tree's 193-file expected set includes `site/arena-03c44f2c-review.html`.
+- Review URL: https://itchywonton558-del.github.io/Zencoryx3/site/arena-03c44f2c-review.html . Later automated main builds changed the global latest Pages status; no claim is made that every later deployment was green. Sandbox direct `github.io` and Actions log/artifact downloads hit egress EOF, so verification relies on the GitHub-hosted probe and API metadata.
+
+### Close-out requests
+- This close-out carries the current `991deb44…` fingerprint and post-merge `796`-test/`34`-page verification. Its own follow-up PR identifier is not prefilled or inferred.
 - Final integrator: deduplicate against PRs #140/#150/#161 and add the standalone review to shared Flagged for Review navigation only during final combined-data integration; re-verify all combined links/data then.
 - Data owners: preserve sourced event ids, complete official settlement timestamps, order-book depth, actual fills/fees, and ex-ante probabilities. Do not infer missing values from tickers.
 - Credential owner: revoke/rotate the chat-exposed key. Before any authenticated dispatch, prove inside the runner that the configured public key differs from the published compromised public key without printing private material.
-- Remote PR/CI/merge/Pages identifiers are **pending**, not claimed. Append actual GitHub returned evidence after each step.
-- PR, GitHub Actions result, merge, and Pages deployment verification: pending.
+
 ### arena/4a4ab24f-zencoryx3 — integration record + time-price research pass (2026-12-18Z)
 
 - **PR #169 MERGED** (morning props run 2026-12-17: captures, frozen S7/S8, runner, picks page).
@@ -4132,3 +4172,20 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
 - **GitHub Pages:** deploy run [50406770911](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406770911) succeeded on merge commit `5b992b5`; GitHub Pages content probe [50406953098](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406953098) passed for the same deployed commit. Audit page path: `site/performance-audit-5978f553.html` under Pages. Public host was not fetched from this sandbox; GitHub deployment and probe are the verification source.
 - Remaining integration request **REQ-5978-01**: final site integrator should add the audit page to shared navigation / Flagged for Review. This session preserved the shared navigation ownership boundary; the page is deployed and directly addressable meanwhile.
 - For the post-merge record push, `git pull --rebase origin arena/5978f553-zencoryx3` was attempted; due to the shallow checkout it again replayed shared main history and conflicted in the append-only board while applying `72314a9` (demo-reconciliation handoff). The rebase was aborted, preserving the merged PR record; the remote feature tip is an ancestor, so the follow-up push is fast-forward only. Logged as the final rebase limitation.
+
+#### arena/4a4ab24f — turn close-out (2026-12-18T23:06Z)
+
+- PRs **#169** and **#176** merged; **Pages deploy 50406221103 = success** (site live with morning
+  props page, Time × price study, full nav).
+- **Demo trading state:** read-only auth probe succeeded (2026-12-18T22:49:22Z, auth_ok=true,
+  http 200, balance 498615¢ read-only). demo_cycle engine=jumpfade mode=live run 50405019204:
+  engine ran + secret scan passed; its audit commit hit a rebase conflict and safely pushed nothing
+  (re-run needed for the audit trail — expected output file: data/demo_exec/). demo_trades
+  mode=cycle run 50406242920: still in progress at rate-limit pause (its report + settle commits
+  land with [skip ci]; first cycle dispatch was cancelled by push-triggered concurrency).
+- **AM6 stale-PR queue: RESOLVED** — #23/#31/#34/#42/#53/#70 all MERGED (verified via gh pr view).
+  Open PRs #140-#180 belong to live parallel sessions and are their owners' to merge.
+- SUGGESTIONS S-95..98 added (live tape s/m/h + jump pins, positions strip, depth ladder, jump
+  annotation feed).
+- GitHub API rate limit hit at 23:06Z (shared user quota across parallel sessions) — status checks
+  paused; runs continue server-side.
