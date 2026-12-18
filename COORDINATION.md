@@ -3638,3 +3638,11 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+## Session arena-9c5b1e9f — independent safety and evidence audit
+
+| Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|
+| Audit current demo execution and strategy evidence; report verified limitations and source links | in progress | arena-9c5b1e9f | `reviews/audit-2026-12-18-9c5b1e9f.md`, this section of `COORDINATION.md` |
+
+Claim is restricted to a new review document and this board section; existing integration and execution scopes are not being modified. Arena branch naming takes precedence over the requested session branch convention.
