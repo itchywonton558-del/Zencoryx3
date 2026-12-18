@@ -2260,7 +2260,7 @@ The chat-exposed private key is not used or stored. No missing value may be infe
 fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
 files are out of scope; any needed change there will be logged as a request instead.
 
-### E59 completion log (updated 2026-12-18T01:33:28Z)
+### E59 completion log (updated 2026-12-18T01:37:04Z)
 
 - **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
   unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
@@ -2302,6 +2302,14 @@ files are out of scope; any needed change there will be logged as a request inst
   check-site passed with 22/22 JSON files, 118 internal links, 18 data links, zero secret hits,
   verified 25-entry ledger and seven preregistrations, and gate honesty true. Generated timestamp-
   only side effects were restored. Earlier 513-test/28-page results remain historical evidence.
+- **Fourth rebase log (2026-12-18T01:37:04Z):** PR #118 added its merge/Pages record while PR #116
+  was mergeable, so GitHub rejected the first merge attempt as newly conflicting. Rebased onto
+  `e66c0f3`; the only conflict was the shared board append. Removed only markers and retained both
+  complete records. No incoming source/test/evidence file was edited. Reverification on this base:
+  **530 passed in 54.45s**, all 29 pages rendered, root/site/link and pipeline checks passed
+  (22/22 JSON files, 118 internal links, zero secret hits). Generated timestamp side effects were
+  restored. The evidence artifacts retain the preceding `ee16d3e`/50.24s run as historical evidence;
+  the final post-merge record will carry the actual final head and deployment result.
 - **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
   reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
   git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
