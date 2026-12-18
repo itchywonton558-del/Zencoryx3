@@ -2014,9 +2014,9 @@ recorded handoff under the board rule.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture; keep the 20-market cap while reserving available core-league slots | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/kalshi_sports.json` |
-| C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | in progress | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `docs/edge-board.html`, `docs/assets/js/edge_board.js`, `tools/assert_edge_board.mjs` (new), `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
-| C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | pending | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
+| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture; keep the 20-market cap while reserving available core-league slots | done; unavailable league/series gaps remain flagged | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/kalshi_sports.json` |
+| C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | done; no DK-qualified props published and incomplete coverage remains flagged | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `docs/edge-board.html`, `docs/assets/js/edge_board.js`, `tools/assert_edge_board.mjs` (new), `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
+| C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | in progress | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
 
 Hard boundaries: GitHub and local repository evidence only; no connected-app writes; no credential
 reads, credential dispatch, demo orders, or real-money activity. The chat-exposed key is not used.
@@ -2025,7 +2025,7 @@ committed capture. Every published value must retain its direct source URL or re
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| C4-4 | Handoff of stale injury-site generator: repair the baseline row-provenance failure without weakening the independent auditor | in progress | arena-c4ab8e31 | `pipeline/build/build_site.py` (`build_injuries` only), `tests/test_c4ab8e31_injuries.py` (new), generated `docs/data/injuries.json` |
+| C4-4 | Handoff of stale injury-site generator: repair the baseline row-provenance failure without weakening the independent auditor | done locally + CI; no further edits while overlapping PR #116 is open | arena-c4ab8e31 | `pipeline/build/build_site.py` (`build_injuries` only), `tests/test_c4ab8e31_injuries.py` (new), generated `docs/data/injuries.json` |
 
 - Baseline executed after claim: `pytest tests/ python/tests/ -q` = **500 passed, 1 failed**.
   `tests/test_session_83f3916d.py::test_every_row_sourced_or_flagged` found two
@@ -2053,5 +2053,20 @@ committed capture. Every published value must retain its direct source URL or re
   evaluation universe despite captured NBA/NCAAWB markets. C4-1 scope was expanded **before** the
   selector edit because both tasks have the same owner. New selection reserves available core-league
   slots within the existing caps and records shortfalls; it never invents absent rows.
-- C4-4 local fix committed as `588c5ae` (rebased to `fe63914`); focused tests + the previously
-  failing independent row audit pass **5/5**. Push integration follows with the next coordination commit.
+- C4-4 fix committed as `fe63914`; the previously failing independent row audit now passes. CI
+  run `50200614532` at `918e0d6` completed **success**, superseding failed baseline run `50199742284`.
+- Final pre-integration local verification: **519 passed** across `tests/` + `python/tests/`; all
+  28 pages rendered; 15 relay tests, 7 preregistrations, site JSON/link/ledger/secret checks,
+  falsification, legacy links, browser ledger and research-site build passed. CI run `50201346390`
+  at `6f2ae33` completed **success** (non-fatal Node-20 and regenerated-timestamp annotations).
+- Capture run `50200977778` at `f0c95cc` completed **success** and committed `e36a29f`: LIVE
+  `2026-12-18T01:26:27Z`, 20 markets, 3,683 history points. Edge-board run `50201348255` completed
+  **success** and committed `8cd463b`: board `2026-12-18T01:28:55Z`, 20 markets, 26 signals,
+  **0 published / 0 candidates**; all 22 fired prop signals carry the DK blocker.
+- Fresh coverage is explicitly incomplete: NBA 641 observed / 2 selected (game+prop), NFL 742 / 12
+  (game+prop), NCAAF 78 / 6 (games only => PARTIAL), NCAAB 0 / 0, NCAAWB 400 / 0 eligible selected.
+  These are demo-exchange observations, not official-league schedule verification or DK prices.
+- **Cross-scope note:** origin/main advanced to `47c848c`; new open PR #116
+  (`arena/e5902e60-zencoryx3`) concerns consecutive injury-report provenance and overlaps the
+  completed C4-4 topic. No further injury files will be edited here; integration must preserve
+  main/other sessions' work and log any conflict rather than taking over PR #116.
