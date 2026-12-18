@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "session": "arena-6e528b98",
   "branch": "arena/6e528b98-zencoryx3",
-  "generated_at": "2026-12-18T22:31:58.837343Z",
+  "generated_at": "2026-12-18T22:41:43.547315Z",
   "data_class": "LOCAL_STATIC_AUDIT",
   "decision": "NO_BET",
   "decision_reason": "External sources and authenticated account state were not verified; blocking checks remain.",
@@ -22,42 +22,61 @@
     "projection_publishable": false,
     "projection_rows": 0,
     "demo": {
-      "generated_at": "2026-12-18T20:50:07Z",
+      "generated_at": "2026-12-18T22:36:14Z",
       "data_class": "OBSERVED",
-      "auth_ok": false,
+      "auth_ok": true,
       "reachable": true,
       "http_status": 200,
       "settled_total": 4,
       "gate_min_settled": 200,
       "gate_status": "insufficient sample (4/200)",
       "net_pnl_usd_settled": 0.14,
-      "portfolio": null,
+      "portfolio_recorded": true,
       "reconcile": {
-        "skipped": "no signer"
+        "fills_adopted": 0,
+        "fills_fetch": {
+          "error": null,
+          "fetched": 76,
+          "ok": true
+        },
+        "orders_adopted": 0,
+        "orders_fetch": {
+          "error": null,
+          "fetched": 63,
+          "ok": true
+        },
+        "total_adopted": 0
       }
     },
     "replay": {
-      "generated_at": "2026-12-18T20:49:01Z",
+      "generated_at": "2026-12-18T22:33:49Z",
       "data_class": "RECORDED-REPLAY",
       "totals": {
         "strategies": 4,
         "trades": 2057,
-        "graded": 257,
-        "open": 1800,
-        "net_pnl_cents": -2312.15,
-        "staked_cents": 17613.9,
-        "roi": -0.131268,
+        "graded": 278,
+        "open": 1779,
+        "net_pnl_cents": -2265.85,
+        "staked_cents": 18852.9,
+        "roi": -0.120186,
         "promising": 0,
         "robust": 0
       },
       "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice."
     },
     "private_key_scan": {
-      "files_scanned": 1340,
+      "files_scanned": 1342,
       "files_skipped": 0,
       "private_key_blocks_found": 0,
       "scan_error": null,
       "note": "Only complete PEM blocks are reported; no key contents are returned."
+    },
+    "handoff_reconciliation": {
+      "capture_generated_at": "2026-12-18T22:17:37Z",
+      "console_capture_generated_at": "2026-12-18T22:17:37Z",
+      "console_generated_at": "2026-12-18T22:29:20Z",
+      "console_link_matches": true,
+      "nba_clock_guard_present": true
     },
     "artifact_errors": []
   },
@@ -154,7 +173,7 @@
       "id": "tracked_key_scan",
       "status": "pass",
       "title": "No complete private-key PEM block found in tracked files",
-      "observation": "{\"files_scanned\": 1340, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
+      "observation": "{\"files_scanned\": 1342, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
       "evidence": [
         "tracked files"
       ],
@@ -168,7 +187,7 @@
       "id": "demo_account_evidence",
       "status": "unverified",
       "title": "Demo account state is not independently verified",
-      "observation": "{\"auth_ok\": false, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T20:50:07Z\", \"http_status\": 200, \"net_pnl_usd_settled\": 0.14, \"portfolio\": null, \"reachable\": true, \"reconcile\": {\"skipped\": \"no signer\"}, \"settled_total\": 4}",
+      "observation": "{\"auth_ok\": true, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T22:36:14Z\", \"http_status\": 200, \"net_pnl_usd_settled\": 0.14, \"portfolio_recorded\": true, \"reachable\": true, \"reconcile\": {\"fills_adopted\": 0, \"fills_fetch\": {\"error\": null, \"fetched\": 76, \"ok\": true}, \"orders_adopted\": 0, \"orders_fetch\": {\"error\": null, \"fetched\": 63, \"ok\": true}, \"total_adopted\": 0}, \"settled_total\": 4}",
       "evidence": [
         "data/demo/summary.json"
       ],
@@ -176,14 +195,14 @@
         "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/data/demo/summary.json",
         "https://docs.kalshi.com/getting_started/api_keys"
       ],
-      "required_action": "Rotate the exposed key, then reconcile authenticated balance/positions/orders/fills before claiming account performance.",
+      "required_action": "Treat recorded authentication/reconciliation as historical; independently re-read authenticated balance/positions/orders/fills before claiming current account performance. Key rotation remains an owner action.",
       "blocking": true
     },
     {
       "id": "replay_evidence",
       "status": "unverified",
       "title": "Recorded replay is not sports-prop validation",
-      "observation": "{\"data_class\": \"RECORDED-REPLAY\", \"generated_at\": \"2026-12-18T20:49:01Z\", \"note\": \"RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice.\", \"totals\": {\"graded\": 257, \"net_pnl_cents\": -2312.15, \"open\": 1800, \"promising\": 0, \"robust\": 0, \"roi\": -0.131268, \"staked_cents\": 17613.9, \"strategies\": 4, \"trades\": 2057}}",
+      "observation": "{\"data_class\": \"RECORDED-REPLAY\", \"generated_at\": \"2026-12-18T22:33:49Z\", \"note\": \"RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice.\", \"totals\": {\"graded\": 278, \"net_pnl_cents\": -2265.85, \"open\": 1779, \"promising\": 0, \"robust\": 0, \"roi\": -0.120186, \"staked_cents\": 18852.9, \"strategies\": 4, \"trades\": 2057}}",
       "evidence": [
         "data/marketlab/report.json"
       ],
@@ -251,9 +270,9 @@
     },
     {
       "question": "Can demo orders, fills, positions, and settlement be reconciled without exposing credentials?",
-      "answer": "The recorded summary reports auth_ok=false and reconciliation skipped; no current authenticated account state was verified here.",
-      "needed": "Owner-rotated demo-only secret, authenticated read-back, client-order idempotency, fill/fee reconciliation, and exposure caps.",
-      "discovery": "Rotate the chat-exposed key and use only approved GitHub secrets; never paste a replacement into chat or Git.",
+      "answer": "Recorded artifact reports auth_ok=True, settled=4/200, and reconciliation=recorded fetch results; this audit did not independently verify current account state or profitability.",
+      "needed": "Owner-confirmed key rotation, fresh authenticated read-back, client-order idempotency, fill/fee reconciliation, and exposure caps.",
+      "discovery": "Confirm rotation of the chat-exposed key and use only approved GitHub secrets; never paste a replacement into chat or Git.",
       "sources": [
         "https://docs.kalshi.com/getting_started/api_keys",
         "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/data/demo/summary.json",
@@ -275,18 +294,18 @@
   "suggestions": [
     "Keep BET empty and PROJECTION separate until every row has fresh official provenance and an authorized price comparison.",
     "Keep the dispatch-only demo safety workflow read-only; require a separately reviewed, gated runner for any future order entry.",
-    "Revoke/rotate the chat-exposed private key and store any replacement only in approved GitHub secrets.",
+    "Confirm revocation/rotation of the chat-exposed private key and store any replacement only in approved GitHub secrets.",
     "Build a verified player-prop dataset across NBA, NFL, NCAA football, and men's/women's NCAA basketball before generating picks.",
     "Publish estimator disagreement, measured rho, fees, confidence intervals, and failed gates alongside every strategy result."
   ],
   "limitations": [
-    "This is an offline static audit; no external official sports, sportsbook, Kalshi, GitHub Actions log, or connector endpoint was fetched.",
+    "This offline static audit performs no network requests. GitHub Actions results are recorded separately in COORDINATION.md and are not sports/account verification.",
     "Source links are manual-review pointers, not proof of reachability or that a linked page matches an artifact.",
     "Workflow findings are text observations, not a YAML parse, runner execution, or proof that an order was placed.",
     "Artifact values are copied from committed JSON and may be stale; they are not independently verified account or sports facts.",
     "A local pass denotes only the stated code/artifact invariant; it does not establish predictive skill or profitability.",
-    "No credentials or connected apps were used; no orders, workflow dispatches, or connector writes were performed.",
-    "The chat-exposed private key must be treated as compromised and rotated by the owner; it was not read, reproduced, stored, or used here."
+    "The audit script used no credentials or connected apps, placed no orders, and dispatched no workflows; this statement does not describe later manual CI integration.",
+    "The chat-exposed private key must be treated as compromised; the owner must confirm its rotation. It was not read, reproduced, stored, or used by this audit."
   ],
   "official_manual_review_links": {
     "nba_schedule": "https://www.nba.com/schedule",
@@ -309,19 +328,19 @@
       "id": "REQ-6E528-02",
       "owner": "operator",
       "status": "open",
-      "request": "Revoke/rotate the chat-exposed key and provision any replacement only through approved GitHub secrets."
+      "request": "Confirm revocation/rotation of the chat-exposed key and provision any replacement only through approved GitHub secrets; authenticated demo success alone does not establish which key was used."
     },
     {
       "id": "REQ-6E528-03",
       "owner": "live-console owner",
       "status": "resolved_in_this_branch",
-      "request": "Rebuild the derived live console from the current capture; the committed capture and console timestamps now match."
+      "request": "Capture generated_at=2026-12-18T22:17:37Z matches console capture_generated_at=2026-12-18T22:17:37Z; console generated_at=2026-12-18T22:29:20Z is a separate build timestamp."
     },
     {
       "id": "REQ-6E528-04",
       "owner": "NBA collector/test owner",
       "status": "resolved_in_this_branch",
-      "request": "Inject an optional UTC clock for deterministic tests; the production freshness gate remains enforced and a stale-schedule regression passes."
+      "request": "A fixed or injected fixture clock and a stale-schedule regression are present; the 36-hour production gate remains in source. This is a source-level check, not a test-run assertion."
     }
   ]
 }

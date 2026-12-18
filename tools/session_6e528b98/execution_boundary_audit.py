@@ -28,12 +28,17 @@ REPOSITORY = "itchywonton558-del/Zencoryx3"
 PICKS = Path("docs/data/picks.json")
 PROJECTIONS = Path("docs/data/projections.json")
 SLATE = Path("docs/data/slate.json")
+CAPTURE = Path("docs/data/kalshi_sports.json")
+CONSOLE = Path("docs/data/live_console.json")
 DEMO = Path("data/demo/summary.json")
 REPLAY = Path("data/marketlab/report.json")
 DAILY = Path(".github/workflows/daily.yml")
 DEMO_LIVE = Path(".github/workflows/demo_live.yml")
 LEGACY_RUNNER = Path("scripts/run_pipeline.py")
 TRADER = Path("src/paper/trader.py")
+NBA_COLLECTOR = Path("pipeline/collectors/nba_cdn.py")
+NBA_FIXTURE_TEST = Path("tests/test_nba_cdn.py")
+NBA_CLOCK_REGRESSION = Path("tests/test_session_6e528b98_nba_clock.py")
 
 # Match a complete PEM block, not a documentation reference to a PEM header.
 PRIVATE_KEY_PEM_RE = re.compile(
@@ -186,14 +191,35 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
     picks, picks_error = _read_json(root, PICKS)
     projections, projections_error = _read_json(root, PROJECTIONS)
     slate, slate_error = _read_json(root, SLATE)
+    capture, capture_error = _read_json(root, CAPTURE)
+    console, console_error = _read_json(root, CONSOLE)
     demo, demo_error = _read_json(root, DEMO)
     replay, replay_error = _read_json(root, REPLAY)
     daily, daily_error = (_read_text(root, DAILY), None) if (root / DAILY).is_file() else ("", f"{DAILY}: missing")
     demo_live, demo_live_error = (_read_text(root, DEMO_LIVE), None) if (root / DEMO_LIVE).is_file() else ("", f"{DEMO_LIVE}: missing")
     legacy, legacy_error = (_read_text(root, LEGACY_RUNNER), None) if (root / LEGACY_RUNNER).is_file() else ("", f"{LEGACY_RUNNER}: missing")
     trader, trader_error = (_read_text(root, TRADER), None) if (root / TRADER).is_file() else ("", f"{TRADER}: missing")
+    nba_collector, nba_collector_error = (_read_text(root, NBA_COLLECTOR), None) if (root / NBA_COLLECTOR).is_file() else ("", f"{NBA_COLLECTOR}: missing")
+    nba_fixture, nba_fixture_error = (_read_text(root, NBA_FIXTURE_TEST), None) if (root / NBA_FIXTURE_TEST).is_file() else ("", f"{NBA_FIXTURE_TEST}: missing")
+    nba_clock, nba_clock_error = (_read_text(root, NBA_CLOCK_REGRESSION), None) if (root / NBA_CLOCK_REGRESSION).is_file() else ("", f"{NBA_CLOCK_REGRESSION}: missing")
 
-    artifact_errors = [error for error in (picks_error, projections_error, slate_error, demo_error, replay_error, daily_error, demo_live_error, legacy_error, trader_error) if error]
+    artifact_errors = [error for error in (picks_error, projections_error, slate_error, capture_error, console_error, demo_error, replay_error, daily_error, demo_live_error, legacy_error, trader_error, nba_collector_error, nba_fixture_error, nba_clock_error) if error]
+    capture_generated_at = capture.get("generated_at")
+    console_capture_generated_at = console.get("capture_generated_at")
+    console_link_matches = bool(capture_generated_at) and console_capture_generated_at == capture_generated_at
+    fixture_clock = (
+        "FixtureClock" in nba_fixture
+        and 'monkeypatch.setattr(mod, "datetime"' in nba_fixture
+        and "StaleFixtureClock" in nba_clock
+        and 'monkeypatch.setattr(mod, "datetime", StaleFixtureClock)' in nba_clock
+    )
+    injected_clock = all("now_fn" in text for text in (nba_collector, nba_fixture, nba_clock))
+    nba_clock_guard = (
+        not (nba_collector_error or nba_fixture_error or nba_clock_error)
+        and "MAX_SCHEDULE_AGE_H = 36" in nba_collector
+        and 'assert summary["schedule_fresh"] is False' in nba_clock
+        and (fixture_clock or injected_clock)
+    )
     checks: list[dict[str, Any]] = []
 
     pick_rows = picks.get("picks", [])
@@ -293,10 +319,10 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         "gate_min_settled": demo.get("gate_min_settled"),
         "gate_status": demo.get("gate_status"),
         "net_pnl_usd_settled": demo.get("net_pnl_usd_settled"),
-        "portfolio": demo.get("portfolio"),
+        "portfolio_recorded": demo.get("portfolio") is not None,
         "reconcile": run.get("reconcile"),
     }
-    _check(checks, "demo_account_evidence", "unverified", "Demo account state is not independently verified", json.dumps(demo_observation, sort_keys=True), [str(DEMO)], [github_link(DEMO), OFFICIAL_LINKS["kalshi_api_keys"]], "Rotate the exposed key, then reconcile authenticated balance/positions/orders/fills before claiming account performance.")
+    _check(checks, "demo_account_evidence", "unverified", "Demo account state is not independently verified", json.dumps(demo_observation, sort_keys=True), [str(DEMO)], [github_link(DEMO), OFFICIAL_LINKS["kalshi_api_keys"]], "Treat recorded authentication/reconciliation as historical; independently re-read authenticated balance/positions/orders/fills before claiming current account performance. Key rotation remains an owner action.")
 
     totals = replay.get("totals", {}) if isinstance(replay.get("totals"), dict) else {}
     replay_observation = {
@@ -335,6 +361,14 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         if scheduled_risky else
         "Review the committed guard and its regression test; do not re-enable order entry without fresh verified inputs and an explicit safety review."
     )
+    reconcile = demo_observation.get("reconcile")
+    reconcile_state = "skipped" if not isinstance(reconcile, dict) or reconcile.get("skipped") else "recorded fetch results"
+    demo_answer = (
+        f"Recorded artifact reports auth_ok={demo_observation['auth_ok']!r}, "
+        f"settled={demo_observation['settled_total']}/{demo_observation['gate_min_settled']}, "
+        f"and reconciliation={reconcile_state}; this audit did not independently verify "
+        "current account state or profitability."
+    )
     questions = [
         {
             "question": "Can an authorized DraftKings feed provide a current, identical player/market/side/line and a complete price pair for every requested league?",
@@ -359,9 +393,9 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         },
         {
             "question": "Can demo orders, fills, positions, and settlement be reconciled without exposing credentials?",
-            "answer": "The recorded summary reports auth_ok=false and reconciliation skipped; no current authenticated account state was verified here.",
-            "needed": "Owner-rotated demo-only secret, authenticated read-back, client-order idempotency, fill/fee reconciliation, and exposure caps.",
-            "discovery": "Rotate the chat-exposed key and use only approved GitHub secrets; never paste a replacement into chat or Git.",
+            "answer": demo_answer,
+            "needed": "Owner-confirmed key rotation, fresh authenticated read-back, client-order idempotency, fill/fee reconciliation, and exposure caps.",
+            "discovery": "Confirm rotation of the chat-exposed key and use only approved GitHub secrets; never paste a replacement into chat or Git.",
             "sources": [OFFICIAL_LINKS["kalshi_api_keys"], github_link(DEMO), workflow_link(DEMO_LIVE.name)],
         },
         {
@@ -376,18 +410,18 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
     suggestions = [
         "Keep BET empty and PROJECTION separate until every row has fresh official provenance and an authorized price comparison.",
         "Keep the dispatch-only demo safety workflow read-only; require a separately reviewed, gated runner for any future order entry.",
-        "Revoke/rotate the chat-exposed private key and store any replacement only in approved GitHub secrets.",
+        "Confirm revocation/rotation of the chat-exposed private key and store any replacement only in approved GitHub secrets.",
         "Build a verified player-prop dataset across NBA, NFL, NCAA football, and men's/women's NCAA basketball before generating picks.",
         "Publish estimator disagreement, measured rho, fees, confidence intervals, and failed gates alongside every strategy result.",
     ]
     limitations = [
-        "This is an offline static audit; no external official sports, sportsbook, Kalshi, GitHub Actions log, or connector endpoint was fetched.",
+        "This offline static audit performs no network requests. GitHub Actions results are recorded separately in COORDINATION.md and are not sports/account verification.",
         "Source links are manual-review pointers, not proof of reachability or that a linked page matches an artifact.",
         "Workflow findings are text observations, not a YAML parse, runner execution, or proof that an order was placed.",
         "Artifact values are copied from committed JSON and may be stale; they are not independently verified account or sports facts.",
         "A local pass denotes only the stated code/artifact invariant; it does not establish predictive skill or profitability.",
-        "No credentials or connected apps were used; no orders, workflow dispatches, or connector writes were performed.",
-        "The chat-exposed private key must be treated as compromised and rotated by the owner; it was not read, reproduced, stored, or used here.",
+        "The audit script used no credentials or connected apps, placed no orders, and dispatched no workflows; this statement does not describe later manual CI integration.",
+        "The chat-exposed private key must be treated as compromised; the owner must confirm its rotation. It was not read, reproduced, stored, or used by this audit.",
     ]
 
     return {
@@ -409,6 +443,13 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
             "demo": demo_observation,
             "replay": replay_observation,
             "private_key_scan": {k: v for k, v in key_scan.items() if k != "paths"},
+            "handoff_reconciliation": {
+                "capture_generated_at": capture_generated_at,
+                "console_capture_generated_at": console_capture_generated_at,
+                "console_generated_at": console.get("generated_at"),
+                "console_link_matches": console_link_matches,
+                "nba_clock_guard_present": nba_clock_guard,
+            },
             "artifact_errors": artifact_errors,
         },
         "checks": checks,
@@ -418,9 +459,27 @@ def build_audit(root: Path = ROOT, *, now: datetime | None = None) -> dict[str, 
         "official_manual_review_links": OFFICIAL_LINKS,
         "coordination_requests": [
             {"id": "REQ-6E528-01", "owner": "demo-live owner", "status": "open" if scheduled_risky else "resolved_in_this_branch", "request": "Reconcile scheduled demo-live order entry with the current LIVE_DEMO refusal; the handoff disabled the scheduled path and added a read-only regression guard."},
-            {"id": "REQ-6E528-02", "owner": "operator", "status": "open", "request": "Revoke/rotate the chat-exposed key and provision any replacement only through approved GitHub secrets."},
-            {"id": "REQ-6E528-03", "owner": "live-console owner", "status": "resolved_in_this_branch", "request": "Rebuild the derived live console from the current capture; the committed capture and console timestamps now match."},
-            {"id": "REQ-6E528-04", "owner": "NBA collector/test owner", "status": "resolved_in_this_branch", "request": "Inject an optional UTC clock for deterministic tests; the production freshness gate remains enforced and a stale-schedule regression passes."},
+            {"id": "REQ-6E528-02", "owner": "operator", "status": "open", "request": "Confirm revocation/rotation of the chat-exposed key and provision any replacement only through approved GitHub secrets; authenticated demo success alone does not establish which key was used."},
+            {
+                "id": "REQ-6E528-03",
+                "owner": "live-console owner",
+                "status": "resolved_in_this_branch" if console_link_matches else "open",
+                "request": (
+                    f"Capture generated_at={capture_generated_at} matches console capture_generated_at={console_capture_generated_at}; console generated_at={console.get('generated_at')} is a separate build timestamp."
+                    if console_link_matches else
+                    "Rebuild the derived live console so console capture_generated_at equals capture generated_at; do not conflate the separate console generated_at build timestamp."
+                ),
+            },
+            {
+                "id": "REQ-6E528-04",
+                "owner": "NBA collector/test owner",
+                "status": "resolved_in_this_branch" if nba_clock_guard else "open",
+                "request": (
+                    "A fixed or injected fixture clock and a stale-schedule regression are present; the 36-hour production gate remains in source. This is a source-level check, not a test-run assertion."
+                    if nba_clock_guard else
+                    "Make the NBA fixture time-independent without weakening the 36-hour gate and retain a stale-schedule refusal regression."
+                ),
+            },
         ],
     }
 
@@ -441,7 +500,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         f"Generated: `{report['generated_at']}` · Data class: `{report['data_class']}` · Branch: `{report['branch']}`",
         "",
-        "> **Verification boundary:** no external official source, sportsbook, exchange, Actions log, or connected app was fetched. A local `pass` means only the stated source/artifact invariant held. All external values remain unverified unless a future runner records fresh provenance.",
+        "> **Verification boundary:** the offline audit fetched no external official source, sportsbook, exchange, Actions log, or connected app. GitHub Actions integration results are recorded separately in COORDINATION.md. A local `pass` means only the stated source/artifact invariant held. All external values remain unverified unless a future runner records fresh provenance.",
         "",
         "## Executive readout",
         "",

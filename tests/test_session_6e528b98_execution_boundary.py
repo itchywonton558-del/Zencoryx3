@@ -67,6 +67,22 @@ git push origin main
         )
         self.assertFalse(current["risky"])
 
+    def test_handoff_requests_reflect_the_integrated_artifacts(self):
+        report = audit.build_audit(ROOT, now=NOW)
+        handoff = report["summary"]["handoff_reconciliation"]
+        capture = json.loads((ROOT / audit.CAPTURE).read_text(encoding="utf-8"))
+        console = json.loads((ROOT / audit.CONSOLE).read_text(encoding="utf-8"))
+        self.assertEqual(handoff["capture_generated_at"], capture.get("generated_at"))
+        self.assertEqual(handoff["console_capture_generated_at"], console.get("capture_generated_at"))
+        self.assertEqual(handoff["console_generated_at"], console.get("generated_at"))
+        self.assertTrue(handoff["console_link_matches"])
+        self.assertTrue(handoff["nba_clock_guard_present"])
+        requests = {row["id"]: row for row in report["coordination_requests"]}
+        self.assertEqual(requests["REQ-6E528-03"]["status"], "resolved_in_this_branch")
+        self.assertEqual(requests["REQ-6E528-04"]["status"], "resolved_in_this_branch")
+        self.assertIn("separate build timestamp", requests["REQ-6E528-03"]["request"])
+        self.assertNotIn("Inject an optional UTC clock", requests["REQ-6E528-04"]["request"])
+
     def test_private_key_scanner_returns_no_key_contents(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
