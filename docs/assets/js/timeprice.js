@@ -311,6 +311,80 @@
     });
   }
 
+  async function renderEval() {
+    let ev;
+    try {
+      const res = await fetch("data/timeprice_eval.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      ev = await res.json();
+    } catch (err) {
+      const msg = String(err && err.message ? err.message : err);
+      if (msg.indexOf("HTTP 404") !== -1) {
+        Z.banner(Z.q("tp-eval-banner"), {
+          tone: "",
+          title: "Holdout evaluation not yet published",
+          text: "The frozen pre-registration exists; docs/data/timeprice_eval.json has not been generated in this deployment.",
+        });
+        return;
+      }
+      Z.fail(Z.q("tp-eval-banner"), err);
+      return;
+    }
+
+    const verdict = ev.verdict || "—";
+    const tone = verdict === "APPROVED" ? "ok" : (verdict === "REJECTED" ? "blocked" : "warn");
+    Z.banner(Z.q("tp-eval-banner"), {
+      tone: tone === "ok" ? "" : (tone === "blocked" ? "blocked" : "warn"),
+      title: "Verdict: " + verdict,
+      text: ev.note || "",
+      items: [
+        "Strategy " + (ev.strategy_id || "—") + " · pre-registration " +
+          ((ev.prereg && ev.prereg.sha256) || "—").slice(0, 16) + "… frozen " +
+          ((ev.prereg && ev.prereg.frozen_at) || "—") + " (sidecar verified: " +
+          ((ev.prereg && ev.prereg.sidecar_verified) ? "yes" : "no") + ")",
+        "Evaluated " + Z.fmt.ts(ev.generated_at) + " · data class " + (ev.data_class || "—"),
+        verdict === "APPROVED"
+          ? "Approved for PAPER/DEMO use only — never a live-money claim."
+          : "NOT approved for betting. The rule stands rejected/inconclusive as printed; thresholds may not be changed to rescue it.",
+      ],
+    });
+
+    const u = ev.universe || {}, s = ev.summary || {};
+    Z.stats(Z.q("tp-eval-stats"), [
+      { label: "Signal events (holdout)", value: Z.fmt.int(u.events_total) },
+      { label: "Graded (official result)", value: Z.fmt.int(u.events_graded), tone: u.events_graded >= 10 ? "ok" : "" },
+      { label: "Awaiting official result", value: Z.fmt.int(u.events_awaiting_official_result), small: true },
+      { label: "Skipped (entry band)", value: Z.fmt.int(u.events_skipped_entry_band), small: true },
+      { label: "Net P&L after fees", value: Z.fmt.num(s.net_pnl_cents, 1) + "¢", small: true },
+      { label: "ROI / wins–losses", value: Z.fmt.pct(s.roi) + " · " + (s.wins || 0) + "–" + (s.losses || 0), small: true },
+    ]);
+
+    Z.table(Z.q("tp-eval-gates"), {
+      columns: [
+        { key: "gate", label: "Gate" },
+        { label: "Result", render: (r) => r.passed === null ? "not run" : (r.passed ? Z.passBadge(true) : Z.passBadge(false)) },
+        { key: "detail", label: "Detail" },
+      ],
+      rows: Object.keys(ev.gates || {}).map((k) => ({ gate: k, ...(ev.gates[k] || {}) })),
+      empty: "No gates recorded.",
+    });
+
+    Z.table(Z.q("tp-eval-events"), {
+      columns: [
+        { key: "ts", label: "Signal time (UTC)", render: (r) => Z.fmt.ts(r.ts) },
+        { key: "ticker", label: "Ticker", mono: true },
+        { label: "Δ mid", num: true, render: (r) => Z.fmt.num(r.d_mid_cents, 1) + "¢" },
+        { label: "Faded", render: (r) => (r.faded_side || "—").toUpperCase() },
+        { label: "Entry", num: true, render: (r) => Z.fmt.num(r.entry_cents, 1) + "¢" },
+        { label: "Result", render: (r) => r.result ? r.result.toUpperCase() : (r.skipped ? "skipped" : "awaiting") },
+        { label: "P&L", num: true, render: (r) => (r.pnl_cents === undefined ? "—" : Z.fmt.num(r.pnl_cents, 2) + "¢") },
+        { label: "settlement", render: (r) => r.settlement_source ? Z.link(r.settlement_source, "market") : "—" },
+      ],
+      rows: ev.events || [],
+      empty: "No holdout events.",
+    });
+  }
+
   function renderSources(doc) {
     const rows = (doc.sources || []).map((s) => ({
       path: s.path,
@@ -375,6 +449,7 @@
     renderChart(doc);
     renderLive(doc);
     renderTrades(doc);
+    await renderEval();
     renderSources(doc);
     renderLimits(doc);
   }

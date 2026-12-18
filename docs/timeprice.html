@@ -100,6 +100,19 @@
   </p>
   <div id="tp-trades"></div>
 
+  <h2>Holdout evaluation — frozen rule, sealed until freeze</h2>
+  <p class="prose">
+    The exploration above produced exactly one hypothesis. Its rule, thresholds, universe
+    and gates were frozen in a pre-registration (SHA-256 sidecar) <strong>before</strong>
+    the holdout split was opened, then evaluated once by
+    <code>scripts/timeprice_eval.py</code>. Results below are printed as evaluated —
+    a rejected strategy is published the same way as an approved one.
+  </p>
+  <div id="tp-eval-banner"></div>
+  <div id="tp-eval-stats"></div>
+  <div id="tp-eval-gates"></div>
+  <div id="tp-eval-events"></div>
+
   <h2>Sources &amp; provenance</h2>
   <div id="tp-sources"></div>
 
