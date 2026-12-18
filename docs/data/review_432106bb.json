@@ -1,7 +1,7 @@
 {
  "schema": "review_432106bb/1",
  "session": "arena/432106bb-zencoryx3",
- "generated_at": "2026-12-18T23:06:35Z",
+ "generated_at": "2026-12-18T23:27:25Z",
  "data_class": "LIVE (committed captures + official public demo GETs) + OBSERVED official finals",
  "prereg": {
   "file": "research_432106bb/PREREG_432106bb.json",
@@ -102,7 +102,7 @@
   "merge_stats": {
    "capture_points": 29517,
    "fetched_points": 0,
-   "marketlab_points": 2171,
+   "marketlab_points": 2187,
    "conflicts_capture_over_fetched": 0,
    "conflicts_capture_over_marketlab": 0,
    "conflicts_fetched_over_marketlab": 0
@@ -151,12 +151,12 @@
    ],
    "panel_points": {
     "gt48": {
-     "n": 24053,
+     "n": 24051,
      "median_spread_usd": 0.01,
      "median_rel_spread": 0.0241
     },
     "24-48": {
-     "n": 5522,
+     "n": 5506,
      "median_spread_usd": 0.02,
      "median_rel_spread": 0.1176
     },
@@ -166,13 +166,13 @@
      "median_rel_spread": 0.0588
     },
     "1-6": {
-     "n": 188,
+     "n": 204,
      "median_spread_usd": 0.02,
-     "median_rel_spread": 0.3529
+     "median_rel_spread": 0.3158
     },
     "lt1": {
-     "n": 44,
-     "median_spread_usd": 0.08,
+     "n": 52,
+     "median_spread_usd": 0.05,
      "median_rel_spread": 0.6667
     }
    },
@@ -320,12 +320,12 @@
    "promotable": false,
    "promotion_note": "G7 is frozen false for candle-based fills: ST1 can be reported but never promoted on this evidence alone",
    "skips": {
-    "no_result_or_anchor": 369,
+    "no_result_or_anchor": 360,
     "stale_points": 103,
     "no_qualifying_signal": 24,
     "no_mid": 23,
     "spread_gate": 4,
-    "lt_6h_history": 120,
+    "lt_6h_history": 129,
     "mid_out_of_range": 5,
     "missing_drift_points": 12
    },

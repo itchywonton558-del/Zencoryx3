@@ -47,7 +47,13 @@ def _capture_from_git(commit_prefix: str) -> bytes | None:
 
 
 def load_captures() -> tuple[list, list]:
-    manifest = json.load(open(os.path.join(RAW, "manifest.json")))
+    # Local runs keep blobs in .raw/ (gitignored); CI has no .raw/, so fall back
+    # to the committed provenance manifest and read each blob via `git show`
+    # (the workflow checks out full history for exactly this).
+    manifest_path = os.path.join(RAW, "manifest.json")
+    if not os.path.exists(manifest_path):
+        manifest_path = os.path.join(OUT, "captures_manifest.json")
+    manifest = json.load(open(manifest_path))
     docs = []
     for entry in manifest:
         fsha = entry["blob_sha"]
