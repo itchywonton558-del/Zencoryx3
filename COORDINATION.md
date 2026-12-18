@@ -3945,4 +3945,16 @@ no merges performed in this commit.
   that step. Fixed in the follow-up PR by installing pytest and running
   `python -m pytest tests/test_time_price.py -q`. The rebuild step itself succeeded on both runs,
   so the study logic is fine; only the verification step was wrong.
-- Pages: recorded below after the deploy that carries `33989af` completes.
+- **Pages delivery verified from a GitHub-hosted runner, not just the build API.** I dispatched
+  `pages_probe.yml` against the deployed commit `ba0923f` (which contains #171):
+  run [50405955275](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405955275)
+  **success**, annotation **"checked 192 files, 192 served correctly, 2/2 content markers"** — up
+  from 185 files before this session, i.e. `docs/time-price.html`, `docs/data/time_price.json` and
+  `docs/assets/js/time_price.js` are being served. The Pages **builds API** simultaneously reports
+  intermittent `errored: "Page build failed."` for several commits (`e9edde6`, `33989af`,
+  `68f1e45`, `ba0923f`) while the `pages build and deployment` workflow run for the same commit
+  succeeds — the legacy-build/actions-deploy dual path first logged by session `6b9b4e7e`. The
+  runner-side file probe is the stronger evidence and it is green, but the API discrepancy is a
+  real irregularity and stays flagged rather than explained away.
+- Follow-up PR [#178](https://github.com/itchywonton558-del/Zencoryx3/pull/178) carries the workflow
+  fix above, the rebuilt JSON and this record; it is the only open item from this session.
