@@ -1,0 +1,3406 @@
+{
+  "schema": "arena-03c44f2c-replay-robustness/1",
+  "data_class": "RECORDED-REPLAY",
+  "protocol": {
+    "protocol_id": "arena-03c44f2c-replay-robustness-v1",
+    "frozen_at": "2026-12-18T22:31:36Z",
+    "sha256": "d094b2f5c0cc1323b7981d026080f7021d5541b60a334afc82c0b8cdfa20295a",
+    "prior_results_disclosed": true,
+    "preregistration_limit": "Frozen before this harness's first evaluation, after existing published replay summaries had been inspected. This is not prospective pre-registration and must not be represented as such."
+  },
+  "totals": {
+    "strategies": 4,
+    "trades": 2241,
+    "graded": 278,
+    "open": 1963,
+    "settlement_coverage": 0.124052,
+    "all_diagnostic_gates_pass": 0
+  },
+  "aggregate_warning": "Strategy results overlap. Do not sum them as independent portfolio PnL or treat the count of diagnostic passes as promotion.",
+  "strategies": [
+    {
+      "strategy_id": "jump_fade_v1",
+      "frozen_at": "2026-12-17T03:55:01Z",
+      "data_class": "RECORDED-REPLAY",
+      "n_trades": 274,
+      "n_graded": 65,
+      "n_open": 209,
+      "settlement_coverage": 0.237226,
+      "source_stamped_graded": 65,
+      "settlement_timestamped_graded": 65,
+      "observed_net_pnl_cents": -572.16,
+      "recorded_staked_cents": 3008.0,
+      "roi_on_recorded_stake": -0.190213,
+      "wins": 25,
+      "losses": 40,
+      "pushes": 0,
+      "win_rate": 0.384615,
+      "max_drawdown_cents": 808.13,
+      "max_drawdown_basis": "settlement_observed_at",
+      "open_position_bounds": {
+        "observed_plus_all_open_best_cents": 8426.13,
+        "observed_plus_all_open_worst_cents": -12473.87,
+        "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
+      },
+      "clusters": {
+        "event": 12,
+        "utc_entry_day": 3,
+        "unknown_event_graded_rows": 41
+      },
+      "uncertainty": {
+        "event_cluster": {
+          "method": "event_cluster",
+          "clusters": 12,
+          "seed": 4481471998513966734,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1899.61825,
+          "ci_ub": 359.823,
+          "familywise_lower": -2127.9405,
+          "mean_total_pnl_cents": -562.83775,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "day_cluster": {
+          "method": "day_cluster",
+          "clusters": 3,
+          "seed": 7516517947360743337,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1527.84,
+          "ci_ub": 88.5,
+          "familywise_lower": -1527.84,
+          "mean_total_pnl_cents": -572.64125,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "moving_block_day": {
+          "method": "moving_block_day",
+          "clusters": 3,
+          "seed": 5912972293321270780,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": null,
+          "ci_ub": null,
+          "familywise_lower": null,
+          "mean_total_pnl_cents": null,
+          "block_days": 3,
+          "reason": "insufficient independent units for this diagnostic"
+        }
+      },
+      "chronological_folds": [
+        {
+          "fold": 1,
+          "n": 22,
+          "start": "2026-12-16T15:00:00Z",
+          "end": "2026-12-17T05:00:00Z",
+          "net_pnl_cents": -262.49
+        },
+        {
+          "fold": 2,
+          "n": 22,
+          "start": "2026-12-17T05:00:00Z",
+          "end": "2026-12-18T03:00:00Z",
+          "net_pnl_cents": -143.04
+        },
+        {
+          "fold": 3,
+          "n": 21,
+          "start": "2026-12-18T03:00:00Z",
+          "end": "2026-12-18T20:00:00Z",
+          "net_pnl_cents": -166.63
+        }
+      ],
+      "execution_stress": [
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -572.16
+        },
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -636.32
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -637.16
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -701.32
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -702.16
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -766.32
+        }
+      ],
+      "combined_execution_stress_net_cents": -766.32,
+      "by_topic": [
+        {
+          "topic": "ATPCHALLENGERMATCH",
+          "n": 4,
+          "net_pnl_cents": 47.48,
+          "staked_cents": 147.0,
+          "roi_on_recorded_stake": 0.322993,
+          "event_clusters": 3,
+          "day_clusters": 1
+        },
+        {
+          "topic": "ITFWMATCH",
+          "n": 5,
+          "net_pnl_cents": -64.23,
+          "staked_cents": 158.0,
+          "roi_on_recorded_stake": -0.406519,
+          "event_clusters": 2,
+          "day_clusters": 3
+        },
+        {
+          "topic": "KXDEMOFUTHOURLY",
+          "n": 7,
+          "net_pnl_cents": -362.0,
+          "staked_cents": 660.0,
+          "roi_on_recorded_stake": -0.548485,
+          "event_clusters": 3,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXINDSLTOTAL",
+          "n": 2,
+          "net_pnl_cents": -11.72,
+          "staked_cents": 11.0,
+          "roi_on_recorded_stake": -1.065455,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNBAPTS",
+          "n": 7,
+          "net_pnl_cents": -114.93,
+          "staked_cents": 308.0,
+          "roi_on_recorded_stake": -0.373149,
+          "event_clusters": 2,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXNFLREC",
+          "n": 12,
+          "net_pnl_cents": -153.68,
+          "staked_cents": 842.0,
+          "roi_on_recorded_stake": -0.182518,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRECYDS",
+          "n": 4,
+          "net_pnl_cents": 30.27,
+          "staked_cents": 166.0,
+          "roi_on_recorded_stake": 0.182349,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRSHYDS",
+          "n": 2,
+          "net_pnl_cents": -0.41,
+          "staked_cents": 98.0,
+          "roi_on_recorded_stake": -0.004184,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NBAPTS",
+          "n": 16,
+          "net_pnl_cents": -46.56,
+          "staked_cents": 428.0,
+          "roi_on_recorded_stake": -0.108785,
+          "event_clusters": 3,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAFSPREAD",
+          "n": 3,
+          "net_pnl_cents": 137.95,
+          "staked_cents": 59.0,
+          "roi_on_recorded_stake": 2.338136,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAMBTOTAL",
+          "n": 2,
+          "net_pnl_cents": -59.95,
+          "staked_cents": 58.0,
+          "roi_on_recorded_stake": -1.033621,
+          "event_clusters": 1,
+          "day_clusters": 2
+        },
+        {
+          "topic": "NHLSPREAD",
+          "n": 1,
+          "net_pnl_cents": 25.62,
+          "staked_cents": 73.0,
+          "roi_on_recorded_stake": 0.350959,
+          "event_clusters": 1,
+          "day_clusters": 1
+        }
+      ],
+      "by_fill_quality": [
+        {
+          "fill_quality": "liquidity_checked",
+          "n": 12,
+          "net_pnl_cents": 112.22,
+          "staked_cents": 375.0,
+          "roi_on_recorded_stake": 0.299253,
+          "event_clusters": 7,
+          "day_clusters": 2
+        },
+        {
+          "fill_quality": "liquidity_unverified",
+          "n": 53,
+          "net_pnl_cents": -684.38,
+          "staked_cents": 2633.0,
+          "roi_on_recorded_stake": -0.259924,
+          "event_clusters": 10,
+          "day_clusters": 3
+        }
+      ],
+      "gates": {
+        "G1_graded_sample": {
+          "status": "pass",
+          "detail": "65 graded >= 30"
+        },
+        "G2_settlement_coverage": {
+          "status": "fail",
+          "detail": "coverage=0.2372, source-stamped=65/65; required>=0.8 and every graded row sourced"
+        },
+        "G3_independent_clusters": {
+          "status": "fail",
+          "detail": "41 graded rows lack event_ticker; independence cannot be established"
+        },
+        "G4_clustered_lower_bounds": {
+          "status": "not_evaluable",
+          "detail": "independent-cluster minimums or bootstrap bounds unavailable"
+        },
+        "G5_chronological_folds": {
+          "status": "fail",
+          "detail": "one or more chronological folds is unpopulated or non-positive"
+        },
+        "G6_combined_execution_stress": {
+          "status": "fail",
+          "detail": "combined frozen stress net=-766.3200c <=0"
+        }
+      },
+      "all_diagnostic_gates_pass": false,
+      "strategy_promotion": "not_implemented",
+      "publishable_as_bet": false,
+      "trading_authorized": false,
+      "certification": "not_certified"
+    },
+    {
+      "strategy_id": "longshot_fade_v1",
+      "frozen_at": "2026-12-17T03:55:01Z",
+      "data_class": "RECORDED-REPLAY",
+      "n_trades": 1392,
+      "n_graded": 87,
+      "n_open": 1305,
+      "settlement_coverage": 0.0625,
+      "source_stamped_graded": 87,
+      "settlement_timestamped_graded": 87,
+      "observed_net_pnl_cents": -587.32,
+      "recorded_staked_cents": 8258.9,
+      "roi_on_recorded_stake": -0.071114,
+      "wins": 77,
+      "losses": 10,
+      "pushes": 0,
+      "win_rate": 0.885057,
+      "max_drawdown_cents": 685.45,
+      "max_drawdown_basis": "settlement_observed_at",
+      "open_position_bounds": {
+        "observed_plus_all_open_best_cents": 5431.42,
+        "observed_plus_all_open_worst_cents": -125068.58,
+        "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
+      },
+      "clusters": {
+        "event": 15,
+        "utc_entry_day": 3,
+        "unknown_event_graded_rows": 42
+      },
+      "uncertainty": {
+        "event_cluster": {
+          "method": "event_cluster",
+          "clusters": 15,
+          "seed": 6531204012822785828,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1340.58075,
+          "ci_ub": 29.57075,
+          "familywise_lower": -1463.248,
+          "mean_total_pnl_cents": -589.27037,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "day_cluster": {
+          "method": "day_cluster",
+          "clusters": 3,
+          "seed": 11435965765302402273,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1877.94,
+          "ci_ub": 93.6,
+          "familywise_lower": -1877.94,
+          "mean_total_pnl_cents": -593.86806,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "moving_block_day": {
+          "method": "moving_block_day",
+          "clusters": 3,
+          "seed": 10135237740056481710,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": null,
+          "ci_ub": null,
+          "familywise_lower": null,
+          "mean_total_pnl_cents": null,
+          "block_days": 3,
+          "reason": "insufficient independent units for this diagnostic"
+        }
+      },
+      "chronological_folds": [
+        {
+          "fold": 1,
+          "n": 29,
+          "start": "2026-12-16T15:00:00Z",
+          "end": "2026-12-17T04:00:00Z",
+          "net_pnl_cents": -62.49
+        },
+        {
+          "fold": 2,
+          "n": 29,
+          "start": "2026-12-17T04:00:00Z",
+          "end": "2026-12-18T02:41:34Z",
+          "net_pnl_cents": -75.49
+        },
+        {
+          "fold": 3,
+          "n": 29,
+          "start": "2026-12-18T02:41:34Z",
+          "end": "2026-12-18T19:27:48Z",
+          "net_pnl_cents": -449.34
+        }
+      ],
+      "execution_stress": [
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -587.32
+        },
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -615.74
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -674.32
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -702.74
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -761.32
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -789.74
+        }
+      ],
+      "combined_execution_stress_net_cents": -789.74,
+      "by_topic": [
+        {
+          "topic": "ATPCHALLENGERMATCH",
+          "n": 1,
+          "net_pnl_cents": 10.31,
+          "staked_cents": 89.0,
+          "roi_on_recorded_stake": 0.115843,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "ITFMATCH",
+          "n": 2,
+          "net_pnl_cents": 22.52,
+          "staked_cents": 176.0,
+          "roi_on_recorded_stake": 0.127955,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "ITFWMATCH",
+          "n": 4,
+          "net_pnl_cents": 26.2,
+          "staked_cents": 372.0,
+          "roi_on_recorded_stake": 0.07043,
+          "event_clusters": 1,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXBTC15M",
+          "n": 1,
+          "net_pnl_cents": 0.09,
+          "staked_cents": 99.9,
+          "roi_on_recorded_stake": 0.000901,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXINDSLTOTAL",
+          "n": 2,
+          "net_pnl_cents": 4.66,
+          "staked_cents": 195.0,
+          "roi_on_recorded_stake": 0.023897,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNBAPTS",
+          "n": 10,
+          "net_pnl_cents": 36.43,
+          "staked_cents": 961.0,
+          "roi_on_recorded_stake": 0.037908,
+          "event_clusters": 3,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXNBATOTAL",
+          "n": 1,
+          "net_pnl_cents": 11.26,
+          "staked_cents": 88.0,
+          "roi_on_recorded_stake": 0.127955,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLREC",
+          "n": 12,
+          "net_pnl_cents": -248.6,
+          "staked_cents": 1145.0,
+          "roi_on_recorded_stake": -0.217118,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRECYDS",
+          "n": 7,
+          "net_pnl_cents": -357.82,
+          "staked_cents": 655.0,
+          "roi_on_recorded_stake": -0.54629,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRSHYDS",
+          "n": 2,
+          "net_pnl_cents": 4.66,
+          "staked_cents": 195.0,
+          "roi_on_recorded_stake": 0.023897,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLTEAMTOTAL",
+          "n": 2,
+          "net_pnl_cents": 13.08,
+          "staked_cents": 186.0,
+          "roi_on_recorded_stake": 0.070323,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNHLGOAL",
+          "n": 3,
+          "net_pnl_cents": 2.79,
+          "staked_cents": 297.0,
+          "roi_on_recorded_stake": 0.009394,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNHLSPREAD",
+          "n": 2,
+          "net_pnl_cents": 15.94,
+          "staked_cents": 183.0,
+          "roi_on_recorded_stake": 0.087104,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNHLTOTAL",
+          "n": 2,
+          "net_pnl_cents": 17.81,
+          "staked_cents": 181.0,
+          "roi_on_recorded_stake": 0.098398,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXSAUDIPLTOTAL",
+          "n": 1,
+          "net_pnl_cents": 10.31,
+          "staked_cents": 89.0,
+          "roi_on_recorded_stake": 0.115843,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXTACAPORTSPREAD",
+          "n": 1,
+          "net_pnl_cents": 5.6,
+          "staked_cents": 94.0,
+          "roi_on_recorded_stake": 0.059574,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXTACAPORTTOTAL",
+          "n": 1,
+          "net_pnl_cents": 0.93,
+          "staked_cents": 99.0,
+          "roi_on_recorded_stake": 0.009394,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NBAPTS",
+          "n": 16,
+          "net_pnl_cents": -133.61,
+          "staked_cents": 1529.0,
+          "roi_on_recorded_stake": -0.087384,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAFSPREAD",
+          "n": 6,
+          "net_pnl_cents": -74.74,
+          "staked_cents": 573.0,
+          "roi_on_recorded_stake": -0.130436,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAMBSPREAD",
+          "n": 3,
+          "net_pnl_cents": 15.9,
+          "staked_cents": 283.0,
+          "roi_on_recorded_stake": 0.056184,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAMBTOTAL",
+          "n": 5,
+          "net_pnl_cents": 9.32,
+          "staked_cents": 490.0,
+          "roi_on_recorded_stake": 0.01902,
+          "event_clusters": 1,
+          "day_clusters": 2
+        },
+        {
+          "topic": "NHLGOAL",
+          "n": 1,
+          "net_pnl_cents": 7.48,
+          "staked_cents": 92.0,
+          "roi_on_recorded_stake": 0.081304,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NHLSPREAD",
+          "n": 2,
+          "net_pnl_cents": 12.16,
+          "staked_cents": 187.0,
+          "roi_on_recorded_stake": 0.065027,
+          "event_clusters": 1,
+          "day_clusters": 1
+        }
+      ],
+      "by_fill_quality": [
+        {
+          "fill_quality": "liquidity_checked",
+          "n": 1,
+          "net_pnl_cents": 0.09,
+          "staked_cents": 99.9,
+          "roi_on_recorded_stake": 0.000901,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "fill_quality": "liquidity_unverified",
+          "n": 86,
+          "net_pnl_cents": -587.41,
+          "staked_cents": 8159.0,
+          "roi_on_recorded_stake": -0.071995,
+          "event_clusters": 14,
+          "day_clusters": 3
+        }
+      ],
+      "gates": {
+        "G1_graded_sample": {
+          "status": "pass",
+          "detail": "87 graded >= 30"
+        },
+        "G2_settlement_coverage": {
+          "status": "fail",
+          "detail": "coverage=0.0625, source-stamped=87/87; required>=0.8 and every graded row sourced"
+        },
+        "G3_independent_clusters": {
+          "status": "fail",
+          "detail": "42 graded rows lack event_ticker; independence cannot be established"
+        },
+        "G4_clustered_lower_bounds": {
+          "status": "not_evaluable",
+          "detail": "independent-cluster minimums or bootstrap bounds unavailable"
+        },
+        "G5_chronological_folds": {
+          "status": "fail",
+          "detail": "one or more chronological folds is unpopulated or non-positive"
+        },
+        "G6_combined_execution_stress": {
+          "status": "fail",
+          "detail": "combined frozen stress net=-789.7400c <=0"
+        }
+      },
+      "all_diagnostic_gates_pass": false,
+      "strategy_promotion": "not_implemented",
+      "publishable_as_bet": false,
+      "trading_authorized": false,
+      "certification": "not_certified"
+    },
+    {
+      "strategy_id": "mean_reversion_v1",
+      "frozen_at": "2026-12-17T03:55:01Z",
+      "data_class": "RECORDED-REPLAY",
+      "n_trades": 228,
+      "n_graded": 49,
+      "n_open": 179,
+      "settlement_coverage": 0.214912,
+      "source_stamped_graded": 49,
+      "settlement_timestamped_graded": 49,
+      "observed_net_pnl_cents": -372.12,
+      "recorded_staked_cents": 2321.0,
+      "roi_on_recorded_stake": -0.160327,
+      "wins": 20,
+      "losses": 29,
+      "pushes": 0,
+      "win_rate": 0.408163,
+      "max_drawdown_cents": 835.47,
+      "max_drawdown_basis": "settlement_observed_at",
+      "open_position_bounds": {
+        "observed_plus_all_open_best_cents": 7223.37,
+        "observed_plus_all_open_worst_cents": -10676.63,
+        "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
+      },
+      "clusters": {
+        "event": 11,
+        "utc_entry_day": 2,
+        "unknown_event_graded_rows": 30
+      },
+      "uncertainty": {
+        "event_cluster": {
+          "method": "event_cluster",
+          "clusters": 11,
+          "seed": 5594119644180406671,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1617.23,
+          "ci_ub": 641.3485,
+          "familywise_lower": -1802.097,
+          "mean_total_pnl_cents": -390.37503,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "day_cluster": {
+          "method": "day_cluster",
+          "clusters": 2,
+          "seed": 8349712536461145835,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -519.92,
+          "ci_ub": -224.32,
+          "familywise_lower": -519.92,
+          "mean_total_pnl_cents": -372.4895,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "moving_block_day": {
+          "method": "moving_block_day",
+          "clusters": 2,
+          "seed": 15342074973727797078,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": null,
+          "ci_ub": null,
+          "familywise_lower": null,
+          "mean_total_pnl_cents": null,
+          "block_days": 3,
+          "reason": "insufficient independent units for this diagnostic"
+        }
+      },
+      "chronological_folds": [
+        {
+          "fold": 1,
+          "n": 17,
+          "start": "2026-12-17T00:25:08Z",
+          "end": "2026-12-17T05:00:00Z",
+          "net_pnl_cents": 21.33
+        },
+        {
+          "fold": 2,
+          "n": 16,
+          "start": "2026-12-17T05:00:00Z",
+          "end": "2026-12-18T03:33:48Z",
+          "net_pnl_cents": -212.67
+        },
+        {
+          "fold": 3,
+          "n": 16,
+          "start": "2026-12-18T04:00:00Z",
+          "end": "2026-12-18T20:00:00Z",
+          "net_pnl_cents": -180.78
+        }
+      ],
+      "execution_stress": [
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -372.12
+        },
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -423.24
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -421.12
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -472.24
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -470.12
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -521.24
+        }
+      ],
+      "combined_execution_stress_net_cents": -521.24,
+      "by_topic": [
+        {
+          "topic": "ATPCHALLENGERMATCH",
+          "n": 4,
+          "net_pnl_cents": 47.48,
+          "staked_cents": 147.0,
+          "roi_on_recorded_stake": 0.322993,
+          "event_clusters": 3,
+          "day_clusters": 1
+        },
+        {
+          "topic": "ITFWMATCH",
+          "n": 3,
+          "net_pnl_cents": -71.56,
+          "staked_cents": 68.0,
+          "roi_on_recorded_stake": -1.052353,
+          "event_clusters": 2,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXDEMOFUTHOURLY",
+          "n": 5,
+          "net_pnl_cents": -263.86,
+          "staked_cents": 462.0,
+          "roi_on_recorded_stake": -0.571126,
+          "event_clusters": 3,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXINDSLTOTAL",
+          "n": 1,
+          "net_pnl_cents": -9.58,
+          "staked_cents": 9.0,
+          "roi_on_recorded_stake": -1.064444,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNBAPTS",
+          "n": 5,
+          "net_pnl_cents": -60.66,
+          "staked_cents": 255.0,
+          "roi_on_recorded_stake": -0.237882,
+          "event_clusters": 2,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXNFLREC",
+          "n": 11,
+          "net_pnl_cents": -247.26,
+          "staked_cents": 738.0,
+          "roi_on_recorded_stake": -0.335041,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRECYDS",
+          "n": 2,
+          "net_pnl_cents": -46.01,
+          "staked_cents": 44.0,
+          "roi_on_recorded_stake": -1.045682,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRSHYDS",
+          "n": 2,
+          "net_pnl_cents": -0.41,
+          "staked_cents": 98.0,
+          "roi_on_recorded_stake": -0.004184,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NBAPTS",
+          "n": 11,
+          "net_pnl_cents": 172.91,
+          "staked_cents": 313.0,
+          "roi_on_recorded_stake": 0.552428,
+          "event_clusters": 3,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAFSPREAD",
+          "n": 3,
+          "net_pnl_cents": 137.95,
+          "staked_cents": 59.0,
+          "roi_on_recorded_stake": 2.338136,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAMBTOTAL",
+          "n": 1,
+          "net_pnl_cents": -56.74,
+          "staked_cents": 55.0,
+          "roi_on_recorded_stake": -1.031636,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NHLSPREAD",
+          "n": 1,
+          "net_pnl_cents": 25.62,
+          "staked_cents": 73.0,
+          "roi_on_recorded_stake": 0.350959,
+          "event_clusters": 1,
+          "day_clusters": 1
+        }
+      ],
+      "by_fill_quality": [
+        {
+          "fill_quality": "liquidity_checked",
+          "n": 10,
+          "net_pnl_cents": 66.31,
+          "staked_cents": 323.0,
+          "roi_on_recorded_stake": 0.205294,
+          "event_clusters": 5,
+          "day_clusters": 1
+        },
+        {
+          "fill_quality": "liquidity_unverified",
+          "n": 39,
+          "net_pnl_cents": -438.43,
+          "staked_cents": 1998.0,
+          "roi_on_recorded_stake": -0.219434,
+          "event_clusters": 10,
+          "day_clusters": 2
+        }
+      ],
+      "gates": {
+        "G1_graded_sample": {
+          "status": "pass",
+          "detail": "49 graded >= 30"
+        },
+        "G2_settlement_coverage": {
+          "status": "fail",
+          "detail": "coverage=0.2149, source-stamped=49/49; required>=0.8 and every graded row sourced"
+        },
+        "G3_independent_clusters": {
+          "status": "fail",
+          "detail": "30 graded rows lack event_ticker; independence cannot be established"
+        },
+        "G4_clustered_lower_bounds": {
+          "status": "not_evaluable",
+          "detail": "independent-cluster minimums or bootstrap bounds unavailable"
+        },
+        "G5_chronological_folds": {
+          "status": "fail",
+          "detail": "one or more chronological folds is unpopulated or non-positive"
+        },
+        "G6_combined_execution_stress": {
+          "status": "fail",
+          "detail": "combined frozen stress net=-521.2400c <=0"
+        }
+      },
+      "all_diagnostic_gates_pass": false,
+      "strategy_promotion": "not_implemented",
+      "publishable_as_bet": false,
+      "trading_authorized": false,
+      "certification": "not_certified"
+    },
+    {
+      "strategy_id": "momentum_v1",
+      "frozen_at": "2026-12-17T03:55:01Z",
+      "data_class": "RECORDED-REPLAY",
+      "n_trades": 347,
+      "n_graded": 77,
+      "n_open": 270,
+      "settlement_coverage": 0.221902,
+      "source_stamped_graded": 77,
+      "settlement_timestamped_graded": 77,
+      "observed_net_pnl_cents": -734.25,
+      "recorded_staked_cents": 5265.0,
+      "roi_on_recorded_stake": -0.139459,
+      "wins": 46,
+      "losses": 31,
+      "pushes": 0,
+      "win_rate": 0.597403,
+      "max_drawdown_cents": 746.0,
+      "max_drawdown_basis": "settlement_observed_at",
+      "open_position_bounds": {
+        "observed_plus_all_open_best_cents": 4906.8,
+        "observed_plus_all_open_worst_cents": -22093.2,
+        "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
+      },
+      "clusters": {
+        "event": 16,
+        "utc_entry_day": 3,
+        "unknown_event_graded_rows": 42
+      },
+      "uncertainty": {
+        "event_cluster": {
+          "method": "event_cluster",
+          "clusters": 16,
+          "seed": 17804115255534928797,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1377.40725,
+          "ci_ub": -141.168,
+          "familywise_lower": -1440.548875,
+          "mean_total_pnl_cents": -731.962635,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "day_cluster": {
+          "method": "day_cluster",
+          "clusters": 3,
+          "seed": 14869925293379059795,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": -1463.52,
+          "ci_ub": -20.85,
+          "familywise_lower": -1463.52,
+          "mean_total_pnl_cents": -745.97626,
+          "block_days": null,
+          "familywise_quantile": 0.0125
+        },
+        "moving_block_day": {
+          "method": "moving_block_day",
+          "clusters": 3,
+          "seed": 355241578083494058,
+          "resamples": 2000,
+          "confidence_level": 0.95,
+          "familywise_alpha": 0.05,
+          "strategies_tested": 4,
+          "ci_lb": null,
+          "ci_ub": null,
+          "familywise_lower": null,
+          "mean_total_pnl_cents": null,
+          "block_days": 3,
+          "reason": "insufficient independent units for this diagnostic"
+        }
+      },
+      "chronological_folds": [
+        {
+          "fold": 1,
+          "n": 26,
+          "start": "2026-12-16T15:00:00Z",
+          "end": "2026-12-17T04:33:44Z",
+          "net_pnl_cents": -183.01
+        },
+        {
+          "fold": 2,
+          "n": 26,
+          "start": "2026-12-17T04:40:11Z",
+          "end": "2026-12-18T03:00:00Z",
+          "net_pnl_cents": -397.63
+        },
+        {
+          "fold": 3,
+          "n": 25,
+          "start": "2026-12-18T03:00:00Z",
+          "end": "2026-12-18T19:00:00Z",
+          "net_pnl_cents": -153.61
+        }
+      ],
+      "execution_stress": [
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -734.25
+        },
+        {
+          "adverse_slippage_cents_per_contract": 0,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -803.5
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -811.25
+        },
+        {
+          "adverse_slippage_cents_per_contract": 1,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -880.5
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 1.0,
+          "net_pnl_cents": -888.25
+        },
+        {
+          "adverse_slippage_cents_per_contract": 2,
+          "fee_multiplier": 2.0,
+          "net_pnl_cents": -957.5
+        }
+      ],
+      "combined_execution_stress_net_cents": -957.5,
+      "by_topic": [
+        {
+          "topic": "ATPCHALLENGERMATCH",
+          "n": 4,
+          "net_pnl_cents": -62.45,
+          "staked_cents": 257.0,
+          "roi_on_recorded_stake": -0.242996,
+          "event_clusters": 3,
+          "day_clusters": 1
+        },
+        {
+          "topic": "ITFWMATCH",
+          "n": 7,
+          "net_pnl_cents": 41.93,
+          "staked_cents": 451.0,
+          "roi_on_recorded_stake": 0.092971,
+          "event_clusters": 2,
+          "day_clusters": 3
+        },
+        {
+          "topic": "KXBTC15M",
+          "n": 1,
+          "net_pnl_cents": -68.55,
+          "staked_cents": 67.0,
+          "roi_on_recorded_stake": -1.023134,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXDEMOFUTHOURLY",
+          "n": 3,
+          "net_pnl_cents": 2.79,
+          "staked_cents": 297.0,
+          "roi_on_recorded_stake": 0.009394,
+          "event_clusters": 3,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXINDSLTOTAL",
+          "n": 2,
+          "net_pnl_cents": 4.66,
+          "staked_cents": 195.0,
+          "roi_on_recorded_stake": 0.023897,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNBAPTS",
+          "n": 10,
+          "net_pnl_cents": -156.21,
+          "staked_cents": 648.0,
+          "roi_on_recorded_stake": -0.241065,
+          "event_clusters": 3,
+          "day_clusters": 2
+        },
+        {
+          "topic": "KXNFLREC",
+          "n": 15,
+          "net_pnl_cents": -348.12,
+          "staked_cents": 933.0,
+          "roi_on_recorded_stake": -0.373119,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRECYDS",
+          "n": 7,
+          "net_pnl_cents": 45.15,
+          "staked_cents": 348.0,
+          "roi_on_recorded_stake": 0.129741,
+          "event_clusters": 2,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNFLRSHYDS",
+          "n": 2,
+          "net_pnl_cents": 86.69,
+          "staked_cents": 110.0,
+          "roi_on_recorded_stake": 0.788091,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "KXNHLTOTAL",
+          "n": 1,
+          "net_pnl_cents": 5.6,
+          "staked_cents": 94.0,
+          "roi_on_recorded_stake": 0.059574,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NBAPTS",
+          "n": 17,
+          "net_pnl_cents": -142.6,
+          "staked_cents": 1430.0,
+          "roi_on_recorded_stake": -0.09972,
+          "event_clusters": 3,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAFSPREAD",
+          "n": 3,
+          "net_pnl_cents": -147.9,
+          "staked_cents": 245.0,
+          "roi_on_recorded_stake": -0.603673,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAMBSPREAD",
+          "n": 1,
+          "net_pnl_cents": 4.66,
+          "staked_cents": 95.0,
+          "roi_on_recorded_stake": 0.049053,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NCAAMBTOTAL",
+          "n": 2,
+          "net_pnl_cents": 41.21,
+          "staked_cents": 56.0,
+          "roi_on_recorded_stake": 0.735893,
+          "event_clusters": 2,
+          "day_clusters": 2
+        },
+        {
+          "topic": "NHLGOAL",
+          "n": 1,
+          "net_pnl_cents": -11.69,
+          "staked_cents": 11.0,
+          "roi_on_recorded_stake": -1.062727,
+          "event_clusters": 1,
+          "day_clusters": 1
+        },
+        {
+          "topic": "NHLSPREAD",
+          "n": 1,
+          "net_pnl_cents": -29.42,
+          "staked_cents": 28.0,
+          "roi_on_recorded_stake": -1.050714,
+          "event_clusters": 1,
+          "day_clusters": 1
+        }
+      ],
+      "by_fill_quality": [
+        {
+          "fill_quality": "liquidity_checked",
+          "n": 17,
+          "net_pnl_cents": -227.7,
+          "staked_cents": 1110.0,
+          "roi_on_recorded_stake": -0.205135,
+          "event_clusters": 12,
+          "day_clusters": 2
+        },
+        {
+          "fill_quality": "liquidity_unverified",
+          "n": 60,
+          "net_pnl_cents": -506.55,
+          "staked_cents": 4155.0,
+          "roi_on_recorded_stake": -0.121913,
+          "event_clusters": 9,
+          "day_clusters": 3
+        }
+      ],
+      "gates": {
+        "G1_graded_sample": {
+          "status": "pass",
+          "detail": "77 graded >= 30"
+        },
+        "G2_settlement_coverage": {
+          "status": "fail",
+          "detail": "coverage=0.2219, source-stamped=77/77; required>=0.8 and every graded row sourced"
+        },
+        "G3_independent_clusters": {
+          "status": "fail",
+          "detail": "42 graded rows lack event_ticker; independence cannot be established"
+        },
+        "G4_clustered_lower_bounds": {
+          "status": "not_evaluable",
+          "detail": "independent-cluster minimums or bootstrap bounds unavailable"
+        },
+        "G5_chronological_folds": {
+          "status": "fail",
+          "detail": "one or more chronological folds is unpopulated or non-positive"
+        },
+        "G6_combined_execution_stress": {
+          "status": "fail",
+          "detail": "combined frozen stress net=-957.5000c <=0"
+        }
+      },
+      "all_diagnostic_gates_pass": false,
+      "strategy_promotion": "not_implemented",
+      "publishable_as_bet": false,
+      "trading_authorized": false,
+      "certification": "not_certified"
+    }
+  ],
+  "correlations": [
+    {
+      "a": "jump_fade_v1",
+      "b": "longshot_fade_v1",
+      "shared_utc_entry_days": 3,
+      "shared_day_pearson": null,
+      "correlation_reason": "only 3 shared UTC entry days; need >= 5",
+      "shared_tickers": 112,
+      "ticker_overlap_jaccard": 0.072072,
+      "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
+    },
+    {
+      "a": "jump_fade_v1",
+      "b": "mean_reversion_v1",
+      "shared_utc_entry_days": 2,
+      "shared_day_pearson": null,
+      "correlation_reason": "only 2 shared UTC entry days; need >= 5",
+      "shared_tickers": 228,
+      "ticker_overlap_jaccard": 0.832117,
+      "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
+    },
+    {
+      "a": "jump_fade_v1",
+      "b": "momentum_v1",
+      "shared_utc_entry_days": 3,
+      "shared_day_pearson": null,
+      "correlation_reason": "only 3 shared UTC entry days; need >= 5",
+      "shared_tickers": 261,
+      "ticker_overlap_jaccard": 0.725,
+      "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
+    },
+    {
+      "a": "longshot_fade_v1",
+      "b": "mean_reversion_v1",
+      "shared_utc_entry_days": 2,
+      "shared_day_pearson": null,
+      "correlation_reason": "only 2 shared UTC entry days; need >= 5",
+      "shared_tickers": 89,
+      "ticker_overlap_jaccard": 0.058132,
+      "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
+    },
+    {
+      "a": "longshot_fade_v1",
+      "b": "momentum_v1",
+      "shared_utc_entry_days": 3,
+      "shared_day_pearson": null,
+      "correlation_reason": "only 3 shared UTC entry days; need >= 5",
+      "shared_tickers": 155,
+      "ticker_overlap_jaccard": 0.097854,
+      "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
+    },
+    {
+      "a": "mean_reversion_v1",
+      "b": "momentum_v1",
+      "shared_utc_entry_days": 2,
+      "shared_day_pearson": null,
+      "correlation_reason": "only 2 shared UTC entry days; need >= 5",
+      "shared_tickers": 219,
+      "ticker_overlap_jaccard": 0.615169,
+      "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
+    }
+  ],
+  "luck_adjustment": {
+    "team_z_score": "not_computed",
+    "reason": "Requires verified team mapping and ex-ante expected probabilities. Parsing teams from tickers or treating realized outcomes as expectations would be inference."
+  },
+  "strategy_promotion": "not_implemented",
+  "publishable_as_bet": false,
+  "trading_authorized": false,
+  "certification": "not_certified",
+  "limitations": [
+    "Recorded replay uses simulated fills at recorded quotes; it is not an executable track record.",
+    "Settlement source stamps and official results are inherited from replay inputs and are not independently refetched here.",
+    "Open-position bounds are arithmetic scenarios and expose censoring; they are not confidence intervals.",
+    "Bootstrap intervals are descriptive and can be unreliable with few clusters, nonstationarity, or unmodeled cross-day dependence.",
+    "Familywise correction covers only the strategies in this replay, not all research degrees of freedom or previously tried ideas.",
+    "Chronological folds are diagnostics, not proof of an untouched holdout or walk-forward training process.",
+    "No team-level luck z-score is computed without verified team mappings and ex-ante expected probabilities."
+  ],
+  "generated_at": "2026-12-18T23:02:05Z",
+  "input_provenance": {
+    "mode": "fresh offline replay from committed local marketlab inputs",
+    "network": false,
+    "credentials": false,
+    "orders_attempted": false,
+    "display_trades_table_used": false,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "combined_sha256": "991deb44a0c652c3cd614fa92d4585cbd75a11994c911fe8629c123dee2b5727",
+      "file_count": 389,
+      "missing": [],
+      "files": [
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDGA-26DEC17-SI.jsonl",
+          "sha256": "6a042bf7f5de39f97886d2299f824ebbe966cf3e7de87b356360d2082d1e1d98",
+          "bytes": 1375
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDHI-26DEC17-MC.jsonl",
+          "sha256": "2e1c6296b1188a94279e9d138593a0ee3d79022f13d3415779f59e7714ef56ca",
+          "bytes": 1375
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDHI-26DEC17-SI.jsonl",
+          "sha256": "835e48b7acde93916fd36a47a0cb8722cfc6e2916684924d3932577ce14cb7c3",
+          "bytes": 1721
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDIN-26DEC17-SI.jsonl",
+          "sha256": "6288495825ce5ee52dcb39256ae332e3dbc9b0960e1de1506971685fdc4e288a",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDKS-26DEC17-SI.jsonl",
+          "sha256": "614d1755ae38c411429d441d2924f4d04124827abd9419121918eaabf4b66488",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDNC-26DEC17-SI.jsonl",
+          "sha256": "38f7a720be653f05d61ad8d987a8138463b252e5bfde785fd58b117266402458",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDNE-26DEC17-SI.jsonl",
+          "sha256": "d131a676376efbc0a89a93c54f9a60b13811a87245eb3f4f0484b4a66410d67a",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDNH-26DEC17-SI.jsonl",
+          "sha256": "ac4a42f0f38f828c4425d437eb7dd7b4b9a16d75d56439f8720fa9e95e74fe25",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDOK-26DEC17-SI.jsonl",
+          "sha256": "71d13e11a51011a591922447cee93acf930fc4bae4e2fb146a9f2e0c3fb6315f",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDPA-26DEC17-SD.jsonl",
+          "sha256": "74873112b9c946b19557aeb67cff2cae4f7d88fb428c5ef0b0bc59dab102cb16",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDSC-26DEC17-SI.jsonl",
+          "sha256": "5617c20f4f3c6f0dbcec6ede73b68b9885395216ccf81b1d70f4ab7162e6ceb6",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDTX-26DEC17-SI.jsonl",
+          "sha256": "23feb2c774060fb64e6ae917a133b9b80074b74e1c7266a2f0282ebaabdb96c8",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASCDWI-26DEC17-SI.jsonl",
+          "sha256": "e90e3775a1ceaf4c4aa7158f607551575375b7fc8865be7e1e91c72480b2a4c5",
+          "bytes": 1502
+        },
+        {
+          "path": "data/marketlab/candles/KXAAAGASD-26DEC18-3.3650.jsonl",
+          "sha256": "24c7277a928daf7fb4e61ecc78e557bf390f49663e23c098f2a3283323f0a8e6",
+          "bytes": 3761
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17BAXDELLOOSAM-BAXDEL.jsonl",
+          "sha256": "df8b7feda8a271484a683f82b07c14aa6f4e03ba71062ab176d567e82a52dcde",
+          "bytes": 2835
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17BAXDELLOOSAM-LOOSAM.jsonl",
+          "sha256": "aea5602dbad0287a273b9d6a34c14c3a1c86f67fe9a1fb48b304350a26f0cbac",
+          "bytes": 1963
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17CHAJONHOPWHI-CHAJON.jsonl",
+          "sha256": "d1c13c7759232885ae01f1e20e1a5c3f69e67145155d029f8ebc7557bc39a2f4",
+          "bytes": 1963
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17CHAJONHOPWHI-HOPWHI.jsonl",
+          "sha256": "5c3616a88170aa13636ac9f802ec7cba34387cbb3111fa9b533491dbeec20776",
+          "bytes": 2617
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17DEVSINCASHSU-CASHSU.jsonl",
+          "sha256": "9b6bdea2b18c9e1f190442c7154fc12e7883a800d681b75a256217c7ef4fdccc",
+          "bytes": 3053
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17DEVSINCASHSU-DEVSIN.jsonl",
+          "sha256": "557ea4611ef2ee7e801a1579dcc9153688d13f11b342724d5995bd856d850b95",
+          "bytes": 3054
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17ISASORJONNIR-ISASOR.jsonl",
+          "sha256": "3151037cd525dad4d9131a28c0e43306ddb216ffd0e3de484795330edcf81d37",
+          "bytes": 2181
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17ISASORJONNIR-JONNIR.jsonl",
+          "sha256": "9525b70cbbbfd7a89ba838d6d840155c727261db14d2bf9f4e53874b89a7b82e",
+          "bytes": 2617
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17JOHPAPDELPUR-DELPUR.jsonl",
+          "sha256": "12ef4420ecf1822b29a28b985aa6bb368eb751a9ec866074b5f648c6388df0aa",
+          "bytes": 2181
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERDOUBLES-26DEC17JOHPAPDELPUR-JOHPAP.jsonl",
+          "sha256": "0d55ee13b83380124a52b48496bb4434dbf3754257a4c4499da562483e0de973",
+          "bytes": 2835
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT.jsonl",
+          "sha256": "2648bb2aed0c0be44225bf1660cf005fb9aaa1c74c01ad0a6a4257fd9be7f982",
+          "bytes": 4089
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR.jsonl",
+          "sha256": "1142e09f746842d2c0ef986ec8d0ffd992191e164b38007761fe96ff42347d6c",
+          "bytes": 4091
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV.jsonl",
+          "sha256": "406266699f754e2b1aa1c6c459dee6b1f093c0516020e0c418ecaa4b64cf8e77",
+          "bytes": 3820
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC16MORDEV-MOR.jsonl",
+          "sha256": "c10a8b5aa5a0c85e46f35266702e680e3b08c247139f6b336451f76e338d5584",
+          "bytes": 4224
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC17BOSSCH-SCH.jsonl",
+          "sha256": "0f5d0ea8c5d906f45bdfa2a686bb6195443985c7cfadc134f78083613b4d8be0",
+          "bytes": 2289
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR.jsonl",
+          "sha256": "bd5585f0b31bb30874ba9294754086eba39d57ad345517a021d029a4c5dc92ad",
+          "bytes": 4984
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL.jsonl",
+          "sha256": "a0d2fce74dea5f6918910ef858766c9fb71b39549b1fdbd2ba0d76fa6a3d131d",
+          "bytes": 4490
+        },
+        {
+          "path": "data/marketlab/candles/KXATPCHALLENGERMATCH-26DEC17SORCUI-CUI.jsonl",
+          "sha256": "900376305fc8cc1550e5716c8d248ddceb78207db1b2e49871f2631414f050ed",
+          "bytes": 3445
+        },
+        {
+          "path": "data/marketlab/candles/KXBBSINGLE-27JAN02THE-75T100.jsonl",
+          "sha256": "2dd58f20633c53ad9bb1e5a0390f6d03c12d089f054d0e41c69ff713dbbf5e52",
+          "bytes": 1911
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC15M-26DEC170015-15.jsonl",
+          "sha256": "c005f44109c629b269b128de49bcf59a7ec67115df66cc14bbd7125529faac16",
+          "bytes": 1371
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC15M-26DEC170100-00.jsonl",
+          "sha256": "9d308d539a9e635f478c0b4a14e91d3a8eab6efc472c36f2bb058b7ec122e948",
+          "bytes": 1686
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC15M-26DEC170130-30.jsonl",
+          "sha256": "5ed77496c2aee639ffc8e6b050c0da4a33cbce77bbb87cd531e9bfbb21740a55",
+          "bytes": 1370
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC1M-D-27JAN2209-T41031.71.jsonl",
+          "sha256": "a307bd3151f52020fe4285451ce07b8716444ef3da6f95e119038861a1ec1619",
+          "bytes": 3338
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC1M-D-27JAN2209-T45590.79.jsonl",
+          "sha256": "1c2b6530066445a78d5d0f4575256db16b7cc0470f62288d3f06f2e6630b8818",
+          "bytes": 1414
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC1M-M-27JAN2209-T45590.79.jsonl",
+          "sha256": "d524d8e4b0e60c86b4a51e51cef3e474dc04647b310bac853d61a0d60011ef4a",
+          "bytes": 2902
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC1M-M-27JAN2209-T50149.87.jsonl",
+          "sha256": "f2e8892d66a9c9b0f22976415ddf0082de4af0887d94162020307db61da6f424",
+          "bytes": 2453
+        },
+        {
+          "path": "data/marketlab/candles/KXBTC1M-R-27JAN2209-T45590.79.jsonl",
+          "sha256": "898d24e998499a895213821901cd7e5277cafe5c23188160e91f67ba60b17357",
+          "bytes": 2232
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1H-26DEC18BMUSVW-BMU.jsonl",
+          "sha256": "96522758005839f2bc0cc5064894e494aeb2a82537bdaa66f74f31e98380cd84",
+          "bytes": 2552
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1H-26DEC18BMUSVW-SVW.jsonl",
+          "sha256": "1ee3467c2b1671b030a996c315e82d457ba3ee51edf341ac513c7827f86c12dc",
+          "bytes": 2349
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HSCORE-26DEC18BMUSVW-BMU0SVW0.jsonl",
+          "sha256": "acfb437f46ea934ff2fa66985caf1313064978cd14ccc586a7982d092e92f2ee",
+          "bytes": 2359
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HSCORE-26DEC18BMUSVW-BMU2SVW0.jsonl",
+          "sha256": "076659390ef1c089d8ded6054edc186938460f3774bcb52c5e5a189e5f2205ad",
+          "bytes": 2580
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HSCORE-26DEC18BMUSVW-BMU2SVW1.jsonl",
+          "sha256": "97d49345d6183b01b18f9462acff205809a1646381dcdc317fc76a8fdbbce66d",
+          "bytes": 2352
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HSPREAD-26DEC18BMUSVW-BMU2.jsonl",
+          "sha256": "c90a822b47dea2ba71fb2e32ab24c9b9978df905dbbbd977b06c2bb8b1630652",
+          "bytes": 2558
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HTOTAL-26DEC18BMUSVW-1.jsonl",
+          "sha256": "416ca735ed3c27a7af82018d94bdbf5f46b2608aa43d48395bfe9184b83f6a75",
+          "bytes": 2790
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HTOTAL-26DEC18BMUSVW-3.jsonl",
+          "sha256": "f934bc58870368c90660723624ef0c7e8a315c2b8de0e722e8fe49e6c4e707da",
+          "bytes": 2477
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA1HTOTAL-26DEC18BMUSVW-4.jsonl",
+          "sha256": "e620b91ea040ef6c4cee65cab1cdc2af56570df9e303b7d031c17a3149207ec9",
+          "bytes": 3852
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGA2SPREAD-26DEC18FCNOSN-FCN4.jsonl",
+          "sha256": "bb8b29b2078b10688c4eee754236a8fcdba850ea8017807180cfa4bcc8645316",
+          "bytes": 1463
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGASCORE-26DEC18BMUSVW-BMU1SVW1.jsonl",
+          "sha256": "d335246fd7d1b980b72e225b011d18dcb7e66f0ab7b2c5f21473d0ba20dfb9aa",
+          "bytes": 3631
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGASCORE-26DEC18BMUSVW-BMU2SVW0.jsonl",
+          "sha256": "0f42d4755d1923eab98682f2cf098b640b3dd7ad46e5d605832588580b58d520",
+          "bytes": 2332
+        },
+        {
+          "path": "data/marketlab/candles/KXBUNDESLIGASCORE-26DEC18BMUSVW-BMU3SVW0.jsonl",
+          "sha256": "19fb298c3932cce86de2e8d3e437c37cfa6cf880276ccaa19eb2921dcb18df2e",
+          "bytes": 2255
+        },
+        {
+          "path": "data/marketlab/candles/KXCOUPEDEFRANCETOTAL-26DEC18NICTFC-7.jsonl",
+          "sha256": "230d4728a810b10e6c6522e32f128306886d04fda4643073546d8e78abfd673b",
+          "bytes": 1461
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H01-UP.jsonl",
+          "sha256": "711d37b5728a9f68c8b8419b18299332b22f149a6c04d44eee74426006830e3c",
+          "bytes": 1629
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H04-UP.jsonl",
+          "sha256": "5346ee0acb8f3968cb3136dff89b9f2215a67f4bd6686fa5d127464c6e1e7026",
+          "bytes": 1411
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H05-UP.jsonl",
+          "sha256": "f1975b230dd85d1b98a02f97bf9c22bd0fd9e3fb95d16a3d0c9308d7e96998b2",
+          "bytes": 1411
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H06-UP.jsonl",
+          "sha256": "fc4e98d3a5f9bed8ccaeed2641ce639ad93f4aed2fb16d4d60cf0443d5b6a527",
+          "bytes": 1689
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H07-UP.jsonl",
+          "sha256": "e3922128cd7aaab1dfceeb40cd72fde631143fe83df00c4601b7c21688b1979a",
+          "bytes": 1417
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H14-UP.jsonl",
+          "sha256": "1f1d0c2898fbb19f01252d5caf5d3b05c711542585014eac1daac85ace7a8c3d",
+          "bytes": 1411
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H16-UP.jsonl",
+          "sha256": "8ba0fa5402a939bd60ade710879b9d8120ba541422eb4552f73a482aaafe0017",
+          "bytes": 1630
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H17-UP.jsonl",
+          "sha256": "93b645d72f9598096583cadfbeb09d7196540878631ada2425c957be47d738b5",
+          "bytes": 1635
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H18-UP.jsonl",
+          "sha256": "6bd29687d6e4669a5617ff27ba56a0a34b296c207eabd4cb0bd169cae9339914",
+          "bytes": 1411
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H19-UP.jsonl",
+          "sha256": "d152ae4fcef15d2d698f58a12260d092072235ecd0fe7509e072f1045a63080a",
+          "bytes": 1691
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC17H23-UP.jsonl",
+          "sha256": "cc75dc495ee38422c5bda9dbd97930eaf4dfe9ed61585ec22aaf3d9f29bdf68b",
+          "bytes": 1630
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC18H02-UP.jsonl",
+          "sha256": "820d0ebb002a1b889398a5a57529955d286c6e07f1f628cd9dc36019a13af337",
+          "bytes": 1472
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC18H03-UP.jsonl",
+          "sha256": "a973ee12cdc13415fe59a8d6492b3640d87553e14d55a5239c86f2821ee91b1e",
+          "bytes": 1629
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC18H04-UP.jsonl",
+          "sha256": "56bae6d9c0505a3f594a48c78bc89aad83d052efad3e470aea3afc924711ce49",
+          "bytes": 1629
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC18H08-UP.jsonl",
+          "sha256": "96ac648247b079e0ced080fcb97d2c055d5a414d5e3f64827e2e2edbc03b815d",
+          "bytes": 1629
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC18H15-UP.jsonl",
+          "sha256": "b0de008cf4b49d7a018f1e12d8ef50f30914a71dc219dead3a737d6dd48d50c1",
+          "bytes": 1411
+        },
+        {
+          "path": "data/marketlab/candles/KXDEMOFUTHOURLY-26DEC18H20-UP.jsonl",
+          "sha256": "275462eb59b404830bb8f4071fd74c6c4e3847e07ccdff606e7fd807d8737b96",
+          "bytes": 1629
+        },
+        {
+          "path": "data/marketlab/candles/KXDIESELD-26DEC18-T5.110.jsonl",
+          "sha256": "1a857a2a8000acba4a569c84bb6684efd227dc12a77dc5f87f3abea777112a1d",
+          "bytes": 3531
+        },
+        {
+          "path": "data/marketlab/candles/KXDOTA2MAP-26DEC190300RGTT-2-RG.jsonl",
+          "sha256": "9b20733242fbbd927e872b026d0d16971418664246463b7c9479a72663419e87",
+          "bytes": 5006
+        },
+        {
+          "path": "data/marketlab/candles/KXDOTA2MAP-26DEC190300RGTT-2-TT.jsonl",
+          "sha256": "3269de907ccc296d2a16c8588f1d24e1b90eb1f350a83c18fdd7e00c64b742b4",
+          "bytes": 5006
+        },
+        {
+          "path": "data/marketlab/candles/KXEPLSPREAD-26DEC20ARSMUN-ARS4.jsonl",
+          "sha256": "898a39ce15d51853715697f708964a3a154cbf3d72018eaf66f499acda370014",
+          "bytes": 3004
+        },
+        {
+          "path": "data/marketlab/candles/KXETH15M-26DEC170100-00.jsonl",
+          "sha256": "ecaeac4a728eafd65cbb134f65e3e86d7be8838194412fb2f85d3ebf0734524b",
+          "bytes": 1653
+        },
+        {
+          "path": "data/marketlab/candles/KXEUROLEAGUESPREAD-26DEC171300ZALHTA-HTA23.jsonl",
+          "sha256": "4f1567cd9df6158da85194696fab0adf127e75ae56043543d39d81b8b8415b7d",
+          "bytes": 1646
+        },
+        {
+          "path": "data/marketlab/candles/KXHIGHCEHAM-26DEC17-T5.jsonl",
+          "sha256": "d8c55e99440e6a02035baa5defc36f743c0ef28339641309bee04df1d6197790",
+          "bytes": 1374
+        },
+        {
+          "path": "data/marketlab/candles/KXINDSLTOTAL-26DEC17BFCEB-7.jsonl",
+          "sha256": "d9a5b00f4b7d5ed8de18a4a22f459153895f515b33c0b3b3a4fa2fa9d8968a05",
+          "bytes": 1671
+        },
+        {
+          "path": "data/marketlab/candles/KXINDSLTOTAL-26DEC17BFCEB-8.jsonl",
+          "sha256": "1a32d8f426c077f40424797959f1fe8d9056e57e46469f963718e59317d17594",
+          "bytes": 1671
+        },
+        {
+          "path": "data/marketlab/candles/KXINXDUD-26DEC17H1600-T6974.08.jsonl",
+          "sha256": "59b156eacb35e46a5cfb34d7f2e10acab22de58f8ca7a8f0dda35e3c9465b3a1",
+          "bytes": 2500
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7024.9999.jsonl",
+          "sha256": "b8092341b6a12659ae90d3befcfb70494809a5e0fcb9452ce0591ca71b2ae150",
+          "bytes": 2507
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7044.9999.jsonl",
+          "sha256": "c4991cb43bee05dbcb46e9f4cbd099aae229fe560a4d391f1f7a76f78aa2ecc2",
+          "bytes": 4023
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7124.9999.jsonl",
+          "sha256": "39472bdaf5df824b52deb8608fea6fc0f7b7196f3d494104a5e001dca0ca6ed7",
+          "bytes": 2250
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7129.9999.jsonl",
+          "sha256": "6d3fc01625de3c905b46fd4beeb7547d7e6fa36212582d0cbd189bd3d9c9c3fb",
+          "bytes": 2258
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7134.9999.jsonl",
+          "sha256": "b5414502dd7bafa451d622b3bc19aaf09adb781a37d0741d45ac1d3ad4460a3c",
+          "bytes": 2251
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7139.9999.jsonl",
+          "sha256": "28012f2cfbaa19f02d8f4627fefb376f0fb168e587022193a9014b44480dd9ae",
+          "bytes": 2251
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7144.9999.jsonl",
+          "sha256": "f1da9f055fc8f9c4a9eea0790690a14df5b5bd12c6d7759d56cc5b23c0efd076",
+          "bytes": 2291
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7149.9999.jsonl",
+          "sha256": "ef9cc50810bbd83e18e0193649f2ce75bfc44a3c263e85935f184f9bec5dfb33",
+          "bytes": 2253
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7154.9999.jsonl",
+          "sha256": "e740dc1edd014f7a75f6626e106fe00e4d997aefa56f3eac8753db7a306e2ea4",
+          "bytes": 2298
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7159.9999.jsonl",
+          "sha256": "513d92a8184f3a94d08414698feb5c86fbc30ebd1d5e71ba15399f566838f592",
+          "bytes": 2298
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7164.9999.jsonl",
+          "sha256": "4f1655946ece076d39757bf2924b0adcdaa61528b68007a1dfca606b25f63dfc",
+          "bytes": 2257
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7169.9999.jsonl",
+          "sha256": "ec606f3e1fef468255c346b0ab1d27e1a8978067aed3457e0c56a97d666c274f",
+          "bytes": 2253
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7174.9999.jsonl",
+          "sha256": "758d53083c24ba588d417e825b5c7245622a175467603e0bd7783aa08bf4800e",
+          "bytes": 2298
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7179.9999.jsonl",
+          "sha256": "589dca6e2dcef58b7253262196828daf749b630d44d056b41f8b7a62fbf0dba1",
+          "bytes": 2291
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7184.9999.jsonl",
+          "sha256": "f3956243f592ccde836c4aed8dac05af49e44cc9e9c2853c9116ccd6aaa8c925",
+          "bytes": 2293
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7189.9999.jsonl",
+          "sha256": "62f583fe743dfcdd0b364a96d32f38daa7816acd3fa3f1d073d67e465b2bc89e",
+          "bytes": 2299
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7194.9999.jsonl",
+          "sha256": "de4ee5fe9504a7b155ef1f6204560ac144158e53e3589f2eb0c25081f1a68557",
+          "bytes": 2251
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7199.9999.jsonl",
+          "sha256": "488015d8067f5b7f1552a1253db74e7c23520fcad48206dfe1acc259d514ff5d",
+          "bytes": 2257
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7204.9999.jsonl",
+          "sha256": "f1b052737c6a8f62300f82902ab245d68d6895f98f73057119286b8b646ac47c",
+          "bytes": 2249
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7209.9999.jsonl",
+          "sha256": "02fbeb321342f9011ec7c6aed432df3c40e57bfb24a5d890b63d6f60c8913c65",
+          "bytes": 2291
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7214.9999.jsonl",
+          "sha256": "ad9a3a9eb06fe9777f10f54557399d238afcb977385e3ba4619b3e6df39b642d",
+          "bytes": 2287
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7219.9999.jsonl",
+          "sha256": "c2c7d53ff31a3e776835b7156e0cfc622d10d2cd800922f2e7f4c6f0fa11e9fc",
+          "bytes": 2246
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7224.9999.jsonl",
+          "sha256": "1eada26a692beb642a1fd7feef933c78c3897206340589d8b5fe43b3a3dc6d53",
+          "bytes": 2287
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7229.9999.jsonl",
+          "sha256": "6d1cd3957b24101fb5df18769a70d78899273d3f01c21a64e3ce418762f33a40",
+          "bytes": 2289
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7234.9999.jsonl",
+          "sha256": "3ececdc2cdac82ec134a92e1d1eb7859f3303ea688768d3a79ecdb7feb45c74d",
+          "bytes": 2248
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7239.9999.jsonl",
+          "sha256": "e09c96185233e3bff7a961b46fae8235e167996e448507df32b21591e7ac937d",
+          "bytes": 2281
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7244.9999.jsonl",
+          "sha256": "0876f3d1525db810526351b8c5a557bab29812d17043f31fa7e9680bc1630a22",
+          "bytes": 2252
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7249.9999.jsonl",
+          "sha256": "648f6989456f9074fa37e50b68cd36ed1abb3476c50b5f961bf45f271222263d",
+          "bytes": 2252
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7254.9999.jsonl",
+          "sha256": "7f5754ed6ebed64ff7b7f0295b7a9fd0392367b677a8a4252d7da6aed988f165",
+          "bytes": 2293
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7259.9999.jsonl",
+          "sha256": "90183edf7713cd71a573f7f8d5bb1b2b374e09ac077a1587395e679e96fea5c7",
+          "bytes": 2254
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7264.9999.jsonl",
+          "sha256": "089faa621ec4c3406acdfb2f3a429158b70be3977ad5b3670086bd291e95f418",
+          "bytes": 2248
+        },
+        {
+          "path": "data/marketlab/candles/KXINXU-26DEC17H1600-T7269.9999.jsonl",
+          "sha256": "1f7760f30de24083a3e2a3d19244e39a839700e28987291396918efcf0afa342",
+          "bytes": 2247
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16CHAMUE-CHA.jsonl",
+          "sha256": "2f3c34b39ee94e4cfc2bc0e2c5fe84b893df26def71c4b40e06c354682c24b6c",
+          "bytes": 4008
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16KARCAR-CAR.jsonl",
+          "sha256": "5a20941c2f44b093841da040dac8192d452ec48b843fc758e71c769b06957d51",
+          "bytes": 3874
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16LEEHOS-LEE.jsonl",
+          "sha256": "2de095c8e48455100a2b2a0c583f2a4060157cf244915bda13eed29af22135d1",
+          "bytes": 3784
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16MARJEO-MAR.jsonl",
+          "sha256": "7d3c61c92eac42547a8d3d880c32726ae574947c1e23d4296d7486194d0ed4ae",
+          "bytes": 3600
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16STESAT-SAT.jsonl",
+          "sha256": "7c1e6c43a38f587c365a39e52e76607b10465ad46ef8488be871297842ccf070",
+          "bytes": 2127
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16STESAT-STE.jsonl",
+          "sha256": "b20eff77690c5ade62cd6f2f2dfe13ed620aec2047288c94d5e10c7b3b9cf08d",
+          "bytes": 2346
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC16WENBRO-BRO.jsonl",
+          "sha256": "f433286384d512d3bfce68a847a529072040ee492641f545b54a9d5c82cf87a0",
+          "bytes": 2332
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17BAKBAL-BAK.jsonl",
+          "sha256": "71cb8e57642d6979c8f4e2f47fc8b13b4459f758adf3d33749f47f0e01a306d6",
+          "bytes": 1851
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17BELMAC-MAC.jsonl",
+          "sha256": "f977523d83fff6fe5705484c4803ea2eef5ebf50d32003bd2f4c43f172e5c721",
+          "bytes": 2067
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17BELMIR-BEL.jsonl",
+          "sha256": "f667403e1c71dbf3ec81600729992c4ec56c65ed420db9a549a0a7c09a955fc6",
+          "bytes": 2505
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17LAGELA-LAG.jsonl",
+          "sha256": "0ce663facbc1a78aa261f98ae061eeafb622fd84668351951916ef241433f3d7",
+          "bytes": 2989
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17PENGSC-PEN.jsonl",
+          "sha256": "e2b909224cf3957229cec9781203708221744de8b6451efe24275eb42111a785",
+          "bytes": 3417
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17TEPMAK-TEP.jsonl",
+          "sha256": "fb7a80e7ba379aa0b65e40f0e2468b544ba3465c5218956f280d8c05f706e545",
+          "bytes": 4634
+        },
+        {
+          "path": "data/marketlab/candles/KXITFMATCH-26DEC17WEIFIG-FIG.jsonl",
+          "sha256": "d5f3b33dae26b27b2862a121d3c9a5bb34733697b68bc769295e23e4efd11ec5",
+          "bytes": 1815
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16ARASHA-SHA.jsonl",
+          "sha256": "e4e0c4958bb4d32fb7c9854bfb29e16293ddcf3310113ecbfba7deea2dcb7dc5",
+          "bytes": 3823
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16COPLEK-COP.jsonl",
+          "sha256": "58f7498666b79f503f1c352bdcc3b9bc4a80a67a21fe6fb15ca7b4fbf763b4dd",
+          "bytes": 5996
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16HONSUN-HON.jsonl",
+          "sha256": "3ccfc41cfef63da475bfb99490dce0981e4d26e64b19e3f45a6bd51e21205ce7",
+          "bytes": 4067
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16HONSUN-SUN.jsonl",
+          "sha256": "2ec34dd7664d4e8d31d0c5787ee43ab35f92be247ba46515b6fddd777b33d484",
+          "bytes": 3388
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16KARBOE-BOE.jsonl",
+          "sha256": "27e4095f908cef13a0bffe73eaeebfd44f960f271c6e4fa272bed0cfbb33f77a",
+          "bytes": 4930
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16KARBOE-KAR.jsonl",
+          "sha256": "29f3754f1e8c21239489717ccd0235cc6a3ae69f39d486ec51dcfb23af287f34",
+          "bytes": 5398
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16KRABAB-BAB.jsonl",
+          "sha256": "43569d42e824f0bdf7254b2c6f365fc7cd42801d50a8fa4ef07a6f7fdfebd09f",
+          "bytes": 1600
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16LINAPI-LIN.jsonl",
+          "sha256": "e48139261519df505d9b2703c6b4530b64d131e79aab85e950049a9848749961",
+          "bytes": 4423
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16NEPONO-NEP.jsonl",
+          "sha256": "c4523fc7275645e5cf9eae0131c1b8d993fde9b9a9b037132f258e197a52f71c",
+          "bytes": 4436
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16NGXYAN-YAN.jsonl",
+          "sha256": "0e42c30d77ca93e916aa0796579ed221abd27bae917cb68e228f6ea95602b7ed",
+          "bytes": 3377
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16POPCIR-CIR.jsonl",
+          "sha256": "868b6969b9cb8d707678404d0f0ed04a52ad6b0fd4ed19d543725430a8551f40",
+          "bytes": 6110
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16POPCIR-POP.jsonl",
+          "sha256": "1988705ceeb2e3502dcdad87975705c0ba0520ccce815a5e5954b9bb43638212",
+          "bytes": 6113
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16TSANAK-TSA.jsonl",
+          "sha256": "bc0e3a21ff2db7c5b1eb985a48feffb9530738366e67a53334f8ae7c94334e3f",
+          "bytes": 4036
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC16UCHDAN-DAN.jsonl",
+          "sha256": "e354a6bc81186df7fb64a954ba0c7f091d90dea0eb279eb43e57f124de863db8",
+          "bytes": 4246
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC17AGUBAL-AGU.jsonl",
+          "sha256": "8ac91792756aa5c585692365f59eba8977124760a4876e7d56d0faa46d34610a",
+          "bytes": 2012
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC17EIGPRI-EIG.jsonl",
+          "sha256": "fe3be8726b37e32da79daf9149cae9dfa38636768a2e61854a81cb5f49df9056",
+          "bytes": 1906
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC17EIGPRI-PRI.jsonl",
+          "sha256": "aaf7ab088b2b68e29f40d0a3052ea3d6e7d0faa8c6b82e0e05b3aa92e9bdd33b",
+          "bytes": 1906
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC17ZYRARG-ARG.jsonl",
+          "sha256": "6a825907286889c6e830ef0b4a874dafb3e5eede40f93f4cf02c59022ded54d9",
+          "bytes": 5125
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC18TONMED-MED.jsonl",
+          "sha256": "0fe5184fc624d61d5813c39d06648b732a035d0dd7e324888e3111e72456a106",
+          "bytes": 2575
+        },
+        {
+          "path": "data/marketlab/candles/KXITFWMATCH-26DEC18TONMED-TON.jsonl",
+          "sha256": "9d8f66b954583ee1573f546d62608191829df9dc237b3971018cf6ec2f4c2ec9",
+          "bytes": 2561
+        },
+        {
+          "path": "data/marketlab/candles/KXLALIGASPREAD-26DEC19BARRSO-BAR4.jsonl",
+          "sha256": "4a51a72343f28026da96433c5a423e9e2adeed29afa8769d12c40de4ed9bed93",
+          "bytes": 2770
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA2D-26DEC16CLEORL-ORLJSUGGS4.jsonl",
+          "sha256": "2007fb75b45e3cca7e4710fe88795d467ed549d1687a28f29e7c0937af5daca9",
+          "bytes": 3991
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA2D-26DEC16CLEORL-ORLTDASILVA23.jsonl",
+          "sha256": "f238827dae62dbca09adc280f8cd07ca1c897722da96e873644cfb6791ac4698",
+          "bytes": 3353
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16MILHOU-HOUJSMITH10-3.jsonl",
+          "sha256": "1f45e29ee607b3d83207dd49f528837c85cc09280a208d4581432fd76075a8ad",
+          "bytes": 3576
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-BOSJWALSH27-2.jsonl",
+          "sha256": "71e62cac5ec4bc3b298646e25c242db4b42be11648a9c5064524bd79cd8219c3",
+          "bytes": 2077
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-BOSJWALSH27-5.jsonl",
+          "sha256": "e2d4192ffe20953f184381620f83e8998c4d9c68280a2bbee769b240e3f344c8",
+          "bytes": 2331
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-1.jsonl",
+          "sha256": "cad4a87288b9b1088cb6d2228ebcfb32371d40fa82f9b9f1eb1fa4c2cb1c6136",
+          "bytes": 2241
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-2.jsonl",
+          "sha256": "694d05d1a6df6011572393ab979ae344a0f893f03f438074fec6d653b7bed2e1",
+          "bytes": 2452
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-3.jsonl",
+          "sha256": "ad2d53ebf28ff7d49d29b3bbcf9c5974d0a36707d29b13c86af77899ab58b982",
+          "bytes": 2075
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-4.jsonl",
+          "sha256": "29bf3eb08837a38418220a528c3abf2dd71516a63770079bfab007a0af3688d0",
+          "bytes": 2511
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-WASADAVIS23-1.jsonl",
+          "sha256": "606fcb39d7bc2b808128d414777719876964b51c11df886ee953d07f76008b22",
+          "bytes": 2295
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-WASTJOHNSON12-1.jsonl",
+          "sha256": "3d35f1717e9cce5e64c8fdd27d015e5100daec8f41520d5ff1063558519c577c",
+          "bytes": 2338
+        },
+        {
+          "path": "data/marketlab/candles/KXNBA3PT-26DEC16WASBOS-WASTJOHNSON12-5.jsonl",
+          "sha256": "fd0768da06bfcb47437030c4489f479ad88faf29e1b5b725b10779bc7fe1184a",
+          "bytes": 2257
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAAST-26DEC16LACCHA-LACRHACHIMURA28-6.jsonl",
+          "sha256": "9fc1dddd7e51b4024e6d539bdc86b1b6063af2779b0952045929d6b044f31890",
+          "bytes": 1703
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAAST-26DEC16SASTOR-SASDHARPER2-8.jsonl",
+          "sha256": "63d5a6c49abac4768847c6de8915ea4d4673fc8bb9a85448c11652d653b46d1f",
+          "bytes": 1664
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20DETBOS-BOS.jsonl",
+          "sha256": "ae200b8d429a65035b189cba3eccd17da16e0b81b446df5a8a07af9aadf89f15",
+          "bytes": 4409
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20DETBOS-DET.jsonl",
+          "sha256": "29d9932b488221c3e41f3ff7b30f72887bd4246a20af403e6f6ff30ffc3c05b5",
+          "bytes": 3811
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20GSWMIL-GSW.jsonl",
+          "sha256": "937e540adaccd07294d2c0728dd9c497626f7c82b95fc6ea91d798c1e8124a59",
+          "bytes": 4289
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20HOUTOR-HOU.jsonl",
+          "sha256": "4b624835584968c763a42959884eeef40aad2e3a0805b141a71edcacbbfbf721",
+          "bytes": 6378
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20HOUTOR-TOR.jsonl",
+          "sha256": "98899b447a4e22ea7bcb2afa77059094db9d2fea6d3cae63398b131c5592d8f5",
+          "bytes": 5940
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20PHXMEM-MEM.jsonl",
+          "sha256": "8aad44cffa3d276bd785515424839922450cf2f489b275c3f2712559b9047270",
+          "bytes": 5723
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20PHXMEM-PHX.jsonl",
+          "sha256": "2857863e50976a287554c61294fe5c9191bcefbaa8dba90ceb600e5fb535e10d",
+          "bytes": 6608
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20SACMIA-MIA.jsonl",
+          "sha256": "39d258c70624b02af4174a41be62abba777f51a7a6bbd9c5a02f872a83398aa8",
+          "bytes": 5723
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20SACMIA-SAC.jsonl",
+          "sha256": "1761f8921dcab9612f217f5d281568598ae3e5638dde3710419bd27a8709a493",
+          "bytes": 4847
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20UTACLE-CLE.jsonl",
+          "sha256": "ee4974bac8d7651e8c588471c3a548a152cf7d61aa2d48a4ebdba9e837296ee2",
+          "bytes": 3417
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20UTACLE-UTA.jsonl",
+          "sha256": "cca20f32ed523438380e8bf78cacf5297789d9145c61d5d5b48153abd9595181",
+          "bytes": 4467
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20WASBKN-BKN.jsonl",
+          "sha256": "43b84d3e285e2d3043f3ee0fbccd06c47855c5e3793b8dc5a85356aed6e3487e",
+          "bytes": 4035
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC20WASBKN-WAS.jsonl",
+          "sha256": "ed608ec39317e484342c2f16a3c8da574a8567f6d9b353725bdccb0e51441542",
+          "bytes": 3217
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAGAME-26DEC21PHXMIN-MIN.jsonl",
+          "sha256": "576d2b56b1d89de583a67e7d76a9a57a28112bb40d1f7174f202f8d3aca779ec",
+          "bytes": 3837
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16DALBKN-DALMJOHNSON14-10.jsonl",
+          "sha256": "270a29c7001369a097ba18134b224b958084414ac34ac22d941097bb8e42da5b",
+          "bytes": 2106
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16DALBKN-DALMJOHNSON14-15.jsonl",
+          "sha256": "98525ff8b164bf037d77508d32634a223e3b16fbeeae4d6b0d741a0b7e0521d1",
+          "bytes": 2104
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-10.jsonl",
+          "sha256": "6c59e62bafe9740f5e6106df1f80437ae589badcc80a62ca34e380968e8b6560",
+          "bytes": 1921
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-15.jsonl",
+          "sha256": "9d79f63387d2c7d2bf514350699d644db3c16aee966fb7e17efec20a479969c2",
+          "bytes": 1921
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16GSWIND-GSWDMELTON8-20.jsonl",
+          "sha256": "f13d0f24808651e549c92d8028e64c8dc54ab8fde85b827e8df374ee15da4f78",
+          "bytes": 1901
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16GSWIND-INDKOUBRE10-20.jsonl",
+          "sha256": "1130cae147cdc1ccf41d19ab4682df4e8f276075f6b9b2a24fd92e9897ee25ba",
+          "bytes": 2138
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16GSWIND-INDOTOPPIN1-5.jsonl",
+          "sha256": "386a45b06fe29a14bb77a94d853ca3a5b46b51b133e3053cee1b2869d632fd5b",
+          "bytes": 2104
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15.jsonl",
+          "sha256": "ee6ed725be4c0081db4e152303e7f396090ef5e91f626f05ca7ef7720a87dfc6",
+          "bytes": 2297
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45.jsonl",
+          "sha256": "3e5b7efa97b635ad358b1501dc9d5b0ed6c7151f68ce6414a8c48abcace878b0",
+          "bytes": 1699
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50.jsonl",
+          "sha256": "ff674612f901e8f0c5e3bedb3ebc44ae6241a00af0f673b9beafb6c199c7ec55",
+          "bytes": 1683
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55.jsonl",
+          "sha256": "448944c3f823ddd31e01e79252a469a5a719bb661d53013449037412ac6cd648",
+          "bytes": 1747
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60.jsonl",
+          "sha256": "cbdd0993124d6420c3ba281e93fd42cfbc3cf014e1b7f45b5ed61640343fd533",
+          "bytes": 1747
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65.jsonl",
+          "sha256": "d96c770bab76a991dc28a9968ea589bb7cb0abe9c15f00cc62bd3e87d96d25cb",
+          "bytes": 1747
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10.jsonl",
+          "sha256": "bbf102a833b99c554389045330d1bd068e5e20df3afda3f42b58a0de881d63d9",
+          "bytes": 2403
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15.jsonl",
+          "sha256": "bbccf1789e5d7e10fa7dae485bb744f3d02e819f4c79e8499e0059b2fd91426b",
+          "bytes": 2118
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20.jsonl",
+          "sha256": "ed8fac93885ed64f361d1ebdb831ae8dc23c956714ad31aefa4bac4fd9934315",
+          "bytes": 2180
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5.jsonl",
+          "sha256": "dd61b4c4f73dda7d1474661c7f4d1f454aa6861dc6a65844fb75a518328e5b76",
+          "bytes": 2187
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10.jsonl",
+          "sha256": "a4c5794cdd3a9a5726365feb1df1a9f1990641682f8c55daac0306087be9cdd4",
+          "bytes": 2342
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15.jsonl",
+          "sha256": "94a57ef9620891994a94195770e8d9743fead32a894ae72cd1a8ed5572c89f1a",
+          "bytes": 2119
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5.jsonl",
+          "sha256": "83fc7f7d39fb1f100758deeecc60f1999a332b76099aad4c26b4f349b81c9de8",
+          "bytes": 2122
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30.jsonl",
+          "sha256": "c43cebd68240bb11093931950f6390046e44569c20b606c938776e23957033e7",
+          "bytes": 1700
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-MINLBALL1-30.jsonl",
+          "sha256": "cb2f179b7497275bae63a3d1c7bd995274983a80a1e22727504b43324f45f6c4",
+          "bytes": 3054
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10.jsonl",
+          "sha256": "83b93cdd3230db63d10f212eb5d77dd7dc1f77f6fda2a75e811ce0ed9a206bad",
+          "bytes": 3064
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15.jsonl",
+          "sha256": "1bcc89b57e756264135b90b704fa825f6f5f900bd36ddb18537d86a51545ffd1",
+          "bytes": 3065
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5.jsonl",
+          "sha256": "3b2f061571bf4c29d0a5db7d1c9c3f26d4e5c74b23241f5a1fdc6797c1b03ad3",
+          "bytes": 3063
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16PHXDET-DETDROBINSON55-25.jsonl",
+          "sha256": "53008cbb775b96d8f3820374d1e2b0be477d72d4de4ea0bc9c3efcb4212647a9",
+          "bytes": 2077
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20.jsonl",
+          "sha256": "409b1cf2a0a1d757ed32cb9812f9bc9cc869c3ecd3a1f7c5c7218cc2a7e613ff",
+          "bytes": 2138
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40.jsonl",
+          "sha256": "a5eff6227e013fa816fb6a04ca7b5935e95cc6f4422f739677a6f4178cbf94cf",
+          "bytes": 1911
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45.jsonl",
+          "sha256": "772591314e587239d319c487bc1c39d94845ea7494effe83742cbb3bf06035de",
+          "bytes": 1912
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-10.jsonl",
+          "sha256": "f6a9c2e5cd96d9ac0726d4c980cf0b4ab42ac3ce9a72e58387493bc91eb1bdb6",
+          "bytes": 2079
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15.jsonl",
+          "sha256": "08bf081be6ed9ac0b4f65843b997a87d6d1e135d7d339033c06828ec4f0a9768",
+          "bytes": 2352
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20.jsonl",
+          "sha256": "fca294d008931c225566aa0e4aee65df106cacdd513d2913ea702e94e7d5b68a",
+          "bytes": 1699
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20.jsonl",
+          "sha256": "d498cbd6800b7eea81a51ab149c86844e33a32e5e02d6aa075157200f0497356",
+          "bytes": 1913
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35.jsonl",
+          "sha256": "579511285d8f2817ab0a46aa4aa6424b1a07d56b6d435851471d2fb59463afbe",
+          "bytes": 1693
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30.jsonl",
+          "sha256": "89c6990756bce3b9b3a3bd5d63e1b1910ce8127a21b323adfbf8d07bffa667cd",
+          "bytes": 1640
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASASARR20-10.jsonl",
+          "sha256": "2e1c6a29523d2d762ad0965a9bcdb13c40e45a9decae3bf534254b9e8a1a6c1a",
+          "bytes": 2783
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASASARR20-15.jsonl",
+          "sha256": "fa11a0a144fe08b9a32531e6286ad4053530a59d929171e17e2b3ae59e4dfa9d",
+          "bytes": 2123
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASASARR20-5.jsonl",
+          "sha256": "553c13504a33021ab6b025449be20b1911e3cdee2fec0d2fa3827b060f06d42e",
+          "bytes": 2131
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASKGEORGE18-25.jsonl",
+          "sha256": "6c8d9b13c890cf46d3baf5844555329b289529daeaee60d3283e1c94d9705b1a",
+          "bytes": 1857
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10.jsonl",
+          "sha256": "f0cc507f638d6f82ccdfe954cf34e96602b83570020791c02a065cf45f1ce58d",
+          "bytes": 2345
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15.jsonl",
+          "sha256": "29f3741bf32d3713f0cd15d31d9f81bec59f698420fd4506261a20c5f884ab6d",
+          "bytes": 2070
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5.jsonl",
+          "sha256": "5b678c2fe3338a6a3c33db47d697bce62dc1e018c3d02460a0708ac6e5645c16",
+          "bytes": 2350
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30.jsonl",
+          "sha256": "c61b12c29204fc039d607ca697ad04fea2e645690abd7fbb7e1639655598dc17",
+          "bytes": 1916
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10.jsonl",
+          "sha256": "d6f26ec70e3ab014f23f25f325a07ebecc7a9dfbbee36908863aa4f5cc1a5615",
+          "bytes": 1683
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15.jsonl",
+          "sha256": "5a096775561bddbe95c6c5c6cd6fb09945c1bf4ca8362c1440a80b1afa2ecf2f",
+          "bytes": 1683
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5.jsonl",
+          "sha256": "813e9621d19a5697d25f829f75c35b0755f412712dcf3f080fe908104d8acd18",
+          "bytes": 1749
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-25.jsonl",
+          "sha256": "c918a87fc44111d639da0cbad94620aa7c0ace2b6fe321da51ada782e07de8c9",
+          "bytes": 1480
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAPTS-26DEC17DALPHI-PHIJEMBIID21-35.jsonl",
+          "sha256": "33f6109c0cdc490862cc02d376b932dcbc5b140f3afb220d6df78e48df3c049a",
+          "bytes": 1480
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAREB-26DEC16GSWIND-GSWDMELTON8-4.jsonl",
+          "sha256": "f64e43ab202f551b2a9bf1716d28a37af39f5dc50064761b75659e330efd01da",
+          "bytes": 1702
+        },
+        {
+          "path": "data/marketlab/candles/KXNBAREB-26DEC16UTACHI-CHITJONES30-4.jsonl",
+          "sha256": "cfaf72d512c4a00c988940785f67318c246e2a178947cdb4000b5d780830930b",
+          "bytes": 4014
+        },
+        {
+          "path": "data/marketlab/candles/KXNBASPREAD-26DEC17ATLDEN-ATL9.jsonl",
+          "sha256": "2d67e76c7b940e12423e4ca3538166da61477eec866b54f4049411e222f35a72",
+          "bytes": 4073
+        },
+        {
+          "path": "data/marketlab/candles/KXNBASPREAD-26DEC17ATLDEN-DEN6.jsonl",
+          "sha256": "2ba074a2d59198223f04dec8a0ecdc011654d1c9c62f28fb0e51fb7ceee07501",
+          "bytes": 3106
+        },
+        {
+          "path": "data/marketlab/candles/KXNBASPREAD-26DEC17DALPHI-PHI2.jsonl",
+          "sha256": "020538752d7ea672ae0ab8536011dca430b5b8bc12cada1910c8fae92888a046",
+          "bytes": 3758
+        },
+        {
+          "path": "data/marketlab/candles/KXNBASPREAD-26DEC17DALPHI-PHI8.jsonl",
+          "sha256": "875d13dba6d94c98d80d5b48227317fcf176c96fa2a1c3e47c2a70d172789bb7",
+          "bytes": 3540
+        },
+        {
+          "path": "data/marketlab/candles/KXNBASPREAD-26DEC18NYKWAS-NYK13.jsonl",
+          "sha256": "7e5a8e481a28ea2b416d708e313caf0bd653680b09857fe7d5153a8497282b61",
+          "bytes": 2248
+        },
+        {
+          "path": "data/marketlab/candles/KXNBATOTAL-26DEC16LALMIN-254.jsonl",
+          "sha256": "46176cf414b0adc8455b45a0d637f90ddf7a062f3bebae8d0564b26afe5ce64a",
+          "bytes": 1694
+        },
+        {
+          "path": "data/marketlab/candles/KXNBATOTAL-26DEC17PORIND-200.jsonl",
+          "sha256": "d3f6e9b308461ab3f850ec551dc4250eabe8d49fa69215af893ed995e4e85994",
+          "bytes": 3102
+        },
+        {
+          "path": "data/marketlab/candles/KXNBATOTAL-26DEC17PORIND-218.jsonl",
+          "sha256": "90921c70ecc9497e1c1c4e093ae9345731fd9253765349191ae02ecd53371031",
+          "bytes": 4850
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN24.jsonl",
+          "sha256": "90d2ff3445dc55c7aa3f82bbc17c1cb19d023e9abdb8afa35a627cf7226d3b6b",
+          "bytes": 2125
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN27.jsonl",
+          "sha256": "2cf3bcd30bc7d006caf50123b29787eec4662cdb502c11506d879c0287e338e2",
+          "bytes": 2121
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN30.jsonl",
+          "sha256": "ea93a6477dbcb10af445f1e4bf62d19a548b6c213d253904c75e4d5e6ae3e72d",
+          "bytes": 2125
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN33.jsonl",
+          "sha256": "c1c1010775642e8d767aaac2b5af8be973505e059902d0b65e2c14265c6f81e9",
+          "bytes": 1914
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN36.jsonl",
+          "sha256": "ce9f2a3b41c83bccd948d8d7d60bb0e38fcdbfae14944f20798f26ef599b01dc",
+          "bytes": 1914
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN39.jsonl",
+          "sha256": "6a1e050385a39b86e10c61c13e74f65bfd2cc8d0e96192863e9151d8e7507881",
+          "bytes": 1916
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAFSPREAD-26DEC18CONNFAU-CONN42.jsonl",
+          "sha256": "2961d1e917cfd23bc693b0c96fb543ee7b0b399105ee792a2a3908bee982c59c",
+          "bytes": 1914
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16ALAUSF-ALA34.jsonl",
+          "sha256": "cd6e93babd89c7f0cad28f824afc58767bab9ef540d85571b0db29168142f440",
+          "bytes": 2465
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16SOUORE-ORE2.jsonl",
+          "sha256": "b0b3e67f7f387774290cadda5c5743a11d92471b34927eb4ff343cf2f4210f16",
+          "bytes": 1921
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16SOUORE-ORE4.jsonl",
+          "sha256": "20ce75080c8bdfc133890d4b7fc950d5c45cac7e3abcae5244ffea816f6b9116",
+          "bytes": 1921
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16SOUORE-ORE54.jsonl",
+          "sha256": "0e5b4f94535e7da2e518f369570adf8f2e0ef4ef11b062269aeaf77129b0c868",
+          "bytes": 1916
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16UWGAUGA-UGA6.jsonl",
+          "sha256": "a673816b81beee74bc2d8e467deebaec23fb3c4bcc321302959c9162821e63ae",
+          "bytes": 2135
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16UWGAUGA-UGA7.jsonl",
+          "sha256": "0449845978b91397997a58a3e807a5d6e78e0e2c5ae042d5d0d9e863a7b1f826",
+          "bytes": 2117
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBSPREAD-26DEC16UWGAUGA-UGA8.jsonl",
+          "sha256": "9640685b86b94e617d872130f2859f3b9327e6d497d42e88fc9289842118002c",
+          "bytes": 2040
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16ALAUSF-203.jsonl",
+          "sha256": "fb7530a2546704a3b38f6fbde138d6ee007cafc9b2945d5067941cfcf03d65ec",
+          "bytes": 2466
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16MEMTEX-135.jsonl",
+          "sha256": "69e9ee34cce1613f886acaa97d54572aa7b3b92645fe4501c5316bd8b9ebe7c0",
+          "bytes": 1692
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16NAUWVU-113.jsonl",
+          "sha256": "5700479979543fde24709e320c98daf9a5dd9223bf9e45715207e22ccd04c252",
+          "bytes": 2474
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16NAUWVU-114.jsonl",
+          "sha256": "024673584faa26f9885377e1607a0c0daa8bda117eb897c9e845010b58e889e0",
+          "bytes": 2692
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SHUGTWN-140.jsonl",
+          "sha256": "34ce78c642c1131c24b56cd98248b3d361b00d92da5f05dcfbd27be15982199c",
+          "bytes": 2134
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-128.jsonl",
+          "sha256": "f35f18260523dcac795c70268fa520782d5c756d892d5cd98b335c8bdaa42163",
+          "bytes": 1919
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-129.jsonl",
+          "sha256": "f9b61dff87074edebe5f67913eb1a5b0f0cf9de39c15a043f7f4dcaeb7129ccd",
+          "bytes": 1960
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-133.jsonl",
+          "sha256": "c7fd6abbfe10a070aaed3eec2dacca0b8cfe9082bcf42469c53d2af68222c068",
+          "bytes": 1919
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-179.jsonl",
+          "sha256": "16f87c51fc432bcf3247f9b2c0c58839d3672e9acc60596de176b55c539d4017",
+          "bytes": 1919
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-183.jsonl",
+          "sha256": "a5675c12a1cf1a2922cfc26e955ea3e10b09f6204037765ea1bca3e79304ad6d",
+          "bytes": 1413
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-187.jsonl",
+          "sha256": "797d10b9957981a1fc663292c02370d5512ce7c856483b681082aba26899e210",
+          "bytes": 1412
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-191.jsonl",
+          "sha256": "d3a0e424ead66c43a6e6a75fe1a026814c73f7d4b34fe7007b1a11ef96c54d66",
+          "bytes": 1473
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16SOUORE-195.jsonl",
+          "sha256": "1ac7bfaeb2f7f7d64d695663d49d4b3242dd52be5049c51225dfa7e3a5ca7a06",
+          "bytes": 1412
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16ULMULL-111.jsonl",
+          "sha256": "0c12be6d9c0a1444eb9a2befe77755c7c37a391b05f4df7ca3160b81da84f0c4",
+          "bytes": 1580
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC16ULMULL-113.jsonl",
+          "sha256": "fd7fa48e91267a6b783b3f740997f36f4239cbf7f92e12ce662c05e2853e0a65",
+          "bytes": 1642
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC17COPPLIB-137.jsonl",
+          "sha256": "1e66b8a30c75bc98816c90021a3cf8c17a36d150fccdd6b5b8f37e05f9dba57e",
+          "bytes": 4438
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC17MSMNEB-123.jsonl",
+          "sha256": "bc048760f7ca678df511b4fac29dac64ee29635377fe8c52cdc6570f7fe1e1c0",
+          "bytes": 1595
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC18CHARUIC-114.jsonl",
+          "sha256": "c69b958bef588a772e26d189f15203c9bad7d1dbc9dee3fc0a4b6e6a4f202ec4",
+          "bytes": 1631
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAMBTOTAL-26DEC18CHARUIC-119.jsonl",
+          "sha256": "1ffc43e99668fec871a5535ffa399aebd473e4319dfbb8a6b0bf880623489edc",
+          "bytes": 2133
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON17.jsonl",
+          "sha256": "8a94aa8b0910845624bcee33cf98b72eff7f5a679c9aa59f32ea74d335e5af07",
+          "bytes": 2775
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON21.jsonl",
+          "sha256": "7aa9a49242e1e5161c77dbfe8b9d131f903dd7482895943a818e2a8a8522f793",
+          "bytes": 2774
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON24.jsonl",
+          "sha256": "f44a01a45b04d9e9db3bef540aef6132aaa2752183b7c08a3b25fa0baa9f43ba",
+          "bytes": 2952
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON27.jsonl",
+          "sha256": "e2ab2b55e17a8c763532a2577011b5066a7a7bf7016d3191000c12b015f98bf6",
+          "bytes": 2949
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC16ELONPRE-ELON31.jsonl",
+          "sha256": "ff9aaf5270102c77a9577de1d91e4083ba2de342f4ed979e9f1470d22de0cac4",
+          "bytes": 2993
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC16PEAYLIP-LIP2.jsonl",
+          "sha256": "baa98b1e3ffcb032935eb45b354d61d3b546bb9b0da9b8339c8f4176ddfd1b82",
+          "bytes": 2073
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC17DSUWIS-WIS48.jsonl",
+          "sha256": "84cb6b1005ebf90bdb25b0e1dcd75c1a2881ad632211c2363eb5b71e8c0b55e8",
+          "bytes": 1818
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC17EIUDEP-DEP42.jsonl",
+          "sha256": "e381e973cb7e85804f1a4c443f328bfd01976c244ba0bdf07a23e770c5545c2f",
+          "bytes": 1596
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBSPREAD-26DEC17SHSUTXAM-SHSU2.jsonl",
+          "sha256": "b26e4d97dbd173d7f6423a65129d526c514e4ebe17cb8f84eb6867eec96c9160",
+          "bytes": 2119
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC16RADCHAT-101.jsonl",
+          "sha256": "e6995447642f2a9b26e57833ed753e6ca26b8a1939d4567edf22d3403e53c972",
+          "bytes": 1633
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC16RADCHAT-106.jsonl",
+          "sha256": "7682ffa4bb2aa697e06644dd2653e2d191a2c839f99c4a13369cae12566d2955",
+          "bytes": 1639
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC16RADCHAT-91.jsonl",
+          "sha256": "ef6dd52787dab4024424740ed721bf2aac91165c9f684ca2cb09b8d06efa0154",
+          "bytes": 1632
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC16RADCHAT-96.jsonl",
+          "sha256": "05562230e85d502686980e57b39646f3b23895123ca39486710702c80bad3da1",
+          "bytes": 1632
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17DELSTON-130.jsonl",
+          "sha256": "20a0ebe187b7f10a358e658b110821ff33931dc5757e52e3da27201ea46f591a",
+          "bytes": 3229
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17DELSTON-133.jsonl",
+          "sha256": "d595f13d4f03f757d7bb4079b57731671c022078f1b63ce514381ad7226eb431",
+          "bytes": 5359
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17DELSTON-136.jsonl",
+          "sha256": "ae00ebfda380cf490b0d92dbfeb23c74fb0087d57845788feb6253a02428254f",
+          "bytes": 3448
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17DELSTON-140.jsonl",
+          "sha256": "1bf3fca52e65bbd9828cd688f26b57016e782d73f4f3168ef1ec16fb6b4ec942",
+          "bytes": 5957
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17EIUDEP-156.jsonl",
+          "sha256": "e2f172af4120cb2eb5a7992b4f1eda38501e0b170b18bb748e81e9339fcdfd25",
+          "bytes": 1634
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17EIUDEP-161.jsonl",
+          "sha256": "c1abee6c8de552be98a930f4ff617876d512a835ebccf6dc85dac75ed2bf03c9",
+          "bytes": 1587
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17EIUDEP-166.jsonl",
+          "sha256": "57793b3b6c163ba4e30c8b8db4cef8435481ef83dd1ccfe25384c62c600d8916",
+          "bytes": 1587
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17EIUDEP-171.jsonl",
+          "sha256": "9f2886710d928bed2e97aa0b650e322ccb2e07a060971a8ac8faeaba44f001ce",
+          "bytes": 1587
+        },
+        {
+          "path": "data/marketlab/candles/KXNCAAWBTOTAL-26DEC17SHSUTXAM-133.jsonl",
+          "sha256": "940177e011daf99b9466592f8e4f1a67f3dee00ff0834a91d99bf450b7e7b04c",
+          "bytes": 1856
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLFIRSTTD-26DEC17SFLAC-SFJCOWING4.jsonl",
+          "sha256": "cba4432d2de5d61e8348d1846f90f965be6d7e003f303113aacfd242e5289a40",
+          "bytes": 5341
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-1.jsonl",
+          "sha256": "d10e7df3e039f5f1cc74e5cf7f1bdd80b47dc0e5bbd5e9553fcf2dd33922b087",
+          "bytes": 1915
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-2.jsonl",
+          "sha256": "d34deab398cdea97dbd0f1301b36e51fd54422008bed94beb4d11ffe8cb01dca",
+          "bytes": 1966
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3.jsonl",
+          "sha256": "a24b9b3168f4cf2cec214c09ef08f1fba502bcd2d5af1a03dd3a86618c59ff24",
+          "bytes": 1967
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4.jsonl",
+          "sha256": "1dd4b314739055d6501a33347879e29fbd2bcb05ffcf34e3e80dda4304a86332",
+          "bytes": 1966
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5.jsonl",
+          "sha256": "63ba3e899db04d33830d381c3aa6bca49e53a502a2903d425814fa2ad4353b2b",
+          "bytes": 1964
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-LACOHAMPTON8-1.jsonl",
+          "sha256": "3e3d4d3b4d82ab64c824bcbfa942f655e282679b53872dac47f4b5ffaddff72e",
+          "bytes": 1927
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3.jsonl",
+          "sha256": "862bfadcd1af779ca7bbfff00fbe7fc2aca5986827bcee46079027df9d00e11f",
+          "bytes": 1966
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4.jsonl",
+          "sha256": "c3c135d2416bea6feaa039e379b93c9b0c839e7919ea14cc86face5b1cf8d6cb",
+          "bytes": 1971
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5.jsonl",
+          "sha256": "8309198dc45ea4ecc3c06e2755d1405cfedd9dc9ef1e7b5e4299e25fa4887bda",
+          "bytes": 1927
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6.jsonl",
+          "sha256": "0fdf08b83442fc78938afdd75578de889a3757dc805281d0cb38b28c6fd35e5e",
+          "bytes": 1925
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7.jsonl",
+          "sha256": "201d388a9de313e881f276a5ad12fa24edfbb3f4cdf2ea8d0442c8cddc6f1bce",
+          "bytes": 1927
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8.jsonl",
+          "sha256": "f7ee07ca2b1b11b7cad4f38d860879479df8380877a39a9a9a99471f1350f6d0",
+          "bytes": 1926
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9.jsonl",
+          "sha256": "3e534047a5e0977dfa39f8fbaf9db12e35bfaf4e29bed00b365ea0aaf1e57448",
+          "bytes": 1694
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFMEVANS5-4.jsonl",
+          "sha256": "87417c84a3f46d49d78e56cc45dd9987b2e5e57db78aa59c0ad2a71ea77e54da",
+          "bytes": 1694
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFMEVANS5-5.jsonl",
+          "sha256": "e627d23c8de7d1ac7539d6068b22ad92ea51d51ef08c441b4c1519887d361e0e",
+          "bytes": 1694
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFMEVANS5-6.jsonl",
+          "sha256": "027cd9ee09174e9abed362a29a65a17efecf3419b9824f573a874e2c9e0bb925",
+          "bytes": 1926
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFMEVANS5-7.jsonl",
+          "sha256": "8afe5603fa1d5b22cebc67a63eff5830c3897e474562de58576ef3d08b379d4c",
+          "bytes": 1966
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFMEVANS5-8.jsonl",
+          "sha256": "3dabae156ff102b63edb0a9c87588e023900091f06a1a7c24453e0cba9ae33ac",
+          "bytes": 1922
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLREC-26DEC17SFLAC-SFMEVANS5-9.jsonl",
+          "sha256": "9f86caa3639956f852a3cbf99d934392e6545ba3bd72d1ae26150b91e03a4681",
+          "bytes": 1924
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10.jsonl",
+          "sha256": "9918acf4317feb813de129db6909c3ef1d6448eadc306895eee8c45a697eb3e6",
+          "bytes": 1974
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15.jsonl",
+          "sha256": "668cef2ba01cb324fe4350288bc77254cb740435590f180bbe5b3dd254a577f6",
+          "bytes": 1933
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20.jsonl",
+          "sha256": "93658ef77e52126b3687d2f8cc8812dbd31887923d6b67e3ce4e25cf8e13b6e0",
+          "bytes": 1974
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25.jsonl",
+          "sha256": "b6c439d3e7e08dc9dc961980d32abea8a21c809f3280eade901ccafadc834a2b",
+          "bytes": 1933
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30.jsonl",
+          "sha256": "2fca7d93652c044419b34ff428322b8323c4089742e06bd1612ad33f8863fff5",
+          "bytes": 1931
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40.jsonl",
+          "sha256": "e241a0bc80137f2809043b887d19a8f7c08c0442eb8fdd63fca767629ed7e5cc",
+          "bytes": 1929
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50.jsonl",
+          "sha256": "e05f9a31f12053b6c8c3a59ae7dc2f94f3d65b7c083ce352222dfe4cc6ae9991",
+          "bytes": 1968
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60.jsonl",
+          "sha256": "c6bff7000c11db8c3eab6a4f2ff14e7e367463ff5610c321dc71d077d54ee8f4",
+          "bytes": 1927
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70.jsonl",
+          "sha256": "05d18d27ee385a4efb940d099fa6d3a9b0b04428193dc4b61e9d7769396f85eb",
+          "bytes": 1968
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-10.jsonl",
+          "sha256": "51d3275128c968addacfebc316dd66399d5cecd7f5bd6e17979ffdaf13827989",
+          "bytes": 2342
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5.jsonl",
+          "sha256": "0cbf3f8f96df9b8c47cfab52f581109f90cd20be3d6f30057a1391125b03858f",
+          "bytes": 1933
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5.jsonl",
+          "sha256": "f31721907ccd0f6b59e4190d4f3e1061322198749cab31b5c36a640bf48a34a7",
+          "bytes": 1925
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5.jsonl",
+          "sha256": "1b276034e137d5770cbdc4f999c9511b406eb2d642b417e74738f0f49ebafb61",
+          "bytes": 1920
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5.jsonl",
+          "sha256": "867662afb0f1194979bfb7a91d0158da37231978388d5e32db51c1b8ddf5c452",
+          "bytes": 1929
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLTD-26DEC20JACHOU-JACLALLEN5-1.jsonl",
+          "sha256": "0f3b09432cd95e4d87178a1b74d7196690bc02a792ce5252e77518b4d6bf9561",
+          "bytes": 3837
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-1.jsonl",
+          "sha256": "d22714c1c17b378c07a8125ea34125a36cc2827c99a2a7d24607bd4562dca506",
+          "bytes": 1823
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-2.jsonl",
+          "sha256": "3b4413acf60ff269b2d2f7d198d24a872cf1bc170beba390a9261efa0d86c1ae",
+          "bytes": 1815
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLTD-26DEC20NYJARI-ARIKSLOVIS17-1.jsonl",
+          "sha256": "6d63605c82610afdbbd5ac090b98ee25781bd38cfe4fb92b49da9c1a1a27a832",
+          "bytes": 5052
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLTEAMTOTAL-26DEC17SFLAC-SF46.jsonl",
+          "sha256": "f0ddb6bf5f9e71adbdecac8a0b904c4ebfeb7277166f3e96115d78a9244f08ed",
+          "bytes": 1919
+        },
+        {
+          "path": "data/marketlab/candles/KXNFLTEAMTOTAL-26DEC17SFLAC-SF49.jsonl",
+          "sha256": "202a83d1bd9baf4215c19e9825ffe20ae091cb2b4a87af17695747a52e46bc64",
+          "bytes": 1919
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLGOAL-26DEC16NYRPHI-NYRALAFRENIERE13-1.jsonl",
+          "sha256": "f80631462e5d469be215497ac62b4663858d7bd75c34d076afb5fffa35e8b0d2",
+          "bytes": 2266
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLGOAL-26DEC16NYRPHI-PHINSEELER24-1.jsonl",
+          "sha256": "a7de3cdae42bee50d29d60c79f2af793b845914acdd84788077157e9b71782b5",
+          "bytes": 2288
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2.jsonl",
+          "sha256": "498c44039b3184a8cf9890a21cd436e26af489f4d7c0a4dd3949faf0fd77e727",
+          "bytes": 1913
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1.jsonl",
+          "sha256": "372cf9e3f47f5b0e039c2e217eea1a1bd1515d0806327366b8378e7eceae02b7",
+          "bytes": 2352
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2.jsonl",
+          "sha256": "80bf11a8ce8df0c698f444703c4fcef7d2899fe498f50423b534b01c945e220b",
+          "bytes": 2130
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3.jsonl",
+          "sha256": "42129a9cc282cdbc8393e559c38066f894483081503f0294792f43f99736ed4d",
+          "bytes": 1915
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLSPREAD-26DEC16NYICOL-COL4.jsonl",
+          "sha256": "e52b4da56c5d016c98d0975554346b5469a572e9dc330849bb93622614153f83",
+          "bytes": 1898
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLSPREAD-26DEC16NYICOL-COL5.jsonl",
+          "sha256": "b8803069303b444c0597cfe8e307567ace035ff994a2d28157e0b36f60ffcb77",
+          "bytes": 1892
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLSPREAD-26DEC16SJVGK-VGK4.jsonl",
+          "sha256": "2b57407da0061561e3f8c2f0e566adaf61dc5cac554d2d465a4416a6562fb90e",
+          "bytes": 1684
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLSPREAD-26DEC16SJVGK-VGK5.jsonl",
+          "sha256": "3ce5c6826733879858a5b0e90a5b7dfdfa5c97e25f753ca7f1565475313b907d",
+          "bytes": 1694
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLTOTAL-26DEC16SJVGK-11.jsonl",
+          "sha256": "2fefc5dba8cadb40a7d0652ba4140b27d0c70bee2f0395c9d1e8fdd5d1e9cb63",
+          "bytes": 1670
+        },
+        {
+          "path": "data/marketlab/candles/KXNHLTOTAL-26DEC16SJVGK-12.jsonl",
+          "sha256": "7e343554b98f7cf67db35657b7d63b9088e635882b7b790dace593ef5688fa19",
+          "bytes": 1670
+        },
+        {
+          "path": "data/marketlab/candles/KXQUICKSETTLE-16DEC26H1930-2.jsonl",
+          "sha256": "63706b95f47184e49450d7375780153c03f1e79e72533d3e65df4c5f3ba3eb18",
+          "bytes": 1380
+        },
+        {
+          "path": "data/marketlab/candles/KXSAUDIPLTOTAL-26DEC17HILABH-7.jsonl",
+          "sha256": "43460a0047efce7fb111f30810260d31dba0b2db5fbd46645812752018b10ef0",
+          "bytes": 1904
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1H-26DEC18FROLAZ-FRO.jsonl",
+          "sha256": "345e2bcca5982405b832316c4abd18d6bbf1624c8b9da33f9f22a43aead062c7",
+          "bytes": 2765
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1H-26DEC18FROLAZ-LAZ.jsonl",
+          "sha256": "c64895a6335f619e8393b3db144f42a28809f7030c8af75fa6651b1926c6bf2e",
+          "bytes": 2766
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1H-26DEC18FROLAZ-TIE.jsonl",
+          "sha256": "67847365c146574b0d7dba1a6c9ee349058e0f4ac2690000685fd9922458b2c1",
+          "bytes": 2719
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1H-26DEC18LECINT-INT.jsonl",
+          "sha256": "f68f453236ebcbf67a1433854be09d2617eec3f84b3e4b54e8bfd108d86a8691",
+          "bytes": 2564
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO0LAZ0.jsonl",
+          "sha256": "c44faea832a189da568d27df30feb497f005cdd4ccec62c13a74afb274c1731e",
+          "bytes": 2793
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO0LAZ1.jsonl",
+          "sha256": "6a9b34b3bb1baa501c7b6c9033e1f5b8fbbe7c0e39478664adc087fbf07b131c",
+          "bytes": 2793
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO0LAZ2.jsonl",
+          "sha256": "cb53949e7eb66ddd70eff92210834b1738719c0cee4168b16721f67d0a3b66ce",
+          "bytes": 3855
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO1LAZ0.jsonl",
+          "sha256": "128e24e82fb31582ea281692cfb94f9d5a046f70aa77dd84742e28f89a7e7633",
+          "bytes": 5520
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO1LAZ1.jsonl",
+          "sha256": "69d08520780a5ba5365ef6fd08325c1ae45b93caee8da824972dc860a63a4f18",
+          "bytes": 2948
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO1LAZ2.jsonl",
+          "sha256": "c2c8abc5d4089fa3af673338002b713f88c4aa8ace06cbea033c532787de3b93",
+          "bytes": 2760
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18LECINT-LEC1INT1.jsonl",
+          "sha256": "f98708c8e5812e58931ccfe18f7e918c3969a4cf55b1c18750ff9738be6ea246",
+          "bytes": 2474
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSCORE-26DEC18LECINT-LEC1INT2.jsonl",
+          "sha256": "e85c759053ba3606217c51055bc7bcb3e7532ae2f9b623a20c9527dd20f04706",
+          "bytes": 2544
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSPREAD-26DEC18FROLAZ-FRO2.jsonl",
+          "sha256": "4133a96855fb3a4c2f5a350e19dac81b02f271633ec68e82659e52b9d0c81220",
+          "bytes": 2719
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HSPREAD-26DEC18LECINT-INT2.jsonl",
+          "sha256": "76d26cfa661fb1ac1f18389ece109bb1a5b6e0fb91445b7fa5fb7d65a08a1397",
+          "bytes": 2772
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HTOTAL-26DEC18FROLAZ-1.jsonl",
+          "sha256": "71e96bc313b7348c7dee5420aa9a84191d694f27956dfa18f7bab1a8fe34e065",
+          "bytes": 2786
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HTOTAL-26DEC18FROLAZ-2.jsonl",
+          "sha256": "2bb35b74541fb9222b60ed8d89563f710ab67bedb667979f790aecef7879199e",
+          "bytes": 2769
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HTOTAL-26DEC18FROLAZ-4.jsonl",
+          "sha256": "568a9bbcd9cb875bfc3618ae7abd64e6358ddfb47c3d3e5abfd4f2877efa3743",
+          "bytes": 2761
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HTOTAL-26DEC18LECINT-2.jsonl",
+          "sha256": "df159a7bb9c641611787060479135aac03b5390894881a13e7cca5dc98e090e7",
+          "bytes": 2768
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HTOTAL-26DEC18LECINT-3.jsonl",
+          "sha256": "8bbfbceba5c8bdf805e78aa39b4f10b17f648151101c0f6afe5468cf926d68da",
+          "bytes": 2786
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEA1HTOTAL-26DEC18LECINT-4.jsonl",
+          "sha256": "92b9e2f78d52cc5ed01091383e015f18993e5ba307801c5aa087072f17de7857",
+          "bytes": 2250
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEASCORE-26DEC18FROLAZ-FRO1LAZ1.jsonl",
+          "sha256": "9cdd91a90b8723c603a1404e1be5c59f0439ef22b6c60a992c6386c929feafd1",
+          "bytes": 2720
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEASCORE-26DEC18FROLAZ-FRO1LAZ2.jsonl",
+          "sha256": "bfdf989adc81817cd11212608fed6beef48da8caaa2de6118eb87f999d806d86",
+          "bytes": 4249
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEASCORE-26DEC18FROLAZ-FRO2LAZ1.jsonl",
+          "sha256": "a1360efa1ff4fab894e8003a6e8ec5564414f53b3437ea5a645e99d35a1905c7",
+          "bytes": 4019
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEASCORE-26DEC18FROLAZ-FRO2LAZ2.jsonl",
+          "sha256": "1981e68198b66b5f0b8720de00b4bd1ea2e83010ee55c6d084469531e59fbe07",
+          "bytes": 4247
+        },
+        {
+          "path": "data/marketlab/candles/KXSERIEATOTAL-26DEC18FROLAZ-7.jsonl",
+          "sha256": "6ef4dad0828abab4b2c0f407d61ea8c06ef5165430cf094ea138cd9920f8de67",
+          "bytes": 1691
+        },
+        {
+          "path": "data/marketlab/candles/KXSOL15M-26DEC170100-00.jsonl",
+          "sha256": "8aa9ddeee51e744266c5a86050d3ce533d081aa24a849eec0881f9706203699b",
+          "bytes": 1354
+        },
+        {
+          "path": "data/marketlab/candles/KXSPRLVL-26DEC23-T259.jsonl",
+          "sha256": "bd459a57803f849d8d586057944385a93823130c761b860bd288090e8f1c9b8c",
+          "bytes": 1592
+        },
+        {
+          "path": "data/marketlab/candles/KXSPRLVL-26DEC23-T260.jsonl",
+          "sha256": "41c865149e5712c329c87c97a352ce4bb5ce9aa9613fb40c091788818de125bf",
+          "bytes": 2029
+        },
+        {
+          "path": "data/marketlab/candles/KXTACAPORTSPREAD-26DEC17BENTON-BEN5.jsonl",
+          "sha256": "398120b14273529a54ef07598cb938b004106b40c8469bf7064481d064a62eab",
+          "bytes": 1745
+        },
+        {
+          "path": "data/marketlab/candles/KXTACAPORTTOTAL-26DEC17BENTON-7.jsonl",
+          "sha256": "25b2876fa77f542ff994ae25b3aac70b3d9e0ee79575be7711e6405a34cae5a1",
+          "bytes": 1739
+        },
+        {
+          "path": "data/marketlab/candles/KXTACAPORTTOTAL-26DEC17BENTON-8.jsonl",
+          "sha256": "e2aac3d5b4e9650f1dbfa2f2d2a9b85e1c963665654bed10e03be7f4db318695",
+          "bytes": 1470
+        },
+        {
+          "path": "data/marketlab/candles/KXUSDSGDAD-26DEC17-1.3130.jsonl",
+          "sha256": "a509d28286e33aef96605aa0442d384f7cf491b3d585e13fbca00bb8018df27c",
+          "bytes": 1376
+        },
+        {
+          "path": "data/marketlab/candles/KXWTI-26DEC1818-T78.49.jsonl",
+          "sha256": "a871979444890f882e06a704f34b8a65d31592a69cc2f871acef129b7b6f4dea",
+          "bytes": 2498
+        },
+        {
+          "path": "data/marketlab/resolutions.json",
+          "sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
+          "bytes": 44805
+        },
+        {
+          "path": "data/site/kalshi/ticks.jsonl",
+          "sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+          "bytes": 8603662
+        },
+        {
+          "path": "marketlab/specs/jump_fade_v1.json",
+          "sha256": "4fd3cfc703f32229f010e8d591f2a75d4bc96e4b866db2356f567670c5962d70",
+          "bytes": 1843
+        },
+        {
+          "path": "marketlab/specs/jump_fade_v1.json.sha256",
+          "sha256": "c52299a0e5e4f6600b86ac4ee75c1eca5010f805bcff0eea3c66b984c5e27901",
+          "bytes": 84
+        },
+        {
+          "path": "marketlab/specs/longshot_fade_v1.json",
+          "sha256": "dcba0391225c983b915546dd74a0086543dd47e0d1a380a09dd8b8cc0a01187b",
+          "bytes": 1721
+        },
+        {
+          "path": "marketlab/specs/longshot_fade_v1.json.sha256",
+          "sha256": "9bde5c6dcdafb34af36e24333e49a8633aabca41d45d2c8bb91fb2cf45c6b0e1",
+          "bytes": 88
+        },
+        {
+          "path": "marketlab/specs/mean_reversion_v1.json",
+          "sha256": "3e53a9bf36b11bf9540749ef4ba8d4d96a6912385804d61cb12665a0f18e8388",
+          "bytes": 1663
+        },
+        {
+          "path": "marketlab/specs/mean_reversion_v1.json.sha256",
+          "sha256": "d9d1e9dffa6b41380b52549c469b4425e27ea028a1fde3adefa5bf5e33f31153",
+          "bytes": 89
+        },
+        {
+          "path": "marketlab/specs/momentum_v1.json",
+          "sha256": "55cf589ec63eadd72a961d009cc5613503e2ff4f3c0adb3ac29188bde582eb8c",
+          "bytes": 1671
+        },
+        {
+          "path": "marketlab/specs/momentum_v1.json.sha256",
+          "sha256": "4ea9ea827913b05457bfc11eb18c450134b8b2be39039c795afaf96818258a5b",
+          "bytes": 83
+        },
+        {
+          "path": "research_validation/arena_03c44f2c/protocol.json",
+          "sha256": "d094b2f5c0cc1323b7981d026080f7021d5541b60a334afc82c0b8cdfa20295a",
+          "bytes": 3697
+        },
+        {
+          "path": "research_validation/arena_03c44f2c/protocol.json.sha256",
+          "sha256": "399f765b1563405f9e4521fc69db6bfe522c42d03c876041e813c4cd1ed616fd",
+          "bytes": 80
+        }
+      ]
+    },
+    "reference_urls_not_refetched": [
+      "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+      "https://external-api.demo.kalshi.co/trade-api/v2/markets/candlesticks",
+      "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+    ]
+  },
+  "code_provenance": {
+    "algorithm": "sha256",
+    "combined_sha256": "64c8d0c1ee9eace2599357a02e9eb9a3189c15507294c97a5ea6be914811b8aa",
+    "file_count": 4,
+    "missing": [],
+    "files": [
+      {
+        "path": "research_validation/arena_03c44f2c/cli.py",
+        "sha256": "a4f47021619ddee1740ce650e00712857e2804b8834a09fd8e62bfb32e92550a",
+        "bytes": 5188
+      },
+      {
+        "path": "research_validation/arena_03c44f2c/reporting.py",
+        "sha256": "82bd0b8b21571e14219fd15c8eef85ff1d02898e21f76686464a7138c083319b",
+        "bytes": 8554
+      },
+      {
+        "path": "research_validation/arena_03c44f2c/robustness.py",
+        "sha256": "f858ecae951ce63df8bd355951d05cef5873b2a2ffdc5368a3f553e169898af2",
+        "bytes": 33490
+      },
+      {
+        "path": "research_validation/arena_03c44f2c/site.py",
+        "sha256": "59fb1d2d6c64b78aff38adbf6dbe530fda85fa67f64ca1d85403051d867960a5",
+        "bytes": 11741
+      }
+    ]
+  }
+}

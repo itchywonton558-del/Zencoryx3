@@ -276,6 +276,14 @@ def build_window(
     DNP / no-minutes games are excluded from the window (prereg settlement: DNP = void)
     and counted in ``dnp_excluded`` so the exclusion is visible, never silent.
     """
+    if not game_date:
+        # Without a market date there is no meaningful "strictly before" boundary.
+        # Refuse the window instead of silently training/evaluating on the full log.
+        return {
+            "games_in_window": 0, "clears": 0, "games": [],
+            "dnp_excluded": 0, "missing_stat_excluded": 0,
+        }
+
     dated = []
     dnp = 0
     missing_stat = 0
@@ -283,7 +291,7 @@ def build_window(
         d = str(r.get("date") or "")[:10]
         if not d:
             continue
-        if game_date and d >= game_date:
+        if d >= game_date:
             continue  # never read a game from the slate day or later (no look-ahead)
         if r.get("did_not_play") or r.get("minutes") is None:
             dnp += 1
@@ -364,25 +372,32 @@ def _now_iso() -> str:
 def _base_rate_index(
     log_rows: Sequence[dict[str, Any]],
     lines: Sequence[PropLine],
-) -> dict[tuple[tuple[str, ...], float], dict[str, float]]:
-    """League-wide clear rate for each (stat_fields, floor_strike) pair, from the logs.
+) -> dict[tuple[str | None, tuple[str, ...], float], dict[str, Any]]:
+    """League-wide clear rates measured strictly before each market's date.
 
-    Used only for the selection-noise correction; a pair with a single observed player
-    is recorded with ``n_players=1`` and treated as unmeasured by the caller.
+    The key includes ``game_date`` because two markets for the same player/stat/line can
+    have different slates.  A game on the slate date, a later game, or a row without a
+    usable date is never allowed into a market's base rate.  This is a diagnostic null,
+    not a fitted strategy parameter; it remains unmeasured when fewer than two players
+    have prior appeared games.
     """
-    index: dict[tuple[tuple[str, ...], float], dict[str, Any]] = {}
-    wanted = {(ln.stat_fields, ln.floor_strike) for ln in lines}
+    index: dict[tuple[str | None, tuple[str, ...], float], dict[str, Any]] = {}
+    wanted = {(ln.game_date, ln.stat_fields, ln.floor_strike) for ln in lines}
     by_player: dict[str, list[dict]] = {}
     for r in log_rows:
         by_player.setdefault(_norm_name(str(r.get("player") or "")), []).append(r)
     for key in wanted:
-        stat_fields, floor = key
+        game_date, stat_fields, floor = key
         clears = games = players = 0
         for rows in by_player.values():
             if not rows:
                 continue
             touched = 0
             for r in rows:
+                row_date = str(r.get("date") or "")[:10]
+                # No date, no market date, or a non-prior game => no look-ahead.
+                if not game_date or not row_date or row_date >= game_date:
+                    continue
                 if r.get("did_not_play") or r.get("minutes") is None:
                     continue
                 v = stat_value(r, stat_fields)
@@ -452,6 +467,8 @@ def _row_for_line(
     _prov,
 ) -> dict[str, Any]:
     flags: list[str] = []
+    if not ln.game_date:
+        flags.append("market date unparseable: no-look-ahead window, base rate, and estimator A refused")
     row: dict[str, Any] = {
         "id": ln.market_ticker,
         "league": ln.league,
@@ -496,7 +513,7 @@ def _row_for_line(
     for g in window["games"]:
         _prov(g.get("source_url"), g.get("retrieved_at"), g.get("source_sha256"))
 
-    base = base_index.get((ln.stat_fields, ln.floor_strike), {})
+    base = base_index.get((ln.game_date, ln.stat_fields, ln.floor_strike), {})
     base_rate = base.get("rate") if base.get("players", 0) >= 2 else None
     if base_rate is None:
         flags.append("base clear rate unmeasured (<2 players in logs): selection-noise correction unavailable")
@@ -534,8 +551,40 @@ def _model_block(
     stays null until Estimator B has verified inputs, because a fake second number
     would be worse than an honest blank.
     """
-    rows = [(stat_value(r, ln.stat_fields), r.get("minutes")) for r in matched]
-    rows = [(s, m) for s, m in rows if s is not None and m]
+    # Estimator A is fitted only on appeared games strictly before the market date.
+    # Keep the date with each training row so chronological ordering and the cutoff are
+    # explicit; never let a slate-day or future result leak into a projection.
+    training_rows: list[tuple[str, float, float]] = []
+    excluded_not_prior = 0
+    if not ln.game_date:
+        excluded_not_prior = len(matched)
+        flags.append("estimator A refused: market date is unparseable")
+    else:
+        for r in matched:
+            row_date = str(r.get("date") or "")[:10]
+            if not row_date or row_date >= ln.game_date:
+                excluded_not_prior += 1
+                continue
+            value = stat_value(r, ln.stat_fields)
+            try:
+                minutes = float(r.get("minutes"))
+            except (TypeError, ValueError):
+                continue
+            if value is None or minutes <= 0:
+                continue
+            training_rows.append((row_date, value, minutes))
+    training_rows.sort(key=lambda item: item[0])
+    rows = [(value, minutes) for _, value, minutes in training_rows]
+    training = {
+        "a_training_games": len(rows),
+        "a_game_date_cutoff": ln.game_date,
+        "a_no_lookahead": True,
+        "a_excluded_not_prior": excluded_not_prior,
+    }
+    if excluded_not_prior:
+        flags.append(
+            f"estimator A excluded {excluded_not_prior} game row(s) not strictly before the market date"
+        )
     if len(rows) < 5:
         flags.append("fewer than 5 stat/minutes games: estimator A not fitted")
         return {
@@ -543,6 +592,7 @@ def _model_block(
             "b_prob_clear": None, "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
             "disagreement_z": None,
             "notes": "model not fitted",
+            **training,
         }
     from .estimators import MinutesRateModel  # local import: estimators pulls stats
 
@@ -558,6 +608,7 @@ def _model_block(
             "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
             "disagreement_z": None,
             "notes": "no projection",
+            **training,
         }
     sd = est.sd if est.sd and est.sd > 0 and not math.isnan(est.sd) else None
     if sd is None:
@@ -577,6 +628,7 @@ def _model_block(
         "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
         "disagreement_z": None,
         "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)",
+        **training,
     }
 
 

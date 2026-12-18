@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-12-17T15:50:00Z",
+  "report_revision_time_et": "12/17/26 10:00 AM",
+  "retrieved_at_utc": "2026-12-17T15:47:00Z",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_00AM.pdf",
+  "format": "Official NBA referee injury report PDF (parsed page 1-2)",
+  "rows": [
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "DAL@PHI", "team": "Dallas Mavericks", "player": null, "status": "NOT YET SUBMITTED", "reason": null},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "DAL@PHI", "team": "Philadelphia 76ers", "player": "Brown, Jaylen", "status": "Questionable", "reason": "Injury/Illness - Left Hamstring Injury Management"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "DAL@PHI", "team": "Philadelphia 76ers", "player": "Hukporti, Ariel", "status": "Out", "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "DAL@PHI", "team": "Philadelphia 76ers", "player": "Philon Jr., Labaron", "status": "Questionable", "reason": "Injury/Illness - Illness"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "DAL@PHI", "team": "Philadelphia 76ers", "player": "Wade, Dean", "status": "Questionable", "reason": "Injury/Illness - Left Hamstring Injury Management"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "POR@IND", "team": "Portland Trail Blazers", "player": "Holiday, Jrue", "status": "Doubtful", "reason": "Injury/Illness - Left Shoulder Strain"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "POR@IND", "team": "Portland Trail Blazers", "player": "Krejci, Vit", "status": "Out", "reason": "Injury/Illness - Left Ankle Fracture"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "POR@IND", "team": "Portland Trail Blazers", "player": "Lillard, Damian", "status": "Out", "reason": "Injury/Illness - Right Calf Injury Management"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "POR@IND", "team": "Portland Trail Blazers", "player": "Sharpe, Shaedon", "status": "Out", "reason": "Injury/Illness - Right Meniscus Surgery"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "POR@IND", "team": "Portland Trail Blazers", "player": "Yang, Hansen", "status": "Out", "reason": "Injury/Illness - Left Ankle Sprain"},
+    {"game_date": "2026-12-17", "game_time_et": "07:00", "matchup": "POR@IND", "team": "Indiana Pacers", "player": null, "status": "NOT YET SUBMITTED", "reason": null},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Atlanta Hawks", "player": "Castro, Rafael", "status": "Doubtful", "reason": "G League - Two-Way"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Atlanta Hawks", "player": "Gueye, Mouhamed", "status": "Out", "reason": "Injury/Illness - Left Foot Fracture"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Atlanta Hawks", "player": "Johnson, Jalen", "status": "Out", "reason": "Injury/Illness - Left Ankle Sprain"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Atlanta Hawks", "player": "McCollum, CJ", "status": "Out", "reason": "Injury/Illness - Left Calf Strain"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Atlanta Hawks", "player": "Newell, Asa", "status": "Out", "reason": "Injury/Illness - Left Great toe surgery"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Atlanta Hawks", "player": "Veesaar, Henri", "status": "Out", "reason": "Injury/Illness - Right ACL Repair / Surgery"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Denver Nuggets", "player": "Holmes II, DaRon", "status": "Out", "reason": "G League - On Assignment"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Denver Nuggets", "player": "Hopkins, Bryce", "status": "Out", "reason": "G League - Two-Way"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Denver Nuggets", "player": "Jones, Spencer", "status": "Out", "reason": "Injury/Illness - Left Thumb Sprain"},
+    {"game_date": "2026-12-17", "game_time_et": "09:00", "matchup": "ATL@DEN", "team": "Denver Nuggets", "player": "Whitmore, Cam", "status": "Out", "reason": "G League - Two-Way"}
+  ],
+  "minutes_redistribution_notes": [
+    "POR is missing Lillard, Sharpe, Holiday (doubtful), Krejci, Yang — top-8 minutes redistribution expected toward Avdija, Morant, Camara, Henderson, Clingan. Replacement shares unquantified pending the 5:00 PM report + official box scores.",
+    "ATL missing Jalen Johnson (starter), McCollum, Newell, Veesaar — frontcourt minutes shift toward Okongwu; note Aaron Gordon was traded DEN->LAC on 2026-12-16 (source: https://dknetwork.draftkings.com/2026/12/16/aaron-gordon-traded-to-clippers-trade-details-grade/), so DEN rotation also changed.",
+    "DAL and IND team reports NOT YET SUBMITTED at 10:00 AM ET — rotation status for Flagg/Gafford/Morant/Siakam is PENDING, bets gated until a submitted report or verified active status.",
+    "NBA.com official fantasy news (https://www.nba.com/team/1610612742/mavericks, 12/16-12/17): P.J. Washington (finger) sidelined Wednesday; Morez Johnson Jr. started. Wednesday's game log confirms Flagg (41:07) and Gafford (29:32) active on 12/16."
+  ]
+}

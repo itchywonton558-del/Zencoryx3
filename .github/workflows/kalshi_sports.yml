@@ -17,8 +17,10 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: kalshi-sports-${{ github.ref }}
-  cancel-in-progress: true
+  # The capture, props board, and live console are one derived-view transaction.
+  # Serialize the two scheduled writers so they cannot publish mismatched snapshots.
+  group: derived-views-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -44,7 +46,7 @@ jobs:
         run: npm install --no-save --no-audit --no-fund jsdom
 
       - name: Offline unit tests for the capture and feed gates
-        run: python -m pytest tests/test_kalshi_sports.py tests/test_c4ab8e31_capture.py -q
+        run: python -m pytest tests/test_kalshi_sports.py tests/test_c4ab8e31_capture.py tests/test_temporal_research.py -q
 
       - name: Render synthetic fixtures without replacing the committed capture
         env:
@@ -59,8 +61,35 @@ jobs:
         id: capture
         run: python scripts/kalshi_sports.py --check
 
+      - name: Rebuild frozen temporal-strategy audit from captured evidence
+        run: python scripts/temporal_research.py
+
+      - name: Rebuild props board and live console from this capture
+        run: |
+          python scripts/build_props_board.py
+          python scripts/build_props_board.py --check-committed
+          python scripts/build_live_console.py
+          python -m pytest tests/test_live_console.py -q
+          python -m pytest tests/test_streaks.py tests/test_props_board.py -q
+          python scripts/build_props_board.py --check-committed
+
+      - name: Row provenance gate for refreshed props
+        run: |
+          python - <<'PY'
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location("V", "scripts/verify_session_83f3916d.py")
+          V = importlib.util.module_from_spec(spec); sys.modules["V"] = V
+          spec.loader.exec_module(V)
+          res = V.audit_rows()
+          print(f"row audit: {res['totals']}")
+          assert res["totals"]["missing"] == 0, res["missing_samples"][:10]
+          PY
+
       - name: Tracker tier must match the capture (REAL when it has markets)
         run: node tools/assert_kalshi_tracker.mjs
+
+      - name: Render refreshed derived pages
+        run: node tools/smoke_pages.mjs props-board.html props.html live-console.html
 
       - name: Summarise the capture (job log + step summary)
         if: always()
@@ -97,11 +126,18 @@ jobs:
               print(f"{len(errors)} recorded request errors; first: {errors[0]}")
           PY
 
+      - name: Refresh and verify the live console before publication
+        run: |
+          if ! git diff --quiet -- docs/data/kalshi_sports.json; then
+            python scripts/build_live_console.py
+          fi
+          python -m pytest -q tests/test_live_console.py tests/test_capture_refresh.py
+
       - name: Commit the capture (only when the document actually changed)
         run: |
           git config user.name "zencoryx-capture-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/kalshi_sports.json
+          git add docs/data/kalshi_sports.json docs/data/live_console.json docs/data/props_board.json docs/data/temporal_research.json
           if git diff --cached --quiet; then
             echo "capture identical to the committed document; nothing to do"
             exit 0

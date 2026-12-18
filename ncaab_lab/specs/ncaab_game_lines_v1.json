@@ -1,0 +1,68 @@
+{
+  "definition": {
+    "official_manual_review_sources": {
+      "draftkings_sportsbook": "https://sportsbook.draftkings.com/",
+      "ncaa_men_scoreboard": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+      "ncaa_men_team_stats": "https://www.ncaa.com/stats/basketball-men/d1/current",
+      "ncaa_women_scoreboard": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+      "ncaa_women_team_stats": "https://www.ncaa.com/stats/basketball-women/d1/current"
+    },
+    "purpose": "Research NCAA Division I men's and women's basketball game spread lines using official historical results. This is not a betting instruction or profitability claim.",
+    "settlement": {
+      "final_marker": "status=FINAL and three-source verification marker present; official final scores and period scores agree.",
+      "rule": "For an eventual game spread wager, settle only from the official final score for that exact event and line. A push occurs only when final margin equals the posted line under the market's published settlement terms; postponements, cancellations, voids and changed lines follow the specific sportsbook's rules. For this research replay, target margin is final home score minus final away score after overtime.",
+      "source": "NCAA official scoreboard plus gamecenter and boxscore; the current result feed requires all three to agree and period scores to sum to the final.",
+      "void_rule": "Exclude non-final or source-disagreement rows from model fitting and settlement; report them as rejected or unverified rather than treating them as losses or wins."
+    },
+    "signal": {
+      "estimator_a": "Opponent-adjusted margin rating. For each prior final, subtract the measured home-advantage point offset from the home margin, then solve regularized team strengths by 40 Jacobi updates; zero-point prior strength is five equivalent games. Predict home rating minus away rating plus the measured home offset.",
+      "estimator_b": "Regularized offense/prevention score model. Fit team attack and opponent prevention from prior official final scores by 40 damped Jacobi updates with a five-game zero-effect prior. Predict each team's points with the measured home offset split equally across home and away; the spread is the difference between those team score estimates.",
+      "home_court": "Use only prior same-league completed games. Measured home-win rate p = home wins / prior games. Robust logistic scale = median absolute deviation of prior home margins / ln(3). Fixed home-advantage offset = scale × ln(p/(1-p)); do not fit a separate free home-court coefficient. If the rate is 0 or 1 or scale is unavailable, no prediction is emitted.",
+      "market_prior": "Do not use a market prior until an authorized, timestamped DraftKings quote feed exists. If introduced later, estimate the prior weight using training-only out-of-sample log-loss, frozen before the scored period; never tune on the test market close.",
+      "parlays": "Do not issue parlay recommendations until leg probabilities, a synchronized out-of-sample residual correlation matrix and measured rho-based prices are available.",
+      "primary_confidence": "Absolute difference between estimator A and estimator B in points. Smaller means the two methods agree; this is not a calibrated probability. Also publish out-of-sample residual correlation; shared source rows mean statistical independence is not assumed.",
+      "spread_convention": "Home spread estimate is expected final home points minus final away points; positive means the home team is favored.",
+      "total": "A total may be estimated only as shared possessions × (home points per possession + away points per possession), where all three inputs have official provenance. Do not substitute points-per-game averages. The current normalized NCAA result feed lacks a verified possession/pace field, so current total projections are blocked."
+    },
+    "thresholds": {
+      "bootstrap_replicates": 4000,
+      "estimator_iterations": 40,
+      "familywise_alpha": 0.05,
+      "familywise_comparisons": 4,
+      "luck_measurement_rule": "At least 80% of teams must have five or more out-of-sample residuals for the luck gate to be evaluable; otherwise promotion is not evaluable.",
+      "luck_outlier_rule": "A team's two-sided normal-reference residual-z p-value is Bonferroni-adjusted over all teams with measurable residuals; any adjusted p < 0.05 blocks promotion.",
+      "max_positive_mae_improvement_share_by_single_team": 0.25,
+      "minimum_distinct_calendar_week_blocks": 20,
+      "minimum_out_of_sample_games_for_skill_gate": 500,
+      "minimum_prior_games_per_team": 3,
+      "minimum_prior_league_games": 100,
+      "minimum_share_of_teams_with_measurable_luck_z": 0.8,
+      "minimum_team_residual_games_for_luck_z": 5,
+      "prior_games_for_team_shrinkage": 5,
+      "profitability_rule": "Not evaluable until authorized market quotes, exact line settlement terms, fees and executable prices are archived. No strategy may rank as profitable without that evidence.",
+      "skill_rule": "The familywise one-sided lower bound for mean absolute-error improvement over the home-advantage-only baseline must be greater than zero, both chronological halves must be nonnegative, no team may be an adjusted luck outlier, and no team may account for more than 25% of positive improvement.",
+      "team_concentration_rule": "No single team may account for more than 25% of positive absolute-error improvement against the baseline."
+    },
+    "universe": {
+      "competitions": "NCAA Division I games with a three-source-verified final score; men's and women's results are modeled and ranked separately.",
+      "data_source": "Official NCAA scoreboard, gamecenter and boxscore data only; source provenance is validated per result row.",
+      "future_games": "Emit a projection only when each schedule row has an official URL, row-level retrieval timestamp, source payload SHA-256, game ID, date and both teams. Otherwise emit no projection and report the missing provenance gate.",
+      "prediction_cutoff": "Only final games with game_date strictly earlier than the target game date may enter model fitting. All games on a target date are held out together.",
+      "sports": [
+        "NCAAB-M",
+        "NCAAB-W"
+      ]
+    },
+    "validation": {
+      "baseline": "Home-advantage-only prediction calculated from prior games with the same pinned measured home-win-rate rule.",
+      "data_class": "Observed historical finals with provenance claimed by the committed NCAA collector; not a live feed, account statement, market quote, or profitability record.",
+      "evaluation": "Chronological expanding-window walk-forward by game date; no same-date results are fed into predictions for that date.",
+      "ranking": "A research rank is permitted only if all pre-registered skill gates pass. Bet/reward eligibility additionally requires a fresh official schedule, independently verified DraftKings quotes, fee-aware edge, exact settlement rules and the portfolio risk gates.",
+      "uncertainty": "Paired bootstrap of mean absolute-error improvement with calendar-week blocks; apply the preregistered familywise alpha across four league/model cells."
+    }
+  },
+  "frozen_at": "2026-12-18T22:34:03Z",
+  "revision": 0,
+  "sha256": "68824d75d8c858b87c0ccad37fdfc6687f2321b885150b87ced8310625535cb9",
+  "strategy_id": "ncaab_game_lines_v1"
+}

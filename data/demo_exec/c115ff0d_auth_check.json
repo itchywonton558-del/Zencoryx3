@@ -1,0 +1,248 @@
+{
+  "schema": "zencoryx3.read_only_auth_evidence.v1",
+  "session": "arena/c115ff0d",
+  "branch": "arena/c115ff0d-zencoryx3",
+  "data_class": "GITHUB-ACTIONS-RUN-METADATA",
+  "workflow": {
+    "name": "Kalshi demo auth check (read-only)",
+    "run_id": 50409955332,
+    "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332",
+    "job_id": 155533655903,
+    "job_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332/job/155533655903",
+    "event": "workflow_dispatch",
+    "head_sha": "20277571c66381eba4776405c3dc884c7d0df887",
+    "created_at": "2026-12-18T23:24:20Z",
+    "completed_at": "2026-12-18T23:25:05Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_step": "Read-only authentication check"
+  },
+  "authentication": {
+    "succeeded": false,
+    "failure_cause": null,
+    "failure_cause_status": "not_determined",
+    "detail": "The signed balance step exited 1. Artifact and raw-log downloads ended with transport EOF, so missing secrets, key validity, and network cause cannot be distinguished from the retrieved evidence."
+  },
+  "related_observation": {
+    "run_id": 50410219610,
+    "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410219610",
+    "job_id": 155534483533,
+    "head_branch": "main",
+    "head_sha": "816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8",
+    "created_at": "2026-12-18T23:26:16Z",
+    "completed_at": "2026-12-18T23:26:34Z",
+    "status": "completed",
+    "conclusion": "success",
+    "authentication_succeeded": true,
+    "adopted_as_c115_result": false,
+    "workflow_sha256": "6f49021fe1a7b0f6f13054952ca56caeaba35e95aba57ccc0ef1d2b3ceea9c37",
+    "script_sha256": "78ef359163ee3a0f09eb0098a7014a687c32ee7281f74349893b49be3d361531",
+    "same_workflow_and_script_as_c115_run": true,
+    "note": "An independent later read-only run on main succeeded with byte-identical workflow/script content. This verifies that run only; it does not explain or erase the earlier c115 branch failure, and no duplicate retry was dispatched by c115."
+  },
+  "request_contract": {
+    "method": "GET",
+    "path": "/trade-api/v2/portfolio/balance",
+    "demo_hosts": [
+      "https://external-api.demo.kalshi.co",
+      "https://demo-api.kalshi.co"
+    ],
+    "signing": "Ed25519",
+    "secret_names": [
+      "KALSHI_KEY_ID",
+      "KALSHI_PRIVATE_KEY"
+    ],
+    "secret_values_accessed_by_session": false,
+    "order_endpoints_in_reused_script": false,
+    "workflow_or_script_modified_by_session": false
+  },
+  "orders": {
+    "order_capable_workflow_dispatched_by_session": false,
+    "orders_placed_by_session": 0,
+    "independent_account_ledger_audit_performed": false,
+    "note": "Zero orders is scoped to this session's dispatches and the statically inspected GET-only workflow; it is not an independent audit of the shared demo account."
+  },
+  "local_no_network_checks": {
+    "head_sha": "20277571c66381eba4776405c3dc884c7d0df887",
+    "requests_http_methods_found": ["get"],
+    "missing_secrets_exit_code": 1,
+    "missing_secrets_auth_ok": false,
+    "missing_secrets_orders_placed": 0,
+    "missing_secrets_network_attempted": false,
+    "note": "These fail-closed local checks do not diagnose the GitHub-hosted failure."
+  },
+  "strategy_gate": {
+    "decision": "NO BET / NOT CERTIFIED",
+    "trading_authorized": false,
+    "publishable_as_bet": false,
+    "strategy_promotion": "not_implemented",
+    "certification": "not_certified",
+    "replay_data_class": "RECORDED-REPLAY",
+    "strategies": 4,
+    "simulated_positions": 2241,
+    "graded": 278,
+    "open": 1963,
+    "net_pnl_cents": -2265.85,
+    "roi": -0.120186,
+    "promising": 0,
+    "robust": 0,
+    "source_paths": [
+      "data/marketlab/report.json",
+      "research_validation/arena_03c44f2c/results/robustness.json"
+    ]
+  },
+  "evidence_limitations": [
+    "The remote artifact and raw log could not be downloaded because the storage redirects ended with EOF; no failure cause is inferred.",
+    "No credential value was read, printed, saved, committed, logged, placed in a URL, or supplied as a dispatch input.",
+    "Historical auth_ok artifacts and other sessions' orders are not evidence for this run and were not adopted as c115 results.",
+    "The later successful main run 50410219610 is recorded as an independent observation, not adopted as the c115 branch result; the discrepancy remains unexplained.",
+    "Recorded-replay fills are simulated and are not an executable track record.",
+    "PR 188 is not mergeable under the repository's green-check requirement while the out-of-scope time-price fingerprint failure remains."
+  ],
+  "pages_verification": {
+    "point_in_time_live_content_verified": true,
+    "current_live_content_verified": false,
+    "all_deployers_green": false,
+    "deployed_sha": "816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8",
+    "deployed_sha_binding": "successful triggering Pages run timeline plus workflow checkout of github.event.workflow_run.head_sha; raw step log unavailable",
+    "pages_run_id": 50410186326,
+    "pages_run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326",
+    "pages_run_conclusion": "success",
+    "deployment_id": 8677382013,
+    "deployment_succeeded_at": "2026-12-18T23:28:09Z",
+    "deployment_inactive_at": "2026-12-18T23:29:32Z",
+    "probe_run_id": 50410471264,
+    "probe_run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410471264",
+    "probe_run_conclusion": "success",
+    "probe_completed_at": "2026-12-18T23:28:27Z",
+    "probe_run_own_head_sha": "720c06b8f843199872126536211e7a4e0710ee83",
+    "probe_run_own_head_used_as_deployed_proof": false,
+    "expected_files_at_deployed_sha": 200,
+    "expected_set_self_test": "ok",
+    "includes_closeout_review": "site/arena-03c44f2c-review.html",
+    "probe_exit_contract": "exit 0 requires no file/content-marker failures and at least 50 expected files",
+    "probe_artifact_and_raw_log_inspected": false,
+    "probe_artifact_and_raw_log_error": "storage redirect EOF",
+    "later_pages_run": {
+      "run_id": 50410552461,
+      "head_sha": "b02d6cf9330115bf3c7ebde146beecc388b59cbf",
+      "conclusion": "failure",
+      "failed_step": "Tests (fail closed — no deploy on red)",
+      "deploy_steps_skipped": true
+    },
+    "separate_irregularity": {
+      "deployment_id": 8677414170,
+      "sha": "720c06b8f843199872126536211e7a4e0710ee83",
+      "state": "error",
+      "used_as_content_proof": false
+    }
+  },
+  "ci_verification": {
+    "head_sha": "435b309938059ba52348791e7fc77d13890db77b",
+    "head_status": "exact_tested_head_before_later_evidence_only_rebase",
+    "local_pytest": {
+      "passed": 878,
+      "skipped": 5,
+      "failed": 1,
+      "subtests_passed": 15,
+      "failure": "tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs"
+    },
+    "remote_runs": [
+      {
+        "run_id": 50410540785,
+        "event": "push",
+        "conclusion": "failure",
+        "failed_step": "Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)"
+      },
+      {
+        "run_id": 50410543401,
+        "event": "pull_request",
+        "conclusion": "failure",
+        "failed_step": "Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)"
+      }
+    ],
+    "blocker": {
+      "scope": "out_of_scope_time_price_input_drift",
+      "document": "docs/data/time_price_robustness.json",
+      "input": "data/marketlab/resolutions.json",
+      "expected_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
+      "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
+      "action_taken_by_c115": "none; owning session/integrator request logged in COORDINATION.md"
+    },
+    "merge_allowed": false,
+    "resolution": {
+      "owner_pr": 200,
+      "owner_fix_commit": "890b856000310975122e900c6e194651660e5cd8",
+      "rebased_code_head": "5a42879ea40c0860680c12cd6d4ffd65f9331632",
+      "focused_fingerprint_test": "passed",
+      "input_hashes_match": true,
+      "local_pytest": {
+        "passed": 899,
+        "skipped": 4,
+        "failed": 0,
+        "subtests_passed": 15
+      },
+      "check_site": {
+        "ok": true,
+        "pages": 38,
+        "data_files_parsed": 33,
+        "data_files": 33,
+        "internal_links": 162,
+        "data_links": 18,
+        "secret_scan_hits": 0,
+        "ledger_entries": 23,
+        "prereg_verified": 10,
+        "gate_honesty": true
+      },
+      "exact_pushed_head_ci": "pending",
+      "note": "Local resolution does not authorize merge until exact-head GitHub Checks are green; it does not authorize orders or strategy promotion."
+    }
+  },
+  "sources": [
+    {
+      "name": "GitHub Actions run metadata",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Independent later read-only run on main",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410219610",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Reused read-only workflow",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/20277571c66381eba4776405c3dc884c7d0df887/.github/workflows/kalshi_auth_check.yml",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Reused authentication script",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/20277571c66381eba4776405c3dc884c7d0df887/scripts/kalshi_auth_check.py",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Successful Pages run for deployed sha 816c369",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Successful hosted live-content probe",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410471264",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Later fail-closed Pages run",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410552461",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Kalshi API key signing reference",
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "retrieved_by_c115": false
+    },
+    {
+      "name": "Kalshi get-balance reference",
+      "url": "https://docs.kalshi.com/api-reference/portfolio/get-balance",
+      "retrieved_by_c115": false
+    }
+  ]
+}

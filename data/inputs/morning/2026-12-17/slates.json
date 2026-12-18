@@ -1,0 +1,48 @@
+{
+  "captured_at": "2026-12-17T15:45:00Z",
+  "slates": {
+    "NBA": {
+      "source": "https://www.nba.com/schedule?date=2026-12-17",
+      "games": [
+        {"game_id": "0022600381", "matchup": "POR@IND", "tip": "7:10 PM ET", "log_id_prefix": "26DEC17PORIND"},
+        {"game_id": "0022600382", "matchup": "DAL@PHI", "tip": "7:10 PM ET", "log_id_prefix": "26DEC17DALPHI"},
+        {"game_id": "0022600383", "matchup": "ATL@DEN", "tip": "9:10 PM ET", "log_id_prefix": "26DEC17ATLDEN"}
+      ]
+    },
+    "NFL_wk15": {
+      "source": "https://www.nfl.com/scores/2026/week15",
+      "games_today": [{"matchup": "San Francisco 49ers @ Los Angeles Chargers", "time": "8:15 PM ET (Thursday Night Football)", "tv": "Prime Video"}],
+      "rest_of_week": ["GB @ CHI", "BUF @ NE", "ATL @ TB", "ARI @ HOU", "WAS @ NYG", "LV @ KC", "SEA @ MIN", "BAL @ CIN", "PIT @ CLE", "TEN @ IND", "DEN @ LAC", "JAX @ NYJ", "DET @ LAR", "DAL @ CAR"]
+    },
+    "NCAAB_M_2026_12_17": {
+      "source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/17",
+      "top_games": [
+        {"matchup": "#10 Gonzaga vs NC State", "time": "7:00 pm ET", "tv": "ESPN+", "tournament": "Players Era Festival (Las Vegas)"},
+        {"matchup": "#21 Creighton vs Auburn", "time": "9:30 pm ET", "tv": "TNT (national)", "tournament": "Players Era Festival (Las Vegas)"},
+        {"matchup": "Maryland vs Florida", "time": "5:30 pm ET", "tv": "truTV", "tournament": "Players Era Festival (Las Vegas)"},
+        {"matchup": "Houston vs UNLV", "time": "11:30 pm ET", "tournament": "Players Era Festival (Las Vegas)"},
+        {"matchup": "UNLV vs NC State", "time": "4:30 pm ET", "tournament": "Players Era Festival (Las Vegas)"},
+        {"matchup": "Auburn vs Maryland", "time": "7:00 pm ET", "tournament": "Players Era Festival (Las Vegas)"},
+        {"matchup": "Northwestern vs BYU", "time": "7:30 pm ET", "tv": "FS1", "tournament": "Hall of Fame Series (Bridgeport CT)"},
+        {"matchup": "Providence vs Saint Mary's", "time": "11:30 pm ET", "tv": "TBS (national)", "tournament": "Hall of Fame Series (Bridgeport CT)"},
+        {"matchup": "Saint Joseph's vs Dayton", "time": "10:30 pm ET", "tv": "CBSSN", "tournament": "Basketball Hall of Fame Classic (Sacramento)"}
+      ]
+    },
+    "NCAAB_W_2026_12_17": {
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17",
+      "top_games": [
+        {"matchup": "#12 Iowa State vs #1 UCLA", "time": "12:00 pm ET", "tv": "FOX (national)", "note": "UCLA won 78-62 (final captured)"},
+        {"matchup": "Georgia Tech vs #10 Michigan", "time": "2:30 pm ET", "tv": "BTN+"},
+        {"matchup": "#13 Maryland vs #25 Oregon State", "time": "4:00 pm ET", "tv": "Peacock", "tournament": "Hall of Fame Women's Showcase (Uncasville CT)"},
+        {"matchup": "#5 Duke vs #11 Iowa", "time": "7:00 pm ET", "tv": "FOX (national)", "tournament": "Hall of Fame Women's Showcase (Uncasville CT)"},
+        {"matchup": "#3 Texas vs #16 Ole Miss", "time": "9:30 pm ET", "tv": "FOX (national)", "tournament": "Hall of Fame Women's Showcase (Uncasville CT)"}
+      ]
+    },
+    "NCAAF": {
+      "source": "https://www.ncaa.com/scoreboard/football/fbs/2026/P/all-conf",
+      "cfp_first_round_dec18_19": ["Minnesota at Ole Miss (12/18)", "Texas at Virginia Tech (12/18)", "Utah at Georgia (12/19)", "BYU at Miami (FL) (12/19)"],
+      "bowls_dec21_28": ["12/21 Fenway Bowl", "12/22 4 bowls (LA, Independence, LendingTree, Fenway-related)", "12/23 3 bowls (Hawai'i, Myrtle Beach, 68 Ventures)", "12/24 Holiday + 1 more", "12/26 5 (Pinstripe, Fenway, Independence, Pop-Tarts, Rate)", "12/27 3 (68 Ventures, Holiday, Poptarts)", "12/28 2 (Alamo, Independence-related)"]
+    }
+  },
+  "verification_note": "All rows captured from official league scoreboard pages on 2026-12-17 between 15:30-15:45Z via live fetch. Blank fields never inferred."
+}

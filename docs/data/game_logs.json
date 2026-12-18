@@ -1,11 +1,3048 @@
 {
- "generated_at": "2026-12-18T02:07:00Z",
+ "generated_at": "2026-12-18T23:28:42Z",
  "data_class": "OBSERVED",
  "line_definition": "per-game 'cleared' is measured against the market's own threshold shown in line_source_url (tonight's line applied to recent games); no bookmaker line feed exists in this repo (F-06), and none is invented",
- "players": [],
+ "players": [
+  {
+   "player": "Tobias Harris",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 10,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASTHARRIS23-10",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASTHARRIS23-10",
+   "games": [
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 0,
+     "line": 10,
+     "cleared": false,
+     "minutes": 0.0,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    },
+    {
+     "date": "2026-12-15",
+     "opponent": "CLE",
+     "game_id": "0022600366",
+     "stat_value": 11,
+     "line": 10,
+     "cleared": true,
+     "minutes": 21.5833,
+     "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Matt Hibner",
+   "league": "nfl",
+   "league_key": "nfl",
+   "stat": "rec_yds",
+   "line": 40,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-40",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-40",
+   "games": [
+    {
+     "date": "2026-12-13",
+     "opponent": "Tampa Bay Buccaneers",
+     "game_id": "buccaneers-at-ravens-2026-reg-14",
+     "stat_value": 47,
+     "line": 40,
+     "cleared": true,
+     "minutes": null,
+     "source_url": "https://static.www.nfl.com/image/upload/v1797247466/gamecenter/ac208548-4feb-11f1-abca-2c54536568a9.pdf"
+    }
+   ]
+  },
+  {
+   "player": "Julian Champagnie",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 5,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASJCHAMPAGNIE30-5",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASJCHAMPAGNIE30-5",
+   "games": [
+    {
+     "date": "2026-11-23",
+     "opponent": "SAC",
+     "game_id": "0022600296",
+     "stat_value": 22,
+     "line": 5,
+     "cleared": true,
+     "minutes": 30.05,
+     "source_url": "https://www.nba.com/game/sas-vs-sac-0022600296/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "POR",
+     "game_id": "0022600063",
+     "stat_value": 11,
+     "line": 5,
+     "cleared": true,
+     "minutes": 36.5833,
+     "source_url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
+    },
+    {
+     "date": "2026-11-27",
+     "opponent": "LAL",
+     "game_id": "0022600071",
+     "stat_value": 7,
+     "line": 5,
+     "cleared": true,
+     "minutes": 31.4,
+     "source_url": "https://www.nba.com/game/lal-vs-sas-0022600071/box-score"
+    },
+    {
+     "date": "2026-11-29",
+     "opponent": "BOS",
+     "game_id": "0022600303",
+     "stat_value": 14,
+     "line": 5,
+     "cleared": true,
+     "minutes": 29.6,
+     "source_url": "https://www.nba.com/game/bos-vs-sas-0022600303/box-score"
+    },
+    {
+     "date": "2026-11-30",
+     "opponent": "MIL",
+     "game_id": "0022600317",
+     "stat_value": 27,
+     "line": 5,
+     "cleared": true,
+     "minutes": 35.1333,
+     "source_url": "https://www.nba.com/game/sas-vs-mil-0022600317/box-score"
+    },
+    {
+     "date": "2026-12-02",
+     "opponent": "TOR",
+     "game_id": "0022600339",
+     "stat_value": 0,
+     "line": 5,
+     "cleared": false,
+     "minutes": 28.0167,
+     "source_url": "https://www.nba.com/game/tor-vs-sas-0022600339/box-score"
+    },
+    {
+     "date": "2026-12-04",
+     "opponent": "DAL",
+     "game_id": "0022601203",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 20.75,
+     "source_url": "https://www.nba.com/game/sas-vs-dal-0022601203/box-score"
+    },
+    {
+     "date": "2026-12-08",
+     "opponent": "MEM",
+     "game_id": "0022601230",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 31.85,
+     "source_url": "https://www.nba.com/game/sas-vs-mem-0022601230/box-score"
+    },
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 29.6667,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    },
+    {
+     "date": "2026-12-15",
+     "opponent": "CLE",
+     "game_id": "0022600366",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 32.1,
+     "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Tre Jones",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 5,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-5",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-5",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 12,
+     "line": 5,
+     "cleared": true,
+     "minutes": 25.4333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 16,
+     "line": 5,
+     "cleared": true,
+     "minutes": 26.5167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 5,
+     "cleared": true,
+     "minutes": 20.0833,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 19,
+     "line": 5,
+     "cleared": true,
+     "minutes": 35.8167,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 16,
+     "line": 5,
+     "cleared": true,
+     "minutes": 20.45,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 13,
+     "line": 5,
+     "cleared": true,
+     "minutes": 18.9,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 10,
+     "line": 5,
+     "cleared": true,
+     "minutes": 23.6167,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 17,
+     "line": 5,
+     "cleared": true,
+     "minutes": 20.25,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 11,
+     "line": 5,
+     "cleared": true,
+     "minutes": 24.9667,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 13,
+     "line": 5,
+     "cleared": true,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Patrick Williams",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 5,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-5",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-5",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 23.05,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 7,
+     "line": 5,
+     "cleared": true,
+     "minutes": 18.5,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 11,
+     "line": 5,
+     "cleared": true,
+     "minutes": 14.55,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 24.25,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 8,
+     "line": 5,
+     "cleared": true,
+     "minutes": 16.6333,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 13.6667,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 18.3,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 0,
+     "line": 5,
+     "cleared": false,
+     "minutes": 18.3667,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 3,
+     "line": 5,
+     "cleared": false,
+     "minutes": 15.8167,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 10,
+     "line": 5,
+     "cleared": true,
+     "minutes": 21.9,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Norman Powell",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 30,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-30",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-30",
+   "games": [
+    {
+     "date": "2026-10-28",
+     "opponent": "NYK",
+     "game_id": "0022600137",
+     "stat_value": 30,
+     "line": 30,
+     "cleared": true,
+     "minutes": 36.6667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600137/box-score"
+    },
+    {
+     "date": "2026-10-30",
+     "opponent": "BOS",
+     "game_id": "0022600016",
+     "stat_value": 16,
+     "line": 30,
+     "cleared": false,
+     "minutes": 30.9667,
+     "source_url": "https://www.nba.com/game/chi-vs-bos-0022600016/box-score"
+    },
+    {
+     "date": "2026-11-02",
+     "opponent": "PHI",
+     "game_id": "0022600163",
+     "stat_value": 18,
+     "line": 30,
+     "cleared": false,
+     "minutes": 28.6833,
+     "source_url": "https://www.nba.com/game/chi-vs-phi-0022600163/box-score"
+    },
+    {
+     "date": "2026-11-04",
+     "opponent": "NYK",
+     "game_id": "0022600177",
+     "stat_value": 12,
+     "line": 30,
+     "cleared": false,
+     "minutes": 22.1333,
+     "source_url": "https://www.nba.com/game/chi-vs-nyk-0022600177/box-score"
+    },
+    {
+     "date": "2026-11-14",
+     "opponent": "MIN",
+     "game_id": "0022600235",
+     "stat_value": 24,
+     "line": 30,
+     "cleared": false,
+     "minutes": 30.1,
+     "source_url": "https://www.nba.com/game/chi-vs-min-0022600235/box-score"
+    },
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 27,
+     "line": 30,
+     "cleared": false,
+     "minutes": 32.95,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 17,
+     "line": 30,
+     "cleared": false,
+     "minutes": 26.45,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 16,
+     "line": 30,
+     "cleared": false,
+     "minutes": 32.6333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 30,
+     "cleared": false,
+     "minutes": 26.4833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 34,
+     "line": 30,
+     "cleared": true,
+     "minutes": 34.25,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Nic Claxton",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 5,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-5",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-5",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 11,
+     "line": 5,
+     "cleared": true,
+     "minutes": 28.8167,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 23.1167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 5,
+     "cleared": true,
+     "minutes": 28.6667,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 7,
+     "line": 5,
+     "cleared": true,
+     "minutes": 17.7833,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 4,
+     "line": 5,
+     "cleared": false,
+     "minutes": 16.7667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 4,
+     "line": 5,
+     "cleared": false,
+     "minutes": 16.5333,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 11,
+     "line": 5,
+     "cleared": true,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 23.7833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 15,
+     "line": 5,
+     "cleared": true,
+     "minutes": 23.5167,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 6,
+     "line": 5,
+     "cleared": true,
+     "minutes": 24.9333,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Jalen Smith",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 20,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-20",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-20",
+   "games": [
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 17,
+     "line": 20,
+     "cleared": false,
+     "minutes": 27.75,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 14,
+     "line": 20,
+     "cleared": false,
+     "minutes": 20.8167,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 11,
+     "line": 20,
+     "cleared": false,
+     "minutes": 24.8833,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 9,
+     "line": 20,
+     "cleared": false,
+     "minutes": 30.2167,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 26,
+     "line": 20,
+     "cleared": true,
+     "minutes": 31.2333,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 13,
+     "line": 20,
+     "cleared": false,
+     "minutes": 25.6667,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 2,
+     "line": 20,
+     "cleared": false,
+     "minutes": 18.3,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 20,
+     "cleared": false,
+     "minutes": 23.9833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 4,
+     "line": 20,
+     "cleared": false,
+     "minutes": 24.4833,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 4,
+     "line": 20,
+     "cleared": false,
+     "minutes": 28.55,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Isaac Okoro",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 5,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIIOKORO35-5",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIIOKORO35-5",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 9,
+     "line": 5,
+     "cleared": true,
+     "minutes": 29.0,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 12,
+     "line": 5,
+     "cleared": true,
+     "minutes": 26.7333,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 5,
+     "cleared": true,
+     "minutes": 31.35,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 4,
+     "line": 5,
+     "cleared": false,
+     "minutes": 23.9833,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 2,
+     "line": 5,
+     "cleared": false,
+     "minutes": 27.1333,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 18.1167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 1,
+     "line": 5,
+     "cleared": false,
+     "minutes": 18.8667,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 9,
+     "line": 5,
+     "cleared": true,
+     "minutes": 34.0167,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 18,
+     "line": 5,
+     "cleared": true,
+     "minutes": 27.85,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 12,
+     "line": 5,
+     "cleared": true,
+     "minutes": 27.2,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Victor Wembanyama",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 40,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASVWEMBANYAMA1-40",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASVWEMBANYAMA1-40",
+   "games": [
+    {
+     "date": "2026-11-19",
+     "opponent": "LAC",
+     "game_id": "0022600273",
+     "stat_value": 32,
+     "line": 40,
+     "cleared": false,
+     "minutes": 32.6167,
+     "source_url": "https://www.nba.com/game/lac-vs-sas-0022600273/box-score"
+    },
+    {
+     "date": "2026-11-21",
+     "opponent": "NOP",
+     "game_id": "0022600278",
+     "stat_value": 50,
+     "line": 40,
+     "cleared": true,
+     "minutes": 31.85,
+     "source_url": "https://www.nba.com/game/nop-vs-sas-0022600278/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "POR",
+     "game_id": "0022600063",
+     "stat_value": 44,
+     "line": 40,
+     "cleared": true,
+     "minutes": 34.6667,
+     "source_url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
+    },
+    {
+     "date": "2026-11-27",
+     "opponent": "LAL",
+     "game_id": "0022600071",
+     "stat_value": 25,
+     "line": 40,
+     "cleared": false,
+     "minutes": 34.5667,
+     "source_url": "https://www.nba.com/game/lal-vs-sas-0022600071/box-score"
+    },
+    {
+     "date": "2026-11-29",
+     "opponent": "BOS",
+     "game_id": "0022600303",
+     "stat_value": 40,
+     "line": 40,
+     "cleared": true,
+     "minutes": 31.4167,
+     "source_url": "https://www.nba.com/game/bos-vs-sas-0022600303/box-score"
+    },
+    {
+     "date": "2026-12-02",
+     "opponent": "TOR",
+     "game_id": "0022600339",
+     "stat_value": 34,
+     "line": 40,
+     "cleared": false,
+     "minutes": 35.0,
+     "source_url": "https://www.nba.com/game/tor-vs-sas-0022600339/box-score"
+    },
+    {
+     "date": "2026-12-04",
+     "opponent": "DAL",
+     "game_id": "0022601203",
+     "stat_value": 40,
+     "line": 40,
+     "cleared": true,
+     "minutes": 36.3833,
+     "source_url": "https://www.nba.com/game/sas-vs-dal-0022601203/box-score"
+    },
+    {
+     "date": "2026-12-08",
+     "opponent": "MEM",
+     "game_id": "0022601230",
+     "stat_value": 35,
+     "line": 40,
+     "cleared": false,
+     "minutes": 34.5167,
+     "source_url": "https://www.nba.com/game/sas-vs-mem-0022601230/box-score"
+    },
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 30,
+     "line": 40,
+     "cleared": false,
+     "minutes": 39.2667,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    },
+    {
+     "date": "2026-12-15",
+     "opponent": "CLE",
+     "game_id": "0022600366",
+     "stat_value": 39,
+     "line": 40,
+     "cleared": false,
+     "minutes": 30.9833,
+     "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Stephon Castle",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 25,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASSCASTLE5-25",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASSCASTLE5-25",
+   "games": [
+    {
+     "date": "2026-11-21",
+     "opponent": "NOP",
+     "game_id": "0022600278",
+     "stat_value": 19,
+     "line": 25,
+     "cleared": false,
+     "minutes": 29.4667,
+     "source_url": "https://www.nba.com/game/nop-vs-sas-0022600278/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "SAC",
+     "game_id": "0022600296",
+     "stat_value": 28,
+     "line": 25,
+     "cleared": true,
+     "minutes": 36.7167,
+     "source_url": "https://www.nba.com/game/sas-vs-sac-0022600296/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "POR",
+     "game_id": "0022600063",
+     "stat_value": 20,
+     "line": 25,
+     "cleared": false,
+     "minutes": 34.3167,
+     "source_url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
+    },
+    {
+     "date": "2026-11-27",
+     "opponent": "LAL",
+     "game_id": "0022600071",
+     "stat_value": 26,
+     "line": 25,
+     "cleared": true,
+     "minutes": 35.85,
+     "source_url": "https://www.nba.com/game/lal-vs-sas-0022600071/box-score"
+    },
+    {
+     "date": "2026-11-29",
+     "opponent": "BOS",
+     "game_id": "0022600303",
+     "stat_value": 17,
+     "line": 25,
+     "cleared": false,
+     "minutes": 30.55,
+     "source_url": "https://www.nba.com/game/bos-vs-sas-0022600303/box-score"
+    },
+    {
+     "date": "2026-11-30",
+     "opponent": "MIL",
+     "game_id": "0022600317",
+     "stat_value": 27,
+     "line": 25,
+     "cleared": true,
+     "minutes": 36.05,
+     "source_url": "https://www.nba.com/game/sas-vs-mil-0022600317/box-score"
+    },
+    {
+     "date": "2026-12-04",
+     "opponent": "DAL",
+     "game_id": "0022601203",
+     "stat_value": 14,
+     "line": 25,
+     "cleared": false,
+     "minutes": 34.4667,
+     "source_url": "https://www.nba.com/game/sas-vs-dal-0022601203/box-score"
+    },
+    {
+     "date": "2026-12-08",
+     "opponent": "MEM",
+     "game_id": "0022601230",
+     "stat_value": 20,
+     "line": 25,
+     "cleared": false,
+     "minutes": 31.9,
+     "source_url": "https://www.nba.com/game/sas-vs-mem-0022601230/box-score"
+    },
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 15,
+     "line": 25,
+     "cleared": false,
+     "minutes": 35.6167,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    },
+    {
+     "date": "2026-12-15",
+     "opponent": "CLE",
+     "game_id": "0022600366",
+     "stat_value": 23,
+     "line": 25,
+     "cleared": false,
+     "minutes": 35.8167,
+     "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Devin Vassell",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 20,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASDVASSELL24-20",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASDVASSELL24-20",
+   "games": [
+    {
+     "date": "2026-11-23",
+     "opponent": "SAC",
+     "game_id": "0022600296",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 33.8,
+     "source_url": "https://www.nba.com/game/sas-vs-sac-0022600296/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "POR",
+     "game_id": "0022600063",
+     "stat_value": 18,
+     "line": 20,
+     "cleared": false,
+     "minutes": 37.7333,
+     "source_url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
+    },
+    {
+     "date": "2026-11-27",
+     "opponent": "LAL",
+     "game_id": "0022600071",
+     "stat_value": 5,
+     "line": 20,
+     "cleared": false,
+     "minutes": 34.7833,
+     "source_url": "https://www.nba.com/game/lal-vs-sas-0022600071/box-score"
+    },
+    {
+     "date": "2026-11-29",
+     "opponent": "BOS",
+     "game_id": "0022600303",
+     "stat_value": 8,
+     "line": 20,
+     "cleared": false,
+     "minutes": 23.3833,
+     "source_url": "https://www.nba.com/game/bos-vs-sas-0022600303/box-score"
+    },
+    {
+     "date": "2026-11-30",
+     "opponent": "MIL",
+     "game_id": "0022600317",
+     "stat_value": 17,
+     "line": 20,
+     "cleared": false,
+     "minutes": 36.0,
+     "source_url": "https://www.nba.com/game/sas-vs-mil-0022600317/box-score"
+    },
+    {
+     "date": "2026-12-02",
+     "opponent": "TOR",
+     "game_id": "0022600339",
+     "stat_value": 17,
+     "line": 20,
+     "cleared": false,
+     "minutes": 31.9167,
+     "source_url": "https://www.nba.com/game/tor-vs-sas-0022600339/box-score"
+    },
+    {
+     "date": "2026-12-04",
+     "opponent": "DAL",
+     "game_id": "0022601203",
+     "stat_value": 7,
+     "line": 20,
+     "cleared": false,
+     "minutes": 31.85,
+     "source_url": "https://www.nba.com/game/sas-vs-dal-0022601203/box-score"
+    },
+    {
+     "date": "2026-12-08",
+     "opponent": "MEM",
+     "game_id": "0022601230",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 34.6333,
+     "source_url": "https://www.nba.com/game/sas-vs-mem-0022601230/box-score"
+    },
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 13,
+     "line": 20,
+     "cleared": false,
+     "minutes": 32.3167,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    },
+    {
+     "date": "2026-12-15",
+     "opponent": "CLE",
+     "game_id": "0022600366",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 36.1,
+     "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Dylan Harper",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 30,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASDHARPER2-30",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASDHARPER2-30",
+   "games": [
+    {
+     "date": "2026-11-11",
+     "opponent": "CHI",
+     "game_id": "0022600220",
+     "stat_value": 18,
+     "line": 30,
+     "cleared": false,
+     "minutes": 35.8,
+     "source_url": "https://www.nba.com/game/sas-vs-chi-0022600220/box-score"
+    },
+    {
+     "date": "2026-11-13",
+     "opponent": "GSW",
+     "game_id": "0022600040",
+     "stat_value": 9,
+     "line": 30,
+     "cleared": false,
+     "minutes": 25.1667,
+     "source_url": "https://www.nba.com/game/gsw-vs-sas-0022600040/box-score"
+    },
+    {
+     "date": "2026-11-15",
+     "opponent": "UTA",
+     "game_id": "0022600239",
+     "stat_value": 31,
+     "line": 30,
+     "cleared": true,
+     "minutes": 34.3333,
+     "source_url": "https://www.nba.com/game/sas-vs-uta-0022600239/box-score"
+    },
+    {
+     "date": "2026-11-17",
+     "opponent": "DET",
+     "game_id": "0022600255",
+     "stat_value": 20,
+     "line": 30,
+     "cleared": false,
+     "minutes": 34.5333,
+     "source_url": "https://www.nba.com/game/det-vs-sas-0022600255/box-score"
+    },
+    {
+     "date": "2026-11-27",
+     "opponent": "LAL",
+     "game_id": "0022600071",
+     "stat_value": 14,
+     "line": 30,
+     "cleared": false,
+     "minutes": 24.3167,
+     "source_url": "https://www.nba.com/game/lal-vs-sas-0022600071/box-score"
+    },
+    {
+     "date": "2026-11-29",
+     "opponent": "BOS",
+     "game_id": "0022600303",
+     "stat_value": 21,
+     "line": 30,
+     "cleared": false,
+     "minutes": 26.9667,
+     "source_url": "https://www.nba.com/game/bos-vs-sas-0022600303/box-score"
+    },
+    {
+     "date": "2026-12-02",
+     "opponent": "TOR",
+     "game_id": "0022600339",
+     "stat_value": 31,
+     "line": 30,
+     "cleared": true,
+     "minutes": 30.45,
+     "source_url": "https://www.nba.com/game/tor-vs-sas-0022600339/box-score"
+    },
+    {
+     "date": "2026-12-04",
+     "opponent": "DAL",
+     "game_id": "0022601203",
+     "stat_value": 31,
+     "line": 30,
+     "cleared": true,
+     "minutes": 35.8333,
+     "source_url": "https://www.nba.com/game/sas-vs-dal-0022601203/box-score"
+    },
+    {
+     "date": "2026-12-08",
+     "opponent": "MEM",
+     "game_id": "0022601230",
+     "stat_value": 5,
+     "line": 30,
+     "cleared": false,
+     "minutes": 7.6,
+     "source_url": "https://www.nba.com/game/sas-vs-mem-0022601230/box-score"
+    },
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 11,
+     "line": 30,
+     "cleared": false,
+     "minutes": 32.0833,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Carter Bryant",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 5,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASCBRYANT11-5",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASCBRYANT11-5",
+   "games": [
+    {
+     "date": "2026-11-23",
+     "opponent": "SAC",
+     "game_id": "0022600296",
+     "stat_value": 0,
+     "line": 5,
+     "cleared": false,
+     "minutes": 11.8333,
+     "source_url": "https://www.nba.com/game/sas-vs-sac-0022600296/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "POR",
+     "game_id": "0022600063",
+     "stat_value": 2,
+     "line": 5,
+     "cleared": false,
+     "minutes": 13.8167,
+     "source_url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
+    },
+    {
+     "date": "2026-11-27",
+     "opponent": "LAL",
+     "game_id": "0022600071",
+     "stat_value": 3,
+     "line": 5,
+     "cleared": false,
+     "minutes": 13.5833,
+     "source_url": "https://www.nba.com/game/lal-vs-sas-0022600071/box-score"
+    },
+    {
+     "date": "2026-11-29",
+     "opponent": "BOS",
+     "game_id": "0022600303",
+     "stat_value": 9,
+     "line": 5,
+     "cleared": true,
+     "minutes": 24.5,
+     "source_url": "https://www.nba.com/game/bos-vs-sas-0022600303/box-score"
+    },
+    {
+     "date": "2026-11-30",
+     "opponent": "MIL",
+     "game_id": "0022600317",
+     "stat_value": 12,
+     "line": 5,
+     "cleared": true,
+     "minutes": 22.5833,
+     "source_url": "https://www.nba.com/game/sas-vs-mil-0022600317/box-score"
+    },
+    {
+     "date": "2026-12-02",
+     "opponent": "TOR",
+     "game_id": "0022600339",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 25.75,
+     "source_url": "https://www.nba.com/game/tor-vs-sas-0022600339/box-score"
+    },
+    {
+     "date": "2026-12-04",
+     "opponent": "DAL",
+     "game_id": "0022601203",
+     "stat_value": 0,
+     "line": 5,
+     "cleared": false,
+     "minutes": 13.7333,
+     "source_url": "https://www.nba.com/game/sas-vs-dal-0022601203/box-score"
+    },
+    {
+     "date": "2026-12-08",
+     "opponent": "MEM",
+     "game_id": "0022601230",
+     "stat_value": 0,
+     "line": 5,
+     "cleared": false,
+     "minutes": 16.5333,
+     "source_url": "https://www.nba.com/game/sas-vs-mem-0022601230/box-score"
+    },
+    {
+     "date": "2026-12-11",
+     "opponent": "BOS",
+     "game_id": "0062600001",
+     "stat_value": 7,
+     "line": 5,
+     "cleared": true,
+     "minutes": 21.5167,
+     "source_url": "https://www.nba.com/game/sas-vs-bos-0062600001/box-score"
+    },
+    {
+     "date": "2026-12-15",
+     "opponent": "CLE",
+     "game_id": "0022600366",
+     "stat_value": 5,
+     "line": 5,
+     "cleared": true,
+     "minutes": 26.2833,
+     "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Matas Buzelis",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 25,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIMBUZELIS14-25",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIMBUZELIS14-25",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 9,
+     "line": 25,
+     "cleared": false,
+     "minutes": 24.65,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 15,
+     "line": 25,
+     "cleared": false,
+     "minutes": 26.9333,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 24,
+     "line": 25,
+     "cleared": false,
+     "minutes": 33.8333,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 22,
+     "line": 25,
+     "cleared": false,
+     "minutes": 35.3833,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 26,
+     "line": 25,
+     "cleared": true,
+     "minutes": 32.4,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 16,
+     "line": 25,
+     "cleared": false,
+     "minutes": 29.6833,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 8,
+     "line": 25,
+     "cleared": false,
+     "minutes": 20.9,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 10,
+     "line": 25,
+     "cleared": false,
+     "minutes": 26.0833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 18,
+     "line": 25,
+     "cleared": false,
+     "minutes": 37.0333,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 12,
+     "line": 25,
+     "cleared": false,
+     "minutes": 21.5667,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Josh Giddey",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 20,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJGIDDEY3-20",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJGIDDEY3-20",
+   "games": [
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 4,
+     "line": 20,
+     "cleared": false,
+     "minutes": 23.8,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 18,
+     "line": 20,
+     "cleared": false,
+     "minutes": 28.3667,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 2,
+     "line": 20,
+     "cleared": false,
+     "minutes": 22.5667,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 4,
+     "line": 20,
+     "cleared": false,
+     "minutes": 22.05,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 12,
+     "line": 20,
+     "cleared": false,
+     "minutes": 33.6,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 6,
+     "line": 20,
+     "cleared": false,
+     "minutes": 31.3,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 12,
+     "line": 20,
+     "cleared": false,
+     "minutes": 26.4333,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 18,
+     "line": 20,
+     "cleared": false,
+     "minutes": 31.9833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 9,
+     "line": 20,
+     "cleared": false,
+     "minutes": 25.5833,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 14,
+     "line": 20,
+     "cleared": false,
+     "minutes": 30.3667,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Josh Cuevas",
+   "league": "nfl",
+   "league_key": "nfl",
+   "stat": "rec_yds",
+   "line": 40,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-40",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-40",
+   "games": [
+    {
+     "date": "2026-12-13",
+     "opponent": "Tampa Bay Buccaneers",
+     "game_id": "buccaneers-at-ravens-2026-reg-14",
+     "stat_value": 25,
+     "line": 40,
+     "cleared": false,
+     "minutes": null,
+     "source_url": "https://static.www.nfl.com/image/upload/v1797247466/gamecenter/ac208548-4feb-11f1-abca-2c54536568a9.pdf"
+    }
+   ]
+  },
+  {
+   "player": "Rico Dowdle",
+   "league": "nfl",
+   "league_key": "nfl",
+   "stat": "rec_yds",
+   "line": 40,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-40",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-40",
+   "games": [
+    {
+     "date": "2026-12-14",
+     "opponent": "Jacksonville Jaguars",
+     "game_id": "steelers-at-jaguars-2026-reg-14",
+     "stat_value": 7,
+     "line": 40,
+     "cleared": false,
+     "minutes": null,
+     "source_url": "https://static.www.nfl.com/image/upload/v1797333865/gamecenter/ac413b2b-4feb-11f1-abca-2c54536568a9.pdf"
+    }
+   ]
+  },
+  {
+   "player": "Michael Pittman Jr.",
+   "league": "nfl",
+   "league_key": "nfl",
+   "stat": "rec_yds",
+   "line": 60,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-60",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-60",
+   "games": [
+    {
+     "date": "2026-12-14",
+     "opponent": "Jacksonville Jaguars",
+     "game_id": "steelers-at-jaguars-2026-reg-14",
+     "stat_value": 7,
+     "line": 60,
+     "cleared": false,
+     "minutes": null,
+     "source_url": "https://static.www.nfl.com/image/upload/v1797333865/gamecenter/ac413b2b-4feb-11f1-abca-2c54536568a9.pdf"
+    }
+   ]
+  },
+  {
+   "player": "Germie Bernard",
+   "league": "nfl",
+   "league_key": "nfl",
+   "stat": "rec_yds",
+   "line": 80,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITGBERNARD17-80",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITGBERNARD17-80",
+   "games": [
+    {
+     "date": "2026-12-14",
+     "opponent": "Jacksonville Jaguars",
+     "game_id": "steelers-at-jaguars-2026-reg-14",
+     "stat_value": 26,
+     "line": 80,
+     "cleared": false,
+     "minutes": null,
+     "source_url": "https://static.www.nfl.com/image/upload/v1797333865/gamecenter/ac413b2b-4feb-11f1-abca-2c54536568a9.pdf"
+    }
+   ]
+  },
+  {
+   "player": "Tre Jones",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 20,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-20",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-20",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 12,
+     "line": 20,
+     "cleared": false,
+     "minutes": 25.4333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 26.5167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 20,
+     "cleared": false,
+     "minutes": 20.0833,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 19,
+     "line": 20,
+     "cleared": false,
+     "minutes": 35.8167,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 20.45,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 13,
+     "line": 20,
+     "cleared": false,
+     "minutes": 18.9,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 10,
+     "line": 20,
+     "cleared": false,
+     "minutes": 23.6167,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 17,
+     "line": 20,
+     "cleared": false,
+     "minutes": 20.25,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 11,
+     "line": 20,
+     "cleared": false,
+     "minutes": 24.9667,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 13,
+     "line": 20,
+     "cleared": false,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Tre Jones",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 15,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-15",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-15",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 12,
+     "line": 15,
+     "cleared": false,
+     "minutes": 25.4333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 16,
+     "line": 15,
+     "cleared": true,
+     "minutes": 26.5167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 15,
+     "cleared": false,
+     "minutes": 20.0833,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 19,
+     "line": 15,
+     "cleared": true,
+     "minutes": 35.8167,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 16,
+     "line": 15,
+     "cleared": true,
+     "minutes": 20.45,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 13,
+     "line": 15,
+     "cleared": false,
+     "minutes": 18.9,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 10,
+     "line": 15,
+     "cleared": false,
+     "minutes": 23.6167,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 17,
+     "line": 15,
+     "cleared": true,
+     "minutes": 20.25,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 11,
+     "line": 15,
+     "cleared": false,
+     "minutes": 24.9667,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 13,
+     "line": 15,
+     "cleared": false,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Tre Jones",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 10,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-10",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-10",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 12,
+     "line": 10,
+     "cleared": true,
+     "minutes": 25.4333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 16,
+     "line": 10,
+     "cleared": true,
+     "minutes": 26.5167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 10,
+     "cleared": true,
+     "minutes": 20.0833,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 19,
+     "line": 10,
+     "cleared": true,
+     "minutes": 35.8167,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 16,
+     "line": 10,
+     "cleared": true,
+     "minutes": 20.45,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 13,
+     "line": 10,
+     "cleared": true,
+     "minutes": 18.9,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 10,
+     "line": 10,
+     "cleared": true,
+     "minutes": 23.6167,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 17,
+     "line": 10,
+     "cleared": true,
+     "minutes": 20.25,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 11,
+     "line": 10,
+     "cleared": true,
+     "minutes": 24.9667,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 13,
+     "line": 10,
+     "cleared": true,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Patrick Williams",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 15,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-15",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-15",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 6,
+     "line": 15,
+     "cleared": false,
+     "minutes": 23.05,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 7,
+     "line": 15,
+     "cleared": false,
+     "minutes": 18.5,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 11,
+     "line": 15,
+     "cleared": false,
+     "minutes": 14.55,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 5,
+     "line": 15,
+     "cleared": false,
+     "minutes": 24.25,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 8,
+     "line": 15,
+     "cleared": false,
+     "minutes": 16.6333,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 6,
+     "line": 15,
+     "cleared": false,
+     "minutes": 13.6667,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 5,
+     "line": 15,
+     "cleared": false,
+     "minutes": 18.3,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 0,
+     "line": 15,
+     "cleared": false,
+     "minutes": 18.3667,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 3,
+     "line": 15,
+     "cleared": false,
+     "minutes": 15.8167,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 10,
+     "line": 15,
+     "cleared": false,
+     "minutes": 21.9,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Patrick Williams",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 10,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-10",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-10",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 6,
+     "line": 10,
+     "cleared": false,
+     "minutes": 23.05,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 7,
+     "line": 10,
+     "cleared": false,
+     "minutes": 18.5,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 11,
+     "line": 10,
+     "cleared": true,
+     "minutes": 14.55,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 5,
+     "line": 10,
+     "cleared": false,
+     "minutes": 24.25,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 8,
+     "line": 10,
+     "cleared": false,
+     "minutes": 16.6333,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 6,
+     "line": 10,
+     "cleared": false,
+     "minutes": 13.6667,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 5,
+     "line": 10,
+     "cleared": false,
+     "minutes": 18.3,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 0,
+     "line": 10,
+     "cleared": false,
+     "minutes": 18.3667,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 3,
+     "line": 10,
+     "cleared": false,
+     "minutes": 15.8167,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 10,
+     "line": 10,
+     "cleared": true,
+     "minutes": 21.9,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Norman Powell",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 25,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-25",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-25",
+   "games": [
+    {
+     "date": "2026-10-28",
+     "opponent": "NYK",
+     "game_id": "0022600137",
+     "stat_value": 30,
+     "line": 25,
+     "cleared": true,
+     "minutes": 36.6667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600137/box-score"
+    },
+    {
+     "date": "2026-10-30",
+     "opponent": "BOS",
+     "game_id": "0022600016",
+     "stat_value": 16,
+     "line": 25,
+     "cleared": false,
+     "minutes": 30.9667,
+     "source_url": "https://www.nba.com/game/chi-vs-bos-0022600016/box-score"
+    },
+    {
+     "date": "2026-11-02",
+     "opponent": "PHI",
+     "game_id": "0022600163",
+     "stat_value": 18,
+     "line": 25,
+     "cleared": false,
+     "minutes": 28.6833,
+     "source_url": "https://www.nba.com/game/chi-vs-phi-0022600163/box-score"
+    },
+    {
+     "date": "2026-11-04",
+     "opponent": "NYK",
+     "game_id": "0022600177",
+     "stat_value": 12,
+     "line": 25,
+     "cleared": false,
+     "minutes": 22.1333,
+     "source_url": "https://www.nba.com/game/chi-vs-nyk-0022600177/box-score"
+    },
+    {
+     "date": "2026-11-14",
+     "opponent": "MIN",
+     "game_id": "0022600235",
+     "stat_value": 24,
+     "line": 25,
+     "cleared": false,
+     "minutes": 30.1,
+     "source_url": "https://www.nba.com/game/chi-vs-min-0022600235/box-score"
+    },
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 27,
+     "line": 25,
+     "cleared": true,
+     "minutes": 32.95,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 17,
+     "line": 25,
+     "cleared": false,
+     "minutes": 26.45,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 16,
+     "line": 25,
+     "cleared": false,
+     "minutes": 32.6333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 25,
+     "cleared": false,
+     "minutes": 26.4833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 34,
+     "line": 25,
+     "cleared": true,
+     "minutes": 34.25,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Norman Powell",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 20,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-20",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-20",
+   "games": [
+    {
+     "date": "2026-10-28",
+     "opponent": "NYK",
+     "game_id": "0022600137",
+     "stat_value": 30,
+     "line": 20,
+     "cleared": true,
+     "minutes": 36.6667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600137/box-score"
+    },
+    {
+     "date": "2026-10-30",
+     "opponent": "BOS",
+     "game_id": "0022600016",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 30.9667,
+     "source_url": "https://www.nba.com/game/chi-vs-bos-0022600016/box-score"
+    },
+    {
+     "date": "2026-11-02",
+     "opponent": "PHI",
+     "game_id": "0022600163",
+     "stat_value": 18,
+     "line": 20,
+     "cleared": false,
+     "minutes": 28.6833,
+     "source_url": "https://www.nba.com/game/chi-vs-phi-0022600163/box-score"
+    },
+    {
+     "date": "2026-11-04",
+     "opponent": "NYK",
+     "game_id": "0022600177",
+     "stat_value": 12,
+     "line": 20,
+     "cleared": false,
+     "minutes": 22.1333,
+     "source_url": "https://www.nba.com/game/chi-vs-nyk-0022600177/box-score"
+    },
+    {
+     "date": "2026-11-14",
+     "opponent": "MIN",
+     "game_id": "0022600235",
+     "stat_value": 24,
+     "line": 20,
+     "cleared": true,
+     "minutes": 30.1,
+     "source_url": "https://www.nba.com/game/chi-vs-min-0022600235/box-score"
+    },
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 27,
+     "line": 20,
+     "cleared": true,
+     "minutes": 32.95,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 17,
+     "line": 20,
+     "cleared": false,
+     "minutes": 26.45,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 16,
+     "line": 20,
+     "cleared": false,
+     "minutes": 32.6333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 20,
+     "cleared": false,
+     "minutes": 26.4833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 34,
+     "line": 20,
+     "cleared": true,
+     "minutes": 34.25,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Norman Powell",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 15,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-15",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-15",
+   "games": [
+    {
+     "date": "2026-10-28",
+     "opponent": "NYK",
+     "game_id": "0022600137",
+     "stat_value": 30,
+     "line": 15,
+     "cleared": true,
+     "minutes": 36.6667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600137/box-score"
+    },
+    {
+     "date": "2026-10-30",
+     "opponent": "BOS",
+     "game_id": "0022600016",
+     "stat_value": 16,
+     "line": 15,
+     "cleared": true,
+     "minutes": 30.9667,
+     "source_url": "https://www.nba.com/game/chi-vs-bos-0022600016/box-score"
+    },
+    {
+     "date": "2026-11-02",
+     "opponent": "PHI",
+     "game_id": "0022600163",
+     "stat_value": 18,
+     "line": 15,
+     "cleared": true,
+     "minutes": 28.6833,
+     "source_url": "https://www.nba.com/game/chi-vs-phi-0022600163/box-score"
+    },
+    {
+     "date": "2026-11-04",
+     "opponent": "NYK",
+     "game_id": "0022600177",
+     "stat_value": 12,
+     "line": 15,
+     "cleared": false,
+     "minutes": 22.1333,
+     "source_url": "https://www.nba.com/game/chi-vs-nyk-0022600177/box-score"
+    },
+    {
+     "date": "2026-11-14",
+     "opponent": "MIN",
+     "game_id": "0022600235",
+     "stat_value": 24,
+     "line": 15,
+     "cleared": true,
+     "minutes": 30.1,
+     "source_url": "https://www.nba.com/game/chi-vs-min-0022600235/box-score"
+    },
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 27,
+     "line": 15,
+     "cleared": true,
+     "minutes": 32.95,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 17,
+     "line": 15,
+     "cleared": true,
+     "minutes": 26.45,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 16,
+     "line": 15,
+     "cleared": true,
+     "minutes": 32.6333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 15,
+     "cleared": false,
+     "minutes": 26.4833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 34,
+     "line": 15,
+     "cleared": true,
+     "minutes": 34.25,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Norman Powell",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 10,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-10",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-10",
+   "games": [
+    {
+     "date": "2026-10-28",
+     "opponent": "NYK",
+     "game_id": "0022600137",
+     "stat_value": 30,
+     "line": 10,
+     "cleared": true,
+     "minutes": 36.6667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600137/box-score"
+    },
+    {
+     "date": "2026-10-30",
+     "opponent": "BOS",
+     "game_id": "0022600016",
+     "stat_value": 16,
+     "line": 10,
+     "cleared": true,
+     "minutes": 30.9667,
+     "source_url": "https://www.nba.com/game/chi-vs-bos-0022600016/box-score"
+    },
+    {
+     "date": "2026-11-02",
+     "opponent": "PHI",
+     "game_id": "0022600163",
+     "stat_value": 18,
+     "line": 10,
+     "cleared": true,
+     "minutes": 28.6833,
+     "source_url": "https://www.nba.com/game/chi-vs-phi-0022600163/box-score"
+    },
+    {
+     "date": "2026-11-04",
+     "opponent": "NYK",
+     "game_id": "0022600177",
+     "stat_value": 12,
+     "line": 10,
+     "cleared": true,
+     "minutes": 22.1333,
+     "source_url": "https://www.nba.com/game/chi-vs-nyk-0022600177/box-score"
+    },
+    {
+     "date": "2026-11-14",
+     "opponent": "MIN",
+     "game_id": "0022600235",
+     "stat_value": 24,
+     "line": 10,
+     "cleared": true,
+     "minutes": 30.1,
+     "source_url": "https://www.nba.com/game/chi-vs-min-0022600235/box-score"
+    },
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 27,
+     "line": 10,
+     "cleared": true,
+     "minutes": 32.95,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 17,
+     "line": 10,
+     "cleared": true,
+     "minutes": 26.45,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 16,
+     "line": 10,
+     "cleared": true,
+     "minutes": 32.6333,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 10,
+     "cleared": true,
+     "minutes": 26.4833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 34,
+     "line": 10,
+     "cleared": true,
+     "minutes": 34.25,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Nic Claxton",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 15,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-15",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-15",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 11,
+     "line": 15,
+     "cleared": false,
+     "minutes": 28.8167,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 6,
+     "line": 15,
+     "cleared": false,
+     "minutes": 23.1167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 15,
+     "cleared": false,
+     "minutes": 28.6667,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 7,
+     "line": 15,
+     "cleared": false,
+     "minutes": 17.7833,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 4,
+     "line": 15,
+     "cleared": false,
+     "minutes": 16.7667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 4,
+     "line": 15,
+     "cleared": false,
+     "minutes": 16.5333,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 11,
+     "line": 15,
+     "cleared": false,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 5,
+     "line": 15,
+     "cleared": false,
+     "minutes": 23.7833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 15,
+     "line": 15,
+     "cleared": true,
+     "minutes": 23.5167,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 6,
+     "line": 15,
+     "cleared": false,
+     "minutes": 24.9333,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Nic Claxton",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 10,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-10",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-10",
+   "games": [
+    {
+     "date": "2026-11-20",
+     "opponent": "WAS",
+     "game_id": "0022600047",
+     "stat_value": 11,
+     "line": 10,
+     "cleared": true,
+     "minutes": 28.8167,
+     "source_url": "https://www.nba.com/game/was-vs-chi-0022600047/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 6,
+     "line": 10,
+     "cleared": false,
+     "minutes": 23.1167,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-25",
+     "opponent": "CHA",
+     "game_id": "0022600056",
+     "stat_value": 10,
+     "line": 10,
+     "cleared": true,
+     "minutes": 28.6667,
+     "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 7,
+     "line": 10,
+     "cleared": false,
+     "minutes": 17.7833,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 4,
+     "line": 10,
+     "cleared": false,
+     "minutes": 16.7667,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 4,
+     "line": 10,
+     "cleared": false,
+     "minutes": 16.5333,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 11,
+     "line": 10,
+     "cleared": true,
+     "minutes": 17.7,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 5,
+     "line": 10,
+     "cleared": false,
+     "minutes": 23.7833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 15,
+     "line": 10,
+     "cleared": true,
+     "minutes": 23.5167,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 6,
+     "line": 10,
+     "cleared": false,
+     "minutes": 24.9333,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  },
+  {
+   "player": "Jalen Smith",
+   "league": "nba",
+   "league_key": "nba",
+   "stat": "points",
+   "line": 15,
+   "line_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-15",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-15",
+   "games": [
+    {
+     "date": "2026-11-16",
+     "opponent": "CLE",
+     "game_id": "0022600246",
+     "stat_value": 17,
+     "line": 15,
+     "cleared": true,
+     "minutes": 27.75,
+     "source_url": "https://www.nba.com/game/chi-vs-cle-0022600246/box-score"
+    },
+    {
+     "date": "2026-11-18",
+     "opponent": "BKN",
+     "game_id": "0022600262",
+     "stat_value": 14,
+     "line": 15,
+     "cleared": false,
+     "minutes": 20.8167,
+     "source_url": "https://www.nba.com/game/chi-vs-bkn-0022600262/box-score"
+    },
+    {
+     "date": "2026-11-23",
+     "opponent": "CLE",
+     "game_id": "0022600292",
+     "stat_value": 11,
+     "line": 15,
+     "cleared": false,
+     "minutes": 24.8833,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600292/box-score"
+    },
+    {
+     "date": "2026-11-28",
+     "opponent": "IND",
+     "game_id": "0022600299",
+     "stat_value": 9,
+     "line": 15,
+     "cleared": false,
+     "minutes": 30.2167,
+     "source_url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
+    },
+    {
+     "date": "2026-12-01",
+     "opponent": "NYK",
+     "game_id": "0022600322",
+     "stat_value": 26,
+     "line": 15,
+     "cleared": true,
+     "minutes": 31.2333,
+     "source_url": "https://www.nba.com/game/nyk-vs-chi-0022600322/box-score"
+    },
+    {
+     "date": "2026-12-03",
+     "opponent": "CLE",
+     "game_id": "0022600338",
+     "stat_value": 13,
+     "line": 15,
+     "cleared": false,
+     "minutes": 25.6667,
+     "source_url": "https://www.nba.com/game/cle-vs-chi-0022600338/box-score"
+    },
+    {
+     "date": "2026-12-07",
+     "opponent": "BKN",
+     "game_id": "0022601214",
+     "stat_value": 2,
+     "line": 15,
+     "cleared": false,
+     "minutes": 18.3,
+     "source_url": "https://www.nba.com/game/bkn-vs-chi-0022601214/box-score"
+    },
+    {
+     "date": "2026-12-10",
+     "opponent": "ORL",
+     "game_id": "0022601217",
+     "stat_value": 14,
+     "line": 15,
+     "cleared": false,
+     "minutes": 23.9833,
+     "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score"
+    },
+    {
+     "date": "2026-12-13",
+     "opponent": "HOU",
+     "game_id": "0022600352",
+     "stat_value": 4,
+     "line": 15,
+     "cleared": false,
+     "minutes": 24.4833,
+     "source_url": "https://www.nba.com/game/hou-vs-chi-0022600352/box-score"
+    },
+    {
+     "date": "2026-12-14",
+     "opponent": "MIA",
+     "game_id": "0022600359",
+     "stat_value": 4,
+     "line": 15,
+     "cleared": false,
+     "minutes": 28.55,
+     "source_url": "https://www.nba.com/game/mia-vs-chi-0022600359/box-score"
+    }
+   ]
+  }
+ ],
  "counts": {
-  "players": 0,
-  "games_rows": 0
+  "players": 32,
+  "games_rows": 267,
+  "log_rows_by_league": {
+   "nba": 10185,
+   "ncaab_m": 49216,
+   "ncaab_w": 47641,
+   "ncaaf": 73,
+   "nfl": 427
+  }
  },
- "source_note": "game rows come from official NBA box scores (data/game_logs/nba/*.jsonl, each row carries its own box-score source_url + payload sha256)"
+ "leagues_with_logs": [
+  "nba",
+  "ncaab_m",
+  "ncaab_w",
+  "ncaaf",
+  "nfl"
+ ],
+ "source_note": "game rows come from official league box scores under data/game_logs/<league>/*.jsonl, each row carrying its own box-score source_url + payload sha256; a league with no rows there is absent, never inferred"
 }

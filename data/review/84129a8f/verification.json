@@ -1,0 +1,112 @@
+{
+  "base_at_verification": "1e603abdfe1df9ac046cc3c286fd7d454d3ef68b",
+  "branch": "arena/84129a8f-zencoryx3",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_demo_reconcile.py tests/test_a8bcc84c_demo_safety.py -q",
+      "exit_code": 0,
+      "result": "29 passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/ python/tests/ -q",
+      "exit_code": 0,
+      "result": "744 passed, 3 skipped, 15 subtests passed"
+    },
+    {
+      "command": ".venv/bin/python -m pipeline.cli check-site",
+      "exit_code": 0,
+      "result": {
+        "checked_at": "2026-12-18T22:53:49Z",
+        "checks": {
+          "data_files": 29,
+          "data_files_parsed": 29,
+          "data_links": 18,
+          "gate_honesty": true,
+          "internal_links": 137,
+          "ledger": {
+            "entries": 23,
+            "head": "d61719966ac0176f",
+            "ok": true
+          },
+          "prereg_verified": 10,
+          "secret_scan_hits": 0
+        },
+        "failures": [],
+        "ok": true,
+        "pages": 33
+      }
+    },
+    {
+      "command": "python3 scripts/demo_reconcile.py --output /tmp/zencoryx-actual-final-strict.json",
+      "exit_code": 2,
+      "meaning": "Expected fail-closed result; strict mode did not pass."
+    },
+    {
+      "command": "python3 scripts/demo_reconcile.py --audit-only --output data/review/84129a8f/reconciliation.json --markdown reports/demo-reconciliation.md --commit 1e603abdfe1df9ac046cc3c286fd7d454d3ef68b",
+      "exit_code": 0,
+      "meaning": "Audit artifacts written only; this is not a reconciliation pass."
+    }
+  ],
+  "generated_at": "2026-12-18T22:54:00Z",
+  "generated_side_effects": "Timestamp-only test/check changes in artifacts/site_check.json, data/morning/report-2026-12-17.json, docs/data/flagged.json, docs/data/morning_props.json, and docs/data/sources.json were restored exactly from the tested head; no generated shared output is included.",
+  "head_at_verification": "c4edfded608d78ab28712b72439a1382a1e06e17",
+  "limitations": [
+    "No credential read/use, network endpoint refetch, order submission, connected-app call, or independent official-result verification.",
+    "Committed auth_ok and OBSERVED labels are not independent account verification.",
+    "Later scheduled snapshots require a new run; this report does not claim to describe them."
+  ],
+  "pending": [
+    "GitHub PR checks",
+    "Merge",
+    "GitHub Pages deployment and deployed-content verification"
+  ],
+  "reconciliation": {
+    "account_verified": false,
+    "coverage": {
+      "all_ledger_rows_have_known_type": true,
+      "all_trade_rows_classified": true,
+      "blockers": 70,
+      "classifications": {
+        "LOCAL_SETTLED_ARITHMETIC": 4,
+        "REJECTED_NO_ORDER": 10,
+        "UNRECONCILED_NO_FILL": 53,
+        "UNRECONCILED_RESTING": 8
+      },
+      "issues_by_code": {
+        "EXCHANGE_ENDPOINTS_NOT_REFETCHED": 1,
+        "EXECUTED_ORDER_MARKED_NO_FILL": 53,
+        "EXECUTED_ORDER_MARKED_RESTING": 8,
+        "FEE_PROVENANCE_UNVERIFIED": 1,
+        "POSITION_WITH_ZERO_RECORDED_FILL": 8,
+        "PRE_TIP_PUBLICATION_NOT_VERIFIED": 1,
+        "SUMMARY_OPEN_TOTAL_MISMATCH": 1
+      },
+      "ledger_rows_by_type": {
+        "adoption": 61,
+        "no_fill": 53,
+        "order": 4,
+        "order_error": 10,
+        "pick": 14,
+        "settlement": 4
+      },
+      "ledger_rows_total": 146,
+      "local_settled_rows": 4,
+      "raw_open_rows_including_resting": 8,
+      "raw_settled_rows": 4,
+      "trade_rows_classified": 75,
+      "trade_rows_total": 75,
+      "warnings": 3
+    },
+    "markdown_sha256": "f0f8eaad271f01ba6f8d59418a70572532ba6d9f91eab4570643e7fc821b20e4",
+    "promotion_allowed": false,
+    "report_sha256": "5860a5b6df5b5e1578e3c3aa167856d2709cba54fcb428936eb11432c2b1a137",
+    "snapshot_concordance": {
+      "portfolio_matches_summary": true,
+      "probe_matches_summary": true
+    },
+    "status": "FAIL_CLOSED"
+  },
+  "schema_version": "1.0",
+  "scope": "Local offline verification at the recorded head/base; GitHub CI, merge, and Pages are pending. Point-in-time evidence for the declared input snapshot.",
+  "source_snapshot": "1e603abdfe1df9ac046cc3c286fd7d454d3ef68b"
+}

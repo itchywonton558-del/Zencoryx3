@@ -1,0 +1,43 @@
+name: Kalshi demo auth check (read-only)
+
+# One signed GET /portfolio/balance against the Kalshi DEMO hosts.
+# Reports only whether authentication succeeded. Places NO orders.
+# Secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY are read from repo secrets and
+# are never printed or committed. Runs manually (workflow_dispatch) only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kalshi-auth-check
+  cancel-in-progress: false
+
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: python -m pip install --quiet requests cryptography
+
+      - name: Read-only authentication check
+        run: python scripts/kalshi_auth_check.py
+
+      - name: Upload status (no secrets)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalshi-auth-check
+          path: artifacts/auth_check/kalshi_auth_check.json
+          if-no-files-found: warn
