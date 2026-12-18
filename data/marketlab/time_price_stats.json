@@ -1,0 +1,127 @@
+{
+ "generated_at": "2026-12-18T22:57:48Z",
+ "question": "relationship between time and price for event contracts and 15m rolling (perp-like) contracts",
+ "method": {
+  "price": "two-sided mid (0<yes_bid, yes_ask<100) or last trade; one-sided dust never priced",
+  "jump": "|delta mid| >= 0.1 between consecutive usable observations (gap <= 6h)",
+  "vol_scaling": "|delta| scaled by sqrt(1800s / dt) to a 30-minute step",
+  "ttc": "close_time - ts taken from the record; candle rows have no close_time -> excluded from ttc buckets"
+ },
+ "sources": {
+  "ticks": "data/site/kalshi/ticks.jsonl (recorded public Kalshi demo snapshots)",
+  "candles": "data/marketlab/candles/*.jsonl (demo-api /markets/candlesticks, 60s periods)"
+ },
+ "counts": {
+  "tick_rows": 19106,
+  "tick_rows_dust_unpriced": 10375,
+  "candle_rows": 2564,
+  "candle_rows_priced": 1686,
+  "markets_analyzed": 1322,
+  "delta_obs": 4576
+ },
+ "vol_term_structure_by_time_to_close": {
+  "0-15m": {
+   "obs": 2,
+   "median_abs_delta_30m": 0.3185,
+   "jump_rate_per_obs": 1.0
+  },
+  "15-60m": {
+   "obs": 3,
+   "median_abs_delta_30m": 0.0,
+   "jump_rate_per_obs": 0.0
+  },
+  "1-6h": {
+   "obs": 27,
+   "median_abs_delta_30m": 0.0704,
+   "jump_rate_per_obs": 0.5556
+  },
+  "6-24h": {
+   "obs": 365,
+   "median_abs_delta_30m": 0.0038,
+   "jump_rate_per_obs": 0.1425
+  },
+  ">24h": {
+   "obs": 2912,
+   "median_abs_delta_30m": 0.0048,
+   "jump_rate_per_obs": 0.0333
+  }
+ },
+ "jump_rate_by_hour_utc": {
+  "0": 0,
+  "1": 33,
+  "2": 12,
+  "3": 9,
+  "4": 26,
+  "5": 43,
+  "6": 10,
+  "7": 7,
+  "8": 0,
+  "9": 0,
+  "10": 7,
+  "11": 0,
+  "12": 0,
+  "13": 0,
+  "14": 0,
+  "15": 0,
+  "16": 0,
+  "17": 9,
+  "18": 8,
+  "19": 0,
+  "20": 0,
+  "21": 0,
+  "22": 2,
+  "23": 0
+ },
+ "post_jump_reversion_probe": {
+  "jumps_with_followup": 273,
+  "revert_share": 0.524,
+  "followup_intervals": 530,
+  "note": "exploratory: share of jumps whose next<=3 deltas sum opposite to the jump. Not a strategy."
+ },
+ "family_summary": {
+  "crypto-15m (perp-like)": {
+   "obs": 25,
+   "median_abs_delta": 0.01,
+   "mean_delta": -0.0108,
+   "jump_rate": 0.4,
+   "autocorr_lag1": -0.501
+  },
+  "football-event": {
+   "obs": 194,
+   "median_abs_delta": 0.005,
+   "mean_delta": 0.0324,
+   "jump_rate": 0.1907,
+   "autocorr_lag1": -0.249
+  },
+  "nba-event": {
+   "obs": 2844,
+   "median_abs_delta": 0.005,
+   "mean_delta": 0.00771,
+   "jump_rate": 0.0531,
+   "autocorr_lag1": -0.146
+  },
+  "ncaab-event": {
+   "obs": 117,
+   "median_abs_delta": 0.01,
+   "mean_delta": 0.03726,
+   "jump_rate": 0.0855,
+   "autocorr_lag1": 0.044
+  },
+  "other": {
+   "obs": 731,
+   "median_abs_delta": 0.01,
+   "mean_delta": 0.01363,
+   "jump_rate": 0.1984,
+   "autocorr_lag1": -0.335
+  },
+  "other-sports-event": {
+   "obs": 665,
+   "median_abs_delta": 0.015,
+   "mean_delta": -0.00023,
+   "jump_rate": 0.0737,
+   "autocorr_lag1": -0.263
+  }
+ },
+ "exploratory": true,
+ "strategy_claimed": false
+}

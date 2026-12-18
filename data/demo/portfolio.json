@@ -1,8 +1,19 @@
 {
- "balance_cents": 498615,
- "balance_dollars": "4986.1527",
- "portfolio_value_cents": 750,
+ "balance_cents": 498586,
+ "balance_dollars": "4985.8689",
+ "portfolio_value_cents": 782,
  "positions": [
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.013800",
+   "last_updated_ts": "2026-12-18T22:54:35.688191Z",
+   "market_exposure_dollars": "0.270000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
+   "total_traded_dollars": "0.270000"
+  },
   {
    "exchange_index": 0,
    "fees_paid_dollars": "0.004000",
@@ -94,6 +105,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-18T22:53:24Z",
- "updated_ts": 1797634404
+ "ts": "2026-12-18T22:58:34Z",
+ "updated_ts": 1797634714
 }

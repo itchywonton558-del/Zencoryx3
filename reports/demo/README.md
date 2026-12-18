@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-18T22:53:24Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-18T22:58:34Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -8,8 +8,8 @@ Generated: 2026-12-18T22:53:24Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
 | Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
-| Balance | 4986.1527 (498615¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | 750¢ | same |
+| Balance | 4985.8689 (498586¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Portfolio value | 782¢ | same |
 
 ## Trades
 
@@ -90,6 +90,7 @@ Generated: 2026-12-18T22:53:24Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 73 | 2026-12-18T22:41:07.923385Z | KXCS2GAME | `KXCS2GAME-26DEC181400HOTUBBL-BBL` | None¢/Nonemin | yes | None¢ | 01a28b50-efb8-7685-b190-6a856cf72492 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXCS2GAME-26DEC181400HOTUBBL-BBL) |
 | 74 | 2026-12-18T22:39:48.385931Z | KXBTCD | `KXBTCD-26DEC1917-T46249.99` | None¢/Nonemin | yes | None¢ | 01a28b4f-bb20-7cee-8c9b-6865cc2d0b25 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1917-T46249.99) |
 | 75 | 2026-12-18T22:39:48.28553Z | KXBTCD | `KXBTCD-26DEC1917-T46499.99` | None¢/Nonemin | yes | None¢ | 01a28b4f-bb20-7f0b-9072-58a668fe571b | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1917-T46499.99) |
+| 76 | 2026-12-18T22:54:35.688191Z | KXNCAAMBTOTAL | `KXNCAAMBTOTAL-26DEC18CSUNEV-177` | None¢/Nonemin | yes | None¢ | 01a28b5d-43f8-701e-871a-3d8ea6432884 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-177) |
 
 Settled: 4 · won: 3 · net PnL: **$0.14** · fees: $0.06 · open: 0 · rejected: 10
 
@@ -103,7 +104,7 @@ Settled: 4 · won: 3 · net PnL: **$0.14** · fees: $0.06 · open: 0 · rejected
 
 ## Tamper-evident ledger
 
-- entries: 146 · head `24749b0b87d88659891a6ed0f08d1b97f159c9e8c8c4f6bc380105987fc6a8eb` · recomputed locally: **VERIFIED**
+- entries: 147 · head `2b981e01fbe4da32d99897adc6759bdf3bbd246148ae3b86a893666843494091` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
