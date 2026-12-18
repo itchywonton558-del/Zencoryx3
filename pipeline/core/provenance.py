@@ -42,6 +42,9 @@ FRESHNESS_HOURS: dict[str, float] = {
     "player_game_log": 24.0,
     "kalshi_market": 0.05,   # 3 minutes: market data dies fast
     "kalshi_orderbook": 0.05,
+    # A market resolution is permanent once published by the exchange, so the evidence
+    # window is generous — but still bounded, so a stale capture cannot settle a trade.
+    "kalshi_resolution": 168.0,
     "arena_coordinates": 24 * 365.0,
 }
 
