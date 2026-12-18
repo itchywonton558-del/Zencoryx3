@@ -3456,7 +3456,7 @@ SHA-256; values that cannot be confirmed stay blank and flagged; no inferred num
 | 24596-4 | Runner workflow `.github/workflows/multi_web_collect.yml` (new file only): dispatch + daily cron, browser-UA, pytest gate, `[skip ci]` data commits; capture verbatim run evidence | done | arena-24596e76 | `.github/workflows/multi_web_collect.yml` (new) |
 | 24596-5 | Publish the new feeds without shared-file edits: new builder + new page + nav handled per integration rules (request if `site.js` append is needed) | done | arena-24596e76 | new files only (+ logged request) |
 | 24596-6 | Verification pass (both suites, check-site, secret scan, row-provenance audit) + sources/irregularities record | done | arena-24596e76 | `reports/verification-2026-12-18-24596e76.md` (new), this section |
-| 24596-7 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-24596e76 | PR + this section |
+| 24596-7 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | done | arena-24596e76 | PR + this section |
 
 ### Requests to owning sessions (not edited here)
 - **REQ-24596-01 (integration owner):** after this session's PR merges, add a nav link to the new
@@ -3478,6 +3478,13 @@ SHA-256; values that cannot be confirmed stay blank and flagged; no inferred num
   nav link = REQ-24596-01); 24596-6 report at `reports/verification-2026-12-18-24596e76.md`.
   Suite 668 passed / 24 passed / check-site ok (32 pages). Known gap: NCAAF history is
   current-week only (dated football scoreboards 404) — 3 FBS rows published.
+- **24596-7 merged:** PR [#159](https://github.com/itchywonton558-del/Zencoryx3/pull/159) —
+  CI `tests + site checks` pass (2m22s), merged **2026-12-18T10:05:22Z** as `38099d0`.
+  Pages deploy run [50272490334→50272490339](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50272490339)
+  success, Pages API `status=built`. Main was merged into the branch first (union-resolved
+  COORDINATION.md); `docs/data/live_console.json` was rebuilt (unmodified builder) to clear the
+  stale-capture test main left red. New page live: `docs/collected-feeds.html` (nav link =
+  REQ-24596-01).
 ---
 
 ## Session arena-176d26d3 (branch `arena/176d26d3-zencoryx3`) — 2026-12-18
