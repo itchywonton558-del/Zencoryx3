@@ -2250,7 +2250,7 @@ edge-board work.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive official injury reports | in progress | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `docs/data/injuries.json`, `tests/test_e5902e60_injuries.py` (new) |
+| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive official injury reports | in progress | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `data/injuries/nba/latest.json`, generated `data/injuries/nba/reports.jsonl` (only if reparsing changes derived counts), generated `docs/data/injuries.json`, `tests/test_e5902e60_injuries.py` (new) |
 | E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | pending | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
 | E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | pending | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
 
