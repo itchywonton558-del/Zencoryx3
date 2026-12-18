@@ -5082,3 +5082,15 @@ Assigned branch `arena/c115ff0d-zencoryx3`, base `3f671ac9ab5966f500c0dbc252e511
 ### PR #182 third merge sync (2026-12-18)
 
 - Main advanced to `e9a0371f2b5602b258cb834d13692a55b8c6a570` during integration (including PR #188 and owner-fix records), so the PR was again conflicting. Merged current main; only `COORDINATION.md` conflicted and was resolved by union, retaining both histories. The prior exact-head CI runs passed; this new synced head will receive fresh checks. Vercel remains rate-limited.
+## Session `arena/51abf57f-zencoryx3` — independent execution-correct time–price replay (2026-12-18)
+
+Claim recorded before implementation. GitHub/local evidence only; no connected-app calls, credentials, orders, or shared site/data edits.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 51-1 | Independent corrected replay of the recorded time–price jump hypothesis: actual opposite-side asks, no lookahead, chronological holdout, fee/slippage stress, settlement provenance, robustness critique | claimed | arena-51abf57f | `research_validation/arena_51abf57f/**` (new), `tests/test_research_validation_51abf57f.py` (new), `reports/verification-2026-12-18-51abf57f.md` (new), this section |
+| 51-2 | Verification, PR → main, merge only with green checks, Pages/probe confirmation, and result record | claimed | arena-51abf57f | PR/deploy metadata + this section |
+
+Non-overlap: do not edit `scripts/time_price_d32410b4.py`, its existing output/report, other time-price studies, `marketlab/**`, `pipeline/**`, `relay/**`, workflows, shared navigation, generated site feeds, credentials, or existing preregistrations. The recently merged D2 replay is read-only input/context. Cross-scope request to its owner: the existing momentum control derives the opposite contract price as `100 - fade_ask`; this session will independently test the correct `no_ask`/`yes_ask` execution fields in new files and request the owner reconcile the original replay. No official sports value, account state, or profitable strategy is inferred.
+
+Input contract: committed `data/site/kalshi/ticks.jsonl` and `data/marketlab/resolutions.json` only; all outputs are `RECORDED-REPLAY`, never live account evidence or bet authorization. The protocol and its SHA-256 sidecar must be frozen before the first evaluation. Missing quotes, sizes, timestamps, or official results remain explicit skips/nulls.
