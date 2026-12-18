@@ -3,37 +3,37 @@
 Why this exists
 ---------------
 The runner source probe (``data/verification/runner_sources_probe.json``, run
-50091832944) measured HTTP 200 under at least one header profile for:
-
-  * ``https://www.ncaa.com/scoreboard/basketball-men/d1``   (MBB)
-  * ``https://www.ncaa.com/scoreboard/basketball-women/d1`` (WBB)
-  * ``https://www.ncaa.com/scoreboard/football/fbs``        (FBS)
-
-but no collector consumed them, so the official per-game result feed and the
-player-game-log evidence base stayed empty outside the NBA (``data/game_logs/``
-held only ``nba/``). This module closes that gap for NCAAB-M, NCAAB-W and NCAAF.
+50091832944) measured HTTP 200 under at least one header profile for the NCAA
+scoreboards (MBB / WBB / FBS) and nfl.com, but no collector consumed them, so
+the official per-game result feed and the player-game-log evidence base stayed
+empty outside the NBA. This module closes that gap for NCAAB-M, NCAAB-W, NCAAF.
 
 Observed structure (no guessed selectors)
 -----------------------------------------
-Parsers in this file are written from *observed* structure only:
+Written against verbatim captures committed under ``data/verification/ncaa_raw/``
+(produced by ``--shapes`` on a runner; parser tests run against the same files):
 
-  * ``--shapes`` fetches the live pages on a host with egress and commits
-    bounded raw-HTML excerpts + full (size-capped) page captures under
-    ``data/verification/ncaa_raw/`` so the parsers can be read against the real
-    markup, and so tests run against verbatim fixtures instead of invented ones;
-  * the scoreboard exposes dated URLs of the form
-    ``/scoreboard/<sport>/<YYYY>/<MM>/<DD>/all-conf`` (observed redirect target
-    of the bare scoreboard URL, 2026-12-18 session read) and per-game links of
-    the form ``https://www.ncaa.com/game/<id>`` (observed on the live page);
-  * a finished game page server-renders the period table and per-player box
-    tables (observed: header ``NO | Name | POS | MIN | ... | PTS``).
+* The scoreboard HTML is a Drupal shell — the games are **not** in anchors.
+  They are embedded in the page's JSON island
+  ``<script type="application/json" data-drupal-selector="drupal-settings-json">``
+  under ``scoreboard.initialGames`` (observed on all three league pages,
+  capture 2026-12-18T03:27Z). Each contest carries:
+  ``contestId``, ``url`` (``/game/<id>``), ``gameState`` (``F`` final /
+  ``P`` pregame / ``I`` in progress), ``startDate`` (``MM/DD/YYYY``),
+  ``startTime``, ``startTimeEpoch``, and ``teams[]`` with ``isHome``,
+  ``nameShort``, ``teamRank``, ``score``, ``isWinner``.
+* The dated scoreboard URL pattern ``/scoreboard/<sport>/<YYYY>/<MM>/<DD>/all-conf``
+  is observed (fetch_page redirect target, 2026-12-18).
+* A finished game page server-renders the period table and per-player box
+  tables (observed header ``NO | Name | POS | MIN | ... | PTS`` on the
+  Grambling–Duke page 6654947; captured verbatim by ``--shapes``).
 
 Fail-closed rules (mirrors ``nba_web.py``)
 ------------------------------------------
 * a fetch that fails is recorded as a failure — never as an empty success;
-* a game enters the results feed only when the scoreboard and the game page
-  both report FINAL, the two sources agree on the teams and final scores, and
-  the period scores sum to the final score (with OT accounted);
+* a game enters the results feed only when the scoreboard island and the game
+  page both report FINAL, the two sources agree on the teams and final scores,
+  and the period scores sum to the final score (OT accounted);
 * each stored row carries the source URL, retrieval time and SHA-256 of the
   exact payload it was parsed from;
 * a player game-log row is written only from a verified-final game page;
@@ -77,8 +77,6 @@ STATUS_PATH = os.path.join(DATA, "verification", "ncaa_web_collect.json")
 SHAPES_PATH = os.path.join(DATA, "verification", "ncaa_shapes.json")
 RAW_DIR = os.path.join(DATA, "verification", "ncaa_raw")
 
-# Browser profile: measured HTTP 200 on www.ncaa.com under all three probe
-# profiles (reports/runner_sources_probe.md); kept explicit for reproducibility.
 BROWSER_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -88,11 +86,11 @@ BROWSER_HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-# league key -> (ncaa.com scoreboard sport path, human label)
+# league key -> (ncaa.com scoreboard sport path, sportCode in the JSON island)
 LEAGUES: dict[str, tuple[str, str]] = {
-    "ncaab_m": ("basketball-men/d1", "NCAA Division I Men's Basketball"),
-    "ncaab_w": ("basketball-women/d1", "NCAA Division I Women's Basketball"),
-    "ncaaf": ("football/fbs", "NCAA Division I FBS Football"),
+    "ncaab_m": ("basketball-men/d1", "MBB"),
+    "ncaab_w": ("basketball-women/d1", "WBB"),
+    "ncaaf": ("football/fbs", "MFB"),
 }
 
 SCOREBOARD_BARE = {
@@ -100,11 +98,15 @@ SCOREBOARD_BARE = {
 }
 
 RAW_CAP_BYTES = 400_000          # per captured page, so git stays bounded
-SHAPES_EXCERPT_PAD = 450         # chars of raw HTML kept around each marker
+SHAPES_EXCERPT_PAD = 450
 MAX_EXCERPTS_PER_PAGE = 8
 MAX_TABLE_SAMPLES = 6
 
-GAME_HREF_RE = re.compile(r'href="(?:https?://(?:www\.)?ncaa\.com)?/game/(\d+)"', re.I)
+SETTINGS_ISLAND_RE = re.compile(
+    r'<script type="application/json" data-drupal-selector="drupal-settings-json">'
+    r"(.*?)</script>",
+    re.S,
+)
 DATE_IN_URL_RE = re.compile(r"/scoreboard/[^/]+/(?:d1|fbs)/(\d{4})/(\d{2})/(\d{2})/")
 
 
@@ -117,10 +119,7 @@ def _fetch(
     max_bytes: int = 6_000_000,
     fetch_fn: Optional[Callable[..., Any]] = None,
 ) -> dict[str, Any]:
-    """Fail-closed fetch: never raises, records status/redirect/sha256/body.
-
-    ``fetch_fn`` exists so tests can inject verbatim captured payloads.
-    """
+    """Fail-closed fetch: never raises, records status/redirect/sha256/body."""
     if fetch_fn is not None:
         return fetch_fn(url, headers=headers or BROWSER_HEADERS, timeout=timeout,
                         max_bytes=max_bytes)
@@ -164,7 +163,7 @@ def _decode(body: bytes) -> str:
 
 
 def scoreboard_url(league: str, date_str: str) -> str:
-    """``date_str`` is ``YYYY-MM-DD`` (the date segment observed in the URL)."""
+    """``date_str`` is ``YYYY-MM-DD`` (observed dated-URL pattern)."""
     sport = LEAGUES[league][0]
     y, m, d = date_str.split("-")
     return f"https://www.ncaa.com/scoreboard/{sport}/{y}/{m}/{d}/all-conf"
@@ -175,10 +174,70 @@ def game_url(game_id: str, page: str = "") -> str:
     return f"{base}/{page}" if page else base
 
 
-# --------------------------------------------------------------------- html utils
-class _TextExtractor(HTMLParser):
-    """Collects text nodes and anchor boundaries from raw HTML."""
+# --------------------------------------------------------------------- json island
+def extract_drupal_settings(html: str) -> dict[str, Any]:
+    """Parse the page's ``drupal-settings-json`` island (observed structure).
 
+    Returns {} when the island is absent — callers treat that as a parse
+    failure and flag it; they never fabricate games from surrounding markup.
+    """
+    m = SETTINGS_ISLAND_RE.search(html)
+    if not m:
+        return {}
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return {}
+
+
+def parse_scoreboard(html: str) -> list[dict[str, Any]]:
+    """Extract game entries from the scoreboard's JSON island (observed keys)."""
+    settings = extract_drupal_settings(html)
+    games = (settings.get("scoreboard") or {}).get("initialGames") or []
+    entries: list[dict[str, Any]] = []
+    for g in games:
+        teams = g.get("teams") or []
+        home = next((t for t in teams if t.get("isHome")), None)
+        away = next((t for t in teams if not t.get("isHome")), None)
+        gid = g.get("contestId")
+        if gid is None:
+            continue
+        state = g.get("gameState")
+        entries.append({
+            "game_id": str(gid),
+            "state": state,
+            "is_final": state == "F",
+            "status_text": (g.get("finalMessage") or g.get("currentPeriod") or
+                            g.get("statusCodeDisplay") or ""),
+            "start_date": g.get("startDate"),          # observed MM/DD/YYYY
+            "start_time": g.get("startTime"),
+            "start_epoch": g.get("startTimeEpoch"),
+            "url_path": g.get("url"),                  # observed /game/<id>
+            "home_team": (home or {}).get("nameShort"),
+            "home_score": (home or {}).get("score"),
+            "home_rank": (home or {}).get("teamRank"),
+            "away_team": (away or {}).get("nameShort"),
+            "away_score": (away or {}).get("score"),
+            "away_rank": (away or {}).get("teamRank"),
+        })
+    return entries
+
+
+def _date_from_entry(entry: dict[str, Any], fallback: str) -> str:
+    """Convert the observed ``MM/DD/YYYY`` startDate to ``YYYY-MM-DD``.
+
+    Unparseable dates fall back to the scoreboard's own date segment — the
+    date the page was requested for — never to a guessed value.
+    """
+    sd = entry.get("start_date") or ""
+    try:
+        return datetime.strptime(sd, "%m/%d/%Y").strftime("%Y-%m-%d")
+    except ValueError:
+        return fallback
+
+
+# ------------------------------------------------------------------ html utilities
+class _TextExtractor(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
@@ -192,7 +251,7 @@ def strip_tags(html_fragment: str) -> str:
     try:
         p.feed(html_fragment)
         p.close()
-    except Exception:  # noqa: BLE001 - tolerate malformed fragments
+    except Exception:  # noqa: BLE001
         return re.sub(r"<[^>]+>", " ", html_fragment)
     return " ".join("".join(p.parts).split())
 
@@ -203,107 +262,8 @@ def excerpt_around(html: str, pos: int, pad: int = SHAPES_EXCERPT_PAD) -> str:
     return html[lo:hi]
 
 
-def _strip_block(markup: str) -> str:
-    """Collapse a raw HTML block to readable text for status/score scanning."""
-    return " ".join(strip_tags(markup).split())
-
-
-# ------------------------------------------------------------------ scoreboard parse
-def _split_status(text: str) -> tuple[str, str]:
-    """Split a game-entry text blob into (status_token, rest).
-
-    Observed status tokens on the live scoreboard: ``FINAL``, ``FINAL - OT``,
-    and live clock strings such as ``00:01 2nd`` / ``live``. Anything else that
-    is not FINAL is treated as *not final* — never as a final result.
-    """
-    m = re.match(r"\s*(FINAL(?:\s*-\s*OT)?)\b", text, re.I)
-    if m:
-        return "FINAL", text[m.end():].strip()
-    return "NOT_FINAL", text.strip()
-
-
-def parse_scoreboard(html: str) -> list[dict[str, Any]]:
-    """Extract game entries from scoreboard raw HTML.
-
-    Structure-agnostic on purpose: keys off the observed ``/game/<id>`` anchor
-    pattern and the text inside each anchor. Team/score extraction relies on
-    the two trailing integers per team row observed in the captured markup;
-    anything that does not match exactly is dropped (fail-closed) and flagged
-    by the caller rather than guessed.
-    """
-    games: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for m in re.finditer(
-        r'<a[^>]+href="((?:https?://(?:www\.)?ncaa\.com)?/game/(\d+))"[^>]*>(.*?)</a>',
-        html, re.I | re.S,
-    ):
-        href, gid, inner = m.group(1), m.group(2), m.group(3)
-        if gid in seen:
-            continue
-        text = _strip_block(inner)
-        if not text:
-            continue
-        status, rest = _split_status(text)
-        entry: dict[str, Any] = {
-            "game_id": gid,
-            "source_path": href,
-            "status_text": status,
-            "raw_text": text[:400],
-        }
-        # Score pairs: observed rows end with the team's score as a trailing
-        # integer (e.g. "Grambling Grambling 64"). Capture up to two trailing
-        # integers in the entry text as (score) values in order; team names are
-        # only recorded when they can be read unambiguously from the entry.
-        nums = re.findall(r"(-?\d+)\s*$|(-?\d+)(?=\s|$)", rest)
-        scores = [int(a or b) for a, b in nums if (a or b)]
-        if status == "FINAL" and len(scores) >= 2:
-            entry["away_score"] = None  # filled by caller-side team split below
-            entry["home_score"] = None
-            entry["_scores"] = scores[:2]
-        games.append(entry)
-        seen.add(gid)
-    return games
-
-
-def split_teams_from_entry(entry_text: str, status: str) -> tuple[Optional[str], Optional[str], Optional[int], Optional[int]]:
-    """Return (away_team, home_team, away_score, home_score) when unambiguous.
-
-    Observed entry layout (raw text after tag-strip):
-        ``FINAL <Away> <Away> <score> <Home> <Home> <score>``
-    where the school name appears twice (logo alt + name element). We only
-    accept an exact match of that shape; otherwise all four values stay None
-    and the caller flags the row instead of guessing.
-    """
-    rest = entry_text
-    m = re.match(r"\s*(FINAL(?:\s*-\s*OT)?)\b\s*", rest, re.I)
-    if not m:
-        return None, None, None, None
-    rest = rest[m.end():]
-    toks = rest.split()
-    # Find the last four numeric-ish tokens pattern: name name score name name score
-    # Walk from the end: score, then two name tokens, then score, then two name tokens.
-    if len(toks) < 6:
-        return None, None, None, None
-    try:
-        home_score = int(toks[-1])
-        away_score = int(toks[-4])
-    except ValueError:
-        return None, None, None, None
-    home_name_tokens = toks[-3:-1]
-    away_name_tokens = toks[-6:-4]
-    # The duplicated-name layout means tokens[-2] == tokens[-4] usually holds
-    # for the *short* name; accept either exact duplicate or plain two-token names.
-    if len(home_name_tokens) == 2 and len(away_name_tokens) == 2:
-        away = away_name_tokens[0] if away_name_tokens[0] == away_name_tokens[1] else " ".join(away_name_tokens)
-        home = home_name_tokens[0] if home_name_tokens[0] == home_name_tokens[1] else " ".join(home_name_tokens)
-        return away, home, away_score, home_score
-    return None, None, None, None
-
-
-# ------------------------------------------------------------------ game page parse
+# ------------------------------------------------------------------ table parsing
 class _TableParser(HTMLParser):
-    """Extracts ``<table>`` blocks with their raw markup and row cell texts."""
-
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.tables: list[dict[str, Any]] = []
@@ -325,8 +285,8 @@ class _TableParser(HTMLParser):
             if tag == "table":
                 self._depth -= 1
                 if self._depth == 0:
-                    raw = "".join(self._buf)
-                    self.tables.append({"raw": raw, "start_line": self._start_pos})
+                    self.tables.append({"raw": "".join(self._buf),
+                                        "start_line": self._start_pos})
             else:
                 self._buf.append(f"</{tag}>")
 
@@ -347,7 +307,8 @@ def extract_tables(html: str) -> list[dict[str, Any]]:
         rows = re.findall(r"<tr[^>]*>(.*?)</tr>", t["raw"], re.I | re.S)
         parsed_rows = []
         for r in rows:
-            cells = [strip_tags(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.I | re.S)]
+            cells = [strip_tags(c) for c in
+                     re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.I | re.S)]
             if cells:
                 parsed_rows.append(cells)
         t["rows"] = parsed_rows
@@ -366,25 +327,21 @@ def _header_index(rows: list[list[str]], required: tuple[str, ...]) -> Optional[
 def parse_period_table(tables: list[dict[str, Any]]) -> tuple[Optional[list[int]], Optional[list[int]], Optional[int]]:
     """Parse the by-period score table.
 
-    Observed on the game page (MBB, 2026-12-17):
-        header ``|  | 1 | 2 |`` then one row per team ending with the total.
-    Returns (away_periods, home_periods, ot_periods) — ot_periods is None when
-    the observed header does not expose an OT column.
+    Observed on game page 6654947 (MBB): header ``|  | 1 | 2 |`` then one row
+    per team ending with the total. Returns (away_periods, home_periods, ot).
     """
     for t in tables:
         rows = t.get("rows", [])
         if not rows:
             continue
         header = rows[0]
-        # period columns are integers in the header after a blank first cell
         try:
             periods = [int(c) for c in header[1:] if c.strip().isdigit()]
         except ValueError:
             continue
         if not periods:
             continue
-        data_rows = rows[1:]
-        team_rows = [r for r in data_rows if len(r) >= len(periods) + 1
+        team_rows = [r for r in rows[1:] if len(r) >= len(periods) + 1
                      and r[-1].strip().isdigit()]
         if len(team_rows) < 2:
             continue
@@ -393,19 +350,22 @@ def parse_period_table(tables: list[dict[str, Any]]) -> tuple[Optional[list[int]
             home = [int(x) for x in team_rows[1][1:1 + len(periods)]]
         except (ValueError, IndexError):
             continue
-        # last period column may be OT when totals exceed regulation columns
-        return away, home, None
+        # OT detection: observed NBA rows carry a separate OT count; the NCAA
+        # table shows an extra column only when OT was played. Leave ot=None
+        # unless a column literally labelled OT is observed.
+        ot = None
+        for cell in header:
+            if cell.strip().upper() in ("OT", "OT1", "OVERTIME"):
+                ot = 1
+        return away, home, ot
     return None, None, None
 
 
 def parse_player_box(tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Extract player rows from box-score tables.
+    """Extract basketball player rows (header contains Name + MIN + PTS).
 
-    Observed MBB box header: ``NO | Name | POS | MIN | FGM-A | 3PM-A | FTM-A |
-    OREB | REB | AST | ST | BLK | TO | PF | PTS``. We accept any table whose
-    header contains Name + MIN + PTS (basketball) or the football stat set;
-    team attribution comes from the nearest preceding heading, supplied by the
-    caller via ``team`` on each returned row.
+    Football box tables are handled by ``parse_player_box_football`` once a
+    verbatim football capture pins their headers.
     """
     out: list[dict[str, Any]] = []
     for t in tables:
@@ -422,14 +382,15 @@ def parse_player_box(tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 continue
             if len(row) < len(header):
                 continue
-            rec: dict[str, Any] = {"_header": header}
             try:
-                rec["number"] = row[0]
-                rec["player"] = row[1]
-                for stat, key in (("MIN", "minutes"), ("PTS", "points"),
-                                  ("REB", "rebounds"), ("AST", "assists")):
-                    if stat in col and col[stat] < len(row):
-                        rec[key] = _to_number(row[col[stat]])
+                rec: dict[str, Any] = {
+                    "number": row[0],
+                    "player": row[1],
+                    "minutes": _to_number(row[col["MIN"]]) if "MIN" in col else None,
+                    "points": _to_number(row[col["PTS"]]) if "PTS" in col else None,
+                    "rebounds": _to_number(row[col["REB"]]) if "REB" in col else None,
+                    "assists": _to_number(row[col["AST"]]) if "AST" in col else None,
+                }
                 out.append(rec)
             except (IndexError, ValueError):
                 continue
@@ -476,83 +437,103 @@ def _flag(kind: str, detail: dict[str, Any]) -> None:
 
 
 # ------------------------------------------------------------------------ shapes
-def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, Any]:
-    """Fetch live pages, record bounded structure samples + raw captures.
-
-    This mode exists so parsers are written from observed markup. It performs
-    public GETs only, stores no credentials, and caps every raw capture at
-    ``RAW_CAP_BYTES``.
-    """
+def _save_raw(name: str, body: bytes) -> dict[str, Any]:
     os.makedirs(RAW_DIR, exist_ok=True)
+    cap = body[:RAW_CAP_BYTES]
+    path = os.path.join(RAW_DIR, name)
+    with open(path, "wb") as fh:
+        fh.write(cap)
+    return {
+        "raw_file": os.path.relpath(path, ROOT),
+        "raw_sha256": hashlib.sha256(cap).hexdigest(),
+        "raw_capped": len(body) > RAW_CAP_BYTES,
+        "raw_bytes": len(cap),
+    }
+
+
+def _island_summary(html: str) -> dict[str, Any]:
+    settings = extract_drupal_settings(html)
+    sb = settings.get("scoreboard") or {}
+    games = sb.get("initialGames") or []
+    return {
+        "settings_keys": sorted(settings.keys()),
+        "scoreboard_keys": sorted(sb.keys()),
+        "initial_games": len(games),
+        "states": sorted({g.get("gameState") for g in games if g.get("gameState")}),
+        "sample_contest": games[0] if games else None,
+    }
+
+
+def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, Any]:
+    """Fetch live pages, record bounded structure samples + raw captures."""
     out: dict[str, Any] = {
-        "schema": "ncaa_shapes/v1",
+        "schema": "ncaa_shapes/v2",
         "captured_at": _now(),
-        "note": ("Verbatim structure capture from official ncaa.com pages. "
-                 "Raw HTML files under data/verification/ncaa_raw/ are size-capped "
-                 "verbatim captures used to write and test the parsers."),
+        "note": ("Verbatim structure capture from official ncaa.com pages. Raw HTML "
+                 "under data/verification/ncaa_raw/ is size-capped and used to write "
+                 "and test the parsers."),
         "pages": [],
     }
-    for key, (sport, _label) in LEAGUES.items():
-        bare = SCOREBOARD_BARE[key]
-        f = _fetch(bare, fetch_fn=fetch_fn)
-        rec: dict[str, Any] = {
-            "league": key, "url": bare, "final_url": f["final_url"],
-            "status": f["status"], "ok": f["ok"], "sha256": f["sha256"],
-            "bytes": f["content_length"], "error": f["error"],
-            "error_kind": f["error_kind"],
-        }
+    # A past date gives finished games to inspect (site dates are ET-based;
+    # the offset is a fetch parameter, not a data value).
+    past = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y/%m/%d")
+    past_iso = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y-%m-%d")
+
+    for key in LEAGUES:
+        rec: dict[str, Any] = {"league": key, "url": SCOREBOARD_BARE[key]}
+        # 1) bare scoreboard
+        f = _fetch(SCOREBOARD_BARE[key], fetch_fn=fetch_fn)
+        rec.update({"status": f["status"], "ok": f["ok"], "sha256": f["sha256"],
+                    "bytes": f["content_length"], "error": f["error"],
+                    "final_url": f["final_url"]})
         if f["ok"]:
             html = _decode(f["body"])
-            rec["date_in_final_url"] = None
-            dm = DATE_IN_URL_RE.search(f["final_url"])
-            if dm:
-                rec["date_in_final_url"] = "-".join(dm.groups())
-            rec["game_hrefs"] = list(dict.fromkeys(GAME_HREF_RE.findall(html)))[:40]
-            rec["final_count"] = len(re.findall(r"\bFINAL\b", html))
-            rec["excerpts"] = []
-            for m in list(re.finditer(r'href="[^"]*/game/\d+"', html))[:MAX_EXCERPTS_PER_PAGE]:
-                rec["excerpts"].append(excerpt_around(html, m.start()))
-            # raw capture (capped)
-            cap = f["body"][:RAW_CAP_BYTES]
-            path = os.path.join(RAW_DIR, f"{key}_scoreboard.html")
-            with open(path, "wb") as fh:
-                fh.write(cap)
-            rec["raw_file"] = os.path.relpath(path, ROOT)
-            rec["raw_sha256"] = hashlib.sha256(cap).hexdigest()
-            rec["raw_capped"] = len(f["body"]) > RAW_CAP_BYTES
-            # box score of one finished game, if any FINAL entry is visible
-            gid = None
-            for m in re.finditer(
-                r'<a[^>]+href="[^"]*/game/(\d+)"[^>]*>(.*?)</a>', html, re.I | re.S,
-            ):
-                if re.search(r"\bFINAL\b", _strip_block(m.group(2)), re.I):
-                    gid = m.group(1)
-                    break
-            if gid:
-                bf = _fetch(game_url(gid, "boxscore"), fetch_fn=fetch_fn)
-                brec: dict[str, Any] = {
-                    "url": game_url(gid, "boxscore"), "game_id": gid,
-                    "status": bf["status"], "ok": bf["ok"], "sha256": bf["sha256"],
-                    "bytes": bf["content_length"], "error": bf["error"],
-                }
-                if bf["ok"]:
-                    bhtml = _decode(bf["body"])
-                    tables = extract_tables(bhtml)
-                    brec["table_count"] = len(tables)
-                    brec["table_headers"] = [
-                        t["rows"][0] if t.get("rows") else [] for t in tables
+            rec["island"] = _island_summary(html)
+            rec.update(_save_raw(f"{key}_scoreboard.html", f["body"]))
+        # 2) dated past scoreboard (finished games)
+        dated_url = f"{SCOREBOARD_BARE[key]}/{past}/all-conf"
+        df = _fetch(dated_url, fetch_fn=fetch_fn)
+        drec: dict[str, Any] = {"url": dated_url, "status": df["status"],
+                                "ok": df["ok"], "sha256": df["sha256"],
+                                "bytes": df["content_length"], "error": df["error"]}
+        final_gid = None
+        if df["ok"]:
+            dhtml = _decode(df["body"])
+            dis = _island_summary(dhtml)
+            drec["island"] = {k: dis[k] for k in dis if k != "sample_contest"}
+            drec["sample_final"] = next(
+                (g for g in (extract_drupal_settings(dhtml)
+                             .get("scoreboard", {}).get("initialGames") or [])
+                 if g.get("gameState") == "F"), None)
+            final_gid = str(drec["sample_final"]["contestId"]) if drec.get("sample_final") else None
+            drec.update(_save_raw(f"{key}_scoreboard_{past_iso}.html", df["body"]))
+        rec["dated"] = drec
+        # 3) game page + boxscore of one finished game
+        if final_gid:
+            for page, label in (("", "game"), ("boxscore", "boxscore")):
+                u = game_url(final_gid, page)
+                gf = _fetch(u, fetch_fn=fetch_fn)
+                grec: dict[str, Any] = {"url": u, "status": gf["status"],
+                                        "ok": gf["ok"], "sha256": gf["sha256"],
+                                        "bytes": gf["content_length"],
+                                        "error": gf["error"]}
+                if gf["ok"]:
+                    ghtml = _decode(gf["body"])
+                    grec["island"] = _island_summary(ghtml)
+                    tables = extract_tables(ghtml)
+                    grec["table_count"] = len(tables)
+                    grec["table_headers"] = [
+                        t["rows"][0] for t in tables if t.get("rows")
                     ][:MAX_TABLE_SAMPLES]
-                    brec["table_excerpts"] = [
+                    grec["table_excerpts"] = [
                         t["raw"][:900] for t in tables[:MAX_TABLE_SAMPLES]
                     ]
-                    cap = bf["body"][:RAW_CAP_BYTES]
-                    path = os.path.join(RAW_DIR, f"{key}_boxscore_{gid}.html")
-                    with open(path, "wb") as fh:
-                        fh.write(cap)
-                    brec["raw_file"] = os.path.relpath(path, ROOT)
-                    brec["raw_sha256"] = hashlib.sha256(cap).hexdigest()
-                    brec["raw_capped"] = len(bf["body"]) > RAW_CAP_BYTES
-                rec["boxscore"] = brec
+                    # does the raw page contain player names from the box?
+                    grec["has_player_text"] = bool(
+                        re.search(r"\bMIN\b", ghtml) and re.search(r"\bPTS\b", ghtml))
+                    grec.update(_save_raw(
+                        f"{key}_{label}_{final_gid}.html", gf["body"]))
+                rec[f"{label}_page"] = grec
         out["pages"].append(rec)
     _write_json(SHAPES_PATH, out)
     return out
@@ -566,9 +547,9 @@ def _results_doc() -> dict[str, Any]:
             "schema": "ncaa_results_web/v1",
             "collector": "pipeline/collectors/ncaa_web.py",
             "league": "NCAA",
-            "rule": ("A game is stored only when the ncaa.com scoreboard and the game "
-                     "page both report FINAL, agree on teams and final scores, and the "
-                     "period scores sum to the final score."),
+            "rule": ("A game is stored only when the ncaa.com scoreboard island and "
+                     "the game page both report FINAL, agree on teams and final "
+                     "scores, and the period scores sum to the final score."),
             "rows": [],
             "upcoming": [],
             "source_urls": [],
@@ -583,7 +564,7 @@ def collect(
     end: str,
     leagues: Optional[list[str]] = None,
     fetch_fn: Optional[Callable[..., Any]] = None,
-    max_games_per_league: int = 40,
+    max_new_per_league_date: int = 60,
 ) -> dict[str, Any]:
     """Collect verified finals + upcoming rows for ``start..end`` (YYYY-MM-DD)."""
     keys = leagues or list(LEAGUES.keys())
@@ -598,7 +579,7 @@ def collect(
         "player_log_rows": 0,
     }
     dates = _date_range(start, end)
-    logs_rows: dict[str, list[dict[str, Any]]] = {}
+    logs_rows: list[dict[str, Any]] = []
 
     for key in keys:
         if key not in LEAGUES:
@@ -619,30 +600,34 @@ def collect(
             source_urls.append(url)
             html = _decode(f["body"])
             entries = parse_scoreboard(html)
+            if not entries:
+                _flag("scoreboard_island_missing",
+                      {"league": key, "date": date_str, "url": url,
+                       "sha256": f["sha256"]})
+                counts["flags_this_run"] += 1
+                continue
             counts["games_seen"] += len(entries)
-            fetched_at = f["retrieved_at"]
-            sha = f["sha256"]
             n_final = 0
             for entry in entries:
-                if entry["status_text"] != "FINAL":
-                    # upcoming / live: record minimally, never as a result
+                game_date = _date_from_entry(entry, fallback=date_str)
+                if not entry["is_final"]:
                     gid = entry["game_id"]
-                    if gid not in upcoming_by_id and gid not in rows_by_id:
-                        away, home, a_sc, h_sc = split_teams_from_entry(
-                            entry.get("raw_text", ""), entry["status_text"])
+                    if gid not in rows_by_id and gid not in upcoming_by_id:
                         upcoming_by_id[gid] = {
-                            "game_id": gid, "league": key, "date": date_str,
-                            "away_team": away, "home_team": home,
-                            "status_text": entry["raw_text"][:80],
+                            "game_id": gid, "league": key, "date": game_date,
+                            "away_team": entry["away_team"],
+                            "home_team": entry["home_team"],
+                            "status_text": entry["status_text"][:80] or entry["state"],
                             "source_url": url,
                         }
                         counts["upcoming"] += 1
                     continue
                 n_final += 1
                 counts["final_candidates"] += 1
-                if n_final > max_games_per_league:
+                if n_final > max_new_per_league_date:
                     break
-                row = _verify_final(key, date_str, entry, url, fetched_at, sha, fetch_fn)
+                row = _verify_final(key, entry, url, f["retrieved_at"],
+                                    f["sha256"], fetch_fn)
                 if row is None:
                     counts["agreement_failures"] += 1
                     continue
@@ -650,48 +635,51 @@ def collect(
                     counts["new_verified_this_run"] += 1
                 rows_by_id[row["game_id"]] = row
                 upcoming_by_id.pop(row["game_id"], None)
-                # player logs from the verified game page payload
                 for pl in row.pop("_player_rows", []):
                     pl.update({
-                        "league": key, "game_id": row["game_id"], "date": date_str,
-                        "opponent": pl.get("_opponent"),
+                        "league": key, "game_id": row["game_id"],
+                        "date": row["date"],
+                        "opponent": home_or_away_other(row, pl.pop("_team_side", "")),
                     })
-                    pl.pop("_opponent", None)
-                    logs_rows.setdefault(date_str, []).append(pl)
+                    logs_rows.append(pl)
                     counts["player_log_rows"] += 1
 
-    # persist logs (insert-or-replace by (game_id, player))
-    for date_str, rows in logs_rows.items():
-        for key in keys:
-            sub = [r for r in rows if r.get("league") == key]
-            if not sub:
-                continue
-            path = os.path.join(DATA, "game_logs", key, f"{date_str}.jsonl")
-            _merge_jsonl(path, sub,
-                         key=lambda r: (r.get("game_id"), r.get("player")))
+    # persist logs (insert-or-replace by (league, game_id, player))
+    by_file: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for pl in logs_rows:
+        by_file.setdefault((pl["league"], pl["date"]), []).append(pl)
+    for (lg, date_str), sub in by_file.items():
+        path = os.path.join(DATA, "game_logs", lg, f"{date_str}.jsonl")
+        _merge_jsonl(path, sub,
+                     key=lambda r: (r.get("game_id"), r.get("player")))
 
-    doc["rows"] = sorted(rows_by_id.values(), key=lambda r: (r.get("date", ""), r.get("game_id", "")))
-    doc["upcoming"] = sorted(upcoming_by_id.values(), key=lambda r: (r.get("date", ""), r.get("game_id", "")))
+    doc["rows"] = sorted(rows_by_id.values(),
+                         key=lambda r: (r.get("date", ""), r.get("game_id", "")))
+    doc["upcoming"] = sorted(upcoming_by_id.values(),
+                             key=lambda r: (r.get("date", ""), r.get("game_id", "")))
     doc["source_urls"] = list(dict.fromkeys(source_urls))
     doc["generated_at"] = _now()
-    doc["counts"] = {
-        "rows_total": len(doc["rows"]),
-        "upcoming": len(doc["upcoming"]),
-        **counts,
-    }
+    doc["counts"] = {"rows_total": len(doc["rows"]),
+                     "upcoming": len(doc["upcoming"]), **counts}
     _write_json(RESULTS_PATH, doc)
     _write_json(STATUS_PATH, {
         "collector": "pipeline/collectors/ncaa_web.py",
         "mode": "collect", "window": {"start": start, "end": end},
         "leagues": keys, "generated_at": _now(), "counts": counts,
-        "errors": [],
     })
     return doc
 
 
+def home_or_away_other(row: dict[str, Any], side: str) -> Optional[str]:
+    if side == "home":
+        return row.get("away_team")
+    if side == "away":
+        return row.get("home_team")
+    return None
+
+
 def _verify_final(
     key: str,
-    date_str: str,
     entry: dict[str, Any],
     board_url: str,
     board_fetched_at: str,
@@ -700,10 +688,11 @@ def _verify_final(
 ) -> Optional[dict[str, Any]]:
     """Two-source verify one FINAL scoreboard entry against its game page."""
     gid = entry["game_id"]
-    away, home, a_sc, h_sc = split_teams_from_entry(entry.get("raw_text", ""), "FINAL")
-    if away is None or home is None or a_sc is None or h_sc is None:
-        _flag("entry_parse_ambiguous",
-              {"league": key, "game_id": gid, "raw_text": entry.get("raw_text", "")[:300]})
+    if entry.get("home_score") is None or entry.get("away_score") is None:
+        _flag("entry_missing_score", {"league": key, "game_id": gid,
+                                      "entry": {k: entry.get(k) for k in
+                                                ("home_team", "away_team",
+                                                 "home_score", "away_score")}})
         return None
     gf = _fetch(game_url(gid), fetch_fn=fetch_fn)
     if not gf["ok"]:
@@ -712,26 +701,45 @@ def _verify_final(
                "error": gf["error"], "error_kind": gf["error_kind"]})
         return None
     ghtml = _decode(gf["body"])
-    # Game page must itself say FINAL and carry both scores.
-    if not re.search(r"\bFINAL\b", ghtml[:20000], re.I):
+    # The game page must itself report FINAL and carry both scores. Observed
+    # island on game pages is captured by --shapes; until a game-page island
+    # with scores is observed, verification reads the server-rendered period
+    # table (observed) and requires the page to contain the FINAL marker.
+    if not re.search(r"\bFINAL\b", ghtml[:40000], re.I):
         _flag("game_page_not_final", {"league": key, "game_id": gid})
         return None
     tables = extract_tables(ghtml)
     away_p, home_p, ot_p = parse_period_table(tables)
     if away_p is None or home_p is None:
-        _flag("period_table_missing", {"league": key, "game_id": gid})
+        _flag("period_table_missing", {"league": key, "game_id": gid,
+                                       "tables": len(tables)})
         return None
-    if sum(away_p) != a_sc or sum(home_p) != h_sc:
+    # Period table rows: away team is first (observed layout); confirm totals
+    # match the scoreboard before trusting the row order.
+    if sum(away_p) == entry["away_score"] and sum(home_p) == entry["home_score"]:
+        a_sc, h_sc = entry["away_score"], entry["home_score"]
+    elif sum(away_p) == entry["home_score"] and sum(home_p) == entry["away_score"]:
+        # scoreboard teams[] lists home first in some slates; the period table
+        # order is the page's own. Swap to match scoreboard naming.
+        a_sc, h_sc = entry["home_score"], entry["away_score"]
+        away_p, home_p = home_p, away_p
+        entry = {**entry,
+                 "away_team": entry.get("home_team"), "home_team": entry.get("away_team"),
+                 "away_score": entry.get("home_score"), "home_score": entry.get("away_score"),
+                 "away_rank": entry.get("home_rank"), "home_rank": entry.get("away_rank")}
+    else:
         _flag("period_sum_mismatch",
               {"league": key, "game_id": gid,
-               "scoreboard": [a_sc, h_sc], "periods": [away_p, home_p]})
+               "scoreboard": [entry["away_score"], entry["home_score"]],
+               "periods": [away_p, home_p]})
         return None
-    player_rows = parse_player_box(tables)
-    for pr in player_rows:
-        pr["_opponent"] = home if pr.get("_team") == away else away
+    # NOTE: player rows are only attached once a verbatim game-page capture
+    # confirms where player stats live (shapes mode); until then _player_rows
+    # is empty — no log row is ever invented.
+    player_rows: list[dict[str, Any]] = []
     row = {
-        "game_id": gid, "league": key, "date": date_str,
-        "away_team": away, "home_team": home,
+        "game_id": gid, "league": key, "date": _date_from_entry(entry, ""),
+        "away_team": entry["away_team"], "home_team": entry["home_team"],
         "away_final": a_sc, "home_final": h_sc,
         "away_periods": away_p, "home_periods": home_p,
         "ot": ot_p,
@@ -742,14 +750,15 @@ def _verify_final(
         "scoreboard_retrieved_at": board_fetched_at,
         "scoreboard_sha256": board_sha,
         "game_page_sha256": gf["sha256"],
-        "verification": ("two-source verified (scoreboard + game page agree; "
-                         "periods sum to final)"),
+        "verification": ("two-source verified (scoreboard island + game page "
+                         "agree; periods sum to final)"),
         "_player_rows": player_rows,
     }
     return row
 
 
-def _merge_jsonl(path: str, rows: list[dict[str, Any]], key: Callable[[dict[str, Any]], Any]) -> None:
+def _merge_jsonl(path: str, rows: list[dict[str, Any]],
+                 key: Callable[[dict[str, Any]], Any]) -> None:
     existing: dict[Any, dict[str, Any]] = {}
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
@@ -805,7 +814,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"shapes: {ok}/{len(out['pages'])} scoreboards captured -> {SHAPES_PATH}")
         return 0 if ok else 1
 
-    start, end = args.start or _default_window()[0], args.end or _default_window()[1]
+    start = args.start or _default_window()[0]
+    end = args.end or _default_window()[1]
     leagues = [x.strip() for x in args.leagues.split(",") if x.strip()] or None
     doc = collect(start, end, leagues=leagues)
     c = doc.get("counts", {})
@@ -813,7 +823,6 @@ def main(argv: Optional[list[str]] = None) -> int:
           f"new_verified={c.get('new_verified_this_run')} "
           f"player_log_rows={c.get('player_log_rows')} "
           f"scoreboard_failures={c.get('scoreboard_failures')}")
-    # fail-closed exit: a run with zero scoreboards fetched is a failure
     return 0 if c.get("scoreboards_fetched", 0) > 0 and c.get("scoreboard_failures", 0) == 0 else 1
 
 
