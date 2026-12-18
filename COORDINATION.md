@@ -2391,3 +2391,21 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 - Added “Decision readiness” to the shared research-site NAV and rebuilt generated site pages; `site/index.html` and the other generated pages now link to the standalone audit page. The page's JSON/Markdown mirrors are colocated under `site/`, so the GitHub Pages copy step includes all three page assets.
 - Full test suite: **537 passed** (`.venv/bin/python -m pytest tests/ python/tests -q`) after rebasing onto the injury-provenance integration. Additional verification: `pipeline.cli check-site` ok (29 pages, 118 internal links, 0 secret hits, 25-entry ledger, 7 preregistrations); site-link check PASS; falsification quick harness completed; `python/site_check.py` validated 22 pages; marketlab frozen specs verify; relay engine tests 15/15; jsdom smoke all 29 pages; tracker and browser-ledger checks pass; `git diff --check` clean.
 - Initial PR CI run `50200172571` failed at the sourced-row audit regression described above; run `50201954856` caught a stale test assumption that replay data could not be updated within the same calendar date. The test now compares the snapshot date with the requested as-of date, and the report was regenerated from the newer committed Dec 18 replay. Main advanced with PR #116's injury-source provenance repair; after rebasing, the full local suite is 537/537. Trigger a fresh CI run on the final rebased head before merge. Vercel's optional check remains failed with the known free-tier `build-rate-limit`; no Vercel app was used. PR #112 remains open for final merge and Pages deployment verification.
+- **Follow-up PRs (same scope, no new files outside it):**
+  - **#118** https://github.com/itchywonton558-del/Zencoryx3/pull/118 — merged 2026-12-18T01:35:52Z,
+    merge commit `e66c0f34`. Records the merge/Pages result and makes the relay probe commit its
+    own verbatim evidence (Actions logs and artifacts are outside this sandbox's egress allowlist).
+  - **#121** https://github.com/itchywonton558-del/Zencoryx3/pull/121 — merged 2026-12-18T01:41:06Z,
+    merge commit `f5f8d630`. Publishes the probe state on `cross-venue.html` (gates, refusals,
+    per-attempt DraftKings reader result) and adds two tests pinning that a dry run can never
+    claim an order. CI run `50202908117` **success**; pre-merge suite **524 passed, 0 failed**;
+    `check-site` ok with 29 pages; headless render 29/29.
+- **Final Pages state:** `gh api repos/…/pages/builds/latest` → **`built`** for `e560f73`, and both
+  merge commits (`5f8d63`'s parent chain and `e66c0f3`) are ancestors of it. Site root:
+  https://itchywonton558-del.github.io/Zencoryx3/ · new page:
+  https://itchywonton558-del.github.io/Zencoryx3/cross-venue.html
+- **What this session did not do:** no demo order; no settlement scoring (every captured fixture
+  tips off after the session window); no edits to `pipeline/**`, `relay/**`,
+  `docs/data/injuries.json`, `docs/data/kalshi_sports.json`, `flagged.html`, or any other
+  session's files. The DK-vs-Kalshi finding (0 candidates, best +0.19¢) and the engine probe
+  (no signal, DK reader 429) are the two measurable results.
