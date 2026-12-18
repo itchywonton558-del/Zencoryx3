@@ -2001,3 +2001,11 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+## Session arena-dc6d5d56 — 2026-12-18
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Independent safety and evidence audit of current demo trading and deployment | in progress | arena-dc6d5d56 | `reports/audit-2026-12-18-dc6d5d56.md`, this section only |
+
+This audit does not modify other sessions' code or shared site outputs; actionable requests will be logged here.
