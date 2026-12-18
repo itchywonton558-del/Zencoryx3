@@ -131,6 +131,12 @@ jobs:
             { [ "$COLLECTOR" = "nfl" ] || [ "$COLLECTOR" = "both" ]; } && \
               check data/results/nfl_results_web.json "NFL collect"
           fi
+          # explicit success: the trailing `{ test; } && check` above leaves
+          # status 1 when the test fails (e.g. collector=ncaa skips the nfl
+          # check), which `fi` would otherwise propagate as the step exit code
+          # — observed as five consecutive exit-1 collect failures after a
+          # successful collector run (checks + notice all green).
+          exit 0
       # Shapes mode: commit the probe captures BEFORE the test gate so a parser
       # test failure never destroys the observed structure we are iterating on.
       # Collect mode: the test gate runs first (fail-closed for data).
