@@ -1,0 +1,26 @@
+{
+ "collector": "pipeline/collectors/ncaa_web.py",
+ "counts": {
+  "agreement_failures": 0,
+  "final_candidates": 167,
+  "flags_this_run": 0,
+  "games_seen": 378,
+  "gql_config_failures": 0,
+  "new_verified_this_run": 163,
+  "player_log_rows": 3511,
+  "scoreboard_failures": 0,
+  "scoreboards_fetched": 11,
+  "upcoming": 73
+ },
+ "generated_at": "2026-12-18T04:10:56Z",
+ "leagues": [
+  "ncaab_m",
+  "ncaab_w",
+  "ncaaf"
+ ],
+ "mode": "collect",
+ "window": {
+  "end": "2026-12-18",
+  "start": "2026-12-14"
+ }
+}
