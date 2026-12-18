@@ -1,0 +1,92 @@
+{
+  "protocol_id": "arena-51abf57f-time-price-execution-replay-v1",
+  "frozen_at": "2026-12-18T23:17:34Z",
+  "preregistration_limit": "Frozen before this session's first replay evaluation, after existing published summaries were inspected; this is not prospective pre-registration.",
+  "purpose": "Independent execution-correct robustness replay of a recorded time-price jump hypothesis. Diagnostic only; never authorizes trading, bet publication, or strategy promotion.",
+  "data_class": "RECORDED-REPLAY",
+  "inputs": {
+    "ticks": "data/site/kalshi/ticks.jsonl",
+    "resolutions": "data/marketlab/resolutions.json",
+    "network": false,
+    "credentials": false,
+    "snapshot_only": true
+  },
+  "universe": {
+    "require_status_active": true,
+    "require_valid_yes_book": true,
+    "require_close_time": true,
+    "require_ordered_distinct_timestamps": true,
+    "sports_prefixes": ["KXNBA", "KXNFL", "KXNCAAF", "KXNCAAMB", "KXNCAAB", "KXNCAAWB"],
+    "sports_settlement_rule": "A sports row is graded only with an explicit official final-score/result provenance and a verified contract settlement rule; otherwise it remains ungraded and flagged."
+  },
+  "signal": {
+    "reference_price": "yes_mid_cents = (yes_bid + yes_ask) / 2; no last-trade or future result field is used",
+    "jump_cents": 10.0,
+    "max_gap_minutes": 35.0,
+    "fade_side": "NO after an upward mid move; YES after a downward mid move",
+    "momentum_control_side": "YES after an upward mid move; NO after a downward mid move",
+    "one_position_per_strategy_ticker": true,
+    "post_close_signals_allowed": false
+  },
+  "execution": {
+    "price_field": "actual current-row <side>_ask; never derive the opposite side from the fade ask",
+    "require_ask_size_at_least": 1.0,
+    "missing_or_zero_size": "skip; no liquidity is imputed",
+    "contracts": 1,
+    "fee": "marketlab.fees.taker_fee_cents(price_cents, 1)",
+    "slippage_scenarios_cents_per_contract": [0, 1, 2],
+    "fee_multipliers": [1.0, 2.0],
+    "combined_stress": {
+      "slippage_cents_per_contract": 2,
+      "fee_multiplier": 2.0
+    }
+  },
+  "settlement": {
+    "source": "data/marketlab/resolutions.json only; tick result fields are not settlement evidence",
+    "require_verified_finalized": true,
+    "require_source_url_https": true,
+    "require_observation_after_close": true,
+    "exchange_hosts": ["demo-api.kalshi.co", "external-api.demo.kalshi.co"],
+    "official_sports_hosts": ["www.nba.com", "cdn.nba.com", "stats.nba.com", "www.nfl.com", "www.ncaa.com", "sdataprod.ncaa.com"],
+    "sports_require_official_final_score_and_rule": true
+  },
+  "folds": [
+    {"id": "fold_1", "start": null, "end": "2026-12-17T12:00:00Z", "role": "diagnostic"},
+    {"id": "fold_2", "start": "2026-12-17T12:00:00Z", "end": "2026-12-18T00:00:00Z", "role": "diagnostic"},
+    {"id": "fold_3_holdout", "start": "2026-12-18T00:00:00Z", "end": null, "role": "chronological_holdout"}
+  ],
+  "holdout_fold": "fold_3_holdout",
+  "time_to_close_buckets_hours": [
+    {"id": "<1h", "min": 0.0, "max": 1.0},
+    {"id": "1-6h", "min": 1.0, "max": 6.0},
+    {"id": "6-24h", "min": 6.0, "max": 24.0},
+    {"id": ">24h", "min": 24.0, "max": null}
+  ],
+  "diagnostic_thresholds": {
+    "min_graded_trades": 30,
+    "min_graded_per_fold": 5,
+    "min_event_clusters": 10,
+    "min_day_clusters": 5,
+    "min_settlement_coverage": 0.8,
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 51057,
+    "confidence_level": 0.95,
+    "familywise_alpha": 0.05,
+    "shared_day_correlation_min_days": 5
+  },
+  "output_contract": {
+    "publishable": false,
+    "trading_authorized": false,
+    "strategy_promotion": "not_implemented",
+    "decision": "NO_BET",
+    "include_full_trades": true,
+    "allow_nan": false
+  },
+  "limitations": [
+    "Recorded demo snapshots are not a live account track record and do not prove executable fills.",
+    "Irregular capture cadence, clustered markets, multiple tested controls, and missing near-close sports data can bias results.",
+    "Official sports finals and contract-specific settlement rules are not inferred from tickers or scores.",
+    "Team luck z-scores require verified team mapping and ex-ante expected probabilities; they are not computed from realized outcomes.",
+    "Diagnostic gates never promote a strategy or authorize a bet."
+  ]
+}
