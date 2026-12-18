@@ -1,0 +1,57 @@
+{
+ "schema": "1242aca9/dk-feed/1",
+ "generated_at": "2026-12-18T22:59:01Z",
+ "data_class": "OBSERVED",
+ "surface": "PROJECTION",
+ "source": {
+  "host": "sportsbook-nash.draftkings.com",
+  "site": "dkusva",
+  "document": "DraftKings public sportscontent JSON, read logged-out (no credentials)",
+  "region_note": "Lines are the US-Virginia (dkusva) experience; other states can differ.",
+  "collector": "pipeline/collectors/dk_sportscontent.py",
+  "capture_evidence": "data/verification/"
+ },
+ "freshness": {
+  "captured_at": null,
+  "age_minutes": null,
+  "fresh": false,
+  "threshold_minutes": 180,
+  "reason": "no capture file found"
+ },
+ "leagues": [],
+ "counts": {
+  "leagues": 0,
+  "rows": 0,
+  "events": 0
+ },
+ "rows": [],
+ "history": [],
+ "unobserved": [
+  {
+   "league": "nba",
+   "reason": "no capture committed under data/dk/ yet"
+  },
+  {
+   "league": "nfl",
+   "reason": "no capture committed under data/dk/ yet"
+  },
+  {
+   "league": "ncaaf",
+   "reason": "no capture committed under data/dk/ yet"
+  },
+  {
+   "league": "ncaab_m",
+   "reason": "no capture committed under data/dk/ yet"
+  },
+  {
+   "league": "ncaab_w",
+   "reason": "no capture committed under data/dk/ yet"
+  }
+ ],
+ "truncation": null,
+ "limitations": [
+  "Prices are DraftKings' posted prices for the Virginia experience, captured at one instant; they move and are not a guarantee of availability.",
+  "A row is published only when its price appeared verbatim in the fetched document. Missing prices are dropped, never zero-filled.",
+  "This is a projection surface: it shows what the book is offering. It does not by itself establish an edge against any model or exchange."
+ ]
+}
