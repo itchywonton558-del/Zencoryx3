@@ -4189,3 +4189,4 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
   annotation feed).
 - GitHub API rate limit hit at 23:06Z (shared user quota across parallel sessions) — status checks
   paused; runs continue server-side.
+- PR #182's base advanced to `5041124` while awaiting checks. Merged latest main (union-preserved the appended board) and retried `git pull --rebase`; the shallow-history replay conflicted on another already-merged coordination entry (`7ecab3f`). Aborted without losing `8304f63`; remote feature tip is an ancestor and the next push is fast-forward. Recorded the repeat conflict rather than dropping another session's log.
