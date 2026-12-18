@@ -1,0 +1,69 @@
+{
+  "schema": "ee229337/dk-moneyline-capture/1",
+  "league": "NBA",
+  "provider": "DraftKings Sportsbook — public sportscontent JSON (US-VA region)",
+  "market": "Moneyline, full game, two-way",
+  "source_api_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+  "source_page_url": "https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines",
+  "channel": "agent page-fetch (Arena fetch_page) reading DraftKings' own public JSON. The response is re-fetchable at source_api_url; the JSON body is not committed in full, only the moneyline selections quoted below, verbatim.",
+  "retrieved_at": "2026-12-18T00:45:00Z",
+  "retrieved_at_basis": "recorded immediately after the fetch returned; accurate to approximately +/- 15 minutes",
+  "capture_rule": "Only selections whose values appeared verbatim in the fetched response are recorded. No value is rounded, converted or inferred here; derived fields are computed by scripts/build_cross_venue.py.",
+  "notes": [
+    "DK returns displayOdds.decimal and trueOdds (both decimal). trueOdds is recorded verbatim; de-vigging uses 1/trueOdds.",
+    "DK displayOdds.percentage is a rounded display string and is deliberately NOT used.",
+    "The ATL@DEN game was live at capture time in a later re-read; the moneyline quoted here (start 2026-12-18T02:10:00Z) was pre-game when the response was read."
+  ],
+  "games": [
+    {
+      "dk_event_id": "35206236",
+      "name": "OKC Thunder @ CHA Hornets",
+      "start": "2026-12-19T00:10:00Z",
+      "dk_event_url": "https://sportsbook.draftkings.com/event/okc-thunder-%40-cha-hornets/35206236",
+      "selections": [
+        {"label": "OKC Thunder", "abbrev": "OKC", "venue_role": "Away", "american": -165, "decimal": "1.60", "true_odds": 1.60606061},
+        {"label": "CHA Hornets", "abbrev": "CHA", "venue_role": "Home", "american": 139, "decimal": "2.39", "true_odds": 2.39}
+      ]
+    },
+    {
+      "dk_event_id": "35206237",
+      "name": "GS Warriors @ TOR Raptors",
+      "start": "2026-12-19T00:10:00Z",
+      "dk_event_url": "https://sportsbook.draftkings.com/event/gs-warriors-%40-tor-raptors/35206237",
+      "selections": [
+        {"label": "GS Warriors", "abbrev": "GS", "venue_role": "Away", "american": -101, "decimal": "1.99", "true_odds": 1.99009901},
+        {"label": "TOR Raptors", "abbrev": "TOR", "venue_role": "Home", "american": -117, "decimal": "1.85", "true_odds": 1.85470086}
+      ]
+    },
+    {
+      "dk_event_id": "35206238",
+      "name": "NY Knicks @ WAS Wizards",
+      "start": "2026-12-19T00:10:00Z",
+      "dk_event_url": "https://sportsbook.draftkings.com/event/ny-knicks-%40-was-wizards/35206238",
+      "selections": [
+        {"label": "NY Knicks", "abbrev": "NYK", "venue_role": "Away", "american": -252, "decimal": "1.39", "true_odds": 1.3968254},
+        {"label": "WAS Wizards", "abbrev": "WAS", "venue_role": "Home", "american": 207, "decimal": "3.07", "true_odds": 3.07}
+      ]
+    },
+    {
+      "dk_event_id": "35206239",
+      "name": "UTA Jazz @ BOS Celtics",
+      "start": "2026-12-19T00:40:00Z",
+      "dk_event_url": "https://sportsbook.draftkings.com/event/uta-jazz-%40-bos-celtics/35206239",
+      "selections": [
+        {"label": "UTA Jazz", "abbrev": "UTA", "venue_role": "Away", "american": 530, "decimal": "6.30", "true_odds": 6.3},
+        {"label": "BOS Celtics", "abbrev": "BOS", "venue_role": "Home", "american": -750, "decimal": "1.13", "true_odds": 1.13333334}
+      ]
+    },
+    {
+      "dk_event_id": "35200573",
+      "name": "ATL Hawks @ DEN Nuggets",
+      "start": "2026-12-18T02:10:00Z",
+      "dk_event_url": "https://sportsbook.draftkings.com/event/atl-hawks-%40-den-nuggets/35200573",
+      "selections": [
+        {"label": "ATL Hawks", "abbrev": "ATL", "venue_role": "Away", "american": 149, "decimal": "2.49", "true_odds": 2.49},
+        {"label": "DEN Nuggets", "abbrev": "DEN", "venue_role": "Home", "american": -178, "decimal": "1.56", "true_odds": 1.56179776}
+      ]
+    }
+  ]
+}
