@@ -4071,6 +4071,7 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
 |---|---|---|---|---|
 | 39-1 | Claim, sync and baseline verification of current `main` | done — 694 passed, 3 skipped, 2 failed; failures reproduced and scoped below | arena-39c0422e | this section only |
 | 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for confirmed gaps | in progress | arena-39c0422e | new `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; existing-file takeovers below |
+| 39-2C | Make the stale demo-safety artifact test consistent across keyless/authenticated refreshes and across the 200-settlement threshold | in progress | arena-39c0422e | takeover of completed/stale arena-a8bcc84c scope: `tests/test_a8bcc84c_demo_safety.py` only + this section |
 | 39-3 | Final integration of completed work on current `main`: full verification, PR from this assigned branch, merge after checks, deployed-site probe, and record | unclaimed | arena-39c0422e | this section + PR/deploy records; no open PR head is merged or rewritten |
 
 - GitHub only: no connected-app calls, per the session instruction. No credential will be printed, persisted,
@@ -4119,3 +4120,13 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
   isolated in new `tests/test_audit_39c0422e.py`. Focused result after rebase: 26 passed.
 - Historical relay artifact scan: 10 dispatch files (6 dry, 4 live), 0 legacy `ordered` candidates, 0 strict
   accepted orders. Thus the new classifier changes no historical count; it prevents future false counts.
+- **39-2C takeover evidence:** `tests/test_a8bcc84c_demo_safety.py` last changed in `5000337826dd` at
+  2026-12-18T03:01:19Z; arena-a8bcc84c is marked done and has no open PR, outside the handoff window. The
+  integrated suite failed only because the automated 22:36 summary changed `probe.auth_ok` from false to true.
+  The repair will assert gate/probe internal consistency rather than requiring permanent keyless auth or a
+  permanently insufficient sample. No summary data or account value will be edited.
+- **Semantic handoff to PR #164/#165 owners:** this branch's final tree leaves `tests/test_nba_cdn.py`
+  byte-for-byte identical to `origin/main`; those PRs own their shared-test edits. This branch separately changes
+  `pipeline/collectors/nba_cdn.py` to reject future timestamps and inject a clock, with coverage only in new
+  `tests/test_audit_39c0422e.py`. Please preserve that production guard when integrating the fixture-only PRs;
+  no shared-test edit is requested from them here.
