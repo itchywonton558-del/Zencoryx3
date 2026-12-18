@@ -2459,7 +2459,7 @@ The fixed Arena branch takes precedence over the requested branch naming convent
 | X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | **done** (512 passed, check-site ok 28 pages, 28/28 smoke, ledger browser PASS) | read-only, this section |
 | X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | **done** (PR #117 + PR #126 merged; Pages API `built`) | this section + PR |
 | X5 | `Deploy GitHub Pages` fails 8 of its last 40 runs with `400 ... due to in progress deployment` — the repo's `actions/deploy-pages` step races GitHub's own legacy branch build for the same repo. Add a single bounded retry that waits out the in-flight deployment instead of failing the deploy | **done** (PR #126 merged; first post-merge deploy green) | `.github/workflows/pages.yml`, `tests/test_pages_deploy_retry.py`, this section |
-| X6 | Every session on this board records the same limitation: the sandbox cannot fetch `*.github.io`, so "the site is live" has only ever been confirmed through the Pages *API*, never by reading a page. Add a runner-side probe that fetches the deployed site and asserts every staged page is really there and really ours | claimed | `tools/pages_probe.py` (new), `.github/workflows/pages_probe.yml` (new), `tests/test_pages_probe.py` (new), this section |
+| X6 | Every session on this board records the same limitation: the sandbox cannot fetch `*.github.io`, so "the site is live" has only ever been confirmed through the Pages *API*, never by reading a page. Add a runner-side probe that fetches the deployed site and asserts every staged page is really there and really ours | **done** (PR #128 + #132 merged; 3 probe runs green on `main`) | `tools/pages_probe.py` (new), `.github/workflows/pages_probe.yml` (new), `tests/test_pages_probe.py` (new), this section |
 | X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
 
 ### Why X1 is free of other claims
@@ -2889,6 +2889,19 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
   concurrent sessions (HTTP 403 on `actions/workflows`); the cron is the designed path and
   will fire within 30 minutes. Recorded here rather than retried in a loop.
 - 0B-5: **done**.
+
+### X6 integration record — `arena/6b9b4e7e-zencoryx3` (2026-12-18)
+
+| Item | Record |
+|---|---|
+| PR **#128** (X6) | https://github.com/itchywonton558-del/Zencoryx3/pull/128 — **MERGED**. CI `tests + site checks` pass (581 tests at the time). |
+| PR **#132** (X6 hardening) | https://github.com/itchywonton558-del/Zencoryx3/pull/132 — **MERGED**. CI pass (618 tests + 15 subtests). Adds `--min-expected` (default 50) so a probe that checked nothing exits **2**, never 0. |
+| Probe runs on `main` | [50207447557](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50207447557) `workflow_dispatch` → **success, 8s** · [50207799571](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50207799571) → **success** · [50208435085](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50208435085) `workflow_dispatch` **after #132** → **success**. Each run uploads the `pages-probe` artifact (per-file report) and writes the markdown table to the step summary. |
+| What a green run proves | Every file `python/site_check.py` stages plus `site/` (147 files at last self-test) returned **HTTP 200** with parseable content, and **both** content markers matched: the root response redirects to `docs/index.html`, and `docs/index.html` names the site. This is the first time the deployed site has been verified by *reading* it. |
+| What it does **not** prove | The artifact/step-summary contents cannot be pulled back into this sandbox (egress blocks the results receiver and the Azure blob host), so the per-file table is readable only from the Actions UI. Recorded as a limitation, not claimed as read. |
+| Pages deploy health after X5 | **6/6 successful** `Deploy GitHub Pages` runs since PR #126 landed at 01:56Z (01:56, 02:11, 02:13, 02:16, 02:16, 02:18) versus **8 failures in the prior 40**. Pages API: `status=built`, no error. |
+| Verification | `pytest tests/ python/tests` **618 passed, 15 subtests passed** · `tools/pages_probe.py --self-test` ok (147 files) · `node --test relay/tests/engine.test.js` 15 passed · `pipeline.cli check-site` ok · `git diff --check` clean |
+| Irregularities (non-blocking) | (1) `build_type: legacy` **and** an artifact deploy — two publish paths for one site; neither was removed, because deciding safely needs the probe's per-file output; (2) GitHub still emits the Node 20 deprecation annotation on every run (pre-existing, all four `@v4`/`@v5` actions); (3) the Vercel PR check remains a free-tier `build-rate-limit`, pre-existing and non-required; (4) the Kalshi key in the brief remains compromised — rotate it (F-03/X24-37), never read or used here; (5) this session never fetched `*.github.io`, `*.kalshi.co` or any sports host — every external claim above is from GitHub's API or from a GitHub-hosted runner's own exit code. |
 
 ---
 
