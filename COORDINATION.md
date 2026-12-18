@@ -2014,7 +2014,7 @@ recorded handoff under the board rule.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `tests/test_c4ab8e31_capture.py` (new), generated `docs/data/kalshi_sports.json` |
+| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py` (new), generated `docs/data/kalshi_sports.json` |
 | C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | in progress | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
 | C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | pending | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
 
