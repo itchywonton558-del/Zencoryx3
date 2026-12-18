@@ -4510,3 +4510,4 @@ CI follow-up for PR #161 head `e2b9d42`: CI rerun [50403221690](https://github.c
 ### Follow-up PR sync (605dda2)
 
 - PR #182 base advanced with a scheduled demo snapshot to `605dda2`. Merged latest main, preserving all audit integration records and upstream logs through union resolution; CI reruns on this synchronized head.
+- Pre-push rebase after `605dda2` encountered another shared-board conflict while replaying a demo evidence handoff (`8efbdc8`). Aborted without losing the `971ce45` merge; remote feature tip is an ancestor. This shallow-history conflict is logged; push is fast-forward only.
