@@ -111,9 +111,18 @@ def append_jsonl(path: str, obj: dict) -> None:
         f.write(json.dumps(obj) + "\n")
 
 
-def run(fetch_fn=fetch, sleep_fn=time.sleep) -> dict:
-    """Run the collector. Returns a summary dict. Never raises on fetch failure."""
-    generated = now_iso()
+def run(fetch_fn=fetch, sleep_fn=time.sleep, now_fn=None) -> dict:
+    """Run the collector. Returns a summary dict. Never raises on fetch failure.
+
+    ``now_fn`` is an optional timezone-aware clock used by deterministic tests.
+    Production defaults to the current UTC time; the 36-hour freshness rule is
+    unchanged and always uses this same clock for both parsing and validation.
+    """
+    now_dt = (now_fn or (lambda: datetime.now(timezone.utc)))()
+    if now_dt.tzinfo is None:
+        raise ValueError("now_fn must return a timezone-aware datetime")
+    now_dt = now_dt.astimezone(timezone.utc)
+    generated = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = load_results()
     known = {r["game_id"] for r in rows}
     summary: dict[str, Any] = {
@@ -163,7 +172,11 @@ def run(fetch_fn=fetch, sleep_fn=time.sleep) -> dict:
     fresh = False
     try:
         mt = datetime.fromisoformat(meta_time.replace("Z", "+00:00"))
-        age_h = (datetime.now(timezone.utc) - mt).total_seconds() / 3600
+        if mt.tzinfo is None:
+            mt = mt.replace(tzinfo=timezone.utc)
+        else:
+            mt = mt.astimezone(timezone.utc)
+        age_h = (now_dt - mt).total_seconds() / 3600
         fresh = age_h <= MAX_SCHEDULE_AGE_H
         summary["schedule_age_hours"] = round(age_h, 3)
     except (ValueError, TypeError):

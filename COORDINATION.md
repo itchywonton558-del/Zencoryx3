@@ -3656,6 +3656,7 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 | 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
 | 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | in progress | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
 | 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | in progress | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
+| 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | in progress | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
 
 Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
 credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
@@ -3690,3 +3691,12 @@ will be logged here rather than edited.
   capture workflow rebuild it in the same job so the next capture cannot leave it stale; scope
   `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new regression
   tests. Shared index/navigation and all other workflows remain untouched.
+- 2F-7 claim recorded before editing the builder: a focused test found that
+  `python scripts/build_live_console.py --out /tmp/...` writes the requested file and then raises
+  `ValueError` at the success-message `args.out.relative_to(ROOT)` line. The same stale console
+  owner/handoff applies; no open PR touches this builder. The repair will only make the displayed
+  path absolute when it is outside `ROOT`; capture parsing, values, and default output stay unchanged.
+- Push incident: the first amendment rebase rewrote my own earlier claim and the normal push was
+  rejected as non-fast-forward. After verifying the remote branch contained only my own claim, I used
+  an explicit `--force-with-lease` tied to that exact remote SHA; the lease-protected push succeeded.
+  No concurrent or other-session commit was overwritten.
