@@ -3668,6 +3668,13 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 92-02 | Add and run a one-shot GitHub Actions signed, read-only Kalshi demo authentication check using only `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` Actions secrets; emit only success/failure, with no account details, persisted output, or order path | in progress | `arena/92f07736-zencoryx3` | `.github/workflows/kalshi-readonly-auth.yml`, this section |
+| 92-02 | Add and run a one-shot GitHub Actions signed, read-only Kalshi demo authentication check using only `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` Actions secrets; emit only success/failure, with no account details, persisted output, or order path | done | `arena/92f07736-zencoryx3` | `.github/workflows/kalshi-readonly-auth.yml`, this section |
 
 **Non-overlap / safety:** new workflow path only; do not edit existing demo-trading workflows. It will use only a signed `GET /portfolio/balance` to the demo host, have read-only repository permissions, and print only an auth boolean. No credential values will be read locally, echoed, logged, uploaded, or committed. Existing open PR #162 is this branch's integration path.
+
+### 92-02 completion — `arena/92f07736-zencoryx3`
+
+- Workflow source: [read-only auth workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/92f07736-zencoryx3/.github/workflows/kalshi-readonly-auth.yml); signed request implementation: [Kalshi client](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/92f07736-zencoryx3/pipeline/kalshi/client.py).
+- Authentication result: **succeeded**. GitHub Actions run [50403278883](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403278883) completed successfully; the only application output is a success/failure token. This path performs signed `GET /portfolio/balance` against demo, makes no mutation/order call, saves no response, and commits no output.
+- The Actions secret inventory API returned HTTP 403; secret values were neither read locally nor exposed. The successful signed request establishes that the configured secrets were available to that workflow invocation and accepted for this read-only endpoint.
+- Verification: workflow run passed (setup, dependency install, auth step); manual safety scan found no POST/DELETE/order calls, write permissions, result artifact, or secret echo. No demo orders were placed.
