@@ -2356,3 +2356,38 @@ files are out of scope; any needed change there will be logged as a request inst
   this session did not edit the shared generator, index, or navigation.
 - **Boundaries kept:** no credentials used/stored, no connected-app writes, no demo orders, no
   real-money activity, no profitability claim. E59-3 scoped PR/deploy record follows below.
+
+## Session `arena/b096bba1` — decision-readiness audit (2026-12-18)
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| B096-01 | Add reproducible, fail-closed readiness audit of latest committed replay and gated picks; distinguish actual replay evidence from requested player-prop system coverage | done | `scripts/decision_readiness.py`, `reports/decision-readiness-2026-12-18.md`, `data/review/decision_readiness_2026-12-18.json`, `tests/test_decision_readiness.py`, `site/decision-readiness.html`, `site/decision-readiness.json`, `site/decision-readiness-report.md`, this section |
+
+Scope is limited to new files plus this coordination record. No private credentials, live trading, connector writes, or non-GitHub services will be used. Official source URLs present in repo artifacts will be referenced as manual-review links only; they are not claimed as freshly fetched or independently verified in this session. Existing bet gates remain fail-closed.
+
+- Scope amendment (2026-12-18): the site deploy workflow publishes `site/` under the research-site path; to ensure this audit page is actually included in the deployed artifact, add `site/decision-readiness.html` as an additional new file within B096-01. The root-level draft will be removed before completion. This does not edit the shared site generator or navigation.
+
+### B096-01 completion record
+
+- **Status: done on this branch; integration/navigation remain a request.** Added an offline report builder, JSON + Markdown evidence, and a standalone site page with source-linked replay, slate status, missing-information questions, and limitations. The report makes no external requests and preserves the no-bet decision.
+- **Committed evidence used:** `data/marketlab/report.json` (source timestamp 2026-12-18T01:28:36Z), `data/marketlab/backfill_status.json`, `docs/data/picks.json` and `docs/data/slate.json` (latest timestamp 2026-12-17T23:59:53Z), `docs/data/injuries.json`. Official manual-review URLs are copied from these records or existing repo references: Kalshi demo REST base + fee schedule, NBA team stats and injury report PDF, NCAA scoreboard, and DraftKings Sportsbook. No official remote page was fetched in this session; URL presence is explicitly not treated as fresh verification.
+- **Key findings from artifacts:** 0 sports prop picks published; DraftKings comparison unavailable; all 4 Kalshi replay strategies are not robust. Replay aggregate is 1,457 trades / 263 graded / 1,194 open / −1,712.03¢ / ROI −0.10316 (recorded-replay, not a sports-pick or live-account result). Eight slate rows include one `VERIFIED` status and seven not marked verified. See the generated report for per-strategy confidence intervals and failed gates.
+- **Verification:** 6 new unit tests pass; `pipeline.cli check-site` passed (28 pages, 115 internal links, 0 secret-scan hits, ledger and prereg checks pass); `scripts/check-site.mjs` passed (22 pages); `marketlab verify-specs` passed; relay engine tests 15/15 passed; `git diff --check` clean. New page's relative links and colocated assets were checked. Full pytest suite and legacy Python mock suites could not run because `pytest` and `cryptography` are not installed in this runner; Node checks and focused tests did run.
+- **Irregularities / manual review:** exposed demo private key must be rotated/revoked; no credential was used or repeated. Data snapshots are from Dec 17, not current to the Dec 18 audit date. Kalshi replay results do not answer DraftKings player-prop value. The new page is at `site/decision-readiness.html`; shared navigation was subsequently updated under the B096-02 stale-integration handoff and rebuilt.
+- **Integration handoff resolved:** `site/decision-readiness.html` is linked from the shared generated navigation; the no-bet/UNVERIFIED labels remain. The follow-up navigation and audit-parser edits are documented under B096-02.
+
+### B096-02 — stale integration handoff and CI repair claim (2026-12-18)
+
+| ID | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| B096-02 | Take over the stale final-integration residual; fix the confirmed sourced-row audit defect, add the readiness page to generated navigation, rebuild, and rerun the required checks | done | arena/b096bba1 | `scripts/verify_session_83f3916d.py`, `tests/test_session_83f3916d.py`, `scripts/build_site.py`, generated `site/*.html`, `COORDINATION.md` |
+
+Handoff rationale: the prior integration owner `45edf63b` and verification owner `arena-83f3916d` have no activity in this checkout since the 2026-12-17 records (over 60 minutes). Their task rows show integration complete/in progress historically, but a fresh PR CI run on 2026-12-18 exposed a real regression: two injury `status_changes` rows carry official URLs in the `source` field, while the audit parser only recognized `source_url`/`url`, causing `test_every_row_sourced_or_flagged` to fail. This session is taking only the current integration residual and this narrow repair; sources remain local evidence, and no external APIs/credentials are used. Claim is committed before edits.
+
+### B096-02 completion record
+
+- **PR:** #112 — https://github.com/itchywonton558-del/Zencoryx3/pull/112 (branch `arena/b096bba1-zencoryx3` → `main`).
+- Fixed the auditor to treat a URL-valued `source` field as provenance while keeping marker values such as `UNVERIFIED` on the flag path; added regression coverage for both cases. This addresses the red CI test using the two official NBA injury status-change rows, without altering their published values.
+- Added “Decision readiness” to the shared research-site NAV and rebuilt generated site pages; `site/index.html` and the other generated pages now link to the standalone audit page. The page's JSON/Markdown mirrors are colocated under `site/`, so the GitHub Pages copy step includes all three page assets.
+- Full test suite: **537 passed** (`.venv/bin/python -m pytest tests/ python/tests -q`) after rebasing onto the injury-provenance integration. Additional verification: `pipeline.cli check-site` ok (29 pages, 118 internal links, 0 secret hits, 25-entry ledger, 7 preregistrations); site-link check PASS; falsification quick harness completed; `python/site_check.py` validated 22 pages; marketlab frozen specs verify; relay engine tests 15/15; jsdom smoke all 29 pages; tracker and browser-ledger checks pass; `git diff --check` clean.
+- Initial PR CI run `50200172571` failed at the sourced-row audit regression described above; run `50201954856` caught a stale test assumption that replay data could not be updated within the same calendar date. The test now compares the snapshot date with the requested as-of date, and the report was regenerated from the newer committed Dec 18 replay. Main advanced with PR #116's injury-source provenance repair; after rebasing, the full local suite is 537/537. Trigger a fresh CI run on the final rebased head before merge. Vercel's optional check remains failed with the known free-tier `build-rate-limit`; no Vercel app was used. PR #112 remains open for final merge and Pages deployment verification.
