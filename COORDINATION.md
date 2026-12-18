@@ -4544,10 +4544,10 @@ credential use, no orders, no frozen-rule changes, and no shared index/navigatio
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | in progress | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new `tests/test_775dff50_*.py` |
-| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | in progress | arena-775dff50 | `marketlab/replay.py`, `marketlab/report.py`, `marketlab/cli.py` (offline `--force` only), generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, new `reports/verification-2026-12-18-775dff50.md` |
-| 775-4 | Publish a standalone source-linked cluster audit + Flagged for Review page and verification report; no shared index/navigation edits | in progress | arena-775dff50 | new `scripts/build_cluster_audit_page_775dff50.py`, `docs/cluster-audit-775dff50.html`, `docs/data/cluster_audit_775dff50_{before,after,summary}.json`, new `tests/test_775dff50_cluster_page.py`, report named in 775-2 |
-| 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | pending | arena-775dff50 | PR/deploy record in this section only |
+| 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | done locally; integration pending | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, `tests/test_nba_cdn.py` (stale-at-retrieval fixture only), new `tests/test_775dff50_*.py` |
+| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | done locally; integration pending | arena-775dff50 | `marketlab/replay.py`, `marketlab/report.py`, `marketlab/cli.py` (offline `--force` only), generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, durable `data/review/marketlab_{replay,report}_before_775dff50.json`, new `reports/verification-2026-12-18-775dff50.md` |
+| 775-4 | Publish a standalone source-linked cluster audit + Flagged for Review page and verification report; no shared index/navigation edits | done locally; navigation handoff open | arena-775dff50 | new `scripts/build_cluster_audit_page_775dff50.py`, `docs/cluster-audit-775dff50.html`, `docs/data/cluster_audit_775dff50_{before,after,summary}.json`, new `tests/test_775dff50_cluster_page.py`, report named in 775-2 |
+| 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | in progress | arena-775dff50 | PR/deploy record in this section only |
 
 **Non-overlap:** open PR #150 owns `reports/f8e53f17/**` and `tests/test_flagged_links.py`;
 open PR #140 owns `reports/demo-reconciliation.md`, `scripts/demo_reconcile.py`, and
@@ -4596,3 +4596,24 @@ count, and minimum sample (all current values unchanged). `marketlab.cli run --f
 explicit offline rebuild when code changes but input hashes do not; ordinary no-op skip behavior stays.
 PR #163 merged its console refresh first; this branch retains that work and adds only the all-input
 non-writing freshness check/derived metadata refresh, with the overlap logged here.
+
+**Latest main reconciliation (`c2914288cfd6139873b5ed779408c1c2c7d60547`):** main added a stale-NBA
+test whose `meta.time` and `retrieved_at` were both 2000-01-01; that fixture is fresh at retrieval
+under this session's required contract. The fixture now retrieves at 2000-01-03 (48 hours later),
+retains every fail-closed assertion, and additionally pins `schedule_age_hours == 48`. This is a
+fixture correction, not a production wall-clock gate or a weakened test; the semantic handoff is
+logged for PR #165's owner. The durable controlled pair was regenerated on main's newer fingerprint
+`5cb9e622e483909d18357e3f99fc92432ffa128cf4cdebb6944efdefd889a08a`: legacy 2,227 trades / 278 graded
+/ 1,949 open / −2,265.85c versus guarded 2,214 / 265 / 1,949 / −1,800.69c, with 13→0 close violations
+and 1,942 missing-close open rows still flagged. The exact legacy replay and report are retained as
+`data/review/marketlab_replay_before_775dff50.json` and
+`data/review/marketlab_report_before_775dff50.json`.
+
+**Local verification checkpoint (2026-12-18T22:54Z):** full combined suite **743 passed, 3 skipped,
+15 subtests passed** after the stale-at-retrieval fixture correction; 34/34 published pages and
+11/11 Signal Desk pages rendered in jsdom; relay 15/15, unittest 67/67, tracker/browser ledger,
+falsification quick harness, both site builders, frozen specs, and both non-writing freshness checks
+passed. Site check: 34 pages, 32/32 JSON, 143 internal links, zero secret hits, 10 preregistrations;
+independent row audit: zero missing provenance rows. Detailed hashes, commands, limitations, and the
+connector/credential register are in `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages
+evidence remains pending and must be appended only after execution.

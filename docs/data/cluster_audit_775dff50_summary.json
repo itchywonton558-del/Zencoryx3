@@ -1,16 +1,16 @@
 {
  "schema": "cluster-audit-page/1",
- "generated_at": "2026-12-18T22:47:49Z",
+ "generated_at": "2026-12-18T22:49:14Z",
  "data_class": "FLAGGED",
  "title": "Flagged for Review — independent cluster audit 775dff50",
  "policy": "Recorded demo replay evidence only. No order, fill, profit, or betting authorization is claimed. Blank/unverified values are not zero.",
  "trading_authorized": false,
  "publishable_as_bet": false,
- "inputs_fingerprint": "d758b614cea19390c06768021563e69892c277c0d251375b2d12840c1e0bc9ff",
+ "inputs_fingerprint": "5cb9e622e483909d18357e3f99fc92432ffa128cf4cdebb6944efdefd889a08a",
  "coverage": {
-  "trades": 2044,
+  "trades": 2214,
   "graded": 265,
-  "open": 1779,
+  "open": 1949,
   "strategies": 4
  },
  "totals": {
@@ -28,26 +28,26 @@
    "file": "cluster_audit_775dff50_before.json",
    "url": "data/cluster_audit_775dff50_before.json",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "sha256": "2eebef3bdf7c5bd2b8990b7fffdf4cdad867ac2ec8b7fefe497b0801eb47f2ea"
+   "sha256": "a55416c2e5dbc168f0e80558d8690e28cf5bed3a9cb0ca6e543c4022d450a7c2"
   },
   {
    "file": "cluster_audit_775dff50_after.json",
    "url": "data/cluster_audit_775dff50_after.json",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "sha256": "93a2c1b10d2b200ae80c054504f1a4184fc747892e4416ec23c9371aa4226ea4"
+   "sha256": "77b027480421d286fee654f92aa85275f44597a1e183440640f9778eb2ab91fc"
   },
   {
    "file": "market_lab.json",
    "url": "data/market_lab.json",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "sha256": "1ff74fb263d3106c39d90b8c23d85960b14ecf27bb0a14f86ab542a9a57bc6a3"
+   "sha256": "b2430802a1de5f94df2db4b982d7c2b48c64cbc7257174b1866c7e459ddebf57"
   }
  ],
  "comparison": [
   {
    "metric": "Recorded trades",
-   "before": 2057,
-   "after": 2044,
+   "before": 2227,
+   "after": 2214,
    "unit": "rows",
    "meaning": "Complete replay rows, not the truncated published sample.",
    "before_evidence": "data/cluster_audit_775dff50_before.json",
@@ -68,8 +68,8 @@
   },
   {
    "metric": "Open rows",
-   "before": 1779,
-   "after": 1779,
+   "before": 1949,
+   "after": 1949,
    "unit": "rows",
    "meaning": "Open rows carry no PnL; missing close evidence remains flagged.",
    "before_evidence": "data/cluster_audit_775dff50_before.json",
@@ -151,9 +151,9 @@
   {
    "strategy_id": "longshot_fade_v1",
    "status": "FAIL",
-   "trades": 1212,
+   "trades": 1382,
    "graded": 87,
-   "open": 1125,
+   "open": 1295,
    "liquidity_checked_graded": 1,
    "liquidity_unverified_graded": 86,
    "observation_unverified_graded": 0,
@@ -236,7 +236,7 @@
   {
    "id": "CLOSE-002",
    "severity": "high",
-   "count": 1772,
+   "count": 1942,
    "detail": "close time missing; pre-close execution cannot be proven",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
    "evidence": "data/cluster_audit_775dff50_after.json"
@@ -308,8 +308,8 @@
   {
    "id": "REPORT-001",
    "severity": "medium",
-   "count": 1544,
-   "detail": "Published report contains 500 of 2044 trades; full audit uses the complete replay.",
+   "count": 1714,
+   "detail": "Published report contains 500 of 2214 trades; full audit uses the complete replay.",
    "next_step": "Use the complete replay for calculations; do not treat the displayed sample as the population.",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
    "evidence": "data/market_lab.json"

@@ -152,7 +152,7 @@ def test_run_rejects_stale_schedule_with_fixed_clock(tmp_path, monkeypatch):
     data = json.load(open(tmp_path / "nba_results.json"))
     assert data["rows"] == []
 def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch):
-    """A stale official payload must fail closed even when its game is final."""
+    """A payload stale at retrieval must fail closed even when its game is final."""
     import pipeline.collectors.nba_cdn as mod
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
@@ -163,13 +163,16 @@ def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch)
     stale_body = json.dumps(schedule).encode()
 
     def fake_fetch(url):
+        # The freshness contract measures age at retrieval, not at a later
+        # worker's wall clock. Make this payload 48 hours old at retrieval.
         return Fetch(url=url, ok=True, status=200,
-                     retrieved_at="2000-01-01T00:00:00Z", sha256="abc123",
+                     retrieved_at="2000-01-03T00:00:00Z", sha256="abc123",
                      body=stale_body)
 
     summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
     assert summary["new_verified"] == 0
     assert summary["schedule_fresh"] is False
+    assert summary["schedule_age_hours"] == 48.0
     assert "stale" in summary["error"]
     data = json.load(open(tmp_path / "nba_results.json"))
     assert data["rows"] == []

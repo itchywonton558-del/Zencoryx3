@@ -1,19 +1,19 @@
 {
  "schema": "cluster-audit/1",
- "generated_at": "2026-12-18T22:47:48Z",
+ "generated_at": "2026-12-18T22:49:14Z",
  "label": "BEFORE_CLOSE_GUARD",
  "data_class": "RECORDED-REPLAY-AUDIT",
  "trading_authorized": false,
  "publishable_as_bet": false,
  "source": {
-  "replay_ref": "202d608fc91ffbd1d0f64fcbd235dd918dc818be:marketlab/replay.py",
-  "replay_doc_sha256": "d47f28ba37df3b6a387de2436824cd445785f79f7ce59d490c3d9bb32764a126",
+  "replay_ref": "c2914288cfd6139873b5ed779408c1c2c7d60547:marketlab/replay.py",
+  "replay_doc_sha256": "1fc878c9940032624fca28b07e1d763a1e38d1d5471cdc8aad832f3c2c986f28",
   "replay_code_sha256": "8902672fc5940b0839e5a94e1bbe241def758d6cd0aebdf324026c715588407e",
   "report_path": "data/review/marketlab_report_before_775dff50.json",
-  "report_sha256": "5576706d45d62405f47a0cb98173c289210343b24f67ca2593458ecfb3e1c483",
+  "report_sha256": "123e40ec7aed912af8999d7521a378e16cec3c3586483e63423ca64c8823069a",
   "resolutions_path": "data/marketlab/resolutions.json",
   "resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
-  "inputs_fingerprint": "d758b614cea19390c06768021563e69892c277c0d251375b2d12840c1e0bc9ff"
+  "inputs_fingerprint": "5cb9e622e483909d18357e3f99fc92432ffa128cf4cdebb6944efdefd889a08a"
  },
  "official_sources": [
   "https://demo-api.kalshi.co/trade-api/v2/markets",
@@ -21,9 +21,9 @@
  ],
  "source_note": "URLs identify recorded evidence; this offline audit did not re-fetch them",
  "coverage": {
-  "trades": 2057,
+  "trades": 2227,
   "graded": 278,
-  "open": 1779,
+  "open": 1949,
   "strategies": 4
  },
  "totals": {
@@ -35,10 +35,10 @@
   "count": 13,
   "graded_count": 13,
   "invalid_graded_pnl_cents": -465.16,
-  "missing_close_rows": 1772,
+  "missing_close_rows": 1942,
   "missing_close_by_strategy": {
    "jump_fade_v1": 205,
-   "longshot_fade_v1": 1124,
+   "longshot_fade_v1": 1294,
    "mean_reversion_v1": 176,
    "momentum_v1": 267
   },
@@ -355,9 +355,9 @@
    "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
    "source_note": "aggregate of recorded rows; official endpoints were not re-fetched by this audit",
    "counts": {
-    "all_trades": 1212,
+    "all_trades": 1382,
     "graded": 87,
-    "open": 1125,
+    "open": 1295,
     "liquidity_checked_graded": 1,
     "liquidity_unverified_graded": 86,
     "observation_unverified_graded": 0,
@@ -442,7 +442,7 @@
    "close_time": {
     "all_rows": 0,
     "graded_rows": 0,
-    "missing_close_rows": 1124
+    "missing_close_rows": 1294
    },
    "settlement_observation": {
     "graded": 87,
@@ -883,7 +883,7 @@
   {
    "id": "CLOSE-002",
    "severity": "high",
-   "count": 1772,
+   "count": 1942,
    "detail": "close time missing; pre-close execution cannot be proven",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
   },
