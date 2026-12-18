@@ -111,9 +111,34 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
                      retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
                      body=_box_body())
 
+    from datetime import datetime, timezone
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 17, 1, tzinfo=timezone.utc)
+    monkeypatch.setattr(mod, "datetime", FrozenDateTime)
+
     summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
     assert summary["new_verified"] == 1
     data = json.load(open(tmp_path / "nba_results.json"))
     assert len(data["rows"]) == 1
     assert data["rows"][0]["verification"] == "two-source verified"
     assert data["rows"][0]["schedule_sha256"] == "abc123"
+
+
+def test_future_schedule_is_not_fresh(tmp_path, monkeypatch):
+    import pipeline.collectors.nba_cdn as mod
+    from datetime import datetime, timezone
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 16, 23, tzinfo=timezone.utc)
+    monkeypatch.setattr(mod, "datetime", FrozenDateTime)
+    monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "results.json"))
+    monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "flags.jsonl"))
+    monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "log.jsonl"))
+    def fake_fetch(url):
+        return Fetch(url=url, ok=True, status=200, body=_schedule_body())
+    summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
+    assert not summary["schedule_fresh"]
+    assert summary["new_verified"] == 0

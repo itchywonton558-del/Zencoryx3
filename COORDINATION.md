@@ -3663,3 +3663,9 @@ Claim is restricted to a new review document and this board section; existing in
 | Repair capture/console atomicity and regenerate console from committed capture | in progress | arena-9c5b1e9f | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, new `tests/test_9c5b1e9f_capture_consistency.py`, this section |
 
 Earlier ownership of these paths is marked done in the board; this is a follow-up claim. This is not a full integration claim or a claim that data are independently verified.
+
+### Resumed work results
+
+- Follow-up fixes **done, pending integration**: NBA freshness rejects future timestamps and the positive test uses a fixed clock, with future-date regression coverage. The public market capture job rebuilds its console before committing both files, and repeats the consistency test after rebase before push. The console is regenerated from the committed 2026-12-18 22:17:37Z capture; no live data was fetched here.
+- Verification: full local suite **698 passed, 3 skipped, 15 subtests passed**; relay engine **15 passed**; `pipeline.cli check-site` passed (32 pages, 134 links, 23 ledger entries, 8 preregistrations). These checks do not verify external-source accuracy or deployed content. Official review references remain [NBA schedule](https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json) and [Kalshi market API](https://docs.kalshi.com/api-reference/market/get-markets); neither was accessed from this sandbox.
+- Remaining: props board runs separately and may lag the capture; the legacy and custom Pages paths still require integration verification; no claim of profitability or live demo order; the exposed key must be revoked and replaced. An intervening concurrent capture can still cause the post-rebase test to fail closed rather than publish a mismatched pair.

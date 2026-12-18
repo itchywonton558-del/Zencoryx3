@@ -164,7 +164,7 @@ def run(fetch_fn=fetch, sleep_fn=time.sleep) -> dict:
     try:
         mt = datetime.fromisoformat(meta_time.replace("Z", "+00:00"))
         age_h = (datetime.now(timezone.utc) - mt).total_seconds() / 3600
-        fresh = age_h <= MAX_SCHEDULE_AGE_H
+        fresh = 0 <= age_h <= MAX_SCHEDULE_AGE_H
         summary["schedule_age_hours"] = round(age_h, 3)
     except (ValueError, TypeError):
         summary["schedule_age_hours"] = None

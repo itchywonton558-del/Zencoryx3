@@ -59,6 +59,11 @@ jobs:
         id: capture
         run: python scripts/kalshi_sports.py --check
 
+      - name: Rebuild and verify the console from the same capture
+        run: |
+          python scripts/build_live_console.py
+          python -m pytest tests/test_live_console.py -q
+
       - name: Tracker tier must match the capture (REAL when it has markets)
         run: node tools/assert_kalshi_tracker.mjs
 
@@ -101,13 +106,14 @@ jobs:
         run: |
           git config user.name "zencoryx-capture-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/kalshi_sports.json
+          git add docs/data/kalshi_sports.json docs/data/live_console.json
           if git diff --cached --quiet; then
             echo "capture identical to the committed document; nothing to do"
             exit 0
           fi
           git commit -m "data: Kalshi sports capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
+          python -m pytest tests/test_live_console.py -q
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Redeploy the site so the new capture is what visitors see
