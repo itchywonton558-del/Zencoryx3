@@ -191,7 +191,8 @@
         '<div class="rp-grid">' +
         card("graded trades", s.n_graded != null ? s.n_graded : s.n_trades) +
         card("net PnL after fees", usd(s.net_pnl_usd)) +
-        card("rule fired / candidates", s.rule_fired != null ? s.rule_fired : s.candidates) +
+        card("rule fired / candidates", s.rule_fired != null ? s.rule_fired
+          : (s.candidates != null ? s.candidates : "—")) +
         card("promotable", s.promotable ? "yes" : "no") +
         "</div>" +
         (s.min_cost_with_fees_observed != null
