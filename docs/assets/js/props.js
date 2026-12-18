@@ -1,12 +1,12 @@
 /* Daily props & parlays board.
  *
  * Reads ONLY published documents — data/kalshi_sports.json (the capture), data/picks.json
- * (the gated bet surface), data/status.json, and optionally data/game_logs.json (per-player
- * game logs, once a collector publishes them). Nothing on this page is inferred:
- * a prop with no model number or no DraftKings price keeps those cells blank and renders
- * an "unverified" badge instead of a guessed edge. The bet table fills only when the
- * posting rule — the numbers beat the price — has actually been checked against a sourced
- * price. Most days that table is empty, and that is the design, not a defect.
+ * (the gated bet surface), data/status.json, and data/props_board.json (the 9-of-10
+ * evidence board built from official box-score game logs). Nothing on this page is
+ * inferred: a prop with no model number or no DraftKings price keeps those cells blank
+ * and renders an "unverified" badge instead of a guessed edge. The bet table fills only
+ * when the posting rule — the numbers beat the price — has actually been checked against
+ * a sourced price. Most days that table is empty, and that is the design, not a defect.
  */
 (function () {
   "use strict";
@@ -23,7 +23,7 @@
     nba: "NBA", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAB-M", ncaawb: "NCAAB-W", wnba: "WNBA",
   };
 
-  const state = { filter: "all", doc: null, picks: null, gameLogs: null, gameLogsMissing: false };
+  const state = { filter: "all", doc: null, picks: null, board: null, boardMissing: false };
 
   const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
   const cents = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : (Number(v) * 100).toFixed(0) + "¢");
@@ -288,47 +288,61 @@
     if (!host) return;
     host.textContent = "";
 
-    const logs = state.gameLogs;
-    const players = Array.isArray(logs) ? logs : (logs && (logs.players || logs.players_logs)) || [];
+    const board = state.board;
 
-    if (state.gameLogsMissing || !players.length) {
+    if (state.boardMissing || !board) {
       host.appendChild(el("div", { class: "banner warn" }, [
-        el("h3", { text: "9-of-10 club — not yet computable" }),
+        el("h3", { text: "9-of-10 club — evidence not published yet" }),
         el("p", {
           text:
-            "A player enters the daily parlay card only with a 10-game log showing the line cleared " +
-            "in 9 or more games. Per-player game logs (minutes, points, rebounds, assists, opponent) " +
-            "have not been published to this site yet, so the card is empty: candidates are never " +
-            "inferred from reputation, a stat average, or a single hot week.",
+            "A player enters the daily parlay card only with a 10-game window showing the line cleared " +
+            "in 9 or more appeared games. The evidence document (data/props_board.json) has not been " +
+            "published yet, so the card is empty: candidates are never inferred from reputation, a stat " +
+            "average, or a single hot week.",
         }),
         el("ul", { class: "items" }, [
-          el("li", { text: "Needed: data/game_logs.json published by the builder, one row per game per player, each with the pre-game line and whether it cleared." }),
-          el("li", { text: "Until then this section stays empty and the parlay pricing below is a rule, not a number." }),
+          el("li", { text: "Source: official box-score game logs (data/game_logs/) joined to the live prop strikes in the market capture." }),
+          el("li", { text: "Until the evidence document exists this section stays empty and the parlay pricing below is a rule, not a number." }),
         ]),
       ]));
     } else {
-      // Compute the club strictly from the logs: ≥10 lined games, ≥9 clears.
-      const club = [];
-      players.forEach((p) => {
-        const games = (p.games || []).filter((g) => g && g.line !== null && g.line !== undefined);
-        const clears = games.filter((g) => g.cleared === true).length;
-        if (games.length >= 10 && clears >= 9) {
-          club.push({ player: p.player || p.name || "?", league: p.league || "", games: games.length, clears, rate: clears / games.length });
-        }
-      });
+      const club = (board.rows || []).filter((r) => r.status === "candidate_9of10");
       table(
         host,
         [
           { label: "Player", render: (r) => r.player },
           { label: "League", render: (r) => LEAGUE_NAME[r.league] || r.league || "—" },
-          { label: "Lined games", num: true, render: (r) => String(r.games) },
-          { label: "Cleared", num: true, render: (r) => String(r.clears) },
-          { label: "Clear rate", num: true, render: (r) => (r.rate * 100).toFixed(0) + "%" },
-          { label: "Leg price", num: true, render: () => unverified("model price not estimated") },
+          { label: "Line", render: (r) => r.line || "—" },
+          { label: "Window", num: true, render: (r) => String((r.evidence && r.evidence.games_in_window) || 0) },
+          { label: "Cleared", num: true, render: (r) => String((r.evidence && r.evidence.clears) || 0) },
+          { label: "Clear rate", num: true, render: (r) => (r.evidence && r.evidence.hit_rate !== null && r.evidence.hit_rate !== undefined ? (r.evidence.hit_rate * 100).toFixed(0) + "%" : "—") },
+          { label: "sel p", num: true, render: (r) => (r.evidence && r.evidence.selection_noise_p !== null && r.evidence.selection_noise_p !== undefined ? Number(r.evidence.selection_noise_p).toFixed(3) : "—") },
+          { label: "DK price", render: () => unverified("F-02 — no verified DK feed") },
+          { label: "Evidence", render: (r) => el("a", { href: "props-board.html", text: "last-10 window" }) },
         ],
         club,
-        "No player cleared their line in 9 of their last 10 lined games in the published logs — an empty card is the honest result."
+        "No player cleared their line in 9 of their last 10 appeared games on the current slate — an empty card is the honest result."
       );
+
+      const card = board.parlay_card || {};
+      if (card.cards && card.cards.length) {
+        const h = el("h3", { text: "Today's cards — priced both ways" });
+        host.appendChild(h);
+        table(
+          host,
+          [
+            { label: "Legs", render: (c) => c.legs.map((l) => l.player + " " + l.line).join(" + ") },
+            { label: "Naive product", num: true, render: (c) => (c.naive_prob * 100).toFixed(1) + "%" },
+            { label: "ρ", num: true, render: (c) => Number(c.rho).toFixed(3), sub: (c) => "n=" + c.rho_n },
+            { label: "ρ-priced", num: true, render: (c) => (c.rho_prob * 100).toFixed(1) + "%" },
+            { label: "Surface", render: () => unverified("projection — not a bet") },
+          ],
+          card.cards,
+          "no cards"
+        );
+      } else if (card.no_card_reason) {
+        host.appendChild(el("p", { class: "small muted", text: card.no_card_reason }));
+      }
     }
 
     // The pricing rule is printed whether or not there are legs: it is what every
@@ -404,11 +418,11 @@
       state.picks = null;
     }
     try {
-      state.gameLogs = await fetchJson("data/game_logs.json");
-      state.gameLogsMissing = false;
+      state.board = await fetchJson("data/props_board.json");
+      state.boardMissing = false;
     } catch (e) {
-      state.gameLogs = null;
-      state.gameLogsMissing = true; // a 404 is a state: logs not collected yet
+      state.board = null;
+      state.boardMissing = true; // a 404 is a state: the evidence board has not been published
     }
     renderBoardBadge();
     renderFilter();

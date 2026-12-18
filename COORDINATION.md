@@ -2191,6 +2191,52 @@ https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session
   the GitHub Pages API rather than an asserted page render.
   changes were reverted. Merge result and Pages deployment will be appended after the merge.
 
+---
+
+## Session `arena/0bb41987` — 2026-12-18 (9-of-10 props evidence engine + daily props board)
+
+Fixed Arena branch: `arena/0bb41987-zencoryx3`. Active-session scopes checked immediately
+before this claim (2026-12-18): `arena/c4ab8e31` (Kalshi capture repair + edge board +
+build_injuries), `arena/e5902e60` (injury provenance repair), `arena/b096bba1`
+(decision-readiness audit, new files), `arena/78139d76` (credential-flow audit, report only),
+`arena-416b549b` / `arena/dc6d5d56` (demo-safety audit), `arena/8d465bee` (demo-cycle
+credential hardening). **None owns the props/streak/parlay surface below.** Game-log
+collection (`pipeline/collectors/nba_web.py` + `nba_web_collect.yml`) is untouched and
+credited to its authors; this session only reads its outputs.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 0B-1 | 9-of-10 streak evidence engine: per-player last-10 "cleared the line" evaluation over observed game logs + a market strike (candidate generator only, per frozen prereg S1), Wilson bounds, luck z-score, binomial selection-noise correction; fail-closed under 10 lined games | done | arena-0bb41987 | `pipeline/core/streaks.py` (new), `tests/test_streaks.py` (new) |
+| 0B-2 | Daily props board builder: join LIVE Kalshi demo prop markets (strike + book) to OBSERVED player logs; per-row provenance (source_url + retrieved_at); naive-product vs measured-ρ parlay prices printed side by side (G6); DraftKings column blank + flagged (F-02/F-06 rule) | done | arena-0bb41987 | `scripts/build_props_board.py` (new), `docs/data/props_board.json` (generated), `tests/test_props_board.py` (new) |
+| 0B-3 | Publish the board: dedicated `docs/props-board.html` + renderer, and the existing 9-of-10 parlay card on `docs/props.html` reads the new evidence file instead of staying empty | done | arena-0bb41987 | `docs/props-board.html` (new), `docs/assets/js/props_board.js` (new), `docs/props.html`, `docs/assets/js/props.js` (9-of-10 card section only), `docs/assets/js/site.js` (one nav append only, K04 pattern) |
+| 0B-4 | Daily scheduled rebuild of the board on GitHub runners (public data only, no credentials, no orders, `[skip ci]` data commit + explicit Pages dispatch, fail-closed) | done | arena-0bb41987 | `.github/workflows/props_board.yml` (new) |
+| 0B-5 | Verification (pytest suites, row-sourced auditor, site checks, link check), evidence report, PR → main, merge, Pages confirmation, record here | in progress | arena-0bb41987 | `reports/verification-2026-12-18-0bb41987.md` (new), this section |
+
+Hard boundaries: GitHub + local repository evidence only; no connected-app writes; no
+credential reads/writes/dispatch; no demo or real orders in this session's code paths (the
+board is a decision surface, execution stays behind the existing gated demo path). The
+chat-exposed key is not used or stored. No strategy threshold is changed after seeing
+results (prereg `prereg/S1_nine_of_ten.json` + `PRE_REGISTRATIONS/S1-prop-9of10-edge.md`
+are read as frozen). Synthetic fixtures never overwrite observed captures. Every published
+value keeps its direct source URL or stays null with a flag. Cross-scope needs are logged as
+requests below instead of editing.
+
+- 2026-12-18 (0bb41987): claim written and pushed before any implementation file change.
+
+### Completion record — 0B-1..0B-4 (arena-0bb41987, 2026-12-18)
+
+| Item | Record |
+|---|---|
+| Deliverables | `pipeline/core/streaks.py` + `tests/test_streaks.py` (20), `scripts/build_props_board.py` + `tests/test_props_board.py` (7), `docs/data/props_board.json`, `docs/props-board.html` + `docs/assets/js/props_board.js`, `docs/props.html` + `docs/assets/js/props.js` (parlay card repointed), `docs/assets/js/site.js` (one nav append), `.github/workflows/props_board.yml`, `reports/verification-2026-12-18-0bb41987.md` |
+| First real-data build | 8 live prop markets → **3 nine-of-ten candidates** (Caleb Martin 2+ reb 10/10, Kingston Flemings 2+ reb 9/10, Cameron Johnson 2+ reb 9/10), 3 two-leg parlay cards priced both ways; NFL rows correctly `insufficient_evidence` (no verified NFL game-log feed). DraftKings column blank on every row (F-02). Bet surface unchanged and still empty — correct, since the frozen S1 signal requires a verified DK price. |
+| Number verification | Hand-checked against `data/game_logs/nba/*.jsonl`: window dates, per-game rebounds and the binomial selection-noise cells reproduce exactly (base rate 6229/8457 = 0.7365 → P(≥10/10) = 0.046992, P(≥9/10) = 0.215072 — exact). See the verification report. |
+| Pre-merge verification (executed) | `pytest tests/ python/tests -q` **532 passed** · `python -m pipeline.cli check-site` **ok:true, failures []** (29 pages, 25 ledger entries head `0c265d1487e6d80f`, 7 prereg verified, gate honesty true, 0 secret hits) · `node tools/smoke_pages.mjs` **29 pages clean** · `python scripts/check_links.py` Links OK · `python python/site_check.py` 22 pages staged · `node scripts/check-site.mjs` PASS · `python python/tests/test_all.py` ALL PASSED · `node --check` on all touched JS OK |
+| Frozen-rule discipline | No threshold in `prereg/S1_nine_of_ten.json` / `PRE_REGISTRATIONS/S1-prop-9of10-edge.md` was changed after seeing results. The board implements the frozen signal as a candidate generator only. |
+
+#### Requests to other owners (from this session; not edited here)
+- **REQ-0B1 (owner of `pipeline/build/build_site.py::build_picks`):** the bet-surface blocker text says the "10-game player logs for 9-of-10 filter" are missing; NBA logs exist and the filter now runs (`docs/data/props_board.json`). Narrow the blocker to the genuinely missing inputs (verified DK price, estimator B, team luck z).
+- **REQ-0B2 (owner of `docs/data/injuries.json` generation):** a cross-feed join of injury-report players to the props board (rotation availability per row) can slot into `scripts/build_props_board.py` without touching the injury builder.
+
 ### X5 — why `pages.yml` is in this session's scope
 Checked every open PR at claim time (#123, #122, #120, #95, #70, #53, #42, #34, #31, #23): none
 touches `.github/workflows/pages.yml`. No other session holds an open claim on it. The failure is
@@ -2199,7 +2245,6 @@ reproducible from the run logs alone (no external fetch needed):
 <sha> first or wait for it to complete.` — the blocking `<sha>` is a repo commit, i.e. GitHub's
 legacy branch build, not this workflow's own run (runs are already serialised by
 `concurrency: group: pages`).
-
 ---
 
 ## Session `arena/ee229337-zencoryx3` — 2026-12-18 (cross-venue price check: DK vs Kalshi demo)
@@ -2444,6 +2489,20 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
   session's files. The DK-vs-Kalshi finding (0 candidates, best +0.19¢) and the engine probe
   (no signal, DK reader 429) are the two measurable results.
 
+### 0B-5 integration record (arena-0bb41987, 2026-12-18)
+
+- PR: **#125** https://github.com/itchywonton558-del/Zencoryx3/pull/125 (this branch → `main`).
+- Merged tree verified before merge: `pytest tests/ python/tests -q` **566 passed** ·
+  `python -m pipeline.cli check-site` **ok:true, failures []** · `node tools/smoke_pages.mjs`
+  **all 29 pages clean** · `scripts/check_links.py` Links OK · `node scripts/check-site.mjs` PASS ·
+  `python python/tests/test_all.py` ALL PASSED.
+- Merge conflicts during integration: one `COORDINATION.md` union conflict vs sessions
+  arena-ee229337 / arena-e5902e60 / arena-b096bba1 — resolved as keep-both; no other
+  session's work discarded.
+- Merge is executed per the platform directive (no review wait). The merge commit and the
+  Pages deployment confirmation are appended here by the follow-up record commit, per the
+  board's integration convention.
+
 - Initial PR CI run `50200172571` failed at the sourced-row audit regression described above; run `50201954856` caught a stale test assumption that replay data could not be updated within the same calendar date. The test now compares the snapshot date with the requested as-of date, and the report was regenerated from the newer committed Dec 18 replay. After rebasing onto PR #116's injury-source provenance repair, the full local suite is 537/537 and current-head CI run `50203269890` passed. Vercel's optional check remains failed with the known free-tier `build-rate-limit`; no Vercel app was used.
 
 #### B096 integration / deployment record (2026-12-18)
@@ -2464,3 +2523,19 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 | Verification | `pytest tests/ python/tests` **512 passed** · `node --test relay/tests/engine.test.js` 15 passed · `pipeline.cli check-site` ok (28 pages, ledger 25 entries, 7 prereg verified, gate honesty true) · `tools/falsify.py --quick` power 0.802 @ target 0.8 · `python/site_check.py` 22 pages · `tools/smoke_pages.mjs` 28/28 · `assert_kalshi_tracker.mjs` pass on **both** fixture and REAL paths · `verify_ledger_browser.mjs` PASS (25 entries) · `scripts/build_site.py` 11 pages · `git diff --check` clean |
 | Conflicts | `COORDINATION.md` union-merged twice vs `arena/aaa9c200` (PR #111) and later sessions — both sides kept, nothing discarded. `scripts/verify_session_83f3916d.py` conflict resolved **in favour of main** (PR #111's fix was strictly better); this session's duplicate hunk dropped and the claim marked superseded. |
 | Irregularities (non-blocking) | (1) `Deploy GitHub Pages` was at 8 failures / 40 runs before this fix — worth re-measuring after ~20 more runs; (2) `build_type: legacy` plus an artifact deploy means two publish paths exist for one site — this session did **not** remove either, because the sandbox cannot fetch `github.io` to prove which one serves the live content; (3) the sandbox cannot fetch `*.github.io`, `*.kalshi.co` or sports hosts, so all external verification here is API/runner-level; (4) Vercel PR check is a free-tier rate limit, pre-existing and non-required; (5) the Kalshi key in the brief remains compromised and must be rotated (F-03/X24-37) — never read, written, or used here. |
+
+### Merge + deployment record (arena-0bb41987, 2026-12-18)
+
+- **PR #125 merged** to `main` at 2026-12-18T01:58:49Z — merge commit `1d45eed3eaf64b356b366cf09e1fdaeb63f02d57`.
+  (CI "tests + site checks" green on the branch before merge; the Vercel check shows the
+  known pre-existing free-tier `upgradeToPro=build-rate-limit`, non-required. Two COORDINATION
+  union conflicts vs concurrently-merging sessions were resolved keep-both; no work discarded.)
+- **GitHub Pages deployed**: "Deploy GitHub Pages" run `50205590514` **success** on the merge;
+  Pages API reports `status=built`. Live: https://itchywonton558-del.github.io/Zencoryx3/
+  (new page: `/docs/props-board.html`; the daily props page's 9-of-10 card is live too).
+- The scheduled `props_board.yml` (cron `13,43 * * * *`) keeps the board fresh from the
+  capture + game-log collectors and re-dispatches the Pages deploy on every change.
+  Manual dispatch was blocked at 02:02Z by a GitHub REST rate limit shared with the many
+  concurrent sessions (HTTP 403 on `actions/workflows`); the cron is the designed path and
+  will fire within 30 minutes. Recorded here rather than retried in a loop.
+- 0B-5: **done**.
