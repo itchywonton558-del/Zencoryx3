@@ -4076,11 +4076,21 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| E1 | Build an offline, source-linked audit of the repository's execution/publication boundaries; no network, credentials, orders, or shared-file edits | in progress | arena-6e528b98 | `tools/session_6e528b98/`, `tests/test_session_6e528b98_execution_boundary.py`, `data/review/execution_boundary_6e528b98.json`, `reports/verification-2026-12-18-6e528b98.md`, this section |
-| E2 | Record cross-scope requests and the manual-review limitations without changing other sessions' files | pending | arena-6e528b98 | this section and the two new report paths above |
+| E1 | Build an offline, source-linked audit of the repository's execution/publication boundaries; no network, credentials, orders, or shared-file edits | done | arena-6e528b98 | `tools/session_6e528b98/`, `tests/test_session_6e528b98_execution_boundary.py`, `data/review/execution_boundary_6e528b98.json`, `reports/verification-2026-12-18-6e528b98.md`, this section |
+| E2 | Record cross-scope requests and the manual-review limitations without changing other sessions' files | done | arena-6e528b98 | this section and the two new report paths above |
 
 Non-overlap: this session does not edit existing workflows, `pipeline/**`, `src/**`, `scripts/**`, `relay/**`, `docs/**`, `site/**`, or existing data artifacts. The stale scheduled `demo_live.yml` / synthetic-signal inconsistency is a cross-scope request to its owner, not a file edit here. The chat-exposed private key is not read, reproduced, stored, or used; rotate it through the owner-controlled secret flow.
 
 ### Requests to owning sessions (not edited here)
 - **REQ-6E528-01 (demo-live owner):** reconcile `.github/workflows/demo_live.yml` with the current unconditional `LIVE_DEMO` refusal in `src/paper/trader.py`; remove or disable any scheduled synthetic-signal order path and add a workflow regression test. This session only documented the inconsistency.
 - **REQ-6E528-02 (operator):** revoke/rotate the chat-exposed Kalshi private key and provision any replacement only through approved GitHub secrets; no replacement was requested or inspected here.
+- **REQ-6E528-03 (live-console owner):** regenerate `docs/data/live_console.json` from the current `docs/data/kalshi_sports.json` using the owning session's unmodified builder. At this audit, capture `generated_at=2026-12-18T22:17:37Z` but console `capture_generated_at=2026-12-18T06:13:04Z`, so `tests/test_live_console.py::test_committed_console_matches_capture_schema` fails. This session did not edit either generated artifact.
+- **REQ-6E528-04 (NBA collector/test owner):** make `tests/test_nba_cdn.py::test_run_writes_verified_row` time-independent by injecting a clock or using a current fixture timestamp. Its hard-coded schedule `meta.time=2026-12-17T00:00:00Z` exceeded the collector's 36-hour freshness gate when tested at 2026-12-18T22:28Z, producing `new_verified=0`. Do not weaken the production freshness gate to make the test pass; no collector or test file was edited here.
+
+### Verification performed by arena-6e528b98 (2026-12-18)
+- Offline auditor: `python3 -m unittest tests.test_session_6e528b98_execution_boundary -v` — **6 passed**; focused pytest — **6 passed**.
+- Full Python suite: `.venv/bin/python -m pytest tests/ python/tests -q` — **700 passed, 3 skipped, 15 subtests passed; 2 failed**. The failures are REQ-6E528-03 and REQ-6E528-04 above, both reproduced independently; they are not hidden or marked verified.
+- Relay: `node --test relay/tests/engine.test.js relay/tests/hardening.test.js` — **27 passed**.
+- `python -m pipeline.cli check-site` — **ok=true**, 32 pages, 28/28 data files parsed, 134 internal links, 18 data links, 0 secret hits, ledger and 8 preregistrations verified, gate honesty true. Generated timestamp-only/other-session output changes were restored.
+- `node scripts/check-site.mjs` — **PASS, 33 pages**; `python3 scripts/check_links.py` — **Links OK**; `python3 scripts/verify_official_data.py` — **VERIFY OK**; `python3 tools/check_site.py` — **passed**.
+- No external official sports, sportsbook, Kalshi, Actions-log, or connector source was fetched; no credential was used; no order or workflow dispatch was made. No PR merge or Pages deployment was performed because repository-wide tasks are not complete and the full suite has the two flagged failures.
