@@ -3638,3 +3638,13 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+### Session arena-087f66b8 — strategy robustness review
+
+Claim recorded for this session on its Arena-assigned branch. Scope is limited to the new review report and this coordination entry; no shared site/index, generated data, execution, or other session-owned files are changed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 087-R1 | Review committed strategy hypotheses and design a falsifiable, cost-aware, leakage-resistant evaluation plan; list evidence gaps and safe next steps | done | arena-087f66b8 | `reports/strategy-robustness-review-2026-12-18-087f66b8.md`, this section |
+
+Sources reviewed: local `strategies/streak_9of10.json`, `strategies/value_edge_v1.json`, `research_validation/README.md`, `research_validation/evaluate.py`. Official source URLs are listed in the report as manual-review starting points only; not fetched or verified in this session. Verification: confirmed the two preregistration records explicitly label their snapshots `SIMULATED`; evaluator implementation explicitly emits `publishable:false` and `trading_authorized:false`; README documents provenance and inference limitations. No API call, demo trade, or profitability claim was made. Irregularities: user-pasted key is compromised and not used; rotate/revoke. GitHub-only constraint honored. No site files touched; report is available in repository but not wired into site navigation (shared integration ownership).
