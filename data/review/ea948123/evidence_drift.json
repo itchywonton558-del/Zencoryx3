@@ -35,6 +35,41 @@
     },
     {
       "evidence": {
+        "actual_markets": 150,
+        "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
+        "error": null,
+        "recorded_markets": null,
+        "recorded_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62"
+      },
+      "id": "fingerprint:docs/data/time_price.json:resolutions",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/marketlab/resolutions.json"
+      ],
+      "observation": "Declared resolutions fingerprint matches the committed input.",
+      "required_action": "REQ-EA-03: the owning/integration session must regenerate every affected study artifact atomically after the resolutions input changes; do not edit only a hash or infer a result.",
+      "status": "pass"
+    },
+    {
+      "evidence": {
+        "actual_files": 382,
+        "actual_sha256": "4c90abc3ba1eb95ecfab32dff22164c89eb592de4a005fb2f22ca43df3d49a3f",
+        "error": null,
+        "recorded_files": 382,
+        "recorded_sha256": "4c90abc3ba1eb95ecfab32dff22164c89eb592de4a005fb2f22ca43df3d49a3f"
+      },
+      "id": "fingerprint:docs/data/time_price.json:candles",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/marketlab/resolutions.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/marketlab/candles"
+      ],
+      "observation": "Declared candle fingerprint and file count match the committed input.",
+      "required_action": "REQ-EA-03: regenerate the primary study and its candle fingerprint atomically; leave missing values blank rather than imputing them.",
+      "status": "pass"
+    },
+    {
+      "evidence": {
         "actual_rows": 19728,
         "actual_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
         "recorded_rows": 19728,
@@ -48,6 +83,23 @@
       "observation": "Declared tick fingerprint matches the committed raw input.",
       "required_action": "Keep this descriptive artifact only after its input hash and row count are regenerated atomically.",
       "status": "pass"
+    },
+    {
+      "evidence": {
+        "actual_markets": 150,
+        "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
+        "error": null,
+        "recorded_markets": 150,
+        "recorded_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590"
+      },
+      "id": "fingerprint:docs/data/time_price_robustness.json:resolutions",
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price_robustness.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/marketlab/resolutions.json"
+      ],
+      "observation": "Declared resolutions fingerprint does not match the committed input.",
+      "required_action": "REQ-EA-03: the owning/integration session must regenerate every affected study artifact atomically after the resolutions input changes; do not edit only a hash or infer a result.",
+      "status": "needs_review"
     },
     {
       "evidence": {
@@ -67,9 +119,9 @@
           "tick_rows_dust_unpriced": 10375
         },
         "fresh_counts": {
-          "candle_rows": 2564,
-          "candle_rows_priced": 1686,
-          "delta_obs": 4621,
+          "candle_rows": 2580,
+          "candle_rows_priced": 1694,
+          "delta_obs": 4623,
           "markets_analyzed": 1344,
           "tick_rows": 19728,
           "tick_rows_dust_unpriced": 10838
@@ -114,7 +166,7 @@
   ],
   "credential_values_read": false,
   "external_sources_fetched": false,
-  "generated_at": "2026-12-18T23:23:51Z",
+  "generated_at": "2026-12-18T23:32:40Z",
   "network_calls": 0,
   "official_references_not_fetched": [
     "https://external-api.demo.kalshi.co/trade-api/v2/markets",

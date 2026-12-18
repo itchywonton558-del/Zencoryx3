@@ -97,6 +97,41 @@ def test_legacy_report_and_machine_output_must_both_match(tmp_path: Path, monkey
     assert current["status"] == "pass"
 
 
+def test_auxiliary_fingerprints_catch_resolution_and_candle_drift(tmp_path: Path) -> None:
+    resolution_path = tmp_path / audit.RESOLUTIONS
+    resolution_path.parent.mkdir(parents=True, exist_ok=True)
+    resolution_path.write_text(json.dumps({"markets": [{}, {}]}), encoding="utf-8")
+    resolution_hash = hashlib.sha256(resolution_path.read_bytes()).hexdigest()
+    _write_json(tmp_path / audit.ROBUSTNESS_DOC, {
+        "inputs": {"resolutions": {"sha256": "old", "markets": 2}}
+    })
+    stale = audit.check_auxiliary_fingerprints(tmp_path, audit.ROBUSTNESS_DOC)[0]
+    assert stale["status"] == "needs_review"
+    assert stale["evidence"]["actual_sha256"] == resolution_hash
+    _write_json(tmp_path / audit.ROBUSTNESS_DOC, {
+        "inputs": {"resolutions": {"sha256": resolution_hash, "markets": 2}}
+    })
+    assert audit.check_auxiliary_fingerprints(tmp_path, audit.ROBUSTNESS_DOC)[0]["status"] == "pass"
+
+    candle_dir = tmp_path / audit.CANDLES
+    candle_dir.mkdir(parents=True)
+    for name in ("b.jsonl", "a.jsonl"):
+        (candle_dir / name).write_text(name + "\n", encoding="utf-8")
+    candle_hash = hashlib.sha256()
+    for name in ("a.jsonl", "b.jsonl"):
+        candle_hash.update(name.encode())
+        candle_hash.update((candle_dir / name).read_bytes())
+    _write_json(tmp_path / audit.TIME_PRICE_DOC, {"inputs": {
+        "resolutions_sha256": resolution_hash,
+        "candles_sha256": candle_hash.hexdigest(),
+        "candle_files": 2,
+    }})
+    checks = audit.check_auxiliary_fingerprints(tmp_path, audit.TIME_PRICE_DOC)
+    assert [check["status"] for check in checks] == ["pass", "pass"]
+    (candle_dir / "a.jsonl").write_text("changed\n", encoding="utf-8")
+    assert audit.check_auxiliary_fingerprints(tmp_path, audit.TIME_PRICE_DOC)[1]["status"] == "needs_review"
+
+
 def test_legacy_narrative_flags_exact_unqualified_causal_wording(tmp_path: Path) -> None:
     report_path = tmp_path / audit.LEGACY_REPORT
     report_path.parent.mkdir(parents=True, exist_ok=True)
