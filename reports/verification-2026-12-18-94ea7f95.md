@@ -67,5 +67,13 @@ Reviewed `pipeline/kalshi/{signing,fees,client,paper,events,paper_live}.py` and 
 2. **Coverage gap:** official NBA data collection is more complete than the other requested leagues. NFL and NCAA men's/women's basketball and NCAA men's football official daily schedule/stat/injury/game-log ingestion remains unverified or absent.
 3. **PDF archive gap:** NBA injury revisions are represented by extracted text plus metadata/hash; source PDFs themselves are not retained as binary files.
 4. **Demo performance not proven:** the portfolio figures in the site are `SIMULATED`. No actual accepted demo order, settled exchange account history, or profitable strategy was verified by this session. The compromised chat-pasted key remains unusable and must be rotated by an operator; no credentials were read or used.
-5. **External project state:** PR #120 is separately open and conflicting; this session does not edit its file scope. The outstanding request to its owner is recorded in `COORDINATION.md`.
-6. **External services/connectors:** this GitHub-only session did not call Vercel or other connected services; deployment status outside GitHub is not asserted.
+5. **External project state:** PR #120 merged after this review began; this session did not edit its file scope. REQ-94-01 is closed in `COORDINATION.md`.
+6. **External services/connectors:** this GitHub-only session made no Vercel or other connector calls. The Vercel PR status failed with the known `build-rate-limit` account limit; GitHub Pages deployment and live-site probe were separately verified below.
+
+## Integration result
+
+- PR [#145](https://github.com/itchywonton558-del/Zencoryx3/pull/145) merged to `main` at `2026-12-18T03:13:33Z`; merge commit `4c7871bcd614bd707b86d1bb1f52284b4cfae0f2`.
+- Required GitHub CI passed; PR's Vercel status remained a non-required failure (`upgradeToPro=build-rate-limit`).
+- GitHub Pages deploy run [50215534331](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215534331) completed successfully. The GitHub Pages API reported `status=built` for <https://itchywonton558-del.github.io/Zencoryx3/>.
+- Live-site probe [50215913201](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215913201) passed: **185/185 files served correctly, 2/2 content markers**.
+- The first deploy attempt immediately after the merge was cancelled by deployment concurrency while newer main pushes were queued. The subsequent deploy succeeded; no failed build was left as the final state.

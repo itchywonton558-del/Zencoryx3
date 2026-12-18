@@ -1,10 +1,10 @@
 {
  "data_class": "RECORDED-REPLAY",
  "version": "0.1.0",
- "generated_at": "2026-12-18T03:19:57Z",
+ "generated_at": "2026-12-18T03:23:33Z",
  "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice.",
  "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
- "replayed_at": "2026-12-18T03:19:57Z",
+ "replayed_at": "2026-12-18T03:23:33Z",
  "series": {
   "points_total": 13988,
   "points_dropped_no_price": 4421,
@@ -16,7 +16,7 @@
    "candlestick_1m": 0
   },
   "resolved_tickers": 110,
-  "built_at": "2026-12-18T03:19:57Z"
+  "built_at": "2026-12-18T03:23:33Z"
  },
  "backfill": {
   "status": "ok",
@@ -13269,6 +13269,6 @@
    "sha256": "55cf589ec63eadd72a961d009cc5613503e2ff4f3c0adb3ac29188bde582eb8c"
   }
  ],
- "inputs_fingerprint": "fcd74ad2bf5570352d79d8c558ddb7110118cd8639650ef22c3e9fdfece18b79",
- "fetch_skipped_reason": null
+ "inputs_fingerprint": "ce3c3dbec2acbdc16fb10926a68899caff7c375fe78e22fab8eb612220e96553",
+ "fetch_skipped_reason": "last fetch 4 min ago < 55 min interval"
 }
