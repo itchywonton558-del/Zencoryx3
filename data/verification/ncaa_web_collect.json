@@ -2,17 +2,17 @@
  "collector": "pipeline/collectors/ncaa_web.py",
  "counts": {
   "agreement_failures": 0,
-  "final_candidates": 167,
+  "final_candidates": 233,
   "flags_this_run": 0,
   "games_seen": 378,
   "gql_config_failures": 0,
-  "new_verified_this_run": 163,
-  "player_log_rows": 3511,
+  "new_verified_this_run": 70,
+  "player_log_rows": 4962,
   "scoreboard_failures": 0,
   "scoreboards_fetched": 11,
-  "upcoming": 73
+  "upcoming": 34
  },
- "generated_at": "2026-12-18T04:10:56Z",
+ "generated_at": "2026-12-18T04:17:48Z",
  "leagues": [
   "ncaab_m",
   "ncaab_w",
