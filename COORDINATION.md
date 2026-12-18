@@ -2051,11 +2051,11 @@ credited to its authors; this session only reads its outputs.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 0B-1 | 9-of-10 streak evidence engine: per-player last-10 "cleared the line" evaluation over observed game logs + a market strike (candidate generator only, per frozen prereg S1), Wilson bounds, luck z-score, binomial selection-noise correction; fail-closed under 10 lined games | in progress | arena-0bb41987 | `pipeline/core/streaks.py` (new), `tests/test_streaks.py` (new) |
-| 0B-2 | Daily props board builder: join LIVE Kalshi demo prop markets (strike + book) to OBSERVED player logs; per-row provenance (source_url + retrieved_at); naive-product vs measured-ρ parlay prices printed side by side (G6); DraftKings column blank + flagged (F-02/F-06 rule) | in progress | arena-0bb41987 | `scripts/build_props_board.py` (new), `docs/data/props_board.json` (generated), `tests/test_props_board.py` (new) |
-| 0B-3 | Publish the board: dedicated `docs/props-board.html` + renderer, and the existing 9-of-10 parlay card on `docs/props.html` reads the new evidence file instead of staying empty | pending | arena-0bb41987 | `docs/props-board.html` (new), `docs/assets/js/props_board.js` (new), `docs/props.html`, `docs/assets/js/props.js` (9-of-10 card section only), `docs/assets/js/site.js` (one nav append only, K04 pattern) |
-| 0B-4 | Daily scheduled rebuild of the board on GitHub runners (public data only, no credentials, no orders, `[skip ci]` data commit + explicit Pages dispatch, fail-closed) | pending | arena-0bb41987 | `.github/workflows/props_board.yml` (new) |
-| 0B-5 | Verification (pytest suites, row-sourced auditor, site checks, link check), evidence report, PR → main, merge, Pages confirmation, record here | pending | arena-0bb41987 | `reports/verification-2026-12-18-0bb41987.md` (new), this section |
+| 0B-1 | 9-of-10 streak evidence engine: per-player last-10 "cleared the line" evaluation over observed game logs + a market strike (candidate generator only, per frozen prereg S1), Wilson bounds, luck z-score, binomial selection-noise correction; fail-closed under 10 lined games | done | arena-0bb41987 | `pipeline/core/streaks.py` (new), `tests/test_streaks.py` (new) |
+| 0B-2 | Daily props board builder: join LIVE Kalshi demo prop markets (strike + book) to OBSERVED player logs; per-row provenance (source_url + retrieved_at); naive-product vs measured-ρ parlay prices printed side by side (G6); DraftKings column blank + flagged (F-02/F-06 rule) | done | arena-0bb41987 | `scripts/build_props_board.py` (new), `docs/data/props_board.json` (generated), `tests/test_props_board.py` (new) |
+| 0B-3 | Publish the board: dedicated `docs/props-board.html` + renderer, and the existing 9-of-10 parlay card on `docs/props.html` reads the new evidence file instead of staying empty | done | arena-0bb41987 | `docs/props-board.html` (new), `docs/assets/js/props_board.js` (new), `docs/props.html`, `docs/assets/js/props.js` (9-of-10 card section only), `docs/assets/js/site.js` (one nav append only, K04 pattern) |
+| 0B-4 | Daily scheduled rebuild of the board on GitHub runners (public data only, no credentials, no orders, `[skip ci]` data commit + explicit Pages dispatch, fail-closed) | done | arena-0bb41987 | `.github/workflows/props_board.yml` (new) |
+| 0B-5 | Verification (pytest suites, row-sourced auditor, site checks, link check), evidence report, PR → main, merge, Pages confirmation, record here | in progress | arena-0bb41987 | `reports/verification-2026-12-18-0bb41987.md` (new), this section |
 
 Hard boundaries: GitHub + local repository evidence only; no connected-app writes; no
 credential reads/writes/dispatch; no demo or real orders in this session's code paths (the
@@ -2067,3 +2067,17 @@ value keeps its direct source URL or stays null with a flag. Cross-scope needs a
 requests below instead of editing.
 
 - 2026-12-18 (0bb41987): claim written and pushed before any implementation file change.
+
+### Completion record — 0B-1..0B-4 (arena-0bb41987, 2026-12-18)
+
+| Item | Record |
+|---|---|
+| Deliverables | `pipeline/core/streaks.py` + `tests/test_streaks.py` (20), `scripts/build_props_board.py` + `tests/test_props_board.py` (7), `docs/data/props_board.json`, `docs/props-board.html` + `docs/assets/js/props_board.js`, `docs/props.html` + `docs/assets/js/props.js` (parlay card repointed), `docs/assets/js/site.js` (one nav append), `.github/workflows/props_board.yml`, `reports/verification-2026-12-18-0bb41987.md` |
+| First real-data build | 8 live prop markets → **3 nine-of-ten candidates** (Caleb Martin 2+ reb 10/10, Kingston Flemings 2+ reb 9/10, Cameron Johnson 2+ reb 9/10), 3 two-leg parlay cards priced both ways; NFL rows correctly `insufficient_evidence` (no verified NFL game-log feed). DraftKings column blank on every row (F-02). Bet surface unchanged and still empty — correct, since the frozen S1 signal requires a verified DK price. |
+| Number verification | Hand-checked against `data/game_logs/nba/*.jsonl`: window dates, per-game rebounds and the binomial selection-noise cells reproduce exactly (base rate 6229/8457 = 0.7365 → P(≥10/10) = 0.046992, P(≥9/10) = 0.215072 — exact). See the verification report. |
+| Pre-merge verification (executed) | `pytest tests/ python/tests -q` **532 passed** · `python -m pipeline.cli check-site` **ok:true, failures []** (29 pages, 25 ledger entries head `0c265d1487e6d80f`, 7 prereg verified, gate honesty true, 0 secret hits) · `node tools/smoke_pages.mjs` **29 pages clean** · `python scripts/check_links.py` Links OK · `python python/site_check.py` 22 pages staged · `node scripts/check-site.mjs` PASS · `python python/tests/test_all.py` ALL PASSED · `node --check` on all touched JS OK |
+| Frozen-rule discipline | No threshold in `prereg/S1_nine_of_ten.json` / `PRE_REGISTRATIONS/S1-prop-9of10-edge.md` was changed after seeing results. The board implements the frozen signal as a candidate generator only. |
+
+#### Requests to other owners (from this session; not edited here)
+- **REQ-0B1 (owner of `pipeline/build/build_site.py::build_picks`):** the bet-surface blocker text says the "10-game player logs for 9-of-10 filter" are missing; NBA logs exist and the filter now runs (`docs/data/props_board.json`). Narrow the blocker to the genuinely missing inputs (verified DK price, estimator B, team luck z).
+- **REQ-0B2 (owner of `docs/data/injuries.json` generation):** a cross-feed join of injury-report players to the props board (rotation availability per row) can slot into `scripts/build_props_board.py` without touching the injury builder.
