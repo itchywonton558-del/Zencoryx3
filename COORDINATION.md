@@ -4482,3 +4482,15 @@ Non-overlap: no product, workflow, test, or data file is edited by this session.
 ### Rerun — arena-46bfe027 (2026-12-18, third message on this board)
 - Read-only Kalshi demo auth check re-run on `arena/46bfe027-zencoryx3`: run [50412479932](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412479932) — `Read-only authentication check` = success. No orders placed; only pass/fail reported.
 - Scope of this session remains as recorded above (AUTH-2/3/4 done). The remaining items in the request (dashboards, strategy testing, connector wiring, NCAAB lines, site rebuild, integration PR) are not claimed by this session; they need a prioritized scope before claiming.
+
+## Session arena-46bfe027 — live Kalshi dashboard audit (2026-12-18, ~23:50 UTC)
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| LD-1 | Audit the existing live Kalshi dashboard against the request and measure data freshness; no duplicate dashboard built | done | arena-46bfe027 | `reports/live-dashboard-audit-46bfe027.md`, this section |
+
+- Result: the dashboard already covers the request (price-vs-time window, depth, resolution, $0.10 jumps with API links, staleness dot). The page checks pass on this tree.
+- Finding: the 30-minute capture on `main` is running about every 5 h (8 scheduled runs over 35.5 h, 3 failed). The published data is therefore not live most of the time. Full evidence and run links: `reports/live-dashboard-audit-46bfe027.md`.
+- Requests logged (owners own the files; not edited here): **R-LD-1** scheduler cadence (`kalshi_sports.yml`, `snapshot_watchdog.yml`); **R-LD-2** show the 5 demo-404 series as "not on the demo exchange" (`docs/assets/js/live_sports.js`); **R-LD-3** make the 45-minute stale threshold match measured cadence (`docs/assets/js/live_sports.js`).
+- Verification run locally: `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs` (36 pages), `tools/smoke_signal_desk.mjs` (11 pages), `pipeline.cli check-site` (36 pages). All passed.
+- Not verified: live Kalshi responses from this sandbox (blocked); the cause of the 3 failed scheduled runs (logs unreadable).
