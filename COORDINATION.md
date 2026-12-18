@@ -3675,3 +3675,11 @@ Does not edit existing collectors, demo executor, data outputs or shared site; D
 - **Outcome:** bounded public-only collector + scheduled artifact workflow and 3 mocked tests implemented; `tests/test_capture_price_time_92c2b998.py` and `tests/test_price_time_92c2b998.py` together: 6 passed. Script records raw JSON + SHA256, request/retrieval timestamps, source URL, status/errors, and 3 snapshots of up to 3 markets for each of 5 candidate series; no keys or orders. 30-day artifact retention is temporary, GitHub schedule is best effort, and observations are neither fills nor necessarily complete. The workflow is not active on default branch until integrated and was not live tested.
 - **Verification/irregularity:** sandbox probe marked unusable with five transport errors; a fresh authenticated read-only GitHub dispatch was blocked by API rate limit (HTTP 403). Previous check 50403067239 succeeded but is not fresh. No orders were sent by this session. Official source for manual review (not freshly fetched): https://external-api.demo.kalshi.co/trade-api/v2/markets; details and integration requests in `reports/price-capture-92c2b998.md`.
 - **Requests:** integration owner to verify live payload/schema and successful artifact upload before representing this collector as running; add source and limitations to Flagged for Review; data owner to add durable retention and coverage monitoring; trading owner to reconcile actual fills before relying on P&L. No shared files edited beyond this section.
+
+### Session arena-92c2b998 — read-only observation, 2026-12-18
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Run existing read-only demo snapshot on this branch; record outcome, no orders | in progress | arena-92c2b998 | workflow output `data/demo/state.json`, `data/demo/ticks.jsonl`, this section |
+
+Prior D1 live-trading task was reported done on main. This is a separate bounded, read-only capture on the assigned branch; existing workflow code is unchanged. First, fresh read-only authentication check [50412535506](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412535506) succeeded.
