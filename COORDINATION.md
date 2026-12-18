@@ -4659,10 +4659,10 @@ merged; final integration will refresh only those generated JSON documents throu
 builders, log the handoff, and rerun the suite before any merge claim. Earlier green checkpoints above
 are historical, not a claim about this tree.
 
-**Remote-history preservation merge:** the assigned remote tip still contained pre-rebase commits
-`69d43c7`, `241bae2`, and `24bba22`, so a normal push would be non-fast-forward. They were merged as a
-second parent rather than force-pushed. Patch inspection found `241bae2` and `24bba22` represented in
-the rebased HEAD; `69d43c7` was the earlier claim whose scope/status is advanced above. The three
-board conflicts were inspected and resolved to the current complete record (the remote side had no
-unique sections in the large conflicts and only superseded statuses in the claim table). No code or
-generated-data conflict was resolved by discarding incoming work.
+**Remote-history preservation merge (actual tip `24bba22`):** the earlier preservation merge
+`7a95a84` was rewritten by a subsequent merge-preserving rebase, so `241bae2` and `24bba22` remained
+non-ancestors even though `git cherry` marked both patches equivalent (`-`). They are now integrated
+by a normal merge of the actual assigned remote tip, not a force-push; `69d43c7` remains an ancestor.
+The board conflicts were inspected and resolved to the current complete record: the remote side had
+only superseded claim statuses and its scope amendment was already retained above. The incoming demo
+artifact patch was already present, and no code or generated-data conflict required resolution.
