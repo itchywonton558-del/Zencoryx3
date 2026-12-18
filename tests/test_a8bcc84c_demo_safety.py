@@ -49,12 +49,16 @@ def test_live_run_summary_is_marked_insufficient_without_minimum_sample():
     assert summary["settled_total"] < summary["gate_min_settled"]
     assert summary["gate_status"].startswith("insufficient sample")
 
-    # A scheduled pass may legitimately authenticate and reconcile the demo
-    # account. Require that evidence instead of forcing the probe to be
-    # unauthenticated; an unauthenticated pass must remain explicitly skipped.
-    if summary["probe"]["auth_ok"]:
-        reconcile = summary["run"]["reconcile"]
+    # The probe's auth_ok is a transient per-call observation (it can read
+    # HTTP 429 under rate limit) and is independent of whether this run had a
+    # signer. The invariant that matters is on the run's own reconcile:
+    #   * a run without a signer must be explicitly skipped ("no signer"),
+    #     never a silent no-op;
+    #   * a run that reconciled must show successful order/fill fetches.
+    reconcile = summary["run"]["reconcile"]
+    if reconcile.get("skipped") is not None:
+        assert reconcile["skipped"] == "no signer"
+        assert summary["probe"]["auth_ok"] is False
+    else:
         assert reconcile["fills_fetch"]["ok"] is True
         assert reconcile["orders_fetch"]["ok"] is True
-    else:
-        assert summary["run"]["reconcile"].get("skipped") == "no signer"
