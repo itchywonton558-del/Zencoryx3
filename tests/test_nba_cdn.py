@@ -98,6 +98,13 @@ def test_run_fail_closed_on_network_error(tmp_path, monkeypatch):
 
 def test_run_writes_verified_row(tmp_path, monkeypatch):
     import pipeline.collectors.nba_cdn as mod
+    # Keep the mocked schedule fresh without changing production freshness checks.
+    class FixtureClock(mod.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 17, 1, tzinfo=mod.timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(mod, "datetime", FixtureClock)
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))

@@ -3674,3 +3674,7 @@ Base: `main` @ `1229301` (relay cycle 50401628163). Scope of this session: **ver
 - R-V2 → `fa067b5e`: keep `docs/data/live_console.json` in sync with the capture (see item 2).
 - R-V3 → `83f3916d`: remove key fragment from `scripts/verify_session_83f3916d.py`; rotate the key.
 - R-V4 → any test owner: stop tests from rewriting tracked generated `docs/data/*.json`.
+### ca10ffdf — in progress: F5 follow-up, atomic console refresh (.github/workflows/kalshi_sports.yml refresh/staging only, tests/test_capture_refresh.py, this log)
+- ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
+- ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
+- ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).
