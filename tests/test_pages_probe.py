@@ -162,6 +162,23 @@ def test_markdown_summary_reports_failures_as_a_table() -> None:
     assert "Every staged page" in P.to_markdown(report)
 
 
+def test_vacuous_pass_is_refused(monkeypatch) -> None:
+    """A probe that checked nothing must never be reported as a pass."""
+    empty = {
+        "base": P.DEFAULT_BASE,
+        "generated_at": "2026-01-01T00:00:00Z",
+        "totals": {"expected": 0, "ok": 0, "failed": 0, "bytes": 0,
+                   "markers_ok": 0, "markers_total": 0},
+        "markers": [],
+        "failures": [],
+        "files": [],
+    }
+    monkeypatch.setattr(P, "run", lambda base, root=None: dict(empty))
+    assert P.main(["--min-expected", "50"]) == 2, "empty derived set must exit 2, not 0"
+    empty["totals"]["expected"] = 147
+    assert P.main(["--min-expected", "50"]) == 0
+
+
 def test_workflow_is_wired_and_carries_no_credentials() -> None:
     assert WF.exists(), "the probe workflow must exist"
     text = WF.read_text(encoding="utf-8")
