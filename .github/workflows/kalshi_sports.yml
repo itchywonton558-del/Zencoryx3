@@ -43,16 +43,17 @@ jobs:
       - name: Install the headless browser harness
         run: npm install --no-save --no-audit --no-fund jsdom
 
-      - name: Offline unit tests for the capture
-        run: python -m pytest tests/test_kalshi_sports.py -q
+      - name: Offline unit tests for the capture and feed gates
+        run: python -m pytest tests/test_kalshi_sports.py tests/test_c4ab8e31_capture.py -q
 
-      - name: Render the page against a synthetic fixture (the placeholder has no rows)
+      - name: Render synthetic fixtures without replacing the committed capture
+        env:
+          KALSHI_SPORTS_FIXTURE: ${{ runner.temp }}/kalshi_sports_fixture.json
         run: |
-          python tools/fixture_kalshi_sports.py
-          node tools/smoke_pages.mjs live-sports.html
+          python tools/fixture_kalshi_sports.py --out "$KALSHI_SPORTS_FIXTURE"
+          node tools/smoke_pages.mjs live-sports.html kalshi.html
           node tools/assert_live_sports.mjs
           node tools/assert_kalshi_tracker.mjs
-          python tools/fixture_kalshi_sports.py --restore
 
       - name: Capture sports markets, books, candles and resolutions
         id: capture

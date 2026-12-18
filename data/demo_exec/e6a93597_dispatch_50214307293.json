@@ -1,0 +1,67 @@
+{
+ "session": "arena/e6a93597",
+ "branch": "main",
+ "mode": "dry",
+ "run_id": "50214307293",
+ "ts": "2026-12-18T03:05:11Z",
+ "channel": "e6a93597-relay.yml",
+ "relay_http": "200",
+ "relay_result": {
+  "ok": true,
+  "mode": "kalshi-demo-signed",
+  "dry_run": true,
+  "executed_at": "2026-12-18T03:04:52.504Z",
+  "strategy": {
+   "id": "XVENUE_ML_v1",
+   "preregistration": "strategies/demo_lab/xvenue_ml_v1.json @ sha256:5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1",
+   "demo_rule": "net edge >= 0.05 after taker fee, <= 10 contracts, <= $10, pre-game only, one order per market per day"
+  },
+  "host": "supabase-edge",
+  "gates": {
+   "trades_enabled": true,
+   "credentials_configured": true,
+   "balance_http": 200,
+   "balance_ok": true,
+   "positions_http": 200,
+   "open_contracts": 0,
+   "positions_cap_ok": true,
+   "orders_http": 200,
+   "universe_KXNBAGAME": 200,
+   "universe_KXNFLGAME": 200,
+   "universe_KXNCAAFGAME": 200,
+   "signal_present": false
+  },
+  "candidates": [],
+  "refusals": [
+   "dk_render:KXNCAAFGAME-26DEC18CONNFAU",
+   "no_qualifying_signal"
+  ],
+  "dk": [
+   {
+    "event": "KXNCAAFGAME-26DEC18CONNFAU",
+    "dk_event": "35157460",
+    "result": "no_signal",
+    "attempts": [
+     {
+      "attempt": 1,
+      "ok": true,
+      "parsed": false
+     },
+     {
+      "attempt": 2,
+      "ok": true,
+      "parsed": false
+     },
+     {
+      "fallback": "leagues/football/ncaaf",
+      "ok": true,
+      "parsed": false
+     }
+    ]
+   }
+  ],
+  "ordered": null
+ },
+ "settlement_poll": [],
+ "orders_tracked": 0
+}
