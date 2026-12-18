@@ -14,12 +14,22 @@ from __future__ import annotations
 import glob
 import json
 import os
+import re
 import time
+from urllib.parse import urlparse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RESULTS = os.path.join(ROOT, "data", "results")
 LOGS = os.path.join(ROOT, "data", "game_logs")
 OUT = os.path.join(ROOT, "docs", "data", "collected_feeds.json")
+
+# Official publisher domains used by the NCAA/NFL collectors. Keep this list
+# deliberately narrow; expanding it requires a source-review change.
+OFFICIAL_HOST_SUFFIXES = ("ncaa.com", "nfl.com")
+PAYLOAD_PROVENANCE_GROUPS = (
+    ("box_source_url", "box_sha256", "box_retrieved_at"),
+    ("pdf_source_url", "pdf_sha256", "pdf_retrieved_at"),
+)
 
 ROW_KEYS = (
     "game_id", "date", "league", "status",
@@ -56,16 +66,86 @@ def _load_flags(path: str) -> list[dict]:
     return out
 
 
-def _compact(row: dict) -> dict | None:
-    """Keep provenance-complete rows only; never infer a missing field."""
-    prov_ok = all(
-        row.get(k)
-        for k in ("game_id", "date", "league", "schedule_source",
-                  "verified_source", "retrieved_at")
+def _official_https_url(value: object) -> bool:
+    """Accept HTTPS links on the NCAA/NFL publisher domains only."""
+    if not isinstance(value, str):
+        return False
+    parsed = urlparse(value)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    return (
+        parsed.scheme == "https"
+        and any(host == suffix or host.endswith("." + suffix)
+                for suffix in OFFICIAL_HOST_SUFFIXES)
     )
-    payload_sha = row.get("box_sha256") or row.get("pdf_sha256")
-    if not prov_ok or not payload_sha:
+
+
+def _is_sha256(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-fA-F]{64}", value) is not None
+
+
+def _normalize_source_row(row: dict) -> dict:
+    """Map the NFL collector's visitor/home names into the shared away/home schema."""
+    normalized = dict(row)
+    if row.get("league") == "nfl":
+        for canonical, source_key in (
+            ("away_team", "visitor"), ("away_final", "visitor_final"),
+            ("away_periods", "visitor_periods"), ("away_ot", "visitor_ot"),
+            ("home_team", "home"),
+        ):
+            if normalized.get(canonical) is None and row.get(source_key) is not None:
+                normalized[canonical] = row[source_key]
+    return normalized
+
+
+def _scores_reconcile(row: dict) -> bool:
+    """Require final scores to match sourced period scores (or explicit OT points)."""
+    for side in ("away", "home"):
+        score = row.get(f"{side}_final")
+        periods = row.get(f"{side}_periods")
+        overtime = row.get(f"{side}_ot")
+        if (not isinstance(score, int) or isinstance(score, bool)
+                or not isinstance(periods, list) or not periods
+                or any(not isinstance(p, int) or isinstance(p, bool) or p < 0
+                       for p in periods)):
+            return False
+        period_total = sum(periods)
+        if period_total == score:
+            continue
+        if (isinstance(overtime, int) and not isinstance(overtime, bool)
+                and overtime >= 0 and period_total + overtime == score):
+            continue
+        return False
+    return True
+
+
+def _compact(row: dict) -> dict | None:
+    """Keep rows with canonical final scores and complete official provenance."""
+    row = _normalize_source_row(row)
+    base_fields = ("game_id", "date", "league", "status", "away_team", "home_team",
+                   "schedule_source", "verified_source", "retrieved_at")
+    if not all(row.get(k) for k in base_fields) or row.get("status") != "FINAL":
         return None
+    if not all(_official_https_url(row.get(k))
+               for k in ("schedule_source", "verified_source")):
+        return None
+    if not _scores_reconcile(row):
+        return None
+
+    # A payload is evidence only as the full source URL + cryptographic digest +
+    # retrieval-time tuple. Reject partial tuples rather than allowing the row's
+    # unrelated top-level timestamp/source to imply provenance for that payload.
+    complete_payloads = 0
+    for url_key, sha_key, time_key in PAYLOAD_PROVENANCE_GROUPS:
+        present = (bool(row.get(url_key)), bool(row.get(sha_key)), bool(row.get(time_key)))
+        if any(present) and not all(present):
+            return None
+        if all(present):
+            if not _official_https_url(row[url_key]) or not _is_sha256(row[sha_key]):
+                return None
+            complete_payloads += 1
+    if complete_payloads == 0:
+        return None
+
     out = {k: row[k] for k in ROW_KEYS if k in row and row[k] is not None}
     return out
 

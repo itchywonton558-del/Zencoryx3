@@ -3643,3 +3643,38 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
 - ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
 - ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).
+
+## Session claim — `arena/92f07736-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 92-01 | Audit and harden the collected NCAA/NFL feed publisher: canonical NFL away/home fields, reconciled score/period totals, complete official payload provenance; document structural evidence and manual-review limits | done | `arena/92f07736-zencoryx3` | `pipeline/build/build_feeds.py`, `tests/test_build_feeds.py`, `reports/verification-2026-12-18-92f07736.md`, this section |
+
+**Non-overlap:** no generated `docs/data/*.json`, HTML/navigation, workflows, credentials, or trade-execution files will be edited. Only the source publisher, its focused tests, a new audit report, and this claim/log are in scope. Current branch is Arena-assigned `arena/92f07736-zencoryx3`; no branch switching.
+
+### 92-01 completion — `arena/92f07736-zencoryx3`
+
+- **Source review:** [NCAA scoreboards](https://www.ncaa.com/scoreboard), [NFL schedules](https://www.nfl.com/schedules/), [NFL week 14 schedule](https://www.nfl.com/schedules/2026/by-week/week-14), [NFL Texans–Commanders page](https://www.nfl.com/games/texans-at-commanders-2026-reg-14), and the Game Book URL stored in the source row. These URLs are linked for manual review; this sandbox did not fetch external official content.
+- **Finding:** in `docs/data/collected_feeds.json` (snapshot `2026-12-18T17:50:48Z`), all 16 NFL entries lost `visitor`→away and `home`→`home_team` fields during compaction. One Texans–Commanders home final is 22 while four quarter values `[3,3,7,6]` sum to 19, with `ot=true` but no explicit home OT points; the upstream `verification` string incorrectly says quarter sums agree.
+- **Fix:** canonical NFL field mapping, final-only and score/period reconciliation gates, constrained NCAA/NFL HTTPS host checks, and complete `(payload URL, SHA-256, retrieval timestamp)` requirements. Tests cover normalization, the unresolved OT discrepancy, missing/partial tuple, malformed digest, and lookalike domains.
+- **Verification:** `py_compile` and `git diff --check` passed; isolated temporary-output builder assertions passed (4,525 rows kept / 1 dropped; NCAA 4,510/0; NFL 15/1; all kept rows have named teams, reconciled scores and provenance). `pytest` could not run locally (`No module named pytest`); CI remains required. No generated shared JSON was changed.
+- **Integration request (REQ-92-01):** final integration owner should regenerate `docs/data/collected_feeds.json` and its site page from the hardened builder, verify CI, and add `reports/verification-2026-12-18-92f07736.md` to the Flagged for Review / audit navigation. Until that happens, the deployed/committed feed snapshot still contains the old NFL field omission and the unflagged OT mismatch. Do not infer overtime points.
+- **Manual review:** confirm the NFL Game Book / official game page provides the overtime period score and resolve the contradictory upstream `verification` claim before retaining that row in quarter-score tables.
+- **PR [#162](https://github.com/itchywonton558-del/Zencoryx3/pull/162) opened** from the Arena-assigned branch to `main`; not merged. CI run [50401576579](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50401576579) failed in the unit-test step. The preceding claim-only commit CI run [50401254295](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50401254295), which changed only this coordination claim, failed in the same step; GitHub log download returned EOF, so the failing test detail could not be inspected. Vercel status is the account build-rate limit. No deploy was attempted. Merge is blocked until the CI failure is diagnosed and the final integration rebuilds the generated feed artifact/site output; this PR does not alter that shared output.
+- **Baseline CI comparison:** dispatched CI on `main` at commit `1229301` (run [50402206333](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402206333)); it failed in the same unit-test step as PR run [50401935838](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50401935838). This confirms a current-main CI blocker, but not that the new focused tests pass there; GitHub's log-host download returned EOF and the exact failing test is unknown. Full manual result is in the audit report.
+- **Latest PR-head check:** after report/board updates, PR head `ead602c` run [50402443635](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402443635) again failed at the unit-test step before any site checks or deploy steps ran. PR #162 remains open and unmerged; Pages deployment was not claimed.
+
+## Session claim — `arena/92f07736-zencoryx3` (second task, 2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 92-02 | Add and run a one-shot GitHub Actions signed, read-only Kalshi demo authentication check using only `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` Actions secrets; emit only success/failure, with no account details, persisted output, or order path | done | `arena/92f07736-zencoryx3` | `.github/workflows/kalshi-readonly-auth.yml`, this section |
+
+**Non-overlap / safety:** new workflow path only; do not edit existing demo-trading workflows. It will use only a signed `GET /portfolio/balance` to the demo host, have read-only repository permissions, and print only an auth boolean. No credential values will be read locally, echoed, logged, uploaded, or committed. Existing open PR #162 is this branch's integration path.
+
+### 92-02 completion — `arena/92f07736-zencoryx3`
+
+- Workflow source: [read-only auth workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/92f07736-zencoryx3/.github/workflows/kalshi-readonly-auth.yml); signed request implementation: [Kalshi client](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/92f07736-zencoryx3/pipeline/kalshi/client.py).
+- Authentication result: **succeeded**. GitHub Actions run [50403278883](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403278883) completed successfully; the only application output is a success/failure token. This path performs signed `GET /portfolio/balance` against demo, makes no mutation/order call, saves no response, and commits no output.
+- The Actions secret inventory API returned HTTP 403; secret values were neither read locally nor exposed. The successful signed request establishes that the configured secrets were available to that workflow invocation and accepted for this read-only endpoint.
+- Verification: workflow run passed (setup, dependency install, auth step); manual safety scan found no POST/DELETE/order calls, write permissions, result artifact, or secret echo. No demo orders were placed.

@@ -1,0 +1,54 @@
+name: Kalshi demo read-only authentication check
+
+# Scoped to this session's trusted branch for the initial test; after merge,
+# workflow_dispatch is the only trigger. Deliberately no pull_request trigger.
+on:
+  push:
+    branches:
+      - arena/92f07736-zencoryx3
+    paths:
+      - .github/workflows/kalshi-readonly-auth.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kalshi-readonly-auth-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  authenticate:
+    name: Signed read-only demo auth
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install signing dependency
+        run: python -m pip install --disable-pip-version-check --quiet 'cryptography>=42.0'
+      - name: Authenticate with a read-only request
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          authenticated = False
+          try:
+              if os.environ.get("KALSHI_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY"):
+                  from pipeline.kalshi.client import KalshiClient
+                  client = KalshiClient(env="demo-alt", timeout=15, min_interval=0)
+                  response = client.balance()  # signed GET /portfolio/balance; no writes
+                  authenticated = response.ok and response.status == 200
+          except Exception:
+              # Do not print response bodies, exception text, key data, or account data.
+              authenticated = False
+
+          print("AUTHENTICATION_SUCCEEDED" if authenticated else "AUTHENTICATION_FAILED")
+          sys.exit(0 if authenticated else 1)
+          PY
