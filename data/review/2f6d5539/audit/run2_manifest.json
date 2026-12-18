@@ -1,0 +1,45 @@
+{
+  "schema": "research_2f6d5539/replay-audit/v1",
+  "run": 2,
+  "spec_revision": 3,
+  "code_git_head": "7cf678a0330725d19e62b9fb2154a2308f6b72f2",
+  "supersedes": "data/review/2f6d5539/audit/run1_manifest.json",
+  "report": "data/review/2f6d5539/report.json",
+  "report_sha256": "b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407",
+  "site_payload_sha256": "b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407",
+  "trades_sha256": "e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe",
+  "skips_sha256": "32f6d98039c975b463e4030ab1e8b4e3ee9648f5641b2e44b9ad2412e869cf86",
+  "provenance_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "spec_sha256": {
+    "jump_fade_next_quote_v1": "e38d46db05e669f219bb9d2000d403607acd8b3fa2d9c96b61b4cfa117857685",
+    "jump_momentum_next_quote_v1": "b1c679ffcdfd23adcfef231b748416d47218097d3ce482c18f8594b41229693f"
+  },
+  "fee_evidence_sha256": "ad05c0e5ab25fc5d6b5f3aa057eae8c361c70786db678225c045c11bdd12c65a",
+  "run1_comparison": {
+    "trades_byte_identical": true,
+    "skips_byte_identical": true,
+    "provenance_errors_byte_identical": true,
+    "report_difference_count": 18,
+    "report_difference_classes": [
+      "generated_at",
+      "code commit lineage",
+      "intended G5/G6/G8 status/detail/cluster-count labels"
+    ],
+    "trade_pnl_or_promotion_changed": false
+  },
+  "totals": {
+    "simulated_fills": 52,
+    "graded": 14,
+    "open": 38,
+    "skips": 114,
+    "provenance_errors": 0,
+    "net_pnl_cents_by_strategy": {
+      "jump_fade_next_quote_v1": -193.59,
+      "jump_momentum_next_quote_v1": 80.04
+    },
+    "promising": 0,
+    "robust": 0,
+    "combined_portfolio_pnl": null
+  },
+  "gate_interpretation": "Momentum G5/G6 pass their computable lower-bound checks, but G1 sample, G2 liquidity, G7 chronological halves and G8 concentration do not pass. Fade G3/G4/G5/G6/G8 fail. Neither strategy is promising or robust; the positive 7-trade momentum result is not a publishable profitability claim."
+}

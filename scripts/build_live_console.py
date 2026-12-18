@@ -439,7 +439,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         json.dumps(
             {
-                "out": str(args.out.relative_to(ROOT)),
+                "out": (str(args.out.relative_to(ROOT))
+                        if args.out.is_relative_to(ROOT) else str(args.out)),
                 "capture_data_class": console["capture_data_class"],
                 "counts": console["counts"],
                 "demo_trade_rows": console["demo"]["trade_rows_total"],

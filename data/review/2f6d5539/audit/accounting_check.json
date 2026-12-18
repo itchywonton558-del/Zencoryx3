@@ -1,0 +1,25 @@
+{
+ "schema": "research_2f6d5539/independent-accounting-audit/v1",
+ "method": "Independent Decimal arithmetic from raw JSONL and resolutions; research replay/fee modules were not imported.",
+ "trade_rows": 52,
+ "checks": {
+  "jump_fade_next_quote_v1/graded": 7,
+  "jump_fade_next_quote_v1/open": 19,
+  "jump_momentum_next_quote_v1/graded": 7,
+  "jump_momentum_next_quote_v1/open": 19
+ },
+ "independent_net_pnl_cents": {
+  "jump_fade_next_quote_v1": "-193.5900",
+  "jump_momentum_next_quote_v1": "80.0400"
+ },
+ "open_pnl_null": true,
+ "report_site_byte_identical": true,
+ "run1_trades_byte_identical": true,
+ "run1_skips_byte_identical": true,
+ "report_sha256": "b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407",
+ "trades_sha256": "e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe",
+ "errors": [],
+ "ok": true,
+ "centicent_aligned_trade_rows": 52,
+ "all_total_costs_centicent_aligned": true
+}

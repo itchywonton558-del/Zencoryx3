@@ -1,0 +1,2 @@
+{"_meta": true, "ticker": "KXDEMOFUTHOURLY-26DEC17H05-UP", "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks", "fetched_at": "2026-12-18T23:34:34Z", "spec_evidence": "https://github.com/Foxnet-Lab/kalshi/blob/main/specs/openapi.yaml", "note": "amendment A1-U2 fetch; dollars, provenance per row"}
+{"end_period_ts":1797483600,"yes_bid_close":null,"yes_ask_close":1.0,"trade_close":0.65,"volume":"8206.00","period_interval_min":60,"source_url":"https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks","fetched_at":"2026-12-18T23:34:34Z"}

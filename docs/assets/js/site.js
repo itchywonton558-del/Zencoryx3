@@ -29,6 +29,7 @@
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
+      ["trade-analytics.html", "Trade analytics"],
       ["ledger.html", "Ledger"],
       ["../demo-trades.html", "Demo trades (live orders)"],
     ]},

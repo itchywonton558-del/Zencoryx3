@@ -1,0 +1,105 @@
+{
+ "captured_at": "2026-12-18T23:52:00Z",
+ "slates": {
+  "NBA": {
+   "source": "ak-static.cms.nba.com Injury-Report_2026-12-18_05_00PM.pdf (game times) + state.json matchups + nba.com CHI schedule (game id)",
+   "games": [
+    {
+     "game_id": null,
+     "matchup": "GSW@TOR",
+     "tip": "7:00 PM ET",
+     "log_id_prefix": "26DEC18GSWTOR"
+    },
+    {
+     "game_id": null,
+     "matchup": "NYK@WAS",
+     "tip": "7:00 PM ET",
+     "log_id_prefix": "26DEC18NYKWAS"
+    },
+    {
+     "game_id": null,
+     "matchup": "OKC@CHA",
+     "tip": "7:00 PM ET",
+     "log_id_prefix": "26DEC18OKCCHA"
+    },
+    {
+     "game_id": null,
+     "matchup": "CLE@DET",
+     "tip": "7:30 PM ET",
+     "log_id_prefix": "26DEC18CLEDET"
+    },
+    {
+     "game_id": null,
+     "matchup": "ORL@BKN",
+     "tip": "7:30 PM ET",
+     "log_id_prefix": "26DEC18ORLBKN"
+    },
+    {
+     "game_id": null,
+     "matchup": "UTA@BOS",
+     "tip": "7:30 PM ET",
+     "log_id_prefix": "26DEC18UTABOS"
+    },
+    {
+     "game_id": "0022600395",
+     "matchup": "CHI@SAS",
+     "tip": "8:00 PM ET",
+     "log_id_prefix": "26DEC18CHISAS"
+    },
+    {
+     "game_id": null,
+     "matchup": "HOU@MEM",
+     "tip": "8:00 PM ET",
+     "log_id_prefix": "26DEC18HOUMEM"
+    },
+    {
+     "game_id": null,
+     "matchup": "PHX@MIL",
+     "tip": null,
+     "log_id_prefix": "26DEC18PHXMIL"
+    }
+   ]
+  },
+  "NCAAF_CFP": {
+   "source": "data/site/kalshi/state.json (KXNCAAF*26DEC18CINALA quoted)",
+   "games_today": [
+    {
+     "matchup": "Cincinnati @ Alabama (CFP First Round)",
+     "time": null,
+     "kalshi": [
+      "KXNCAAFSPREAD-26DEC18CINALA-ALA34",
+      "KXNCAAFTOTAL-26DEC18CINALA-29",
+      "KXNCAAFTOTAL-26DEC18CINALA-32"
+     ]
+    }
+   ]
+  },
+  "NCAAB_M": {
+   "source": "data/site/kalshi/state.json (KXNCAAMB*26DEC18CSUNEV quoted)",
+   "games_today": [
+    {
+     "matchup": "CSUN @ Nevada",
+     "time": null
+    }
+   ]
+  },
+  "NCAAB_W": {
+   "source": "data/site/kalshi/state.json (KXNCAAWB*26DEC19 quoted)",
+   "games_today": [
+    {
+     "matchup": "SDST @ Indiana (W)",
+     "time": "12/19"
+    },
+    {
+     "matchup": "Weber St @ Wofford (W)",
+     "time": "12/19"
+    },
+    {
+     "matchup": "Worcester St @ Butler (W)",
+     "time": "12/19"
+    }
+   ]
+  }
+ },
+ "verification_note": "game_ids filled only where captured (CHI@SAS=0022600395 via nba.com CHI schedule); others blank \u2014 never inferred."
+}

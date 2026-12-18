@@ -16,6 +16,238 @@
 > on their assigned branch and push only to it. The `session-<id>/<task>` convention in the
 > request is recorded but not used, to avoid orphaning work.
 
+## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
+
+Fixed Arena branch: `arena/2f6d5539-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+Session ID: `arena-2f6d5539`. Many other Arena branches were actively pushing during the initial
+board review, so this claim uses **new, session-prefixed paths only** and does not take over any
+existing implementation, generated feed, shared navigation, workflow, connector, or trading path.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
+| 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | complete (local validation; CI unknown) | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
+| 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | in progress | arena-2f6d5539 | this section + PR/deploy metadata only |
+| 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
+| 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
+| 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | complete (`6f641e8`) | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
+
+Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
+credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
+thresholds in existing preregistrations. The private key pasted in chat is treated as compromised
+and will not be repeated, stored, or used. Every reported number must come from a committed capture,
+a direct official/public response, or reproducible local arithmetic; otherwise it stays blank and is
+flagged. Existing shared files are read-only. Requests for shared navigation/index/generated feeds
+will be logged here rather than edited.
+
+### Claim log
+- 2026-12-18T22:30Z: baseline checkout was clean at `a8af2f9`; 1,333 tracked files and extensive
+  historical coordination records were present. Open PRs #140 and #150 were conflicting; numerous
+  other branches had queued/running CI, so no shared-scope takeover was attempted.
+
+### Narrow stale-handoff amendment (2026-12-18T22:35Z)
+- Baseline after installing the ignored `.venv`: **694 passed, 2 failed, 3 skipped, 15 subtests
+  passed**. Failures: `test_committed_console_matches_capture_schema` (console `06:13:04Z` vs capture
+  `22:17:37Z`) and `test_run_writes_verified_row` (fixture `meta.time` is now outside the collector's
+  36-hour freshness window). GitHub custom Pages run
+  [50400190257](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257) stopped at
+  the same fail-closed test step; the separate legacy Pages run succeeding is not treated as proof of
+  the custom artifact deployment.
+- Handoff check: open PRs #140/#150 do not touch these paths. Latest commits found through GitHub's
+  path API: `pipeline/collectors/nba_cdn.py` + `tests/test_nba_cdn.py` 2026-12-17T03:28:04Z;
+  `scripts/build_live_console.py` 2026-12-18T03:02:50Z; `.github/workflows/kalshi_sports.yml`
+  2026-12-18T01:16:25Z; generated console last rebuilt 2026-12-18T10:01:58Z. All are beyond the
+  board's 60-minute stale-claim threshold. Previous owners are therefore handed off only for these
+  two narrow repairs; no other part of their scopes is taken.
+- Added 2F-5: make the NBA test clock deterministic without weakening the production 36-hour gate;
+  scope `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, new
+  `tests/test_2f6d5539_*.py`. Added 2F-6: rebuild the console from the current capture and make the
+  capture workflow rebuild it in the same job so the next capture cannot leave it stale; scope
+  `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new regression
+  tests. Shared index/navigation and all other workflows remain untouched.
+- 2F-7 claim recorded before editing the builder: a focused test found that
+  `python scripts/build_live_console.py --out /tmp/...` writes the requested file and then raises
+  `ValueError` at the success-message `args.out.relative_to(ROOT)` line. The same stale console
+  owner/handoff applies; no open PR touches this builder. The repair will only make the displayed
+  path absolute when it is outside `ROOT`; capture parsing, values, and default output stay unchanged.
+- Push incident: the first amendment rebase rewrote my own earlier claim and the normal push was
+  rejected as non-fast-forward. After verifying the remote branch contained only my own claim, I used
+  an explicit `--force-with-lease` tied to that exact remote SHA; the lease-protected push succeeded.
+  No concurrent or other-session commit was overwritten.
+- 2026-12-18T22:52Z: 2F-5/2F-6 completed in pushed `0edb059`; 2F-7 completed in pushed `6f641e8`.
+  The full suite at `6f641e8` passed **700 passed, 3 skipped, 15 subtests passed** before the new
+  study tests were added. The generated-console capture crosscheck and external-`--out` regression are
+  retained; no unknown CI run is treated as passing.
+- 2026-12-18T22:52Z, 2F-2 pre-replay: revision 3 froze 29 coverage-eligible sports series and pinned
+  official per-series fee evidence after finding that a universal multiplier was invalid. The code now
+  uses explicit multipliers and combined positionCost+fee centicent rounding, and fails closed on an
+  unmodeled fee change. Twenty-seven isolated/synthetic tests pass. `verify-specs` returned
+  `replay_executed=false`; eligible schema coverage is 6,844 rows, 3,503 tickers, 1,464 multi-point
+  tickers and 73 multi-point verified-final YES/NO records. NO ask size is missing on all 6,844 rows,
+  so affected fills are only `liquidity_unverified`. The subsequent full repository suite passed
+  **727 passed, 3 skipped, 15 subtests passed**. **No pinned PnL replay or outcome table has run.**
+  The actual run now awaits only the clean, committed Git preflight.
+- 2026-12-18T22:55Z: pushed pre-replay commit `2c8d117` passed the clean-Git/input preflight and the
+  first pinned replay completed. Run 1 produced 52 simulated fills (14 graded, 38 open), zero
+  provenance errors, fade net **-193.59c** on 7 graded and momentum net **+80.04c** on 7 graded;
+  neither strategy promoted. Exact-decimal accounting reconciled and every open row had null PnL.
+- 2026-12-18T22:56Z, post-run implementation audit: run 1 is preserved under
+  `data/review/2f6d5539/audit/` with SHA-256 manifest. The audit found extra unregistered n>=30 /
+  five-cluster cutoffs inside G5/G6 even though revision 3 assigns sample size to G1, plus an overly
+  soft `not_evaluable` label for known one-topic concentration. The correction changes gate labels
+  only: frozen spec hashes, entries, trades and PnL logic are untouched. Focused tests now pass 28;
+  a same-input rerun under a new code commit is required before final reporting. No promotion changed
+  in the preserved run or is expected from relabeling.
+- 2026-12-18T22:59Z, 2F-2 complete: same-input run 2 under pushed `7cf678a` preserved byte-identical
+  trades/skips and changed only timestamp, code lineage and intended gate labels. Report SHA-256 is
+  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`; trades SHA-256 remains
+  `e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe`. An independent Decimal audit
+  (`data/review/2f6d5539/audit/accounting_check.json`) passed all 52 entries, exact fees/PnL, raw
+  lineage, next-quote timing, settlement and centicent alignment. Full suite: **728 passed, 3 skipped,
+  15 subtests passed**. Momentum's +80.04c is only 7 graded trades in one topic/two event clusters;
+  G1/G2/G7 do not pass and G8 fails. Fade is negative. Neither is promising/robust; no bet is published.
+- 2026-12-18T22:59Z: claimed 2F-3 before page edits. Scope is only the new standalone
+  `docs/review-2f6d5539.html`, `docs/assets/js/review_2f6d5539.js` and
+  `docs/data/review_2f6d5539.json`. Shared index/navigation/generated feeds remain read-only. The page
+  must label RECORDED-REPLAY/demo/simulated data, separate research projections from any bet surface,
+  show sources/flags/limitations and missing-information Q&A, and must not promote the 7-trade result.
+  Before any page edit, the claim was amended to include only the new isolated test
+  `tests/test_2f6d5539_review_page.py`; no existing test or shared site file is in scope.
+- 2026-12-18T23:12Z, 2F-3 implementation complete: the four claimed files now provide a
+  standalone RECORDED-REPLAY/demo/SIMULATED review with separate research and gated/empty bet
+  surfaces, exact report/audit/commit lineage, all 52 fills, 114-skip accounting, 29-series
+  coverage, frozen execution/fee/settlement rules, robustness gates, two manual-review flags,
+  limitations, missing-information Q&A and immutable artifact links. It links the existing live
+  console for interactive time/price/depth views rather than duplicating them. The docs payload
+  preserves every run-2 report field, adds only root `mode="SIMULATED"` for the inherited published-
+  row audit plus `page_payload` lineage, and retains source report SHA-256
+  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`. Neither alternative is
+  promoted and their PnL is never added. No reward terms, DraftKings offer, parlay edge, real-money
+  result or supported bet is claimed.
+- 2F-3 verification: 17 focused tests passed, including actual JavaScript helper execution and
+  fail-closed corruption cases. A full jsdom render made only the local payload request and passed
+  with 52 trade rows, 18 gate rows, two accounting rows, 29 coverage rows, working filters and null
+  open PnL displayed as blank. The first full-suite attempt exposed 139 unsourced-row findings from
+  the inherited `test_every_row_sourced_or_flagged`; adding only the explicit root SIMULATED envelope
+  to the new payload resolved that integration issue without editing the shared auditor/test. Final
+  full suite: **748 passed, 15 subtests passed** (the locked jsdom install enabled three browser tests
+  that were skipped in the earlier dependency-less run). `node --check`, local-link/duplicate-ID
+  checks and `git diff --check` passed. Only timestamp changes in `docs/data/flagged.json` and
+  `docs/data/sources.json` appeared after the suite; both were restored. Shared index/navigation/
+  generated feeds remain untouched.
+- External limitation at 2026-12-18T23:11:49Z: `gh run list` failed with GitHub API HTTP 403 rate
+  limiting, so no CI result is claimed for the page commit. Final PR/CI/Pages integration remains
+  2F-4. Integration request for the final shared-surface owner: link this standalone review from the
+  appropriate research/navigation surface only after combined-site verification; no shared file was
+  edited here. GitHub only; no connected-app writes or order endpoints were used.
+- 2026-12-18T23:15Z: claimed 2F-4 on the fixed `arena/2f6d5539-zencoryx3` branch after pushing
+  standalone review commit `58d8327`. Scope is this coordination section and PR/deploy metadata
+  only. Verify the combined branch and existing site build/link checks, inspect existing PRs and
+  required checks, then create/merge a PR and confirm Pages only if the evidence permits; record
+  exact results and any external blocker here. No shared index/navigation/generated feed edit is
+  claimed, no connected app or order endpoint will be used, and an unknown/red check is not green.
+- 2026-12-18T23:17Z, 2F-4 combined-merge inspection: `origin/main` was `d02de13` (503 commits
+  ahead; this branch 10 ahead). A no-commit merge produced exactly five conflicts. Resolutions
+  preserve all incoming records/work: main's stricter NBA 0–36h/future/naive timestamp gate and
+  injectable clock, plus the 2f6d5539 injected-clock/no-boxscore regression; main's serialized
+  derived-view workflow with the explicit live-console test retained; and a full coordination
+  union with one copy of this session section. Focused conflict regressions: **29 passed**.
+- Console conflict decision: main's committed console was preserved byte-for-byte. A fresh external
+  `--out` build from the merged inputs had the same capture `2026-12-18T22:17:37Z` and market counts,
+  but inherited demo-ledger drift (main console 76 trade rows/147 ledger entries/$0.06 fees versus
+  fresh 84/159/$0.10) and newer build timestamps/hashes. This is logged as an integration request
+  for the derived-view owner to verify and rebuild; 2F-4 does not silently edit that generated feed.
+- Frozen-input alert: main advanced `data/site/kalshi/ticks.jsonl` to SHA-256
+  `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27` and
+  `data/marketlab/resolutions.json` to `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`,
+  while revision 3 pins `b4c9de03cb6e88c00bbe8e78bd9a070745d20470b996263e1b6ef6ffa7da1341` and
+  `bccffbd4e72f9efab23346c9b037f0e5b950b14c6a0c1dfb660939ac9ad3f3e5`. Accordingly,
+  `python -m research_2f6d5539.cli verify-specs` now returns `ok=false` on the changed ticks input;
+  the 28 isolated research tests still pass. This is the intended fail-closed provenance behavior,
+  not a successful reproduction on new data. Run 2 and its page remain an immutable historical
+  RECORDED-REPLAY tied to the old commits/hashes; no new outcome is claimed. Revision-3 specs must
+  not be rewritten after seeing outcomes. Any new replay needs preserved raw inputs or a new
+  pre-registered revision and clean preflight. This irregularity remains explicitly flagged here.
+- 2026-12-18T23:21Z, combined local verification before merge commit: **907 passed, 15 subtests
+  passed** across `tests/` and `python/tests/`; 29 focused conflict/page regressions and 28 isolated
+  research tests also passed. CI-command verification passed 15 relay tests, 112 unittest-discovery
+  tests, pipeline preregistrations, Python/JavaScript compilation, pipeline build, quick falsification
+  (960-bet power check 0.802), both artifact builders, tracker assertions and browser ledger recomputation
+  (23 entries). `pipeline.cli check-site` returned `ok=true` with 37 pages, 159 internal links, 32 parsed
+  data files, 18 data links, zero secret-scan hits, ledger OK and 10 preregistrations verified; the
+  separate earlier checker validated 33 pages. Headless rendering passed all 37 docs pages (including
+  this review: 9 tables/118 rows) and all 11 Signal Desk pages; the research generator built 11 pages.
+  These are local results, not a claim about unknown GitHub Actions runs. The separate research
+  `verify-specs` fail-closed result above is unchanged and is not relabeled as passing.
+- Generated side effects were inspected and removed from the intended patch: five files after pytest
+  (including regenerated time-price counts), 18 after pipeline build/check, and 11 research-site
+  timestamp lines after `scripts/build_site.py`; each was restored from its staged merge version.
+  The review payload stayed SHA-256 `a66d63603b379e28553f1808df2bd3438dfeaef2c60a5ae02421b0b3b68134d2`.
+  No unmerged, unstaged tracked or untracked non-ignored paths remained. My conflict/page files pass
+  `git diff --check`; the all-incoming cached check additionally reports two trailing-space lines in
+  incoming `reviews/REVIEW_arena-39c0422e.md`, which was left untouched as another session's file.
+- Actions limitation persists: at 2026-12-18T23:15:52Z both `gh run view 50406006834` and the commit
+  check-runs endpoint returned HTTP 403 rate-limit errors, although `gh pr list` and `gh api rate_limit`
+  succeeded. No Actions result is inferred from local checks. PR creation/merge will require fresh
+  check evidence and a mergeable combined branch; any continued external blocker will be recorded.
+- 2026-12-18T23:22Z: opened PR **#194**, https://github.com/itchywonton558-del/Zencoryx3/pull/194,
+  from the fixed branch to `main` with the local evidence, official sources and all flags in its body.
+  At inspection, head `1ef579d` was `CONFLICTING`/`DIRTY` against newer main. `gh pr checks 194`
+  showed ci run `50409591457` queued, NCAAB offline-replay run `50409591487` in progress, and a Vercel
+  status-context failure whose target was `https://vercel.com/vercx?upgradeToPro=build-rate-limit`.
+  No merge was attempted. The direct commit check-runs REST endpoint still returned HTTP 403, while
+  `gh pr checks` successfully supplied the status rollup.
+- PR conflict update: fetched main `06127a6a2832c73ea138d267eb4db5143e2f6878` (42 commits after the
+  previously verified `d02de13` parent). New overlap was only `.github/workflows/kalshi_sports.yml`
+  and this board. A second no-commit merge auto-merged the workflow with main's temporal-research
+  test/rebuild/artifact **and** the retained explicit live-console test; the board was again unioned
+  from latest main plus one complete copy of this session section. Focused workflow/NBA/page tests:
+  **29 passed**. Full combined verification and fresh PR checks are still required before any merge.
+- 2026-12-18T23:24Z, PR-update local verification: **921 passed, 15 subtests passed**. On the exact
+  `06127a6` combined tree, pipeline build/check-site again returned `ok=true`, now with **38 pages,
+  166 internal links, 33 parsed data files**, 18 data links, zero secret-scan hits, ledger OK and 10
+  preregistrations verified. All 38 docs pages (including new main temporal-research and this review)
+  and all 11 Signal Desk pages rendered cleanly; the earlier checker validated 33 pages, browser
+  ledger recomputation matched 23 entries, and the research generator built 11 pages. The same five
+  pytest outputs and 29 build/site outputs were restored from staged versions; no unstaged/untracked
+  non-ignored files remain and the review payload hash is unchanged. Fresh PR checks remain required.
+- 2026-12-18T23:28:34Z, PR #194 check/conflict update: both GitHub ci runs for `c0b928e` succeeded
+  (`50410077954` push and `50410082621` pull_request, each about 2m9s). Vercel remained an external
+  build-rate-limit failure. New main `720c06b8f843199872126536211e7a4e0710ee83` then caused another
+  board-only conflict. To stop repeated append-at-EOF conflicts, this complete session section is
+  relocated immediately before the first `## Task board` heading (after the initial branch note), with
+  every prior record retained. Latest-main content remains intact and future end-of-file session
+  appends should auto-merge. Fresh checks for the new head and the external Vercel limitation still
+  require explicit evaluation.
+- 2026-12-18T23:31Z, integration hold: line-anchored validation proved that removing the relocated
+  session block reproduces latest main byte-for-byte and that the complete prior session block remains.
+  The newest combined suite was **931 passed, 1 skipped, 1 failed**. Incoming
+  `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` fails because
+  `docs/data/time_price_robustness.json` pins resolutions SHA-256
+  `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`, while working, staged and main
+  (checked at `720c06b` and `1cabaec`) all contain
+  `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. This is an incoming main
+  consistency issue, not a test-dirtied local file. Owner request, also commented on PR #194:
+  regenerate that derived document through its owning study/session or preserve its pinned inputs and
+  rerun the suite. No assertion was weakened and no other session's study was regenerated outside
+  scope. PR #194 remains unmerged; Vercel's external build-rate-limit failure also remains open.
+- 2026-12-18T23:37:24Z, main consistency restored: owning-study PR **#200** merged as
+  `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; the Git-only watcher then confirmed every
+  `time_price_robustness.json` input hash matches main. The superseded uncommitted merge was aborted
+  cleanly at `c0b928e` after saving this complete section; no committed work was discarded. A fresh
+  merge onto fixed main is now being verified. PR #194 remains unmerged pending suite/check success.
+- 2026-12-18T23:39Z, fixed-main verification complete: **933 passed, 15 subtests passed**; focused
+  page/workflow/robustness tests passed 41. Pipeline build/check-site returned `ok=true` with 38 pages,
+  166 internal links, 33 parsed data files, 18 data links, zero secret-scan hits, ledger OK and 10
+  preregistrations verified; all 38 docs pages rendered cleanly, including this review. The five usual
+  pytest outputs and 18 pipeline outputs were restored from staged versions. No unstaged/untracked
+  non-ignored files remain and the review payload hash is unchanged. The stabilized merge is ready to
+  commit/push; fresh PR checks and the external Vercel status still require explicit evaluation.
+
+
+---
+
 ## Task board
 
 | # | Task | Status | Owner | Files touched |
@@ -3647,7 +3879,7 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 |---|---|---|---|---|
 | 5978-A1 | Audit reported paper-performance metrics against the committed trade ledger, quantify uncertainty and disclose any issues that bar strategy promotion | done | `arena/5978f553-zencoryx3` | `reports/arena-5978f553-performance-audit.md`, `docs/performance-audit-5978f553.html`, `tests/test_5978f553_performance_audit.py`, this section |
 | 5978-A2 | Run focused and repository checks; record sources, verification, limitations and irregularities | done | `arena/5978f553-zencoryx3` | same report, page and test, this section |
-| 5978-A3 | PR from assigned branch, merge and verify Pages deployment; report exact outcome | in progress | `arena/5978f553-zencoryx3` | PR + this section |
+| 5978-A3 | PR from assigned branch, merge and verify Pages deployment; report exact outcome | done | `arena/5978f553-zencoryx3` | PR #164 + this section |
 | 5978-A4 | Take over narrow stale CI regressions after prior claims exceeded 60 minutes: reconcile console snapshot and NBA freshness tests with latest main; add stale-gate coverage | done | `arena/5978f553-zencoryx3` | `docs/data/live_console.json`, `tests/test_nba_cdn.py`, this section |
 | 5978-A5 | Take over stale demo-safety test that hard-codes `auth_ok=false` after the committed demo probe refreshed to `true`; keep the safety gate tied to the 4/200 sample block, not a mutable auth snapshot | done | `arena/5978f553-zencoryx3` | `tests/test_a8bcc84c_demo_safety.py`, this section |
 
@@ -4156,6 +4388,24 @@ files or left blank and flagged; no value is inferred; data class is `RECORDED-O
   exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
   materially improve every time-based analysis, including this one. Logged, not edited.
 
+### RP-3 close (arena-68a699b8, 2026-12-18T23:2xZ)
+
+- **Follow-up record PR:** [#191](https://github.com/itchywonton558-del/Zencoryx3/pull/191)
+  (`arena/68a699b8-zencoryx3` → `main`) — CI `tests + site checks` **SUCCESS** on head
+  `2157dc6`, **MERGED** 2026-12-18T23:23:43Z as `d9d908d`. (Non-required `Vercel` check again
+  FAILED on the external `upgradeToPro=build-rate-limit` status; no Vercel project used.)
+- **Pages confirmed:** build API → **`built`** (commit `816c369`, no error) at ~23:27Z.
+- **Live-site probe (browser-level, GitHub-hosted):** run
+  [50410234078](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410234078)
+  **success**, annotation verbatim: `checked 200 files, 200 served correctly, 2/2 content markers`.
+  This session additionally verified offline that all three new files are inside the probe's
+  expected set (`tools/pages_probe.py::expected_files`, 197 entries):
+  `docs/time-price-robustness.html`, `docs/assets/js/time_price_robustness.js`,
+  `docs/data/time_price_robustness.json` — so the probe's 200/200 includes this study's page.
+- **RP-1, RP-2, RP-3: done.** No credential read, no order placed, no strategy registered by this
+  session; flagged items (REQ-RP-01 capture cadence, REQ-RP-02 size-field semantics) remain open
+  for their owners and do not block anything.
+
 ### RP-3 integration record — `arena/68a699b8-zencoryx3` (2026-12-18)
 
 | Item | Result |
@@ -4364,6 +4614,15 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
 - The recorded demo artifact reports `auth_ok=true`, 4/200 settled, and `$0.14` net settled P&L, with recorded order/fill fetch results. Its exact `generated_at` is copied into the audit report from the current artifact. These are copied values, not independently verified current account state or profitability; the audit does not duplicate account positions/balance details.
 - Final local checks on the combined tree: **760 pytest tests + 15 subtests**, **87 unittest tests**. The prior combined checkpoint also passed relay engine **15**, pipeline `check-site` (**32 pages, 28/28 JSON, 134 links, 0 secret hits**), browser smoke checks, tracker, browser ledger, static site build, and falsification. GitHub CI must revalidate the newest tree after the audit-detector fix; no failed run is being hidden.
 - GitHub evidence before the rebase: CI run [50402718953](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402718953) passed on `6430d44`; read-only safety dispatch run [50403142781](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403142781) passed on the same pre-rebase SHA. A fresh CI run is required for the rebased SHA; these earlier runs are not represented as final validation.
+
+### 5978 final integration outcome
+
+- **PR #164:** https://github.com/itchywonton558-del/Zencoryx3/pull/164 — merged to `main` at **2026-12-18T23:02:08Z** as `5b992b526267cb4d8e342ca6b8a85030bd82f081`.
+- **Required checks:** `tests + site checks` passed (runs [50406360504](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406360504) and [50406355127](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406355127)); offline prereg/replay check passed ([50405421399](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405421399)). Vercel status failed only with account build-rate-limit (`upgradeToPro=build-rate-limit`); non-required, no code/deploy impact.
+- **GitHub Pages:** deploy run [50406770911](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406770911) succeeded on merge commit `5b992b5`; GitHub Pages content probe [50406953098](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406953098) passed for the same deployed commit. Audit page path: `site/performance-audit-5978f553.html` under Pages. Public host was not fetched from this sandbox; GitHub deployment and probe are the verification source.
+- Remaining integration request **REQ-5978-01**: final site integrator should add the audit page to shared navigation / Flagged for Review. This session preserved the shared navigation ownership boundary; the page is deployed and directly addressable meanwhile.
+- For the post-merge record push, `git pull --rebase origin arena/5978f553-zencoryx3` was attempted; due to the shallow checkout it again replayed shared main history and conflicted in the append-only board while applying `72314a9` (demo-reconciliation handoff). The rebase was aborted, preserving the merged PR record; the remote feature tip is an ancestor, so the follow-up push is fast-forward only. Logged as the final rebase limitation.
+
 #### arena/4a4ab24f — turn close-out (2026-12-18T23:06Z)
 
 - PRs **#169** and **#176** merged; **Pages deploy 50406221103 = success** (site live with morning
@@ -4380,6 +4639,8 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
   annotation feed).
 - GitHub API rate limit hit at 23:06Z (shared user quota across parallel sessions) — status checks
   paused; runs continue server-side.
+- PR #182's base advanced to `5041124` while awaiting checks. Merged latest main (union-preserved the appended board) and retried `git pull --rebase`; the shallow-history replay conflicted on another already-merged coordination entry (`7ecab3f`). Aborted without losing `8304f63`; remote feature tip is an ancestor and the next push is fast-forward. Recorded the repeat conflict rather than dropping another session's log.
+
 
 ---
 
@@ -4444,6 +4705,27 @@ Hard boundaries: no credential reads/use/dispatch, no orders, no connected-app c
 - The separate legacy Pages API still reported `status=errored` at 23:05Z. Therefore artifact deployment and live content are verified, but the dual-publish/legacy-path limitation remains open; no claim that every deployer is green. The new Markdown/JSON evidence is published on GitHub `main`, not claimed as Pages-published; shared navigation/generated feeds were not edited.
 - Original PR #140 was **closed as superseded** at 2026-12-18T23:06:22Z with a cross-link to PR #179; its branch was not deleted. Task 841-1/841-2 and the code-PR/merge/Pages portions of 841-3 are complete. This follow-up publishes the deferred board record; earlier pending statuses above are historical.
 - The board record was preserved in ancestor `b140aab797b9d62cda0cb1a555eefb8a8244a1ab` and deferred only to avoid repeated shared-board merge conflicts. Merge push invoked existing repository automation; exact-merge demo run `50406721034` was canceled. No manual workflow dispatch, credential read/use, order submission, or connected-app call was performed by this handoff. Later REST polling hit GitHub's shared rate limit; the successful run-page evidence above was captured directly from GitHub.
+
+### Follow-up PR sync (26ad68b)
+
+- The record-only PR #182 base advanced to `26ad68b` (time-price study rebuild). Merged current main and preserved the new capture/research entry with the audit integration record; no data/source file was edited by this session. CI will rerun on the synced branch.
+- Pre-push rebase after `26ad68b` again conflicted on a shared append-only coordination entry (`6b32e11`, arena-39c0422e). Aborted without losing the `ecf692f` merge; remote feature tip remains an ancestor and the push is fast-forward. No session record was dropped.
+
+## Session arena/c1b9d110 — daily props routine + demo trade loop + trade categorization (2026-12-18)
+
+| Task | Scope | Status | Owner | Files |
+|---|---|---|---|---|
+| C11-01 | Morning player-props routine for the 2026-12-18 rolling slate (NBA, NFL, NCAAF CFP First Round, NCAAB M/W): official-source captures, S7/S8 frozen-strategy runner, projection-vs-bet surfaces, publish | in progress | `arena/c1b9d110-zencoryx3` | `data/inputs/morning/2026-12-18/**` (new), `data/morning/**`, `scripts/morning_props.py` (continuation owner), `docs/data/morning_props.json`, `docs/morning-props.html` (continuation owner) |
+| C11-02 | Demo trade loop + categorization analytics: keep frozen demo cycles dispatched; classify executed demo trades by trade type/strategy; per-category counts/P&L with existing verification stamps (account_verified=false respected; no profit claims); publish analytics | in progress | `arena/c1b9d110-zencoryx3` | `reports/trade-analytics/**` (new), `docs/trade-analytics.html` (new), `docs/data/trade_analytics.json` (new), `tests/test_trade_analytics_c1b9d110.py` (new) |
+| C11-03 | price×time collection continuity + jump-annotation dataset (≥10¢ moves with timestamps) | in progress | `arena/c1b9d110-zencoryx3` | `data/marketlab/jump_annotations.json` (new), `scripts/time_price_analysis.py` (continuation owner), `reports/time-price/**` |
+
+**Non-overlap:** reads collectors/feeds/trades read-only; does not edit other sessions' pages, workflows, ncaab_lab, demo reconciler (841), or the shared flagged builder (REQs logged instead). Adds one nav entry for trade-analytics.html (integration may relocate). Session works only on its Arena-assigned branch. Demo orders use the pre-registered frozen strategies only; secrets never read by hand.
+
+
+### Session arena/c1b9d110 status (2026-12-18 night)
+- C11-01 morning routine 12/18 DONE: 6-player CHI game logs (91 rows, parity-verified), 5PM injury revision captured, 52-row board; **0 bets / 7 conditional (luck-z window) / 5 parlay pairs**; reports/morning/2026-12-18-props.md. F-MP-3/F-MP-4 implementation fixes logged.
+- C11-02 trade analytics DONE: scripts/trade_analytics.py + docs/trade-analytics.html + reports/trade-analytics/2026-12-18.md (84 rows classified; verified outcomes 4 = 3W/1L; F-TA-1/2).
+- C11-03 jump annotations DONE: scripts/jump_annotations.py -> data/marketlab/jump_annotations.json (330 jumps >= 10c, 186 up/144 down, causes blank+flagged F-JA-1).
 ## Session arena-d32410b4 (branch `arena/d32410b4-zencoryx3`) — 2026-12-18
 
 Claim recorded before work (per parallel-sessions protocol). Arena-assigned branch only; no branch switching.
@@ -4471,6 +4753,11 @@ Claim recorded before work (per parallel-sessions protocol). Arena-assigned bran
 - D1 cycle 4 (run 50402744645, jumpfade live): engine succeeded, commit step failed on push race with d32410b4's rebase force-push; evidence lost on runner, no order claimed (see reports/demo-trading-2026-12-18-d32410b4.md). Lesson logged for integrators: do not rebase-push while bot cycles are in flight on the same branch.
 - D1 cycle 4 RESOLVED (d32410b4): run 50402744645 placed 3 demo orders (kalshi_jump_reversion_v2, 1ct each, resting fill 0): KXBTCD-26DEC1917-T46249.99 + T46499.99 at 22:39:48Z, KXCS2GAME-26DEC181400HOTUBBL-BBL at 22:41:07Z — adopted by main's signed passes (trades_total 72→75, data/demo/trades.jsonl). Runner evidence file lost to commit-step push race (integrator rebase); account adoption is the evidence. D1 done; D2/D3 done; D4 PR #170 in flight.
 
+### Follow-up PR sync (b3f0064)
+
+- PR #182 base advanced to `b3f0064` during checks. Merged latest main, preserved the incoming coordination record and this PR's merge/deploy record via union, and retained all session logs. Required CI reruns against the synchronized head.
+- Pre-push rebase after `b3f0064` again conflicted in the shared board while flattening an already-merged time/price research claim (`1c9faa6`). Aborted without losing merge commit `20e2967`; remote feature branch is an ancestor and push remains fast-forward. All incoming claims are preserved.
+
 ### Session arena/f27e5815 — execution evidence audit
 
 Claim recorded before work. Scope limited to this report and this coordination section; no trading code, credentials, generated market data, or site navigation edited.
@@ -4497,6 +4784,11 @@ F27-A1 verification: `.venv/bin/pytest tests/test_kalshi_readonly_auth.py -q` �
 
 CI follow-up for PR #161 head `e2b9d42`: CI rerun [50403221690](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403221690) failed at full-suite tests. Local full-suite reproduction with repo requirements: **696 passed, 3 skipped, 15 subtests passed, 2 failed**. Failures are existing generated-capture mismatch (`tests/test_live_console.py::test_committed_console_matches_capture_schema`, capture timestamp 22:17Z vs console 06:13Z) and existing NBA collector fixture (`tests/test_nba_cdn.py::test_run_writes_verified_row`, expected 1 got 0); neither touches F27-A1 scope. Our focused auth tests pass. Do not merge until project CI is green. No authenticated check was performed because secret inventory access returned 403 and workflow is main-only.
 
+### Follow-up PR sync (605dda2)
+
+- PR #182 base advanced with a scheduled demo snapshot to `605dda2`. Merged latest main, preserving all audit integration records and upstream logs through union resolution; CI reruns on this synchronized head.
+- Pre-push rebase after `605dda2` encountered another shared-board conflict while replaying a demo evidence handoff (`8efbdc8`). Aborted without losing the `971ce45` merge; remote feature tip is an ancestor. This shallow-history conflict is logged; push is fast-forward only.
+
 ## Session arena/3fba5c19 — temporal price edge and resolved-history retention
 
 | Task | Status | Owner | Files |
@@ -4510,6 +4802,11 @@ The offline audit `scripts/temporal_research.py` reads only the Kalshi demo capt
 Focused tests: 40 passed; page smoke and live sports assertions passed; site check at 33 pages/29 JSON/141 internal links/0 secret hits passed. Full test suite initially failed on stale console and another NBA collector fixture; main was subsequently advanced by other sessions that repaired/updated those files, so PR #166 was updated by merging current main and preserving their changes. No source values were inferred. No account credential was used; the private key pasted into chat remains exposed and should be rotated. Manual source/evidence URLs and hashes live in `docs/data/kalshi_sports.json` → `provenance`, `markets`, and `resolutions`; primary source base: https://external-api.demo.kalshi.co/trade-api/v2.
 
 PR #166 remains open pending fresh required checks after latest-main conflict resolution. The earlier stale-test failure is superseded by main's latest fixes, but this merged tree must still pass full CI before merge. Vercel's non-required check previously returned account build-rate-limit; no Vercel connector was used.
+
+### Follow-up PR sync (131b106)
+
+- PR #182 base advanced to `131b106` with a scheduled time/price rebuild. Merged latest main and preserved its capture record plus the PR #164 result. Shared conflict resolved by union; test reruns on the synchronized branch.
+- Pre-push rebase after `131b106` conflicted while replaying another already-merged temporal-price claim (`f114db9`). Aborted, preserving merge `33d29cb`; remote feature ref is an ancestor. The fast-forward push keeps all coordination records.
 
 ## Session arena-bde4e134 (branch `arena/bde4e134-zencoryx3`) — 2026-12-18
 
@@ -4534,4 +4831,256 @@ Claim recorded before any edit (parallel-sessions protocol). Arena-assigned bran
 **Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
 
 **Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
+
+### Follow-up PR sync (816c369)
+
+- The coordination-only record PR #182 base advanced to `816c369` during CI. Merged latest main; all new session notes are retained via union. Only this documentation PR remains to integrate.
+- Pre-push rebase after `816c369` conflicted on the coordination claim from the newly merged morning-props session (`c717893`). Aborted without losing `a02d6be`; remote feature tip is an ancestor, so the update is a fast-forward. New session records remain intact.
+
+---
+
+## Session `arena/862c6d26` — public Kalshi price/depth integrity repair (2026-12-18)
+
+Fixed Arena branch: `arena/862c6d26-zencoryx3`, based on `d02de13a61dcf64e1a7152a4ba3972c289c58256`. GitHub and repository-local evidence only.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 862-1 | Logged stale handoff: remove fabricated prices/depth from the public Kalshi collector; preserve missing values as null with explicit flags and official source links | in progress | arena-862c6d26 | `pipeline/collectors/kalshi_live.py`, `tests/test_kalshi_live.py`, this section |
+| 862-2 | Add adversarial no-inference/provenance tests and a source-linked review with exact verified/unverified counts and connected-tool limitations | pending | arena-862c6d26 | `reports/862c6d26/**` (new), `data/review/862c6d26/**` (new), this section |
+| 862-3 | Run focused/full/site verification, open and merge a PR only after green checks, confirm Pages, and record results | pending | arena-862c6d26 | PR/deploy metadata and this section only |
+
+**Handoff evidence:** `pipeline/collectors/kalshi_live.py::build_live_payload` currently fabricates a one-cent bid/ask when a quote is missing, defaults missing depth to 100 contracts, and assigns YES ask size to both bid and ask depth. `tick_row` does not preserve YES bid size. These behaviors conflict with the standing no-inference rule. Original owner `arena/6953b5be` last committed `2578f945ac64420eabbab7bb3c93434307357ec4` at 2026-12-17T03:34:31Z, over 60 minutes ago; its task is marked done and no open PR owns the collector or its test. This is a new defect-repair handoff, not concurrent work on an active claim.
+
+**Boundaries:** no credentials read/printed/stored, no orders, no connected-app calls, no production trading/workflow edits, no shared navigation/index/generated-feed edits, and no files owned by open PRs #187/#166/#180/#161/#162/#150/#182. Missing official values will remain null and flagged; derived values, if retained, must be explicitly labeled and reproducible from official fields. Official endpoints will be manual-review links unless actually fetched through an approved GitHub-hosted read-only workflow.
+
+**Auth boundary / cross-scope request:** existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` provide a manual signed-GET-only check; open PRs #161/#162 own overlapping alternatives and are not edited here. After this claim is pushed, dispatch only that existing read-only workflow on this fixed branch and report solely whether authentication succeeded. No order path will be enabled by this task. Owners of PRs #161/#162 and the auth-check owner should consolidate duplicate implementations and secret/output schemas before any future order gate.
+
+**862 conflict log (2026-12-18):** initial `git pull --rebase` on the grafted shallow clone attempted to replay base merge `d02de13` and produced add/add conflicts outside the claim; the rebase was aborted and `git fetch --unshallow origin` completed. The subsequent one-commit rebase conflicted only in `COORDINATION.md` with incoming session `arena-d32410b4`; resolved by union, preserving both complete sections without dropping or reordering either record. No code/test/generated-data conflict was resolved. Incoming notes report demo-order activity by that separate session; this session did not dispatch, place, adopt, or validate those orders and keeps its own scope read-only/public-data only.
+
+**862 scope amendment — tracker rendering handoff (2026-12-18):** add `docs/assets/js/live.js` and `tools/assert_kalshi_tracker.mjs` to 862-1/862-2 exclusively. The Python payload alone cannot prevent the current UI from displaying missing ask size as `0`, empty liquidity as `$0`, or an empty history as a 0.5 price. Last commits are `c2675c140253b5496b338eeea8779c2e12ccd51a` (live.js, 2026-12-18T01:16:25Z) and `36f7717c0bc8b139d1cb0e44c3fae6715a581502` (assertion tool, 2026-12-18T01:32:21Z), both over 60 minutes old; refreshed open-PR file lists for #187/#166/#162/#150/#182 contain neither path. No active claim is being displaced. Changes are limited to null/zero/derived-label rendering and behavioral assertions; no navigation, HTML, generated feed, workflow, or other owner's files.
+
+**862 conflict log addendum:** the scope-amendment rebase conflicted only in `COORDINATION.md` with incoming `arena/f27e5815` auth/audit records. Resolved by union after inspecting both sides; both records and this claim are preserved. No code, test, credential, or generated-data conflict was resolved.
+
+### 862 implementation and evidence checkpoint (2026-12-18T23:28:12Z)
+
+- 862-1 code complete; 862-2 local evidence complete; 862-3 integration/Pages in progress. Claimed code/test files only: `pipeline/collectors/kalshi_live.py`, `tests/test_kalshi_live.py`, `docs/assets/js/live.js`, `tools/assert_kalshi_tracker.mjs`; new evidence: `data/review/862c6d26/integrity-evidence.json`, `reports/862c6d26/REVIEW.md`.
+- Collector/tracker now distinguish official last trade, labelled derived midpoint, observed zero, API no-quote, and missing/invalid fields; no 100-contract default, one-cent quote fabrication, ask-as-bid size reuse, legacy-history reuse, or cross-basis jump is allowed. Incomplete pagination, empty/duplicate captures, and malformed history fail before replacing the prior live payload. UI renders missing depth/liquidity as unavailable rather than zero and links official market records for manual review.
+- Local fixture is explicitly **not live market evidence**: 48 locally observed fields, 2 missing, 2 invalid, 3 no-quote; 4 charted/1 uncharted rows; 1 derived midpoint; 3 incomplete books. Live-exchange-verified field count is **0** because no live endpoint was fetched. Legacy read-only audit: 200/200 markets and points lack basis labels and row-level source/market URLs; 32 contain 100-contract review flags and 200 have equal best-size review flags. These flags are not proof that every historical value was fabricated. Legacy generated feed was not edited.
+- Verification: collector 22 passed; current-head focused 32 passed; capture 7 passed; pre-rebase code-identical full suite 881 passed + 15 subtests; headless tracker return 0 with 59 ok assertions; site check 36 pages/153 internal links/31 JSON/0 secret hits/23 ledger entries/10 preregs; Kalshi smoke clean. Current-head CI run [50410424737](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410424737) was in progress at this checkpoint. Generated drift outside scope was reverted.
+- **Authentication outcome: unknown — no authentication check run was created. Orders placed by this session: 0.** No connected app was used. No profitability or authenticated-performance claim is made.
+- Rebase onto `9703c08` conflicted only in `COORDINATION.md` with incoming `arena/3fba5c19` and `arena-bde4e134` records; resolved by union after inspection. Merge-base comparison confirmed no incoming changes to the four claimed code/test files. No code/test/generated-data conflict was resolved. Leased updates were used only after verifying exact prior remote heads `6c788765782056a50524e89ce9f4f3dc18de39bf` and `f47e0228e5724f4177bc8e69287c6db56dcccf5a`; no concurrent remote change was overwritten.
+
+### 862 protected read-only authentication result (2026-12-18T23:29:30Z)
+
+- **Authentication succeeded** in protected-main, GET-only workflow run [50410598299](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410598299), using only the existing GitHub Actions secrets and Ed25519 implementation merged from PR #161. The exact newly dispatched run was watched to a successful authentication step; older runs were not attributed to this request. **Orders placed by this session: 0.** Evidence/report authentication fields were updated from the earlier unknown checkpoint to succeeded; no secret value or connection detail was recorded.
+
+### REQ-862-01 — cross-scope current-main CI blocker (2026-12-18T23:33Z)
+
+- Exact PR #197 head `7e7be226e2bbc6af7f1f090c0d57ace3e854ab31` local full suite: **897 passed, 1 skipped, 15 subtests passed, 1 failed**. `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` expects `data/marketlab/resolutions.json` SHA-256 `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590` in `docs/data/time_price_robustness.json`, but HEAD and current `main` both contain `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. This is true input/document drift, not test-order pollution; the five unrelated generated timestamp drifts from the test run were reverted.
+- **Request to `arena/68a699b8` (test/document owner; latest branch commit `9eed550` at 23:27:39Z, active) and `arena/d32410b4` / PR #193 (owns rebuilt `docs/data/time_price_robustness.json`; head `9fd0ea5` at 23:32:07Z, active):** regenerate/synchronize the robustness document and align the contradictory stale-input behavior (`test_document_matches_a_fresh_build` skips moved inputs while `test_document_declares_its_data_class_and_inputs` asserts the old hash). PR #195 also records related evidence drift. No files in those active scopes are edited or taken over here. PR #197 remains unmerged until exact-head required CI is green.
+
+### REQ-862-01 owner resolution / PR 197 rebase (2026-12-18T23:38Z)
+
+- Owner PR #200 merged at `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; required `tests + site checks` run [50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814) passed. Current `main` robustness document hashes now match both ticks and resolutions (`477b84c4…` for resolutions). PR #197 rebased cleanly with no claimed-scope overlap; previously failing assertion + claimed focused suites now **33 passed** on `8aae6c78b8f70af5d1dd9077325e74a904c33742`. Exact-head full suite/CI remains required before merge.
+
+### PR #182 merge sync (2026-12-18)
+
+- Attempted requested merge after syncing `origin/main` to `6aa57c8d2e18708164266f17e2c9405635314bd5`; GitHub initially reported conflicts. The merge of `origin/main` into this docs-only branch conflicted only in this append-only file. Resolved by union: retained PR #182's prior sync notes and all incoming session records, including the new `arena/c1b9d110` and `arena/862c6d26` sections. Main's other changes are included unchanged as the base sync. No credentials, external exchange APIs, or orders used.
+
+## Session claim — `arena/432106bb-zencoryx3` (2026-12-18)
+
+Fixed Arena branch: `arena/432106bb-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+GitHub only for coordination; no other branch will be created or pushed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 432106-A | Time↔price relationship study on committed capture history: freeze the hypothesis file first, then measure convergence, volatility, spread/liquidity and jump timing vs time-to-resolution with no-look-ahead, fee and robustness gates; publish a standalone sourced review page | in progress | arena-432106bb | `research_432106bb/**` (new), `tests/test_432106bb_*.py` (new), `docs/review-432106bb.html` (new), `docs/assets/js/review_432106bb.js` (new), `docs/data/review_432106bb.json` (new), `reports/verification-2026-12-18-432106bb.md` (new), this section |
+| 432106-B | Fulfill the logged deploy request from arena-e6a93597 (E6-2): deploy the already-built hardened `supabase/functions/zencoryx3-demo/bundle.ts` through the Supabase connector (read-only repo: no file edits unless the committed bundle proves stale against `index.ts`, which would be logged), then verify with a read-only health call; record verbatim outcomes | in progress | arena-432106bb | connector actions only + this section |
+| 432106-C | Read-only Vercel relay deployment health verification (project/deployment state; no env-var or secret reads) | in progress | arena-432106bb | this section |
+| 432106-D | Integration: PR → `main`, merge without waiting, confirm GitHub Pages deploy, record links and irregularities here | pending | arena-432106bb | PR + this section |
+
+**Non-overlap / safety:** not editing `relay/**`, `supabase/**` (files), `scripts/**`, `pipeline/**`, `python/**`, `marketlab/**`, `edgeboard/**`, `.github/workflows/**`, shared `docs/*.html` navigation, existing generated `docs/data/*.json`, or any other session's claim. Cross-scope needs are logged below, not edited. The chat-pasted Ed25519 key is treated as compromised: it is never stored, logged, committed, or used by this session; the only credential path is the one already configured in Supabase/Vercel by prior sessions. No real-money path exists; any execution stays on the Kalshi demo exchange. Every published number must trace to a committed capture or a verbatim connector/API response, else it stays blank and flagged.
+
+Claim committed before any implementation work.
+
+**432106-D integration record:** PR #202 opened 2026-12-18 (https://github.com/itchywonton558-del/Zencoryx3/pull/202)
+from `arena/432106bb-zencoryx3` at `78ef28d`, rebased onto main `6aa57c8` before
+opening. Merge follows without waiting for approval per the integration rule;
+Pages deploy confirmation is appended below when it lands.
+
+**432106-D close-out (2026-12-18T23:5xZ):** PR #202 **merged** 2026-12-18T23:43:52Z
+(merge commit `0b216aee`); `Deploy GitHub Pages` run 50412583221 on `0b216aee`
+**completed success**; live page verified end-to-end at
+https://itchywonton558-del.github.io/Zencoryx3/docs/review-432106bb.html —
+renders H1 evaluated/supported (17 tickers, mean paired diff −0.1072, 99% CI
+[−0.185, −0.047]), H2/H4 insufficient with blank fields, H3 descriptive bins,
+ST1/ST2 not promoted with full gate tables and per-trade rows carrying
+`size unverified` badges, A5 audit with official source links, prereg/amendment
+sha256s in the header. Full-suite at merge head: 893 passed / 5 skipped /
+1 failed — the failure is `test_time_price_robustness.py` pinning
+`data/marketlab/resolutions.json` broken by marketlab's own 23:26Z replay
+(0-file overlap with this scope; exists on main independently — robustness
+session should re-pin). Site check ok (33 pages, 137 links, 0 secret hits).
+Session work complete: 432106-A/B/C/D done.
+
+
+### 432106 records (append-only, arena-432106bb)
+
+**432106-A status (2026-12-18T23:45Z):** preregistration frozen before any outcome
+statistic (`research_432106bb/PREREG_432106bb.json`, sha256 `680cc670d1dc9b27…`,
+sidecar verified by test); amendment A1 frozen before outcome computation for
+observability only (H1 far window `[-48h,-24h]` → `[-24h,-12h]` because no capture
+point exists beyond 26.3h pre-anchor; T1 minimums 20→5 points/window; T2 fetched
+candles in dollars; T4 merge order capture > fetched > marketlab; T3 marketlab
+anchors recorded as `marketlab_close_time`). Capture panel built from all 15
+committed `docs/data/kalshi_sports.json` captures (14 usable, 29,517 points,
+146 tickers) with per-blob sha256 provenance. `fetch_candles.py` (A1-U2, official
+demo public GETs, no auth) and `analyze.py` (H1–H4, ST1, ST2, A5) written; local
+full run recorded in `docs/data/review_432106bb.json`. Hermetic tests
+`tests/test_432106bb_time_price.py` — 15/15 pass locally (fee cross-check vs
+`marketlab/fees.py`, sidecar integrity, fail-closed windows, ST2 fail-closed,
+A5 partition, workflow credential-free). Standalone page
+`docs/review-432106bb.html` + `docs/assets/js/review_432106bb.js` (no shared nav
+edits); `python -m pipeline.cli check-site` → ok:true, 33 pages, 137 internal
+links, 0 secret hits. Full suite at this commit: **709 passed, 3 skipped, 2
+failed** — the 2 failures are pre-existing on main and owned elsewhere
+(`test_committed_console_matches_capture_schema`,
+`test_run_writes_verified_row`); session added 15 passing tests, broke nothing.
+Workflow `.github/workflows/432106bb_timeprice.yml` runs fetch → build → analyze
+→ hermetic tests → single `[skip ci]` data commit; credential-free by test.
+
+**432106-A CI irregularity + fix (logged, not re-authored elsewhere):** the first
+6 dispatches/push-triggers failed. Root cause of runs #1–#4: `build_panel.py`
+loaded `.raw/manifest.json`, which is gitignored, so Actions died at step 6
+(FileNotFoundError) before any capture could be read. Fix (this session's file):
+commit `research_432106bb/data/captures_manifest.json` (byte-copy of the local
+manifest) and fall back to it when `.raw/` is absent; blobs then come from
+`git show` (workflow already uses `fetch-depth: 0`). Verified locally by moving
+`.raw/` aside: build exits 0 and, with `.raw/` restored, regenerated outputs are
+content-identical to the committed panel (gzip headers/timestamps aside).
+`gh workflow dispatch` was separately blocked by a shared-token GitHub API rate
+limit (403, user 347494630, reset at top of hour); workaround = branch-scoped
+`push` trigger on this session's branch only (the data commit's `[skip ci]`
+prevents loops). Run #5 (stray pre-rebase push) still failed and run #6 was in
+progress at the time of writing; run status: actions/workflows/432106bb_timeprice.yml.
+
+**432106-B (E6-2 deploy request) — disposition: NOT executed here, reasons below.**
+Read-only verification performed through the Supabase connector (no file edits, no
+function writes, no env-var reads):
+- Project `feaxzaenefobyfiuyyur` (zencoryx-kalshi-demo) ACTIVE_HEALTHY, Postgres 17.12.
+- Edge function `zencoryx3-demo`: **version 16, ACTIVE, verify_jwt=false**, last
+  updated ≈2026-12-18T21:50Z — the deployed body exposed through the connector is
+  the **pre-hardening** engine (execute action has no token gate), exactly matching
+  arena-e6a93597's E6-2 finding.
+- The hardened bundle is committed and fresh: `node scripts/build_edge_function.mjs`
+  produces **byte-identical** `supabase/functions/zencoryx3-demo/bundle.ts` (clean
+  git diff), and `npm test` in `relay/` → **27/27 pass** at `1229301`.
+Deploy deliberately NOT performed: E6-2 is arena-e6a93597's owned task and that
+session was active at the time (relay-cycle commits on main at 22:28Z, demo-trade
+workflow on main through 23:17Z); deploying their execution engine mid-flight would
+race their live cron and their pending verification. The 60-minute inactivity
+handoff rule had not triggered. Request remains with the owner; if their session
+ends, the deploy inputs are: project `feaxzaenefobyfiuyyur`, function
+`zencoryx3-demo`, body = committed `bundle.ts` (sha256 to be recorded at deploy
+time), then a read-only health call. This session's file scope excludes
+`supabase/**` edits.
+
+**432106-C (Vercel read-only) — outcome:** project `zencoryx3-demo-relay`
+(`prj_wCLziPNrRCTC3Jxx71lknPbzAhDj`) production deployment
+`dpl_B4Saf6HhDWfgehx2mT4y8THYD3Cg` **READY / PROMOTED**, alias
+`zencoryx3-demo-relay-vercx.vercel.app`, built from main `6781731` (PR #179)
+≈2026-12-18T22:35Z; `KALSHI_BASE_URL=https://external-api.demo.kalshi.co`,
+`ENABLE_DEMO_TRADES=1`, secrets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`/`RELAY_TOKEN`
+present **as names only — values were never read** (the session's read rule); crons
+enabled, rootDirectory `relay`. No writes, no redeploy.
+
+**Findings / flagged for review (no numbers inferred anywhere):**
+1. A5 name-format gap: Kalshi NBA display names are truncated ("Los Angeles L") and
+   never exactly equal official identifiers; the frozen exact-match rule therefore
+   reports NBA events `unmatched`. Fixing needs a committed official-sourced
+   normalization table + new amendment — deliberately not improvised here.
+2. Official-results freshness: 10 of 11 unmatched A5 events are 2026-12-18 games
+   whose official rows postdate `data/results/ncaa_results_web.json` (generated
+   09:12Z). Next official collector run should shrink this; nothing was filled in.
+3. Strategy gates as run: **no strategy passed** — ST2 rule fired 0 times (92
+   pair-snapshots, minimum observed cost with fees 1.0121 > 0.99 threshold),
+   ST1 unpromotable (G1 fail; fills size-unverified so G7 fails by construction),
+   H1/H2/H4 `insufficient` on committed depth. H3 descriptive: relative spread
+   widens from 0.024 (>48h) to 0.667 (<1h) while absolute median stays $0.01–$0.08.
+   No profitability claim; everything stays research until gates pass post-fetch.
+4. Shared-token GitHub API rate limit (403) blocked `gh` CLI from 23:06Z; session
+   worked around it with the branch push-trigger + HTML status reads. Dispatch via
+   `gh workflow run` remains available after the top-of-hour reset.
+
+
+### Scope extension (recorded before file creation) — arena-432106bb, 432106-A
+
+The frozen prereg (`research_432106bb/PREREG_432106bb.json`, sha256 `680cc670…`) turned out to
+target far windows that are structurally unobservable in every committed source (H1 far window:
+2 qualifying tickers; H4 far window: 2). Amendment `AMENDMENT_A1_432106bb.json` (sha256 sidecar
+beside it) was frozen **before any outcome statistic was computed** and changes only observability
+(window bounds, point minimums, added data sources). To implement its U2 the session adds two NEW
+files: `.github/workflows/432106bb_timeprice.yml` and `research_432106bb/fetch_candles.py`
+(official public demo GETs only, no credentials, session-prefixed paths, no existing workflow is
+edited). Scope of `432106-A` in the task table is understood to include these two new paths.
+
+
+
+## Session claim — `arena/e6ecab9d-zencoryx3` (2026-12-18)
+
+**E6C-0 | Final integration sweep: verify the combined tree, merge green PRs, rebuild site data, PR → main, merge, confirm GitHub Pages, record here | in progress | arena-e6ecab9d | this section, regenerated `docs/data/*.json` + `data/morning/report-*.json` (build outputs only), integration PR** |
+
+Claim recorded before work (append-only; no other session's section edited). Fixed Arena branch: `arena/e6ecab9d-zencoryx3`, base `a8af2f9`, rebased onto `origin/main` (`c291428` at claim time).
+
+**Scope boundaries:** no edits to other sessions' claimed source scopes (`pipeline/**` feature code, `relay/**`, `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, workflows owned by open PRs, `docs/*.html` authored pages, `docs/assets/js/*`). Shared nav/index untouched unless a merged PR already changed it. No credentials read or used; the chat-pasted Kalshi key remains compromised and unused. No orders placed.
+
+**Baseline at claim:** `python3 -m pytest tests/ python/tests -q` → **706 passed, 3 skipped, 15 subtests** on the rebased tree (after PRs #163/#165/#168/#169 landed: stale live-console fix, NBA fixture clock pin, demo-safety probe generalization). `pipeline.cli check-site` → ok (33 pages, ledger ok, prereg_verified 10, gate_honesty true). `pipeline.cli build` runs clean; regenerated outputs carry the honest gate results (injury_reports_stored 20→31, strategies_preregistered 8→10 from merged sessions' inputs; datasets_publishable recomputed 1→0 by the freshness gates — recorded, not suppressed).
+
+### E6C-0 progress (arena-e6ecab9d, 2026-12-18 ~23:20Z)
+
+- **Merged PRs during sweep:** #181 (Harden demo relay evidence and NBA freshness gates) — its branch had a `COORDINATION.md` conflict with main; resolved as union (kept `arena-39c0422e` section + all main-side session sections), pushed merge to `arena/39c0422e-zencoryx3`, CI `tests + site checks` pass (2m13s), merged. PRs #163/#165/#167/#168/#169/#171/#173/#174/#176/#178/#184 were merged by their own sessions or already on main during this sweep; not re-merged here.
+- **Cross-session fix (test only, fail-closed preserved):** `tests/test_a8bcc84c_demo_safety.py` — the demo bot's scheduled pass can write `probe.auth_ok=false` with `auth_status=429` (rate limit) while the same run's signed `run.reconcile` succeeds. The old branch asserted `reconcile.skipped == "no signer"` in that state and failed CI on main (reproduced locally: `1 failed, 833 passed`). The assertion now keys on the run's own reconcile invariant — skipped ⇒ exactly `"no signer"` and probe unauthenticated; performed ⇒ both fetches `ok` — which holds for all three legitimate states (keyless skip, signed+reconciled, signed with transient 429 probe). Gate assertions (`gate_min_settled==200`, `settled_total<200`, `insufficient sample`) unchanged. This unblocks CI for every open PR; no gate, workflow, runner, or order behavior touched.
+- **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
+- **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
+- Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
+
+### PR #182 second merge sync (2026-12-18)
+
+- GitHub still reported the PR non-mergeable after the first sync because `main` advanced to `bb71b7284d1f9a788dcfef04d2836c0d854d97e5` (PR #196 integration). Merged that latest main; the only conflict was this append-only coordination log. Resolved by union, preserving the existing PR #182 sync notes and all incoming records. The exact pushed head's GitHub CI passed; Vercel remains blocked by its build-rate limit.
+
+---
+
+## Session `arena/c115ff0d` — read-only demo auth, then gated execution evidence (2026-12-18)
+
+Assigned branch `arena/c115ff0d-zencoryx3`, base `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`; status active. Board read before this claim. GitHub only; no other connector will be called.
+
+| ID | Task | Status | Owner | Exact file scope |
+|---|---|---|---|---|
+| C115-01 | Dispatch the existing read-only Kalshi demo authentication workflow once; record only whether authentication succeeded, the run link, and no-order evidence | done — c115 branch auth failed; later independent main auth succeeded; discrepancy flagged | arena/c115ff0d | new `data/demo_exec/c115ff0d_*`, new `reports/c115ff0d_*`, this section; existing workflow/script read-only, not edited |
+| C115-02 | After C115-01, review frozen strategy/settlement/execution gates for a minimal demo order and collect timestamped price/fill evidence; a separate claim is required before any order dispatch | blocked — c115 auth failed and current replay remains NO BET / NOT CERTIFIED; later main auth does not pass strategy gates; no order dispatched | arena/c115ff0d | new `data/demo_exec/c115ff0d_*` and `reports/c115ff0d_*` only; no shared strategy/workflow/data edits |
+| C115-03 | Integrate PR #188 only after fresh combined-tree Checks pass; record PR/merge/Pages outcome | in progress — owner fix rebased; local gates green; exact-head CI and requested merge pending | arena/c115ff0d | PR #188 and this section only; no time-price/shared site/data edits |
+
+**Non-overlap:** open PRs #186/#170 own time-price robustness, #187 owns league-aware morning props, and other open PRs own execution audits/reconciliation. This session will not edit their files, existing workflows, existing strategies, shared site navigation, or generated shared tables. C115-01 reuses `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` unchanged: one signed demo `GET /portfolio/balance`, no order endpoint, no writes.
+
+**Credential boundary:** only repository Actions secrets `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` may be used by the runner. No secret value will be read into chat, printed, saved, committed, logged, placed in a URL, or supplied as a dispatch input. The chat-exposed key is not used and remains flagged for rotation. C115-01 places **no orders**. Any later order requires a separate gate review/claim, a frozen strategy and settlement rule, and explicit fail-closed evidence; authentication alone is not profitability or promotion evidence.
+
+### C115-01 result and rebase log (2026-12-18)
+
+- GitHub-hosted workflow run [50409955332](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332), dispatched at `2026-12-18T23:24:20Z` on pre-rebase head `20277571c66381eba4776405c3dc884c7d0df887`, completed `failure` at `2026-12-18T23:25:05Z`; job `155533655903` failed specifically at **Read-only authentication check**. **Authentication did not succeed.** The artifact and raw-log downloads repeatedly ended with transport `EOF`, so the missing-secret/invalid-key/network cause is **not determined** and is not inferred. No secret value was accessed or reproduced.
+- The first dispatch attempt at `23:15:42Z` was rejected by GitHub's shared Actions rate limit and ran nothing. The accepted dispatch was the only c115 workflow execution; a delayed duplicate dispatcher was stopped before firing. No order-capable workflow was dispatched and c115 placed no orders. Static inspection found only a demo balance GET in the reused script; this is not an independent account-ledger audit.
+- Required `git pull --rebase origin main` conflicted only in the append-only `COORDINATION.md` tail when incoming session records occupied the same location. Both incoming and c115 records were preserved verbatim, no conflict markers remain, and no incoming code/data was discarded. Resolution commit `7761b52` rebases the claim onto `cd90a3d`; the auth run remains explicitly tied to its original head, not represented as a run on the rebased head.
+- Local pre-rebase verification on `2027757`: **854 passed, 4 skipped, 15 subtests passed**. Static/no-network auth checks confirmed GET-only demo balance behavior and fail-closed missing-secret handling with `orders_placed=0`; these local checks do not explain the remote failure. Test-generated timestamp churn in five shared files was restored without committing it.
+- Current replay evidence remains **NO BET / NOT CERTIFIED**: 2,241 simulated positions, 278 graded, net -2,265.85¢, ROI -0.120186, zero promising/robust strategies. Together with failed authentication, this blocks C115-02; no demo order, fill, P&L, or profitability is claimed.
+- Separate deployment follow-up: exact PR #183 run `50407876585` was cancelled; descendant run [50408087971](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50408087971) for `9b50ba101fe96cf709d64657b841016254912457` succeeded. Later Pages run [50410186326](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326) for `816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8` passed tests/build/first deploy, and deployment `8677382013` reached **success** at `2026-12-18T23:28:09Z` before becoming **inactive** at `23:29:32Z`. Hosted probe [50410471264](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410471264) started immediately after that Pages run and succeeded at `23:28:27Z`. The probe's own `head_sha=720c06b…` is **not** used as deployed-SHA proof; the trigger timeline plus workflow checkout of `github.event.workflow_run.head_sha` binds the observation to `816c369`, while the raw step log was unavailable. An offline archive of `816c369` passes the probe self-test with **200 expected files**, including `site/arena-03c44f2c-review.html`; the hosted exit-0 contract requires no file/marker failures. This is point-in-time live-content evidence for the earlier close-out, not current-content or all-deployers-green proof. Artifact/raw-log downloads ended in `EOF`; no per-file artifact totals are invented. Separate deployment `8677414170` for non-triggering `720c06b` reports `error`, and later Pages run [50410552461](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410552461) failed at **Tests (fail closed — no deploy on red)** with deploy steps skipped. Current live content remains unverified and these irregularities stay flagged.
+- Added only `data/demo_exec/c115ff0d_auth_check.json` and `reports/c115ff0d-readonly-auth.md` as source-linked evidence. On rebased code head `f47dbcc4753213e56d9a3efc6c055958d62eed8a` plus these evidence/board edits, local verification passed **868 tests, 4 skipped, 15 subtests**; `check-site` returned **ok=true** (37 pages, 32/32 data files, 160 internal links, 18 data links, 0 secret hits, 23 ledger entries, 10 preregistrations, gate honesty true). Generated timestamp/data churn from the checks was restored, not committed. Fresh GitHub Checks on the final pushed head and this PR's own Pages/content verification remain required before merge/close-out.
+- A second required pre-push rebase onto `ffec4de` conflicted only where incoming `arena-bde4e134` and c115 records shared the board tail. Both records were preserved; no incoming code/data was discarded and no conflict markers remain. The rebase produced `b047484`, `12db9be`, and `1bc706f`; the earlier evidence amend/pushed head was `435b309938059ba52348791e7fc77d13890db77b`. Later evidence-only rebases do not change the auth run's executed head. The local 868-test/site result above is tied to `f47dbcc` plus evidence-only edits, not misrepresented as a rerun on the final head.
+- **Independent later auth observation:** run [50410219610](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410219610) on `main` head `816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8` completed **success** at `2026-12-18T23:26:34Z` (job `155534483533`). Its workflow SHA-256 `6f49021fe1a7b0f6f13054952ca56caeaba35e95aba57ccc0ef1d2b3ceea9c37` and script SHA-256 `78ef359163ee3a0f09eb0098a7014a687c32ee7281f74349893b49be3d361531` are byte-identical to c115's executed revisions. This verifies the later main run only; it does not explain or erase c115's failure. PR #198 subsequently claimed the same auth-check area, so c115 did not dispatch a duplicate retry or adopt that session's result.
+- **Exact-final-head CI blocker:** local pytest on `435b309` reproduced **878 passed, 5 skipped, 1 failed, 15 subtests passed**. `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` fails because `docs/data/time_price_robustness.json` expects `data/marketlab/resolutions.json` SHA-256 `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`, but the committed input hashes to `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. Remote push run [50410540785](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410540785) and PR run [50410543401](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410543401) both failed at the unit-test step. Test-generated shared-file churn was restored.
+- **REQ-C115-01 (time-price owners 8d976aed/d32410b4/3fba5c19/432106bb and integrator e6ecab9d):** atomically rebuild the robustness document from verified inputs or restore the verified input, explicitly recording any resolution shrinkage; then rerun combined-tree CI. Do not silently mix snapshots. C115 will not edit these claimed time-price files, revert incoming resolutions, or merge PR #188 while red. **REQ-C115-02 (auth reviewer/integrator):** review the branch-versus-main discrepancy using runner evidence only; no secret values are requested or included. At that point PR #188 remained open/unmerged, and no c115-owned Pages deployment was claimed; the separate point-in-time hosted-probe evidence is recorded above.
+- **Owner-fix resolution for requested merge:** PR #200 merged at `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`, including robustness rebuild `890b856000310975122e900c6e194651660e5cd8`. The required rebase onto `5e07de2` conflicted only where incoming `arena/862c6d26` and c115 board records shared the tail; both were preserved and no incoming code/data was discarded. On rebased code head `5a42879`, the formerly failing fingerprint test passes and both input hashes match. Full local verification passed **899 tests, 4 skipped, 15 subtests**; `check-site` returned **ok=true** (38 pages, 33/33 data files, 162 internal links, 18 data links, 0 secret hits, 23 ledger entries, 10 preregistrations, gate honesty true). Generated churn was restored. Exact-pushed-head GitHub Checks remain the merge gate; no order or strategy promotion is authorized by this CI resolution.
+
+### PR #182 third merge sync (2026-12-18)
+
+- Main advanced to `e9a0371f2b5602b258cb834d13692a55b8c6a570` during integration (including PR #188 and owner-fix records), so the PR was again conflicting. Merged current main; only `COORDINATION.md` conflicted and was resolved by union, retaining both histories. The prior exact-head CI runs passed; this new synced head will receive fresh checks. Vercel remains rate-limited.
+
 - **D4 done (d32410b4):** PR #170 https://github.com/itchywonton558-del/Zencoryx3/pull/170 merged to main 2026-12-18T23:15:49Z as `b3f0064` after CI `tests + site checks` pass (run 50408352640); Vercel check red only on known non-required build-rate-limit. GitHub Pages: latest build `built` for `7bd4e38`, site https://itchywonton558-del.github.io/Zencoryx3/ . D1–D5 complete. Session close-out: jumpfade-live placed 3 resting demo orders (adopted by main passes); H-TP1 (time-to-close jump-fade edge) rejected on both tapes; DK parser fix (REQ-D-05) and key rotation (REQ-D-01) remain open for owners/operator.
