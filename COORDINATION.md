@@ -3042,3 +3042,5 @@ the repository publishes — not merely that a Pages build finished.
 | X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
 
 ### 02d5b181 — in progress: demo execution evidence reconciliation (new scripts/demo_reconcile.py, tests/test_demo_reconcile.py, reports/demo-reconciliation.md). Integration reserved by E6-6; request inclusion by that owner.
+
+02d5b181 — done: local reconciliation only. [Evidence and limitations](reports/demo-reconciliation.md); 143 chain entries checked at 1f3fe29; four unit tests passed. Exchange verification unavailable; request E6-6 link findings on Flagged for Review.
