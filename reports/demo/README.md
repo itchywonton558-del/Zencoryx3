@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-18T03:04:23Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-18T03:18:32Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 

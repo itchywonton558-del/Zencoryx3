@@ -44,7 +44,7 @@ jobs:
         run: npm install --no-save --no-audit --no-fund jsdom
 
       - name: Offline unit tests for the edge board
-        run: python -m pytest tests/test_edgeboard.py tests/test_marketlab_replay.py -q
+        run: python -m pytest tests/test_edgeboard.py tests/test_marketlab.py tests/test_c4ab8e31_edgeboard.py -q
 
       - name: Verify every frozen spec sidecar (pre-registration integrity)
         run: python -m edgeboard verify-specs
@@ -57,6 +57,9 @@ jobs:
 
       - name: Re-render after the fresh build
         run: node tools/smoke_pages.mjs edge-board.html
+
+      - name: Assert league coverage, quote units and the DraftKings prop gate
+        run: node tools/assert_edge_board.mjs
 
       - name: Summarise the board (job log + step summary)
         if: always()

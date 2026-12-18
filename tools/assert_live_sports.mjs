@@ -8,9 +8,11 @@
  * asserts that the game table, the prop table, the jump table and the resolution table each carry
  * at least one data row, and that the prop row shows its line.
  *
- *   python3 tools/fixture_kalshi_sports.py
- *   node tools/assert_live_sports.mjs
- *   python3 tools/fixture_kalshi_sports.py --restore
+ *   python3 tools/fixture_kalshi_sports.py --out /tmp/kalshi-fixture.json
+ *   KALSHI_SPORTS_FIXTURE=/tmp/kalshi-fixture.json node tools/assert_live_sports.mjs
+ *
+ * The environment override redirects only data/kalshi_sports.json reads. It does not
+ * overwrite the committed capture.
  *
  * Exits 0 on success, 1 on a failed assertion, 2 when jsdom is unavailable.
  */
@@ -20,6 +22,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const docs = path.resolve(here, "..", "docs");
+const captureFixture = process.env.KALSHI_SPORTS_FIXTURE
+  ? path.resolve(process.env.KALSHI_SPORTS_FIXTURE)
+  : null;
+const capturePath = captureFixture || path.join(docs, "data", "kalshi_sports.json");
 
 let JSDOM;
 try {
@@ -30,10 +36,10 @@ try {
 }
 
 const page = path.join(docs, "live-sports.html");
-const document_ = JSON.parse(await readFile(path.join(docs, "data", "kalshi_sports.json"), "utf8"));
+const document_ = JSON.parse(await readFile(capturePath, "utf8"));
 if ((document_.markets || []).length === 0) {
   console.error(
-    "docs/data/kalshi_sports.json has no markets — run tools/fixture_kalshi_sports.py first " +
+    `${capturePath} has no markets — run tools/fixture_kalshi_sports.py --out <path> first ` +
       "(or, if you intended to test the committed placeholder, this guard has nothing to assert)",
   );
   process.exit(2);
@@ -46,8 +52,11 @@ const dom = new JSDOM(await readFile(page, "utf8"), {
   pretendToBeVisual: true,
   beforeParse(window) {
     window.fetch = async (input) => {
-      const name = String(input).split("?")[0];
-      const text = await readFile(path.join(docs, name), "utf8");
+      const name = String(input).split("?")[0].replace(/^\.\//, "");
+      const target = captureFixture && name === "data/kalshi_sports.json"
+        ? captureFixture
+        : path.join(docs, name);
+      const text = await readFile(target, "utf8");
       return { ok: true, status: 200, async json() { return JSON.parse(text); } };
     };
     const noop = () => {};

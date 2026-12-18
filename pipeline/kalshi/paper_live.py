@@ -29,8 +29,10 @@ import os
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from ..core.canonical import sha256_obj
 from ..core.ledger import Ledger
-from ..core.provenance import VERIFIED, Cell, iso, utcnow
+from ..core.provenance import VERIFIED, Cell, Source, iso, utcnow
+from ..collectors.base import Fetch, fetch
 from .paper import PaperAccount
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -55,17 +57,19 @@ def parse_iso(s: str) -> datetime:
 
 
 def load_live_rows() -> tuple[list[dict], dict]:
-    """Return (tick_rows, meta). Prefers kalshi_state.json (full quote), falls back to live payload."""
+    """Return (tick_rows, meta). Resolution evidence is fetched separately per trade."""
     if os.path.exists(STATE_PATH):
         try:
-            state = json.load(open(STATE_PATH, encoding="utf-8"))
+            with open(STATE_PATH, encoding="utf-8") as f:
+                state = json.load(f)
             rows = list(state.values())
             return rows, {"source": "artifacts/kalshi_state.json", "count": len(rows)}
         except Exception:
             pass
     if os.path.exists(LIVE_PATH):
         try:
-            live = json.load(open(LIVE_PATH, encoding="utf-8"))
+            with open(LIVE_PATH, encoding="utf-8") as f:
+                live = json.load(f)
             rows = []
             for m in live.get("markets", []):
                 last = m.get("last", {})
@@ -125,6 +129,73 @@ def fade_entry(cur: dict, delta: float) -> Optional[dict]:
     return {"side": side, "price": price, "size_at_ask": int(size)}
 
 
+def fetch_market_resolution(ticker: str, fetch_fn=None) -> tuple[dict, dict] | None:
+    """Fetch a single market from the demo exchange and return its raw fetch receipt.
+
+    Open-market snapshots do not contain settled markets. Therefore a cached result is
+    never used to settle: the per-ticker endpoint is queried at settlement time, and the
+    parsed result is tied to the exact HTTP response/hash returned by ``fetch_fn``.
+    """
+    url = f"https://demo-api.kalshi.co/trade-api/v2/markets/{ticker}"
+    response: Fetch = (fetch_fn or fetch)(url)
+    if (response.url != url or not response.ok or response.status != 200
+            or not response.sha256 or not response.retrieved_at or not response.body):
+        return None
+    try:
+        payload = json.loads(response.body.decode("utf-8"))
+        row = payload.get("market") or {}
+    except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+        return None
+    if row.get("ticker") != ticker or str(row.get("result", "")).upper() not in ("YES", "NO"):
+        return None
+    receipt = {
+        "url": response.url,
+        "retrieved_at": response.retrieved_at,
+        "http_status": response.status,
+        "sha256": response.sha256,
+    }
+    return row, receipt
+
+
+def resolution_evidence(row: dict, receipt: dict | None = None) -> tuple[dict[str, Cell], dict[str, Source]] | None:
+    """Build settlement evidence from a verified per-market HTTP fetch receipt.
+
+    The response must be HTTP 200, timestamped, hashed, and from the official demo
+    API. The payload hash is preserved verbatim; provenance is never manufactured from
+    a derived state row.
+    """
+    res_up = str(row.get("result", "")).upper()
+    if res_up not in ("YES", "NO"):
+        return None
+    receipt = receipt or {}
+    url, retrieved_at = receipt.get("url"), receipt.get("retrieved_at")
+    if (receipt.get("http_status") != 200 or not retrieved_at or not receipt.get("sha256")
+            or not isinstance(url, str)
+            or not url.startswith("https://demo-api.kalshi.co/trade-api/v2/markets/")):
+        return None
+    ticker = row.get("ticker") or ""
+    source_id = f"kalshi-resolution:{ticker}:{receipt['sha256'][:16]}"
+    source = Source(
+        id=source_id,
+        name=f"Kalshi demo market {ticker}",
+        url=url,
+        publisher="Kalshi (demo exchange)",
+        dataset="kalshi_resolution",
+        retrieved_at=retrieved_at,
+        http_status=200,
+        sha256=receipt["sha256"],
+        url_validated=True,
+        note="per-market exchange resolution from a hashed HTTP 200 response",
+    )
+    cells = {
+        "market_resolution": Cell(
+            value=res_up, status=VERIFIED, source_id=source_id,
+            reason="exchange-published result field in the fetched market response",
+        ),
+    }
+    return cells, {source_id: source}
+
+
 def run() -> dict:
     ts = now_iso()
     cur_rows, meta = load_live_rows()
@@ -140,7 +211,6 @@ def run() -> dict:
     acct = PaperAccount.load(PAPER_LIVE_STATE)
     led = Ledger.load(LEDGER_PATH)
     # Seal the current live snapshot hash before trading (hash-before-tip rule)
-    from ..core.canonical import sha256_obj
     seal_hash = sha256_obj({"ts": ts, "source": meta["source"], "count": meta["count"],
                             "tickers": sorted(r["ticker"] for r in cur_rows if r.get("ticker"))})
     led.append("paper_live_seal", STRATEGY_ID, {
@@ -191,35 +261,37 @@ def run() -> dict:
                 "seal_hash": seal_hash,
             }, ts=row.get("ts") or ts)
 
-    # Settlement: open trades whose market now has a result
+    # Settlement: open trades whose market now has a result. Every settlement goes
+    # through PaperAccount.settle_trade, which enforces the provenance gate: a
+    # VERIFIED resolution cell backed by a live, fresh source record. A trade that
+    # cannot be settled with verified evidence stays open — it is never settled on
+    # an unverified string.
     settled_now = 0
-    result_by_ticker = {r["ticker"]: r.get("result") for r in cur_rows if r.get("result")}
-    # Also check ticks for results (state file carries result)
-    for t in ticks:
-        if t.get("result"):
-            result_by_ticker[t["ticker"]] = t["result"]
     for tr in acct.trades:
         if tr.state != "open":
             continue
-        res = result_by_ticker.get(tr.ticker)
-        if not res:
+        fetched = fetch_market_resolution(tr.ticker)
+        if not fetched:
             continue
-        # res is "yes"/"no" (lowercase from Kalshi) or "YES"/"NO"
-        res_up = str(res).upper()
-        if res_up not in ("YES", "NO"):
+        row, receipt = fetched
+        evidence = resolution_evidence(row, receipt)
+        if not evidence:
             continue
-        # Settle via PaperAccount.settle_event (requires VERIFIED cells in Event path,
-        # but PaperAccount settles directly on result — record evidence here)
-        payoff = 1.0 if (tr.side == "YES") == (res_up == "YES") else 0.0
-        tr.payout = payoff * tr.contracts
-        tr.state = "won" if payoff == 1.0 else "lost"
-        tr.settled_at = ts
-        acct.realized += tr.pnl()
-        acct.cash += tr.payout
+        cells, sources = evidence
+        res_up = str(cells["market_resolution"].value)
+        out = acct.settle_trade(tr.trade_id, res_up, cells, sources, ts=ts)
+        if not out.get("settled"):
+            # Fail closed: record why, leave the trade open for a later verified run.
+            led.append("paper_live_settlement_refused", tr.ticker, {
+                "resolution": res_up, "reason": out.get("reason"),
+                "data_class": "LIVE",
+            }, ts=ts)
+            continue
         settled_now += 1
         led.append("paper_live_settlement", tr.ticker, {
-            "resolution": res_up, "payout": tr.payout, "pnl": tr.pnl(),
+            "resolution": res_up, "payout": out["payout"], "pnl": out["pnl"],
             "data_class": "LIVE",
+            "settlement_data_class": out["data_class"],
         }, ts=ts)
 
     acct.save(PAPER_LIVE_STATE)
