@@ -1,0 +1,110 @@
+{
+  "schema": "zencoryx3.read_only_auth_evidence.v1",
+  "session": "arena/c115ff0d",
+  "branch": "arena/c115ff0d-zencoryx3",
+  "data_class": "GITHUB-ACTIONS-RUN-METADATA",
+  "workflow": {
+    "name": "Kalshi demo auth check (read-only)",
+    "run_id": 50409955332,
+    "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332",
+    "job_id": 155533655903,
+    "job_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332/job/155533655903",
+    "event": "workflow_dispatch",
+    "head_sha": "20277571c66381eba4776405c3dc884c7d0df887",
+    "created_at": "2026-12-18T23:24:20Z",
+    "completed_at": "2026-12-18T23:25:05Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_step": "Read-only authentication check"
+  },
+  "authentication": {
+    "succeeded": false,
+    "failure_cause": null,
+    "failure_cause_status": "not_determined",
+    "detail": "The signed balance step exited 1. Artifact and raw-log downloads ended with transport EOF, so missing secrets, key validity, and network cause cannot be distinguished from the retrieved evidence."
+  },
+  "request_contract": {
+    "method": "GET",
+    "path": "/trade-api/v2/portfolio/balance",
+    "demo_hosts": [
+      "https://external-api.demo.kalshi.co",
+      "https://demo-api.kalshi.co"
+    ],
+    "signing": "Ed25519",
+    "secret_names": [
+      "KALSHI_KEY_ID",
+      "KALSHI_PRIVATE_KEY"
+    ],
+    "secret_values_accessed_by_session": false,
+    "order_endpoints_in_reused_script": false,
+    "workflow_or_script_modified_by_session": false
+  },
+  "orders": {
+    "order_capable_workflow_dispatched_by_session": false,
+    "orders_placed_by_session": 0,
+    "independent_account_ledger_audit_performed": false,
+    "note": "Zero orders is scoped to this session's dispatches and the statically inspected GET-only workflow; it is not an independent audit of the shared demo account."
+  },
+  "local_no_network_checks": {
+    "head_sha": "20277571c66381eba4776405c3dc884c7d0df887",
+    "requests_http_methods_found": ["get"],
+    "missing_secrets_exit_code": 1,
+    "missing_secrets_auth_ok": false,
+    "missing_secrets_orders_placed": 0,
+    "missing_secrets_network_attempted": false,
+    "note": "These fail-closed local checks do not diagnose the GitHub-hosted failure."
+  },
+  "strategy_gate": {
+    "decision": "NO BET / NOT CERTIFIED",
+    "trading_authorized": false,
+    "publishable_as_bet": false,
+    "strategy_promotion": "not_implemented",
+    "certification": "not_certified",
+    "replay_data_class": "RECORDED-REPLAY",
+    "strategies": 4,
+    "simulated_positions": 2241,
+    "graded": 278,
+    "open": 1963,
+    "net_pnl_cents": -2265.85,
+    "roi": -0.120186,
+    "promising": 0,
+    "robust": 0,
+    "source_paths": [
+      "data/marketlab/report.json",
+      "research_validation/arena_03c44f2c/results/robustness.json"
+    ]
+  },
+  "evidence_limitations": [
+    "The remote artifact and raw log could not be downloaded because the storage redirects ended with EOF; no failure cause is inferred.",
+    "No credential value was read, printed, saved, committed, logged, placed in a URL, or supplied as a dispatch input.",
+    "Historical auth_ok artifacts and other sessions' orders are not evidence for this run and were not adopted as c115 results.",
+    "Recorded-replay fills are simulated and are not an executable track record."
+  ],
+  "sources": [
+    {
+      "name": "GitHub Actions run metadata",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Reused read-only workflow",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/20277571c66381eba4776405c3dc884c7d0df887/.github/workflows/kalshi_auth_check.yml",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Reused authentication script",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/20277571c66381eba4776405c3dc884c7d0df887/scripts/kalshi_auth_check.py",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Kalshi API key signing reference",
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "retrieved_by_c115": false
+    },
+    {
+      "name": "Kalshi get-balance reference",
+      "url": "https://docs.kalshi.com/api-reference/portfolio/get-balance",
+      "retrieved_by_c115": false
+    }
+  ]
+}
