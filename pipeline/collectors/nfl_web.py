@@ -432,11 +432,25 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                         import io
                         from pypdf import PdfReader  # type: ignore
                         reader = PdfReader(io.BytesIO(pf["body"]))
-                        text = "\f".join((pg.extract_text() or "")
-                                          for pg in reader.pages)
                         prec["pages"] = len(reader.pages)
+                        # plain extraction (observed: merges the two-column
+                        # player tables) AND layout mode (observed need:
+                        # column alignment) — parser is written against
+                        # whichever the capture proves readable.
+                        plain = "\f".join((pg.extract_text() or "")
+                                           for pg in reader.pages)
                         prec.update(_save_raw("nfl_gamebook_final.txt",
-                                              text.encode(), FLIGHT_CAP_BYTES))
+                                              plain.encode(), FLIGHT_CAP_BYTES))
+                        try:
+                            layout = "\f".join(
+                                (pg.extract_text(extraction_mode="layout") or "")
+                                for pg in reader.pages)
+                            prec.update(_save_raw("nfl_gamebook_final_layout.txt",
+                                                  layout.encode(),
+                                                  FLIGHT_CAP_BYTES))
+                            prec["layout_bytes"] = len(layout)
+                        except Exception as lexc:  # noqa: BLE001
+                            prec["layout_error"] = f"{type(lexc).__name__}: {lexc}"
                     except Exception as exc:  # noqa: BLE001 - fail-closed
                         prec["error"] = f"pypdf: {type(exc).__name__}: {exc}"
                 out["pages"].append(prec)
