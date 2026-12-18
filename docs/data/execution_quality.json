@@ -1,0 +1,833 @@
+{
+ "schema": "execution_quality/1",
+ "data_class": "OBSERVED",
+ "generated_at": "2026-12-18T23:28:07Z",
+ "note": "Computed only from the committed demo trade log and the runner's own summary. No network, no credentials, no orders. Amounts are demo money in USD; fill rates are descriptive and the sample is small.",
+ "inputs": {
+  "trades_path": "data/demo/trades.jsonl",
+  "trades_sha256": "731b28f0e83284541bfa7341647297307752dcee5ddf9a7283ef80a5193d07da",
+  "trades_rows": 84,
+  "summary_path": "data/demo/summary.json",
+  "summary_sha256": "da100d4b9209dee4de07a50ece994b2fc3f1ab918fb3e403fc28cca339f98feb",
+  "summary_generated_at": "2026-12-18T23:26:33Z",
+  "summary_trades_total": 84,
+  "summary_settled_total": 4,
+  "summary_gate_status": "insufficient sample (4/200)",
+  "summary_auth_ok": true,
+  "summary_http_status": 200,
+  "summary_balance_cents": 498222
+ },
+ "window": {
+  "first_ts": "2026-12-14T23:38:33.482496Z",
+  "last_ts": "2026-12-18T23:13:05Z",
+  "rows": 84
+ },
+ "status_counts": {
+  "filled": 2,
+  "no_fill": 53,
+  "rejected": 12,
+  "resting": 13,
+  "settled": 4
+ },
+ "class_counts": {
+  "filled": 6,
+  "resting": 13,
+  "no_fill": 53,
+  "environment_gate": 6,
+  "account_gate": 6,
+  "rejected_other": 0,
+  "other": 0
+ },
+ "fill_rate": {
+  "n": 72,
+  "k": 6,
+  "rate": 0.0833,
+  "lo": 0.0388,
+  "hi": 0.1701
+ },
+ "by_topic": [
+  {
+   "topic": "KXNBAGAME",
+   "rows": 32,
+   "submitted": 32,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.1072
+   ],
+   "resting": 1,
+   "no_fill": 31,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXNBAPTS",
+   "rows": 16,
+   "submitted": 14,
+   "fills": 2,
+   "fill_rate": 0.1429,
+   "fill_rate_ci": [
+    0.0401,
+    0.3994
+   ],
+   "resting": 0,
+   "no_fill": 12,
+   "rejected": 2,
+   "settled": 2,
+   "won": 1,
+   "net_usd": -0.44,
+   "fees_usd": 0.03
+  },
+  {
+   "topic": "KXNHLGOAL",
+   "rows": 5,
+   "submitted": 5,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.4345
+   ],
+   "resting": 0,
+   "no_fill": 5,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXDEMOFUTHOURLY",
+   "rows": 4,
+   "submitted": 3,
+   "fills": 1,
+   "fill_rate": 0.3333,
+   "fill_rate_ci": [
+    0.0615,
+    0.7923
+   ],
+   "resting": 1,
+   "no_fill": 1,
+   "rejected": 1,
+   "settled": 1,
+   "won": 1,
+   "net_usd": 0.04,
+   "fees_usd": 0.01
+  },
+  {
+   "topic": "KXBTC1M",
+   "rows": 3,
+   "submitted": 0,
+   "fills": 0,
+   "fill_rate": null,
+   "fill_rate_ci": [
+    null,
+    null
+   ],
+   "resting": 0,
+   "no_fill": 0,
+   "rejected": 3,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXBTCY",
+   "rows": 3,
+   "submitted": 3,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.5615
+   ],
+   "resting": 3,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXITFWMATCH",
+   "rows": 3,
+   "submitted": 0,
+   "fills": 0,
+   "fill_rate": null,
+   "fill_rate_ci": [
+    null,
+    null
+   ],
+   "resting": 0,
+   "no_fill": 0,
+   "rejected": 3,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXBTCD",
+   "rows": 2,
+   "submitted": 2,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.6576
+   ],
+   "resting": 2,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXHIGHTATL",
+   "rows": 2,
+   "submitted": 2,
+   "fills": 1,
+   "fill_rate": 0.5,
+   "fill_rate_ci": [
+    0.0945,
+    0.9055
+   ],
+   "resting": 1,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXHIGHTPHX",
+   "rows": 2,
+   "submitted": 2,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.6576
+   ],
+   "resting": 2,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXINDSLTOTAL",
+   "rows": 2,
+   "submitted": 2,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.6576
+   ],
+   "resting": 0,
+   "no_fill": 2,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXITFMATCH",
+   "rows": 2,
+   "submitted": 0,
+   "fills": 0,
+   "fill_rate": null,
+   "fill_rate_ci": [
+    null,
+    null
+   ],
+   "resting": 0,
+   "no_fill": 0,
+   "rejected": 2,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXAAAGASW",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.7935
+   ],
+   "resting": 1,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXCS2GAME",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.7935
+   ],
+   "resting": 1,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXHIGHTEWR",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 1,
+   "fill_rate": 1.0,
+   "fill_rate_ci": [
+    0.2065,
+    1.0
+   ],
+   "resting": 0,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXINXU",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 1,
+   "fill_rate": 1.0,
+   "fill_rate_ci": [
+    0.2065,
+    1.0
+   ],
+   "resting": 0,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 1,
+   "won": 1,
+   "net_usd": 0.54,
+   "fees_usd": 0.02
+  },
+  {
+   "topic": "KXNBATOTAL",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.7935
+   ],
+   "resting": 0,
+   "no_fill": 1,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXNCAAMBTOTAL",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.7935
+   ],
+   "resting": 1,
+   "no_fill": 0,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXNHLSPREAD",
+   "rows": 1,
+   "submitted": 0,
+   "fills": 0,
+   "fill_rate": null,
+   "fill_rate_ci": [
+    null,
+    null
+   ],
+   "resting": 0,
+   "no_fill": 0,
+   "rejected": 1,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  },
+  {
+   "topic": "KXQUICKSETTLE",
+   "rows": 1,
+   "submitted": 1,
+   "fills": 0,
+   "fill_rate": 0.0,
+   "fill_rate_ci": [
+    0.0,
+    0.7935
+   ],
+   "resting": 0,
+   "no_fill": 1,
+   "rejected": 0,
+   "settled": 0,
+   "won": 0,
+   "net_usd": 0.0,
+   "fees_usd": 0.0
+  }
+ ],
+ "rejections": [
+  {
+   "class": "environment_gate",
+   "count": 6,
+   "order_submitted": false,
+   "topics": [
+    "KXDEMOFUTHOURLY",
+    "KXITFMATCH",
+    "KXNBAPTS",
+    "KXNHLSPREAD"
+   ],
+   "first_ts": "2026-12-17T03:57:35Z",
+   "last_ts": "2026-12-17T04:10:00Z",
+   "messages_verbatim": [
+    "HTTP None: order/account mutations disabled; demo requires allow_demo_mutations=True and KALSHI_ENABLE_DEMO_ORDERS=1"
+   ],
+   "messages_truncated": 0
+  },
+  {
+   "class": "account_gate",
+   "count": 6,
+   "order_submitted": false,
+   "topics": [
+    "KXBTC1M",
+    "KXITFWMATCH"
+   ],
+   "first_ts": "2026-12-17T04:41:03Z",
+   "last_ts": "2026-12-18T23:09:41Z",
+   "messages_verbatim": [
+    "HTTP 404: HTTP 404: {\"error\":{\"code\":\"insufficient_shard_balance\",\"message\":\"insufficient shard balance\",\"details\":\"This account has no balance on the exchange index (shard) this market trades on. API orders are not funded automatically: transfer funds to that exchange index with POST /portfolio/intra_exchang"
+   ],
+   "messages_truncated": 0
+  }
+ ],
+ "instrumentation": {
+  "fields": [
+   {
+    "field": "size_at_ask",
+    "submitted": 72,
+    "recorded": 6,
+    "share": 0.0833,
+    "recorded_by_status": {
+     "filled": 2,
+     "settled": 4
+    },
+    "missing_by_status": {
+     "filled": 0,
+     "no_fill": 53,
+     "resting": 13,
+     "settled": 0
+    }
+   },
+   {
+    "field": "gap_min",
+    "submitted": 72,
+    "recorded": 6,
+    "share": 0.0833,
+    "recorded_by_status": {
+     "filled": 2,
+     "settled": 4
+    },
+    "missing_by_status": {
+     "filled": 0,
+     "no_fill": 53,
+     "resting": 13,
+     "settled": 0
+    }
+   },
+   {
+    "field": "jump_delta_c",
+    "submitted": 72,
+    "recorded": 6,
+    "share": 0.0833,
+    "recorded_by_status": {
+     "filled": 2,
+     "settled": 4
+    },
+    "missing_by_status": {
+     "filled": 0,
+     "no_fill": 53,
+     "resting": 13,
+     "settled": 0
+    }
+   },
+   {
+    "field": "price_cents",
+    "submitted": 72,
+    "recorded": 6,
+    "share": 0.0833,
+    "recorded_by_status": {
+     "filled": 2,
+     "settled": 4
+    },
+    "missing_by_status": {
+     "filled": 0,
+     "no_fill": 53,
+     "resting": 13,
+     "settled": 0
+    }
+   },
+   {
+    "field": "fee_usd",
+    "submitted": 72,
+    "recorded": 6,
+    "share": 0.0833,
+    "recorded_by_status": {
+     "filled": 2,
+     "settled": 4
+    },
+    "missing_by_status": {
+     "filled": 0,
+     "no_fill": 53,
+     "resting": 13,
+     "settled": 0
+    }
+   }
+  ],
+  "analyzable": false,
+  "reason": "Depth is recorded on only 6 of 72 submitted orders and delay on only 6, and every recorded row is either a fill or a pre-submission rejection \u2014 the 53 no-fill and 13 resting rows carry neither. So the sample that would answer \"do thin books fail to fill?\" is empty: any rate computed here is conditioned on having filled, and is reported as descriptive only. Fix: record size_at_ask, gap_min and the limit price on every candidate at order time, whether or not it fills."
+ },
+ "depth_at_entry": {
+  "median_size_at_ask": 159.72,
+  "buckets": [
+   {
+    "bucket": "0\u20135",
+    "submitted": 2,
+    "fills": 2,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.3424,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 10.5
+   },
+   {
+    "bucket": "5\u201325",
+    "submitted": 0,
+    "fills": 0,
+    "fill_rate": null,
+    "fill_rate_ci": [
+     null,
+     null
+    ],
+    "informative": false,
+    "median_abs_jump_c": null
+   },
+   {
+    "bucket": "25\u2013100",
+    "submitted": 1,
+    "fills": 1,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.2065,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 14.0
+   },
+   {
+    "bucket": "100\u2013500",
+    "submitted": 1,
+    "fills": 1,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.2065,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 13.0
+   },
+   {
+    "bucket": "500\u2013\u221e",
+    "submitted": 2,
+    "fills": 2,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.3424,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 12.0
+   }
+  ],
+  "field": "size_at_ask (recorded depth at the ask we crossed)",
+  "informative": false
+ },
+ "time_since_jump": {
+  "median_gap_min": 3.535,
+  "buckets": [
+   {
+    "bucket": "0\u20133",
+    "submitted": 1,
+    "fills": 1,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.2065,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 12.0
+   },
+   {
+    "bucket": "3\u201310",
+    "submitted": 4,
+    "fills": 4,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.5101,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 12.0
+   },
+   {
+    "bucket": "10\u201330",
+    "submitted": 1,
+    "fills": 1,
+    "fill_rate": 1.0,
+    "fill_rate_ci": [
+     0.2065,
+     1.0
+    ],
+    "informative": false,
+    "median_abs_jump_c": 12.0
+   },
+   {
+    "bucket": "30\u2013\u221e",
+    "submitted": 0,
+    "fills": 0,
+    "fill_rate": null,
+    "fill_rate_ci": [
+     null,
+     null
+    ],
+    "informative": false,
+    "median_abs_jump_c": null
+   }
+  ],
+  "field": "gap_min (minutes between the triggering jump and our order)",
+  "informative": false
+ },
+ "counterfactual_direction": {
+  "question": "Of the orders we did not get filled, how often was the side we wanted the winning side?",
+  "filled": {
+   "rows": 6,
+   "resolved": 4,
+   "side_correct": 3,
+   "rate": 0.75,
+   "ci": [
+    0.3006,
+    0.9544
+   ],
+   "priced": false
+  },
+  "unfilled": {
+   "rows": 53,
+   "resolved": 53,
+   "side_correct": 19,
+   "rate": 0.3585,
+   "ci": [
+    0.243,
+    0.4931
+   ],
+   "priced": false
+  },
+  "resting": {
+   "rows": 13,
+   "resolved": 0,
+   "side_correct": 0,
+   "rate": null,
+   "ci": [
+    null,
+    null
+   ],
+   "priced": false
+  },
+  "no_price_caveat": "Unfilled rows carry no limit price, so this is a direction count, not a return. It says whether fill failure filtered winners or losers; it cannot size the money left on the table and no ROI is computed from it.",
+  "by_topic_unfilled": [
+   {
+    "topic": "KXDEMOFUTHOURLY",
+    "rows": 1,
+    "resolved": 1,
+    "side_correct": 0
+   },
+   {
+    "topic": "KXINDSLTOTAL",
+    "rows": 2,
+    "resolved": 2,
+    "side_correct": 0
+   },
+   {
+    "topic": "KXNBAGAME",
+    "rows": 31,
+    "resolved": 31,
+    "side_correct": 15
+   },
+   {
+    "topic": "KXNBAPTS",
+    "rows": 12,
+    "resolved": 12,
+    "side_correct": 3
+   },
+   {
+    "topic": "KXNBATOTAL",
+    "rows": 1,
+    "resolved": 1,
+    "side_correct": 0
+   },
+   {
+    "topic": "KXNHLGOAL",
+    "rows": 5,
+    "resolved": 5,
+    "side_correct": 0
+   },
+   {
+    "topic": "KXQUICKSETTLE",
+    "rows": 1,
+    "resolved": 1,
+    "side_correct": 1
+   }
+  ],
+  "reading": "Filled orders were on the winning side 3 of 4; unfilled ones would have been on the winning side 19 of 53 (35.9%). Fill failure mostly kept us out of losing positions, so the fill rate is not the thing that lost money \u2014 the selection is."
+ },
+ "settled_rows": [
+  {
+   "ticker": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5",
+   "topic": "KXNBAPTS",
+   "side": "yes",
+   "count": 1,
+   "price_cents": 52.0,
+   "fee_usd": 0.02,
+   "pnl_usd": -0.54,
+   "result": "no",
+   "settled_at": "2026-12-17T06:39:15Z",
+   "ts": "2026-12-17T04:35:25Z",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5",
+   "topic": "KXNBAPTS",
+   "side": "yes",
+   "count": 1,
+   "price_cents": 89.0,
+   "fee_usd": 0.01,
+   "pnl_usd": 0.1,
+   "result": "yes",
+   "settled_at": "2026-12-17T05:44:25Z",
+   "ts": "2026-12-17T04:38:14Z",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+  },
+  {
+   "ticker": "KXDEMOFUTHOURLY-26DEC17H18-UP",
+   "topic": "KXDEMOFUTHOURLY",
+   "side": "yes",
+   "count": 1,
+   "price_cents": 95.0,
+   "fee_usd": 0.01,
+   "pnl_usd": 0.04,
+   "result": "yes",
+   "settled_at": "2026-12-17T18:04:52Z",
+   "ts": "2026-12-17T17:09:30Z",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H18-UP"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7169.9999",
+   "topic": "KXINXU",
+   "side": "yes",
+   "count": 1,
+   "price_cents": 44.0,
+   "fee_usd": 0.02,
+   "pnl_usd": 0.54,
+   "result": "yes",
+   "settled_at": "2026-12-17T22:31:05Z",
+   "ts": "2026-12-17T17:16:55Z",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7169.9999"
+  }
+ ],
+ "pnl": {
+  "settled_rows": 4,
+  "wins": 3,
+  "win_rate": 0.75,
+  "win_rate_ci": [
+   0.3006,
+   0.9544
+  ],
+  "fees_usd": 0.06,
+  "gross_pnl_usd": 0.2,
+  "net_pnl_usd": 0.14,
+  "fee_drag_share_of_gross": 0.3,
+  "best_trade": {
+   "ticker": "KXINXU-26DEC17H1600-T7169.9999",
+   "net_usd": 0.54,
+   "topic": "KXINXU",
+   "ts": "2026-12-17T17:16:55Z"
+  },
+  "net_pnl_excluding_best_usd": -0.4,
+  "best_trade_flips_sign": true
+ },
+ "verdict": {
+  "orders_submitted": 72,
+  "fills": 6,
+  "fill_rate": 0.0833,
+  "fill_rate_ci": [
+   0.0388,
+   0.1701
+  ],
+  "unfilled_or_resting": 66,
+  "account_gate_rejections": 6,
+  "environment_gate_rejections": 6,
+  "sample_gate_says_insufficient": true,
+  "promotable": false,
+  "statement": "6 of 72 submitted orders filled (8.3%, Wilson 95% [3.9%, 17.0%]); 53 never filled and 13 are still resting. The venue refused 6 order(s) on shard balance and the runner refused 6 because it had no order permission. Settled P&L is +0.14 USD on 4 trade(s), and it turns negative (-0.40 USD) without the single best trade. Filled orders were on the winning side 3 of 4; unfilled ones would have been on the winning side 19 of 53 (35.9%). Fill failure mostly kept us out of losing positions, so the fill rate is not the thing that lost money \u2014 the selection is. Nothing here is promotable and no profitability is claimed."
+ },
+ "notes": [
+  "Denominator of every fill rate is the set of rows where the exchange returned an order object \u2014 a submission the venue accepted. Rows refused before that point are counted as rejections, never as no-fills.",
+  "resting is not a fill: those orders were live and unfilled when the row was written.",
+  "Wilson intervals are reported for every rate; no rate is quoted without one, and a bucket with fewer than 5 submissions is not evidence either way.",
+  "size_at_ask is the depth recorded at the moment of the order, so it can only support a descriptive reading of the thin-book hypothesis \u2014 not a causal one.",
+  "The single best settled trade is called out because a positive total that depends on one trade is a warning, not a result.",
+  "Depth and delay are recorded only on fills and pre-submission rejections, so the thin-book and late-entry hypotheses are untested here; the report says so rather than computing a fill rate over rows that already filled.",
+  "Unfilled rows carry no limit price, so their outcome is reported as a direction count with an interval, never as money."
+ ]
+}
