@@ -1,0 +1,6662 @@
+{
+  "authentication_used": false,
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "candidate_classification": "UNVERIFIED",
+  "candidate_source": "scripts/kalshi_sports.py LEAGUES (repository candidates, not official verification)",
+  "capture_started_at": "2026-12-18T23:36:49Z",
+  "complete": false,
+  "counts": {
+    "detail_candidates": 0,
+    "detail_selected": 0,
+    "detail_truncated": 0,
+    "http_status": {
+      "200": 35,
+      "404": 5
+    },
+    "kinds": {
+      "open_markets": 11,
+      "open_markets_global": 2,
+      "series_metadata": 16,
+      "settled_markets": 11
+    },
+    "raw_bytes": 9271768,
+    "raw_files": 40,
+    "requests": 40,
+    "schema_valid": 35,
+    "warnings": 1626
+  },
+  "coverage_limit": "Bounded raw sample, not the full market universe; complete only describes attempted requests with HTTP 200, valid JSON, and a recognized raw schema. detail_truncated records unselected eligible markets.",
+  "credential_read": false,
+  "detail_selection": "first eligible returned markets; no price/volume ranking",
+  "exhaustive": false,
+  "generated_at": "2026-12-18T23:36:58Z",
+  "ok": true,
+  "orders_placed": 0,
+  "request_bound": 98,
+  "request_interval_seconds": 0.12,
+  "request_methods": [
+    "GET"
+  ],
+  "schema": "beb60113-public-capture/1",
+  "series": [
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBATHREES"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRUSHYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECEPTIONS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaab_candidate",
+      "series_ticker": "KXNCAABGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "ncaab_candidate",
+      "series_ticker": "KXNCAABPTS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBPTS"
+    }
+  ],
+  "verification_limit": "Raw public demo responses only. Official documentation, league classification, official sports finals, fills, and profitability were not independently verified.",
+  "warnings": [
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    },
+    {
+      "code": "detail_skipped_missing_ticker",
+      "detail": "KXNCAAWBGAME"
+    }
+  ]
+}
