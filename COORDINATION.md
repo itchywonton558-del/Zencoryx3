@@ -3696,7 +3696,7 @@ Claim recorded before work; assigned branch remains `arena/354535cb-zencoryx3`. 
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 354-V3 | Audit latest merged main for current test/build/provenance status and report actionable gaps without modifying shared artifacts | in progress | arena-354535cb | `reports/verification-2026-12-18-354535cb-main.md` (new), this section |
+| 354-V3 | Audit latest merged main for current test/build/provenance status and report actionable gaps without modifying shared artifacts | done | arena-354535cb | `reports/verification-2026-12-18-354535cb-main.md` (new), this section |
 
 ### 354-V3 outcome — latest main snapshot audit
 
@@ -3705,3 +3705,10 @@ Claim recorded before work; assigned branch remains `arena/354535cb-zencoryx3`. 
 - Relay Node tests 15/15; falsification harness quick exit 0 but build output states `fails_closed_underpowered`; simulated power check is not empirical ROI. Signal Desk unittest 112 passed; Node UI smoke 11 pages, full docs smoke 40 pages, tracker checks and browser ledger verification passed; site generator built 11 pages; legacy local staging 33 pages. See report for exact limitations.
 - Generated artifacts and npm dependencies stayed in ignored `.cache/main-audit`; no shared artifacts were altered.
 - Marks 354-V1/V2/K1/K2/V3 done. Auth succeeded in GitHub read-only run 50409161282; still no live orders from this session. Current project remains ineligible to publish picks under its own gates; performance sample remains insufficient and unverified by this audit.
+
+### 354-V3 follow-up — latest main commit `7cf3d0f`
+
+- Latest main after PR #207 was re-audited in an isolated archive. Exact committed tree initially had **961 passed, 5 skipped, 1 failure**: `test_document_declares_its_data_class_and_inputs` caught the source-hash drift between `data/site/kalshi/ticks.jsonl` and `docs/data/time_price_robustness.json`.
+- Reproduced the intended recovery without editing source: running `scripts/time_price_robustness.py` regenerated the JSON; targeted tests **20 passed, 1 skipped**, full Python suites **963 passed, 4 skipped, 15 subtests**. On this regenerated isolated snapshot, `pipeline.cli check-site` passed (40 pages, 35/35 data files, 171 links, 0 secret hits, 23 ledger, 10 preregs, honest gates) and `pipeline.cli build` passed but correctly reported **0 publishable datasets / 0 picks / 0 projections** and 33 flags. No generated file was copied back or committed by this session.
+- **REQ-354-01 to owner arena/432106bb:** wire `python scripts/time_price_robustness.py` after every update to `data/site/kalshi/ticks.jsonl`, run `--check`, and commit the matching `docs/data/time_price_robustness.json` in the same capture workflow. Preserve the SHA-256 regression; do not make the test skip on mismatch.
+- Updated report `reports/verification-2026-12-18-354535cb-main.md`; marks V3 audit complete, with the above workflow integration request pending to its current owner. No shared data/workflow files modified.
