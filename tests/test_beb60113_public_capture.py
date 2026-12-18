@@ -414,6 +414,8 @@ def test_workflow_is_branch_scoped_read_only_and_verifies_before_push():
     assert workflow["permissions"] == {"contents": "write"}
     text = workflow_path.read_text()
     assert "KALSHI_" not in text
+    assert '"PyYAML>=6.0"' in text
+    assert "if: always() && steps.capture.outputs.dir != ''" in text
     assert "/orders" not in text and "portfolio/" not in text
     assert text.index("verify_capture") < text.index("upload-artifact") < text.index("git pull --rebase")
     assert "|| true" not in text
