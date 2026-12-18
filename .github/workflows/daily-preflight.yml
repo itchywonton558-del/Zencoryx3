@@ -1,0 +1,23 @@
+name: Daily source freshness preflight
+
+on:
+  schedule:
+    # 08:00 Singapore time (UTC+8). This is a fail-closed audit only; no feeds are fetched.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Report source freshness gates
+        run: python tools/refresh_preflight.py

@@ -1,0 +1,64 @@
+name: Live site probe (GitHub Pages content check)
+
+# Closes the limitation every session on COORDINATION.md has recorded: the Arena
+# sandbox cannot open a socket to *.github.io, so "the site is live" has only
+# ever been confirmed through the Pages *build API*, which proves a build
+# finished — not that any page a reader would load is present or correct.
+#
+# This runs on a GitHub-hosted runner (which can reach github.io), derives the
+# expected file set from the repository itself, fetches every file the deploy
+# publishes, and fails if any of them is missing, empty, or not really ours.
+#
+# It reads nothing and writes nothing to the repository: result -> step summary
+# + a retained artifact. No credentials, no orders, no connector calls.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 */6 * * *"   # low noise; the important trigger is workflow_run below
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    # Only probe after a deploy that actually succeeded; a failed deploy is
+    # already red on its own run and probing the old site would hide it.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Offline contract test (expected set still mirrors site_check.py)
+        run: python tools/pages_probe.py --self-test
+
+      - name: Probe the deployed site
+        id: probe
+        run: |
+          set +e
+          python tools/pages_probe.py \
+            --out /tmp/pages_probe.json \
+            --summary /tmp/pages_probe.md
+          code=$?
+          cat /tmp/pages_probe.md >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+
+      - name: Upload the full per-file report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-probe
+          path: /tmp/pages_probe.json
+          retention-days: 30

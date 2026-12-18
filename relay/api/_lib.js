@@ -114,12 +114,18 @@ function tokenOk(req) {
   const hdr = String(req.headers['x-relay-token'] || '');
   const auth = String(req.headers.authorization || '');
   const bearer = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  const q = (req.query && (req.query.token || req.query.secret)) || '';
-  const got = hdr || bearer || String(q);
+  // Header/Bearer only: query-string tokens leak via logs, referrers and run
+  // metadata (audit 2026-12-18 arena-416b549b, "do not expose a token in URLs").
+  const got = hdr || bearer;
   if (!got || got.length !== want.length) return false;
   try { return crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want)); } catch (e) { return false; }
 }
 
+/** True when a relay token is configured (execute auth is enforced iff this is true). */
+function tokenConfigured() {
+  return Boolean(env('RELAY_TOKEN') || env('DEMO_RELAY_TOKEN'));
+}
+
 function tradesEnabled() { return env('ENABLE_DEMO_TRADES') === '1'; }
 
-module.exports = { DEMO_BASE, API, call, cors, tokenOk, configured, tradesEnabled, env, normalizePem, signHeaders, keyId, pem };
+module.exports = { DEMO_BASE, API, call, cors, tokenOk, tokenConfigured, configured, tradesEnabled, env, normalizePem, signHeaders, keyId, pem };

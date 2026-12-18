@@ -12,11 +12,18 @@ workflow/HTML surfaces listed below. Generated JSON was checked programmatically
 independent row-provenance test, rather than manually reading every generated price point. This is
 not a formal proof that every line of every historical session is correct.
 
-Two `origin/main` merges (`47c848c`, then `ee16d3e`) were integrated without force-pushing. Shared
-coordination conflicts were resolved as unions. The tracker conflict retains both honest-fallback
-labels and exact tier/provenance assertions. During the second merge, main's newer `01:29:57Z`
-capture was preserved instead of overwritten by this branch's older file; the repaired selector then
-produced a new automation capture on the merged head.
+Five `origin/main` integrations (`47c848c`, `ee16d3e`, `637b2a4`, `d8a65b7`, then `1f3fe29`) were
+resolved without force-pushing. Shared coordination conflicts were resolved as unions. The tracker
+conflict retains both honest-fallback labels and exact tier/provenance assertions. During the second
+merge, main's newer `01:29:57Z` capture was preserved instead of overwritten by this branch's older
+file; the repaired selector then produced a new automation capture on the merged head. During the
+third merge, PR #116 had merged a stronger chronological/recomputed injury implementation, so main's
+version and broader injury tests were retained and this session's redundant handoff test was removed.
+The fourth merge preserved the decision-readiness and cross-venue dry-run changes from PRs #112 and
+#121. The fifth integrates later main through `1f3fe29`; its three overlaps were coordination, the
+injury JSON, and the injury builder. Main's current injury implementation/output was retained
+byte-for-byte, the coordination sections were unioned, and the superseded C4 injury test stayed
+removed.
 
 ## Changed-surface findings and repairs
 
@@ -28,26 +35,30 @@ produced a new automation capture on the merged head.
 | `.github/workflows/edgeboard.yml` | The workflow named nonexistent `tests/test_marketlab_replay.py`; pytest exited 4 before building | Workflow now runs the real edgeboard, marketlab, and new regression files, then the headless edge-board assertion. |
 | `edgeboard/signals.py`, `edgeboard/build.py` | `datetime.now()` bypassed the injected build time; a prop could be published from a Kalshi ask without a DraftKings comparison | Evaluation time is injected through row/signal/build calls. Every fired prop receives `draftkings_price_unverified` and cannot become published/candidate without an exact player/stat/line/side DK match. A synthetic all-other-gates-pass test proves the gate. |
 | `edgeboard/build.py`, `docs/assets/js/edge_board.js`, `docs/edge-board.html` | League absence was ambiguous; observed and selected counts were conflated; stale hard-coded commentary and cents/dollar quote formatting misstated evidence | Five-league table separates observed-open from selected counts. `OBSERVED` requires sourced selected games and props, `PARTIAL` names a missing kind, and `UNVERIFIED` has no sourced selected row. Dollar quotes use a dollar formatter; cent values retain the cents formatter. |
-| `pipeline/build/build_site.py` (`build_injuries` only) | Injury diff rows lacked auditor-recognized bilateral report provenance | Current and previous official PDF URLs, revision/retrieval timestamps, `source_url`, and verification status are generated. Missing either PDF fails closed as `UNVERIFIED`. The independent auditor was not weakened. No injury edit was made during the later PR-#116 overlap. |
+| Injury provenance handoff | The initial diff rows lacked auditor-recognized bilateral report provenance | The initial generator-side repair passed its focused audit. During final integration, merged PR #116 superseded it with chronological manifest ordering, exact stored-text row/diff recomputation, current/predecessor URLs and hashes, and fail-closed withholding. Main's implementation, output, and broader tests are retained; the independent auditor was not edited. |
 
 ## Final local verification
 
-Executed on data head `848b1d1` after the final capture/board automation commits:
+The complete local build/link/browser sequence was executed on the resolved integration of PR head
+`7ef050a` with `origin/main` `1f3fe29`. Earlier `e05404f`/`42d894f` results are historical and are
+superseded by the current-tree results below. The capture/board automation commits remain `029ab47`
+and `848b1d1`. Final PR-head CI is tracked separately:
 
 | Check | Result |
 |---|---|
-| `.venv/bin/python -m pytest tests/ python/tests/ -q` | **540 passed** |
-| `node --test relay/tests/engine.test.js` | **15 passed** |
-| `python -m pipeline.cli prereg` | **7/7 kept and verified** |
-| `python -m pipeline.cli build` | Completed; 0 picks published, 0 projections published, ledger OK, 33 flagged items |
-| `python -m pipeline.cli check-site` | `ok=true`; **22/22 JSON**, **118 internal links**, 18 data links, **0 secret-scan hits**, 25 ledger entries, 7 preregistrations, gate honesty true, **29 pages** |
+| `.venv/bin/python -m pytest tests/ python/tests/ -q` | **634 passed, 15 subtests passed** in 52.99s |
+| `node --test relay/tests/engine.test.js` | **15/15 passed** |
+| `python -m pipeline.cli prereg` | **7/7 kept and verified** by this command; the broader site check verifies 8 registrations |
+| `python -m pipeline.cli build` | Completed; 12 sources validated, 0 picks published, 0 projections published, ledger OK, 33 flagged items |
+| `python -m pipeline.cli check-site` | `ok=true`; **26/26 JSON**, **122 internal links**, 18 data links, **0 secret-scan hits**, 23 ledger entries, 8 preregistrations, gate honesty true, **30 pages** |
 | `python tools/falsify.py --quick` | Completed; verdict remains **`fails_closed_underpowered`**. Calibrated-null acceptance was 0, but the harness says planted-edge detection is underpowered. A separate 960-bet Monte-Carlo power check printed 0.802; it does not erase the harness's overall limitation. |
-| `python python/site_check.py` | **22 pages** validated; public-only artifact staged |
-| `node tools/verify_ledger_browser.mjs` | All **25** browser-recomputed hashes and chain links matched |
-| `node tools/smoke_pages.mjs` | **29/29 pages** rendered cleanly, including cross-venue and edge-board pages |
+| `python -m unittest discover -s tests -v` | **67/67 passed** |
+| `python python/site_check.py` / `python tools/check_site.py` | **33 pages** validated by the earlier-session check; **11 pages** by the Signal Desk check |
+| `node tools/verify_ledger_browser.mjs` | All **23** browser-recomputed hashes and chain links matched |
+| `node tools/smoke_pages.mjs` / `node tools/smoke_signal_desk.mjs` | **30/30 main pages** and **11/11 Signal Desk pages** rendered cleanly |
 | Tracker/live-sports/edge-board behavioral assertions | All passed; REAL capture tier, populated books/jumps/resolutions, exact quote units, five-league coverage, and DK prop gate verified |
-| `python scripts/build_site.py` | **11 research-site pages** built |
-| `git diff --check` | Passed; check-generated timestamp/format drift was reverted rather than mixed into unrelated scopes |
+| `python scripts/build_site.py` / `python tools/build_site.py --output _site` | **11 research-site pages** and **30 Signal Desk artifact files** built |
+| `git diff --check` | C4-resolved files passed. The repo-wide merge diff still reports three trailing-whitespace lines inherited from later main's decision-readiness report/generator/artifact; those out-of-scope files were not rewritten. Check-generated timestamp/data drift was reverted from the verified index rather than committed. |
 
 ## GitHub automation evidence
 
@@ -94,9 +105,10 @@ game exists. Series 404s and selection shortfalls remain visible in the generate
 - `docs/data/market_lab.json` (`RECORDED-REPLAY`, `2026-12-18T01:28:36Z`) totals 1,457 trades,
   263 graded, 1,194 open, net PnL **-1,712.03 cents**, ROI **-0.10316**, and 0 promising/robust
   strategies. This does **not** support a profitability claim.
-- `docs/data/injuries.json` contains two status-change rows with current and previous official NBA
-  PDF provenance. Those stored reports were not freshly re-fetched in this session; no new injury
-  value is inferred.
+- Latest main's PR #116-derived `docs/data/injuries.json` (`2026-12-18T02:06:59Z`) contains two
+  status-change rows with the current `12:45 PM` and immediate-predecessor `12:30 PM` official NBA
+  PDF URLs and hashes. Its stored-text recomputation tests pass in the merged tree. Those reports
+  were not freshly re-fetched in this session; no new injury value is inferred.
 
 ## Flagged for Review / unresolved limitations
 
@@ -122,6 +134,9 @@ game exists. Series 404s and selection shortfalls remain visible in the generate
 8. **External browser limitation.** Public-page verification must use GitHub Actions/Pages API
    evidence available to this environment; a successful build alone is not represented as an
    independent browser render of the public URL.
+9. **External Vercel check.** PR #120 received a Vercel `build-rate-limit` failure while both
+   GitHub CI runs passed. No Vercel retry, deployment, or connector write was attempted under the
+   GitHub-only constraint; this external status is not represented as a GitHub build failure.
 
 ## Manual-review links
 
@@ -131,7 +146,7 @@ game exists. Series 404s and selection shortfalls remain visible in the generate
 - [Edge-board source](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/c4ab8e31-zencoryx3/edgeboard/build.py)
 - [Independent provenance auditor](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/c4ab8e31-zencoryx3/scripts/verify_session_83f3916d.py)
 - [Current stored official injury PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf)
-- [Previous stored official injury PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf)
+- [Immediate-predecessor stored official injury PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf)
 - [Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf)
 - [Flagged for Review page](https://itchywonton558-del.github.io/Zencoryx3/flagged.html)
 

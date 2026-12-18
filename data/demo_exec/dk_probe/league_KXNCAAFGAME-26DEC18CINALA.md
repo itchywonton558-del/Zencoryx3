@@ -1,0 +1,2 @@
+<!-- source: https://r.jina.ai/https://sportsbook.draftkings.com/leagues/football/ncaaf?cb=1797560390373 fetched 2026-12-18T02:19:50.478Z -->
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}

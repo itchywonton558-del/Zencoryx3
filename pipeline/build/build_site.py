@@ -292,15 +292,27 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
 # --------------------------------------------------------------------------------------
 
 def build_injuries() -> dict[str, Any]:
-    """Injury page: every stored official revision (retrieval time + sha256), the latest
-    parsed table, and the status changes between consecutive revisions.
+    """Publish stored official revisions and only a verified consecutive-revision diff.
 
-    Reads the runner-collected official data in ``data/injuries/nba/`` (written by
-    ``pipeline/collectors/nba_web.py`` from nba.com's injury-report hub and the linked
-    ak-static.cms.nba.com PDFs). When nothing is stored the page stays blank + UNVERIFIED.
+    The manifest is ordered by the official ET revision, not append order or filename
+    lexicography. If latest.json does not identify the newest manifest row and its immediate
+    predecessor (including URLs, hashes and retrieval times), or the cached rows/diff do not
+    recompute exactly from the stored official texts, the latest table and diff are withheld as
+    UNVERIFIED. The report timeline remains available for manual review.
     """
     latest = _load_data("data/injuries/nba/latest.json") or {}
+    if not isinstance(latest, dict):
+        latest = {}
     manifest = _load_jsonl("data/injuries/nba/reports.jsonl")
+    from ..collectors.nba_web import diff_injury_rows, injury_revision_key, parse_injury_text
+
+    manifest_order_error = None
+    try:
+        ordered_manifest = sorted(manifest, key=injury_revision_key)
+    except ValueError as exc:
+        ordered_manifest = list(manifest)
+        manifest_order_error = str(exc)
+
     import glob as _glob
     log_names: set[str] = set()
     log_rows = 0
@@ -310,20 +322,79 @@ def build_injuries() -> dict[str, Any]:
             _n = (_g.get("player") or "").strip()
             if _n:
                 log_names.add(_n.lower())
-    reports = []
-    for m in manifest:
-        reports.append({
-            "report_id": m.get("filename"),
-            "report_revision_time": m.get("revision_label"),
-            "retrieved_at": m.get("retrieved_at"),
-            "sha256": m.get("sha256"),
-            "url": m.get("url"),
-            "rows_parsed": m.get("rows_parsed"),
-            "text_path": m.get("text_path"),
-        })
 
-    latest_rows = latest.get("rows", []) if isinstance(latest, dict) else []
-    # players named on the latest report that still need a game log
+    reports = [{
+        "report_id": m.get("filename"),
+        "report_revision_time": m.get("revision_label"),
+        "retrieved_at": m.get("retrieved_at"),
+        "sha256": m.get("sha256"),
+        "url": m.get("url"),
+        "rows_parsed": m.get("rows_parsed"),
+        "text_path": m.get("text_path"),
+    } for m in ordered_manifest]
+
+    has_reports = bool(manifest)
+    current = ordered_manifest[-1] if ordered_manifest and not manifest_order_error else None
+    previous = ordered_manifest[-2] if len(ordered_manifest) > 1 and not manifest_order_error else None
+    current_ok = bool(current and (
+        latest.get("revision_label") == current.get("revision_label")
+        and latest.get("pdf_url") == current.get("url")
+        and latest.get("pdf_sha256") == current.get("sha256")
+        and latest.get("retrieved_at") == current.get("retrieved_at")
+    ))
+    if not current_ok:
+        previous_ok = False
+    elif previous is None:
+        previous_ok = not latest.get("previous_revision_label")
+    else:
+        # Missing new-style fields may be backed by the official manifest; wrong values may not.
+        previous_ok = bool(
+            latest.get("previous_revision_label") == previous.get("revision_label")
+            and (latest.get("previous_pdf_url") or previous.get("url")) == previous.get("url")
+            and (latest.get("previous_pdf_sha256") or previous.get("sha256")) == previous.get("sha256")
+            and (latest.get("previous_retrieved_at") or previous.get("retrieved_at"))
+            == previous.get("retrieved_at")
+        )
+
+    def _rows_from_stored_text(entry: dict[str, Any]) -> list[dict[str, Any]]:
+        text_path = entry.get("text_path")
+        if not isinstance(text_path, str) or not text_path:
+            raise ValueError(f"manifest row {entry.get('url') or '<unknown>'} has no text_path")
+        path = text_path if os.path.isabs(text_path) else os.path.join(ROOT, text_path)
+        with open(path, encoding="utf-8") as fh:
+            return parse_injury_text(fh.read())
+
+    cached_rows = latest.get("rows", [])
+    cached_changes = latest.get("changes_vs_previous", [])
+    if not isinstance(cached_rows, list):
+        cached_rows = []
+    if not isinstance(cached_changes, list):
+        cached_changes = []
+    recomputed_rows: list[dict[str, Any]] = []
+    recomputed_changes: list[dict[str, Any]] = []
+    recompute_error = None
+    rows_recomputed = False
+    diff_recomputed = False
+    if current_ok and previous_ok:
+        try:
+            recomputed_rows = _rows_from_stored_text(current)
+            previous_rows = _rows_from_stored_text(previous) if previous else []
+            recomputed_changes = diff_injury_rows(previous_rows, recomputed_rows) if previous else []
+            rows_recomputed = cached_rows == recomputed_rows
+            diff_recomputed = cached_changes == recomputed_changes
+        except (OSError, ValueError) as exc:
+            recompute_error = str(exc)
+
+    publishable = bool(has_reports and current_ok and previous_ok and not recompute_error
+                       and rows_recomputed and diff_recomputed and recomputed_rows)
+    latest_rows = []
+    if publishable:
+        for row in recomputed_rows:
+            enriched = dict(row)
+            enriched["source_url"] = current.get("url")
+            latest_rows.append(enriched)
+
+    # players named on the published latest report that still need a game log
     def _flip(name: str) -> str:
         """Injury PDFs print 'Last, First'; game logs print 'First Last'."""
         if "," in name:
@@ -334,19 +405,9 @@ def build_injuries() -> dict[str, Any]:
     named = sorted({(r.get("player") or "").strip() for r in latest_rows if r.get("player")})
     missing_logs = [p for p in named if _flip(p) not in log_names and p.strip().lower() not in log_names]
 
-    changes = latest.get("changes_vs_previous", []) if isinstance(latest, dict) else []
-    previous_revision = latest.get("previous_revision_label")
-    previous_report = next(
-        (m for m in manifest if m.get("revision_label") == previous_revision), {}
-    )
-    current_pdf_url = latest.get("pdf_url")
-    previous_pdf_url = previous_report.get("url")
+    changes = recomputed_changes if publishable else []
     status_changes = []
     for c in changes:
-        # A diff is evidence about BOTH consecutive reports. Keep both direct
-        # official URLs and both revision/retrieval timestamps on every row.
-        # The repo-wide auditor recognizes source_url (not a bare `source`).
-        diff_verified = bool(current_pdf_url and previous_pdf_url)
         status_changes.append({
             "player": c.get("player"),
             "team": c.get("team"),
@@ -354,43 +415,80 @@ def build_injuries() -> dict[str, Any]:
             "previous_status": c.get("prev_status"),
             "current_status": c.get("new_status"),
             "change": c.get("change"),
-            "previous_revision_time": previous_revision,
-            "previous_retrieval_time": previous_report.get("retrieved_at"),
-            "previous_source_url": previous_pdf_url,
-            "changed_at": latest.get("revision_label"),
-            "retrieved_at": latest.get("retrieved_at"),
-            "source_url": current_pdf_url,
-            "source": current_pdf_url,
-            "verified": diff_verified,
-            "verification_status": "VERIFIED" if diff_verified else "UNVERIFIED",
+            "previous_revision_time": previous.get("revision_label") if previous else None,
+            "previous_retrieval_time": previous.get("retrieved_at") if previous else None,
+            "previous_report_sha256": previous.get("sha256") if previous else None,
+            "previous_source_url": previous.get("url") if previous else None,
+            "changed_at": current.get("revision_label"),
+            "retrieval_time": current.get("retrieved_at"),
+            "report_sha256": current.get("sha256"),
+            # Keep the legacy alias used by tests/test_injury_provenance.py; both name one URL.
+            "source": current.get("url"),
+            "source_url": current.get("url"),
         })
 
-    has_reports = bool(manifest)
+    if not has_reports:
+        reason = "no injury PDF retrieved in this environment"
+    elif manifest_order_error:
+        reason = f"official revision ordering is invalid: {manifest_order_error}"
+    elif not current_ok:
+        reason = "latest.json does not match the chronologically newest manifest PDF and its retrieval metadata"
+    elif not previous_ok:
+        reason = "latest.json does not match the immediate predecessor's revision, URL, hash and retrieval metadata"
+    elif recompute_error:
+        reason = f"stored official text could not be reparsed: {recompute_error}"
+    elif not rows_recomputed:
+        reason = "cached latest rows do not recompute exactly from the newest stored official text"
+    elif not diff_recomputed:
+        reason = "cached status changes do not recompute exactly from the two consecutive stored official texts"
+    elif not recomputed_rows:
+        reason = "the newest official report has no parsed rows; nothing is inferred"
+    else:
+        reason = ("official NBA injury report retrieved and parsed; both the report's own "
+                  "revision time and our retrieval time are shown; the diff uses the immediate "
+                  "predecessor in the stored manifest; completeness against the current official hub is not asserted")
+
     out = {
         "generated_at": _now(),
-        "data_class": "GATED" if not has_reports else "OBSERVED",
+        "data_class": "OBSERVED" if publishable else "GATED",
         "banner": {
-            "report_revision_time": latest.get("revision_label") if has_reports else None,
-            "retrieval_time": latest.get("retrieved_at") if has_reports else None,
-            "report_sha256": latest.get("pdf_sha256") if has_reports else None,
-            "pdf_url": latest.get("pdf_url") if has_reports else None,
-            "hub_url": latest.get("hub_url") if has_reports else None,
-            "status": VERIFIED if has_reports else UNVERIFIED,
-            "reason": ("official NBA injury report retrieved and parsed; both the report's own "
-                       "revision time and our retrieval time are shown" if has_reports
-                       else "no injury PDF retrieved in this environment"),
+            "report_revision_time": latest.get("revision_label") if current_ok else None,
+            "retrieval_time": latest.get("retrieved_at") if current_ok else None,
+            "report_sha256": latest.get("pdf_sha256") if current_ok else None,
+            "pdf_url": latest.get("pdf_url") if current_ok else None,
+            "hub_url": latest.get("hub_url") if current_ok else None,
+            "status": VERIFIED if publishable else UNVERIFIED,
+            "reason": reason,
             "display_rule": "show BOTH the report's own revision time and our retrieval time",
+        },
+        "provenance": {
+            "latest_manifest_revision": current.get("revision_label") if current else None,
+            "previous_manifest_revision": previous.get("revision_label") if previous else None,
+            "latest_matches_manifest": current_ok,
+            "consecutive_predecessor_matches": previous_ok,
+            "latest_rows_recompute_from_stored_text": rows_recomputed,
+            "diff_recomputes_from_stored_texts": diff_recomputed,
+            "recompute_error": recompute_error,
+            "latest_and_diff_publishable": publishable,
+            "adjacency_scope": ("consecutive stored manifest revisions; completeness against the "
+                                "current official hub is not asserted"),
+            "error": manifest_order_error,
         },
         "reports": reports,
         "latest_rows": latest_rows,
-        "latest_columns": ["game_date", "game_time", "matchup", "team", "player", "status", "reason"],
+        "latest_columns": ["game_date", "game_time", "matchup", "team", "player", "status", "reason",
+                           "source_url"],
         "status_changes": status_changes,
         "diff_contract": {
             "key": "(matchup, team, player)",
             "compared_fields": ["status", "reason"],
-            "emits": "status_change rows with previous/current status + both timestamps",
-            "storage": "every PDF stored with retrieval timestamp + sha256; consecutive "
-                       "reports diffed; nothing is overwritten",
+            "emits": "rows with previous/current status, both revision and retrieval timestamps, "
+                     "both report hashes and both official source URLs",
+            "storage": "every official PDF URL and extracted text stored with retrieval timestamp + "
+                       "sha256; consecutive reports diffed; binary PDFs are not committed to git",
+            "publication_status": VERIFIED if publishable else UNVERIFIED,
+            "adjacency_scope": ("consecutive stored manifest revisions; the current official hub "
+                                "may contain additional unfetched revisions"),
         },
         "coverage_requirement": ("player game logs are captured for at least every player who "
                                  "appears on an injury report"),
@@ -399,14 +497,15 @@ def build_injuries() -> dict[str, Any]:
         "players_missing_logs": missing_logs,
         "game_log_rows": log_rows,
         "distinct_players_with_logs": len(log_names),
-        "note": ("Latest official revision parsed: %d rows (%d named players, %d team "
-                 "placeholders). %d stored revisions, each with retrieval time + sha256. "
-                 "Game logs: %d rows across %d players (name-matched injury 'Last, First' to "
-                 "box-score 'First Last')."
-                 % (len(latest_rows), len(named),
-                    len(latest_rows) - len(named), len(manifest), log_rows, len(log_names))
-                if has_reports
-                else "Table is intentionally empty: the official PDF was not reachable from here."),
+        "note": (("Latest official revision parsed: %d rows (%d named players, %d team "
+                  "placeholders). %d stored revisions, each with retrieval time + sha256. "
+                  "Game logs: %d rows across %d players (name-matched injury 'Last, First' to "
+                  "box-score 'First Last'). Immediate predecessor: %s."
+                  % (len(latest_rows), len(named), len(latest_rows) - len(named), len(manifest),
+                     log_rows, len(log_names),
+                     previous.get("revision_label") if previous else "none"))
+                if publishable else
+                "Latest table and status diffs withheld as UNVERIFIED: " + reason),
     }
     _write("injuries.json", out)
     return out

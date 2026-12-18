@@ -1,0 +1,56 @@
+{
+ "session": "arena/e6a93597",
+ "mode": "probe_dk",
+ "ts": "2026-12-18T02:19:49.719Z",
+ "rows": [
+  {
+   "kalshi_event": "KXNCAAFGAME-26DEC18CONNFAU",
+   "slug": "uconn-%40-florida-atlantic",
+   "event_id": "35157460",
+   "event_page_http": 401,
+   "event_page_bytes": 343,
+   "event_page_has_moneyline_header": false,
+   "event_page_anchor_away": -1,
+   "event_page_anchor_home": -1,
+   "event_page_needle_count": 0,
+   "parsed_event_page": null,
+   "league_page_http": 401,
+   "league_page_bytes": 343,
+   "league_page_needle_count": 0,
+   "parsed_league_page": null
+  },
+  {
+   "kalshi_event": "KXNCAAFGAME-26DEC18CINALA",
+   "slug": "cincinnati-%40-alabama",
+   "event_id": "35159059",
+   "event_page_http": 401,
+   "event_page_bytes": 343,
+   "event_page_has_moneyline_header": false,
+   "event_page_anchor_away": -1,
+   "event_page_anchor_home": -1,
+   "event_page_needle_count": 0,
+   "parsed_event_page": null,
+   "league_page_http": 401,
+   "league_page_bytes": 343,
+   "league_page_needle_count": 0,
+   "parsed_league_page": null
+  },
+  {
+   "kalshi_event": "KXNCAAFGAME-26DEC18INDBYU",
+   "slug": "indiana-%40-byu",
+   "event_id": "35153368",
+   "event_page_http": 401,
+   "event_page_bytes": 343,
+   "event_page_has_moneyline_header": false,
+   "event_page_anchor_away": -1,
+   "event_page_anchor_home": -1,
+   "event_page_needle_count": 0,
+   "parsed_event_page": null,
+   "league_page_http": 401,
+   "league_page_bytes": 343,
+   "league_page_needle_count": 0,
+   "parsed_league_page": null
+  }
+ ],
+ "note": "raw first 60KB of each reader render saved under data/demo_exec/dk_probe/"
+}

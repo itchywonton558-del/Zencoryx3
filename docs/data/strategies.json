@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T23:59:53Z",
+ "generated_at": "2026-12-18T02:06:59Z",
  "data_class": "SIMULATED",
  "leaderboard": [
   {
@@ -17,7 +17,7 @@
    "fill_price": 0.55,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -28,7 +28,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -38,7 +38,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.55,
       "raw_edge": 0.11,
@@ -50,7 +50,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": 0.1571,
       "oos_share": 0.35
@@ -60,7 +60,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 1.648
@@ -70,7 +70,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "9fc046f5dc1b69d36d2789b5e6142cf7e336eb89fa7f95dc1bbe89201d5eb29f"
      },
@@ -79,7 +79,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -88,7 +88,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -97,14 +97,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "c10def52fcfba285d6049ff0b93dd79634dacf1256a0ee0cba5c9c655d339c52",
+   "hash": "88d2333be0674096c4bedff0d56220d48cdbda5d28b05927ebd7d60dd1853e77",
    "hit_rate": 0.66,
    "hypothesis": "A player who has cleared the line in >=9 of his last 10 games is priced as if the recent rate is noise, so the market under-prices the over.",
    "luck_z": 1.648,
@@ -159,7 +159,7 @@
    "fill_price": 0.52,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -170,7 +170,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -180,7 +180,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.52,
       "raw_edge": 0.065,
@@ -192,7 +192,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": 0.0943,
       "oos_share": 0.35
@@ -202,7 +202,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 0.606
@@ -212,7 +212,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "cc14b5861f00e9c43fe3bb068d5c67fa79ff654943ee690e4a0cc94073a8e38c"
      },
@@ -221,7 +221,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -230,7 +230,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -239,14 +239,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "bdd697625333ad9d29df3b22d246b65532044f5c3c58175af8c3c40ab928e2fe",
+   "hash": "f77130eea541a88bba578799f96274fc3bf25dff4977688edae449c6d463a9ee",
    "hit_rate": 0.585,
    "hypothesis": "When a teammate returns, the market does not re-price the affected player's minutes fast enough; the under is cheap.",
    "luck_z": 0.606,
@@ -301,7 +301,7 @@
    "fill_price": 0.3,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -312,7 +312,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -322,7 +322,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.3,
       "raw_edge": 0.0525,
@@ -334,7 +334,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": 0.0429,
       "oos_share": 0.35
@@ -344,7 +344,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 0.313
@@ -354,7 +354,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "98286e71f174bf50597a6bb47d8466405cfa045da84c3f4484138502f2cc191d"
      },
@@ -363,7 +363,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -372,7 +372,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -381,14 +381,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "545b69741d9fa511c6ff96bb6e6c26761ef7f80ced678774526c80183d571660",
+   "hash": "9163c2d32471dffc9358f4a092e70fa92ea44ff2d5ca80d58d293c5f76f96761",
    "hit_rate": 0.3525,
    "hypothesis": "Two same-game props are positively correlated; the market prices the parlay as if independent, so the correlated price clears break-even even when the naive price does not.",
    "luck_z": -0.313,
@@ -443,7 +443,7 @@
    "fill_price": 0.51,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -454,7 +454,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -464,7 +464,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.51,
       "raw_edge": 0.05,
@@ -476,7 +476,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": 0.0257,
       "oos_share": 0.35
@@ -486,7 +486,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 0.602
@@ -496,7 +496,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "65c5d47b29a71425be6a4455490229f3f0274301b3113acd4f5a651cfb7894c3"
      },
@@ -505,7 +505,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -514,7 +514,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -523,14 +523,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "20c4509a59757eeb9e789f6f44d563ce68afa43b2de0ce2212e6fd1408149de3",
+   "hash": "3203555bc1540ac475b0aaebd662d24cc4a36f33ff8689462e9d4685d3c8b1b0",
    "hit_rate": 0.56,
    "hypothesis": "Third game in four days on the road depresses scoring more than the market's rest adjustment allows.",
    "luck_z": 0.602,
@@ -591,7 +591,7 @@
    "fill_price": 0.5,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -602,7 +602,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -612,7 +612,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.5,
       "raw_edge": 0.0325,
@@ -626,7 +626,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": 0.0429,
       "oos_share": 0.35
@@ -636,7 +636,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 0.502
@@ -646,7 +646,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "24b35ae7d95776ada1df41774fb832f9eaaec7b9535d0f2c724b9e5e11b8e5ef"
      },
@@ -655,7 +655,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -664,7 +664,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -673,14 +673,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "91fa7ea15d221245eb619ace6f9feaec3196e777338195bfa9ec0dea64fe12cb",
+   "hash": "f13555e386153d4fca2d553a9b31abef17a959587050d648068b76554e3c7940",
    "hit_rate": 0.5325,
    "hypothesis": "Trades are only taken where the two estimators agree to within 0.5 sd; the surviving subset has less model error and therefore more edge.",
    "luck_z": -0.502,
@@ -741,7 +741,7 @@
    "fill_price": 0.5,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -752,7 +752,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -762,7 +762,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.5,
       "raw_edge": 0.0175,
@@ -776,7 +776,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": 0.0286,
       "oos_share": 0.35
@@ -786,7 +786,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 0.7
@@ -796,7 +796,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "10645bd53a3b86719a394ea1dcd4f8bca39debe9012b30ab380ca6d2f5e3eb21"
      },
@@ -805,7 +805,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -814,7 +814,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -823,14 +823,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "bac9786228de31bd58f394f8d2f0825acdb16f255ab79e7e87ea16b8390cf04d",
+   "hash": "132f3308a480ebb53adf0a4dd95ba16bf7e0f19e341e34434fccad91b151c49b",
    "hit_rate": 0.5175,
    "hypothesis": "Control: no real edge exists; the gates must reject this.",
    "luck_z": 0.7,
@@ -903,7 +903,7 @@
    "fill_price": 0.54,
    "gates": [
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "data_class": "SIMULATED"
      },
@@ -914,7 +914,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "bets": 400,
       "required": 150
@@ -924,7 +924,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "breakeven": 0.54,
       "raw_edge": 0.0025,
@@ -938,7 +938,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "oos_edge": -0.0186,
       "oos_share": 0.35
@@ -950,7 +950,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "band": 2.0,
       "max_abs_luck_z": 2.139
@@ -962,7 +962,7 @@
      ]
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31"
      },
@@ -971,7 +971,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "missing": 0
      },
@@ -980,7 +980,7 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {
       "unverified_inputs": 0
      },
@@ -989,14 +989,14 @@
      "reasons": []
     },
     {
-     "checked_at": "2026-12-17T15:36:59Z",
+     "checked_at": "2026-12-18T01:36:06Z",
      "details": {},
      "name": "G8_no_lookahead",
      "passed": true,
      "reasons": []
     }
    ],
-   "hash": "71bdb51b2b4862875c3df0dd7e23d95d4fb78fba0f798696549ba7ebcd73e32f",
+   "hash": "902ccdbfdf2fadafa5ebfc5a810ccf494a66bfe77d43760cf84815020bf09856",
    "hit_rate": 0.5425,
    "hypothesis": "Blending the model with the closing line at a weight set by measured out-of-sample log-loss is still better than the line alone.",
    "luck_z": -2.139,
@@ -1282,10 +1282,50 @@
     "frozen_at": "2026-12-17T00:20:00Z",
     "strategy_id": "S6_market_anchor_prior"
    }
+  },
+  {
+   "strategy_id": "S7_props_two_estimator",
+   "frozen_at": "2026-12-18T01:37:44Z",
+   "sha256": "30880318d12fbc4c265d9ba11178798aed87be9abf75edf79f741559f97d23b2",
+   "signal": "Buy YES on a player prop only when the conservative two-estimator probability beats the Kalshi demo ask by >= 5 cents and the estimators agree.",
+   "thresholds": {
+    "breakeven_includes_fees": true,
+    "luck_band_z": 2.0,
+    "max_book_spread": 0.5,
+    "max_estimator_disagreement": 0.15,
+    "min_bets": 150,
+    "min_edge": 0.05,
+    "min_games": 10,
+    "min_games_e2": 5,
+    "min_oos_share": 0.3,
+    "price_context": "pre-game only; any quote captured at/after tip is refused",
+    "wilson_confidence": 0.9
+   },
+   "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAB-M",
+    "NCAAB-W"
+   ],
+   "settlement_rule": "YES if the player's official box score for the market's game shows stat >= N; NO otherwise; VOID if the player does not appear in the box score or the game is not played (fair-price settlement per the market rules is not simulated)",
+   "pricing": {
+    "fee_model": "0.07 x C x p x (1-p), rounded up to the cent (UNVERIFIED \u2014 pipeline/kalshi/fees.py)",
+    "market_prior": "not applied to the entry decision (the ask is the price being beaten); reported alongside as context",
+    "parlay": "2-leg pools of projection-publishable 9-of-10 legs; gaussian-copula probability with pairwise rho measured from overlapping game-date hit series (shrunken 3/(n+3) toward 0.25 same-game / 0.05 cross-game), always printed beside the naive product",
+    "rho_source": "Pearson correlation of cleared/not-cleared hit series on shared game dates, shrunk toward the prior; overlap < 6 games refuses a measured claim"
+   },
+   "verify": {
+    "ok": true,
+    "sha256": "30880318d12fbc4c265d9ba11178798aed87be9abf75edf79f741559f97d23b2",
+    "reason": "",
+    "frozen_at": "2026-12-18T01:37:44Z",
+    "strategy_id": "S7_props_two_estimator"
+   }
   }
  ],
- "prereg_count": 7,
- "prereg_verified": 7,
+ "prereg_count": 8,
+ "prereg_verified": 8,
  "thresholds": {
   "min_edge": 0.03,
   "min_bets": 150,

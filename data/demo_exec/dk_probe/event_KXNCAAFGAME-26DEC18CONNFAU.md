@@ -1,0 +1,2 @@
+<!-- source: https://r.jina.ai/https://sportsbook.draftkings.com/event/uconn-%40-florida-atlantic/35157460?category=odds&subcategory=game-lines&cb=1797560389910 fetched 2026-12-18T02:19:50.206Z -->
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
