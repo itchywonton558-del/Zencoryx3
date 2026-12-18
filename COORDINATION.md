@@ -2001,3 +2001,24 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+---
+
+## Session `arena/c4ab8e31` — 2026-12-18 (capture recovery + daily props evidence)
+
+Fixed Arena branch: `arena/c4ab8e31-zencoryx3`, based on `b51d708748c5a25a8084d644943625dbfd3b9825`.
+The active `arena-416b549b` session claims only its independent demo-safety audit report and its
+own coordination section; no implementation overlap. Open PR file lists were checked before this
+claim. Earlier capture/edge-board owners are inactive for more than 60 minutes, so this is a
+recorded handoff under the board rule.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `tests/test_c4ab8e31_capture.py` (new), generated `docs/data/kalshi_sports.json` |
+| C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | in progress | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
+| C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | pending | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
+
+Hard boundaries: GitHub and local repository evidence only; no connected-app writes; no credential
+reads, credential dispatch, demo orders, or real-money activity. The chat-exposed key is not used.
+No strategy threshold is changed after seeing results. Synthetic fixtures never overwrite the
+committed capture. Every published value must retain its direct source URL or remain null/flagged.
