@@ -3761,3 +3761,21 @@ from verified_inputs) on the captured logs; measure E1/E2 error correlation; unt
 
 **Note for stale-PR queue (AM6):** PRs #23/#31/#34/#42/#53/#70 reviewed for integration next pass;
 no merges performed in this commit.
+
+## Session arena-e8a8c909 — NCAA basketball line-origin research (2026-12-18)
+
+| Task | Scope | Status | Owner | Files |
+|---|---|---|---|---|
+| E8-01 | Build a reproducible, provenance-gated research harness for independently originated NCAAB men's and women's game lines; freeze the hypotheses before scoring, use chronological validation and uncertainty/selection controls, and keep outputs research-only unless official inputs and bet gates pass | in progress | `arena/e8a8c909-zencoryx3` | `ncaab_lab/**` (new), `tests/test_ncaab_lab_e8a8c909.py` (new), `reports/ncaab-line-research-2026-12-18-e8a8c909.md` (new), `.github/workflows/ncaab_line_research.yml` (new), this section only |
+
+**Non-overlap:** uses existing NCAA result/game-log artifacts read-only; does not edit collectors, shared feed JSON, published index/navigation, existing strategy specs, existing workflows, or another session's files. The only automation file in scope is the new `.github/workflows/ncaab_line_research.yml`. No external connector calls, credentials, live orders, or profit claims in this scope. Session works only on its Arena-assigned branch (not a new `session-*/` branch).
+
+### E8-01 execution notes
+- The v1 preregistration remains frozen at SHA-256 `68824d75d8c858b87c0ccad37fdfc6687f2321b885150b87ced8310625535cb9`; v2 remains frozen at `5863cbf946b1a8a085a8b49b4b2b9da694240c058ecab156f06244fa38ff1508`. Both hashes verify locally; the new CI workflow also checks them.
+- v2's first report attempt exposed a report/renderer contract bug (`leagues` missing); the contract is fixed and the pinned `run-v2` replay now exits 0, writes both JSON and Markdown, and remains `NO_BET`.
+- Current v1 replay: 1,317 men's and 1,373 women's OOS rows; MAE improvements 0.388 and 2.651 points respectively, but skill gates are not evaluable/fail and residual correlation is 1.000 in both leagues. Current v2 replay: 1,133 men's and 1,369 women's OOS rows; both rotation skill gates fail (MAE 16.716 men, 17.587 women); all v2 model gates fail.
+- Home-rate caveat surfaced without changing either frozen method: the committed result schema has no venue/neutral-site field (`venue_or_neutral_fields_seen: []`). The preregistered prior-only mapping produces 22.169 men's / 22.532 women's points at the first OOS cutoff and 13.223–22.872 across the evaluated dates. These are not identified venue effects; opponent/schedule selection is uncontrolled. Full-archive descriptive rates are not used as model input.
+- Player-log audit: 95 files / 96,857 rows; all 96,857 matched a verified official NCAA boxscore URL/hash after whitespace normalization of team/player labels. Clean full-game boxscores: 1,896 men and 2,245 women; remaining games are excluded when rows are missing or player points fail exact final-score reconciliation. Local artifact-only audit; NCAA sources were not fetched independently.
+- All 13 NCAAB unit tests pass; `py_compile` and `git diff --check` pass. `pipeline.cli build` + `check-site` pass (32 pages, 134 internal links); the static-site build/check and public-artifact staging checks also pass (11-page and 33-page checks).
+- Official manual-review pointers in reports: [NCAA men's scoreboard](https://www.ncaa.com/scoreboard/basketball-men/d1) and [NCAA women's scoreboard](https://www.ncaa.com/scoreboard/basketball-women/d1). No external page/API verification, DraftKings quotes, totals inputs, current schedule projections, Kalshi demo calls, trades, or credentials were used. The exposed private key remains out of files/output and must be rotated.
+- PR, GitHub Actions result, merge, and Pages deployment verification: pending.
