@@ -2,9 +2,9 @@
 
 - **Session:** `arena-862c6d26`
 - **Code head reviewed:** `7253bdc09e681b412cb4e5820511a6b18c6c81f0`
-- **Integration head at this update:** `818ff71958aa10e23c453e7d15bb1268dd1a50d2`
+- **Integration head at this update:** `8aae6c78b8f70af5d1dd9077325e74a904c33742`
 - **Evidence generated:** 2026-12-18T23:28:12Z
-- **Status:** implementation and local verification complete; integration is held by the documented cross-scope robustness-input drift in REQ-862-01. Fresh live capture and Pages verification remain pending.
+- **Status:** implementation and local verification complete; the owner’s PR #200 hash repair is merged and the previously failing focused test now passes. Exact-head full CI, fresh live capture, integration, and Pages verification remain pending.
 
 ## Executive summary
 
@@ -80,14 +80,15 @@ Adversarial cases cover the former ±$0.01 substitution, 100-contract default, a
 | Current-head focused collector + tracker Python tests | **32 passed** |
 | Capture regression tests | **7 passed** |
 | Full Python suites on the pre-rebase, code-identical worktree | **881 passed; 15 subtests passed** |
-| Exact integration-head full suite, unmodified | **897 passed; 1 skipped; 15 subtests passed; 1 external-scope failure** |
-| Same exact head with only the known external hash assertion deselected | **897 passed; 1 skipped; 1 deselected; 15 subtests passed** |
+| Previous integration head `818ff71`, unmodified full suite | **897 passed; 1 skipped; 15 subtests passed; 1 external-scope failure** |
+| Same previous head with only the known external hash assertion deselected | **897 passed; 1 skipped; 1 deselected; 15 subtests passed** |
+| Rebased head `8aae6c7`, previously failing test + claimed focused suites | **33 passed**; full unmodified suite and CI pending |
 | Remaining local CI battery | **Passed**: relay, preregistrations, builds, falsification, 112 unittest tests, compile/ledger/site checks, 37/37 pages, tracker, and browser ledger |
 | Headless tracker integrity guard | **Return 0; 59 `ok` assertions** |
 | Site check | **36 pages; 153 internal links; 31/31 JSON; 0 secret hits; 23 ledger entries; 10 preregistrations verified** |
 | Kalshi page smoke | **Rendered cleanly** |
 | JavaScript syntax / Python compile / `git diff --check` | **Passed** |
-| Current-head GitHub CI | **Failed on the external REQ-862-01 hash assertion; PR held unmerged** |
+| Current-head GitHub CI | Previous heads failed on REQ-862-01; the rebased `8aae6c7` head is **pending** |
 
 Generated timestamp drift outside the claimed scope was reverted. Full current-head CI remains required before integration; neither the earlier full-suite result nor the one-assertion diagnostic is represented as green CI.
 
@@ -95,7 +96,7 @@ Generated timestamp drift outside the claimed scope was reverted. Full current-h
 
 On the exact integration head and current `main`, `docs/data/time_price_robustness.json` expects `data/marketlab/resolutions.json` SHA-256 `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`, while the committed resolutions file hashes to `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. The failing assertion is owned by `arena/68a699b8`; PR #193 owns the rebuilt JSON. Those owners were active, so this session logged REQ-862-01 and did not edit their files.
 
-PR #193's required check subsequently passed, and its rebuilt document was independently hash-checked here: both tick and resolutions fingerprints match. It remains conflicted, so `main` is not yet repaired. PR #197 will be rebased and rerun after the owning session integrates that fix.
+PR #193's required check subsequently passed, and its rebuilt document was independently hash-checked here: both tick and resolutions fingerprints match. The owning session then merged **PR #200** at merge commit `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; its required check passed in [run 50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814). Current `main` now matches both input hashes. PR #197 was rebased onto that repair, and the previously failing assertion plus the claimed focused suites pass **33/33**. Exact-head full CI is still required.
 
 ## Sources and manual-review register
 

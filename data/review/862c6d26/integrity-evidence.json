@@ -31,7 +31,16 @@
     "owner_pr_mergeable": "CONFLICTING",
     "owner_pr_rebuilt_document_hashes": "ticks and resolutions both match",
     "owner_pr_required_check": "success",
-    "request": "REQ-862-01"
+    "request": "REQ-862-01",
+    "resolution": {
+      "main_input_hashes": "ticks and resolutions both match",
+      "merge_commit": "3d9acd6e4896c67cac8771e0c2c199442a0ac6d8",
+      "pr": 200,
+      "pr197_focused_retest": "33 passed",
+      "required_check": "success",
+      "required_run": 50411343814,
+      "state": "MERGED"
+    }
   },
   "data_class": "LOCAL-ARITHMETIC-TEST-FIXTURE",
   "fixture_scenarios": [
@@ -536,7 +545,7 @@
     "uncharted_rows": 1
   },
   "generated_at": "2026-12-18T23:28:12Z",
-  "integration_head_at_verification_update": "818ff71958aa10e23c453e7d15bb1268dd1a50d2",
+  "integration_head_at_verification_update": "8aae6c78b8f70af5d1dd9077325e74a904c33742",
   "is_live_market_evidence": false,
   "legacy_snapshot_audit": {
     "data_class": "LEGACY-UNVERIFIED",
@@ -834,14 +843,14 @@
       ]
     },
     "current_head_github_ci": {
-      "cause": "cross-scope REQ-862-01 robustness resolutions hash mismatch",
-      "runs": [
+      "previous_runs": [
         50410704866,
         50410731768,
         50411162391,
         50411168676
       ],
-      "status": "failed"
+      "previous_status": "failed on cross-scope REQ-862-01",
+      "status": "pending"
     },
     "exact_integration_head": {
       "diagnostic_with_only_that_assertion_deselected": "897 passed, 1 skipped, 1 deselected, 15 subtests passed",
@@ -859,6 +868,12 @@
       "ok_assertions": 59,
       "returncode": 0
     },
+    "rebased_head_focused": {
+      "full_suite_and_ci": "pending",
+      "head": "8aae6c78b8f70af5d1dd9077325e74a904c33742",
+      "includes": "previously failing robustness hash assertion + claimed collector/tracker suites",
+      "result": "33 passed"
+    },
     "site_check": {
       "data_files_parsed": 31,
       "internal_links": 153,
@@ -869,5 +884,5 @@
       "secret_scan_hits": 0
     }
   },
-  "verification_updated_at": "2026-12-18T23:36:59Z"
+  "verification_updated_at": "2026-12-18T23:37:44Z"
 }
