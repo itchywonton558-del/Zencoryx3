@@ -86,8 +86,17 @@ jobs:
           LEAGUES: ${{ github.event.inputs.leagues || '' }}
         run: |
           set -e
+          # tee output so a failing run can publish its tail as a check-run
+          # annotation (Actions logs are unreachable from the sandbox)
           run_mod() {  # $1 = module, $2 = extra args
-            python -m "$1" $2
+            set +e
+            python -m "$1" $2 2>&1 | tee -a collect_out.log
+            local rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -ne 0 ]; then
+              echo "::error title=$1 exited $rc::$(tail -c 3000 collect_out.log | tr '\n' ' ')"
+              exit "$rc"
+            fi
           }
           EXTRA=""
           [ -n "$START" ] && EXTRA="$EXTRA --start $START"
