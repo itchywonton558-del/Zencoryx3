@@ -3689,7 +3689,7 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 |---|---|---|---|
 | 1BC-01 | NBA CDN freshness fixture repair and stale-schedule fail-closed regression | combined fixture repair done in PR #163; additional stale regression in follow-up PR #165 | `tests/test_nba_cdn.py` (only the new stale test in this follow-up) |
 | 1BC-02 | Atomic live-console refresh and deployment | done in PR #163; Pages run `50402908574` succeeded | no files in this follow-up; owner PR #163 |
-| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | local verification done; PR #165 ready for final CI/merge | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
+| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | done: PR #165 merged `ea86640`; CI and replacement Pages deploy plus live probe passed | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
 | 1BC-04 | Handoff: make the demo-summary safety assertion valid for both authenticated and unauthenticated observed states, requiring reconciliation when authenticated | done; focused 11 tests and full 701 tests + 15 subtests passed | `tests/test_a8bcc84c_demo_safety.py` |
 
 **1BC-04 handoff:** the file's last commit was `5000337826` at 2026-12-18T02:59:35Z, over 60 minutes ago, and no open PR touches it. Only the test is in scope; the observed demo summary, workflows, runner, credentials, and orders are not changed.
@@ -3698,5 +3698,10 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 - Focused demo-safety + NBA tests: **11 passed**. Full Python suites: **701 passed, 15 subtests passed**.
 - `pipeline.cli check-site`: ok, 32 pages, 28/28 JSON, zero secret hits, ledger and eight preregistrations verified. Headless smoke: all 32 pages clean; tracker, browser ledger, and link checks passed.
 - No demo data, workflow, credential, strategy, or order behavior was changed by 1BC-04.
+
+### 1BC final integration (2026-12-18T22:45Z)
+- PR #165 merged as `ea866400ea0cc458e09f08c41d79f970665bddc0` at 22:44:35Z. PR CI `50403842903` and post-merge main CI `50404209926` passed.
+- First post-merge Pages run `50404207765` was canceled for a higher-priority request. Replacement Pages run `50404280593` succeeded on `3380b118af746b8410b73001b75f5b86d8ecfdd6`; Pages API reported `built` at 22:45:42Z and live probe `50404474834` passed.
+- PR #164 now conflicts in the two repaired test files. Its owner was asked to rebase and preserve both sessions' assertions by union; no performance-audit files were changed by 1BC.
 
 Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
