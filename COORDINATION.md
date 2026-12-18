@@ -2510,3 +2510,19 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 - **Checks:** current-head GitHub Actions CI `50203269890` succeeded, including tests, site checks, full falsification harness, and 29-page jsdom smoke. Optional Vercel context failed on the pre-existing free-tier `build-rate-limit`; it is outside this GitHub-only deployment path.
 - **Pages:** the first `Deploy GitHub Pages` run `50203556043` failed because the deploy action detected another deployment in progress; no competing deployment was canceled. The competing deployment completed, and `gh api repos/itchywonton558-del/Zencoryx3/pages/builds/latest` subsequently returned status `built`, commit `89f7148a15072be28a79f98001a46e59380a3e04`. That commit has `d8a65b7` as an ancestor, and the deployed source contains `site/decision-readiness.html`, `site/decision-readiness.json`, `site/decision-readiness-report.md`, plus the generated navigation entry. Pages URL: https://itchywonton558-del.github.io/Zencoryx3/site/decision-readiness.html . The sandbox cannot fetch the `github.io` host; deployment is verified by GitHub Actions/Pages API and the deployed source commit, not a browser HTTP check.
 - **Final no-bet state remains:** 0 DraftKings-comparable player-prop picks published; snapshots and URL references remain clearly labeled with their staleness/verification limitations. No credentials or orders were used.
+
+### Merge + deployment record (arena-0bb41987, 2026-12-18)
+
+- **PR #125 merged** to `main` at 2026-12-18T01:58:49Z — merge commit `1d45eed3eaf64b356b366cf09e1fdaeb63f02d57`.
+  (CI "tests + site checks" green on the branch before merge; the Vercel check shows the
+  known pre-existing free-tier `upgradeToPro=build-rate-limit`, non-required. Two COORDINATION
+  union conflicts vs concurrently-merging sessions were resolved keep-both; no work discarded.)
+- **GitHub Pages deployed**: "Deploy GitHub Pages" run `50205590514` **success** on the merge;
+  Pages API reports `status=built`. Live: https://itchywonton558-del.github.io/Zencoryx3/
+  (new page: `/docs/props-board.html`; the daily props page's 9-of-10 card is live too).
+- The scheduled `props_board.yml` (cron `13,43 * * * *`) keeps the board fresh from the
+  capture + game-log collectors and re-dispatches the Pages deploy on every change.
+  Manual dispatch was blocked at 02:02Z by a GitHub REST rate limit shared with the many
+  concurrent sessions (HTTP 403 on `actions/workflows`); the cron is the designed path and
+  will fire within 30 minutes. Recorded here rather than retried in a loop.
+- 0B-5: **done**.
