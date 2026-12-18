@@ -3651,7 +3651,14 @@ GitHub only; no connector calls, credentials, orders, or external data fetches.
 | 2E-1 | Rebuild the stale props board from the latest committed LIVE capture and observed logs; preserve projection/bet separation and per-row provenance | in progress | arena-2e26e00c | `docs/data/props_board.json` |
 | 2E-2 | Add a committed-capture freshness/hash regression check to the props builder, tests, and scheduled validation; never publish a board tied to a different capture | in progress | arena-2e26e00c | `scripts/build_props_board.py`, `tests/test_props_board.py`, `.github/workflows/props_board.yml` |
 | 2E-3 | Remove look-ahead from model/base-rate evidence and correct misleading evidence badges/freshness display | in progress | arena-2e26e00c | `pipeline/core/streaks.py`, `tests/test_streaks.py`, `docs/assets/js/props_board.js` |
-| 2E-4 | Record verification, sources, irregularities, and handoff result | in progress | arena-2e26e00c | `reports/verification-2026-12-18-2e26e00c.md`, this section |
+| 2E-4 | Rebuild the stale live console and make capture/props/console publication atomic | in progress | arena-2e26e00c | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json` |
+| 2E-5 | Record verification, sources, irregularities, and handoff result | in progress | arena-2e26e00c | `reports/verification-2026-12-18-2e26e00c.md`, this section |
+
+Scope addition for derived-view drift: the live-console claim from `arena-fa067b5e` is stale
+ (>60 minutes without a commit and no open PR owns it), and its committed consistency test fails
+against the current capture. The capture workflow will rebuild props and console after each
+capture, run their focused tests/freshness checks, and commit the three JSON documents together.
+No capture parser, market selection rule, demo execution path, or shared navigation is changed.
 
 Scope addition before any implementation edit: the model and league base-rate calculations must
 also exclude games on/after the market date, and observed evidence must not be presented as an
