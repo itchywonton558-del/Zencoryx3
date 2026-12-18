@@ -2035,3 +2035,35 @@ https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session
   deployment for this repo is claimed.
 - Integration was rebased onto `origin/main` `126103b` without conflicts. Generated timestamp-only
   changes were reverted. Merge result and Pages deployment will be appended after the merge.
+
+---
+
+## Session `arena/0bb41987` — 2026-12-18 (9-of-10 props evidence engine + daily props board)
+
+Fixed Arena branch: `arena/0bb41987-zencoryx3`. Active-session scopes checked immediately
+before this claim (2026-12-18): `arena/c4ab8e31` (Kalshi capture repair + edge board +
+build_injuries), `arena/e5902e60` (injury provenance repair), `arena/b096bba1`
+(decision-readiness audit, new files), `arena/78139d76` (credential-flow audit, report only),
+`arena-416b549b` / `arena/dc6d5d56` (demo-safety audit), `arena/8d465bee` (demo-cycle
+credential hardening). **None owns the props/streak/parlay surface below.** Game-log
+collection (`pipeline/collectors/nba_web.py` + `nba_web_collect.yml`) is untouched and
+credited to its authors; this session only reads its outputs.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 0B-1 | 9-of-10 streak evidence engine: per-player last-10 "cleared the line" evaluation over observed game logs + a market strike (candidate generator only, per frozen prereg S1), Wilson bounds, luck z-score, binomial selection-noise correction; fail-closed under 10 lined games | in progress | arena-0bb41987 | `pipeline/core/streaks.py` (new), `tests/test_streaks.py` (new) |
+| 0B-2 | Daily props board builder: join LIVE Kalshi demo prop markets (strike + book) to OBSERVED player logs; per-row provenance (source_url + retrieved_at); naive-product vs measured-ρ parlay prices printed side by side (G6); DraftKings column blank + flagged (F-02/F-06 rule) | in progress | arena-0bb41987 | `scripts/build_props_board.py` (new), `docs/data/props_board.json` (generated), `tests/test_props_board.py` (new) |
+| 0B-3 | Publish the board: dedicated `docs/props-board.html` + renderer, and the existing 9-of-10 parlay card on `docs/props.html` reads the new evidence file instead of staying empty | pending | arena-0bb41987 | `docs/props-board.html` (new), `docs/assets/js/props_board.js` (new), `docs/props.html`, `docs/assets/js/props.js` (9-of-10 card section only), `docs/assets/js/site.js` (one nav append only, K04 pattern) |
+| 0B-4 | Daily scheduled rebuild of the board on GitHub runners (public data only, no credentials, no orders, `[skip ci]` data commit + explicit Pages dispatch, fail-closed) | pending | arena-0bb41987 | `.github/workflows/props_board.yml` (new) |
+| 0B-5 | Verification (pytest suites, row-sourced auditor, site checks, link check), evidence report, PR → main, merge, Pages confirmation, record here | pending | arena-0bb41987 | `reports/verification-2026-12-18-0bb41987.md` (new), this section |
+
+Hard boundaries: GitHub + local repository evidence only; no connected-app writes; no
+credential reads/writes/dispatch; no demo or real orders in this session's code paths (the
+board is a decision surface, execution stays behind the existing gated demo path). The
+chat-exposed key is not used or stored. No strategy threshold is changed after seeing
+results (prereg `prereg/S1_nine_of_ten.json` + `PRE_REGISTRATIONS/S1-prop-9of10-edge.md`
+are read as frozen). Synthetic fixtures never overwrite observed captures. Every published
+value keeps its direct source URL or stays null with a flag. Cross-scope needs are logged as
+requests below instead of editing.
+
+- 2026-12-18 (0bb41987): claim written and pushed before any implementation file change.
