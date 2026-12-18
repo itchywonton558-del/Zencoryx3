@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:21:06Z",
+ "generated_at": "2026-12-18T01:46:52Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -11,12 +11,12 @@
   "sources_validated": 12,
   "datasets_gated": 8,
   "datasets_publishable": 1,
-  "injury_reports_stored": 16,
+  "injury_reports_stored": 20,
   "picks_published": 0,
   "projections_published": 0,
-  "strategies_preregistered": 7,
+  "strategies_preregistered": 8,
   "lab_rows_simulated": 7,
-  "ledger_entries": 25,
+  "ledger_entries": 23,
   "paper_trades": 17
  },
  "surfaces": {
@@ -36,37 +36,39 @@
   "note": "see sources.json probe block + artifacts/kalshi_live.json"
  },
  "paper_headline": {
-  "equity": 979.92,
-  "roi": -0.6173,
+  "equity": 964.52,
+  "roi": -1.0,
   "trades": 17,
   "data_class": "SIMULATED"
  },
  "integrity": {
   "ledger_ok": true,
-  "ledger_head": "0c265d1487e6d80fba176160a0f36293c89c981fc92941c50a0b4eb6599d5013"
+  "ledger_head": "d61719966ac0176f42b26e6e3a5385f993c672fb171636a253976959ea64f61a"
  },
  "data_files": {
   "edge_board.json": 54426,
   "events.json": 443008,
   "falsification.json": 15427,
   "flagged.json": 17699,
-  "injuries.json": 19193,
-  "kalshi_sports.json": 1081102,
-  "ledger.json": 15356,
+  "game_logs.json": 521,
+  "injuries.json": 20721,
+  "kalshi_sports.json": 1434043,
+  "ledger.json": 14178,
   "market_lab.json": 393223,
   "markets.json": 236873,
-  "paper.json": 17379,
+  "paper.json": 17099,
   "picks.json": 3435,
   "projections.json": 635,
+  "props_9of10.json": 10641,
   "rotations.json": 7223,
-  "slate.json": 295419,
+  "slate.json": 295165,
   "sources.json": 47036,
   "status.json": 1754,
-  "strategies.json": 37959,
+  "strategies.json": 39917,
   "validation.json": 10822,
   "verification.json": 10316,
   "verified_addendum_2026_12_17.json": 32142,
   "verified_slate.json": 69076
  },
- "build_hash": "bc3112651fab7e9393253c83aa7395b98e790dfbcb8c755c2effb457a24eb906"
+ "build_hash": "0785f1a109bdd6769e21c1f8a725852566fa0359278b3d2c68f8007c3018bd7c"
 }

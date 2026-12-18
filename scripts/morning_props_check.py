@@ -551,6 +551,31 @@ def main() -> int:
     with open(os.path.join(ROOT, "data", "site", "props_model_validation.json"), "w") as f:
         json.dump(validation, f, indent=1)
 
+    # Append-only pass history: every pass keeps its own findings so later passes
+    # never erase earlier evidence (and the promotion gate can count over them).
+    history_path = os.path.join(ROOT, "data", "site", "props_passes.jsonl")
+    notable = [r for r in analysis_rows
+               if r.get("nine_of_ten") or r.get("verdict") == "projection-publishable"]
+    with open(history_path, "a") as f:
+        f.write(json.dumps({
+            "generated_at": generated,
+            "capture_generated_at": capture.get("generated_at"),
+            "counts": doc_props["counts"],
+            "paper": {k: paper.get(k) for k in ("sealed_this_pass", "settled_total",
+                                                "wins", "losses", "voids", "net_pnl_usd")},
+            "validation_brier": validation.get("brier_mean"),
+            "validation_brier_base": validation.get("brier_base_rate"),
+            "validation_scored": validation.get("counts", {}).get("scored"),
+            "notable_rows": [{
+                "ticker": r.get("ticker"), "player": r.get("player"),
+                "stat": r.get("stat"), "threshold": r.get("threshold"),
+                "clears_last_n": r.get("clears_last_n"), "games_logged": r.get("games_logged"),
+                "nine_of_ten": r.get("nine_of_ten"), "verdict": r.get("verdict"),
+                "edge_vs_ask": r.get("edge_vs_ask"), "yes_ask": r.get("yes_ask"),
+                "source_url": r.get("source_url"),
+            } for r in notable],
+        }) + "\n")
+
     print(json.dumps({
         "markets_scanned": doc_props["counts"]["markets_scanned"],
         "projection_publishable": doc_props["counts"]["projection_publishable"],

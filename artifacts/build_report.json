@@ -1,11 +1,12 @@
 {
-  "built_at": "2026-12-18T01:21:06Z",
-  "duration_ms": 216,
+  "built_at": "2026-12-18T01:46:52Z",
+  "duration_ms": 184,
   "files": [
     "edge_board.json",
     "events.json",
     "falsification.json",
     "flagged.json",
+    "game_logs.json",
     "injuries.json",
     "kalshi_sports.json",
     "ledger.json",
@@ -14,6 +15,7 @@
     "paper.json",
     "picks.json",
     "projections.json",
+    "props_9of10.json",
     "rotations.json",
     "slate.json",
     "sources.json",
