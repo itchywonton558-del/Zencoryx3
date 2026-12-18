@@ -3650,7 +3650,13 @@ GitHub only; no connector calls, credentials, orders, or external data fetches.
 |---|---|---|---|---|
 | 2E-1 | Rebuild the stale props board from the latest committed LIVE capture and observed logs; preserve projection/bet separation and per-row provenance | in progress | arena-2e26e00c | `docs/data/props_board.json` |
 | 2E-2 | Add a committed-capture freshness/hash regression check to the props builder, tests, and scheduled validation; never publish a board tied to a different capture | in progress | arena-2e26e00c | `scripts/build_props_board.py`, `tests/test_props_board.py`, `.github/workflows/props_board.yml` |
-| 2E-3 | Record verification, sources, irregularities, and handoff result | in progress | arena-2e26e00c | `reports/verification-2026-12-18-2e26e00c.md`, this section |
+| 2E-3 | Remove look-ahead from model/base-rate evidence and correct misleading evidence badges/freshness display | in progress | arena-2e26e00c | `pipeline/core/streaks.py`, `tests/test_streaks.py`, `docs/assets/js/props_board.js` |
+| 2E-4 | Record verification, sources, irregularities, and handoff result | in progress | arena-2e26e00c | `reports/verification-2026-12-18-2e26e00c.md`, this section |
+
+Scope addition before any implementation edit: the model and league base-rate calculations must
+also exclude games on/after the market date, and observed evidence must not be presented as an
+account-verified result or as synthetic data. No strategy threshold, candidate definition, price,
+or settlement rule is changed.
 
 Handoff rationale: the earlier props-board claims (`arena-0bb41987`, `arena-176d26d3`) are marked
 done/merged; the published board was generated at `2026-12-18T19:43:25Z` from capture
