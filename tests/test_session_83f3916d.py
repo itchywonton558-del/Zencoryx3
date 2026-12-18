@@ -75,6 +75,20 @@ def test_source_field_url_is_recognized_as_provenance():
     assert V.classify_row({"source": "UNVERIFIED"}, "$.rows[0]", False) == "flagged"
 
 
+def test_draftkings_hosts_are_allowlisted_without_accepting_lookalikes():
+    official_urls = (
+        "https://sportsbook.draftkings.com/leagues/basketball/nba",
+        "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+    )
+    for url in official_urls:
+        assert V.is_official_source_url(url)
+        assert V.classify_row({"source_url": url}, "$.sources[0]", False) == "sourced"
+
+    assert not V.is_official_source_url("https://sportsbook.draftkings.com.attacker.example/path")
+    assert not V.is_official_source_url("https://sportsbook-nash.draftkings.com.attacker.example/path")
+    assert not V.is_official_source_url("http://sportsbook.draftkings.com/leagues/basketball/nba")
+
+
 def test_every_row_sourced_or_flagged():
     res = V.audit_rows()
     totals = res["totals"]

@@ -39,6 +39,7 @@ OUT_PAGE = ROOT / "docs" / "session-83f3916d.html"
 OFFICIAL_HOSTS = (
     "nba.com", "official.nba.com", "cdn.nba.com",
     "nfl.com", "ncaa.com", "espn.com", "wnba.com",
+    "sportsbook.draftkings.com", "sportsbook-nash.draftkings.com",
     "kalshi.com", "demo-api.kalshi.co", "external-api.demo.kalshi.co",
     "docs.kalshi.com", "pro.kalshi.com",
     "github.com", "github.io",
