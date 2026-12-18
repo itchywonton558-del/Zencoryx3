@@ -12,6 +12,7 @@
       ["projections.html", "Projections (safe)"],
       ["picks.html", "Picks (gated)"],
       ["props.html", "Daily props & parlays"],
+      ["props-board.html", "9-of-10 board (evidence)"],
       ["flagged.html", "Flagged for review"],
     ]},
     { label: "Data", links: [

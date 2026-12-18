@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9-of-10 board (evidence) · Zencoryx3</title>
+<meta name="description" content="Per-player last-10 evidence behind every prop candidate: which lines were cleared in 9 of the last 10 games, how surprising that is, and the naive-vs-measured-ρ parlay pricing. Projection surface only.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Projection surface · evidence behind the daily parlay card</p>
+    <h1>9-of-10 board</h1>
+    <p class="lede">
+      For every live player prop: did the player <strong>clear this exact line in 9 of his last 10
+      games</strong>, and how surprising is that streak once selection is priced in? This page is
+      the evidence layer of the daily card — it is a <em>candidate generator</em>, not a bet
+      surface. Rows where a verified input does not exist stay blank and flagged.
+    </p>
+  </section>
+
+  <div id="board-stats"></div>
+  <div id="board-note"></div>
+
+  <h2>Prop evidence rows</h2>
+  <p class="prose">
+    One row per live prop market. <code>clears</code> counts the last 10 appeared games (DNP games
+    are excluded and shown in the window detail — the frozen settlement rule treats a DNP as void).
+    <code>sel&nbsp;p</code> is P(a 9-of-10 run happens by chance at the league base rate for the same
+    line): a hot streak without edge is exactly what this column exists to expose.
+  </p>
+  <div class="chip-row" id="league-filter"></div>
+  <div id="rows-table"></div>
+
+  <h2>Candidate windows — the games behind the streak</h2>
+  <p class="prose">
+    The actual last-10 window for every 9-of-10 candidate, game by game, each with the official
+    box-score link it was taken from. Nothing on this page is inferred from averages.
+  </p>
+  <div id="windows"></div>
+
+  <h2>Parlay card — priced both ways (G6)</h2>
+  <p class="prose">
+    Every card prints the <strong>naive product</strong> of the legs' clear rates next to the
+    <strong>Gaussian-copula price at the measured ρ</strong> (phi coefficient of the legs' co-clear
+    outcomes, shrunk n/(n+30) toward 0). A quote that carried only the product would be refused.
+  </p>
+  <div id="parlay-cards"></div>
+
+  <h2>What this board is not</h2>
+  <div id="gates-note"></div>
+
+  <h2>Methodology &amp; flags</h2>
+  <div id="methodology"></div>
+
+  <h2>Provenance</h2>
+  <p class="prose">Every request behind this document, with retrieval time and SHA-256 where recorded.</p>
+  <div id="provenance"></div>
+
+  <footer id="page-footer"></footer>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/props_board.js"></script>
+</body>
+</html>
