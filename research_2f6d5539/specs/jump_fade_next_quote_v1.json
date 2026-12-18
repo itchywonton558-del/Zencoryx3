@@ -1,0 +1,106 @@
+{
+  "id": "jump_fade_next_quote_v1",
+  "title": "Fade a 10c jump at the next strictly later snapshot",
+  "frozen_at": "2026-12-18T22:44:06Z",
+  "created_before_first_replay": true,
+  "same_execution_spec_result_viewed_before_freeze": false,
+  "hypothesis": "A jump of at least 10 cents overshoots. Buying the opposite side at the next strictly later recorded ask, rather than at the signal timestamp, earns positive net PnL after taker fees when held to verified settlement.",
+  "signal": {
+    "rule": "jump_fade_next_quote",
+    "text": "Use only explicit active snapshot_30m rows. Reference price is the YES bid/ask mid when both are valid and ordered. For the first qualifying jump in each market, abs(mid[t]-mid[t-1]) >= 10 cents with 0 < gap <= 75 minutes. delta > 0 buys NO; delta < 0 buys YES. The immediate next strictly later snapshot is the sole entry opportunity; if it cannot fill, the market is skipped and no later entry is chased."
+  },
+  "thresholds": {
+    "jump_cents": 10.0,
+    "max_signal_gap_min": 75.0,
+    "max_entry_lag_min": 75.0,
+    "contracts": 1,
+    "adverse_slippage_stress_cents": 1.0
+  },
+  "universe": {
+    "source": "snapshot_30m only; no candlestick-derived quotes; explicit include_series whitelist selected from pre-outcome coverage (at least one multi-snapshot ticker), not from returns",
+    "ticks_path": "data/site/kalshi/ticks.jsonl",
+    "ticks_sha256": "b4c9de03cb6e88c00bbe8e78bd9a070745d20470b996263e1b6ef6ffa7da1341",
+    "resolutions_path": "data/marketlab/resolutions.json",
+    "resolutions_sha256": "bccffbd4e72f9efab23346c9b037f0e5b950b14c6a0c1dfb660939ac9ad3f3e5",
+    "exclude_ticker_prefixes": [
+      "KXMVE"
+    ],
+    "first_qualifying_jump_per_market": true,
+    "one_position_per_market_per_strategy": true,
+    "open_signals_are_reported_separately": true,
+    "include_series": [
+      "KXNBA2D",
+      "KXNBA3D",
+      "KXNBA3PT",
+      "KXNBAAST",
+      "KXNBABLK",
+      "KXNBAGAME",
+      "KXNBAPRA",
+      "KXNBAPTS",
+      "KXNBAREB",
+      "KXNBASPREAD",
+      "KXNBASTL",
+      "KXNBASTOCK",
+      "KXNBATEAMTOTAL",
+      "KXNBATOTAL",
+      "KXNCAAMBSPREAD",
+      "KXNCAAMBTOTAL",
+      "KXNCAAWBSPREAD",
+      "KXNCAAWBTOTAL",
+      "KXNFLFIRSTTD",
+      "KXNFLREC",
+      "KXNFLRECYDS",
+      "KXNFLRECYDSPROT",
+      "KXNFLRRYDS",
+      "KXNFLRSHATT",
+      "KXNFLRSHYDS",
+      "KXNFLSPREAD",
+      "KXNFLTD",
+      "KXNFLTEAMTOTAL",
+      "KXNFLTOTAL"
+    ],
+    "selection_rule": "Included only the 29 explicitly listed NBA/NFL/NCAA men/NCAA women series with at least one multi-snapshot ticker in the pinned raw input. Single-snapshot-only series and all non-listed markets are excluded before signal evaluation. KXMVE remains excluded defensively.",
+    "fee_schedule_path": "research_2f6d5539/evidence/fee_schedule.json",
+    "fee_schedule_sha256": "ad05c0e5ab25fc5d6b5f3aa057eae8c361c70786db678225c045c11bdd12c65a"
+  },
+  "entry_model": {
+    "side": "taker",
+    "price": "chosen-side ask at the immediate next strictly later snapshot",
+    "execution_lag": "strictly greater than zero and <= 75 minutes",
+    "status": "signal and entry rows must both say active; entry timestamp must be strictly before the snapshot row close_time; for a graded market, the verified resolution close_time must also be strictly after entry",
+    "liquidity": "if chosen-side ask size is present it must be >= 1 contract; size zero skips the fill; missing size permits a simulated fill only as liquidity_unverified",
+    "fee": {
+      "coefficient": "0.07",
+      "multiplier": "Per-series taker_multiplier from the pinned official demo fee evidence; never a universal assumption.",
+      "formula_dollars": "raw_fee = M * 0.07 * C * P * (1-P); positionCost = C*P; rounded_total = ceil((positionCost+raw_fee)/0.0001)*0.0001; fee = rounded_total-positionCost",
+      "rounding": "Combined positionCost + fee rounds UP to a $0.0001 centicent; fee-only rounding is not substituted for non-aligned prices.",
+      "schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "evidence_path": "research_2f6d5539/evidence/fee_schedule.json",
+      "evidence_sha256": "ad05c0e5ab25fc5d6b5f3aa057eae8c361c70786db678225c045c11bdd12c65a",
+      "change_policy": "Missing metadata, non-quadratic fee type, invalid multiplier, or any series/event fee change touching an included market fails closed."
+    },
+    "look_ahead": "signal uses rows <= t; entry uses only the immediate next row > t; no same-timestamp or later-quote selection"
+  },
+  "settlement_rule": "Hold to settlement. Grade only when the pinned resolutions file marks the exact ticker verified=true, status=finalized, result in {yes,no}, with source_url, fetched_at and close_time, and with entry_ts < close_time <= fetched_at. Winning side pays 100 cents; losing side pays zero. Entry price and entry taker fee are sunk; there is no settlement fee. Unresolved or unverified positions remain open with null PnL and are never counted as wins, losses, staked PnL or ROI.",
+  "gates": {
+    "G0_provenance": "all input and spec hashes match; every graded row satisfies the settlement rule",
+    "G1_sample": "at least 30 graded trades",
+    "G2_liquidity": "at least 30 graded entries have displayed size >= 1 and no more than 50% of graded entries are liquidity_unverified",
+    "G3_net_pnl": "net PnL after fees is > 0",
+    "G4_slippage": "net PnL remains > 0 after charging every entry 1 additional adverse cent",
+    "G5_cluster_bootstrap": "one-sided 95% event-cluster bootstrap lower bound for total net PnL is > 0",
+    "G6_multiple_testing": "one-sided Bonferroni lower bound at alpha=0.05/2 is > 0",
+    "G7_chronological": "at least 10 graded trades per half and both chronological halves have net PnL > 0",
+    "G8_concentration": "at least 3 topics, no topic contributes > 80% of positive topic PnL, and net PnL remains > 0 after removing the single best trade",
+    "promotion": "promising requires G0-G5 and G7-G8; robust additionally requires G6; not_evaluable never counts as pass"
+  },
+  "analysis": {
+    "bootstrap_unit": "event_ticker cluster, retaining every trade in a sampled cluster",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261218,
+    "correlation": "report pairwise per-ticker and UTC-day Pearson PnL correlations with common-sample counts; null when fewer than 5 common observations or zero variance",
+    "luck": "report mean-PnL z-score as descriptive only; promotion depends on cluster uncertainty, chronological split, slippage and concentration gates rather than a claim that luck is removed"
+  },
+  "pre_replay_revision": 3,
+  "revision_reason": "Before any PnL replay: restricted universe to 29 coverage-eligible sports series with pinned official fee metadata; implemented series multipliers and combined positionCost+fee centicent rounding; fail closed on unmodeled fee changes."
+}

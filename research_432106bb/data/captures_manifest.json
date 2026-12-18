@@ -1,0 +1,167 @@
+[
+ {
+  "commit": "636e67f02b37eb7e40422a232ab5a554ec6b9a3c",
+  "blob_sha": "d1fdc811bca3c7c0ef00e66a9b9bb206a11673a1",
+  "file_status": "added",
+  "generated_at": null,
+  "tickers_with_history": 0,
+  "history_points": 0,
+  "markets": 0,
+  "resolutions": 0,
+  "bytes": 938
+ },
+ {
+  "commit": "3ed515dd6f17a8ead5c8af70e079421e3cb475f0",
+  "blob_sha": "9c307e4909a9de032c90d07174dd2a5688395506",
+  "file_status": "modified",
+  "generated_at": "2026-12-17T03:41:08Z",
+  "tickers_with_history": 12,
+  "history_points": 2420,
+  "markets": 12,
+  "resolutions": 50,
+  "bytes": 450263
+ },
+ {
+  "commit": "f518fbed3371a06f41651df53b38c5da9eb27e75",
+  "blob_sha": "2dd26ac11f9e6aa55a3b6d502af0c6724d019f3a",
+  "file_status": "modified",
+  "generated_at": "2026-12-17T03:44:24Z",
+  "tickers_with_history": 12,
+  "history_points": 2485,
+  "markets": 12,
+  "resolutions": 50,
+  "bytes": 468175
+ },
+ {
+  "commit": "397c9826e827ca060eca524597b592db52429e4d",
+  "blob_sha": "d4b129f0dc90ae5a238d4267542131fe3970baee",
+  "file_status": "modified",
+  "generated_at": "2026-12-17T03:49:01Z",
+  "tickers_with_history": 20,
+  "history_points": 3523,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 647562
+ },
+ {
+  "commit": "f86e75453f1a348288c981160ba4ec3132eedfd0",
+  "blob_sha": "f227f1c44ee235e8d3daf6eca53d7e02e0b5b14e",
+  "file_status": "modified",
+  "generated_at": "2026-12-17T03:52:41Z",
+  "tickers_with_history": 20,
+  "history_points": 2976,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 573688
+ },
+ {
+  "commit": "f24cd93a1af9d5f9b5d515581ace14926a4e9482",
+  "blob_sha": "d50b9faae827afe3e20933c124deff6e38c80bcc",
+  "file_status": "modified",
+  "generated_at": "2026-12-17T10:45:44Z",
+  "tickers_with_history": 20,
+  "history_points": 4498,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 773762
+ },
+ {
+  "commit": "d72e40e0f83fb917bf08d11fcc87989c13abc72e",
+  "blob_sha": "ef8439cd200c14eee4714c670f2a770a2410e766",
+  "file_status": "modified",
+  "generated_at": "2026-12-17T15:35:20Z",
+  "tickers_with_history": 20,
+  "history_points": 6678,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 1081102
+ },
+ {
+  "commit": "4e008b32fdbc4d1257749e3c66efbd773da0fc3e",
+  "blob_sha": "7a3ff31dcc4c12ac15b8e8002bbb13f56d419cd4",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T01:29:57Z",
+  "tickers_with_history": 20,
+  "history_points": 9048,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 1414386
+ },
+ {
+  "commit": "d2b7331890babfad8acd5f794a7ea2410dea49d2",
+  "blob_sha": "caea42ea3a6dbfd1238438c6f2a75dd111ba86d3",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T02:59:55Z",
+  "tickers_with_history": 20,
+  "history_points": 9815,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 1536920
+ },
+ {
+  "commit": "f1d657b0c71381652fbce1a822bcafb568166dec",
+  "blob_sha": "a20da374d3795ad521a9f1e25c27f91401ad1bf6",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T03:03:39Z",
+  "tickers_with_history": 20,
+  "history_points": 9914,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 1550156
+ },
+ {
+  "commit": "610af1750bfb368f420ff3aeb396560bf0eaad85",
+  "blob_sha": "df9c94563043bd5f2aed2053762325c11362a113",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T03:45:42Z",
+  "tickers_with_history": 48,
+  "history_points": 11671,
+  "markets": 48,
+  "resolutions": 50,
+  "bytes": 1868149
+ },
+ {
+  "commit": "e13b7255614b197dc3252a99088cbdad5002061e",
+  "blob_sha": "922c4667ed9e4132a2e676f1d76471e123515c7b",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T06:13:04Z",
+  "tickers_with_history": 23,
+  "history_points": 9587,
+  "markets": 23,
+  "resolutions": 50,
+  "bytes": 1500787
+ },
+ {
+  "commit": "3d8d712673d7cf7e8f33a7fa26bd480318bd6e8d",
+  "blob_sha": "a6cf9b1a3eb135ab0f2e430627568a8032d0e6cd",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T13:11:18Z",
+  "tickers_with_history": 20,
+  "history_points": 10392,
+  "markets": 20,
+  "resolutions": 50,
+  "bytes": 1601258
+ },
+ {
+  "commit": "0529c1d41d7f7c3c0875718c78ea9632bfb662b9",
+  "blob_sha": "e3030e0d96905689c178264da72fa6217d3da94f",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T18:16:17Z",
+  "tickers_with_history": 24,
+  "history_points": 11875,
+  "markets": 24,
+  "resolutions": 50,
+  "bytes": 1816621
+ },
+ {
+  "commit": "a8af2f99a1ca5e06d0de03d83d80e078141016d2",
+  "blob_sha": "45b65d93200fd6bf8a364a3e9dcddde9a0490e64",
+  "file_status": "modified",
+  "generated_at": "2026-12-18T22:17:37Z",
+  "tickers_with_history": 48,
+  "history_points": 11781,
+  "markets": 48,
+  "resolutions": 50,
+  "bytes": 1883115
+ }
+]

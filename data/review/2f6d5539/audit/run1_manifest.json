@@ -1,0 +1,25 @@
+{
+  "schema": "research_2f6d5539/replay-audit/v1",
+  "run": 1,
+  "spec_revision": 3,
+  "spec_git_head": "2c8d1174a238fc09196350695b7258cfc6cb0387",
+  "report_sha256": "f33592ca447a011b1647a0758925ed07fe38c4cf5bd438fbdc9ce5a8c8d44e1e",
+  "trades_sha256": "e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe",
+  "skips_sha256": "32f6d98039c975b463e4030ab1e8b4e3ee9648f5641b2e44b9ad2412e869cf86",
+  "provenance_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "preserved_report": "data/review/2f6d5539/audit/run1_report.json",
+  "finding": "Implementation audit after run 1 found extra unregistered n>=30 and n_clusters>=5 conditions inside G5/G6. Revision 3 assigns the 30-trade requirement to G1 and defines G5/G6 by their computable lower bounds. G8 also labeled a known one-topic concentration result not_evaluable instead of fail.",
+  "correction_policy": "Preserve this run and its hashes; leave revision-3 spec files and all trade/PnL logic unchanged; align gate labels with the frozen text; add regression tests; rerun from the same pinned inputs under a new code commit.",
+  "run1_totals": {
+    "simulated_fills": 52,
+    "graded": 14,
+    "open": 38,
+    "net_pnl_cents_by_strategy": {
+      "jump_fade_next_quote_v1": -193.59,
+      "jump_momentum_next_quote_v1": 80.04
+    },
+    "promising": 0,
+    "robust": 0
+  },
+  "expected_effect": "No trade, PnL, or promotion change; only G5/G6/G8 status labels and details may change."
+}
