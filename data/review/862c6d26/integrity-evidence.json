@@ -5,6 +5,7 @@
     "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410598299"
   },
   "authentication_evidence_updated_at": "2026-12-18T23:29:47Z",
+  "claimed_file_hashes_unchanged_on_latest_main": true,
   "claimed_file_sha256": {
     "docs/assets/js/live.js": "bb2a8be47bba335340c358617f2379bdc8c8077c7b9d644e1651a079c733e2be",
     "pipeline/collectors/kalshi_live.py": "2cb6c3027da6c1e260279cbf306ad4120a3ebc7509f107e76041eb0d6b75ac3e",
@@ -33,6 +34,7 @@
     "owner_pr_required_check": "success",
     "request": "REQ-862-01",
     "resolution": {
+      "final_pr197_verification": "899 local tests + 15 subtests; push and PR CI success",
       "main_input_hashes": "ticks and resolutions both match",
       "merge_commit": "3d9acd6e4896c67cac8771e0c2c199442a0ac6d8",
       "pr": 200,
@@ -43,6 +45,31 @@
     }
   },
   "data_class": "LOCAL-ARITHMETIC-TEST-FIXTURE",
+  "final_integration": {
+    "live_probe_files_expected": 202,
+    "live_probe_files_served": 202,
+    "live_probe_head": "6aa57c8d2e18708164266f17e2c9405635314bd5",
+    "live_probe_marker_scope": "generic root-redirect/site-name ownership markers; not custom repair assertions",
+    "live_probe_markers_ok": 2,
+    "live_probe_markers_total": 2,
+    "live_probe_result": "success",
+    "live_probe_run": 50412336552,
+    "merge_commit": "6aa57c8d2e18708164266f17e2c9405635314bd5",
+    "merged_at": "2026-12-18T23:42:02Z",
+    "pages_head": "6aa57c8d2e18708164266f17e2c9405635314bd5",
+    "pages_result": "success",
+    "pages_run": 50412335396,
+    "pr": 197,
+    "pr_state": "MERGED",
+    "report_and_review_evidence_publication": "GitHub; not represented as separate Pages pages",
+    "tested_head": "dfc7a3749841a0e1e0da51256a075d3225938727"
+  },
+  "final_main_claimed_file_sha256": {
+    "docs/assets/js/live.js": "bb2a8be47bba335340c358617f2379bdc8c8077c7b9d644e1651a079c733e2be",
+    "pipeline/collectors/kalshi_live.py": "2cb6c3027da6c1e260279cbf306ad4120a3ebc7509f107e76041eb0d6b75ac3e",
+    "tests/test_kalshi_live.py": "d8515945d588c0b215eecc45668048c30fe1858696efea070aac92d97c5d707a",
+    "tools/assert_kalshi_tracker.mjs": "81261da5524a115e69b53fd1f43859a5f808a101278b3da9e8a1b536bc58a3f4"
+  },
   "fixture_scenarios": [
     {
       "book": {
@@ -545,7 +572,7 @@
     "uncharted_rows": 1
   },
   "generated_at": "2026-12-18T23:28:12Z",
-  "integration_head_at_verification_update": "8aae6c78b8f70af5d1dd9077325e74a904c33742",
+  "integration_head_at_verification_update": "dfc7a3749841a0e1e0da51256a075d3225938727",
   "is_live_market_evidence": false,
   "legacy_snapshot_audit": {
     "data_class": "LEGACY-UNVERIFIED",
@@ -803,8 +830,11 @@
     "No live Kalshi endpoint was fetched from this sandbox; fixture fields are official-shaped test inputs, not live verification.",
     "The legacy published snapshot remains unchanged and unverified until a fresh fail-closed GitHub-hosted capture regenerates it.",
     "No profitability, fill, settlement, or strategy-validation claim is made.",
-    "External connected apps were intentionally unused under the GitHub-only instruction; official links require manual review."
+    "External connected apps were intentionally unused under the GitHub-only instruction; official links require manual review.",
+    "The live probe markers are generic ownership checks, not custom assertions for this repair.",
+    "The Markdown report and data/review evidence are GitHub-published, not represented as separate Pages pages."
   ],
+  "merge_commit": "6aa57c8d2e18708164266f17e2c9405635314bd5",
   "orders_placed_by_this_session": 0,
   "schema": "kalshi-live-integrity-review/1",
   "session": "arena-862c6d26",
@@ -843,6 +873,7 @@
       ]
     },
     "current_head_github_ci": {
+      "head": "dfc7a3749841a0e1e0da51256a075d3225938727",
       "previous_runs": [
         50410704866,
         50410731768,
@@ -850,7 +881,9 @@
         50411168676
       ],
       "previous_status": "failed on cross-scope REQ-862-01",
-      "status": "pending"
+      "pull_request_run": 50411798200,
+      "push_run": 50411792491,
+      "status": "success"
     },
     "exact_integration_head": {
       "diagnostic_with_only_that_assertion_deselected": "897 passed, 1 skipped, 1 deselected, 15 subtests passed",
@@ -859,9 +892,17 @@
       "remaining_local_ci_battery": "passed: relay, preregistrations, builds, falsification, 112 unittest tests, compile/ledger/site checks, 37/37 pages, tracker, browser ledger",
       "unmodified_full_suite": "897 passed, 1 skipped, 15 subtests passed, 1 failed"
     },
+    "final_tested_head": {
+      "clean_rebuild_warning": "28 generated files only; 0 claimed-scope files; drift reverted",
+      "head": "dfc7a3749841a0e1e0da51256a075d3225938727",
+      "local_full_suite": "899 passed, 15 subtests passed",
+      "pull_request_ci": "success",
+      "push_ci": "success",
+      "remaining_local_ci_battery": "passed"
+    },
     "full_python_suite": {
       "result": "881 passed, 15 subtests passed",
-      "scope": "Pre-rebase code-identical worktree; current-head CI remains separately required"
+      "scope": "Historical pre-rebase code-identical checkpoint; not represented as final-head CI"
     },
     "headless_tracker": {
       "command": "node tools/assert_kalshi_tracker.mjs",
@@ -869,7 +910,7 @@
       "returncode": 0
     },
     "rebased_head_focused": {
-      "full_suite_and_ci": "pending",
+      "full_suite_and_ci": "superseded by final tested head dfc7a37: 899 local tests + 15 subtests and two green CI runs",
       "head": "8aae6c78b8f70af5d1dd9077325e74a904c33742",
       "includes": "previously failing robustness hash assertion + claimed collector/tracker suites",
       "result": "33 passed"
@@ -884,5 +925,5 @@
       "secret_scan_hits": 0
     }
   },
-  "verification_updated_at": "2026-12-18T23:37:44Z"
+  "verification_updated_at": "2026-12-18T23:45:26Z"
 }
