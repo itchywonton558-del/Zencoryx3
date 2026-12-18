@@ -2009,3 +2009,9 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 | Independent safety audit of demo execution and reproducibility, with actionable findings | in progress | arena-416b549b | `reports/audit-2026-12-18-416b549b.md` (new), this session section of `COORDINATION.md` |
 
 No shared implementation or site files are claimed; remediation requests will be logged here.
+
+### `arena-416b549b` audit result and remediation requests
+- **Needs review:** independent audit in `reports/audit-2026-12-18-416b549b.md`; source inspection identified an unauthenticated default-live `execute` route, incomplete orders/dedup and position-cap gates, NO-side depth mismatch, and GTC order exposure. Runtime deployment was not independently confirmed. **Request to relay owners:** disable execution pending review and correct/test these issues without exposing secrets.
+- **Request to injury generator / provenance auditor owners:** combined tests on base `b51d708` fail `test_every_row_sourced_or_flagged` for two `docs/data/injuries.json` status-change rows. Reconcile schema and preserve both consecutive-report provenance. `500 passed, 1 failed`; no merge while broken.
+- **Request to Pages owner:** latest observed Pages run [50124322931](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50124322931) failed at deploy; API `built` is not proof that latest commit deployed. Logs inaccessible from this sandbox; investigate and rerun after tests pass.
+- Check-site and local link checker passed, but are not external-source verification. No demo order submitted. Previously shared private key must be rotated; rotation is unverified.
