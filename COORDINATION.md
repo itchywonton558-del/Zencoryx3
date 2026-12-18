@@ -2034,4 +2034,14 @@ https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session
   rotation. Vercel was read-only; existing projects linked to other repositories, so no Vercel
   deployment for this repo is claimed.
 - Integration was rebased onto `origin/main` `126103b` without conflicts. Generated timestamp-only
-  changes were reverted. Merge result and Pages deployment will be appended after the merge.
+  changes were reverted.
+- **Merge result:** PR #111 was merged at `2026-12-18T01:22:04Z` as merge commit
+  `a6becb4c3e96f8be0bb4498df77a22a4f041097e`; it is an ancestor of current `main`.
+- **Merged-tree CI:** run `50200511917` completed successfully, including both Python suites,
+  relay tests, site checks, headless rendering, tracker checks, and browser ledger verification.
+- **Pages:** custom deploy run `50200511943` succeeded for the merge. A later scheduled commit's
+  artifact-upload attempt (`50200580950`) was cancelled when superseded; the subsequent built-in
+  deploy run `50200609018` succeeded and the Pages API reports `status=built` for `f1c0c71`
+  at `2026-12-18T01:23:12Z`. Live URL: https://itchywonton558-del.github.io/Zencoryx3/ .
+  Direct browser fetch is unavailable from this sandbox, so this confirmation uses Actions and
+  the GitHub Pages API rather than an asserted page render.
