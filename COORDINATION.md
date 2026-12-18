@@ -3638,3 +3638,24 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+---
+
+## Session `arena/2e26e00c-zencoryx3` — 2026-12-18 (props freshness handoff)
+
+Fixed Arena branch: `arena/2e26e00c-zencoryx3`; base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+GitHub only; no connector calls, credentials, orders, or external data fetches.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 2E-1 | Rebuild the stale props board from the latest committed LIVE capture and observed logs; preserve projection/bet separation and per-row provenance | in progress | arena-2e26e00c | `docs/data/props_board.json` |
+| 2E-2 | Add a committed-capture freshness/hash regression check to the props builder, tests, and scheduled validation; never publish a board tied to a different capture | in progress | arena-2e26e00c | `scripts/build_props_board.py`, `tests/test_props_board.py`, `.github/workflows/props_board.yml` |
+| 2E-3 | Record verification, sources, irregularities, and handoff result | in progress | arena-2e26e00c | `reports/verification-2026-12-18-2e26e00c.md`, this section |
+
+Handoff rationale: the earlier props-board claims (`arena-0bb41987`, `arena-176d26d3`) are marked
+done/merged; the published board was generated at `2026-12-18T19:43:25Z` from capture
+`2026-12-18T18:16:17Z`, while the current committed capture is `2026-12-18T22:17:37Z` and
+contains 32 prop markets. The earlier claims have no commits in the last 60 minutes and no open
+PR owns this scope. This is a narrow handoff under the board's stale-claim rule. Shared navigation,
+`pipeline/**`, `scripts/kalshi_sports.py`, live-console files, and other sessions' files are not
+edited. Any cross-scope need will be logged here rather than changed.
