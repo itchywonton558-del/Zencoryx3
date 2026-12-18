@@ -118,6 +118,6 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
 
 ## Integration record
 
-Pending at report creation: open the PR from this fixed branch, run GitHub CI, rebase/merge
-without discarding concurrent work, and confirm the Pages deployment. This section must be
-updated with the actual PR/run results rather than inferred.
+PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) was opened from this fixed
+branch. GitHub CI, merge, and Pages deployment are pending; the actual run results must be
+appended here rather than inferred.

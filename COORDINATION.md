@@ -3693,3 +3693,6 @@ owns the NBA fixture repair and explicitly leaves the console to #163; PR #166 a
 capture workflow for a separate temporal-research feature. Those PRs remain open and unmerged here;
 their owners must integrate their distinct scope without discarding this branch's atomic transaction.
 No other session's files were discarded.
+
+PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) is open from this fixed branch.
+GitHub CI, merge, and Pages deployment are pending; record actual run IDs and outcomes in task 2E-5.
