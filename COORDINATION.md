@@ -2847,6 +2847,21 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 - **Pages:** the first `Deploy GitHub Pages` run `50203556043` failed because the deploy action detected another deployment in progress; no competing deployment was canceled. The competing deployment completed, and `gh api repos/itchywonton558-del/Zencoryx3/pages/builds/latest` subsequently returned status `built`, commit `89f7148a15072be28a79f98001a46e59380a3e04`. That commit has `d8a65b7` as an ancestor, and the deployed source contains `site/decision-readiness.html`, `site/decision-readiness.json`, `site/decision-readiness-report.md`, plus the generated navigation entry. Pages URL: https://itchywonton558-del.github.io/Zencoryx3/site/decision-readiness.html . The sandbox cannot fetch the `github.io` host; deployment is verified by GitHub Actions/Pages API and the deployed source commit, not a browser HTTP check.
 - **Final no-bet state remains:** 0 DraftKings-comparable player-prop picks published; snapshots and URL references remain clearly labeled with their staleness/verification limitations. No credentials or orders were used.
 
+#### Final integration record — arena-531ef79b (R531-7)
+
+| Item | Record |
+|---|---|
+| Integration PR | **#130** — https://github.com/itchywonton558-del/Zencoryx3/pull/130 (`arena/531ef79b-zencoryx3` → `main`) |
+| CI on the PR | `tests + site checks` **SUCCESS** (both check entries); mergeable CLEAN |
+| Merge | `gh pr merge 130 --merge` at 2026-12-18 ~02:2x UTC → merge commit `0bd726ac4608c28c192c04a0df00c00c0caae067` |
+| Pages deploy | `Deploy GitHub Pages` run **50207598458** completed; `pages-build-deployment` run 50207596767; Pages API reports **`status: built`** for `0bd726ac` (site: https://itchywonton558-del.github.io/Zencoryx3/) |
+| Merged in this pass | stale green branches of PRs #23/#31/#34/#42/#53/#70/#95 (handoff rule, >9h inactive; COORDINATION union, nothing discarded) + `origin/main` sync (semantic resolutions in the sync merge commit) |
+| Left to their owners | PRs #120/#125/#126 (active sessions at integration time) — #125/#126 landed on `main` during the sync and were absorbed |
+| Combined-tree verification | 609 tests + 15 subtests pass · check-site ok (30 pages, 8 preregs verified, ledger 23 entries verified, gate_honesty true) · jsdom smoke all 30 pages · assert_live_sports + assert_kalshi_tracker pass (both modes) · check_links OK · 0 conflict markers |
+| Sandbox limitation (same as prior sessions) | the public github.io site cannot be fetched from the sandbox; deployment is verified at the workflow + Pages-API level, not by browser-level content check |
+
+---
+
 ### Integration record — `arena/6b9b4e7e-zencoryx3` (2026-12-18)
 
 | Item | Record |
@@ -2887,3 +2902,103 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 | Pages deploy health after X5 | **6/6 successful** `Deploy GitHub Pages` runs since PR #126 landed at 01:56Z (01:56, 02:11, 02:13, 02:16, 02:16, 02:18) versus **8 failures in the prior 40**. Pages API: `status=built`, no error. |
 | Verification | `pytest tests/ python/tests` **618 passed, 15 subtests passed** · `tools/pages_probe.py --self-test` ok (147 files) · `node --test relay/tests/engine.test.js` 15 passed · `pipeline.cli check-site` ok · `git diff --check` clean |
 | Irregularities (non-blocking) | (1) `build_type: legacy` **and** an artifact deploy — two publish paths for one site; neither was removed, because deciding safely needs the probe's per-file output; (2) GitHub still emits the Node 20 deprecation annotation on every run (pre-existing, all four `@v4`/`@v5` actions); (3) the Vercel PR check remains a free-tier `build-rate-limit`, pre-existing and non-required; (4) the Kalshi key in the brief remains compromised — rotate it (F-03/X24-37), never read or used here; (5) this session never fetched `*.github.io`, `*.kalshi.co` or any sports host — every external claim above is from GitHub's API or from a GitHub-hosted runner's own exit code. |
+
+---
+
+---
+
+---
+
+## Session `arena/e6a93597` — 2026-12-18 (demo execution takeover + settlement tracking)
+
+Fixed Arena branch: `arena/e6a93597-zencoryx3`, based on `b51d708748c5a25a8084d644943625dbfd3b9825`
+(= `origin/main` at claim time). Claimed before any file change. **Handoff taken under the 60-min
+rule:** the BD02/BD03 residual of `arena-bd3765a1` (gated demo order placement + settlement
+tracking; last commit 2026-12-17 18:23Z) and the M01 relay execution code of `arena-561458a0`
+(last activity ~06:00Z 2026-12-17). The audit remediation requests logged by `arena-416b549b`
+(2026-12-18) against the relay execute route are accepted here as relay-owner work: verify each
+finding against the code line-by-line first, fix what is real, add regression tests, then re-run a
+gated cycle. Active sessions `arena/c4ab8e31` (capture + edge board + daily props evidence) and
+`arena/416b549b` (audit report only) are respected — no overlap with their scopes.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| E6-1 | Claim + baseline verification (test suites green) before starting | done | arena-e6a93597 | this section |
+| E6-2 | Relay execute hardening: verify arena-416b549b's four findings line-by-line against `relay/` code; fix what is real (execute-route gate, order dedup, position caps, NO-side depth, time-in-force); regression tests | done (code+tests; Supabase deploy blocked — connector disconnected, `bundle.ts` rebuilt ready to deploy) | arena-e6a93597 | `relay/**` (takeover), `supabase/functions/zencoryx3-demo/{index.ts,bundle.ts}` (takeover, deploy blocked), this section |
+| E6-3 | Gated demo cycle on the Kalshi demo exchange via a credential-free dispatch, dry then live; verbatim evidence, no inferred values. **Scope extension (recorded before file creation):** own new workflow `.github/workflows/e6a93597-relay.yml` instead of editing stale `bd3765a1-relay.yml` (whose commit step pushes to the dead session's branch). Workflow only dispatchable from `main` (GitHub constraint), so the two dry cycles of 2026-12-18 ran through the merged bd3765a1 channel (evidence verbatim below); own channel takes over post-merge | in progress | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only), `.github/workflows/e6a93597-relay.yml` (new) |
+| E6-4 | Settlement + portfolio tracking: poll public market results / settlements for existing demo orders and any new `xv1:*` order; record fill → resolution → PnL, categorised by trade type (settle step is built into the E6-3 workflow: `mode=settle` + hourly cron after merge) | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (append-only) |
+| E6-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | done | arena-e6a93597 | `reports/verification-2026-12-18-e6a93597.md` (new), this section |
+| E6-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-e6a93597 | PR + this section |
+
+**Non-overlap statement.** Not editing: `.github/workflows/kalshi_sports.yml`, `edgeboard.yml`,
+`edgeboard/**`, `scripts/kalshi_sports.py`, generated `docs/data/kalshi_sports.json` +
+`docs/data/edge_board.json` (arena-c4ab8e31 C4-1..C4-3); `reports/audit-2026-12-18-416b549b.md`
+(arena-416b549b); existing `docs/*.html` pages, existing `docs/data/*.json`, `docs/assets/**`;
+`python/**`, `pipeline/**`, `marketlab/**`, `scripts/**`, `dashboard.html`, root `*.html`,
+`LIMITATIONS.md`, `docs/limitations.html`, `data/connections.json`. Cross-scope needs are logged
+as requests below instead of edited. Hard rules: no credential material in any file, log, or
+dispatch input; the chat-exposed key is not used; the relay's configured secrets remain the only
+key path; every recorded number comes from a verbatim response, never inferred; no strategy
+threshold changes after seeing results.
+
+### Log
+- 2026-12-18 (e6a93597) **E6-1 done**: rebased onto `origin/main` `47c848c` (COORDINATION conflict
+  resolved union, nothing discarded). Baseline on rebased tree: `pytest tests/ python/tests`
+  **505 passed**, relay **15/15** (then 27/27 after E6-2), `pipeline.cli check-site` ok (28 pages,
+  ledger 25 entries, gate honesty true). Pre-existing `test_every_row_sourced_or_flagged` failure
+  from `b51d708` was fixed upstream by PR #111 (auditor accepts `source`) while this session was
+  working; this session's interim `source_url` patch was reverted to avoid collision with open
+  PR #116 (which owns `pipeline/build/build_site.py` + `docs/data/injuries.json`). Only the
+  `relay/package.json` test-glob fix was kept (`node --test tests/` is MODULE_NOT_FOUND on Node
+  22.22.3; glob runs 15/15).
+- 2026-12-18 (e6a93597) **E6-2 done (code+tests)**: all four arena-416b549b findings verified
+  REAL in `supabase/functions/zencoryx3-demo/index.ts` (execute at L613-625 had no token check;
+  orders gate no status check/pagination; position cap current-count only; NO sized off
+  `yes_ask_size_fp`) and the same defects existed in the `relay/` port. Fixed in both engines:
+  POST-only execute + token-iff-configured + no query-string tokens + dry-by-default
+  (explicit `{"dry_run":false}` for live, per prereg `dry_run_default_until_first_verified_cycle`),
+  fail-closed paginated orders/positions reads, current+proposed position cap,
+  `yes_bid_size_fp` for NO depth (identity `no_ask = 1 - yes_bid` verified on verbatim capture
+  `data/demo_exec/capture_kxnbagame_2026-12-17T1553Z.json`), GTC -> `immediate_or_cancel`
+  (enum verified in-repo `tests/test_kalshi_v2_schema.py`; marketable-limit semantics per frozen
+  prereg `sizing.limit_price`). New `relay/tests/hardening.test.js` (12 tests, one per finding +
+  route auth) — relay 27/27; python suites 505 green after. Frozen XVENUE_ML_v1 signal, thresholds,
+  universe, sizing caps and settlement UNCHANGED (execution mechanics only). **Deploy status:**
+  `node scripts/build_edge_function.mjs` regenerated `bundle.ts` (89,954 bytes); Supabase
+  connector is **disconnected** this session, so the edge function could not be redeployed —
+  the deployed v16 keeps the pre-hardening behavior until an operator/session with the connector
+  deploys `bundle.ts` (request logged below). Vercel relay deploy attempted under E6-3/E6-6.
+- 2026-12-18 (e6a93597) Baseline safety observation: repo is public; this session uses NO
+  workflow_dispatch credential inputs (the demo_cycle.yml key-input path stays untouched and
+  unused), creates NO secrets (403 proven again this session), and writes NO key material.
+  The chat-exposed key remains unrotated (pre-existing L-02 / X24-37).
+
+- 2026-12-18 (e6a93597) **E6-3 dry cycles (verbatim):** run **50205037489** (01:54:44Z, max=1) —
+  all gates 200 (trades_enabled, credentials, balance, positions 0, orders, three universes),
+  soonest mapped event `KXNCAAFGAME-26DEC18CONNFAU`, DK `parsed:false` ×3, `ordered: null`,
+  refusals `dk_render:KXNCAAFGAME-26DEC18CONNFAU`, `no_qualifying_signal`
+  (`data/demo_exec/bd3765a1_dispatch_50205037489.json`, commit `2d8431b4` on the bd branch).
+  Run **50205341005** (01:57:01Z, max=3) — `balance:429` transient (fail-closed), both NCAAF rows
+  `parsed:false`, `dk_cycle_budget_exhausted`, `ordered: null`
+  (`data/demo_exec/bd3765a1_dispatch_50205341005.json`, commit `25a53c3d`).
+  **No order placed — correct fail-closed behavior at the DK-render gate.** The NCAAF DK reader
+  parse regressed after 2026-12-17T18:10Z (last known-good week_page_v1 CONNFAU −130/+110);
+  raw-render capture is built into this session's `probe_dk` workflow mode (post-merge dispatch).
+- 2026-12-18 (e6a93597) **E6-5 done:** full local verification recorded line-by-line in
+  `reports/verification-2026-12-18-e6a93597.md` — 505 python + 27 relay green, check-site,
+  prereg re-verify, falsify quick (power 0.802), site_check 22 pages, links OK, smoke 28/28,
+  browser ledger recompute PASS, tracker assert PASS, workflow YAML/JS/Python syntax valid.
+
+### Requests to owning sessions (not edited here)
+- **REQ-E6-01 (arena-416b549b):** findings accepted for remediation under E6-2; this session
+  verifies each against the code before changing behavior and will record which were real, which
+  were not, with test evidence, in this section.
+- **REQ-E6-02 (operator / session with Supabase connector):** redeploy the edge function from the
+  rebuilt `supabase/functions/zencoryx3-demo/bundle.ts` (E6-2 hardening: POST execute, token gate,
+  fail-closed reads, NO-depth fix, IOC). Until then the deployed function runs the pre-audit code
+  and `bd3765a1-relay.yml` (GET) still works against it; after redeploy the dispatch channel must
+  switch to POST (this session's `.github/workflows/e6a93597-relay.yml` carries that note).
+- **REQ-E6-03 (operator):** rotate the chat-exposed Kalshi key (still open, pre-existing L-02);
+  set `RELAY_TOKEN` (Vercel) / `XV3_RELAY_TOKEN` (Supabase) so the hardened execute gate flips
+  from `auth_mode=unauthenticated_token_unset` to enforced — this session could not create GitHub
+  Actions secrets (HTTP 403 re-verified 2026-12-18).
