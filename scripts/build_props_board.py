@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Build docs/data/props_board.json — the daily 9-of-10 props evidence board.
+
+Joins the LIVE Kalshi demo capture (docs/data/kalshi_sports.json: player-prop markets
+with strikes and books) to the OBSERVED per-player game logs collected from official
+box scores (data/game_logs/<league>/*.jsonl) through pipeline.core.streaks.
+
+Hard rules, all enforced here:
+  * A capture that is not data_class == "LIVE" contributes NO prices.  Synthetic
+    fixtures must never leak into the board (tools/fixture_kalshi_sports.py writes
+    SYNTHETIC on purpose; this builder refuses it).
+  * Every published row keeps the market's own API URL and the box-score URLs behind
+    its streak.  Values that cannot be traced to a source stay null with a flag —
+    the DraftKings column above all (F-02/F-06: no verified DK feed exists).
+  * The bet surface is never emitted by this script.  This is the projection surface;
+    publication gates (model, disagreement, luck z, DK edge) live in
+    pipeline/core/gates.py and remain closed until their verified inputs exist.
+
+Run:  python3 scripts/build_props_board.py           # write the document
+      python3 scripts/build_props_board.py --check    # build in memory, exit 1 on problems
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from typing import Any
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+
+from pipeline.core import streaks  # noqa: E402
+
+CAPTURE = os.path.join(ROOT, "docs", "data", "kalshi_sports.json")
+LOGS_DIR = os.path.join(ROOT, "data", "game_logs")
+OUT = os.path.join(ROOT, "docs", "data", "props_board.json")
+PREREG = os.path.join(ROOT, "prereg", "S1_nine_of_ten.json")
+
+FEE_RATE = 0.07  # prereg S1 fee model "0.07 x C x p x (1-p)" — itself UNVERIFIED
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_capture(path: str = CAPTURE) -> dict[str, Any]:
+    with open(path) as f:
+        return json.load(f)
+
+
+def load_logs(logs_dir: str = LOGS_DIR) -> dict[str, list[dict[str, Any]]]:
+    """Observed log rows keyed by lower-case league ('nba' -> NBA logs)."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    if not os.path.isdir(logs_dir):
+        return out
+    for league in sorted(os.listdir(logs_dir)):
+        d = os.path.join(logs_dir, league)
+        if not os.path.isdir(d):
+            continue
+        rows: list[dict[str, Any]] = []
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".jsonl"):
+                continue
+            with open(os.path.join(d, fn)) as f:
+                for line in f:
+                    line = line.strip()
+                    if line:
+                        try:
+                            rows.append(json.loads(line))
+                        except json.JSONDecodeError:
+                            continue  # a corrupt line is skipped, never repaired by guess
+        out[league.lower()] = rows
+    return out
+
+
+def kalshi_prices_block(market: dict[str, Any], model_prob: float | None) -> dict[str, Any]:
+    """The secondary (Kalshi-demo) price comparison — explicitly NOT the frozen DK rule."""
+    ask = market.get("yes_ask")
+    bid = market.get("yes_bid")
+    fee_est = round(FEE_RATE * ask * (1 - ask), 4) if isinstance(ask, (int, float)) else None
+    breakeven = round(ask + fee_est, 4) if fee_est is not None and isinstance(ask, (int, float)) else None
+    edge = round(model_prob - breakeven, 4) if (model_prob is not None and breakeven is not None) else None
+    return {
+        "yes_bid": bid,
+        "yes_ask": ask,
+        "mid": market.get("mid"),
+        "yes_ask_size": market.get("yes_ask_size"),
+        "yes_bid_size": market.get("yes_bid_size"),
+        "volume_24h": market.get("volume_24h"),
+        "open_interest": market.get("open_interest"),
+        "fee_est_per_contract": fee_est,
+        "breakeven_at_ask_incl_fee_est": breakeven,
+        "edge_vs_kalshi_ask": edge,
+        "comparison_note": (
+            "secondary reference against the Kalshi demo book only; the frozen S1 rule "
+            "prices against DraftKings, which has no verified feed (F-02) — this column "
+            "never satisfies the beat-the-price gate"
+        ),
+    }
+
+
+def build(path_capture: str = CAPTURE, logs_dir: str = LOGS_DIR) -> dict[str, Any]:
+    capture = load_capture(path_capture)
+    logs = load_logs(logs_dir)
+    markets = capture.get("markets") or []
+    prop_markets = [m for m in markets if m.get("kind") == "prop"]
+
+    data_class = str(capture.get("data_class") or "")
+    prices_allowed = data_class == "LIVE"
+
+    built = streaks.build_rows(prop_markets, logs)
+
+    # attach market prices (only from a LIVE capture) and seal provenance on each row
+    by_ticker = {m.get("ticker"): m for m in prop_markets}
+    for row in built["rows"]:
+        market = by_ticker.get(row["market_ticker"]) or {}
+        prob = (row.get("model") or {}).get("a_prob_clear")
+        if prices_allowed:
+            row["prices"]["kalshi"] = kalshi_prices_block(market, prob)
+        else:
+            row["prices"]["kalshi"] = None
+            row["flags"].append(
+                f"capture data_class={data_class or 'unknown'}: market prices refused (only LIVE captures may price rows)"
+            )
+        if market.get("api_market_url") and not row.get("source_url"):
+            row["source_url"] = market["api_market_url"]
+
+    for u in built["unmatched_markets"]:
+        u["verified"] = False
+        u["surface"] = "projection"
+
+    card = streaks.build_parlay_card(built["rows"], logs)
+
+    # provenance: market API URLs + capture doc provenance + per-game box scores
+    prov = {p["url"]: p for p in built["provenance"]}
+    for p in (capture.get("provenance") or []):
+        url = p.get("url")
+        if url and url not in prov:
+            prov[url] = {"url": url, "retrieved_at": p.get("retrieved_at"), "sha256": p.get("sha256")}
+
+    try:
+        with open(PREREG) as f:
+            prereg_doc = json.load(f)
+        prereg_ref = {
+            "strategy_id": prereg_doc.get("strategy_id"),
+            "file": "prereg/S1_nine_of_ten.json",
+            "sha256": prereg_doc.get("sha256"),
+            "frozen_at": prereg_doc.get("frozen_at"),
+        }
+    except (OSError, json.JSONDecodeError):
+        prereg_ref = {"strategy_id": "S1_nine_of_ten", "file": "prereg/S1_nine_of_ten.json",
+                      "sha256": None, "frozen_at": None}
+
+    n_candidates = sum(1 for r in built["rows"] if r.get("status") == "candidate_9of10")
+    doc = {
+        "generated_at": _now(),
+        "surface": "projection",
+        "publishable_as_bet": False,
+        "note": (
+            "Projection surface only. The bet surface (docs/data/picks.json) stays gated: "
+            "this board never mixes the two."
+        ),
+        "market_data_class": "LIVE (Kalshi demo public capture)" if prices_allowed
+        else f"REFUSED (capture data_class={data_class or 'unknown'})",
+        "market_capture": {
+            "file": "docs/data/kalshi_sports.json",
+            "data_class": capture.get("data_class"),
+            "generated_at": capture.get("generated_at"),
+            "sha256": _sha256_file(path_capture),
+        },
+        "log_data_class": "OBSERVED (official league box scores; per-row source_url + sha256)",
+        "log_leagues_loaded": {k: len(v) for k, v in sorted(logs.items())},
+        "prereg": prereg_ref,
+        "columns": [
+            "league", "game_date", "player", "line", "status",
+            "clears_last10", "hit_rate", "wilson_95", "selection_noise_p", "streak_z_vs_base",
+            "model_prob_a", "disagreement_z", "dk_price", "edge_vs_dk",
+            "kalshi_yes_ask", "edge_vs_kalshi_ask", "flags", "source",
+        ],
+        "counts": {
+            "prop_markets": len(prop_markets),
+            "rows": len(built["rows"]),
+            "candidates_9of10": n_candidates,
+            "unmatched_markets": len(built["unmatched_markets"]),
+            "parlay_cards": len(card.get("cards", [])),
+        },
+        "rows": built["rows"],
+        "unmatched_markets": built["unmatched_markets"],
+        "parlay_card": card,
+        "flags_legend": {
+            "F-02": "no verified DraftKings feed: dk_price/edge_vs_dk stay blank; the beat-the-price gate cannot run",
+            "F-06": "model/disagreement/luck cells stay blank when their verified inputs do not exist",
+            "selection-noise": "P(>=k of 10 clears | league base rate) — a 9-of-10 streak alone is not an edge",
+            "estimator-B": "the disagreement headline needs two independent estimators; B has no verified team feed yet",
+        },
+        "methodology": {
+            "rule": "candidate = cleared this exact line in >=9 of the last 10 appeared games (prereg S1, frozen)",
+            "window": "last 10 games with the player appearing, strictly before the market's game date (no look-ahead)",
+            "dnp": "DNP games are excluded from the window and counted, mirroring the frozen settlement rule (DNP = void)",
+            "clear": "strike_type 'greater': cleared iff stat > floor_strike; range strikes are refused, never approximated",
+            "parlay_pricing": "naive product printed beside the Gaussian-copula price at the shrunk phi rho of the legs' co-clear outcomes (G6)",
+        },
+        "provenance": [prov[k] for k in sorted(prov)],
+    }
+    return doc
+
+
+def validate(doc: dict[str, Any]) -> list[str]:
+    problems = []
+    if not doc.get("generated_at"):
+        problems.append("missing generated_at")
+    if doc.get("surface") != "projection" or doc.get("publishable_as_bet") is not False:
+        problems.append("board must be projection surface with publishable_as_bet=false")
+    for r in doc.get("rows", []):
+        if not r.get("source_url") and r.get("verified") is not False:
+            problems.append(f"row {r.get('id')} has neither source_url nor a flag marker")
+        p = r.get("prices") or {}
+        if p.get("dk_price") is not None:
+            problems.append(f"row {r.get('id')} fills dk_price — the DK column must stay blank (F-02)")
+        if r.get("status") == "candidate_9of10":
+            ev = r.get("evidence") or {}
+            if not ev.get("sufficient") or (ev.get("clears") or 0) < 9:
+                problems.append(f"row {r.get('id')} is a candidate without 9/10 sufficient evidence")
+    card = doc.get("parlay_card") or {}
+    for c in card.get("cards", []):
+        if c.get("naive_prob") is None or c.get("rho_prob") is None:
+            problems.append("parlay card entry missing one of the two required prices (G6)")
+        if not c.get("rho_source"):
+            problems.append("parlay card entry missing rho_source")
+    return problems
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="build in memory and validate; do not write")
+    ap.add_argument("--capture", default=CAPTURE)
+    ap.add_argument("--logs", default=LOGS_DIR)
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
+
+    doc = build(args.capture, args.logs)
+    problems = validate(doc)
+    if problems:
+        print("props board validation FAILED:")
+        for p in problems:
+            print("  -", p)
+        return 1
+    if not args.check:
+        with open(args.out, "w") as f:
+            json.dump(doc, f, indent=1, sort_keys=False)
+            f.write("\n")
+        print(f"wrote {os.path.relpath(args.out, ROOT)}: "
+              f"{doc['counts']['rows']} rows, {doc['counts']['candidates_9of10']} candidate(s), "
+              f"{doc['counts']['parlay_cards']} parlay card(s)")
+    else:
+        print(f"check ok: {doc['counts']['rows']} rows, "
+              f"{doc['counts']['candidates_9of10']} candidate(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

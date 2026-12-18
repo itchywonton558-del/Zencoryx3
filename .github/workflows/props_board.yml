@@ -1,0 +1,110 @@
+name: Props board (9-of-10 evidence)
+
+# Rebuilds docs/data/props_board.json from the two observed inputs already committed
+# by their own collectors:
+#   * docs/data/kalshi_sports.json  — LIVE Kalshi demo capture (strikes + books)
+#   * data/game_logs/<league>/*.jsonl — OBSERVED per-player logs from official box scores
+#
+# No credentials, no orders, no account access, no network fetch: this job only joins
+# committed, provenance-stamped data through the frozen preregistered rule (prereg/
+# S1_nine_of_ten.json). Fail-closed everywhere: a synthetic capture contributes no
+# prices, an unverified cell stays blank and flagged, and the independent row auditor
+# must find zero unsourced rows before anything is committed.
+#
+# The data commit carries [skip ci]; the deploy is requested explicitly at the end,
+# and pages.yml runs the tests before building, so a red tree still cannot publish.
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"   # aligned with the capture cadence; GitHub may delay under load
+  workflow_dispatch:
+
+concurrency:
+  group: props-board-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: write   # to dispatch the Pages deploy after a data commit
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install --quiet "pytest>=8.0"
+
+      - name: Offline unit tests (streak engine + board builder)
+        run: python -m pytest tests/test_streaks.py tests/test_props_board.py -q
+
+      - name: Build the board from committed observations
+        run: python scripts/build_props_board.py
+
+      - name: Validate the board (fail closed)
+        run: python scripts/build_props_board.py --check
+
+      - name: Independent row audit — every row sourced or flagged
+        run: |
+          python - <<'PY'
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location("V", "scripts/verify_session_83f3916d.py")
+          V = importlib.util.module_from_spec(spec); sys.modules["V"] = V
+          spec.loader.exec_module(V)
+          res = V.audit_rows()
+          missing = res["totals"]["missing"]
+          print(f"row audit: {res['totals']}")
+          assert missing == 0, res["missing_samples"][:10]
+          print("row audit OK")
+          PY
+
+      - name: Install the headless browser harness
+        run: npm install --no-save --no-audit --no-fund jsdom
+
+      - name: Pages render cleanly
+        run: node tools/smoke_pages.mjs props-board.html props.html
+
+      - name: Summarise (job log + step summary)
+        if: always()
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("docs/data/props_board.json")
+          if not p.exists():
+              print("no board written"); raise SystemExit(0)
+          d = json.loads(p.read_text())
+          c = d.get("counts", {})
+          print(f"### Props board — {d.get('generated_at')} ({d.get('surface')} surface)")
+          print()
+          print(f"- markets: {c.get('prop_markets')} · rows: {c.get('rows')} · 9/10 candidates: {c.get('candidates_9of10')} · cards: {c.get('parlay_cards')}")
+          print(f"- market prices: {d.get('market_data_class')}")
+          for r in d.get("rows", []):
+              ev = r.get("evidence") or {}
+              print(f"- {'✓' if r.get('status')=='candidate_9of10' else '·'} {r.get('player')} {r.get('line')} — {ev.get('clears')}/{ev.get('games_in_window')}")
+          PY
+
+      - name: Commit the board (only when it actually changed)
+        run: |
+          git config user.name "zencoryx-props-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/props_board.json
+          if git diff --cached --quiet; then
+            echo "board identical to the committed document; nothing to do"
+            exit 0
+          fi
+          git commit -m "data: props board rebuild $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Redeploy the site so the new board is what visitors see
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME}" && echo "dispatched pages.yml on ${GITHUB_REF_NAME}"
