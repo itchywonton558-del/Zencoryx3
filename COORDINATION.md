@@ -3680,3 +3680,11 @@ Separate from the parallel pre-close strategy research and demo-cycle sessions: 
 
 - **Cadence audit: done, needs review for publication.** `scripts/cadence_audit_9c5b1e9f.py` and `reports/cadence-audit-9c5b1e9f.md` audit only the committed candle files; two synthetic tests passed. Counts and caveats are in the report, with [recorded Kalshi demo source](https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks). No independent source fetch was possible. Missing data and sparse intervals must not be treated as trade-time observations or profitable signals.
 - A separate session's read-only authentication workflow [50402877040](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402877040) succeeded; inspected workflow only returns success after authenticated GET, with no order path. Another session's demo cycle [50402744645](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402744645) is already running; no duplicate cycle was started by this session, and outcome is not yet known.
+
+### Reference-price comparability — arena-9c5b1e9f
+
+| Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|
+| Measure adjacent replay observations that switch between last-trade, candle trade-close and quote midpoint, including threshold crossings | in progress | arena-9c5b1e9f | `scripts/price_kind_audit_9c5b1e9f.py`, `tests/test_price_kind_audit_9c5b1e9f.py`, `reports/price-kind-audit-9c5b1e9f.md`, this section |
+
+Diagnostic only: no orders, strategy edits, shared dashboard data, or conclusions about profitability. Uses existing committed replay inputs; coordinate resulting requests with the marketlab owner.
