@@ -74,7 +74,16 @@ jobs:
             [ -n "$START" ] && ARGS="$ARGS --start $START"
             [ -n "$END" ] && ARGS="$ARGS --end $END"
             [ -n "$LEAGUES" ] && ARGS="$ARGS --leagues $LEAGUES"
-            python -m pipeline.collectors.ncaa_web $ARGS
+            python -m pipeline.collectors.ncaa_web $ARGS || {
+              echo "::error title=NCAA collect failed::collector exited non-zero (see step log)"
+              exit 1
+            }
+            if [ -f data/results/ncaa_results_web.json ]; then
+              echo "::notice title=NCAA collect wrote results::$(python -c "import json;d=json.load(open('data/results/ncaa_results_web.json'));print(d['counts'])" 2>/dev/null || echo counts-unreadable)"
+            else
+              echo "::error title=NCAA collect wrote nothing::data/results/ncaa_results_web.json missing after collect"
+              exit 1
+            fi
           fi
       # Shapes mode: commit the probe captures BEFORE the test gate so a parser
       # test failure never destroys the observed structure we are iterating on.
@@ -104,16 +113,23 @@ jobs:
         run: |
           git config user.name "zencoryx-collect"
           git config user.email "collect@users.noreply.github.com"
-          git add data/results/ncaa_results_web.json \
-                  data/results/ncaa_web_flags.jsonl \
-                  data/game_logs/ncaab_m data/game_logs/ncaab_w data/game_logs/ncaaf \
-                  data/verification/ncaa_web_collect.json \
-                  data/verification/ncaa_shapes.json \
-                  data/verification/ncaa_raw 2>/dev/null || true
+          # NOTE: `git add` aborts atomically when ANY pathspec is missing
+          # (data/game_logs/<league> dirs may not exist yet), which once
+          # silently swallowed an entire collect run — add each path alone.
+          for p in data/results/ncaa_results_web.json \
+                   data/results/ncaa_web_flags.jsonl \
+                   data/game_logs/ncaab_m data/game_logs/ncaab_w data/game_logs/ncaaf \
+                   data/verification/ncaa_web_collect.json \
+                   data/verification/ncaa_shapes.json \
+                   data/verification/ncaa_raw; do
+            git add "$p" 2>/dev/null || true
+          done
           if git diff --cached --quiet; then
-            echo "no collector output to commit"
+            echo "::warning title=NCAA commit empty::no collector output staged (git status follows)"
+            git status --porcelain | head -20 || true
           else
             git commit -m "data: NCAA collector ${{ github.event.inputs.mode || 'shapes' }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
             git pull --rebase origin "${GITHUB_REF_NAME}" || true
             git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "::notice title=NCAA data committed::$(git rev-parse --short HEAD)"
           fi
