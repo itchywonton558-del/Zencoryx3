@@ -1,0 +1,5410 @@
+{
+ "schema": "time_price/1",
+ "data_class": "RECORDED-REPLAY",
+ "generated_at": "2026-12-18T22:45:35Z",
+ "note": "RECORDED-REPLAY: every number is computed from recorded Kalshi demo prices and exchange-recorded results already committed in this repository. Nothing was fetched, synthesised or imputed. This is a research measurement, not a track record and not betting advice.",
+ "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+ "sources": [
+  {
+   "id": "snapshot_30m",
+   "url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "rows": 19106,
+   "what": "scheduled 30-min public demo snapshots (prices in cents, ask sizes, result once resolved)"
+  },
+  {
+   "id": "candlestick_60m",
+   "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+   "rows": 2187,
+   "what": "backfilled public candlesticks, per-row source URL and fetch time"
+  },
+  {
+   "id": "resolutions",
+   "url": "https://demo-api.kalshi.co/trade-api/v2/markets/{ticker}",
+   "rows": 150,
+   "what": "exchange-recorded result + close_time per market"
+  }
+ ],
+ "window": {
+  "series_first_ts": "2026-12-16T12:00:00Z",
+  "series_last_ts": "2026-12-18T22:36:04Z",
+  "series_hours": 58.6,
+  "resolved_sample_first_ts": "2026-12-16T14:00:00Z",
+  "resolved_sample_last_ts": "2026-12-18T22:00:00Z",
+  "resolved_sample_hours": 56.0
+ },
+ "inventory": {
+  "tickers": 7694,
+  "tickers_multi_point": 2636,
+  "points_total": 21293,
+  "points_dropped_no_price": 7055,
+  "resolved_markets": 147,
+  "resolved_markets_used": 147,
+  "resolved_events_used": 194,
+  "resolved_observations": 792,
+  "jump_threshold_cents": 10.0,
+  "min_obs_tested": 25,
+  "min_events_tested": 15,
+  "bootstrap_iterations": 2000,
+  "bootstrap_seed": 20261218
+ },
+ "inputs": {
+  "ticks_sha256": "624fbd2afbc2f0e964448e567a567ed69801e9bc384ce7b2e7a78c50bd65d4db",
+  "ticks_lines": 19106,
+  "candles_sha256": "a30676bd58de373da42d0c4323198111a6794e87986166374380d73c5ed07c13",
+  "candle_files": 377,
+  "resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590"
+ },
+ "coverage": {
+  "resolved_markets_with_any_point": 147,
+  "within_60min_of_close": 142,
+  "within_30min_of_close": 130,
+  "within_10min_of_close": 21,
+  "median_minutes_of_last_point_before_close": 24.05,
+  "share_30min_snapshots_unavailable_at_close": 0.034
+ },
+ "price_vs_close": [
+  {
+   "bucket": "0-10 min",
+   "lo_min": 0,
+   "hi_min": 10,
+   "n_obs": 24,
+   "n_events": 21,
+   "mean_price": 0.5136,
+   "obs_rate": 0.375,
+   "gap": -0.138583,
+   "ci_lo": -0.31651,
+   "ci_hi": 0.029605,
+   "brier": 0.20787,
+   "brier_base_rate": 0.23438,
+   "mae": 0.3956,
+   "tested": false
+  },
+  {
+   "bucket": "10-30 min",
+   "lo_min": 10,
+   "hi_min": 30,
+   "n_obs": 171,
+   "n_events": 125,
+   "mean_price": 0.3346,
+   "obs_rate": 0.3626,
+   "gap": 0.027924,
+   "ci_lo": -0.0278,
+   "ci_hi": 0.086727,
+   "brier": 0.09276,
+   "brier_base_rate": 0.23111,
+   "mae": 0.17,
+   "tested": true
+  },
+  {
+   "bucket": "30-60 min",
+   "lo_min": 30,
+   "hi_min": 60,
+   "n_obs": 95,
+   "n_events": 40,
+   "mean_price": 0.2968,
+   "obs_rate": 0.3684,
+   "gap": 0.071632,
+   "ci_lo": -0.026624,
+   "ci_hi": 0.161804,
+   "brier": 0.17589,
+   "brier_base_rate": 0.23269,
+   "mae": 0.2739,
+   "tested": true
+  },
+  {
+   "bucket": "1-3 h",
+   "lo_min": 60,
+   "hi_min": 180,
+   "n_obs": 380,
+   "n_events": 129,
+   "mean_price": 0.2807,
+   "obs_rate": 0.3447,
+   "gap": 0.064039,
+   "ci_lo": 0.000414,
+   "ci_hi": 0.138152,
+   "brier": 0.14157,
+   "brier_base_rate": 0.22589,
+   "mae": 0.2391,
+   "tested": true
+  },
+  {
+   "bucket": "3-12 h",
+   "lo_min": 180,
+   "hi_min": 720,
+   "n_obs": 86,
+   "n_events": 27,
+   "mean_price": 0.4973,
+   "obs_rate": 0.3488,
+   "gap": -0.14843,
+   "ci_lo": -0.331062,
+   "ci_hi": 0.019814,
+   "brier": 0.20727,
+   "brier_base_rate": 0.22715,
+   "mae": 0.3812,
+   "tested": true
+  },
+  {
+   "bucket": "12 h+",
+   "lo_min": 720,
+   "hi_min": null,
+   "n_obs": 36,
+   "n_events": 5,
+   "mean_price": 0.4942,
+   "obs_rate": 0.4722,
+   "gap": -0.021944,
+   "ci_lo": -0.257069,
+   "ci_hi": 0.193649,
+   "brier": 0.06486,
+   "brier_base_rate": 0.24923,
+   "mae": 0.1978,
+   "tested": false
+  }
+ ],
+ "calibration": [
+  {
+   "bucket": "0.00-0.10",
+   "lo": 0.0,
+   "hi": 0.1,
+   "n_obs": 329,
+   "n_events": 107,
+   "mean_price": 0.0336,
+   "obs_rate": 0.0729,
+   "gap": 0.039347,
+   "ci_lo": 0.003404,
+   "ci_hi": 0.088156,
+   "p_one_sided": 0.016,
+   "tested": true,
+   "p_bonferroni": 0.112,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.10-0.20",
+   "lo": 0.1,
+   "hi": 0.2,
+   "n_obs": 76,
+   "n_events": 41,
+   "mean_price": 0.1336,
+   "obs_rate": 0.2368,
+   "gap": 0.103289,
+   "ci_lo": -0.057726,
+   "ci_hi": 0.23762,
+   "p_one_sided": 0.1135,
+   "tested": true,
+   "p_bonferroni": 0.7945,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.20-0.30",
+   "lo": 0.2,
+   "hi": 0.3,
+   "n_obs": 58,
+   "n_events": 28,
+   "mean_price": 0.2524,
+   "obs_rate": 0.3103,
+   "gap": 0.057931,
+   "ci_lo": -0.112514,
+   "ci_hi": 0.295676,
+   "p_one_sided": 0.2765,
+   "tested": true,
+   "p_bonferroni": 1.0,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.30-0.40",
+   "lo": 0.3,
+   "hi": 0.4,
+   "n_obs": 33,
+   "n_events": 24,
+   "mean_price": 0.3391,
+   "obs_rate": 0.4848,
+   "gap": 0.145758,
+   "ci_lo": -0.042439,
+   "ci_hi": 0.374861,
+   "p_one_sided": 0.0675,
+   "tested": true,
+   "p_bonferroni": 0.4725,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.40-0.60",
+   "lo": 0.4,
+   "hi": 0.6,
+   "n_obs": 94,
+   "n_events": 51,
+   "mean_price": 0.5061,
+   "obs_rate": 0.5532,
+   "gap": 0.047128,
+   "ci_lo": -0.093334,
+   "ci_hi": 0.181461,
+   "p_one_sided": 0.26,
+   "tested": true,
+   "p_bonferroni": 1.0,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.60-0.70",
+   "lo": 0.6,
+   "hi": 0.7,
+   "n_obs": 43,
+   "n_events": 32,
+   "mean_price": 0.6485,
+   "obs_rate": 0.4651,
+   "gap": -0.183372,
+   "ci_lo": -0.4413,
+   "ci_hi": 0.031012,
+   "p_one_sided": 0.9435,
+   "tested": true,
+   "p_bonferroni": 1.0,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.70-0.80",
+   "lo": 0.7,
+   "hi": 0.8,
+   "n_obs": 42,
+   "n_events": 14,
+   "mean_price": 0.7518,
+   "obs_rate": 0.6667,
+   "gap": -0.085119,
+   "ci_lo": -0.424814,
+   "ci_hi": 0.208582,
+   "p_one_sided": 0.6815,
+   "tested": false,
+   "p_bonferroni": null,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.80-0.90",
+   "lo": 0.8,
+   "hi": 0.9,
+   "n_obs": 24,
+   "n_events": 19,
+   "mean_price": 0.8537,
+   "obs_rate": 0.7083,
+   "gap": -0.145417,
+   "ci_lo": -0.346381,
+   "ci_hi": 0.033214,
+   "p_one_sided": 0.9285,
+   "tested": false,
+   "p_bonferroni": null,
+   "clears_zero": false
+  },
+  {
+   "bucket": "0.90-1.00",
+   "lo": 0.9,
+   "hi": 1.0,
+   "n_obs": 93,
+   "n_events": 37,
+   "mean_price": 0.9722,
+   "obs_rate": 0.9785,
+   "gap": 0.006333,
+   "ci_lo": -0.034325,
+   "ci_hi": 0.028798,
+   "p_one_sided": 0.3295,
+   "tested": true,
+   "p_bonferroni": 1.0,
+   "clears_zero": false
+  }
+ ],
+ "calibration_bonferroni_family_size": 7,
+ "calibration_alpha": 0.00714286,
+ "move_vs_time": [
+  {
+   "bucket": "0-30 min",
+   "lo_min": 0,
+   "hi_min": 31,
+   "n_pairs": 1296,
+   "median_abs_cents": 1.0,
+   "rms_cents": 12.5095,
+   "jumps_ge_10c": 138,
+   "pair_hours": 389.211,
+   "jumps_per_hour": 0.3546,
+   "at_or_below_one_cent": 0.5802
+  },
+  {
+   "bucket": "30-60 min",
+   "lo_min": 31,
+   "hi_min": 61,
+   "n_pairs": 2627,
+   "median_abs_cents": 1.0,
+   "rms_cents": 15.5709,
+   "jumps_ge_10c": 322,
+   "pair_hours": 2148.071,
+   "jumps_per_hour": 0.1499,
+   "at_or_below_one_cent": 0.6247
+  },
+  {
+   "bucket": "1-3 h",
+   "lo_min": 61,
+   "hi_min": 181,
+   "n_pairs": 1729,
+   "median_abs_cents": 0.5,
+   "rms_cents": 18.7531,
+   "jumps_ge_10c": 213,
+   "pair_hours": 3698.561,
+   "jumps_per_hour": 0.0576,
+   "at_or_below_one_cent": 0.7316
+  },
+  {
+   "bucket": "3-6 h",
+   "lo_min": 181,
+   "hi_min": 361,
+   "n_pairs": 829,
+   "median_abs_cents": 0.5,
+   "rms_cents": 15.8887,
+   "jumps_ge_10c": 64,
+   "pair_hours": 3461.657,
+   "jumps_per_hour": 0.0185,
+   "at_or_below_one_cent": 0.7141
+  },
+  {
+   "bucket": "6-24 h",
+   "lo_min": 361,
+   "hi_min": 1441,
+   "n_pairs": 63,
+   "median_abs_cents": 1.0,
+   "rms_cents": 21.8519,
+   "jumps_ge_10c": 12,
+   "pair_hours": 450.038,
+   "jumps_per_hour": 0.0267,
+   "at_or_below_one_cent": 0.5873
+  },
+  {
+   "bucket": "24 h+",
+   "lo_min": 1441,
+   "hi_min": null,
+   "n_pairs": 0,
+   "median_abs_cents": null,
+   "rms_cents": null,
+   "jumps_ge_10c": 0,
+   "pair_hours": 0.0,
+   "jumps_per_hour": null,
+   "at_or_below_one_cent": null
+  }
+ ],
+ "liquidity": [
+  {
+   "bucket": "0-10 min",
+   "lo_min": 0,
+   "hi_min": 10,
+   "n_points": 6,
+   "n_markets": 6,
+   "median_spread_cents": 8.65,
+   "p25_spread_cents": 4.825,
+   "p75_spread_cents": 10.75,
+   "median_ask_size": 545.425,
+   "n_with_size": 6,
+   "median_price": 9.0,
+   "round_trip_friction_cents": 9.81,
+   "n_move_pairs": 23,
+   "median_abs_move_cents": 7.0,
+   "median_elapsed_minutes": 20.9,
+   "share_pairs_moving_le_1c": 0.4348
+  },
+  {
+   "bucket": "10-30 min",
+   "lo_min": 10,
+   "hi_min": 30,
+   "n_points": 34,
+   "n_markets": 32,
+   "median_spread_cents": 11.5,
+   "p25_spread_cents": 2.0,
+   "p75_spread_cents": 75.75,
+   "median_ask_size": 94.655,
+   "n_with_size": 34,
+   "median_price": 46.5,
+   "round_trip_friction_cents": 15.0,
+   "n_move_pairs": 155,
+   "median_abs_move_cents": 0.0,
+   "median_elapsed_minutes": 20.9,
+   "share_pairs_moving_le_1c": 0.6258
+  },
+  {
+   "bucket": "30-60 min",
+   "lo_min": 30,
+   "hi_min": 60,
+   "n_points": 50,
+   "n_markets": 23,
+   "median_spread_cents": 1.0,
+   "p25_spread_cents": 1.0,
+   "p75_spread_cents": 3.75,
+   "median_ask_size": 395.615,
+   "n_with_size": 50,
+   "median_price": 28.0,
+   "round_trip_friction_cents": 3.84,
+   "n_move_pairs": 80,
+   "median_abs_move_cents": 3.0,
+   "median_elapsed_minutes": 27.45,
+   "share_pairs_moving_le_1c": 0.3875
+  },
+  {
+   "bucket": "1-3 h",
+   "lo_min": 60,
+   "hi_min": 180,
+   "n_points": 189,
+   "n_markets": 90,
+   "median_spread_cents": 1.0,
+   "p25_spread_cents": 1.0,
+   "p75_spread_cents": 3.0,
+   "median_ask_size": 381.7,
+   "n_with_size": 189,
+   "median_price": 9.0,
+   "round_trip_friction_cents": 2.16,
+   "n_move_pairs": 287,
+   "median_abs_move_cents": 3.0,
+   "median_elapsed_minutes": 26.2,
+   "share_pairs_moving_le_1c": 0.3798
+  },
+  {
+   "bucket": "3-12 h",
+   "lo_min": 180,
+   "hi_min": 720,
+   "n_points": 19,
+   "n_markets": 12,
+   "median_spread_cents": 2.0,
+   "p25_spread_cents": 1.0,
+   "p75_spread_cents": 6.0,
+   "median_ask_size": 511.21,
+   "n_with_size": 19,
+   "median_price": 46.5,
+   "round_trip_friction_cents": 5.5,
+   "n_move_pairs": 69,
+   "median_abs_move_cents": 2.0,
+   "median_elapsed_minutes": 57.8333,
+   "share_pairs_moving_le_1c": 0.4638
+  },
+  {
+   "bucket": "12 h+",
+   "lo_min": 720,
+   "hi_min": null,
+   "n_points": 0,
+   "n_markets": 0,
+   "median_spread_cents": null,
+   "p25_spread_cents": null,
+   "p75_spread_cents": null,
+   "median_ask_size": null,
+   "n_with_size": 0,
+   "median_price": null,
+   "round_trip_friction_cents": null,
+   "n_move_pairs": 31,
+   "median_abs_move_cents": 1.0,
+   "median_elapsed_minutes": 60.0,
+   "share_pairs_moving_le_1c": 0.6774
+  }
+ ],
+ "friction_vs_move": [
+  {
+   "bucket": "0-10 min",
+   "friction_cents": 9.81,
+   "median_abs_move_cents": 7.0,
+   "median_move_clears_friction": false,
+   "median_elapsed_minutes": 20.9,
+   "share_pairs_moving_le_1c": 0.4348
+  },
+  {
+   "bucket": "10-30 min",
+   "friction_cents": 15.0,
+   "median_abs_move_cents": 0.0,
+   "median_move_clears_friction": false,
+   "median_elapsed_minutes": 20.9,
+   "share_pairs_moving_le_1c": 0.6258
+  },
+  {
+   "bucket": "30-60 min",
+   "friction_cents": 3.84,
+   "median_abs_move_cents": 3.0,
+   "median_move_clears_friction": false,
+   "median_elapsed_minutes": 27.45,
+   "share_pairs_moving_le_1c": 0.3875
+  },
+  {
+   "bucket": "1-3 h",
+   "friction_cents": 2.16,
+   "median_abs_move_cents": 3.0,
+   "median_move_clears_friction": true,
+   "median_elapsed_minutes": 26.2,
+   "share_pairs_moving_le_1c": 0.3798
+  },
+  {
+   "bucket": "3-12 h",
+   "friction_cents": 5.5,
+   "median_abs_move_cents": 2.0,
+   "median_move_clears_friction": false,
+   "median_elapsed_minutes": 57.8333,
+   "share_pairs_moving_le_1c": 0.4638
+  },
+  {
+   "bucket": "12 h+",
+   "friction_cents": null,
+   "median_abs_move_cents": 1.0,
+   "median_move_clears_friction": null,
+   "median_elapsed_minutes": 60.0,
+   "share_pairs_moving_le_1c": 0.6774
+  }
+ ],
+ "persistence": [
+  {
+   "condition": "all_nonzero_moves",
+   "n": 2161,
+   "n_events": 194,
+   "p_same_sign": 0.3882,
+   "ci_lo": 0.3371,
+   "ci_hi": 0.433,
+   "p_random_walk": 0.5,
+   "mean_next_abs_cents": 6.1115
+  },
+  {
+   "condition": "trade_prints_only",
+   "n": 387,
+   "n_events": 71,
+   "p_same_sign": 0.3876,
+   "ci_lo": 0.3236,
+   "ci_hi": 0.4457,
+   "p_random_walk": 0.5,
+   "mean_next_abs_cents": 14.9044
+  },
+  {
+   "condition": "prior_move_ge_10c",
+   "n": 261,
+   "n_events": 66,
+   "p_same_sign": 0.3716,
+   "ci_lo": 0.2815,
+   "ci_hi": 0.443,
+   "p_random_walk": 0.5,
+   "mean_next_abs_cents": 25.1724
+  }
+ ],
+ "power": [
+  {
+   "bucket": "0.00-0.10",
+   "observed_events": 107,
+   "events_needed_80pct": 809,
+   "already_enough": false
+  },
+  {
+   "bucket": "0.10-0.20",
+   "observed_events": 41,
+   "events_needed_80pct": 348,
+   "already_enough": false
+  },
+  {
+   "bucket": "0.20-0.30",
+   "observed_events": 28,
+   "events_needed_80pct": 1499,
+   "already_enough": false
+  },
+  {
+   "bucket": "0.30-0.40",
+   "observed_events": 24,
+   "events_needed_80pct": 279,
+   "already_enough": false
+  },
+  {
+   "bucket": "0.40-0.60",
+   "observed_events": 51,
+   "events_needed_80pct": 2796,
+   "already_enough": false
+  },
+  {
+   "bucket": "0.60-0.70",
+   "observed_events": 32,
+   "events_needed_80pct": 177,
+   "already_enough": false
+  },
+  {
+   "bucket": "0.90-1.00",
+   "observed_events": 37,
+   "events_needed_80pct": 15106,
+   "already_enough": false
+  }
+ ],
+ "scatter": {
+  "sampled_every": 1,
+  "shown": 792,
+  "total": 792,
+  "points": [
+   {
+    "x": 0.0,
+    "y": 54.0,
+    "y_": 1,
+    "t": "KXBTC15M-26DEC170100-00"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H01-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H04-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H05-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H06-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H14-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H16-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H18-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H19-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H23-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H02-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H03-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC18H04-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 48.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H08-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 55.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC18H15-UP"
+   },
+   {
+    "x": 0.0,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H20-UP"
+   },
+   {
+    "x": 0.4,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXINDSLTOTAL-26DEC17BFCEB-7"
+   },
+   {
+    "x": 0.4,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXINDSLTOTAL-26DEC17BFCEB-8"
+   },
+   {
+    "x": 0.8,
+    "y": 92.6,
+    "y_": 1,
+    "t": "KXBTC15M-26DEC170100-00"
+   },
+   {
+    "x": 0.8,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H06-UP"
+   },
+   {
+    "x": 1.18,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 1.18,
+    "y": 12.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 1.18,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3"
+   },
+   {
+    "x": 4.82,
+    "y": 45.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H02-UP"
+   },
+   {
+    "x": 11.47,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H19-UP"
+   },
+   {
+    "x": 17.03,
+    "y": 55.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H08-UP"
+   },
+   {
+    "x": 18.18,
+    "y": 55.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H18-UP"
+   },
+   {
+    "x": 18.43,
+    "y": 55.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H03-UP"
+   },
+   {
+    "x": 19.82,
+    "y": 45.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H05-UP"
+   },
+   {
+    "x": 20.48,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT"
+   },
+   {
+    "x": 20.48,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 20.48,
+    "y": 89.0,
+    "y_": 1,
+    "t": "KXITFMATCH-26DEC16STESAT-SAT"
+   },
+   {
+    "x": 20.48,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXITFMATCH-26DEC16STESAT-STE"
+   },
+   {
+    "x": 20.48,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15"
+   },
+   {
+    "x": 20.9,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H04-UP"
+   },
+   {
+    "x": 20.95,
+    "y": 45.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H23-UP"
+   },
+   {
+    "x": 21.27,
+    "y": 55.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC18H15-UP"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 21.47,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 21.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 21.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 21.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 21.47,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54"
+   },
+   {
+    "x": 21.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-128"
+   },
+   {
+    "x": 21.47,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-129"
+   },
+   {
+    "x": 21.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-133"
+   },
+   {
+    "x": 21.47,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 21.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-183"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-187"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-191"
+   },
+   {
+    "x": 21.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-195"
+   },
+   {
+    "x": 21.47,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 21.47,
+    "y": 11.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2"
+   },
+   {
+    "x": 21.47,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3"
+   },
+   {
+    "x": 21.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK4"
+   },
+   {
+    "x": 21.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK5"
+   },
+   {
+    "x": 21.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 21.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 21.68,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 21.68,
+    "y": 38.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 21.68,
+    "y": 21.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 21.68,
+    "y": 75.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 22.15,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXINDSLTOTAL-26DEC17BFCEB-7"
+   },
+   {
+    "x": 22.15,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXINDSLTOTAL-26DEC17BFCEB-8"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 22.27,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 22.27,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 22.27,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54"
+   },
+   {
+    "x": 22.27,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-128"
+   },
+   {
+    "x": 22.27,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-129"
+   },
+   {
+    "x": 22.27,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-133"
+   },
+   {
+    "x": 22.27,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 22.27,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-183"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-187"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-191"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-195"
+   },
+   {
+    "x": 22.27,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 22.27,
+    "y": 11.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2"
+   },
+   {
+    "x": 22.27,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK4"
+   },
+   {
+    "x": 22.27,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK5"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 22.27,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 22.48,
+    "y": 34.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45"
+   },
+   {
+    "x": 22.48,
+    "y": 78.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 22.48,
+    "y": 30.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 22.48,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 22.48,
+    "y": 49.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 22.48,
+    "y": 51.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30"
+   },
+   {
+    "x": 22.48,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 22.48,
+    "y": 57.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 22.48,
+    "y": 48.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 22.48,
+    "y": 77.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 22.48,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBATOTAL-26DEC16LALMIN-254"
+   },
+   {
+    "x": 22.48,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 22.48,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 22.48,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 22.58,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXSAUDIPLTOTAL-26DEC17HILABH-7"
+   },
+   {
+    "x": 22.73,
+    "y": 55.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H14-UP"
+   },
+   {
+    "x": 23.85,
+    "y": 38.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45"
+   },
+   {
+    "x": 23.85,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 23.85,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 23.85,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 23.85,
+    "y": 49.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 23.85,
+    "y": 56.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30"
+   },
+   {
+    "x": 23.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 23.85,
+    "y": 56.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 23.85,
+    "y": 56.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 23.85,
+    "y": 89.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 23.85,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBATOTAL-26DEC16LALMIN-254"
+   },
+   {
+    "x": 23.85,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 23.85,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 23.85,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 24.05,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10"
+   },
+   {
+    "x": 24.05,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15"
+   },
+   {
+    "x": 24.05,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5"
+   },
+   {
+    "x": 24.05,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-25"
+   },
+   {
+    "x": 24.05,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-PHIJEMBIID21-35"
+   },
+   {
+    "x": 24.05,
+    "y": 45.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-1"
+   },
+   {
+    "x": 24.05,
+    "y": 15.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-2"
+   },
+   {
+    "x": 24.05,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACOHAMPTON8-1"
+   },
+   {
+    "x": 24.05,
+    "y": 72.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3"
+   },
+   {
+    "x": 24.05,
+    "y": 78.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-4"
+   },
+   {
+    "x": 24.35,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXBUNDESLIGA2SPREAD-26DEC18FCNOSN-FCN4"
+   },
+   {
+    "x": 24.35,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXCOUPEDEFRANCETOTAL-26DEC18NICTFC-7"
+   },
+   {
+    "x": 24.35,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC18CHARUIC-114"
+   },
+   {
+    "x": 24.35,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC18CHARUIC-119"
+   },
+   {
+    "x": 24.35,
+    "y": 81.0,
+    "y_": 1,
+    "t": "KXSERIEATOTAL-26DEC18FROLAZ-7"
+   },
+   {
+    "x": 24.8,
+    "y": 65.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H16-UP"
+   },
+   {
+    "x": 24.85,
+    "y": 89.0,
+    "y_": 1,
+    "t": "KXITFMATCH-26DEC16STESAT-SAT"
+   },
+   {
+    "x": 24.85,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXITFMATCH-26DEC16STESAT-STE"
+   },
+   {
+    "x": 24.85,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45"
+   },
+   {
+    "x": 24.85,
+    "y": 84.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20"
+   },
+   {
+    "x": 24.85,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10"
+   },
+   {
+    "x": 24.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15"
+   },
+   {
+    "x": 24.85,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 24.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 24.85,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30"
+   },
+   {
+    "x": 24.88,
+    "y": 30.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3"
+   },
+   {
+    "x": 24.88,
+    "y": 4.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4"
+   },
+   {
+    "x": 24.88,
+    "y": 57.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5"
+   },
+   {
+    "x": 24.88,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4"
+   },
+   {
+    "x": 24.88,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 24.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6"
+   },
+   {
+    "x": 24.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7"
+   },
+   {
+    "x": 24.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8"
+   },
+   {
+    "x": 24.88,
+    "y": 22.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-6"
+   },
+   {
+    "x": 24.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-7"
+   },
+   {
+    "x": 24.88,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-8"
+   },
+   {
+    "x": 24.88,
+    "y": 27.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-9"
+   },
+   {
+    "x": 24.88,
+    "y": 72.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10"
+   },
+   {
+    "x": 24.88,
+    "y": 26.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15"
+   },
+   {
+    "x": 24.88,
+    "y": 19.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20"
+   },
+   {
+    "x": 24.88,
+    "y": 94.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25"
+   },
+   {
+    "x": 24.88,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30"
+   },
+   {
+    "x": 24.88,
+    "y": 62.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40"
+   },
+   {
+    "x": 24.88,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50"
+   },
+   {
+    "x": 24.88,
+    "y": 18.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60"
+   },
+   {
+    "x": 24.88,
+    "y": 29.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70"
+   },
+   {
+    "x": 24.88,
+    "y": 95.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5"
+   },
+   {
+    "x": 24.88,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5"
+   },
+   {
+    "x": 24.88,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5"
+   },
+   {
+    "x": 24.88,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 24.88,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF46"
+   },
+   {
+    "x": 24.88,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF49"
+   },
+   {
+    "x": 26.2,
+    "y": 35.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC18H04-UP"
+   },
+   {
+    "x": 26.27,
+    "y": 35.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H05-UP"
+   },
+   {
+    "x": 26.35,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 26.35,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 27.35,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAWBTOTAL-26DEC16RADCHAT-101"
+   },
+   {
+    "x": 27.35,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAWBTOTAL-26DEC16RADCHAT-91"
+   },
+   {
+    "x": 27.35,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAWBTOTAL-26DEC16RADCHAT-96"
+   },
+   {
+    "x": 28.18,
+    "y": 55.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H05-UP"
+   },
+   {
+    "x": 32.2,
+    "y": 35.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H20-UP"
+   },
+   {
+    "x": 34.87,
+    "y": 55.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H01-UP"
+   },
+   {
+    "x": 37.68,
+    "y": 45.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC18H02-UP"
+   },
+   {
+    "x": 40.77,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXSAUDIPLTOTAL-26DEC17HILABH-7"
+   },
+   {
+    "x": 43.67,
+    "y": 50.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45"
+   },
+   {
+    "x": 43.67,
+    "y": 25.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 43.67,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 43.67,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 43.67,
+    "y": 49.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 43.67,
+    "y": 78.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30"
+   },
+   {
+    "x": 43.67,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 43.67,
+    "y": 57.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 43.67,
+    "y": 20.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 43.67,
+    "y": 77.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 43.67,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXNBATOTAL-26DEC16LALMIN-254"
+   },
+   {
+    "x": 43.67,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 43.67,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 43.67,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 45.75,
+    "y": 90.0,
+    "y_": 1,
+    "t": "KXITFMATCH-26DEC16STESAT-SAT"
+   },
+   {
+    "x": 45.75,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXITFMATCH-26DEC16STESAT-STE"
+   },
+   {
+    "x": 45.75,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45"
+   },
+   {
+    "x": 45.75,
+    "y": 84.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20"
+   },
+   {
+    "x": 45.75,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10"
+   },
+   {
+    "x": 45.75,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15"
+   },
+   {
+    "x": 45.75,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 45.75,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15"
+   },
+   {
+    "x": 45.75,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 45.75,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30"
+   },
+   {
+    "x": 46.95,
+    "y": 59.0,
+    "y_": 0,
+    "t": "KXINDSLTOTAL-26DEC17BFCEB-7"
+   },
+   {
+    "x": 46.95,
+    "y": 16.0,
+    "y_": 0,
+    "t": "KXINDSLTOTAL-26DEC17BFCEB-8"
+   },
+   {
+    "x": 49.38,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC18TONMED-MED"
+   },
+   {
+    "x": 49.38,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC18TONMED-TON"
+   },
+   {
+    "x": 50.12,
+    "y": 57.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45"
+   },
+   {
+    "x": 50.12,
+    "y": 12.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 50.12,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 50.12,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 50.12,
+    "y": 52.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 50.12,
+    "y": 69.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30"
+   },
+   {
+    "x": 50.12,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 50.12,
+    "y": 54.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 50.12,
+    "y": 10.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 50.12,
+    "y": 77.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 50.12,
+    "y": 16.0,
+    "y_": 0,
+    "t": "KXNBATOTAL-26DEC16LALMIN-254"
+   },
+   {
+    "x": 50.12,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 50.12,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 50.12,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 52.03,
+    "y": 54.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45"
+   },
+   {
+    "x": 52.03,
+    "y": 13.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 52.03,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 52.03,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 52.03,
+    "y": 59.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 52.03,
+    "y": 71.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30"
+   },
+   {
+    "x": 52.03,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 52.03,
+    "y": 31.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 52.03,
+    "y": 7.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 52.03,
+    "y": 77.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 52.03,
+    "y": 14.0,
+    "y_": 0,
+    "t": "KXNBATOTAL-26DEC16LALMIN-254"
+   },
+   {
+    "x": 52.03,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 52.03,
+    "y": 14.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 52.03,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 52.13,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN24"
+   },
+   {
+    "x": 52.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN27"
+   },
+   {
+    "x": 52.13,
+    "y": 66.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN30"
+   },
+   {
+    "x": 52.13,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN33"
+   },
+   {
+    "x": 52.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN36"
+   },
+   {
+    "x": 52.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN39"
+   },
+   {
+    "x": 52.13,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN42"
+   },
+   {
+    "x": 52.15,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXCOUPEDEFRANCETOTAL-26DEC18NICTFC-7"
+   },
+   {
+    "x": 52.15,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC18CHARUIC-114"
+   },
+   {
+    "x": 52.15,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC18CHARUIC-119"
+   },
+   {
+    "x": 52.48,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAWBTOTAL-26DEC16RADCHAT-101"
+   },
+   {
+    "x": 52.48,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAWBTOTAL-26DEC16RADCHAT-91"
+   },
+   {
+    "x": 52.48,
+    "y": 1.0,
+    "y_": 1,
+    "t": "KXNCAAWBTOTAL-26DEC16RADCHAT-96"
+   },
+   {
+    "x": 55.63,
+    "y": 55.0,
+    "y_": 0,
+    "t": "KXDEMOFUTHOURLY-26DEC17H05-UP"
+   },
+   {
+    "x": 57.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10"
+   },
+   {
+    "x": 57.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15"
+   },
+   {
+    "x": 57.85,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5"
+   },
+   {
+    "x": 57.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-25"
+   },
+   {
+    "x": 57.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-PHIJEMBIID21-35"
+   },
+   {
+    "x": 57.85,
+    "y": 57.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-1"
+   },
+   {
+    "x": 57.85,
+    "y": 21.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-2"
+   },
+   {
+    "x": 57.85,
+    "y": 60.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACOHAMPTON8-1"
+   },
+   {
+    "x": 57.85,
+    "y": 51.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3"
+   },
+   {
+    "x": 57.85,
+    "y": 80.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-4"
+   },
+   {
+    "x": 58.63,
+    "y": 35.0,
+    "y_": 1,
+    "t": "KXDEMOFUTHOURLY-26DEC17H06-UP"
+   },
+   {
+    "x": 59.72,
+    "y": 12.0,
+    "y_": 0,
+    "t": "KXTACAPORTSPREAD-26DEC17BENTON-BEN5"
+   },
+   {
+    "x": 59.72,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXTACAPORTTOTAL-26DEC17BENTON-7"
+   },
+   {
+    "x": 76.28,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10"
+   },
+   {
+    "x": 76.28,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15"
+   },
+   {
+    "x": 76.28,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5"
+   },
+   {
+    "x": 76.28,
+    "y": 44.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-25"
+   },
+   {
+    "x": 76.28,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-PHIJEMBIID21-35"
+   },
+   {
+    "x": 76.28,
+    "y": 58.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-1"
+   },
+   {
+    "x": 76.28,
+    "y": 23.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-2"
+   },
+   {
+    "x": 76.28,
+    "y": 62.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACOHAMPTON8-1"
+   },
+   {
+    "x": 76.28,
+    "y": 79.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3"
+   },
+   {
+    "x": 76.28,
+    "y": 83.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-4"
+   },
+   {
+    "x": 79.48,
+    "y": 10.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 79.48,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 79.48,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 79.48,
+    "y": 46.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 79.48,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 79.48,
+    "y": 48.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 79.48,
+    "y": 11.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 79.48,
+    "y": 77.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 79.48,
+    "y": 25.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 79.48,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 80.1,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV"
+   },
+   {
+    "x": 80.1,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 80.1,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 80.1,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 80.1,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 80.1,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 80.1,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 80.1,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 80.1,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 80.1,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 80.1,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54"
+   },
+   {
+    "x": 80.1,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-128"
+   },
+   {
+    "x": 80.1,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-129"
+   },
+   {
+    "x": 80.1,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-133"
+   },
+   {
+    "x": 80.1,
+    "y": 44.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 80.1,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 80.1,
+    "y": 3.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 80.1,
+    "y": 8.5,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK4"
+   },
+   {
+    "x": 80.1,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK5"
+   },
+   {
+    "x": 80.1,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 80.1,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 80.48,
+    "y": 54.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT"
+   },
+   {
+    "x": 80.48,
+    "y": 45.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 81.28,
+    "y": 56.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT"
+   },
+   {
+    "x": 81.28,
+    "y": 45.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 81.47,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV"
+   },
+   {
+    "x": 81.47,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 81.47,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 81.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 81.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 81.47,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 81.47,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 81.47,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 81.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 81.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 81.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54"
+   },
+   {
+    "x": 81.47,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-128"
+   },
+   {
+    "x": 81.47,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-129"
+   },
+   {
+    "x": 81.47,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-133"
+   },
+   {
+    "x": 81.47,
+    "y": 45.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 81.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 81.47,
+    "y": 3.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 81.47,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2"
+   },
+   {
+    "x": 81.47,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3"
+   },
+   {
+    "x": 81.47,
+    "y": 8.5,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK4"
+   },
+   {
+    "x": 81.47,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK5"
+   },
+   {
+    "x": 81.47,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 81.47,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 81.68,
+    "y": 48.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 81.68,
+    "y": 38.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 81.68,
+    "y": 14.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 81.68,
+    "y": 76.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 82.45,
+    "y": 73.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC17EIGPRI-EIG"
+   },
+   {
+    "x": 82.45,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC17EIGPRI-PRI"
+   },
+   {
+    "x": 82.58,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXSAUDIPLTOTAL-26DEC17HILABH-7"
+   },
+   {
+    "x": 83.85,
+    "y": 7.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 83.85,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 83.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 83.85,
+    "y": 46.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 83.85,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 83.85,
+    "y": 47.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 83.85,
+    "y": 11.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 83.85,
+    "y": 89.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 83.85,
+    "y": 24.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 83.85,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 84.33,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN24"
+   },
+   {
+    "x": 84.33,
+    "y": 69.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN27"
+   },
+   {
+    "x": 84.33,
+    "y": 62.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN30"
+   },
+   {
+    "x": 84.33,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN33"
+   },
+   {
+    "x": 84.33,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN36"
+   },
+   {
+    "x": 84.33,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN39"
+   },
+   {
+    "x": 84.33,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN42"
+   },
+   {
+    "x": 84.85,
+    "y": 88.0,
+    "y_": 1,
+    "t": "KXITFMATCH-26DEC16STESAT-SAT"
+   },
+   {
+    "x": 84.85,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXITFMATCH-26DEC16STESAT-STE"
+   },
+   {
+    "x": 84.85,
+    "y": 97.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15"
+   },
+   {
+    "x": 84.85,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20"
+   },
+   {
+    "x": 84.85,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40"
+   },
+   {
+    "x": 84.85,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45"
+   },
+   {
+    "x": 84.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 84.85,
+    "y": 88.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20"
+   },
+   {
+    "x": 84.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20"
+   },
+   {
+    "x": 84.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35"
+   },
+   {
+    "x": 84.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30"
+   },
+   {
+    "x": 84.85,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10"
+   },
+   {
+    "x": 84.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15"
+   },
+   {
+    "x": 84.85,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5"
+   },
+   {
+    "x": 84.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 84.85,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15"
+   },
+   {
+    "x": 84.85,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 84.85,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30"
+   },
+   {
+    "x": 84.88,
+    "y": 29.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3"
+   },
+   {
+    "x": 84.88,
+    "y": 30.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4"
+   },
+   {
+    "x": 84.88,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5"
+   },
+   {
+    "x": 84.88,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4"
+   },
+   {
+    "x": 84.88,
+    "y": 12.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 84.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6"
+   },
+   {
+    "x": 84.88,
+    "y": 11.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7"
+   },
+   {
+    "x": 84.88,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8"
+   },
+   {
+    "x": 84.88,
+    "y": 30.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9"
+   },
+   {
+    "x": 84.88,
+    "y": 86.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-5"
+   },
+   {
+    "x": 84.88,
+    "y": 22.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-6"
+   },
+   {
+    "x": 84.88,
+    "y": 57.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-7"
+   },
+   {
+    "x": 84.88,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-8"
+   },
+   {
+    "x": 84.88,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-9"
+   },
+   {
+    "x": 84.88,
+    "y": 40.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10"
+   },
+   {
+    "x": 84.88,
+    "y": 28.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15"
+   },
+   {
+    "x": 84.88,
+    "y": 20.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20"
+   },
+   {
+    "x": 84.88,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25"
+   },
+   {
+    "x": 84.88,
+    "y": 61.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30"
+   },
+   {
+    "x": 84.88,
+    "y": 6.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40"
+   },
+   {
+    "x": 84.88,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50"
+   },
+   {
+    "x": 84.88,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60"
+   },
+   {
+    "x": 84.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70"
+   },
+   {
+    "x": 84.88,
+    "y": 37.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5"
+   },
+   {
+    "x": 84.88,
+    "y": 17.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5"
+   },
+   {
+    "x": 84.88,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5"
+   },
+   {
+    "x": 84.88,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 84.88,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF46"
+   },
+   {
+    "x": 84.88,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF49"
+   },
+   {
+    "x": 86.35,
+    "y": 97.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 101.28,
+    "y": 24.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 101.28,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 101.28,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 101.28,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 101.28,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 101.28,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 101.28,
+    "y": 28.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 101.28,
+    "y": 2.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 101.28,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 101.28,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3"
+   },
+   {
+    "x": 101.28,
+    "y": 12.5,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK4"
+   },
+   {
+    "x": 101.28,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 101.28,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 104.75,
+    "y": 16.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 104.75,
+    "y": 2.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 104.75,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 104.75,
+    "y": 55.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 104.75,
+    "y": 3.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 104.75,
+    "y": 54.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 104.75,
+    "y": 14.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 104.75,
+    "y": 83.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 104.75,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 104.75,
+    "y": 29.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 104.75,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 105.18,
+    "y": 73.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC17EIGPRI-EIG"
+   },
+   {
+    "x": 105.18,
+    "y": 29.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC17EIGPRI-PRI"
+   },
+   {
+    "x": 107.73,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 107.73,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 107.73,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 107.73,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 107.73,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 107.73,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 107.73,
+    "y": 54.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 107.73,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 107.73,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK5"
+   },
+   {
+    "x": 107.73,
+    "y": 12.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 107.73,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 109.38,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC18TONMED-MED"
+   },
+   {
+    "x": 109.38,
+    "y": 99.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC18TONMED-TON"
+   },
+   {
+    "x": 109.65,
+    "y": 22.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50"
+   },
+   {
+    "x": 109.65,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55"
+   },
+   {
+    "x": 109.65,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60"
+   },
+   {
+    "x": 109.65,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65"
+   },
+   {
+    "x": 109.65,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 109.65,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 109.65,
+    "y": 55.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 109.65,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 109.65,
+    "y": 97.5,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 109.65,
+    "y": 25.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 109.65,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2"
+   },
+   {
+    "x": 109.65,
+    "y": 4.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 109.65,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3"
+   },
+   {
+    "x": 109.65,
+    "y": 14.5,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK4"
+   },
+   {
+    "x": 109.65,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16SJVGK-VGK5"
+   },
+   {
+    "x": 109.65,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-11"
+   },
+   {
+    "x": 109.65,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLTOTAL-26DEC16SJVGK-12"
+   },
+   {
+    "x": 111.08,
+    "y": 4.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3"
+   },
+   {
+    "x": 111.08,
+    "y": 3.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4"
+   },
+   {
+    "x": 111.08,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5"
+   },
+   {
+    "x": 111.08,
+    "y": 38.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4"
+   },
+   {
+    "x": 111.08,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 111.08,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6"
+   },
+   {
+    "x": 111.08,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7"
+   },
+   {
+    "x": 111.08,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8"
+   },
+   {
+    "x": 111.08,
+    "y": 30.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9"
+   },
+   {
+    "x": 111.08,
+    "y": 86.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-5"
+   },
+   {
+    "x": 111.08,
+    "y": 24.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-6"
+   },
+   {
+    "x": 111.08,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-7"
+   },
+   {
+    "x": 111.08,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-8"
+   },
+   {
+    "x": 111.08,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-9"
+   },
+   {
+    "x": 111.08,
+    "y": 27.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10"
+   },
+   {
+    "x": 111.08,
+    "y": 21.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15"
+   },
+   {
+    "x": 111.08,
+    "y": 15.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20"
+   },
+   {
+    "x": 111.08,
+    "y": 9.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25"
+   },
+   {
+    "x": 111.08,
+    "y": 6.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30"
+   },
+   {
+    "x": 111.08,
+    "y": 5.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40"
+   },
+   {
+    "x": 111.08,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50"
+   },
+   {
+    "x": 111.08,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60"
+   },
+   {
+    "x": 111.08,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70"
+   },
+   {
+    "x": 111.08,
+    "y": 51.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5"
+   },
+   {
+    "x": 111.08,
+    "y": 41.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5"
+   },
+   {
+    "x": 111.08,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5"
+   },
+   {
+    "x": 111.08,
+    "y": 28.0,
+    "y_": 0,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 111.08,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF46"
+   },
+   {
+    "x": 111.08,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF49"
+   },
+   {
+    "x": 112.13,
+    "y": 90.0,
+    "y_": 1,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN24"
+   },
+   {
+    "x": 112.13,
+    "y": 88.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN27"
+   },
+   {
+    "x": 112.13,
+    "y": 64.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN30"
+   },
+   {
+    "x": 112.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN33"
+   },
+   {
+    "x": 112.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN36"
+   },
+   {
+    "x": 112.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN39"
+   },
+   {
+    "x": 112.13,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN42"
+   },
+   {
+    "x": 112.15,
+    "y": 86.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC18CHARUIC-119"
+   },
+   {
+    "x": 117.85,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10"
+   },
+   {
+    "x": 117.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15"
+   },
+   {
+    "x": 117.85,
+    "y": 93.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5"
+   },
+   {
+    "x": 119.72,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXTACAPORTSPREAD-26DEC17BENTON-BEN5"
+   },
+   {
+    "x": 119.72,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXTACAPORTTOTAL-26DEC17BENTON-7"
+   },
+   {
+    "x": 119.72,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXTACAPORTTOTAL-26DEC17BENTON-8"
+   },
+   {
+    "x": 120.83,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXSAUDIPLTOTAL-26DEC17HILABH-7"
+   },
+   {
+    "x": 122.67,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10"
+   },
+   {
+    "x": 122.67,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15"
+   },
+   {
+    "x": 122.67,
+    "y": 93.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5"
+   },
+   {
+    "x": 137.1,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 137.1,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 137.1,
+    "y": 64.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 137.1,
+    "y": 96.5,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 137.1,
+    "y": 94.5,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 137.1,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54"
+   },
+   {
+    "x": 137.1,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-128"
+   },
+   {
+    "x": 137.1,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-129"
+   },
+   {
+    "x": 137.1,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-133"
+   },
+   {
+    "x": 137.1,
+    "y": 33.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 137.1,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 139.12,
+    "y": 38.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT"
+   },
+   {
+    "x": 139.12,
+    "y": 62.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 140.48,
+    "y": 36.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT"
+   },
+   {
+    "x": 140.48,
+    "y": 63.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 140.67,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXTACAPORTSPREAD-26DEC17BENTON-BEN5"
+   },
+   {
+    "x": 140.67,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXTACAPORTTOTAL-26DEC17BENTON-7"
+   },
+   {
+    "x": 140.67,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXTACAPORTTOTAL-26DEC17BENTON-8"
+   },
+   {
+    "x": 141.47,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 141.47,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 141.47,
+    "y": 61.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 141.47,
+    "y": 94.5,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2"
+   },
+   {
+    "x": 141.47,
+    "y": 88.5,
+    "y_": 1,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4"
+   },
+   {
+    "x": 141.47,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54"
+   },
+   {
+    "x": 141.47,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-128"
+   },
+   {
+    "x": 141.47,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-129"
+   },
+   {
+    "x": 141.47,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-133"
+   },
+   {
+    "x": 141.47,
+    "y": 27.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16SOUORE-179"
+   },
+   {
+    "x": 141.47,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 141.47,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2"
+   },
+   {
+    "x": 141.58,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC18TONMED-MED"
+   },
+   {
+    "x": 141.58,
+    "y": 98.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC18TONMED-TON"
+   },
+   {
+    "x": 141.68,
+    "y": 28.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 141.68,
+    "y": 70.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 141.68,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 141.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 142.45,
+    "y": 24.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC17EIGPRI-EIG"
+   },
+   {
+    "x": 142.45,
+    "y": 75.5,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC17EIGPRI-PRI"
+   },
+   {
+    "x": 142.58,
+    "y": 11.5,
+    "y_": 0,
+    "t": "KXSAUDIPLTOTAL-26DEC17HILABH-7"
+   },
+   {
+    "x": 143.85,
+    "y": 47.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 143.85,
+    "y": 19.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+   },
+   {
+    "x": 143.85,
+    "y": 4.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20"
+   },
+   {
+    "x": 143.85,
+    "y": 89.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+   },
+   {
+    "x": 143.85,
+    "y": 9.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30"
+   },
+   {
+    "x": 143.85,
+    "y": 41.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+   },
+   {
+    "x": 143.85,
+    "y": 15.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+   },
+   {
+    "x": 143.85,
+    "y": 72.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+   },
+   {
+    "x": 143.85,
+    "y": 98.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC16MEMTEX-135"
+   },
+   {
+    "x": 143.85,
+    "y": 11.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL4"
+   },
+   {
+    "x": 143.85,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNHLSPREAD-26DEC16NYICOL-COL5"
+   },
+   {
+    "x": 144.85,
+    "y": 17.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20"
+   },
+   {
+    "x": 144.85,
+    "y": 14.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40"
+   },
+   {
+    "x": 144.85,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45"
+   },
+   {
+    "x": 144.85,
+    "y": 31.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 144.85,
+    "y": 15.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20"
+   },
+   {
+    "x": 144.85,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10"
+   },
+   {
+    "x": 144.85,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15"
+   },
+   {
+    "x": 144.85,
+    "y": 58.0,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5"
+   },
+   {
+    "x": 144.85,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 144.85,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15"
+   },
+   {
+    "x": 144.85,
+    "y": 43.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 144.85,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30"
+   },
+   {
+    "x": 144.88,
+    "y": 8.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3"
+   },
+   {
+    "x": 144.88,
+    "y": 6.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4"
+   },
+   {
+    "x": 144.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5"
+   },
+   {
+    "x": 144.88,
+    "y": 31.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4"
+   },
+   {
+    "x": 144.88,
+    "y": 16.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 144.88,
+    "y": 44.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6"
+   },
+   {
+    "x": 144.88,
+    "y": 12.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7"
+   },
+   {
+    "x": 144.88,
+    "y": 35.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8"
+   },
+   {
+    "x": 144.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9"
+   },
+   {
+    "x": 144.88,
+    "y": 50.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-5"
+   },
+   {
+    "x": 144.88,
+    "y": 22.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-6"
+   },
+   {
+    "x": 144.88,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-7"
+   },
+   {
+    "x": 144.88,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-8"
+   },
+   {
+    "x": 144.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-9"
+   },
+   {
+    "x": 144.88,
+    "y": 39.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10"
+   },
+   {
+    "x": 144.88,
+    "y": 25.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15"
+   },
+   {
+    "x": 144.88,
+    "y": 24.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20"
+   },
+   {
+    "x": 144.88,
+    "y": 15.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25"
+   },
+   {
+    "x": 144.88,
+    "y": 9.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30"
+   },
+   {
+    "x": 144.88,
+    "y": 5.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40"
+   },
+   {
+    "x": 144.88,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50"
+   },
+   {
+    "x": 144.88,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60"
+   },
+   {
+    "x": 144.88,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70"
+   },
+   {
+    "x": 144.88,
+    "y": 48.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5"
+   },
+   {
+    "x": 144.88,
+    "y": 44.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5"
+   },
+   {
+    "x": 144.88,
+    "y": 49.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5"
+   },
+   {
+    "x": 144.88,
+    "y": 34.0,
+    "y_": 0,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 144.88,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF46"
+   },
+   {
+    "x": 144.88,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF49"
+   },
+   {
+    "x": 146.35,
+    "y": 9.5,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 146.35,
+    "y": 97.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 155.53,
+    "y": 14.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10"
+   },
+   {
+    "x": 155.53,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15"
+   },
+   {
+    "x": 155.53,
+    "y": 62.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5"
+   },
+   {
+    "x": 162.37,
+    "y": 20.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 162.37,
+    "y": 4.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 162.37,
+    "y": 78.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 162.37,
+    "y": 5.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 162.37,
+    "y": 1.5,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2"
+   },
+   {
+    "x": 163.32,
+    "y": 7.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3"
+   },
+   {
+    "x": 163.32,
+    "y": 2.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4"
+   },
+   {
+    "x": 163.32,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5"
+   },
+   {
+    "x": 163.32,
+    "y": 44.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4"
+   },
+   {
+    "x": 163.32,
+    "y": 19.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 163.32,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6"
+   },
+   {
+    "x": 163.32,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7"
+   },
+   {
+    "x": 163.32,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8"
+   },
+   {
+    "x": 163.32,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9"
+   },
+   {
+    "x": 163.32,
+    "y": 53.0,
+    "y_": 1,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-5"
+   },
+   {
+    "x": 163.32,
+    "y": 25.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-6"
+   },
+   {
+    "x": 163.32,
+    "y": 11.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-7"
+   },
+   {
+    "x": 163.32,
+    "y": 3.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-8"
+   },
+   {
+    "x": 163.32,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-9"
+   },
+   {
+    "x": 163.32,
+    "y": 34.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10"
+   },
+   {
+    "x": 163.32,
+    "y": 25.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15"
+   },
+   {
+    "x": 163.32,
+    "y": 19.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20"
+   },
+   {
+    "x": 163.32,
+    "y": 16.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25"
+   },
+   {
+    "x": 163.32,
+    "y": 10.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30"
+   },
+   {
+    "x": 163.32,
+    "y": 6.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40"
+   },
+   {
+    "x": 163.32,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50"
+   },
+   {
+    "x": 163.32,
+    "y": 2.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60"
+   },
+   {
+    "x": 163.32,
+    "y": 1.0,
+    "y_": 0,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70"
+   },
+   {
+    "x": 163.32,
+    "y": 52.0,
+    "y_": 1,
+    "t": "KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5"
+   },
+   {
+    "x": 163.32,
+    "y": 37.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5"
+   },
+   {
+    "x": 163.32,
+    "y": 52.0,
+    "y_": 1,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5"
+   },
+   {
+    "x": 163.32,
+    "y": 61.0,
+    "y_": 0,
+    "t": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5"
+   },
+   {
+    "x": 163.32,
+    "y": 8.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF46"
+   },
+   {
+    "x": 163.32,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF49"
+   },
+   {
+    "x": 167.38,
+    "y": 11.5,
+    "y_": 0,
+    "t": "KXSAUDIPLTOTAL-26DEC17HILABH-7"
+   },
+   {
+    "x": 169.38,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC18TONMED-MED"
+   },
+   {
+    "x": 169.38,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC18TONMED-TON"
+   },
+   {
+    "x": 172.13,
+    "y": 70.0,
+    "y_": 1,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN24"
+   },
+   {
+    "x": 172.13,
+    "y": 61.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN27"
+   },
+   {
+    "x": 172.13,
+    "y": 49.0,
+    "y_": 0,
+    "t": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN30"
+   },
+   {
+    "x": 172.15,
+    "y": 91.5,
+    "y_": 1,
+    "t": "KXNCAAMBTOTAL-26DEC18CHARUIC-119"
+   },
+   {
+    "x": 196.12,
+    "y": 78.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 200.48,
+    "y": 78.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 201.47,
+    "y": 24.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10"
+   },
+   {
+    "x": 201.47,
+    "y": 12.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15"
+   },
+   {
+    "x": 201.47,
+    "y": 58.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+   },
+   {
+    "x": 201.47,
+    "y": 9.0,
+    "y_": 0,
+    "t": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+   },
+   {
+    "x": 201.68,
+    "y": 52.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 201.68,
+    "y": 47.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 201.68,
+    "y": 29.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 201.68,
+    "y": 75.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 203.85,
+    "y": 49.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10"
+   },
+   {
+    "x": 204.85,
+    "y": 50.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20"
+   },
+   {
+    "x": 204.85,
+    "y": 13.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 204.85,
+    "y": 23.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10"
+   },
+   {
+    "x": 204.85,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15"
+   },
+   {
+    "x": 204.85,
+    "y": 73.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5"
+   },
+   {
+    "x": 204.85,
+    "y": 13.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 204.85,
+    "y": 3.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15"
+   },
+   {
+    "x": 204.85,
+    "y": 36.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 206.35,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 206.35,
+    "y": 96.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 229.38,
+    "y": 13.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC18TONMED-MED"
+   },
+   {
+    "x": 229.38,
+    "y": 89.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC18TONMED-TON"
+   },
+   {
+    "x": 239.72,
+    "y": 10.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 239.72,
+    "y": 49.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10"
+   },
+   {
+    "x": 239.72,
+    "y": 14.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15"
+   },
+   {
+    "x": 239.72,
+    "y": 86.5,
+    "y_": 1,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5"
+   },
+   {
+    "x": 239.72,
+    "y": 21.0,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 239.72,
+    "y": 13.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15"
+   },
+   {
+    "x": 239.72,
+    "y": 67.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 241.4,
+    "y": 81.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 241.4,
+    "y": 18.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 261.68,
+    "y": 80.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 261.68,
+    "y": 26.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 261.68,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 261.68,
+    "y": 71.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 262.48,
+    "y": 80.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 262.48,
+    "y": 26.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 264.85,
+    "y": 50.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15"
+   },
+   {
+    "x": 264.85,
+    "y": 50.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10"
+   },
+   {
+    "x": 264.85,
+    "y": 50.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15"
+   },
+   {
+    "x": 264.85,
+    "y": 50.5,
+    "y_": 0,
+    "t": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5"
+   },
+   {
+    "x": 266.35,
+    "y": 96.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 289.38,
+    "y": 53.5,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC18TONMED-MED"
+   },
+   {
+    "x": 289.38,
+    "y": 95.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC18TONMED-TON"
+   },
+   {
+    "x": 320.32,
+    "y": 51.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 320.32,
+    "y": 46.5,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 320.48,
+    "y": 78.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 321.68,
+    "y": 53.5,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 321.68,
+    "y": 46.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 321.68,
+    "y": 24.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 321.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 326.35,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 326.35,
+    "y": 96.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 341.5,
+    "y": 51.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 377.32,
+    "y": 46.5,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 380.48,
+    "y": 75.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 381.68,
+    "y": 52.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 381.68,
+    "y": 46.5,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 381.68,
+    "y": 25.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 381.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 386.35,
+    "y": 4.5,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 386.35,
+    "y": 96.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 402.58,
+    "y": 51.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 402.58,
+    "y": 46.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 415.35,
+    "y": 78.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 441.68,
+    "y": 51.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+   },
+   {
+    "x": 441.68,
+    "y": 46.0,
+    "y_": 1,
+    "t": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL"
+   },
+   {
+    "x": 441.68,
+    "y": 25.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 441.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 500.48,
+    "y": 78.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 501.68,
+    "y": 25.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 501.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 560.48,
+    "y": 75.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 561.68,
+    "y": 26.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 561.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 596.55,
+    "y": 27.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 596.55,
+    "y": 71.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 620.48,
+    "y": 79.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 621.68,
+    "y": 27.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 621.68,
+    "y": 74.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 661.22,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 661.22,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 680.48,
+    "y": 79.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 681.68,
+    "y": 29.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 681.68,
+    "y": 68.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 740.48,
+    "y": 75.0,
+    "y_": 0,
+    "t": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+   },
+   {
+    "x": 741.68,
+    "y": 31.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 741.68,
+    "y": 66.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 746.35,
+    "y": 4.5,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 746.35,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 801.68,
+    "y": 31.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 801.68,
+    "y": 65.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 806.35,
+    "y": 7.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 806.35,
+    "y": 96.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 861.68,
+    "y": 30.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 861.68,
+    "y": 68.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 866.35,
+    "y": 6.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 866.35,
+    "y": 97.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 921.68,
+    "y": 28.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 921.68,
+    "y": 69.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 926.35,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 926.35,
+    "y": 94.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 981.68,
+    "y": 28.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 981.68,
+    "y": 68.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 986.35,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 986.35,
+    "y": 94.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 1041.68,
+    "y": 28.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 1041.68,
+    "y": 68.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 1046.35,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 1046.35,
+    "y": 95.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 1101.68,
+    "y": 33.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 1101.68,
+    "y": 66.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 1106.35,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 1161.68,
+    "y": 31.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 1161.68,
+    "y": 69.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 1166.35,
+    "y": 4.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 1166.35,
+    "y": 95.5,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   },
+   {
+    "x": 1221.68,
+    "y": 35.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16POPCIR-CIR"
+   },
+   {
+    "x": 1221.68,
+    "y": 82.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16POPCIR-POP"
+   },
+   {
+    "x": 1226.35,
+    "y": 5.0,
+    "y_": 0,
+    "t": "KXITFWMATCH-26DEC16KARBOE-BOE"
+   },
+   {
+    "x": 1226.35,
+    "y": 95.0,
+    "y_": 1,
+    "t": "KXITFWMATCH-26DEC16KARBOE-KAR"
+   }
+  ]
+ },
+ "notes": [
+  "close_time is the exchange's own market close, not the moment the result became known; for markets that close at resolution, price should converge to 0/100 cents, and the 0-10 min row shows how far from that this sample actually is.",
+  "Quotes are discrete (1 cent) and frequently stale: the share_pairs_moving_le_1c column counts consecutive quote pairs that moved one cent or less, which bounds how much of any 'move' is a real price change versus a quote refresh.",
+  "Candlestick points carry no depth, so the liquidity table is snapshot-only; ask size is the recorded size at the YES ask, not the whole book.",
+  "friction_vs_move compares the measured round-trip cost with the measured median absolute move. A median move larger than the friction does NOT imply an edge: it says the price travels far enough that a *correct* directional call would pay, and says nothing about whether direction can be predicted.",
+  "persistence asks whether a move predicts the sign of the next move (0.5 = coin flip). The triples overlap in time, so the cluster interval is descriptive, not a formal test. The trade_prints_only row is the bounce control: if reversion survives there, it is not just bid/ask oscillation.",
+  "Cluster bootstrap resamples whole events (event_ticker), because YES and NO legs of one event, and repeated quotes of one market, are not independent observations.",
+  "Multiplicity: 7 price buckets were testable; Bonferroni alpha = 0.05/7 = 0.00714. Buckets were chosen after looking at the data, so the table is exploratory by construction."
+ ],
+ "verdict": {
+  "calibration_buckets_tested": 7,
+  "persistence_p_same_sign_all": 0.3882,
+  "persistence_p_same_sign_trade_only": 0.3876,
+  "persistence_trade_only_ci": [
+   0.3236,
+   0.4457
+  ],
+  "reversion_survives_bounce_control": true,
+  "calibration_buckets_clearing_bonferroni": [],
+  "largest_gap_bucket": "0.60-0.70",
+  "price_vs_close_30_60_gap": 0.071632,
+  "price_vs_close_30_60_ci": [
+   -0.026624,
+   0.161804
+  ],
+  "friction_buckets_where_median_move_clears_friction": 1,
+  "friction_buckets_compared": 6,
+  "exploratory": true,
+  "statement": "Measurements only. The calibration table is exploratory (buckets were not pre-registered), the environment is Kalshi demo, and the sample is 147 resolved markets over ~2 days. No price bucket clears the multiplicity correction, so no calibration gap here is a validated edge. Short-horizon reversion survives the trade-print control, which makes it the one measurable time/price structure in this sample \u2014 but the measured round-trip friction exceeds the median move in most bands, and the frozen jump-fade replay over the same data lost money, so the structure is not yet monetisable. Nothing here is a pick."
+ }
+}
