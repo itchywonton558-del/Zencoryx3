@@ -24,6 +24,7 @@ import collections
 import datetime as dt
 import hashlib
 import json
+import os
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -311,8 +312,9 @@ def _fill_map(fills: list[dict] | None, issues: list[dict]) -> dict[str, dict]:
 
 
 def reconcile(ledger: list[dict], trades: list[dict], *, portfolio: dict | None = None,
-              summary: dict | None = None, fills: list[dict] | None = None,
-              source_commit: str | None = None, input_sha256: dict | None = None) -> dict:
+              summary: dict | None = None, probe: dict | None = None,
+              fills: list[dict] | None = None, source_commit: str | None = None,
+              input_sha256: dict | None = None) -> dict:
     """Return a complete audit report; never silently omit an input trade row."""
     require(isinstance(trades, list), "trades must be a list")
     context = verify_ledger(ledger)
@@ -668,7 +670,26 @@ def reconcile(ledger: list[dict], trades: list[dict], *, portfolio: dict | None 
                 and t.get("status") in open_statuses]
     account_sources = [f"{DEMO_BASE}/portfolio/orders", f"{DEMO_BASE}/portfolio/fills",
                        f"{DEMO_BASE}/portfolio/balance"]
+    snapshot_concordance: dict[str, bool | None] = {
+        "portfolio_matches_summary": None,
+        "probe_matches_summary": None,
+    }
     if summary:
+        if portfolio is not None:
+            matches = summary.get("portfolio") == portfolio
+            snapshot_concordance["portfolio_matches_summary"] = matches
+            if not matches:
+                issue(issues, "SUMMARY_PORTFOLIO_MISMATCH", "BLOCKER",
+                      "Separate portfolio.json differs from summary.portfolio; identify the authoritative snapshot.",
+                      [(portfolio.get("source") or f"{DEMO_BASE}/portfolio/balance")],
+                      summary_portfolio=summary.get("portfolio"), separate_portfolio=portfolio)
+        if probe is not None:
+            matches = summary.get("probe") == probe
+            snapshot_concordance["probe_matches_summary"] = matches
+            if not matches:
+                issue(issues, "SUMMARY_PROBE_MISMATCH", "BLOCKER",
+                      "Separate probe.json differs from summary.probe; authentication evidence is not concordant.",
+                      account_sources, summary_probe=summary.get("probe"), separate_probe=probe)
         comparisons = [
             ("trades_total", len(trades), "SUMMARY_TRADE_COUNT_MISMATCH"),
             ("settled_total", len(raw_settled), "SUMMARY_SETTLED_COUNT_MISMATCH"),
@@ -708,7 +729,7 @@ def reconcile(ledger: list[dict], trades: list[dict], *, portfolio: dict | None 
         if portfolio and summary_ts and portfolio_ts and portfolio_ts < summary_ts:
             issue(issues, "HISTORICAL_PORTFOLIO_SNAPSHOT", "WARNING",
                   f"Stored portfolio ts={portfolio_ts.isoformat()} predates summary generated_at={summary_ts.isoformat()}; "
-                  "it is historical evidence only.", [(portfolio or {}).get("source")], 
+                  "it is historical evidence only.", [(portfolio or {}).get("source")],
                   portfolio_ts=(portfolio or {}).get("ts"), summary_generated_at=summary.get("generated_at"))
     else:
         issue(issues, "SUMMARY_NOT_PROVIDED", "WARNING",
@@ -735,7 +756,8 @@ def reconcile(ledger: list[dict], trades: list[dict], *, portfolio: dict | None 
     issue_counts = collections.Counter(i["code"] for i in issues)
     blockers = [i for i in issues if i["severity"] == "BLOCKER"]
     warnings = [i for i in issues if i["severity"] == "WARNING"]
-    best = max((r["net"] for r in local_settled), default=None)
+    largest_winner = max((r["net"] for r in local_settled
+                          if r["won"] and r["net"] > 0), default=Decimal(0))
     by_topic: dict[str, dict] = {}
     for row in local_settled:
         topic = str(row.get("topic") or "UNKNOWN")
@@ -757,6 +779,7 @@ def reconcile(ledger: list[dict], trades: list[dict], *, portfolio: dict | None 
         "promotion_allowed": False,
         "account_verified": False,
         "verification_boundary": "Offline local arithmetic only; no independent exchange/account/result fetch.",
+        "snapshot_concordance": snapshot_concordance,
         "source_commit": source_commit,
         "input_sha256": input_sha256 or {},
         "chain": context["chain"],
@@ -782,7 +805,8 @@ def reconcile(ledger: list[dict], trades: list[dict], *, portfolio: dict | None 
             "won": sum(r["won"] for r in local_settled),
             "recorded_fees_usd": money(local_fees),
             "net_pnl_usd": money(local_net),
-            "excluding_largest_winner_usd": money(local_net - best) if best is not None else None,
+            "largest_positive_net_winner_usd": money(largest_winner) if local_settled else None,
+            "excluding_largest_winner_usd": money(local_net - largest_winner) if local_settled else None,
             "raw_recorded_settled_net_usd": money(raw_net),
             "by_topic": {k: {"n": v["n"], "won": v["won"], "net_pnl_usd": money(v["net_pnl_usd"])}
                          for k, v in sorted(by_topic.items())},
@@ -822,7 +846,8 @@ def _read_fills(path: Path | None) -> list[dict] | None:
     return value
 
 
-def build_markdown(report: dict, *, output_json: str | None = None) -> str:
+def build_markdown(report: dict, *, output_json: str | None = None,
+                   output_href: str | None = None) -> str:
     """Render a source-linked human review report from the JSON report only."""
     coverage = report["coverage"]
     local = report["local_settled_arithmetic"]
@@ -835,11 +860,12 @@ def build_markdown(report: dict, *, output_json: str | None = None) -> str:
         "URLs below are manual-review pointers, not claims of fresh official verification.",
         "",
     ]
-    lines += [f"Generated from committed artifacts at `{report['generated_at']}` (local report time).", ""]
+    lines += [f"Report generated at `{report['generated_at']}` (local report time). "
+              "Input hashes below identify the exact bytes; the commit is the declared source snapshot.", ""]
     if commit:
-        lines += [f"Input snapshot: [`{commit[:12]}`]({GITHUB_REPO}/tree/{commit}/data/demo).", ""]
+        lines += [f"Declared input snapshot: [`{commit[:12]}`]({GITHUB_REPO}/tree/{commit}/data/demo).", ""]
     if output_json:
-        lines += [f"Full row-level evidence: [`{output_json}`]({output_json}).", ""]
+        lines += [f"Full row-level evidence: [`{output_json}`]({output_href or output_json}).", ""]
     if report.get("input_sha256"):
         lines += [
             "## Input integrity",
@@ -876,6 +902,7 @@ def build_markdown(report: dict, *, output_json: str | None = None) -> str:
     trades_link = f"{GITHUB_REPO}/blob/{commit}/data/demo/trades.jsonl" if commit else f"{GITHUB_REPO}/blob/main/data/demo/trades.jsonl"
     summary_link = f"{GITHUB_REPO}/blob/{commit}/data/demo/summary.json" if commit else f"{GITHUB_REPO}/blob/main/data/demo/summary.json"
     portfolio_link = f"{GITHUB_REPO}/blob/{commit}/data/demo/portfolio.json" if commit else f"{GITHUB_REPO}/blob/main/data/demo/portfolio.json"
+    probe_link = f"{GITHUB_REPO}/blob/{commit}/data/demo/probe.json" if commit else f"{GITHUB_REPO}/blob/main/data/demo/probe.json"
     rows = [
         ("Ledger entries", coverage["ledger_rows_total"], ledger_link, f"{DEMO_BASE}/markets"),
         ("Trade rows classified", f"{coverage['trade_rows_classified']}/{coverage['trade_rows_total']}", trades_link, f"{DEMO_BASE}/portfolio/orders"),
@@ -889,6 +916,28 @@ def build_markdown(report: dict, *, output_json: str | None = None) -> str:
     ]
     for label, value, evidence, official in rows:
         lines.append(f"| {label} | {value} | [artifact]({evidence}) | [manual review]({official}) |")
+    for key, label, evidence, official in (
+        ("portfolio_matches_summary", "Separate portfolio matches summary", portfolio_link,
+         f"{DEMO_BASE}/portfolio/balance"),
+        ("probe_matches_summary", "Separate probe matches summary", probe_link,
+         f"{DEMO_BASE}/portfolio/balance"),
+    ):
+        value = report.get("snapshot_concordance", {}).get(key)
+        rendered = "not supplied" if value is None else str(value).lower()
+        lines.append(f"| {label} | {rendered} | [artifact]({evidence}) | [manual review]({official}) |")
+    excluded = coverage["trade_rows_total"] - coverage["local_settled_rows"]
+    lines += [
+        "",
+        f"**Included in local settled arithmetic: {coverage['local_settled_rows']} rows. "
+        f"Excluded: {excluded} rows.** Exclusions remain visible below and in the row-level JSON; "
+        "exclusion is not proof that no trade occurred.",
+        "",
+        "| Classification | Rows | Included in local arithmetic |",
+        "|---|---:|---:|",
+    ]
+    for classification, count in coverage["classifications"].items():
+        included = count if classification == "LOCAL_SETTLED_ARITHMETIC" else 0
+        lines.append(f"| `{classification}` | {count} | {included} |")
     lines += [
         "",
         "Every trade row is classified in the JSON. Rejected, dry-run, open, adopted, no-fill, "
@@ -899,7 +948,8 @@ def build_markdown(report: dict, *, output_json: str | None = None) -> str:
         "",
         f"Recorded net: **{usd(local['net_pnl_usd'])}** across **{local['n']}** rows and "
         f"**{local['contracts']}** contracts; recorded fees: **{usd(local['recorded_fees_usd'])}**. "
-        f"Excluding the largest winner: **{usd(local['excluding_largest_winner_usd'])}**. "
+        f"Largest positive-net winner: **{usd(local.get('largest_positive_net_winner_usd'))}**. "
+        f"Excluding that row: **{usd(local['excluding_largest_winner_usd'])}**. "
         "These are recomputed recorded values, not expected returns or authenticated account P&L.",
         "",
         "| Row | Market | Side → result | Contracts | Recorded price | Recorded fee | Recomputed net | Price / result manual review |",
@@ -914,6 +964,19 @@ def build_markdown(report: dict, *, output_json: str | None = None) -> str:
             )
     else:
         lines.append(f"| — | No locally consistent settled rows | — | — | — | — | — | [fills]({DEMO_BASE}/portfolio/fills) |")
+    lines += [
+        "",
+        "### By topic — local arithmetic only",
+        "",
+        f"Source: [committed trades]({trades_link}); these are not authenticated account results.",
+        "",
+        "| Topic | Rows | Wins | Net |",
+        "|---|---:|---:|---:|",
+    ]
+    for topic, values in local["by_topic"].items():
+        lines.append(f"| `{topic}` | {values['n']} | {values['won']} | {usd(values['net_pnl_usd'])} |")
+    if not local["by_topic"]:
+        lines.append("| — | 0 | 0 | — |")
     lines += [
         "",
         "Price is the recorded quote unless independent fill evidence is explicitly present. "
@@ -999,32 +1062,40 @@ def main(argv: list[str] | None = None) -> int:
         trades_path = args.data_dir / "trades.jsonl"
         portfolio_path = args.data_dir / "portfolio.json"
         summary_path = args.data_dir / "summary.json"
+        probe_path = args.data_dir / "probe.json"
         ledger = _read_jsonl(ledger_path)
         trades = _read_jsonl(trades_path)
         portfolio = _read_json(portfolio_path) if portfolio_path.exists() else None
         summary = _read_json(summary_path) if summary_path.exists() else None
+        probe = _read_json(probe_path) if probe_path.exists() else None
         fills = _read_fills(args.fills)
         paths = {"ledger.jsonl": ledger_path, "trades.jsonl": trades_path}
         if portfolio is not None:
             paths["portfolio.json"] = portfolio_path
         if summary is not None:
             paths["summary.json"] = summary_path
+        if probe is not None:
+            paths["probe.json"] = probe_path
         if args.fills:
             paths[args.fills.name] = args.fills
         hashes = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in paths.items()}
-        report = reconcile(ledger, trades, portfolio=portfolio, summary=summary, fills=fills,
-                           source_commit=args.commit, input_sha256=hashes)
+        report = reconcile(ledger, trades, portfolio=portfolio, summary=summary, probe=probe,
+                           fills=fills, source_commit=args.commit, input_sha256=hashes)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         if args.markdown:
             args.markdown.parent.mkdir(parents=True, exist_ok=True)
             output_name = str(args.output) if args.output else None
-            args.markdown.write_text(build_markdown(report, output_json=output_name))
+            output_href = (os.path.relpath(args.output, start=args.markdown.parent)
+                           if args.output else None)
+            args.markdown.write_text(build_markdown(
+                report, output_json=output_name, output_href=output_href))
         print(json.dumps({
             "status": report["status"],
             "promotion_allowed": report["promotion_allowed"],
             "account_verified": report["account_verified"],
+            "snapshot_concordance": report["snapshot_concordance"],
             "coverage": report["coverage"],
             "local_settled_arithmetic": {
                 k: v for k, v in report["local_settled_arithmetic"].items() if k != "rows"

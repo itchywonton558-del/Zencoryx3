@@ -151,6 +151,8 @@ class DemoReconcileTests(unittest.TestCase):
         report = reconcile(ledger, trades)
         self.assertEqual(expected, Decimal("-0.54"))
         self.assertEqual(report["local_settled_arithmetic"]["net_pnl_usd"], "-0.54")
+        self.assertEqual(report["local_settled_arithmetic"]["largest_positive_net_winner_usd"], "0")
+        self.assertEqual(report["local_settled_arithmetic"]["excluding_largest_winner_usd"], "-0.54")
 
     def test_false_profit_is_excluded(self):
         ledger, trades, _ = direct_fixture()
@@ -159,6 +161,14 @@ class DemoReconcileTests(unittest.TestCase):
         self.assertEqual(report["local_settled_arithmetic"]["n"], 0)
         self.assertEqual(report["trade_rows"][0]["classification"], "UNRECONCILED_SETTLED")
         self.assertIn("PAYOFF_ARITHMETIC_MISMATCH", codes(report))
+
+    def test_malformed_trade_row_is_classified_and_counted(self):
+        ledger, trades, _ = direct_fixture()
+        report = reconcile(ledger, trades + [None])
+        self.assertEqual(report["trade_rows"][-1]["classification"], "UNRECONCILED_INVALID")
+        self.assertIn("INVALID_TRADE_RECORD", codes(report))
+        self.assertEqual(report["coverage"]["trade_rows_classified"], 2)
+        self.assertTrue(report["coverage"]["all_trade_rows_classified"])
 
     def test_ledger_mutation_fails_chain_verification(self):
         ledger, trades, _ = direct_fixture()
@@ -241,6 +251,37 @@ class DemoReconcileTests(unittest.TestCase):
         report = reconcile(ledger, trades, summary=summary)
         self.assertIn("SUMMARY_NET_PNL_MISMATCH", codes(report))
 
+    def test_separate_portfolio_and_probe_must_match_summary(self):
+        ledger, trades, _ = direct_fixture()
+        summary = summary_fixture(ledger, trades)
+        portfolio = {
+            "ts": summary["generated_at"], "positions": [], "balance_cents": 100,
+            "source": f"{DEMO_BASE}/portfolio/balance",
+        }
+        probe = dict(summary["probe"], auth_status=200, ts=summary["generated_at"])
+        summary["portfolio"] = copy.deepcopy(portfolio)
+        summary["probe"] = copy.deepcopy(probe)
+        report = reconcile(ledger, trades, portfolio=portfolio, summary=summary, probe=probe)
+        self.assertEqual(report["snapshot_concordance"], {
+            "portfolio_matches_summary": True, "probe_matches_summary": True,
+        })
+        self.assertNotIn("SUMMARY_PORTFOLIO_MISMATCH", codes(report))
+        self.assertNotIn("SUMMARY_PROBE_MISMATCH", codes(report))
+
+        bad_portfolio_summary = copy.deepcopy(summary)
+        bad_portfolio_summary["portfolio"] = None
+        report = reconcile(ledger, trades, portfolio=portfolio,
+                           summary=bad_portfolio_summary, probe=probe)
+        self.assertIn("SUMMARY_PORTFOLIO_MISMATCH", codes(report))
+        self.assertFalse(report["snapshot_concordance"]["portfolio_matches_summary"])
+
+        bad_probe_summary = copy.deepcopy(summary)
+        bad_probe_summary["probe"]["auth_status"] = 401
+        report = reconcile(ledger, trades, portfolio=portfolio,
+                           summary=bad_probe_summary, probe=probe)
+        self.assertIn("SUMMARY_PROBE_MISMATCH", codes(report))
+        self.assertFalse(report["snapshot_concordance"]["probe_matches_summary"])
+
     def test_auth_false_blocks_account_claim_but_preserves_local_arithmetic(self):
         ledger, trades, _ = direct_fixture()
         summary = summary_fixture(ledger, trades, auth_ok=False)
@@ -295,9 +336,14 @@ class DemoReconcileTests(unittest.TestCase):
     def test_markdown_has_row_level_official_review_links_and_limitations(self):
         ledger, trades, _ = direct_fixture()
         report = reconcile(ledger, trades, source_commit="a" * 40)
-        text = build_markdown(report, output_json="data/review/84129a8f/reconciliation.json")
+        text = build_markdown(
+            report, output_json="data/review/84129a8f/reconciliation.json",
+            output_href="../data/review/84129a8f/reconciliation.json")
         self.assertIn("Not account-verified performance", text)
         self.assertIn(f"]({market_url(trades[0]['ticker'])})", text)
+        self.assertIn("](../data/review/84129a8f/reconciliation.json)", text)
+        self.assertIn("Included in local settled arithmetic: 1 rows. Excluded: 0 rows.", text)
+        self.assertIn("| `LOCAL_SETTLED_ARITHMETIC` | 1 | 1 |", text)
         self.assertIn("GitHub and repository-local artifacts only", text)
         self.assertIn("Omit `--audit-only` for strict automation", text)
 
@@ -339,11 +385,16 @@ class DemoReconcileTests(unittest.TestCase):
         trades = [json.loads(line) for line in (DATA / "trades.jsonl").read_text().splitlines() if line]
         portfolio = json.loads((DATA / "portfolio.json").read_text())
         summary = json.loads((DATA / "summary.json").read_text())
-        report = reconcile(ledger, trades, portfolio=portfolio, summary=summary)
+        probe = json.loads((DATA / "probe.json").read_text())
+        report = reconcile(ledger, trades, portfolio=portfolio, summary=summary, probe=probe)
         self.assertTrue(report["chain"]["valid"])
         self.assertTrue(report["coverage"]["all_trade_rows_classified"])
         self.assertEqual(report["coverage"]["trade_rows_classified"], len(trades))
         self.assertEqual(len(report["trade_rows"]), len(trades))
+        self.assertEqual(report["snapshot_concordance"], {
+            "portfolio_matches_summary": summary.get("portfolio") == portfolio,
+            "probe_matches_summary": summary.get("probe") == probe,
+        })
         self.assertFalse(report["account_verified"])
         self.assertFalse(report["promotion_allowed"])
 
