@@ -3652,7 +3652,7 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 |---|---|---|---|---|
 | 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
 | 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
-| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | in progress | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | complete (local validation; CI unknown) | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
 | 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
 | 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
 | 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
@@ -3739,3 +3739,30 @@ will be logged here rather than edited.
   show sources/flags/limitations and missing-information Q&A, and must not promote the 7-trade result.
   Before any page edit, the claim was amended to include only the new isolated test
   `tests/test_2f6d5539_review_page.py`; no existing test or shared site file is in scope.
+- 2026-12-18T23:12Z, 2F-3 implementation complete: the four claimed files now provide a
+  standalone RECORDED-REPLAY/demo/SIMULATED review with separate research and gated/empty bet
+  surfaces, exact report/audit/commit lineage, all 52 fills, 114-skip accounting, 29-series
+  coverage, frozen execution/fee/settlement rules, robustness gates, two manual-review flags,
+  limitations, missing-information Q&A and immutable artifact links. It links the existing live
+  console for interactive time/price/depth views rather than duplicating them. The docs payload
+  preserves every run-2 report field, adds only root `mode="SIMULATED"` for the inherited published-
+  row audit plus `page_payload` lineage, and retains source report SHA-256
+  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`. Neither alternative is
+  promoted and their PnL is never added. No reward terms, DraftKings offer, parlay edge, real-money
+  result or supported bet is claimed.
+- 2F-3 verification: 17 focused tests passed, including actual JavaScript helper execution and
+  fail-closed corruption cases. A full jsdom render made only the local payload request and passed
+  with 52 trade rows, 18 gate rows, two accounting rows, 29 coverage rows, working filters and null
+  open PnL displayed as blank. The first full-suite attempt exposed 139 unsourced-row findings from
+  the inherited `test_every_row_sourced_or_flagged`; adding only the explicit root SIMULATED envelope
+  to the new payload resolved that integration issue without editing the shared auditor/test. Final
+  full suite: **748 passed, 15 subtests passed** (the locked jsdom install enabled three browser tests
+  that were skipped in the earlier dependency-less run). `node --check`, local-link/duplicate-ID
+  checks and `git diff --check` passed. Only timestamp changes in `docs/data/flagged.json` and
+  `docs/data/sources.json` appeared after the suite; both were restored. Shared index/navigation/
+  generated feeds remain untouched.
+- External limitation at 2026-12-18T23:11:49Z: `gh run list` failed with GitHub API HTTP 403 rate
+  limiting, so no CI result is claimed for the page commit. Final PR/CI/Pages integration remains
+  2F-4. Integration request for the final shared-surface owner: link this standalone review from the
+  appropriate research/navigation surface only after combined-site verification; no shared file was
+  edited here. GitHub only; no connected-app writes or order endpoints were used.
