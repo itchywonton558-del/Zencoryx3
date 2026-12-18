@@ -2356,3 +2356,11 @@ files are out of scope; any needed change there will be logged as a request inst
   this session did not edit the shared generator, index, or navigation.
 - **Boundaries kept:** no credentials used/stored, no connected-app writes, no demo orders, no
   real-money activity, no profitability claim. E59-3 scoped PR/deploy record follows below.
+
+## Session `arena/b096bba1` — decision-readiness audit (2026-12-18)
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| B096-01 | Add reproducible, fail-closed readiness audit of latest committed replay and gated picks; distinguish actual replay evidence from requested player-prop system coverage | in progress | `scripts/decision_readiness.py`, `reports/decision-readiness-2026-12-18.md`, `data/review/decision_readiness_2026-12-18.json`, `tests/test_decision_readiness.py`, this section |
+
+Scope is limited to new files plus this coordination record. No private credentials, live trading, connector writes, or non-GitHub services will be used. Official source URLs present in repo artifacts will be referenced as manual-review links only; they are not claimed as freshly fetched or independently verified in this session. Existing bet gates remain fail-closed.
