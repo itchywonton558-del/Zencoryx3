@@ -194,8 +194,31 @@
         "prereg_verified": 10,
         "gate_honesty": true
       },
-      "exact_pushed_head_ci": "pending",
-      "note": "Local resolution does not authorize merge until exact-head GitHub Checks are green; it does not authorize orders or strategy promotion."
+      "exact_pushed_head_ci": {
+        "head_sha": "0b8138b647a1dbea973a09c665a78b63a1046b2d",
+        "status": "success",
+        "run_ids": [50412993730, 50412997649]
+      },
+      "note": "Exact-head GitHub Checks passed before merge; neither the resolution nor the merge authorizes orders or strategy promotion."
+    },
+    "merge_closeout": {
+      "pr": 188,
+      "state": "MERGED",
+      "merge_commit": "e9a0371f2b5602b258cb834d13692a55b8c6a570",
+      "merged_at": "2026-12-18T23:51:02Z",
+      "exact_pages_run": {
+        "run_id": 50413523467,
+        "conclusion": "cancelled",
+        "reason": "higher-priority Pages concurrency, not a test failure"
+      },
+      "descendant_pages_run": {
+        "run_id": 50413666230,
+        "head_sha": "d69464b9570d092167f1347a5c4ba7664dccb9b7",
+        "contains_merge": true,
+        "status_at_record": "queued"
+      },
+      "deployment_verified": false,
+      "live_content_verified": false
     }
   },
   "sources": [
