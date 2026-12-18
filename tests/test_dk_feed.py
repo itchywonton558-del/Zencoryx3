@@ -184,3 +184,23 @@ def test_cli_build_and_check_round_trip(tmp_path, capsys):
     captured = capsys.readouterr().out
     assert '"rows":1' in captured.replace(" ", "")
     assert B.main(["--check", "--out", out]) == 0
+
+
+def test_built_doc_exposes_history_stats_and_limits_for_the_page(tmp_path):
+    dk_dir = _write_daily(tmp_path, [_row()])
+    hdir = tmp_path / "history"
+    hdir.mkdir()
+    (hdir / "nba.jsonl").write_text(json.dumps({
+        "captured_at": "2026-12-18T23:00:00Z", "change": "price",
+        "delta_true_odds": -0.03, "true_odds": 1.9, "prev_true_odds": 1.93,
+        "event": "A @ B", "market": "Moneyline", "selection": "A",
+        "source_url": "https://sportsbook-nash.draftkings.com/x"}) + "\n",
+        encoding="utf-8")
+    doc = B.build(dk_dir, str(hdir), str(tmp_path / "out.json"))
+    stats = doc["history_stats"]
+    assert isinstance(stats, list) and stats and stats[0]["league"] == "nba"
+    assert stats[0]["max_abs_delta_last_window"] == 0.03
+    limits = doc["limits"]
+    assert limits["freshness_threshold_minutes"] == 180
+    assert limits["row_cap"] == 8000
+    assert B.check(str(tmp_path / "out.json")) == 0

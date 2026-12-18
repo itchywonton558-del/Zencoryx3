@@ -35,6 +35,7 @@ SCHEMA = "1242aca9/dk-feed/1"
 FRESH_MINUTES = 180
 HISTORY_WINDOW_HOURS = 24
 MAX_ROWS = 8000
+MAX_HISTORY_EVENTS = 150
 
 LEAGUE_ORDER = ("nba", "nfl", "ncaaf", "ncaab_m", "ncaab_w")
 GAME_LINE_MARKETS = ("Moneyline", "Spread", "Total")
@@ -73,7 +74,7 @@ def newest_daily(dk_dir: str = DK_DIR) -> str | None:
 
 
 def history_stats(history_dir: str = HISTORY_DIR, window_hours: int = HISTORY_WINDOW_HOURS,
-                  events_limit: int = 150) -> tuple[list[dict], list[dict]]:
+                  events_limit: int = MAX_HISTORY_EVENTS) -> tuple[list[dict], list[dict]]:
     """Per-league change counts plus the most recent price-move events (for the page)."""
     stats: list[dict] = []
     events: list[dict] = []
@@ -187,8 +188,18 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
         "leagues": [],
         "counts": {"leagues": 0, "rows": 0, "events": 0},
         "rows": [],
-        "history": [],
+        "history_stats": [],
         "history_events": [],
+        "limits": {
+            "freshness_threshold_minutes": FRESH_MINUTES,
+            "history_window_hours": HISTORY_WINDOW_HOURS,
+            "row_cap": MAX_ROWS,
+            "history_events_cap": MAX_HISTORY_EVENTS,
+            "daily_capture_cap": 48,
+            "note": "Only game lines (Moneyline / Spread / Total) with a posted "
+                    "price are published; player props and alternate lines are not "
+                    "part of this feed yet.",
+        },
         "unobserved": [],
         "truncation": None,
         "limitations": [
@@ -267,7 +278,7 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
         "events": len({(r.get("league"), r.get("event_id")) for r in published}),
         "game_line_rows": sum(1 for r in published if r.get("market") in GAME_LINE_MARKETS),
     }
-    doc["history"], doc["history_events"] = history_stats(history_dir)
+    doc["history_stats"], doc["history_events"] = history_stats(history_dir)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
@@ -305,6 +316,10 @@ def check(path: str = OUT_DEFAULT) -> int:
         problems.append("rows published without a capture timestamp")
     if not rows and not doc.get("unobserved"):
         problems.append("no rows and no unobserved explanation")
+    if not isinstance(doc.get("history_stats"), list):
+        problems.append("history_stats missing (page renders the moves table from it)")
+    if not isinstance(doc.get("limits"), dict):
+        problems.append("limits missing (page renders the limits table from it)")
     if problems:
         print(f"dk feed check FAILED ({len(problems)}):")
         for p in problems[:20]:

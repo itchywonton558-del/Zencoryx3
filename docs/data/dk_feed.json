@@ -1,6 +1,6 @@
 {
  "schema": "1242aca9/dk-feed/1",
- "generated_at": "2026-12-18T23:38:52Z",
+ "generated_at": "2026-12-18T23:43:25Z",
  "data_class": "OBSERVED",
  "surface": "PROJECTION",
  "source": {
@@ -13,7 +13,7 @@
  },
  "freshness": {
   "captured_at": "2026-12-18T23:38:47Z",
-  "age_minutes": 0.1,
+  "age_minutes": 4.6,
   "fresh": true,
   "threshold_minutes": 180,
   "capture_file": "data/dk/dk_2026-12-18.json"
@@ -25442,7 +25442,7 @@
    "doc_sha256": "b18e8ed4c82bc20363b3dace3c8a36be09b4346fe4d515354030167609eba89f"
   }
  ],
- "history": [
+ "history_stats": [
   {
    "league": "nba",
    "lines": 82,
@@ -25606,6 +25606,14 @@
    "doc_sha256": "87be0a08d575e391db52b0497b06d2d0f4a274139cadb2a3108924ba06c7409b"
   }
  ],
+ "limits": {
+  "freshness_threshold_minutes": 180,
+  "history_window_hours": 24,
+  "row_cap": 8000,
+  "history_events_cap": 150,
+  "daily_capture_cap": 48,
+  "note": "Only game lines (Moneyline / Spread / Total) with a posted price are published; player props and alternate lines are not part of this feed yet."
+ },
  "unobserved": [],
  "truncation": null,
  "limitations": [
