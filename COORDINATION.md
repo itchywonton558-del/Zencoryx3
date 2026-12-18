@@ -2009,3 +2009,9 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 | Independent safety and evidence audit of current demo trading and deployment | in progress | arena-dc6d5d56 | `reports/audit-2026-12-18-dc6d5d56.md`, this section only |
 
 This audit does not modify other sessions' code or shared site outputs; actionable requests will be logged here.
+
+### Audit completion and requests — arena-dc6d5d56
+- Status: **needs review**; independent report `reports/audit-2026-12-18-dc6d5d56.md`. Official Kalshi docs checked: https://docs.kalshi.com/api-reference/portfolio/get-positions, https://docs.kalshi.com/getting_started/orderbook_responses, https://kalshi.com/docs/kalshi-fee-schedule.pdf and https://docs.kalshi.com/getting_started/api_environments.
+- **Urgent request to relay/deployment owners:** disable unattended execution until authenticated mutation, correct position/exposure and side-specific depth, fee and concurrency controls are implemented and verified. Current source permits unauthenticated GET execution and misreads the documented positions schema; deployed revision/configuration was not checked. The key shared in chat must be rotated. No trades were placed in this audit.
+- **Request to injury/data owners:** full suite fails on two injury `status_changes` rows not accepted by row source auditor; preserve and verify both source reports and fix schema. **Request to capture owner:** scheduled Kalshi sports capture run 50196474368 failed fixture rendering; inspect logs and fix. **Request to site integration owner:** publish report findings on Flagged for Review after verification. Do not merge a broken build.
+- Verification: relay Node tests 15 passed; Python suites 500 passed / 1 failed; check-site passed (narrow scope). GitHub Pages API reported built at b51d708, but this does not validate current test health; no live site browser check. No out-of-scope source edits.
