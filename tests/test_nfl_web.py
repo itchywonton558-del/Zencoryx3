@@ -90,3 +90,16 @@ def test_shapes_capture_records_provenance():
     if scores.get("ok"):
         assert scores["status"] == 200 and scores["sha256"]
         assert "json_scripts" in scores and "flight" in scores
+
+
+def test_extract_flight_text_decodes_json_escapes():
+    html = ('self.__next_f.push([1,"hello \\"world\\""])'
+            'x'
+            'self.__next_f.push([1,"{\'a\':1}"])'.replace("'", "\\'"))
+    text = nfl_web.extract_flight_text(html)
+    assert 'hello "world"' in text
+
+
+def test_flight_markers_report_positions():
+    m = nfl_web.flight_markers("abc gameId xyz")
+    assert m["gameId"] == 4 and m["scoreboard"] == -1

@@ -177,6 +177,36 @@ def find_next_flight(html: str) -> dict[str, Any]:
             "has_next_data": "__NEXT_DATA__" in html}
 
 
+FLIGHT_CHUNK_RE = re.compile(r'self\.__next_f\.push\(\[1,\s*"((?:[^"\\]|\\.)*)"\]\)')
+
+
+def extract_flight_text(html: str) -> str:
+    """Decode the Next.js flight chunks (verbatim string payloads, JSON-style
+    escapes) into one text blob. The raw HTML cap (400KB) truncates before
+    these chunks on nfl.com (observed: 0 chunks inside the first 400KB of a
+    2.36MB /scores/ page), so the decoded blob — not the HTML head — is the
+    capture artifact that matters."""
+    parts: list[str] = []
+    for m in FLIGHT_CHUNK_RE.finditer(html):
+        try:
+            parts.append(json.loads('"' + m.group(1) + '"'))
+        except json.JSONDecodeError:
+            continue
+    return "".join(parts)
+
+
+def flight_markers(text: str) -> dict[str, Any]:
+    """Record which observed data markers appear in the flight blob and
+    where — decides the parser direction from evidence, not assumption."""
+    markers = {}
+    for needle in ("scoreboard", "gameId", "awayTeam", "homeTeam",
+                   "scoreboardEntry", "finalScore", "gameState",
+                   "Chargers", "gameHref"):
+        i = text.find(needle)
+        markers[needle] = i
+    return markers
+
+
 def extract_game_hrefs(html: str) -> list[str]:
     """Observed anchor shape: href="/games/<slug>" (no query in raw anchors)."""
     seen: list[str] = []
@@ -255,6 +285,17 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
         scores_rec["game_hrefs_sample"] = hrefs[:6]
         scores_rec["game_hrefs_total"] = len(hrefs)
         scores_rec.update(_save_raw("nfl_scores.html", f["body"]))
+        flight = extract_flight_text(html)
+        scores_rec["flight_text_bytes"] = len(flight)
+        scores_rec["flight_markers"] = flight_markers(flight)
+        if flight:
+            scores_rec.update(_save_raw("nfl_scores_flight.txt",
+                                        flight.encode()))
+        # script srcs — the bundle that builds XHR calls (observed need:
+        # find the data endpoint the client polls, from the page's own code)
+        srcs = sorted(set(re.findall(r'src="(/[^"]+\.js[^"]*)"', html)))
+        scores_rec["script_srcs_sample"] = srcs[:20]
+        scores_rec["script_srcs_total"] = len(srcs)
         if hrefs:
             game_slug = hrefs[0].lstrip("/")
     out["pages"].append(scores_rec)
@@ -276,6 +317,12 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                 rec["flight"] = find_next_flight(ghtml)
                 rec["game_hrefs_total"] = len(extract_game_hrefs(ghtml))
                 rec.update(_save_raw(f"nfl_{name}.html", gf["body"]))
+                gflight = extract_flight_text(ghtml)
+                rec["flight_text_bytes"] = len(gflight)
+                rec["flight_markers"] = flight_markers(gflight)
+                if gflight:
+                    rec.update(_save_raw(f"nfl_{name}_flight.txt",
+                                         gflight.encode()))
             out["pages"].append(rec)
 
     _write_json(SHAPES_PATH, out)
