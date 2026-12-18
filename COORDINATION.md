@@ -4996,10 +4996,10 @@ normally. No files were changed during that investigation.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| B-1 | Sync, read the board, avoid active scopes, and run baseline verification | in progress | arena-beb60113 | this section only |
-| B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | claimed | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
-| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | claimed | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
-| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | claimed after B-2/B-3 | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
+| B-1 | Sync, read the board, avoid active scopes, and run baseline verification | done at `bf52fd8`: 860 passed, 4 skipped, 15 subtests passed | arena-beb60113 | this section only |
+| B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | attempted; **authentication UNMEASURED** after two GitHub HTTP 403 dispatch rejections and no created run | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | in progress; bounded offline implementation, 18 focused tests passed; no live capture yet | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
+| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | pending rebase/full verification; unverified auth remains flagged and is not represented as failure or success | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
 
 Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
 generated feeds, existing strategies, or other sessions' files. The first authenticated action must be the read-only
@@ -5011,3 +5011,20 @@ compromised: live order placement is blocked until rotation is proven and separa
 Cross-scope requests, not edits: PR #186 owns time×price robustness analysis; PR #187 owns five-league morning
 props; PR #162 owns NCAA/NFL feed normalization; PRs #150/#161 own independent audits. This session supplies raw
 session-owned evidence for those owners and does not duplicate their analysis or publish picks.
+
+### beb60113 evidence log
+- Baseline at `bf52fd80d3f4728163a3ad04578aefffc6632a9c`: `.venv/bin/python -m pytest tests/ python/tests -q`
+  returned **860 passed, 4 skipped, 15 subtests passed in 86.16s**. Five generated snapshot drifts were restored;
+  none was committed.
+- Auth dispatch at `2026-12-18T23:17:14Z` was rejected by GitHub HTTP 403. After the Actions HTML listed only
+  runs `50403923524` (`main`) and `50409042774` (`arena/0b316006-zencoryx3`), with none on this branch, the single
+  permitted retry at `2026-12-18T23:22:50Z` was also rejected before creating a run. No further dispatch will be
+  attempted. **Authentication is unmeasured, not failed; no Kalshi request, balance, order, or fill resulted.**
+- B-3 offline implementation uses only explicit demo hosts and public GET path/kind pairs, exact candidates from
+  the existing five-league list, bounded cursors/details, 120 ms request spacing, raw response bytes, separate
+  UTC start/completion timestamps, source URLs, SHA-256, and independent manifest/raw-file consistency checks.
+  Candidate league labels and exchange settlements remain `UNVERIFIED`; bounded capture is not exhaustive.
+- Focused result on the pre-rebase tree at `2026-12-18T23:24:58Z`: **18 passed**. Official Kalshi GitHub starter
+  commit `08fd693c0ff0080179d97126536436f0498df036` was fetched; it confirms the demo host/base and signing
+  pre-image structure but uses RSA-PSS and does not verify the current Ed25519 or all public endpoint documentation.
+  No current official sports page or Kalshi API response was fetched in this session. No picks or profitability claim.
