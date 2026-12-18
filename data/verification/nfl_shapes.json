@@ -1,5 +1,5 @@
 {
- "captured_at": "2026-12-18T08:13:30Z",
+ "captured_at": "2026-12-18T08:25:06Z",
  "note": "Verbatim structure capture from official nfl.com pages. Raw payloads under data/verification/nfl_raw/ are size-capped (HTML 400KB, decoded flight text 1.5MB) and used to write and test the parsers. Recorded: JSON script islands, Next.js flight markers, game hrefs, schedule final titles.",
  "pages": [
   {
@@ -36,7 +36,7 @@
    "raw_bytes": 1500000,
    "raw_capped": true,
    "raw_file": "data/verification/nfl_raw/nfl_scores_flight.txt",
-   "raw_sha256": "b2c86b267a75621f1461545300883354d336e6c251d5b843b7e43e32a37faef6",
+   "raw_sha256": "baf5dc7a42b6d680f27f556378e147efe81f83143f6d14059b51f33ba3a18e37",
    "script_srcs_sample": [
     "/_next/static/chunks/1259-829c0baaf03730e0.js",
     "/_next/static/chunks/14-f8653be2ce80029d.js",
@@ -60,12 +60,12 @@
     "/_next/static/chunks/app/%5B%5B...pages%5D%5D/page-a36b3e634d05886f.js"
    ],
    "script_srcs_total": 28,
-   "sha256": "f33cdfdec94958913480e47ea2bb90de07c88ccd97349c87e03451539c2a33fd",
+   "sha256": "39a005d49ba70c67f550e7152dccf41f6604e7de4aed162da776bf29a474695e",
    "status": 200,
    "url": "https://www.nfl.com/scores/"
   },
   {
-   "bytes": 2361134,
+   "bytes": 2361090,
    "error": "",
    "final_titles_sample": [
     {
@@ -77,16 +77,16 @@
    "final_url": "https://www.nfl.com/schedules/2026/by-week/week-15",
    "flight": {
     "has_next_data": false,
-    "next_f_push_calls": 37
+    "next_f_push_calls": 36
    },
    "flight_markers": {
-    "Chargers": 43284,
-    "awayTeam": 145830,
+    "Chargers": 59812,
+    "awayTeam": 87807,
     "finalScore": -1,
     "gameHref": -1,
-    "gameId": 148215,
-    "gameState": 1483321,
-    "homeTeam": 145648,
+    "gameId": 90192,
+    "gameState": 1422678,
+    "homeTeam": 87625,
     "scoreboard": -1,
     "scoreboardEntry": -1
    },
@@ -96,13 +96,13 @@
    "raw_bytes": 1500000,
    "raw_capped": true,
    "raw_file": "data/verification/nfl_raw/nfl_schedule_week_15_flight.txt",
-   "raw_sha256": "cb0dfb958ac407b45743033897800dfbdb446c3ee8ae89072ee7be6f64641021",
-   "sha256": "e13fce22fb893561857aae534ecc8cbd5c25c8e206c8893414a597f8764d5f1d",
+   "raw_sha256": "e0eb38a41227f9650d871b242cdf4535584fcc23e806677faf8765b4807ba477",
+   "sha256": "cb503ff2a6fb6ef1c3245896f041b4d98442d4b22fe4e93e352cbebc34bb5be4",
    "status": 200,
    "url": "https://www.nfl.com/schedules/2026/by-week/week-15"
   },
   {
-   "bytes": 2310004,
+   "bytes": 2310003,
    "error": "",
    "final_titles_sample": [
     {
@@ -145,13 +145,13 @@
    "raw_bytes": 1500000,
    "raw_capped": true,
    "raw_file": "data/verification/nfl_raw/nfl_schedule_week_14_flight.txt",
-   "raw_sha256": "015ab7b03f1ab95534267dfb81bab4688e82a1207d63f53ee2a163d61a25c7bb",
-   "sha256": "2404f7bed844990b42e695d1ceba51aa7c403420ecf68b1de03b6dca79e636e3",
+   "raw_sha256": "ba46af6598d483127698b25b8ef9ce9e4bbcc46ec31de68522dd7b3af36521c1",
+   "sha256": "3a5e6bd24244b8f7c89d7754c15711cd587eefda9c46637b6fd0aa358beef6fc",
    "status": 200,
    "url": "https://www.nfl.com/schedules/2026/by-week/week-14"
   },
   {
-   "bytes": 2360767,
+   "bytes": 2360680,
    "error": "",
    "final_titles_sample": [
     {
@@ -163,16 +163,16 @@
    "final_url": "https://www.nfl.com/schedules",
    "flight": {
     "has_next_data": false,
-    "next_f_push_calls": 37
+    "next_f_push_calls": 35
    },
    "flight_markers": {
-    "Chargers": 43022,
-    "awayTeam": 145568,
+    "Chargers": 98526,
+    "awayTeam": 40145,
     "finalScore": -1,
     "gameHref": -1,
-    "gameId": 147953,
-    "gameState": 1483146,
-    "homeTeam": 145386,
+    "gameId": 41663,
+    "gameState": 40047,
+    "homeTeam": 41805,
     "scoreboard": -1,
     "scoreboardEntry": -1
    },
@@ -182,50 +182,50 @@
    "raw_bytes": 1500000,
    "raw_capped": true,
    "raw_file": "data/verification/nfl_raw/nfl_schedules_flight.txt",
-   "raw_sha256": "6c6233b7cc875d354f26214a25a7146070f7dbd211c18a3938f15d973095190a",
-   "sha256": "0ab3b58759ea29c03bd9eb2649151a4b31bf54352e040ce2f59adf1cf788763b",
+   "raw_sha256": "3b7d0d9e40d71140517c28adbc7c36b72ecda42521f519699fccbc6ae246db61",
+   "sha256": "f268c4281d1de5aa8527e9b8fd97fa48e234a8a3f93811685c253cd043e6c5f8",
    "status": 200,
    "url": "https://www.nfl.com/schedules/"
   },
   {
-   "bytes": 1138720,
+   "bytes": 1139111,
    "error": "",
    "final_url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
    "flight": {
     "has_next_data": false,
-    "next_f_push_calls": 119
+    "next_f_push_calls": 114
    },
    "flight_markers": {
-    "Chargers": 64951,
+    "Chargers": 52722,
     "awayTeam": 12228,
     "finalScore": -1,
     "gameHref": -1,
-    "gameId": 474210,
+    "gameId": 111139,
     "gameState": 27137,
     "homeTeam": 12257,
     "scoreboard": -1,
     "scoreboardEntry": -1
    },
-   "flight_text_bytes": 623879,
+   "flight_text_bytes": 623840,
    "game_hrefs_total": 21,
    "game_slug": "/games/seahawks-at-eagles-2026-reg-15",
    "json_scripts": [],
    "ok": true,
-   "raw_bytes": 623943,
+   "raw_bytes": 623904,
    "raw_capped": false,
    "raw_file": "data/verification/nfl_raw/nfl_game_flight.txt",
-   "raw_sha256": "2615fa9fee88f6b45e71d60cfaba80556048b1c6bb36c0d15bc861f2d3351ed5",
-   "sha256": "edb9b1d4cc5a28a7a03f238f53a72ddc3b9dd23780168a7f3a6eae8f7ae17e1e",
+   "raw_sha256": "df5915e3df02654daf3eaa555e584fdf5a569471ec4323e3580b58d0b9849e42",
+   "sha256": "862e9ad634abdcf0c8380e7c61622fb6d4663d93029a57284a173ed350e992e2",
    "status": 200,
    "url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15"
   },
   {
-   "bytes": 1139297,
+   "bytes": 1139253,
    "error": "",
    "final_url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15?tab=boxscore",
    "flight": {
     "has_next_data": false,
-    "next_f_push_calls": 114
+    "next_f_push_calls": 113
    },
    "flight_markers": {
     "Chargers": 52764,
@@ -246,25 +246,25 @@
    "raw_bytes": 624046,
    "raw_capped": false,
    "raw_file": "data/verification/nfl_raw/nfl_boxscore_flight.txt",
-   "raw_sha256": "4788ef475c8069e2b043395942c4d869460ed7b8b6d9713507d87660ccfc7270",
-   "sha256": "6b72672c896a09a642263588aadd91c17fbb735922cc7a603cce87e52941efa4",
+   "raw_sha256": "fe9242ba9b0335afdcc804ed86b7c3b614d2a79d07efb373f097868cf5d59429",
+   "sha256": "7a71fea8f43bc590b5c3dbe8465607ff4b8e7f2e806416e1ef39a5733be42884",
    "status": 200,
    "url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15?tab=boxscore"
   },
   {
-   "bytes": 1202058,
+   "bytes": 1202134,
    "error": "",
    "final_url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15",
    "flight": {
     "has_next_data": false,
-    "next_f_push_calls": 69
+    "next_f_push_calls": 65
    },
    "flight_markers": {
-    "Chargers": 50869,
+    "Chargers": 52806,
     "awayTeam": 12226,
     "finalScore": -1,
     "gameHref": -1,
-    "gameId": 338002,
+    "gameId": 111245,
     "gameState": 27132,
     "homeTeam": 12255,
     "scoreboard": -1,
@@ -278,25 +278,25 @@
    "raw_bytes": 755132,
    "raw_capped": false,
    "raw_file": "data/verification/nfl_raw/nfl_game_final_flight.txt",
-   "raw_sha256": "3e57e87914a2ad5dc33fc7f95aedf8c6067305f604669b68fef100a0c948fe87",
-   "sha256": "68d44e913ce7e9dc64dd64b759053b144fb201b8aacc07811449ac3d46850d2f",
+   "raw_sha256": "fdbfa5d9469d468f4ba1037d8e3cfedfd99ec17a8e494db9344d1b8d15ff9518",
+   "sha256": "94c331b547695a8e3cf2b67974d7c9f2793cfae91e44189148463a268d21e1a9",
    "status": 200,
    "url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15"
   },
   {
-   "bytes": 1202355,
+   "bytes": 1202432,
    "error": "",
    "final_url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15?tab=boxscore",
    "flight": {
     "has_next_data": false,
-    "next_f_push_calls": 69
+    "next_f_push_calls": 65
    },
    "flight_markers": {
-    "Chargers": 50911,
+    "Chargers": 52848,
     "awayTeam": 12252,
     "finalScore": -1,
     "gameHref": -1,
-    "gameId": 338104,
+    "gameId": 111287,
     "gameState": 27158,
     "homeTeam": 12281,
     "scoreboard": -1,
@@ -310,8 +310,8 @@
    "raw_bytes": 755354,
    "raw_capped": false,
    "raw_file": "data/verification/nfl_raw/nfl_boxscore_final_flight.txt",
-   "raw_sha256": "2f8460b23f17a5c799f7d8a575e449581af6adabb840ab66a06328cb9d870c2d",
-   "sha256": "e5a27d40c6148ebb7dc1c0e19096c0d91a500cd8e952314979ba62786a70bd5b",
+   "raw_sha256": "af733d2b351af616d85e50533c370663a1a859c9601f4d9b1a640758cebe2285",
+   "sha256": "1f2f8140ac4e2636e599a6597c0b8f3d3ec7082bf3d62a322bae537194a5ce36",
    "status": 200,
    "url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15?tab=boxscore"
   },
