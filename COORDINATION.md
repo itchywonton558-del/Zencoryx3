@@ -3643,3 +3643,12 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
 - ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
 - ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).
+
+## Session claim — `arena/92f07736-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 92-01 | Audit and harden the collected NCAA/NFL feed publisher so a published result must carry a complete source-payload provenance tuple (URL + SHA-256 + retrieval time); document structural evidence and remaining manual-review limits | in progress | `arena/92f07736-zencoryx3` | `pipeline/build/build_feeds.py`, `tests/test_build_feeds.py`, `reports/verification-2026-12-18-92f07736.md`, this section |
+
+**Non-overlap:** no generated `docs/data/*.json`, HTML/navigation, workflows, credentials, or trade-execution files will be edited. Only the source publisher, its focused tests, a new audit report, and this claim/log are in scope. Current branch is Arena-assigned `arena/92f07736-zencoryx3`; no branch switching.
+
