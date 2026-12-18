@@ -1,0 +1,336 @@
+{
+  "authentication_used": false,
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "candidate_classification": "UNVERIFIED",
+  "candidate_source": "scripts/kalshi_sports.py LEAGUES (repository candidates, not official verification)",
+  "capture_started_at": "2026-12-18T23:42:20Z",
+  "complete": false,
+  "counts": {
+    "candidates": 16,
+    "detail_candidates": 1626,
+    "detail_selected": 10,
+    "detail_truncated": 1616,
+    "http_status": {
+      "200": 65,
+      "404": 5
+    },
+    "kinds": {
+      "candlesticks_coarse": 10,
+      "candlesticks_fine": 10,
+      "open_markets": 11,
+      "open_markets_global": 2,
+      "orderbook": 10,
+      "series_metadata": 16,
+      "settled_markets": 11
+    },
+    "raw_bytes": 9367932,
+    "raw_files": 70,
+    "requests": 70,
+    "schema_valid": 65,
+    "warning_groups": 10,
+    "warnings": 1626
+  },
+  "coverage_limit": "Bounded raw sample, not the full market universe; complete only describes attempted requests with HTTP 200, valid JSON, and a recognized raw schema. detail_truncated records unselected eligible markets.",
+  "credential_read": false,
+  "detail_routing_disclosure": "A present mismatched raw series skips detail. If the raw series field is absent, the explicit candidate query is used only for detail URL routing; raw_series_ticker stays null and series_ticker_basis records that fact. No league is inferred.",
+  "detail_selection": "first eligible returned markets; no price/volume ranking",
+  "details": [
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000004_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:21Z",
+      "source_market_sha256": "0902093dc31ad1b8a47cd4c0205a3cf780e9cda453dcf6e7516eac6f438ddcbb",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAGAME",
+      "ticker": "KXNBAGAME-26DEC23UTANYK-UTA"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000010_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:22Z",
+      "source_market_sha256": "9e6581d17abd3b6acfd8418d645e711172773e44fec3b08e115711d78da7909d",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPTS",
+      "ticker": "KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-20"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000016_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:23Z",
+      "source_market_sha256": "dbd4241089067e028aa3430e680c2244eb55057bd8e1f242dc106e2db823535f",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAREB",
+      "ticker": "KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-8"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000022_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:24Z",
+      "source_market_sha256": "388810c4658ffdf90d3fe158bb37696d00e5274be31eb66282cb1e537b2ea9c1",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAAST",
+      "ticker": "KXNBAAST-26DEC18LACMIA-LACIJACKSON23-6"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000028_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:25Z",
+      "source_market_sha256": "9235d14d6e68274058eab97a2aad764103741b2b1a3fc2ed0487d2e05b055d30",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPRA",
+      "ticker": "KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-25"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000035_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:27Z",
+      "source_market_sha256": "7597059d03a16786c6158b3ed7480e7ebc5062b5972d5e1ab57773bdab89c343",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLGAME",
+      "ticker": "KXNFLGAME-26DEC26WASMIN-WAS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000041_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:28Z",
+      "source_market_sha256": "1240c2faba16a77ef75d53b5684075fdf6d2c7373a653244426bbbc97a37d6e6",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLPASSYDS",
+      "ticker": "KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-325"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000048_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:29Z",
+      "source_market_sha256": "fc53cc3421381717f0bc3ac04baf6bb4eaf5e2a6f77cf2a3b11e6966911b7e56",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLRECYDS",
+      "ticker": "KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-90"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000055_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:31Z",
+      "source_market_sha256": "2eeb635cc4250af0f9ee57f280eaf4e8e05336fba256b92e9dcd3290e699c9e0",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAFGAME",
+      "ticker": "KXNCAAFGAME-26DEC19SDAKSDST-SDST"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000065_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:42:32Z",
+      "source_market_sha256": "aa19d188d72c84ad527f5c8d9fa9b1a5edc5b9ad0e7620dfe5c6295989c5440a",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAWBGAME",
+      "ticker": "KXNCAAWBGAME-26DEC22AMCCPAC-PAC"
+    }
+  ],
+  "exhaustive": false,
+  "generated_at": "2026-12-18T23:42:33Z",
+  "ok": true,
+  "orders_placed": 0,
+  "request_bound": 98,
+  "request_interval_seconds": 0.12,
+  "request_methods": [
+    "GET"
+  ],
+  "schema": "beb60113-public-capture/2",
+  "series": [
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBATHREES"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRUSHYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECEPTIONS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaab_candidate",
+      "series_ticker": "KXNCAABGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "ncaab_candidate",
+      "series_ticker": "KXNCAABPTS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBPTS"
+    }
+  ],
+  "verification_limit": "Raw public demo responses only. Official documentation, league classification, official sports finals, fills, and profitability were not independently verified.",
+  "warnings": [
+    {
+      "code": "detail_series_field_missing",
+      "count": 80,
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 70,
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 76,
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNCAAWBGAME"
+    }
+  ]
+}
