@@ -4508,3 +4508,11 @@ Non-overlap: no workflow, page, or shared data file is edited. Scheduler fixes s
 - Output: **`stalled`** — 8 scheduled runs on `main` over 35.5 h, 3 failed, mean gap 304.5 min, max gap 417.9 min, observed/expected 0.111 (expected 72.1 runs at the 30-min cron). By the script's fixed rule (max gap ≤ 60 min = on cadence; mean ≤ 2 h = degraded; otherwise stalled) this is stalled. This is stronger than the "about 5 h" wording in the audit, and the audit is unchanged.
 - Verification: `pytest tests/test_capture_cadence.py` (7 passed); the classification thresholds are printed in the output so a reviewer can change them. Test expectations were corrected once (expected-run count includes the first run; a hour-gap case is stalled, not degraded) — the rule itself was not changed to fit the data.
 - Still open: R-LD-1 (scheduler), owned by the `kalshi_sports.yml` session. Logs of the 3 failed runs remain unreadable from the sandbox.
+
+## Session arena-46bfe027 — demo execution profile (2026-12-18, ~00:0x UTC)
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| DX-1 | Demo execution profile from `data/demo/trades.jsonl`: fill rate, status and error classes, price bands, and a separate count of real fills vs unfilled rows marked `settled`. New files only; no accounting change. | in progress | arena-46bfe027 | `scripts/demo_execution_profile.py`, `tests/test_demo_execution_profile.py`, `reports/demo_execution_profile.json` |
+
+Irregularity logged for review: 53 `no_fill` rows carry `settled: true` and `result`, so "settled" counts 57 while only 4 positions filled. `data/demo/summary.json` (`settled_total: 4`) is the correct filled count. Not edited here; logged as request R-DX-1 to the owner of `scripts/demo_reconcile.py` / the trades writer.
