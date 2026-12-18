@@ -117,6 +117,9 @@ jobs:
                     run_mod pipeline.collectors.ncaa_web "$EXTRA"
                     run_mod pipeline.collectors.nfl_web "$EXTRA" ;;
             esac
+            # publish docs/data/collected_feeds.html's data (24596-5); fails
+            # loudly under set -e if a feed is unreadable
+            python pipeline/build/build_feeds.py
             # fail loudly if a requested results feed is missing
             check() {
               if [ -f "$1" ]; then
@@ -175,6 +178,7 @@ jobs:
                    data/results/ncaa_web_flags.jsonl \
                    data/results/nfl_results_web.json \
                    data/results/nfl_web_flags.jsonl \
+                   docs/data/collected_feeds.json \
                    data/game_logs/ncaab_m data/game_logs/ncaab_w data/game_logs/ncaaf \
                    data/game_logs/nfl \
                    data/verification/ncaa_web_collect.json \
