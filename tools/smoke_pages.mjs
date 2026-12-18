@@ -17,6 +17,12 @@ import { webcrypto } from "node:crypto";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const docs = path.resolve(here, "..", "docs");
+// Optional non-destructive fixture channel used by the scheduled capture job.
+// Only the sports-capture request is redirected; every other page asset and data
+// file still comes from docs/. The committed capture is never overwritten.
+const captureFixture = process.env.KALSHI_SPORTS_FIXTURE
+  ? path.resolve(process.env.KALSHI_SPORTS_FIXTURE)
+  : null;
 
 let JSDOM;
 try {
@@ -35,7 +41,9 @@ const pages = (await readdir(docs))
 async function fileFetch(input) {
   const url = typeof input === "string" ? input : input.url;
   const clean = url.split("?")[0].replace(/^\.\//, "");
-  const target = path.join(docs, clean);
+  const target = captureFixture && clean === "data/kalshi_sports.json"
+    ? captureFixture
+    : path.join(docs, clean);
   if (!existsSync(target)) {
     return { ok: false, status: 404, async json() { throw new Error("404 " + clean); } };
   }

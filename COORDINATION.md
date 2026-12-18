@@ -2029,6 +2029,118 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 
 ---
 
+## Session `arena/c4ab8e31` — 2026-12-18 (capture recovery + daily props evidence)
+
+Fixed Arena branch: `arena/c4ab8e31-zencoryx3`, based on `b51d708748c5a25a8084d644943625dbfd3b9825`.
+The active `arena-416b549b` session claims only its independent demo-safety audit report and its
+own coordination section; no implementation overlap. Open PR file lists were checked before this
+claim. Earlier capture/edge-board owners are inactive for more than 60 minutes, so this is a
+recorded handoff under the board rule.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture; keep the 20-market cap while reserving available core-league slots | done; unavailable league/series gaps remain flagged | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/kalshi_sports.json` |
+| C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | done; no DK-qualified props published and incomplete coverage remains flagged | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `docs/edge-board.html`, `docs/assets/js/edge_board.js`, `tools/assert_edge_board.mjs` (new), `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
+| C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | in progress | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
+
+Hard boundaries: GitHub and local repository evidence only; no connected-app writes; no credential
+reads, credential dispatch, demo orders, or real-money activity. The chat-exposed key is not used.
+No strategy threshold is changed after seeing results. Synthetic fixtures never overwrite the
+committed capture. Every published value must retain its direct source URL or remain null/flagged.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| C4-4 | Handoff of stale injury-site generator: repair the baseline row-provenance failure without weakening the independent auditor | superseded by merged PR #116; main's stronger implementation retained | arena-c4ab8e31 | `pipeline/build/build_site.py` (`build_injuries` only), `tests/test_c4ab8e31_injuries.py` (new), generated `docs/data/injuries.json` |
+
+- Baseline executed after claim: `pytest tests/ python/tests/ -q` = **500 passed, 1 failed**.
+  `tests/test_session_83f3916d.py::test_every_row_sourced_or_flagged` found two
+  `docs/data/injuries.json` `status_changes` rows with no auditor-recognized `source_url`; the
+  generator currently emits the official PDF only under `source`. C4-4 was added before any
+  generator edit; the auditor will not be relaxed.
+- Capture failure reproduced locally with automatic restore: smoke and live-sports assertions
+  passed; `tools/assert_kalshi_tracker.mjs` failed because it requires SIMULATED fallback after
+  refusing the synthetic capture, while the current truthful fallback is the existing LIVE
+  `docs/data/live/markets.json` feed. The fix must assert the selected tier and its provenance,
+  not label the LIVE fallback as synthetic or accept the fixture as REAL.
+- C4-2 baseline: the workflow's exact pytest command exits **4** because
+  `tests/test_marketlab_replay.py` does not exist; the existing real files
+  (`tests/test_edgeboard.py` + `tests/test_marketlab.py`) pass **46/46**. Review also found
+  non-injected wall-clock close checks, a prop publication path with no DK comparison, stale
+  hard-coded page commentary, and dollar quotes formatted through a cents formatter. The C4-2
+  scope above was expanded to the page/renderer/new render assertion **before** those edits.
+- Capture run `50199813206` completed **success** and its automation committed `49df159`, a LIVE
+  snapshot generated `2026-12-18T01:17:48Z` (20 markets, 3,505 history points). This is a fresh
+  public demo-exchange capture, not an official-league or DraftKings verification.
+- C4-2 implementation before selector review: **52/52** focused tests and the new headless render
+  contract pass; the fresh board has 20 markets, 8 props, 23 fired signals, 0 published/candidates.
+  All 19 fired prop signals are blocked on the explicit DK gate (alongside any other blockers).
+- Selector defect exposed by that build: global game/prop caps left only NFL + NCAAF in the 20-row
+  evaluation universe despite captured NBA/NCAAWB markets. C4-1 scope was expanded **before** the
+  selector edit because both tasks have the same owner. New selection reserves available core-league
+  slots within the existing caps and records shortfalls; it never invents absent rows.
+- C4-4 fix committed as `fe63914`; the previously failing independent row audit now passes. CI
+  run `50200614532` at `918e0d6` completed **success**, superseding failed baseline run `50199742284`.
+- Final pre-integration local verification: **519 passed** across `tests/` + `python/tests/`; all
+  28 pages rendered; 15 relay tests, 7 preregistrations, site JSON/link/ledger/secret checks,
+  falsification, legacy links, browser ledger and research-site build passed. CI run `50201346390`
+  at `6f2ae33` completed **success** (non-fatal Node-20 and regenerated-timestamp annotations).
+- Capture run `50200977778` at `f0c95cc` completed **success** and committed `e36a29f`: LIVE
+  `2026-12-18T01:26:27Z`, 20 markets, 3,683 history points. Edge-board run `50201348255` completed
+  **success** and committed `8cd463b`: board `2026-12-18T01:28:55Z`, 20 markets, 26 signals,
+  **0 published / 0 candidates**; all 22 fired prop signals carry the DK blocker.
+- Fresh coverage is explicitly incomplete: NBA 641 observed / 2 selected (game+prop), NFL 742 / 12
+  (game+prop), NCAAF 78 / 6 (games only => PARTIAL), NCAAB 0 / 0, NCAAWB 400 / 0 eligible selected.
+  These are demo-exchange observations, not official-league schedule verification or DK prices.
+- **Cross-scope note:** origin/main advanced to `47c848c`; new open PR #116
+  (`arena/e5902e60-zencoryx3`) concerns consecutive injury-report provenance and overlaps the
+  completed C4-4 topic. No further injury files will be edited here; integration must preserve
+  main/other sessions' work and log any conflict rather than taking over PR #116.
+- Integration merge of `origin/main` `47c848c`: `COORDINATION.md` resolved as a union of both
+  session sections. `tools/assert_kalshi_tracker.mjs` retains main's honest-fallback labels plus
+  this branch's exact expected-tier and provenance/watermark assertions. Main's parsed-host
+  auditor, new injury regression tests, market-lab replay and demo outputs are preserved. No new
+  injury edit was made during integration. Merged-tree result: **523 passed**, all 28 pages and
+  the live/tracker/edge-board behavioral assertions pass; two test timestamp drifts were reverted.
+- Second integration merge of `origin/main` `ee16d3e`: coordination again resolved as a union.
+  The newer main capture (`2026-12-18T01:29:57Z`) was deliberately kept instead of overwriting it
+  with this branch's older `01:26:27Z` snapshot. Main's cross-venue and demo-cycle changes are
+  preserved; merged-tree tests pass **540/540**. The repaired selector must recapture and the board
+  must be rebuilt from that new input before the final PR; no main capture was discarded.
+- Final candidate `848b1d1`: capture run `50202229456` succeeded and committed `029ab47` (LIVE
+  `2026-12-18T01:35:13Z`, 20 markets, 3,746 points); edge-board run `50202463898` succeeded and
+  committed `848b1d1` (board `01:36:19Z`, capture hash matched, 24 signals, **0 published /
+  0 candidates**, all 20 fired prop signals DK-blocked). Final local verification: **540 passed**,
+  15 relay tests, 7 preregistrations, 22 JSON files, 118 internal links, 0 secret hits, 25 ledger
+  entries, 29 rendered pages, and all behavioral/build/link checks. Full evidence and unresolved
+  limits: `reports/verification-2026-12-18-c4ab8e31.md`. PR-head CI, merge and Pages remain pending.
+- PR #120 initially had green GitHub CI (`50202852993`, `50202868675`) but became conflicting when
+  main advanced. PR #116 has since merged as `2f087e9`. The third integration merge takes main's
+  chronological/recomputed injury generator, `12:30 PM` predecessor output and broader injury tests;
+  the redundant C4-4 test file is removed and the independent auditor is untouched. Merged-tree
+  tests pass **544/544**. Main's newer capture was not changed by this injury merge; the final
+  capture/board hash pairing remains intact. Report/head details are updated after the merge commit.
+- Fourth integration merge of `origin/main` `d8a65b7` auto-completed as `42d894f`, preserving PRs
+  #112 and #121 (decision readiness and cross-venue dry-run state). Full merged-tree pytest passed
+  **553/553** on that historical tree. No additional `build_flagged()` edit was started. PR #120
+  merge was explicitly requested; final GitHub checks were still required before merge.
+- Fifth integration with `origin/main` `1f3fe29` resolved the three actual overlaps: coordination
+  was unioned, main's chronological/recomputed injury builder and `02:06:59Z` output were retained
+  byte-for-byte, and the superseded C4 injury test stayed removed. That tree passed **634 tests +
+  15 subtests** and the full local build/browser sequence.
+- Sixth integration preserved main's newer `02:59:55Z` capture as a valid intermediate head, then
+  ran the repaired selector on the merged branch. Capture run `50214140904` committed `f1d657b`
+  (`03:03:39Z`); edge-board run `50214295612` committed `c2495e8` (`03:04:53Z`) with matching capture
+  SHA-256 `209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4`. NBA selection was
+  restored to 1 game + 1 prop; the board has 15 signals, 0 published/candidates, and 11/11 fired prop
+  signals DK-blocked.
+- Seventh integration auto-merged `origin/main` `3a278d6` (including PRs #141/#142) as `e86adcf`.
+  Final-tree verification passed **638 tests + 15 subtests**, relay **15/15**, unittest **67/67**,
+  build with **0 picks / 0 projections**, site checks (**26 JSON**, **122 links**, **0 secret hits**,
+  **30 pages**), browser ledger **23/23**, main smoke **30/30**, Signal Desk smoke **11/11**, and all
+  tracker/live/edge/fixture assertions. Generated drift was restored from the verified index. Final
+  push, required-check success, merge, and Pages confirmation are tracked separately, not preclaimed.
+
+
 ## Session `arena-531ef79b` (branch `arena/531ef79b-zencoryx3`, base `b51d708` = `main`) — 2026-12-18
 
 Platform adaptation: Arena fixes one branch per session; no `session-<id>/<task>` branches are

@@ -105,6 +105,11 @@ LEAGUES: list[dict[str, Any]] = [
     },
 ]
 
+# The requested morning universe. WNBA remains an optional captured league but
+# does not consume a reserved core slot. Caps smaller than the core universe are
+# reported as shortfalls rather than silently claiming full coverage.
+CORE_LEAGUES = ("nba", "nfl", "ncaaf", "ncaab", "ncaawb")
+
 MONEY_FIELDS = (
     "yes_bid_dollars",
     "yes_ask_dollars",
@@ -620,7 +625,10 @@ def capture(
 
     games = sorted((m for m in tradable if m["kind"] == "game"), key=order, reverse=True)
     props = sorted((m for m in tradable if m["kind"] == "prop"), key=order, reverse=True)
-    tracked = games[:top] + props[:top_props]
+
+    tracked_games, game_shortfalls = select_bounded_markets(games, top)
+    tracked_props, prop_shortfalls = select_bounded_markets(props, top_props)
+    tracked = tracked_games + tracked_props
     document["markets"] = tracked
     document["truncation"] = {
         "markets_seen": len(open_markets),
@@ -632,6 +640,13 @@ def capture(
         "props_tradable": len(props),
         "top": top,
         "top_props": top_props,
+        "core_leagues": list(CORE_LEAGUES),
+        "game_selection_shortfalls": game_shortfalls,
+        "prop_selection_shortfalls": prop_shortfalls,
+        "selection_rule": (
+            "Reserve up to one slot per requested core league in each kind, "
+            "then fill the fixed cap by upcoming/volume rank; absent rows stay shortfalls."
+        ),
         "note": (
             "Only the highest-24h-volume open markets that are not effectively decided "
             "(mid outside 0.02-0.98, or unquoted) get books, candles and chart space. "
@@ -716,6 +731,36 @@ def capture(
         document["data_class"] = "NONE"
         document["note"] = "No exchange response was received; this document holds no prices."
     return document
+
+
+def select_bounded_markets(
+    pool: list[dict[str, Any]], limit: int
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Reserve available core-league slots, then rank-fill a hard output cap.
+
+    The input pool is already sorted by the capture's upcoming/volume rank.
+    Missing or cap-starved leagues are returned as shortfalls; no row is invented.
+    """
+    if limit <= 0:
+        return [], list(CORE_LEAGUES)
+    selected: list[dict[str, Any]] = []
+    selected_ids: set[str] = set()
+    for league in CORE_LEAGUES:
+        candidate = next((m for m in pool if m.get("league") == league), None)
+        if candidate is not None and len(selected) < limit:
+            selected.append(candidate)
+            selected_ids.add(candidate["ticker"])
+    for candidate in pool:
+        if len(selected) >= limit:
+            break
+        if candidate["ticker"] not in selected_ids:
+            selected.append(candidate)
+            selected_ids.add(candidate["ticker"])
+    shortfalls = [
+        league for league in CORE_LEAGUES
+        if not any(m.get("league") == league for m in selected)
+    ]
+    return selected, shortfalls
 
 
 def load_previous(path: Path) -> dict[str, Any] | None:
