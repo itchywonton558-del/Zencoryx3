@@ -1,0 +1,72 @@
+{
+ "captured_at": "2026-12-18T04:24:40Z",
+ "note": "Verbatim structure capture from official nfl.com pages. Raw payloads under data/verification/nfl_raw/ are size-capped and used to write and test the parsers. Recorded: JSON script islands, Next.js flight markers, game hrefs.",
+ "pages": [
+  {
+   "bytes": 2360762,
+   "error": "",
+   "final_url": "https://www.nfl.com/scores",
+   "flight": {
+    "has_next_data": false,
+    "next_f_push_calls": 34
+   },
+   "game_hrefs_sample": [
+    "/games/49ers-at-chargers-2026-reg-15",
+    "/games/seahawks-at-eagles-2026-reg-15",
+    "/games/bears-at-bills-2026-reg-15",
+    "/games/bengals-at-panthers-2026-reg-15",
+    "/games/dolphins-at-packers-2026-reg-15",
+    "/games/jaguars-at-texans-2026-reg-15"
+   ],
+   "game_hrefs_total": 16,
+   "json_scripts": [],
+   "ok": true,
+   "raw_bytes": 400000,
+   "raw_capped": true,
+   "raw_file": "data/verification/nfl_raw/nfl_scores.html",
+   "raw_sha256": "b048367ba63c3859929dbf0e46ee2e7f908ad0b08ad9f0045e7def2d938e9cae",
+   "sha256": "978bd45bd2e822df62892413cf5c15baa29e864f79ac5b6ea939819c109498d7",
+   "status": 200,
+   "url": "https://www.nfl.com/scores/"
+  },
+  {
+   "bytes": 1378179,
+   "error": "",
+   "final_url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15",
+   "flight": {
+    "has_next_data": false,
+    "next_f_push_calls": 105
+   },
+   "game_hrefs_total": 22,
+   "json_scripts": [],
+   "ok": true,
+   "raw_bytes": 400000,
+   "raw_capped": true,
+   "raw_file": "data/verification/nfl_raw/nfl_game.html",
+   "raw_sha256": "eaa54c9f52ad92b6e1bf3b4bdc1547d6298c4149c2b024e4d00e255e3bf3c0c5",
+   "sha256": "94e0fed6695caabe0413911d71f657b79cac69318ffe4e3e175aeab0fdbcd532",
+   "status": 200,
+   "url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15"
+  },
+  {
+   "bytes": 1379473,
+   "error": "",
+   "final_url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15?tab=boxscore",
+   "flight": {
+    "has_next_data": false,
+    "next_f_push_calls": 105
+   },
+   "game_hrefs_total": 22,
+   "json_scripts": [],
+   "ok": true,
+   "raw_bytes": 400000,
+   "raw_capped": true,
+   "raw_file": "data/verification/nfl_raw/nfl_boxscore.html",
+   "raw_sha256": "5e8054e94d3bf63860b6c038706926304df1dc9bb70e5a274032ee33b7047dfa",
+   "sha256": "6cc5ff06a177d2f08d47145eded66ed5fbeb12d5a2ce4fb46eac7b613525bfa8",
+   "status": 200,
+   "url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15?tab=boxscore"
+  }
+ ],
+ "schema": "nfl_shapes/v1"
+}
