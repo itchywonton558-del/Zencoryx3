@@ -2001,3 +2001,19 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+---
+
+## Session claim — `arena/8d465bee-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-01 | Handoff and harden the demo-cycle credential boundary: remove private-key dispatch inputs, require repository Actions secrets, fail closed when absent, and add regression coverage without using or persisting credential material | in progress | arena/8d465bee-zencoryx3 | `.github/workflows/demo_cycle.yml`, new `tests/test_demo_cycle_credentials.py`, this section |
+
+- **Handoff basis:** the prior `arena-06b99bf5` claim for this workflow was completed and merged in
+  PR #102; its last code commit was 2026-12-17T16:39:52Z, more than 60 minutes before this claim.
+  There is no open PR for this file. This is a scoped security/fail-closed takeover, not a rewrite of
+  the strategy or a claim of live profitability. No other session's files are edited.
+- The key supplied in the session brief is treated as exposed and will not be read from chat,
+  stored, echoed, dispatched, or used for an API call. Repository secret names may be checked, but
+  secret values must never be requested or printed.
