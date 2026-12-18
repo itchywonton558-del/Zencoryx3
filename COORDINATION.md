@@ -2245,3 +2245,40 @@ The fixed Arena branch takes precedence over the requested branch naming convent
 - Final-integration request: consider a specific Flagged-for-Review item for the direct legacy trader and old injury/provenance defects, after coordinating with the active pipeline collector work. This session did not edit shared generated site data or navigation.
 - PR #53 integration outcome as of 2026-12-17T16:02Z: CI runs `50095358508` and `50095370884` passed on head `8ce4f38`; PR is `CLEAN`/`MERGEABLE`. Vercel had earlier reported `upgradeToPro=build-rate-limit` but was absent from the latest required checks. `gh pr merge 53 --merge`, `--match-head-commit c8b30b0`, and `--admin` each returned a GitHub internal GraphQL error. PR remains open; no merge or Pages deployment was triggered by this PR, so no post-merge deploy can be confirmed. Retry via GitHub when its merge API error clears.
 - Connector-conduct note: one Google Drive listing connector was inadvertently invoked despite the GitHub-only requirement. Returned listing data was unrelated and not used or copied into project files. A separate invalid Linear tool call returned no data. No further connector tools were used.
+
+--- union-merge (integration pass R531-7, block 1): incoming tail kept verbatim ---
+
+---
+
+## Session arena-85d858bc (current branch `arena/85d858bc-zencoryx3`) — 2026-12-17
+
+| Task | Status | Owner | Files touched |
+|---|---|---|---|
+| T18 | audit complete — latest deployed build reviewed; findings and owner requests recorded | arena-85d858bc | `reviews/REVIEW_arena-85d858bc.md`, this session's section in `COORDINATION.md` |
+
+### Scope and coordination
+- Read the existing task board and claimed T18 before audit edits. Work remains on the Arena-assigned branch.
+- Narrowed after identifying parallel PRs #34 (source validation / daily refresh), #35 (workflow/provenance audit), #39 (live collectors), #57 (V01 inputs), #61 (Kalshi market filter), and #64–#67 (live-board integration, refresh, and rendered-link validation). This task audits the built Pages surface and row-level source-link contract only; it does not change site, workflow, or data files owned by those sessions.
+- The T18 audit is GitHub-only. No external connectors, credentials, Kalshi key, authenticated service, or trades were used; this audit did not fetch external source URLs or response bodies. Main’s K06 close-out separately records direct Kalshi API spot checks for three claims, which T18 did not reproduce; the report distinguishes that project-recorded evidence from raw response bodies retained in the repository.
+- Only the requested review report and this coordination section were changed for T18. Findings that need implementation are assigned below rather than fixed here.
+
+### Audited deployment and reproducible results
+- Audited `origin/main` commit `d6ff1839876c14f7523b58f98cd0f4c7c756ce7b`. Pages workflow run [49972569277](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/49972569277) succeeded; Pages API status is `built`. Artifact metadata is 421,261 bytes, digest `sha256:bcf44846886a29fa692bc80814292b383bdb84c55b974dd911494dc77d3bf4bb`. The exact ZIP was not obtained; a prior `gh run download` returned EOF, so row counts are from a build reconstruction of the deployed commit, not a byte-for-byte artifact inspection.
+- The reconstruction covered 70 HTML files: 21 root, 24 current `docs/`, 14 `docs/legacy/`, and 11 `/site/`. It found 1,453 table data rows (header-only and `.empty-row` excluded), 1,344 initially visible and 109 collapsed. Visible link categories: 742 allowlisted sports/market hosts, 53 GitHub, 2 other external, 26 internal-only, 521 no row anchor. The no-anchor count is not a count of unsupported claims; many rows are simulations, calculations, ledger metadata, definitions, or open questions. `/site/index.html` still says “every table row links to its official source,” broader than the literal row-level result.
+- `docs/verified-slate.html`: 152 visible rows, 145 with allowlisted source links and 7 SHA-256 control rows without source anchors. All seven `verified_inputs/*.json` checksums match the payload; `scripts/build_verified_slate.py` reproduces it byte-identically. The builder validates URL scheme/host and input-file hashes, not source-response contents; original official response bodies are not committed or verified here.
+- `docs/data/verification.json` remains generated at 00:39Z and reports 430 rows / 364 without source / 66 unverified / 0 off-allowlist / 0 broken. Re-running `scripts/verify_sources.py` against a temporary `d6ff183` reconstruction returned 714 / 503 / 211 / 4 / 0. The four off-allowlist samples are three `docs.kalshi.com` and one `pro.kalshi.com` links, which the V01 builder allows but generic `src.fetchers.ALLOWLIST` omits. The Pages workflow does not run `scripts/verify_sources.py`.
+- The earlier one-sided-prop defect is **closed for this deployment**: PR #61 added the collector filter and the subsequent 03:52Z capture (`f86e754`) contains 8 props, all passing the predicate. PR #64 adds three manual spot-check rows; their resolution, 1-minute quote, and market-detail claims match the committed local snapshot. Those checks do not provide the raw source response bodies.
+- The current live board has 285 data rows, 176 initially visible, 109 collapsed; four visible Q-K1–Q-K4 rows are open questions without source anchors. The capture stores 109 request metadata records (104 HTTP 200, 5 HTTP 404) with URL, time, bytes, and response digest, but not response bodies.
+- Verification on the temporary `d6ff183` snapshot: `pytest tests/ python/tests -q` — 390 passed; `pipeline.cli check-site` — 24 pages, 18 JSON files parsed, 89 internal links, 15 rendered-data links, zero secret hits, ledger OK; `python/site_check.py` passed; `scripts/build_site.py` built 11 pages. The generic source scan was confined to the temporary copy.
+
+### Follow-up requests — no shared-file edits in this audit
+| ID | Priority | Owner | Exact request |
+|---|---|---|---|
+| T18-R1 | closed | `arena/643c3124` (K01/K03; PR #61) | Current capture has 8/8 props passing and zero 0.00/1.00 quotes. Retain the filter regression test and re-check future scheduled captures. |
+| T18-R2 | P1 | `arena/01bf323f` (source-validation integration / PR #34), with `arena/5411bc76` for V01 | Regenerate `docs/data/verification.json` during Pages publication, align approved host allowlists, and expose scan timestamp plus current coverage. Keep URL presence distinct from source verification. |
+| T18-R3 | P2 | `arena/5411bc76` (V01) | Preserve per-source response evidence and row-to-response mapping (status, retrieval time, response digest at minimum), or narrow “verified” copy to what committed input snapshots establish. A hash of the derived input JSON alone is insufficient support evidence. |
+| T18-R4 | P2 | `arena/01bf323f` / Pages integration | Scope blanket row-link wording to source-bearing claims; explicitly identify derived/simulated/control/question rows and distinguish official league sources from partners/aggregators. |
+
+### Rebase and integration record — arena-85d858bc
+- The branch was aligned to main at `13651e2` during the audit; main then advanced through PRs #64–#67. This report and section have been refreshed to the latest deployed main commit `d6ff183`. The integration conflict in `COORDINATION.md` was resolved as a union, retaining main’s K01–K06 record and this T18 section.
+- No site, workflow, or data files were changed for T18. The exact uploaded artifact ZIP was not inspected; T18 did not fetch external official-source responses. The three K06 spot checks are documented in main’s coordination record but their raw response bodies are not retained for independent replay.
