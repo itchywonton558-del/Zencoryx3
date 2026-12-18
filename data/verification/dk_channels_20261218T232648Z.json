@@ -1,0 +1,60 @@
+{
+ "schema": "1242aca9/dk-sportscontent/1/channel-probe",
+ "data_class": "OBSERVED",
+ "kind": "channel_probe",
+ "site": "dkusva",
+ "host": "sportsbook-nash.draftkings.com",
+ "league": "nba",
+ "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+ "probed_at": "2026-12-18T23:26:52Z",
+ "attempts": [
+  {
+   "channel": "python-urllib-chrome131",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+   "retrieved_at": "2026-12-18T23:26:48Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  },
+  {
+   "channel": "python-urllib-chrome156",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+   "retrieved_at": "2026-12-18T23:26:48Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  },
+  {
+   "channel": "curl-chrome156",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+   "retrieved_at": "2026-12-18T23:26:48Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "curl HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46"
+  },
+  {
+   "channel": "node-fetch-chrome156",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+   "retrieved_at": "2026-12-18T23:26:52Z",
+   "ok": true,
+   "http_status": 200,
+   "bytes": 79195,
+   "sha256": "17faf7673eca69d51f32b02e0d06998b2e0baecd619932ed75465fe4e950db52",
+   "error": null
+  }
+ ],
+ "working_channels": [
+  "node-fetch-chrome156"
+ ],
+ "all_blocked": false
+}
