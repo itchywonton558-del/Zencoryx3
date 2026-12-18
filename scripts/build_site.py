@@ -72,6 +72,7 @@ NAV = [
     ("suggestions.html", "Suggestions"),
     ("qa.html", "Q&A"),
     ("limitations.html", "Limitations"),
+    ("decision-readiness.html", "Decision readiness"),
 ]
 
 CSS = """

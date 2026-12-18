@@ -72,6 +72,8 @@ class DecisionReadinessTests(unittest.TestCase):
         self.assertIn('href="decision-readiness-report.md"', page)
         for name in ("decision-readiness.json", "decision-readiness-report.md"):
             self.assertTrue((ROOT / "site" / name).is_file())
+        self.assertIn('href="decision-readiness.html"', (ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertIn('(\"decision-readiness.html\", \"Decision readiness\")', (ROOT / "scripts/build_site.py").read_text(encoding="utf-8"))
 
     def test_missing_replay_source_url_fails_closed(self):
         with TemporaryDirectory() as directory:
