@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-18T22:17:37Z",
+  "strategy_id": "S4_kalshi_preclose_momentum_60m",
+  "preregistration": "PRE_REGISTRATIONS/S4-kalshi-preclose-momentum.md",
+  "status": "BLOCKED",
+  "publishable_as_bet": false,
+  "orders_authorized": false,
+  "input": {
+    "path": "docs/data/kalshi_sports.json",
+    "data_class": "LIVE",
+    "environment": "demo",
+    "source_generated_at": "2026-12-18T22:17:37Z",
+    "sha256": "77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35"
+  },
+  "protocol": {
+    "signal": "At T-60m, compare recorded YES midpoint with T-120m; momentum >= +$0.05 buys YES at ask, <= -$0.05 buys NO at 1-YES-bid; quote staleness <=300s; entry price <=$0.80.",
+    "settlement": "Exchange finalized YES/NO result for the same market ticker; gross P&L only, one contract, no fees.",
+    "chronological_split": "earliest 70% development, latest 30% held-out; fixed frozen parameters; no tuning",
+    "ineligible_rows": "missing same-ticker history, missing two-sided quote, stale quote, non-final/unknown outcome, missing timestamps, or post-close data"
+  },
+  "counts": {
+    "resolved_markets": 50,
+    "same_ticker_quote_histories": 0,
+    "candidate_trades": 0,
+    "development_trades": 0,
+    "heldout_trades": 0,
+    "heldout_events": 0,
+    "heldout_by_league": {}
+  },
+  "heldout_metrics": {
+    "win_rate": null,
+    "gross_roi": null,
+    "gross_pnl_per_contract_sum": 0,
+    "event_cluster_bootstrap_roi_lower_95": null,
+    "fees_included": false
+  },
+  "gates": [
+    {
+      "id": "G-LIVE",
+      "pass": true,
+      "detail": "input is explicitly classified LIVE demo data"
+    },
+    {
+      "id": "G-N",
+      "pass": false,
+      "detail": "held-out trades 0 / required 200"
+    },
+    {
+      "id": "G-EVENTS",
+      "pass": false,
+      "detail": "held-out independent events 0 / required 100"
+    },
+    {
+      "id": "G-LEAGUES",
+      "pass": false,
+      "detail": "leagues with at least 25 held-out trades: 0 / required 3"
+    },
+    {
+      "id": "G-BOOTSTRAP",
+      "pass": false,
+      "detail": "event-cluster bootstrap lower 95% ROI bound must be positive; unavailable is fail"
+    },
+    {
+      "id": "G-COSTS",
+      "pass": false,
+      "detail": "fees, executable slippage and queue/partial-fill effects are not verified; gross result is insufficient"
+    }
+  ],
+  "trades": [],
+  "source": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "limitations": [
+    "This is an offline research audit, not a backtest claim unless every gate passes.",
+    "Selection is limited to markets that the capture tracked while open; survivorship and volume-selection bias remain.",
+    "A static-site quote archive is not an order-book replay and cannot establish fillability.",
+    "Current data may have zero matched resolved tickers; no row is fabricated to fill the sample.",
+    "No DraftKings odds are used or imputed."
+  ]
+}

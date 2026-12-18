@@ -8,7 +8,8 @@ Rules (fail closed, mirrors python/nba_official.py but writes pipeline artifacts
   * A game is written only when gameStatus == 3 ("Final") in BOTH feeds.
   * Final score must match between schedule and boxscore (two-source agreement).
   * Quarter/period scores must sum to the final score.
-  * Freshness gate: schedule meta.time must be <= 36h old, else nothing new is written.
+  * Freshness gate: schedule meta.time must be 0–36h old, else nothing new is written.
+    Future timestamps are rejected rather than treated as freshly verified data.
   * Anything that fails is written to artifacts/nba_flags.jsonl, never to the results file.
   * Previously verified rows are kept as-is (cache in artifacts/nba_results.json).
   * Nothing is ever inferred. Every row carries schedule_sha256, boxscore_sha256,
@@ -111,9 +112,17 @@ def append_jsonl(path: str, obj: dict) -> None:
         f.write(json.dumps(obj) + "\n")
 
 
-def run(fetch_fn=fetch, sleep_fn=time.sleep) -> dict:
-    """Run the collector. Returns a summary dict. Never raises on fetch failure."""
-    generated = now_iso()
+def run(fetch_fn=fetch, sleep_fn=time.sleep, now_fn=None) -> dict:
+    """Run the collector. Returns a summary dict. Never raises on fetch failure.
+
+    ``now_fn`` is an optional timezone-aware clock for deterministic verification;
+    production callers retain the real UTC clock.
+    """
+    current = now_fn() if now_fn is not None else datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        raise ValueError("now_fn must return a timezone-aware datetime")
+    current = current.astimezone(timezone.utc)
+    generated = current.strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = load_results()
     known = {r["game_id"] for r in rows}
     summary: dict[str, Any] = {
@@ -163,7 +172,9 @@ def run(fetch_fn=fetch, sleep_fn=time.sleep) -> dict:
     fresh = False
     try:
         mt = datetime.fromisoformat(meta_time.replace("Z", "+00:00"))
-        age_h = (datetime.now(timezone.utc) - mt).total_seconds() / 3600
+        if mt.tzinfo is None:
+            raise ValueError("meta.time must include a timezone")
+        age_h = (current - mt.astimezone(timezone.utc)).total_seconds() / 3600
         fresh = 0 <= age_h <= MAX_SCHEDULE_AGE_H
         summary["schedule_age_hours"] = round(age_h, 3)
     except (ValueError, TypeError):
@@ -171,7 +182,7 @@ def run(fetch_fn=fetch, sleep_fn=time.sleep) -> dict:
     summary["schedule_fresh"] = fresh
 
     if not fresh:
-        summary["error"] = f"schedule stale or unparsable meta.time={meta_time}"
+        summary["error"] = f"schedule stale, future, or unparsable meta.time={meta_time}"
         append_jsonl(FLAGS_PATH, {"at": generated, "game_id": "*", "reason": summary["error"]})
         append_jsonl(FETCH_LOG, summary)
         write_json(RESULTS_PATH, {

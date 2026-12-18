@@ -135,3 +135,16 @@ RECORDED-REPLAY rows) and the demo account (2 settled DEMO orders) are three dif
 classes. *Needed:* a ruling that the promotion gate counts only hash-chained paper settlements
 from pre-registered strategies (my assumption in `reports/strategy_lab_531ef79b.md` §6), so a
 replay's graded rows cannot be mistaken for a track record.
+## 2026-12-17 — Morning props run (arena-4a4ab24f)
+
+- **Q-91 (unknown):** Does Gafford's +4.08 luck z regress mid-game or persist? The surge (2.09 →
+  3.10 S+B mean) is outside noise per the frozen z; the model refuses to extrapolate it.
+- **Q-92 (unknown):** Is Flagg's 4+ STOCK at 33¢ a market mistake or private injury/rotation info?
+  Edge +12.4¢ is large enough to be suspicious; the DAL report is pending and no bid side exists to
+  test the market's conviction.
+- **Q-93 (known):** Why zero bets — the numbers didn't beat the price after the gates, or no prices?
+  Answer: prices existed (7 quoted asks), the largest gap (Flagg 4+ STOCK) fails rotation + luck
+  sample gates; everything else fails edge or disagreement first. The veto is working as
+  pre-registered, not starved of data.
+- **Q-94 (open):** How much of Avdija's 9/10 at 20+ PTS survives POR's five-man absences? His one
+  miss was a 15:04 game; the replacement-minutes model is unquantified pending the 5:00 PM report.

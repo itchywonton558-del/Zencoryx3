@@ -1,0 +1,217 @@
+{
+ "captured_at": "2026-12-18T23:52:00Z",
+ "dk_board": {
+  "source": "https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=player-props",
+  "event_pages": {
+   "CHI@SAS": "https://sportsbook.draftkings.com/nba/chicago-bulls-san-antonio-spurs-2026-12-18"
+  },
+  "prices_captured": false,
+  "prices_note": "IRR-DK-ODDS persists (SPA/500); DK parity vs Kalshi prices REMAINS flagged unverified \u2014 never inverted, never filled",
+  "games": [
+   {
+    "game": "CHI@SAS",
+    "tip_et": "2026-12-18 20:00",
+    "players": [
+     "Isaac Okoro",
+     "Jalen Smith",
+     "Nic Claxton",
+     "Norman Powell",
+     "Patrick Williams",
+     "Tre Jones",
+     "Josh Giddey",
+     "Matas Buzelis",
+     "Buddy Hield",
+     "Stephon Castle",
+     "Dylan Harper",
+     "Julian Champagnie",
+     "Tobias Harris"
+    ]
+   }
+  ],
+  "captured_sgp_threshold_legs": []
+ },
+ "kalshi_markets": {
+  "source": "data/site/kalshi/state.json (recorded public Kalshi demo snapshots)",
+  "snapshot_ts": "2026-12-18T22:59:17Z",
+  "capture_note": "quoted player props: KXNBA*26DEC18* with yes_ask<100 and yes_ask_size>0; asks are market-anchored priors ONLY (35\u00a2 floor pricing rule lives in the runner)",
+  "quoted_player_props_observed_at_capture": [
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIIOKORO35-10",
+    "title": "Isaac Okoro: 10+ points",
+    "yes_ask": 33.0,
+    "no_bid": 67.0,
+    "yes_ask_size": 484,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIIOKORO35-15",
+    "title": "Isaac Okoro: 15+ points",
+    "yes_ask": 10.0,
+    "no_bid": 90.0,
+    "yes_ask_size": 264,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIIOKORO35-5",
+    "title": "Isaac Okoro: 5+ points",
+    "yes_ask": 74.0,
+    "no_bid": 26.0,
+    "yes_ask_size": 397,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-10",
+    "title": "Jalen Smith: 10+ points",
+    "yes_ask": 59.0,
+    "no_bid": 41.0,
+    "yes_ask_size": 321,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-15",
+    "title": "Jalen Smith: 15+ points",
+    "yes_ask": 30.0,
+    "no_bid": 70.0,
+    "yes_ask_size": 414,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-20",
+    "title": "Jalen Smith: 20+ points",
+    "yes_ask": 10.0,
+    "no_bid": 90.0,
+    "yes_ask_size": 250,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-10",
+    "title": "Nic Claxton: 10+ points",
+    "yes_ask": 29.0,
+    "no_bid": 71.0,
+    "yes_ask_size": 562,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-15",
+    "title": "Nic Claxton: 15+ points",
+    "yes_ask": 7.0,
+    "no_bid": 93.0,
+    "yes_ask_size": 594,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-5",
+    "title": "Nic Claxton: 5+ points",
+    "yes_ask": 69.0,
+    "no_bid": 31.0,
+    "yes_ask_size": 776,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-10",
+    "title": "Norman Powell: 10+ points",
+    "yes_ask": 92.0,
+    "no_bid": 8.0,
+    "yes_ask_size": 374,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-15",
+    "title": "Norman Powell: 15+ points",
+    "yes_ask": 75.0,
+    "no_bid": 25.0,
+    "yes_ask_size": 344,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-20",
+    "title": "Norman Powell: 20+ points",
+    "yes_ask": 49.0,
+    "no_bid": 51.0,
+    "yes_ask_size": 453,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-25",
+    "title": "Norman Powell: 25+ points",
+    "yes_ask": 26.0,
+    "no_bid": 74.0,
+    "yes_ask_size": 295,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHINPOWELL24-30",
+    "title": "Norman Powell: 30+ points",
+    "yes_ask": 11.0,
+    "no_bid": 89.0,
+    "yes_ask_size": 475,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-10",
+    "title": "Patrick Williams: 10+ points",
+    "yes_ask": 16.0,
+    "no_bid": 84.0,
+    "yes_ask_size": 668,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-15",
+    "title": "Patrick Williams: 15+ points",
+    "yes_ask": 4.0,
+    "no_bid": 96.0,
+    "yes_ask_size": 515,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-5",
+    "title": "Patrick Williams: 5+ points",
+    "yes_ask": 54.0,
+    "no_bid": 46.0,
+    "yes_ask_size": 571,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHITJONES30-10",
+    "title": "Tre Jones: 10+ points",
+    "yes_ask": 58.0,
+    "no_bid": 42.0,
+    "yes_ask_size": 487,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHITJONES30-15",
+    "title": "Tre Jones: 15+ points",
+    "yes_ask": 26.0,
+    "no_bid": 74.0,
+    "yes_ask_size": 772,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHITJONES30-20",
+    "title": "Tre Jones: 20+ points",
+    "yes_ask": 9.0,
+    "no_bid": 91.0,
+    "yes_ask_size": 531,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-CHITJONES30-5",
+    "title": "Tre Jones: 5+ points",
+    "yes_ask": 85.0,
+    "no_bid": 15.0,
+    "yes_ask_size": 400,
+    "last_price": null
+   },
+   {
+    "ticker": "KXNBAPTS-26DEC18CHISAS-SASJCHAMPAGNIE30-5",
+    "title": "Julian Champagnie: 5+ points",
+    "yes_ask": 86.0,
+    "no_bid": 14.0,
+    "yes_ask_size": 533,
+    "last_price": null
+   }
+  ],
+  "dust_note": "sz=10 lots = minimum-size books (thin); CHI@SAS PTS books show 250-770 lots \u2014 depth rank recorded"
+ }
+}

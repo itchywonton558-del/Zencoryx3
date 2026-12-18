@@ -13,6 +13,7 @@
       ["picks.html", "Picks (gated)"],
       ["props.html", "Daily props & parlays"],
       ["props-board.html", "9-of-10 board (evidence)"],
+      ["morning-props.html", "Morning props (9-of-10)"],
       ["flagged.html", "Flagged for review"],
     ]},
     { label: "Data", links: [
@@ -28,12 +29,15 @@
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
+      ["trade-analytics.html", "Trade analytics"],
       ["ledger.html", "Ledger"],
       ["../demo-trades.html", "Demo trades (live orders)"],
     ]},
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
       ["market-lab.html", "Market lab (replays)"],
+      ["time-price.html", "Time × price study"],
+      ["time-price-robustness.html", "Time–price robustness"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],

@@ -30,7 +30,7 @@
   const S = {
     markets: [], current: null, chart: null, history: [], feed: [],
     windowMs: 5 * 60 * 1000, paused: false, mode: "SIMULATED", rng: null,
-    x: 0, last: null, book: null, events: [], jumps: 0,
+    x: 0, last: null, lastBasis: null, book: null, events: [], jumps: 0,
     liveFailures: 0, lastLiveTs: null, pollTick: 0,
     cap: null, pollUrl: null,
   };
@@ -65,8 +65,8 @@
     const resBy = new Map((cap.resolutions || []).map((r) => [r.ticker, r]));
     return (cap.markets || []).map((m) => {
       const points = (hist[m.ticker] || [])
-        .filter((p) => Number.isFinite(p.t) && typeof p.px === "number")
-        .map((p) => ({ t: Math.round(p.t * 1000), v: p.px }));
+        .filter((p) => Number.isFinite(p.t) && Number.isFinite(p.px))
+        .map((p) => ({ t: Math.round(p.t * 1000), v: p.px, basis: p.px_src || null }));
       const res = resBy.get(m.ticker) || null;
       return {
         market_ticker: m.ticker,
@@ -112,7 +112,7 @@
       if (typeof price !== "number" || typeof size !== "number") return;
       const key = price.toFixed(2);
       const l = levels.get(key) ||
-        { bid_price: null, bid_contracts: 0, ask_price: null, ask_contracts: 0 };
+        { bid_price: null, bid_contracts: null, ask_price: null, ask_contracts: null };
       l[side + "_price"] = price;
       l[side + "_contracts"] = size;
       levels.set(key, l);
@@ -123,9 +123,10 @@
       (a.bid_price != null ? a.bid_price : a.ask_price) -
       (b.bid_price != null ? b.bid_price : b.ask_price));
     const sizeAt = (side, price) => {
-      if (typeof price !== "number") return 0;
+      if (typeof price !== "number") return null;
       const l = sorted.find((x) => x[side + "_price"] === price);
-      return l ? l[side + "_contracts"] : 0;
+      return l && typeof l[side + "_contracts"] === "number"
+        ? l[side + "_contracts"] : null;
     };
     return {
       levels: sorted,
@@ -141,7 +142,9 @@
   function mapPointSeries(markets) {
     return markets.map((m) => ({
       ...m,
-      points: (m.prices || []).map((p) => ({ t: new Date(p.ts).getTime(), v: p.yes_price })),
+      points: (m.prices || []).map((p) => ({
+        t: new Date(p.ts).getTime(), v: p.yes_price, basis: p.price_basis || null,
+      })).filter((p) => Number.isFinite(p.t) && Number.isFinite(p.v)),
     }));
   }
 
@@ -293,8 +296,10 @@
     if (!m) return;
     S.current = m;
     S.history = m.points.slice(-1500);
-    S.last = S.history.length ? S.history[S.history.length - 1].v : 0.5;
-    S.x = logit(clamp(S.last, 0.02, 0.98));
+    const lastPoint = S.history.length ? S.history[S.history.length - 1] : null;
+    S.last = lastPoint ? lastPoint.v : null;
+    S.lastBasis = lastPoint ? (lastPoint.basis || null) : null;
+    S.x = Number.isFinite(S.last) ? logit(clamp(S.last, 0.02, 0.98)) : 0;
     S.rng = mulberry32(1000 + i * 7);
     S.book = m.book ? JSON.parse(JSON.stringify(m.book)) : { levels: [] };
     S.feed = [];
@@ -319,8 +324,12 @@
       if (!S.chart) {
         S.chart = new PriceChart(canvas, { windowMs: S.windowMs, yMin: 0, yMax: 1 });
       }
-      S.chart.setMarkers(S.history.filter((p, idx) => idx > 0 && Math.abs(p.v - S.history[idx - 1].v) >= 0.1)
-        .map((p) => ({ t: p.t, delta: p.v })));
+      S.chart.setMarkers(S.history.filter((p, idx) => {
+        if (idx === 0) return false;
+        const prev = S.history[idx - 1];
+        return p.basis && prev.basis && p.basis === prev.basis &&
+          Number.isFinite(p.v) && Number.isFinite(prev.v) && Math.abs(p.v - prev.v) >= 0.1;
+      }).map((p) => ({ t: p.t, delta: p.v })));
       S.chart.setWindow(S.windowMs);
       S.chart.setData(S.history);
     }
@@ -359,7 +368,8 @@
           "plus trade ticks). A 30s window may legitimately hold a single point — widen the " +
           "window. No point is interpolated."
         : S.mode === "LIVE"
-          ? "Points come from the refresh-workflow snapshot; the chart holds between polls."
+          ? "Points come from the refresh-workflow snapshot; the chart holds between polls. " +
+            "Official trades and derived midpoints are labelled; missing values are not interpolated."
           : "Synthetic session: the simulator ticks once a second so the UI can be reviewed.";
     }
   }
@@ -412,19 +422,28 @@
     const ev = S.events.find((e) => e.market_ticker === m.market_ticker);
     if (!ev) {
       host.appendChild(Z.badge("UNVERIFIED", "no tracked event"));
-      return;
+    } else {
+      const stateBadge = Z.badge(ev.state === "settled" ? "VERIFIED" : "SIMULATED", ev.state);
+      const res = ev.resolution ? Z.badge(ev.resolution === "YES" ? "VERIFIED" : "BLOCKED", "resolution " + ev.resolution)
+        : Z.badge("UNVERIFIED", "unresolved");
+      host.appendChild(stateBadge);
+      host.appendChild(document.createTextNode(" "));
+      host.appendChild(res);
+      const d = document.createElement("span");
+      d.className = "small muted";
+      d.textContent = "  " + (ev.resolved_at ? "resolved " + Z.fmt.ts(ev.resolved_at) : "still open") +
+        (ev.settled_at ? " · settled " + Z.fmt.ts(ev.settled_at) : " · not settled");
+      host.appendChild(d);
     }
-    const stateBadge = Z.badge(ev.state === "settled" ? "VERIFIED" : "SIMULATED", ev.state);
-    const res = ev.resolution ? Z.badge(ev.resolution === "YES" ? "VERIFIED" : "BLOCKED", "resolution " + ev.resolution)
-      : Z.badge("UNVERIFIED", "unresolved");
-    host.appendChild(stateBadge);
-    host.appendChild(document.createTextNode(" "));
-    host.appendChild(res);
-    const d = document.createElement("span");
-    d.className = "small muted";
-    d.textContent = "  " + (ev.resolved_at ? "resolved " + Z.fmt.ts(ev.resolved_at) : "still open") +
-      (ev.settled_at ? " · settled " + Z.fmt.ts(ev.settled_at) : " · not settled");
-    host.appendChild(d);
+    if (S.mode === "LIVE" && m.market_url) {
+      const link = document.createElement("a");
+      link.href = m.market_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "official market record (manual review)";
+      host.appendChild(document.createTextNode(" · "));
+      host.appendChild(link);
+    }
   }
 
   /* ---- ticking ---------------------------------------------------------- */
@@ -488,30 +507,48 @@
   function renderViewStats() {
     const host = Z.q("chart-stats");
     if (!host) return;
+    const numeric = (v) => typeof v === "number" && Number.isFinite(v);
     const vis = S.chart ? S.chart.visible() : S.history;
     const first = vis.length ? vis[0].v : S.last;
     const last = S.last;
-    const chg = last - first;
+    const chg = numeric(first) && numeric(last) ? last - first : null;
     const b = S.book || {};
-    const levels = b.levels || [];
-    const liq = levels.reduce((a, l) =>
-      a + (l.bid_price != null ? l.bid_contracts * l.bid_price : 0) +
-          (l.ask_price != null ? l.ask_contracts * l.ask_price : 0), 0);
+    const levels = Array.isArray(b.levels) ? b.levels : [];
+    const completePair = (price, size) =>
+      (price == null && size == null) || (numeric(price) && numeric(size));
+    const liquidityComplete = levels.length > 0 && levels.every((l) =>
+      completePair(l.bid_price, l.bid_contracts) && completePair(l.ask_price, l.ask_contracts));
+    const liq = liquidityComplete ? levels.reduce((a, l) =>
+      a + (numeric(l.bid_price) ? l.bid_contracts * l.bid_price : 0) +
+          (numeric(l.ask_price) ? l.ask_contracts * l.ask_price : 0), 0) : null;
     const jumpsInView = (S.chart ? S.chart.markers : []).filter((m) => vis.length && m.t >= vis[0].t).length;
+    const basisLabels = {
+      last_trade: ["Last price", "official last trade"],
+      trade: ["Last price", "official last trade"],
+      derived_mid: ["Midpoint (derived)", "mean of official bid/ask · not a trade"],
+      mid: ["Midpoint (derived)", "mean of official bid/ask · not a trade"],
+      snapshot_ask: ["Snapshot ask", "official ask · not a trade"],
+    };
+    const priceLabel = S.mode === "SIMULATED" ? ["Simulated price", "synthetic path"] :
+      (basisLabels[S.lastBasis] || ["Reference price", "price basis not supplied"]);
+    const hasAskDepth = numeric(b.best_ask) && numeric(b.best_ask_size);
 
     const items = [
-      { label: "Last price", value: "$" + (last || 0).toFixed(3), sub: "YES contract", tone: "" },
-      { label: "Change in window", value: (chg >= 0 ? "+" : "") + "$" + chg.toFixed(3),
-        sub: WINDOWS.find((w) => w[1] === S.windowMs)[0] + " view", tone: chg >= 0 ? "ok" : "bad" },
+      { label: priceLabel[0], value: numeric(last) ? "$" + last.toFixed(3) : "—",
+        sub: priceLabel[1], tone: "" },
+      { label: "Change in window", value: chg !== null ? (chg >= 0 ? "+" : "") + "$" + chg.toFixed(3) : "—",
+        sub: chg !== null ? WINDOWS.find((w) => w[1] === S.windowMs)[0] + " view" : "price unavailable",
+        tone: chg === null ? "" : (chg >= 0 ? "ok" : "bad") },
       { label: "Best bid / ask",
-        value: (b.best_bid != null ? "$" + b.best_bid.toFixed(2) : "—") + " / " +
-               (b.best_ask != null ? "$" + b.best_ask.toFixed(2) : "—"),
-        sub: b.spread != null ? "spread $" + b.spread.toFixed(2) : "spread not in feed" },
+        value: (numeric(b.best_bid) ? "$" + b.best_bid.toFixed(2) : "—") + " / " +
+               (numeric(b.best_ask) ? "$" + b.best_ask.toFixed(2) : "—"),
+        sub: numeric(b.spread) ? "spread $" + b.spread.toFixed(2) + " (derived)" : "spread unavailable" },
       { label: "Contracts at best ask",
-        value: b.best_ask != null ? String(b.best_ask_size || 0) : "—",
-        sub: "size you can lift" },
-      { label: "Book liquidity", value: "$" + liq.toFixed(0), sub: "sum of resting notional" },
-      { label: "Jumps ≥ $0.10", value: String(jumpsInView), sub: "in the visible window", tone: jumpsInView ? "warn" : "" },
+        value: hasAskDepth ? String(b.best_ask_size) : "—",
+        sub: hasAskDepth ? (b.best_ask_size === 0 ? "observed zero resting contracts" : "size you can lift") : "depth unavailable" },
+      { label: "Book liquidity", value: liq !== null ? "$" + liq.toFixed(0) : "—",
+        sub: liq !== null ? (liq === 0 ? "observed zero displayed notional" : "sum of displayed resting notional") : "incomplete depth; not totaled" },
+      { label: "Jumps ≥ $0.10", value: String(jumpsInView), sub: "same-basis moves in the visible window", tone: jumpsInView ? "warn" : "" },
     ];
     const q = S.current && S.current.quote;
     if (S.mode === "REAL" && q) {
@@ -532,36 +569,49 @@
     const meta = Z.q("ladder-meta");
     const bookLabel = S.mode === "REAL" ? "real demo book (capture)" :
       S.mode === "LIVE" ? "live demo book" : "simulated book";
-    if (!S.book || !S.book.levels || !S.book.levels.length) {
+    const unverified = S.current && Array.isArray(S.current.unverified_fields)
+      ? S.current.unverified_fields : [];
+    const qualityNote = (S.book && S.book.complete === false
+      ? " · incomplete depth; price-only quotes retained, not totaled" : "") +
+      (unverified.length ? " · unverified fields: " + unverified.join(", ") : "");
+    if (!S.book || !Array.isArray(S.book.levels) || !S.book.levels.length) {
       const p = document.createElement("div");
       p.className = "muted small";
-      p.textContent = "No resting depth for this market in the current feed.";
+      p.textContent = "No complete price+size depth for this market; unavailable values are not replaced.";
       host.appendChild(p);
-      if (meta) meta.textContent = bookLabel;
+      if (meta) meta.textContent = bookLabel + qualityNote;
       return;
     }
-    const rows = [];
+    const askRows = [];
+    const bidRows = [];
     S.book.levels.forEach((l) => {
       if (l.ask_price != null && l.ask_contracts > 0) {
-        rows.push({ side: "ask", price: l.ask_price, size: l.ask_contracts });
+        askRows.push({ side: "ask", price: l.ask_price, size: l.ask_contracts });
       }
-    });
-    rows.reverse().forEach((r) => host.appendChild(ladderRow(r, maxSize(S.book), true)));
-    S.book.levels.forEach((l) => {
       if (l.bid_price != null && l.bid_contracts > 0) {
-        host.appendChild(ladderRow({ side: "bid", price: l.bid_price, size: l.bid_contracts }, maxSize(S.book), false));
+        bidRows.push({ side: "bid", price: l.bid_price, size: l.bid_contracts });
       }
     });
+    if (!askRows.length && !bidRows.length) {
+      const p = document.createElement("div");
+      p.className = "muted small";
+      p.textContent = "No positive resting depth to display; observed zero and unavailable sizes are not replaced.";
+      host.appendChild(p);
+    } else {
+      askRows.reverse().forEach((r) => host.appendChild(ladderRow(r, maxSize(S.book), true)));
+      bidRows.forEach((r) => host.appendChild(ladderRow(r, maxSize(S.book), false)));
+    }
 
     if (meta) {
       meta.textContent = "price in $ per contract · size = resting contracts · " + bookLabel +
-        (S.mode === "REAL" && S.book.ask_derivation ? " · " + S.book.ask_derivation : "");
+        (S.mode === "REAL" && S.book.ask_derivation ? " · " + S.book.ask_derivation : "") + qualityNote;
     }
   }
 
   function maxSize(book) {
     const sizes = (book.levels || []).flatMap((l) =>
-      [l.bid_price != null ? l.bid_contracts : 0, l.ask_price != null ? l.ask_contracts : 0]);
+      [Number.isFinite(l.bid_contracts) ? l.bid_contracts : 0,
+        Number.isFinite(l.ask_contracts) ? l.ask_contracts : 0]);
     return Math.max(1, ...sizes);
   }
 
@@ -638,12 +688,16 @@
   function pushFreshPoints(fresh) {
     fresh.forEach((pp) => {
       const prev = S.last;
+      const prevBasis = S.lastBasis;
+      const comparable = Number.isFinite(prev) && Number.isFinite(pp.v) &&
+        pp.basis && prevBasis && pp.basis === prevBasis;
       S.history.push(pp);
       if (S.history.length > 5000) S.history.shift();
       S.last = pp.v;
+      S.lastBasis = pp.basis || null;
       if (S.chart) {
         S.chart.push(pp);
-        if (prev !== null && Math.abs(pp.v - prev) >= 0.1) {
+        if (comparable && Math.abs(pp.v - prev) >= 0.1) {
           S.chart.setMarkers(S.chart.markers.concat([{ t: pp.t, delta: pp.v - prev }]));
           S.chart.draw();
           S.jumps += 1;
@@ -678,8 +732,8 @@
         view.result = src.result || view.result;
         view.settlement_ts = src.settlement_ts || view.settlement_ts;
         const pts = ((cap.history || {})[ticker] || [])
-          .filter((p) => Number.isFinite(p.t) && typeof p.px === "number")
-          .map((p) => ({ t: Math.round(p.t * 1000), v: p.px }));
+          .filter((p) => Number.isFinite(p.t) && Number.isFinite(p.px))
+          .map((p) => ({ t: Math.round(p.t * 1000), v: p.px, basis: p.px_src || null }));
         if (pts.length) {
           const lastT = S.history.length ? S.history[S.history.length - 1].t : -Infinity;
           const fresh = pts.filter((p) => p.t > lastT);
@@ -687,11 +741,9 @@
           S.lastLiveTs = pts[pts.length - 1].t;
         }
         const bk = bookFromLiquidity((cap.liquidity || {})[ticker] || null);
-        if (bk) {
-          S.book = bk;
-          view.book = bk;
-          renderBook();
-        }
+        S.book = bk;
+        view.book = bk;
+        renderBook();
         renderHeader(view);
         renderEventState(view);
       }
@@ -717,17 +769,25 @@
       if (!m) return;
       S.liveFailures = 0;
       const pts = (m.prices || []).map((pp) => ({
-        t: new Date(pp.ts).getTime(), v: pp.yes_price,
-      })).filter((pp) => Number.isFinite(pp.t) && typeof pp.v === "number");
-      if (!pts.length) return;
+        t: new Date(pp.ts).getTime(), v: pp.yes_price, basis: pp.price_basis || null,
+      })).filter((pp) => Number.isFinite(pp.t) && Number.isFinite(pp.v));
       const lastT = S.history.length ? S.history[S.history.length - 1].t : -Infinity;
       const fresh = pts.filter((pp) => pp.t > lastT);
-      if (!fresh.length) { S.lastLiveTs = pts[pts.length - 1].t; renderFeedAge(); return; }
-      pushFreshPoints(fresh);
-      if (m.book && m.book.levels) S.book = m.book;
-      S.lastLiveTs = fresh[fresh.length - 1].t;
+      if (fresh.length) pushFreshPoints(fresh);
+      if (pts.length) S.lastLiveTs = pts[pts.length - 1].t;
+      S.book = m.book || null;
+      Object.assign(S.current, {
+        last: m.last || null,
+        price_basis: m.price_basis || (m.last && m.last.price_basis) || null,
+        book: m.book || null,
+        source: m.source || null,
+        market_url: m.market_url || null,
+        unverified_fields: Array.isArray(m.unverified_fields) ? m.unverified_fields : [],
+        no_quote_fields: Array.isArray(m.no_quote_fields) ? m.no_quote_fields : [],
+      });
       renderViewStats();
       renderBook();
+      renderEventState(S.current);
       renderFeedAge();
     } catch (e) {
       S.liveFailures += 1;

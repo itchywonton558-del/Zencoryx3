@@ -1,0 +1,29 @@
+name: Capture provenance drift audit
+
+# Manual, read-only companion to the capture and props-board writers. It deliberately has no
+# schedule and no contents write permission: a mismatch is reported, never repaired or committed
+# by this workflow. Run it after a writer refreshes the committed derived documents.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install --quiet "pytest>=8.0"
+
+      - name: Run offline provenance regression tests
+        run: python -m pytest -q tests/test_capture_dependents.py
+
+      - name: Fail closed on committed provenance drift
+        run: python scripts/verify_capture_dependents.py

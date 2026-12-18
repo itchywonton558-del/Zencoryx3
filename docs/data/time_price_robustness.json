@@ -1,0 +1,1239 @@
+{
+ "data_class": "RECORDED-OBSERVATION",
+ "version": "1.0.0",
+ "generated_at": "2026-12-18T23:27:56Z",
+ "note": "RECORDED-OBSERVATION: descriptive statistics over recorded Kalshi demo top-of-book snapshots plus the exchange's own finalized results. No order was placed, nothing is imputed, and no causal or predictive claim is made. Not a track record and not betting advice.",
+ "method": {
+  "question": "How do spread, price extremity, price movement per unit time and jump frequency vary with time-to-close and time-of-day, and how does the last observed price before close relate to the official result?",
+  "definitions": {
+   "observation": "one row of data/site/kalshi/ticks.jsonl (one ticker at one capture timestamp)",
+   "time_to_close_min": "(close_time - ts) in minutes; negative => post-close bucket",
+   "spread_c": "yes_ask - yes_bid, in cents; requires both fields and ask >= bid; crossed books are counted separately, never repaired",
+   "mid_c": "(yes_bid + yes_ask) / 2, in cents; requires both fields",
+   "extremity_c": "abs(mid_c - 50) — how far the quote sits from a coin flip",
+   "pair": "two consecutive observations of the same ticker, ordered by ts",
+   "gap_min": "ts2 - ts1 of a pair, in minutes",
+   "rate_c_per_hour": "abs(mid_c2 - mid_c1) / (gap_min / 60) — cents moved per hour of wall time",
+   "jump": "abs(mid_c2 - mid_c1) >= 10 cents ($0.10) between consecutive observations",
+   "jump_rate_short_gap": "jump rate restricted to pairs with gap_min <= 65 (about one capture wave apart)",
+   "yes_ask_size": "displayed size recorded by the capture at the yes ask; semantics unverified (see liquidity_field_verified)",
+   "degenerate_book": "spread >= 95c — quotes pinned at the extremes (one-sided or untraded book); counted, never removed from the primary rows",
+   "capture_wave": "one distinct ts shared by many rows; rows inside a wave are not independent observations",
+   "brier": "mean((price/100 - outcome)^2) over markets with an official result; outcome yes=1, no=1-... outcome no=0",
+   "spearman": "rank correlation with average ranks for ties; two-sided p from the t-approximation t = r*sqrt((n-2)/(1-r^2)) via the regularized incomplete beta"
+  },
+  "bucket_assignment": {
+   "observations": "by their own time_to_close_min",
+   "pairs": "by the EARLIER observation's time_to_close_min (the state the move started from)",
+   "edges_min": [
+    "0-10 min",
+    "10-60 min",
+    "1-4 h",
+    "4-24 h",
+    ">24 h",
+    "post-close"
+   ],
+   "chosen": "a-priori event-time bands; not tuned to any result"
+  },
+  "cuts": {
+   "all": "every recorded row",
+   "nba_nfl_ncaa": "rows whose topic starts with KXNBA, KXNFL, KXNCAAF, KXNCAAMB or KXNCAAWB (prefix rule defined by this study, verified against example titles in topics[])"
+  },
+  "sensitivity": {
+   "declared": [
+    "spread < 95c only (drops degenerate one-sided books)",
+    "capture-wave aggregation (median per ts) so n counts waves, not rows",
+    "per-cut recomputation for the nba_nfl_ncaa prefix cut"
+   ],
+   "post_hoc_note": "the composition diagnostics (top_topics, degenerate_book_share, confounds_and_robustness) and the sensitivity rows were added after the first build showed near-close rows are dominated by FX/index topics with pinned books; the primary rows were not changed, and primary + sensitivity are published together"
+  },
+  "independence_caveat": "p-values treat rows as independent, but rows are clustered inside capture waves and inside markets; significance is therefore overstated at the observation level — read the capture-wave row (unit=capture_wave) for the honest n",
+  "caveats": [
+   "Descriptive statistics on a recorded demo-exchange feed; no causal or predictive claim.",
+   "Snapshot cadence is irregular, so movement between waves is invisible to this study.",
+   "No fees, slippage or queue position are modelled; nothing here is betting advice.",
+   "Multiple relationships are tested; no multiple-comparison correction is applied (Bonferroni over 8 rows would require p < 0.00625 to call any single row strong)."
+  ]
+ },
+ "inputs": {
+  "ticks": {
+   "path": "data/site/kalshi/ticks.jsonl",
+   "sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+   "rows": 19728,
+   "captured_from": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+  },
+  "resolutions": {
+   "path": "data/marketlab/resolutions.json",
+   "sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
+   "markets": 150,
+   "captured_from": "https://demo-api.kalshi.co/trade-api/v2/markets/{ticker}"
+  }
+ },
+ "coverage": {
+  "capture_waves": 25,
+  "first_observation_utc": "2026-12-17T00:25:08Z",
+  "last_observation_utc": "2026-12-18T22:59:17Z",
+  "observations": 19728,
+  "distinct_markets": 12623,
+  "markets_observed_once": 8596,
+  "median_wave_gap_min": 62.28,
+  "max_wave_gap_min": 436.98,
+  "consecutive_pairs": 4266,
+  "pairs_gap_le_65min": 2129,
+  "rows_with_both_sides_of_book": 12218,
+  "rows_missing_yes_bid": 7510,
+  "rows_missing_close_time": 0,
+  "no_ask_size_populated": 0,
+  "yes_ask_size_present": 19728,
+  "yes_ask_size_non_integer": 6360,
+  "liquidity_field_verified": false,
+  "missing_field_counts": {
+   "yes_bid_null": 7510
+  }
+ },
+ "cuts": {
+  "all": {
+   "prefixes": null,
+   "n_observations": 19728,
+   "n_markets": 12623,
+   "n_pairs": 4266,
+   "time_to_close": [
+    {
+     "time_to_close": "0-10 min",
+     "n_observations": 336,
+     "n_markets": 335,
+     "n_pairs": 1,
+     "n_pairs_short_gap": 1,
+     "median_spread_c": 99.0,
+     "spread_p25_c": 99.0,
+     "spread_p75_c": 99.0,
+     "median_extremity_c": 0.5,
+     "median_yes_ask_size": 0.0,
+     "n_with_book": 299,
+     "n_with_size": 336,
+     "book_missing_share": 0.1101,
+     "median_abs_delta_c": 0.0,
+     "median_rate_c_per_hour": 0.0,
+     "jump_rate": 0.0,
+     "jump_rate_short_gap": 0.0,
+     "median_gap_min": 1.92,
+     "top_topics": [
+      {
+       "topic": "KXQUICKSETTLE",
+       "n_observations": 45
+      },
+      {
+       "topic": "KXUSDTHBAH",
+       "n_observations": 14
+      },
+      {
+       "topic": "KXUSDPLN15M",
+       "n_observations": 13
+      }
+     ],
+     "degenerate_book_share": 0.806
+    },
+    {
+     "time_to_close": "10-60 min",
+     "n_observations": 2892,
+     "n_markets": 2877,
+     "n_pairs": 23,
+     "n_pairs_short_gap": 23,
+     "median_spread_c": 99.0,
+     "spread_p25_c": 99.0,
+     "spread_p75_c": 99.0,
+     "median_extremity_c": 0.5,
+     "median_yes_ask_size": 0.0,
+     "n_with_book": 2764,
+     "n_with_size": 2892,
+     "book_missing_share": 0.0443,
+     "median_abs_delta_c": 6.5,
+     "median_rate_c_per_hour": 31.304,
+     "jump_rate": 0.1304,
+     "jump_rate_short_gap": 0.1304,
+     "median_gap_min": 8.37,
+     "top_topics": [
+      {
+       "topic": "KXUSDMYRAH",
+       "n_observations": 284
+      },
+      {
+       "topic": "KXUSDZARAH",
+       "n_observations": 283
+      },
+      {
+       "topic": "KXUSDHKDAH",
+       "n_observations": 282
+      }
+     ],
+     "degenerate_book_share": 0.9732
+    },
+    {
+     "time_to_close": "1-4 h",
+     "n_observations": 251,
+     "n_markets": 156,
+     "n_pairs": 54,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": 96.0,
+     "spread_p25_c": 2.0,
+     "spread_p75_c": 98.0,
+     "median_extremity_c": 1.0,
+     "median_yes_ask_size": 3022.0,
+     "n_with_book": 122,
+     "n_with_size": 251,
+     "book_missing_share": 0.5139,
+     "median_abs_delta_c": 1.0,
+     "median_rate_c_per_hour": 0.749,
+     "jump_rate": 0.2593,
+     "jump_rate_short_gap": null,
+     "median_gap_min": 66.72,
+     "top_topics": [
+      {
+       "topic": "KXINXU",
+       "n_observations": 235
+      },
+      {
+       "topic": "KXSILVERH",
+       "n_observations": 8
+      },
+      {
+       "topic": "KX30YRRATEH",
+       "n_observations": 4
+      }
+     ],
+     "degenerate_book_share": 0.5328
+    },
+    {
+     "time_to_close": "4-24 h",
+     "n_observations": 1874,
+     "n_markets": 955,
+     "n_pairs": 398,
+     "n_pairs_short_gap": 207,
+     "median_spread_c": 97.0,
+     "spread_p25_c": 96.0,
+     "spread_p75_c": 98.0,
+     "median_extremity_c": 0.5,
+     "median_yes_ask_size": 713.08,
+     "n_with_book": 978,
+     "n_with_size": 1874,
+     "book_missing_share": 0.4781,
+     "median_abs_delta_c": 0.5,
+     "median_rate_c_per_hour": 0.21,
+     "jump_rate": 0.103,
+     "jump_rate_short_gap": 0.058,
+     "median_gap_min": 52.23,
+     "top_topics": [
+      {
+       "topic": "KXINXU",
+       "n_observations": 1195
+      },
+      {
+       "topic": "KXCRYPTOLEAD15M",
+       "n_observations": 212
+      },
+      {
+       "topic": "KXUSDCNYAD",
+       "n_observations": 60
+      }
+     ],
+     "degenerate_book_share": 0.8088
+    },
+    {
+     "time_to_close": ">24 h",
+     "n_observations": 14375,
+     "n_markets": 8432,
+     "n_pairs": 3790,
+     "n_pairs_short_gap": 1898,
+     "median_spread_c": 4.0,
+     "spread_p25_c": 2.0,
+     "spread_p75_c": 21.0,
+     "median_extremity_c": 23.0,
+     "median_yes_ask_size": 16.74,
+     "n_with_book": 8055,
+     "n_with_size": 14375,
+     "book_missing_share": 0.4397,
+     "median_abs_delta_c": 0.5,
+     "median_rate_c_per_hour": 0.574,
+     "jump_rate": 0.0456,
+     "jump_rate_short_gap": 0.0638,
+     "median_gap_min": 59.46,
+     "top_topics": [
+      {
+       "topic": "KXNBASPREAD",
+       "n_observations": 1643
+      },
+      {
+       "topic": "KXNBATOTAL",
+       "n_observations": 1497
+      },
+      {
+       "topic": "KXINXU",
+       "n_observations": 820
+      }
+     ],
+     "degenerate_book_share": 0.2006
+    },
+    {
+     "time_to_close": "post-close",
+     "n_observations": 0,
+     "n_markets": 0,
+     "n_pairs": 0,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": null,
+     "spread_p25_c": null,
+     "spread_p75_c": null,
+     "median_extremity_c": null,
+     "median_yes_ask_size": null,
+     "n_with_book": 0,
+     "n_with_size": 0,
+     "book_missing_share": null,
+     "median_abs_delta_c": null,
+     "median_rate_c_per_hour": null,
+     "jump_rate": null,
+     "jump_rate_short_gap": null,
+     "median_gap_min": null,
+     "top_topics": [],
+     "degenerate_book_share": null
+    }
+   ],
+   "correlations": [
+    {
+     "relationship": "time_to_close_min vs spread_c",
+     "unit": "observation",
+     "rho": -0.487,
+     "n": 12218,
+     "p_two_sided": 0.0,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
+     "p_note": "p underflows IEEE-754 double precision (< ~1e-308)"
+    },
+    {
+     "relationship": "time_to_close_min vs extremity_c",
+     "unit": "observation",
+     "rho": 0.3975,
+     "n": 12218,
+     "p_two_sided": 0.0,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
+     "p_note": "p underflows IEEE-754 double precision (< ~1e-308)"
+    },
+    {
+     "relationship": "time_to_close_min vs yes_ask_size",
+     "unit": "observation",
+     "rho": 0.2291,
+     "n": 19728,
+     "p_two_sided": 2.51345e-233,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs rate_c_per_hour",
+     "unit": "pair",
+     "rho": -0.2972,
+     "n": 4266,
+     "p_two_sided": 9.79815e-88,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs jump_indicator",
+     "unit": "pair",
+     "rho": -0.1723,
+     "n": 4266,
+     "p_two_sided": 8.45405e-30,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "hour_utc vs spread_c",
+     "unit": "observation",
+     "rho": 0.2398,
+     "n": 12218,
+     "p_two_sided": 2.39221e-159,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs spread_c [sensitivity: spread < 95c only]",
+     "unit": "observation",
+     "rho": 0.0564,
+     "n": 6815,
+     "p_two_sided": 3.16857e-06,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "wave_median_time_to_close_min vs wave_median_spread_c",
+     "unit": "capture_wave",
+     "rho": -0.4809,
+     "n": 25,
+     "p_two_sided": 0.0149594,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    }
+   ]
+  },
+  "nba_nfl_ncaa": {
+   "prefixes": [
+    "KXNBA",
+    "KXNFL",
+    "KXNCAAF",
+    "KXNCAAMB",
+    "KXNCAAWB"
+   ],
+   "n_observations": 7346,
+   "n_markets": 3935,
+   "n_pairs": 2849,
+   "time_to_close": [
+    {
+     "time_to_close": "0-10 min",
+     "n_observations": 0,
+     "n_markets": 0,
+     "n_pairs": 0,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": null,
+     "spread_p25_c": null,
+     "spread_p75_c": null,
+     "median_extremity_c": null,
+     "median_yes_ask_size": null,
+     "n_with_book": 0,
+     "n_with_size": 0,
+     "book_missing_share": null,
+     "median_abs_delta_c": null,
+     "median_rate_c_per_hour": null,
+     "jump_rate": null,
+     "jump_rate_short_gap": null,
+     "median_gap_min": null,
+     "top_topics": [],
+     "degenerate_book_share": null
+    },
+    {
+     "time_to_close": "10-60 min",
+     "n_observations": 0,
+     "n_markets": 0,
+     "n_pairs": 0,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": null,
+     "spread_p25_c": null,
+     "spread_p75_c": null,
+     "median_extremity_c": null,
+     "median_yes_ask_size": null,
+     "n_with_book": 0,
+     "n_with_size": 0,
+     "book_missing_share": null,
+     "median_abs_delta_c": null,
+     "median_rate_c_per_hour": null,
+     "jump_rate": null,
+     "jump_rate_short_gap": null,
+     "median_gap_min": null,
+     "top_topics": [],
+     "degenerate_book_share": null
+    },
+    {
+     "time_to_close": "1-4 h",
+     "n_observations": 0,
+     "n_markets": 0,
+     "n_pairs": 0,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": null,
+     "spread_p25_c": null,
+     "spread_p75_c": null,
+     "median_extremity_c": null,
+     "median_yes_ask_size": null,
+     "n_with_book": 0,
+     "n_with_size": 0,
+     "book_missing_share": null,
+     "median_abs_delta_c": null,
+     "median_rate_c_per_hour": null,
+     "jump_rate": null,
+     "jump_rate_short_gap": null,
+     "median_gap_min": null,
+     "top_topics": [],
+     "degenerate_book_share": null
+    },
+    {
+     "time_to_close": "4-24 h",
+     "n_observations": 1,
+     "n_markets": 1,
+     "n_pairs": 0,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": null,
+     "spread_p25_c": null,
+     "spread_p75_c": null,
+     "median_extremity_c": null,
+     "median_yes_ask_size": 10.0,
+     "n_with_book": 0,
+     "n_with_size": 1,
+     "book_missing_share": 1.0,
+     "median_abs_delta_c": null,
+     "median_rate_c_per_hour": null,
+     "jump_rate": null,
+     "jump_rate_short_gap": null,
+     "median_gap_min": null,
+     "top_topics": [
+      {
+       "topic": "KXNCAAFCOACHDATE",
+       "n_observations": 1
+      }
+     ],
+     "degenerate_book_share": null
+    },
+    {
+     "time_to_close": ">24 h",
+     "n_observations": 7345,
+     "n_markets": 3934,
+     "n_pairs": 2849,
+     "n_pairs_short_gap": 1675,
+     "median_spread_c": 2.0,
+     "spread_p25_c": 1.0,
+     "spread_p75_c": 3.0,
+     "median_extremity_c": 28.5,
+     "median_yes_ask_size": 309.74,
+     "n_with_book": 4672,
+     "n_with_size": 7345,
+     "book_missing_share": 0.3639,
+     "median_abs_delta_c": 0.5,
+     "median_rate_c_per_hour": 0.647,
+     "jump_rate": 0.0397,
+     "jump_rate_short_gap": 0.0609,
+     "median_gap_min": 52.23,
+     "top_topics": [
+      {
+       "topic": "KXNBASPREAD",
+       "n_observations": 1643
+      },
+      {
+       "topic": "KXNBATOTAL",
+       "n_observations": 1497
+      },
+      {
+       "topic": "KXNBA3PT",
+       "n_observations": 526
+      }
+     ],
+     "degenerate_book_share": 0.0107
+    },
+    {
+     "time_to_close": "post-close",
+     "n_observations": 0,
+     "n_markets": 0,
+     "n_pairs": 0,
+     "n_pairs_short_gap": 0,
+     "median_spread_c": null,
+     "spread_p25_c": null,
+     "spread_p75_c": null,
+     "median_extremity_c": null,
+     "median_yes_ask_size": null,
+     "n_with_book": 0,
+     "n_with_size": 0,
+     "book_missing_share": null,
+     "median_abs_delta_c": null,
+     "median_rate_c_per_hour": null,
+     "jump_rate": null,
+     "jump_rate_short_gap": null,
+     "median_gap_min": null,
+     "top_topics": [],
+     "degenerate_book_share": null
+    }
+   ],
+   "correlations": [
+    {
+     "relationship": "time_to_close_min vs spread_c",
+     "unit": "observation",
+     "rho": 0.0098,
+     "n": 4672,
+     "p_two_sided": 0.50412,
+     "significant_at_0.05": false,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs extremity_c",
+     "unit": "observation",
+     "rho": -0.1271,
+     "n": 4672,
+     "p_two_sided": 2.73658e-18,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs yes_ask_size",
+     "unit": "observation",
+     "rho": 0.4742,
+     "n": 7346,
+     "p_two_sided": 0.0,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
+     "p_note": "p underflows IEEE-754 double precision (< ~1e-308)"
+    },
+    {
+     "relationship": "time_to_close_min vs rate_c_per_hour",
+     "unit": "pair",
+     "rho": -0.2449,
+     "n": 2849,
+     "p_two_sided": 3.48911e-40,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs jump_indicator",
+     "unit": "pair",
+     "rho": -0.284,
+     "n": 2849,
+     "p_two_sided": 5.29142e-54,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "hour_utc vs spread_c",
+     "unit": "observation",
+     "rho": 0.082,
+     "n": 4672,
+     "p_two_sided": 2.02774e-08,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "time_to_close_min vs spread_c [sensitivity: spread < 95c only]",
+     "unit": "observation",
+     "rho": 0.014,
+     "n": 4622,
+     "p_two_sided": 0.341802,
+     "significant_at_0.05": false,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    },
+    {
+     "relationship": "wave_median_time_to_close_min vs wave_median_spread_c",
+     "unit": "capture_wave",
+     "rho": -0.4809,
+     "n": 25,
+     "p_two_sided": 0.0149617,
+     "significant_at_0.05": true,
+     "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+    }
+   ]
+  }
+ },
+ "time_of_day_utc": [
+  {
+   "hour_utc": 0,
+   "n_observations": 2036,
+   "median_spread_c": 35.5,
+   "n_with_book": 492,
+   "n_pairs": 77,
+   "jump_rate": 0.039,
+   "median_rate_c_per_hour": 0.0
+  },
+  {
+   "hour_utc": 1,
+   "n_observations": 1603,
+   "median_spread_c": 3.0,
+   "n_with_book": 1387,
+   "n_pairs": 1036,
+   "jump_rate": 0.0357,
+   "median_rate_c_per_hour": 0.757
+  },
+  {
+   "hour_utc": 2,
+   "n_observations": 1212,
+   "median_spread_c": 3.0,
+   "n_with_book": 1020,
+   "n_pairs": 668,
+   "jump_rate": 0.0434,
+   "median_rate_c_per_hour": 0.574
+  },
+  {
+   "hour_utc": 3,
+   "n_observations": 2248,
+   "median_spread_c": 6.0,
+   "n_with_book": 1562,
+   "n_pairs": 555,
+   "jump_rate": 0.0252,
+   "median_rate_c_per_hour": 0.361
+  },
+  {
+   "hour_utc": 4,
+   "n_observations": 1142,
+   "median_spread_c": 5.0,
+   "n_with_book": 936,
+   "n_pairs": 514,
+   "jump_rate": 0.1012,
+   "median_rate_c_per_hour": 3.586
+  },
+  {
+   "hour_utc": 5,
+   "n_observations": 832,
+   "median_spread_c": 2.0,
+   "n_with_book": 420,
+   "n_pairs": 188,
+   "jump_rate": 0.0213,
+   "median_rate_c_per_hour": 1.423
+  },
+  {
+   "hour_utc": 6,
+   "n_observations": 407,
+   "median_spread_c": 11.0,
+   "n_with_book": 287,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 7,
+   "n_observations": 1684,
+   "median_spread_c": 96.0,
+   "n_with_book": 1229,
+   "n_pairs": 526,
+   "jump_rate": 0.0817,
+   "median_rate_c_per_hour": 0.21
+  },
+  {
+   "hour_utc": 8,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 9,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 10,
+   "n_observations": 1167,
+   "median_spread_c": 97.0,
+   "n_with_book": 875,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 11,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 12,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 13,
+   "n_observations": 340,
+   "median_spread_c": 99.0,
+   "n_with_book": 240,
+   "n_pairs": 28,
+   "jump_rate": 0.0,
+   "median_rate_c_per_hour": 0.254
+  },
+  {
+   "hour_utc": 14,
+   "n_observations": 949,
+   "median_spread_c": 98.0,
+   "n_with_book": 391,
+   "n_pairs": 2,
+   "jump_rate": 0.0,
+   "median_rate_c_per_hour": 0.104
+  },
+  {
+   "hour_utc": 15,
+   "n_observations": 330,
+   "median_spread_c": 99.0,
+   "n_with_book": 261,
+   "n_pairs": 44,
+   "jump_rate": 0.0455,
+   "median_rate_c_per_hour": 0.644
+  },
+  {
+   "hour_utc": 16,
+   "n_observations": 727,
+   "median_spread_c": 98.0,
+   "n_with_book": 424,
+   "n_pairs": 118,
+   "jump_rate": 0.1102,
+   "median_rate_c_per_hour": 0.375
+  },
+  {
+   "hour_utc": 17,
+   "n_observations": 549,
+   "median_spread_c": 98.0,
+   "n_with_book": 413,
+   "n_pairs": 117,
+   "jump_rate": 0.1538,
+   "median_rate_c_per_hour": 0.45
+  },
+  {
+   "hour_utc": 18,
+   "n_observations": 643,
+   "median_spread_c": 11.0,
+   "n_with_book": 449,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 19,
+   "n_observations": 1155,
+   "median_spread_c": 61.0,
+   "n_with_book": 248,
+   "n_pairs": 8,
+   "jump_rate": 0.25,
+   "median_rate_c_per_hour": 0.239
+  },
+  {
+   "hour_utc": 20,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 21,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  },
+  {
+   "hour_utc": 22,
+   "n_observations": 2704,
+   "median_spread_c": 7.0,
+   "n_with_book": 1584,
+   "n_pairs": 385,
+   "jump_rate": 0.0364,
+   "median_rate_c_per_hour": 0.184
+  },
+  {
+   "hour_utc": 23,
+   "n_observations": 0,
+   "median_spread_c": null,
+   "n_with_book": 0,
+   "n_pairs": 0,
+   "jump_rate": null,
+   "median_rate_c_per_hour": null
+  }
+ ],
+ "correlations": [
+  {
+   "relationship": "time_to_close_min vs spread_c",
+   "unit": "observation",
+   "rho": -0.487,
+   "n": 12218,
+   "p_two_sided": 0.0,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
+   "p_note": "p underflows IEEE-754 double precision (< ~1e-308)"
+  },
+  {
+   "relationship": "time_to_close_min vs extremity_c",
+   "unit": "observation",
+   "rho": 0.3975,
+   "n": 12218,
+   "p_two_sided": 0.0,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
+   "p_note": "p underflows IEEE-754 double precision (< ~1e-308)"
+  },
+  {
+   "relationship": "time_to_close_min vs yes_ask_size",
+   "unit": "observation",
+   "rho": 0.2291,
+   "n": 19728,
+   "p_two_sided": 2.51345e-233,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+  },
+  {
+   "relationship": "time_to_close_min vs rate_c_per_hour",
+   "unit": "pair",
+   "rho": -0.2972,
+   "n": 4266,
+   "p_two_sided": 9.79815e-88,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+  },
+  {
+   "relationship": "time_to_close_min vs jump_indicator",
+   "unit": "pair",
+   "rho": -0.1723,
+   "n": 4266,
+   "p_two_sided": 8.45405e-30,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+  },
+  {
+   "relationship": "hour_utc vs spread_c",
+   "unit": "observation",
+   "rho": 0.2398,
+   "n": 12218,
+   "p_two_sided": 2.39221e-159,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+  },
+  {
+   "relationship": "time_to_close_min vs spread_c [sensitivity: spread < 95c only]",
+   "unit": "observation",
+   "rho": 0.0564,
+   "n": 6815,
+   "p_two_sided": 3.16857e-06,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+  },
+  {
+   "relationship": "wave_median_time_to_close_min vs wave_median_spread_c",
+   "unit": "capture_wave",
+   "rho": -0.4809,
+   "n": 25,
+   "p_two_sided": 0.0149594,
+   "significant_at_0.05": true,
+   "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
+  }
+ ],
+ "confounds_and_robustness": {
+  "why": "time-to-close is NOT randomly assigned across topics: which contracts are observed near close depends on which markets the capture wave happened to sample, so an all-topic correlation mixes a topic effect with a time effect",
+  "observations_within_60min_of_close": 3228,
+  "within_60min_non_sports_share": 1.0,
+  "within_60min_degenerate_book_share": 0.9569,
+  "sports_cut_observations": 7346,
+  "sports_cut_buckets": {
+   "4-24 h": 1,
+   ">24 h": 7345
+  },
+  "sports_cut_observations_within_24h_of_close": 1,
+  "reading": [
+   "Read the all-topic time-to-close correlations as descriptive of the recorded feed, not as a clean estimate of how a given contract re-prices as its own event approaches.",
+   "The sensitivity row (spread < 95c) and the capture-wave row are the robustness checks for this confound; both are published next to the primary row.",
+   "The sports cut has (almost) no observations inside 24h of close in this feed, so this study cannot describe near-close sports pricing at all — that needs a denser capture close to game time (REQ-TP-01)."
+  ]
+ },
+ "convergence_and_calibration": {
+  "definition": "markets present in both inputs, exchange-verified result, at least one recorded observation at or before close_time; price = recorded mid at that observation",
+  "n_resolved_markets_in_input": 150,
+  "n_eligible": 125,
+  "n_skipped": 25,
+  "skip_reasons": {
+   "no_observation_with_a_two_sided_book": 19,
+   "no_official_result_or_unverified": 6
+  },
+  "base_rate_yes": 0.36,
+  "brier_first_observation": 0.1747,
+  "brier_last_observation": 0.1538,
+  "brier_constant_base_rate": 0.2304,
+  "brier_skill_last_vs_constant": 0.3323,
+  "calibration_last_observation": [
+   {
+    "price_band": "0.0-0.2",
+    "n": 60,
+    "mean_price": 0.0553,
+    "win_rate": 0.1333,
+    "brier": 0.1135
+   },
+   {
+    "price_band": "0.2-0.4",
+    "n": 14,
+    "mean_price": 0.2825,
+    "win_rate": 0.2857,
+    "brier": 0.1933
+   },
+   {
+    "price_band": "0.4-0.6",
+    "n": 24,
+    "mean_price": 0.5073,
+    "win_rate": 0.5417,
+    "brier": 0.2548
+   },
+   {
+    "price_band": "0.6-0.8",
+    "n": 9,
+    "mean_price": 0.6828,
+    "win_rate": 0.3333,
+    "brier": 0.3084
+   },
+   {
+    "price_band": "0.8-1.0",
+    "n": 18,
+    "mean_price": 0.9226,
+    "win_rate": 0.9444,
+    "brier": 0.0456
+   }
+  ],
+  "brier_by_last_obs_gap": [
+   {
+    "last_obs_to_close": "<10 min",
+    "n": 7,
+    "brier": 0.076,
+    "mean_price": 0.3182,
+    "win_rate": 0.2857
+   },
+   {
+    "last_obs_to_close": "10-60 min",
+    "n": 37,
+    "brier": 0.1699,
+    "mean_price": 0.4791,
+    "win_rate": 0.4324
+   },
+   {
+    "last_obs_to_close": "60-240 min",
+    "n": 77,
+    "brier": 0.142,
+    "mean_price": 0.2631,
+    "win_rate": 0.3247
+   },
+   {
+    "last_obs_to_close": ">=240 min",
+    "n": 4,
+    "brier": 0.3686,
+    "mean_price": 0.4975,
+    "win_rate": 0.5
+   }
+  ],
+  "resolution_source_url_count": 125,
+  "resolution_source_url_sample": [
+   "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT",
+   "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR",
+   "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV"
+  ],
+  "first_vs_last": "last-observation Brier is lower than first-observation Brier"
+ },
+ "topics": [
+  {
+   "topic": "KXINXU",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will the S&P 500 be above 7119.9999 on Dec 17, 2026 at 10am EST?",
+   "n_observations": 2360,
+   "n_markets": 1180,
+   "median_spread_c": 97.0
+  },
+  {
+   "topic": "KXNBASPREAD",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "Philadelphia wins by over 8.5 points",
+   "n_observations": 1643,
+   "n_markets": 495,
+   "median_spread_c": 2.0
+  },
+  {
+   "topic": "KXNBATOTAL",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "Full Game: Over 252.5 points scored",
+   "n_observations": 1497,
+   "n_markets": 436,
+   "median_spread_c": 2.0
+  },
+  {
+   "topic": "KXNBA3PT",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "Tre Johnson: 5+ threes",
+   "n_observations": 526,
+   "n_markets": 372,
+   "median_spread_c": 11.5
+  },
+  {
+   "topic": "KXNBAREB",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "Ivica Zubac: 6+ rebounds",
+   "n_observations": 489,
+   "n_markets": 351,
+   "median_spread_c": 15.0
+  },
+  {
+   "topic": "KXNBAPTS",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "Tre Johnson: 5+ points",
+   "n_observations": 457,
+   "n_markets": 260,
+   "median_spread_c": 3.0
+  },
+  {
+   "topic": "KXESOCCERGAME",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Game ends in a tie",
+   "n_observations": 433,
+   "n_markets": 411,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXITFWMATCH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Margaux Rouvroy wins",
+   "n_observations": 393,
+   "n_markets": 187,
+   "median_spread_c": 5.0
+  },
+  {
+   "topic": "KXNBAAST",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "Rui Hachimura: 6+ assists",
+   "n_observations": 392,
+   "n_markets": 305,
+   "median_spread_c": 6.0
+  },
+  {
+   "topic": "KXITFMATCH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Archie Stewart wins",
+   "n_observations": 366,
+   "n_markets": 185,
+   "median_spread_c": 7.0
+  },
+  {
+   "topic": "KXUSDMYRAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/MYR be above 4.1900 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 284,
+   "n_markets": 280,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXUSDZARAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/ZAR be above 17.8000 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 284,
+   "n_markets": 280,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXUSDHKDAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/HKD be above 7.8360 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 283,
+   "n_markets": 280,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXUSDSGDAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/SGD be above 1.3060 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 281,
+   "n_markets": 280,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXNBASTL",
+   "league_hint": "NBA",
+   "league_hint_source": "ticker-prefix rule of this study; example title below",
+   "example_title": "De'Anthony Melton: 3+ steals",
+   "n_observations": 266,
+   "n_markets": 249,
+   "median_spread_c": 91.0
+  },
+  {
+   "topic": "KXSERIEASCORE",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Final score Draw 3-3?",
+   "n_observations": 265,
+   "n_markets": 143,
+   "median_spread_c": 6.0
+  },
+  {
+   "topic": "KXUSDPHPAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/PHP be above 64.3400 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 262,
+   "n_markets": 260,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXUSDTWDAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/TWD be above 33.170 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 262,
+   "n_markets": 260,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXUSDKRWAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/KRW be above 1363.00 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 261,
+   "n_markets": 260,
+   "median_spread_c": 99.0
+  },
+  {
+   "topic": "KXUSDCNHAH",
+   "league_hint": null,
+   "league_hint_source": null,
+   "example_title": "Will USD/CNH be above 6.7250 at 8:00 PM ET on December 16, 2026?",
+   "n_observations": 261,
+   "n_markets": 260,
+   "median_spread_c": 99.0
+  }
+ ],
+ "limitations": [
+  "Snapshot cadence is irregular (median wave gap in coverage.median_wave_gap_min); price moves that happen and revert between two waves are invisible here, so jump rates are lower bounds on true jump frequency.",
+  "no_ask_size is never populated in this feed and yes_ask_size contains non-integer values (coverage.yes_ask_size_non_integer), so total top-of-book depth is NOT reconstructible; liquidity numbers are published as recorded with liquidity_field_verified=false.",
+  "The feed is the Kalshi DEMO exchange, not production; spreads, depth and behaviour may differ from the production book.",
+  "The universe mixes sports, FX, index and commodity contracts; the nba_nfl_ncaa cut is defined by a ticker-prefix rule of this study, not by an official league tag (example titles are published per topic).",
+  "Convergence/calibration uses only the markets present in data/marketlab/resolutions.json (n in convergence_and_calibration.n_resolved_markets_in_input); that is a backfilled subset, not a random sample of all recorded markets.",
+  "Correlations are descriptive; p-values are not corrected for the number of relationships tested and are not evidence of a tradable edge.",
+  "External documentation links were not fetched in this session (sandbox egress is restricted to GitHub/npm/PyPI); they are reference links recorded from the repository, not fresh verifications."
+ ],
+ "sources": [
+  {
+   "label": "Recorded feed (capture of the public demo markets endpoint)",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+   "fetched_this_session": false
+  },
+  {
+   "label": "Kalshi API — Get market (field reference)",
+   "url": "https://docs.kalshi.com/api-reference/market/get-market",
+   "fetched_this_session": false
+  },
+  {
+   "label": "Kalshi API environments (demo vs production)",
+   "url": "https://docs.kalshi.com/getting_started/api_environments",
+   "fetched_this_session": false
+  },
+  {
+   "label": "Kalshi OpenAPI description (schema reference)",
+   "url": "https://docs.kalshi.com/openapi.yaml",
+   "fetched_this_session": false
+  },
+  {
+   "label": "Kalshi fee schedule (context for any trading decision)",
+   "url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+   "fetched_this_session": false
+  },
+  {
+   "label": "Kalshi Pro Canvas (trending events, user-referenced)",
+   "url": "https://pro.kalshi.com/canvas",
+   "fetched_this_session": false
+  }
+ ]
+}

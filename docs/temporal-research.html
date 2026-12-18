@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time × price research · Zencoryx3</title>
+<meta name="description" content="Pre-registered and fail-closed evaluation of a Kalshi demo pre-close momentum hypothesis using timestamped quotes and exchange settlements.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research lab · time × price</p>
+    <h1>Does price movement before close add signal?</h1>
+    <p class="lede">A pre-registered, event-time study of timestamped Kalshi demo quotes and the same market’s final YES/NO result. This is a research audit, not a pick list, not an order, and not a claim of profitability.</p>
+    <p class="small muted">Hypothesis and thresholds were frozen before any S4 trade. Only source-backed observations are evaluated; missing quote history means no row, not an estimate.</p>
+  </section>
+
+  <div class="grid cols-4" id="temporal-stats" aria-live="polite"></div>
+  <section class="card" style="margin-top:16px">
+    <h2>Current gate status</h2>
+    <p id="temporal-status" class="small muted">Loading the generated audit…</p>
+    <div id="temporal-gates"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Frozen signal</h2>
+    <p>At 60 minutes before the market’s exchange close, compare the recorded YES midpoint to the recorded midpoint at 120 minutes before close. A move of at least +$0.05 buys YES at the observed YES ask; a move of at most −$0.05 buys NO at one minus the observed YES bid. Both quotes must be two-sided and at most five minutes stale, entry price is capped at $0.80, and the settled exchange record must belong to the same ticker. No intermediate prices are interpolated.</p>
+    <p>Fixed chronological evaluation: earliest 70% of settled trades are development; latest 30% are held out. One contract per signal. Gross P&amp;L excludes fees, slippage, queue position, and partial fills; until those are independently verified the cost gate fails and the strategy cannot graduate.</p>
+    <p><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/arena/3fba5c19-zencoryx3/PRE_REGISTRATIONS/S4-kalshi-preclose-momentum.md" target="_blank" rel="noopener noreferrer">Read the frozen S4 pre-registration on GitHub</a> · <a href="live-sports.html">Return to live quotes, charts, order book and resolutions</a>.</p>
+  </section>
+
+  <section style="margin-top:20px">
+    <h2>Held-out trade audit</h2>
+    <p class="small muted">Only the held-out portion is used for the summary metrics. Every listed trade links to the exchange market record used for settlement. Rows are absent until a same-ticker quote history survives through resolution.</p>
+    <div id="temporal-trades"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Robustness protocol</h2>
+    <ul class="prose">
+      <li>At least 200 held-out trades and 100 distinct events.</li>
+      <li>At least 25 held-out trades in each of three or more leagues.</li>
+      <li>Positive event-cluster bootstrap lower 95% ROI bound.</li>
+      <li>Verified fees and realistic execution costs; gross ROI alone cannot pass.</li>
+      <li>Inspect separate league, entry-price, and calendar-period slices; check quote coverage and market-selection bias.</li>
+      <li>Never tune thresholds after viewing held-out outcomes. A failed gate remains blocked rather than relaxed.</li>
+    </ul>
+  </section>
+
+  <section style="margin-top:20px">
+    <h2>Known limitations and open questions</h2>
+    <div id="temporal-limitations"></div>
+    <p class="small muted">Current capture coverage is selected by the public-data collector’s tracked-market rules. Retaining selected markets after settlement does not remove selection bias, and a static snapshot archive cannot prove fills. DraftKings odds are not available in this dataset and are not inferred. See <a href="limitations.html">project limitations</a> and <a href="flagged.html">Flagged for review</a>.</p>
+  </section>
+</main>
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/temporal_research.js"></script>
+</body>
+</html>
