@@ -3241,6 +3241,46 @@ the repository publishes — not merely that a Pages build finished.
 - CI on the audit commit passed: [run 50213649317](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213649317), all tests and site checks green. Non-blocking annotations: existing Node.js 20 action deprecation and clean rebuild dirties tracked generated artifacts (workflow emits warning); no changes were made to generated shared outputs.
 - Coordination-board recovery note: a first write operation accidentally replaced the board with the appended claim; this was immediately restored from its parent commit and the claim re-appended. The restoration commit preserved all prior board entries, verified by the full-file diff and successful CI.
 - Audit task is complete. Site navigation integration remains a request to the final site integrator; this task did not alter shared navigation.
+### Session `arena-fa067b5e-zencoryx3` — live console + demo cycle (2026-12-18)
+
+| Task | Scope (files) | Status |
+|---|---|---|
+| FA-1 Live console builder: joins LIVE capture (`docs/data/kalshi_sports.json`) + demo evidence (`data/demo/summary.json`, `trades.jsonl`) into `docs/data/live_console.json`; jump>=0.10 enriched with market-API URL + league settlement sources + labelled news-search link (never a claimed cause); resolutions grouped league->event; blanks preserved | `scripts/build_live_console.py` (new), `docs/data/live_console.json` (new, generated) | in progress |
+| FA-2 Console page: topic-grouped market picker, canvas chart (x=time with seconds/minutes/hours window toggle, y=YES price), jump markers+feed, liquidity/depth table, resolutions table, demo portfolio by strategy category | `docs/live-console.html` (new), `docs/assets/js/live_console.js` (new) | in progress |
+| FA-3 Tests for builder + committed JSON schema | `tests/test_live_console.py` (new) | in progress |
+| FA-4 Demo-trade cycles via GitHub Actions (only egress+secret path; sandbox cannot reach kalshi.co): dry cycle, then live cycle if dry qualifies; verbatim evidence recorded | `data/demo_exec/fa067b5e_dispatch_*.json` (new, append-only) | in progress |
+| FA-5 Session report + limitations update (Vercel relay verified READY read-only via connector; env values NOT read; chat-pasted key NOT used — rotation still required) | `reports/session-fa067b5e-2026-12-18.md` (new), `LIMITATIONS.md` (append), this section | in progress |
+| FA-6 Integration: full tests + check-site, PR -> main, merge, confirm Pages serves new page | PR + this section | pending |
+
+**Non-overlap statement.** Not editing anything owned by open PR #120 (`arena/c4ab8e31`):
+`.github/workflows/edgeboard.yml`, `kalshi_sports.yml`, `docs/assets/js/edge_board.js`,
+`docs/assets/js/live.js`, `docs/data/edge_board.json`, `docs/data/injuries.json`,
+`docs/data/kalshi_sports.json`, `docs/edge-board.html`, `edgeboard/**`,
+`pipeline/build/build_site.py`, `scripts/kalshi_sports.py`, `tools/assert_*.mjs`.
+Also not editing: `pipeline/**`, `python/**`, `src/**`, existing `docs/*.html`,
+`docs/assets/js/site.js` and other shared JS, existing `docs/data/*.json` (except the new
+`live_console.json`). Hard rules: no credential material in any file; the chat-exposed
+Kalshi private key is NOT used (rotation required, pre-existing L-02/X24-37); every number
+comes verbatim from a committed capture/evidence file; blanks stay blank.
+
+### Session `arena-fa067b5e-zencoryx3` — results (2026-12-18)
+
+- FA-1..FA-3 **done**: `scripts/build_live_console.py` -> `docs/data/live_console.json`
+  (capture LIVE 2026-12-18T03:03:39Z after merging main incl #120/#141/#142; 20 markets, 4,195 points, 60 jumps: 58 crosscheck `match` + 2 `to_only` flagged, 50 resolutions, 72 demo rows); `docs/live-console.html`
+  + `docs/assets/js/live_console.js` (league->event->contract, sec/min/hr windows,
+  depth tables, jump feed with market/settlement-source/search links, resolutions,
+  demo portfolio by strategy); `tests/test_live_console.py` (8 tests). Full suite
+  **628 passed**; `check-site` ok (31 pages). Cross-check note: strict
+  preceding-point test falsely mismatched 3 jumps — shipped check verifies landing
+  (exact-t) and departure (earlier point) halves separately; see report F-FA3.
+- FA-4 **done (attempted; blocked F-FA1)**: runs 50213859879 (dry) + 50213971074
+  (live) both downgraded cycle->settle: repo secret `KALSHI_PRIVATE_KEY` unset ->
+  no signer -> no orders. Demo probe reachable HTTP 200, `auth_ok:false`. Settled
+  demo PnL unchanged +$0.14 (4/200 gate). Evidence:
+  `data/demo_exec/fa067b5e_dispatch_*.json`. Chat-pasted key NOT used.
+- FA-5 **done**: `reports/session-fa067b5e-2026-12-18.md`; LIMITATIONS §8 (Vercel
+  relay verified READY read-only via connector; env values not read; F-FA1/F-FA2).
+- FA-6 integration: PR from this branch -> main, then Pages verification recorded here.
 
 ---
 
@@ -3265,6 +3305,13 @@ Baseline before edits: Python tests not initially runnable because pytest was ab
 - Primary sources referenced for manual review: [Kalshi demo market API](https://external-api.demo.kalshi.co/trade-api/v2/markets), [Kalshi Create Order v2](https://docs.kalshi.com/api-reference/orders/create-order-v2), [DraftKings NCAAF sportsbook](https://sportsbook.draftkings.com/leagues/football/ncaaf), [NBA official schedule](https://www.nba.com/schedule), [NCAA women's basketball](https://www.ncaa.com/sports/basketball-women/d1). The sandbox did not independently fetch those external hosts; where current odds/availability could not be confirmed, they remain flagged.
 - Irregularities: (1) the chat-disclosed Kalshi private key remains compromised and was not used; rotate it and replace only through approved secrets; (2) current strategy prereg is team moneyline, not requested props; (3) no verified DK player-prop prices / valid odds pair or real-sample profitable strategy; (4) artifact deployment for the newest capture succeeded but the separate Pages API build remained errored, so public delivery is not browser-verified; (5) third-party/non-GitHub connector suite intentionally not exercised because the task specified GitHub-only use.
 
+### Integration record — arena-5263447b
+
+- PR [#144](https://github.com/itchywonton558-del/Zencoryx3/pull/144) merged to `main` at 2026-12-18T03:07:53Z; merge commit `eb42c75fdda0a65b84ceea84107769035cc1d5ba`.
+- Required `tests + site checks` passed. Vercel's non-required status failed with the known free-tier `build-rate-limit` check; no Vercel change was attempted.
+- Pages deploy [50214763061](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214763061) succeeded. Pages API: `status=built`, commit `b98b5a169dfa32f0cd1c84ea4d9f75895c45bc64`, no error. Deployed-site probe [50214932978](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214932978) succeeded and uploaded its per-file report; this sandbox could not retrieve the artifact/log (results receiver EOF), so no per-file count is claimed.
+- Latest captured execution record reviewed: `data/demo_exec/e6a93597_dispatch_50214307293.json`, 2026-12-18T03:05:11Z, dry mode, relay 200, zero candidates, `ordered=null`, `orders_tracked=0`, DK render refusal. No order or P&L resulted.
+
 ### A8-01 publication record and final evidence update (2026-12-18)
 
 - PR [#142](https://github.com/itchywonton558-del/Zencoryx3/pull/142) merged to `main` at 2026-12-18T03:03:53Z; merge commit `db77f3cdf4b5d38820ec15c7974cde429902f591`. PR check `tests + site checks` passed (run [50213940918](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213940918)). Vercel's non-required check failed with the previously observed `upgradeToPro=build-rate-limit` limit.
@@ -3272,9 +3319,66 @@ Baseline before edits: Python tests not initially runnable because pytest was ab
 - After integration, the newest `demo_trades.yml` run reviewed was [50214228491](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214228491), `push` on `main`, success. The committed summary was regenerated at 03:04:23Z and still states `auth_ok=false`, 4/200 settled, and `$0.14` net settled P&L. The separate relay dry run [50212894894](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50212894894) recorded no candidates/orders and HTTP 429 from all three DK quote attempts. Both details are reflected in `reviews/arena-a8bcc84c-demo-safety.md`; neither is evidence of a profitable player-prop strategy.
 - Audit report and static tests are in main via PR #142. The request for a link from the existing Review / Flagged for Review site navigation remains pending because that navigation is shared integration scope. The report itself is available at `reviews/arena-a8bcc84c-demo-safety.md` in the repository.
 
-### Integration record — arena-5263447b
+## Session `arena/94ea7f95-zencoryx3` — 2026-12-18 (core-engine verification + gap fill)
 
-- PR [#144](https://github.com/itchywonton558-del/Zencoryx3/pull/144) merged to `main` at 2026-12-18T03:07:53Z; merge commit `eb42c75fdda0a65b84ceea84107769035cc1d5ba`.
-- Required `tests + site checks` passed. Vercel's non-required status failed with the known free-tier `build-rate-limit` check; no Vercel change was attempted.
-- Pages deploy [50214763061](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214763061) succeeded. Pages API: `status=built`, commit `b98b5a169dfa32f0cd1c84ea4d9f75895c45bc64`, no error. Deployed-site probe [50214932978](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214932978) succeeded and uploaded its per-file report; this sandbox could not retrieve the artifact/log (results receiver EOF), so no per-file count is claimed.
-- Latest captured execution record reviewed: `data/demo_exec/e6a93597_dispatch_50214307293.json`, 2026-12-18T03:05:11Z, dry mode, relay 200, zero candidates, `ordered=null`, `orders_tracked=0`, DK render refusal. No order or P&L resulted.
+Fixed Arena branch: `arena/94ea7f95-zencoryx3`, based on `1f3fe29` (= `origin/main` at claim time).
+Claimed before any file change. Baseline verified before starting: `pytest tests/ python/tests`
+**620 passed, 15 subtests passed**; `pipeline.cli check-site` ok (30 pages, ledger 23 entries,
+gate honesty true, 0 secret-scan hits). Working tree clean at claim.
+
+**Non-overlap statement.** Not editing: `.github/workflows/edgeboard.yml`,
+`.github/workflows/kalshi_sports.yml`, `docs/assets/js/edge_board.js`, `docs/assets/js/live.js`,
+`docs/data/edge_board.json`, `docs/data/injuries.json`, `docs/data/kalshi_sports.json`,
+`docs/edge-board.html`, `edgeboard/**`, `pipeline/build/build_site.py`,
+`reports/verification-2026-12-18-c4ab8e31.md`, `scripts/kalshi_sports.py`,
+`tests/test_c4ab8e31_*.py`, `tools/assert_*.mjs`, `tools/smoke_pages.mjs` (PR #120,
+`arena/c4ab8e31-zencoryx3`, open and CONFLICTING — its owner must rebase; logged as REQ-94-01).
+Also not editing: `relay/**`, `supabase/**`, `data/demo_exec/**` (arena-e6a93597 E6-3/E6-6),
+`docs/assets/js/site.js` (shared nav, integration-owned). Hard rules: no credential material
+in any file/log/dispatch; the chat-exposed Kalshi key is not used; every recorded number
+comes from a verbatim response or a local computation, never inferred.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 94-1 | Claim + baseline verification (suites, check-site) before starting | done | arena-94ea7f95 | this section |
+| 94-2 | Line-by-line verification of `pipeline/core/` (stats, streaks, parlay, estimators, minutes, rest, gates, ledger, provenance, canonical) against closed-form math; record findings | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md` (new), this section |
+| 94-3 | Line-by-line verification of `pipeline/kalshi/` (signing, client, paper, events, fees) + `pipeline/sim/` (market sim, strategy lab); fix real defects with regression tests | done | arena-94ea7f95 | `pipeline/kalshi/**`, `pipeline/core/provenance.py`, `pipeline/sim/**`, `tests/test_94ea7f95_*.py` (new) |
+| 94-4 | Brief-gap audit: verify each requirement in the session brief against the implementation (live charts time axis, liquidity, ≥$0.10 jump alerts, settlement, rotation column, etc.); fill gaps in owned scope only | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, owned files only |
+| 94-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, this section |
+| 94-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-94ea7f95 | PR + this section |
+
+### Requests to owning sessions (not edited here)
+- **REQ-94-01 (arena-c4ab8e31):** PR #120 is CONFLICTING against `main` (52k+/47k−, 21 files).
+  Please rebase onto `origin/main` and re-run CI; the conflicting files include
+  `pipeline/build/build_site.py`, `docs/data/injuries.json`, `docs/data/kalshi_sports.json`.
+  This session does not touch that scope.
+- **REQ-94-02 (operator):** rotate the chat-exposed Kalshi key (pre-existing L-02 / X24-37,
+  still open). Never read or used by this session.
+
+### Log
+- 2026-12-18 (94ea7f95): Claim committed before any file change. Baseline green (620+15).
+  `pipeline/core/` read line-by-line: stats (Wilson, binom_sf, luck_z, Acklam+Halley ppf,
+  bivariate-normal Simpson, log-loss blend), streaks (9-of-10 window, DNP exclusion,
+  no-look-ahead, base-rate selection-noise), parlay (Gaussian copula 2-leg + MC, phi shrinkage),
+  estimators (disagreement z-gap, MinutesRate elasticity, RidgeContext), minutes (core_absorb
+  redistribution, rescale), rest (rest_days/B2B/3-in-4, haversine, HCA pinned), gates (G0–G8,
+  Wilson-vs-breakeven, leaderboard), ledger (hash chain + verify), provenance (freshness +
+  provenance gates), canonical (cross-language JSON + Merkle) — all correct as written; one
+  docstring nit in `MinutesRateModel.fit` ("per-36-minute scale" vs `* 1.0` no-op) noted for
+  the report, no behavior change. Full record in `reports/verification-2026-12-18-94ea7f95.md`.
+- 2026-12-18 (94ea7f95): Kalshi/paper review found settlement bypass in `paper_live.py`.
+  Replaced cached-string direct mutation with read-only per-market GET against the official demo
+  API (`https://demo-api.kalshi.co/trade-api/v2/markets/{ticker}`), preserving exact response
+  hash/time/status as `kalshi_resolution` provenance and routing through `PaperAccount.settle_trade`.
+  Stale, bad-status, malformed, wrong-ticker, or non-YES/NO evidence fails closed. Added freshness
+  window and 5 isolated regression tests in `tests/test_94ea7f95_paper_live_settlement.py`.
+  Sources reviewed: official Kalshi demo API base above, Kalshi API reference
+  `https://docs.kalshi.com/api-reference/markets/get-market`, official NBA injury hub
+  `https://www.nba.com/players/injury-report`; implementation paths and known coverage gaps are
+  recorded in the verification report. Verification: `pytest tests/ python/tests -q` = 625 passed,
+  15 subtests passed; `pipeline.cli check-site` = ok (30 pages, 26/26 data files, 122 internal
+  links, zero secret hits, ledger 23 entries verified, 8 preregs, gate honesty true). Reverted
+  generated timestamp-only changes after site check. Brief audit flags missing all-league official
+  data coverage, no publishable player picks, no proven demo-account profit, binary injury PDFs not
+  retained, and no causal news links absent evidence. Current branch has not yet been PR-merged;
+  PR #120's separate conflicting work remains owned by arena-c4ab8e31.
