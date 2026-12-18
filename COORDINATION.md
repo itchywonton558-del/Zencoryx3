@@ -4675,7 +4675,7 @@ limitations, and the connector/credential register are in
 `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages evidence remains pending and must be
 appended only after execution.
 
-**Current controlled-input checkpoint (raw inputs unchanged through main `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`):**
+**Current controlled-input checkpoint (raw inputs unchanged through main `7d4738611c1da772029bac5478b60ec2d24abc33`; local merge `c9654caa05b483f5597b8404ce4eb46ed121a621`):**
 main's scheduled backfill exposed a real provenance bug in `marketlab.cli`: the input fingerprint was
 computed before `--fetch`, then attached to the post-backfill report. The CLI now recomputes after
 backfill and has a two-test CLI regression checkpoint. Actual current fingerprint is
@@ -4686,14 +4686,15 @@ main's latest published report (only generation/rate-limit timestamps differ). G
 38 fully verified graded rows, zero research passes and zero trading authorizations. Both complete
 replays/reports/audits were regenerated with explicit provenance.
 
-The regenerated local candidate passed **925 tests and 15 subtests, with no skips reported**. Main's
-`time_price.json` already matched its inputs; the existing offline robustness builder refreshed the
-other stale document, and both previously failing tests passed. Active PR #200 independently produced
-a derived-value-identical robustness file (only `generated_at` differed), then merged as `3d9acd6`.
-The normal main merge retained PR #200/main's exact bytes rather than competing with that session.
-Latest main and the actual assigned remote tip are integrated locally with zero behind counts; the
-exact final-tree suite then passed again (**925 tests + 15 subtests**). Hosted PR/CI/merge/Pages
-evidence remains pending.
+The exact candidate integrated through main `7d47386` passed **929 tests and 15 subtests, with no
+skips reported**. PR #200 independently produced a derived-value-identical robustness file (only
+`generated_at` differed), then merged as `3d9acd6`; the normal main merge retained its exact bytes.
+Latest main PR #199 added four tests and trade analytics. Its newer demo summary correctly failed the
+all-input console check, so the existing offline builder refreshed only that source hash/timestamps;
+all recorded console counts stayed unchanged and the non-writing check passes. Final candidate checks:
+39/39 pages, 11/11 Signal Desk pages, 36/36 JSON, 168 internal links, zero secret hits, 112 unittest
+tests, 15/15 relay tests, and zero missing row provenance. At local merge `c9654ca`, main and the
+actual assigned remote tip had zero behind counts. Hosted PR/CI/merge/Pages evidence remains pending.
 Earlier green and red checkpoints above are historical, not claims about this tree.
 
 **Remote-history preservation merge (actual tip `24bba22`):** the earlier preservation merge
