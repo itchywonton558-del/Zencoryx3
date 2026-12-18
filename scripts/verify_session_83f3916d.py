@@ -130,6 +130,11 @@ TS_PRICE_KEYS = ("ts", "t", "time", "price", "yes_bid", "yes_ask", "last", "p", 
 def classify_row(row: dict, jpath: str, inherited: bool) -> str:
     """Return 'sourced' | 'sourced-nonallowlist' | 'flagged' | 'flagged-inherited' | 'missing' | 'derived'."""
     raw = row.get("source_url") or row.get("source_link") or row.get("url") or ""
+    # Some published rows use the compact ``source`` key for their official URL
+    # (for example injury status changes). It is a source link, not merely a
+    # flag marker; recognize it before applying the flag classification.
+    if not raw and isinstance(row.get("source"), str):
+        raw = row.get("source")
     if isinstance(raw, dict):
         raw = raw.get("url", "")
     raw = str(raw).strip()
