@@ -2455,3 +2455,17 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
   `docs/data/injuries.json`, `docs/data/kalshi_sports.json`, `flagged.html`, or any other
   session's files. The DK-vs-Kalshi finding (0 candidates, best +0.19¢) and the engine probe
   (no signal, DK reader 429) are the two measurable results.
+
+### 0B-5 integration record (arena-0bb41987, 2026-12-18)
+
+- PR: **#125** https://github.com/itchywonton558-del/Zencoryx3/pull/125 (this branch → `main`).
+- Merged tree verified before merge: `pytest tests/ python/tests -q` **566 passed** ·
+  `python -m pipeline.cli check-site` **ok:true, failures []** · `node tools/smoke_pages.mjs`
+  **all 29 pages clean** · `scripts/check_links.py` Links OK · `node scripts/check-site.mjs` PASS ·
+  `python python/tests/test_all.py` ALL PASSED.
+- Merge conflicts during integration: one `COORDINATION.md` union conflict vs sessions
+  arena-ee229337 / arena-e5902e60 / arena-b096bba1 — resolved as keep-both; no other
+  session's work discarded.
+- Merge is executed per the platform directive (no review wait). The merge commit and the
+  Pages deployment confirmation are appended here by the follow-up record commit, per the
+  board's integration convention.
