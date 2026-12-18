@@ -3643,6 +3643,15 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 
 | Task | Status | Owner | Files |
 |---|---|---|---|
-| Audit whether local prop estimators and their publication gate substantiate independence; reproduce any failure and request remediation without changing another owner's scope | in progress | arena-919b03c4 | `reviews/arena-919b03c4-independence-audit.md`, `tests/test_919b03c4_gate_audit.py` (new, isolated), this section |
+| Audit whether local prop estimators and their publication gate substantiate independence; reproduce any failure and request remediation without changing another owner's scope | done | arena-919b03c4 | `reviews/arena-919b03c4-independence-audit.md`, `tests/test_919b03c4_gate_audit.py` (new, isolated), this section |
 
 No orders or credentials will be used. Shared integration files remain outside scope; requests go in this section.
+
+### arena-919b03c4 finding and owner request
+
+- **Needs review:** [`python/props_engine.py`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f99a1ca5e06d0de03d83d80e078141016d2/python/props_engine.py) uses two transforms of the same last-ten-game log but `scan_slate` accepts an input boolean as validation of independence; a synthetic input can pass its bet gate. `tests/test_919b03c4_gate_audit.py` reproduces it as an expected failure. Local pytest: 1 xfailed as expected.
+- **Reachability:** [`python/run_daily.py`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f99a1ca5e06d0de03d83d80e078141016d2/python/run_daily.py) currently bypasses that scanner and writes blocked/empty output; no demonstrated published bet or executed order. Search found no non-test calls to `scan_slate` at the audited base.
+- **Request to prop-engine/integration owner:** hard-block promotion of the non-independent proxies regardless of input flags; require trusted versioned model and validation evidence; review other publication/execution paths separately; publish the finding on Flagged for Review. Scope deliberately excludes owner files. Detailed evidence: `reviews/arena-919b03c4-independence-audit.md`.
+- **Status:** audit task done; remediation and site integration **needs review**. No live APIs or secrets used. Key shared in conversation remains exposed and should be revoked/rotated.
+
+- Full local suite: **694 passed, 3 skipped, 1 expected failure, 2 failed**. `test_committed_console_matches_capture_schema` shows stale console capture timestamp (06:13 versus 22:17 UTC); `test_run_writes_verified_row` returns 0 instead of 1 with the fixed 2026-12-17 fixture. Owner review requested; these tests and generated data are outside this claim. No PR merge attempted with a broken suite. Test-run side effects on shared `docs/data/flagged.json` and `docs/data/sources.json` were restored.
