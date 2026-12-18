@@ -103,3 +103,89 @@ def test_extract_flight_text_decodes_json_escapes():
 def test_flight_markers_report_positions():
     m = nfl_web.flight_markers("abc gameId xyz")
     assert m["gameId"] == 4 and m["scoreboard"] == -1
+
+
+# ------------------------------------------------------ observed fixtures
+SCHEDULE_W14 = RAW / "nfl_schedule_week_14.html"
+GAMEBOOK_LAYOUT = RAW / "nfl_gamebook_final_layout.txt"
+GAME_FLIGHT_FINAL = RAW / "nfl_game_final_flight.txt"
+
+
+@pytest.mark.skipif(not SCHEDULE_W14.exists(),
+                    reason="no verbatim week page capture yet")
+def test_schedule_titles_fixture_finals_and_dates():
+    entries = nfl_web.parse_schedule_titles(
+        SCHEDULE_W14.read_text(encoding="utf-8", errors="ignore"))
+    finals = [e for e in entries if e.get("is_final")]
+    assert len(finals) >= 10, "observed week-14 page carries 15 finals"
+    first = finals[0]
+    # observed title: "Vikings 10, Patriots 9, FINAL, Thursday, December 10th"
+    assert first["slug"] == "vikings-at-patriots-2026-reg-14"
+    assert first["away"] == "Vikings" and first["away_score"] == 10
+    assert first["home"] == "Patriots" and first["home_score"] == 9
+    assert first["date"] == "2026-12-10"
+    assert first["season"] == 2026 and first["week"] == "14"
+
+
+def test_schedule_title_regex_upcoming_observed_shape():
+    # observed upcoming sr-only title (rendered read, week 15):
+    # "Seahawks at Eagles, Saturday, December 19th, 5:00 PM, FOX"
+    entries = nfl_web.parse_schedule_titles(
+        '<a href="/games/seahawks-at-eagles-2026-reg-15">'
+        '<span class="sr-only">Seahawks at Eagles, Saturday, '
+        'December 19th, 5:00 PM, FOX</span></a>')
+    assert len(entries) == 1
+    e = entries[0]
+    assert e["is_final"] is False
+    assert e["away"] == "Seahawks" and e["home"] == "Eagles"
+    assert e["date"] == "2026-12-19"
+
+
+@pytest.mark.skipif(not GAMEBOOK_LAYOUT.exists(),
+                    reason="no verbatim game book capture yet")
+def test_gamebook_layout_summary_and_players():
+    text = GAMEBOOK_LAYOUT.read_text(encoding="utf-8", errors="ignore")
+    book = nfl_web.parse_gamebook_layout(text)
+    assert book["date"] == "2026-12-17"
+    assert book["visitor"] == "San Francisco 49ers"
+    assert book["home"] == "Los Angeles Chargers"
+    assert book["visitor_quarters"] == [14, 7, 7, 3]
+    assert book["home_quarters"] == [7, 0, 0, 14]
+    assert book["visitor_total"] == 31 and book["home_total"] == 21
+    rows = book["player_rows"]
+    assert len(rows) >= 30, "observed book carries 49 player rows"
+    purdy = next(r for r in rows
+                 if r["player"] == "B.Purdy" and r["stat_category"] == "passing")
+    assert purdy["pass_att"] == 33 and purdy["pass_cmp"] == 24
+    assert purdy["pass_yds"] == 327 and purdy["pass_td"] == 3
+    assert purdy["pass_int"] == 1 and purdy["pass_sk_yd"] == "2/14"
+    assert purdy["team"] == "San Francisco 49ers"
+    mc = next(r for r in rows
+              if r["player"] == "C.McCaffrey" and r["stat_category"] == "rushing")
+    assert mc["rush_att"] == 15 and mc["rush_yds"] == 39
+    assert mc["team"] == "San Francisco 49ers"
+    oh = next(r for r in rows
+              if r["player"] == "O.Hampton" and r["stat_category"] == "rushing")
+    assert oh["team"] == "Los Angeles Chargers"
+    recv = [r for r in rows if r["stat_category"] == "pass receiving"]
+    assert len(recv) >= 10 and all(r["team"] for r in recv)
+
+
+@pytest.mark.skipif(not GAME_FLIGHT_FINAL.exists(),
+                    reason="no verbatim final-game flight capture yet")
+def test_game_flight_final_markers():
+    text = GAME_FLIGHT_FINAL.read_text(encoding="utf-8", errors="ignore")
+    info = nfl_web.parse_game_flight(text)
+    assert info["phase"] == "FINAL"
+    assert info["game_book_url"] and info["game_book_url"].endswith(".pdf")
+    assert info["game_book_url"].startswith("https://static.www.nfl.com/")
+    assert info["start_time"].startswith("2026-12-1")
+    assert info["game_id"]
+
+
+def test_name_matches_observed_short_vs_full():
+    # observed: schedule title "49ers" vs game book "San Francisco 49ers"
+    assert nfl_web._name_matches("49ers", "San Francisco 49ers")
+    assert nfl_web._name_matches("Chargers", "Los Angeles Chargers")
+    assert nfl_web._name_matches("Vikings", "Minnesota Vikings")
+    assert not nfl_web._name_matches("Patriots", "Minnesota Vikings")
