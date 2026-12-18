@@ -73,12 +73,8 @@ SECRET_PATTERNS = [
     ("aws_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
 ]
 
-# The base64 body of the private key that was pasted into the project brief.
-# It is compromised (F-03/X24-37) and must NEVER appear in this repository.
-# Assembled at runtime from fragments so this scanner file is not a self-match.
-COMPROMISED_KEY_BODY = "MC4CAQ" + "AwBQYDK2VwBCIEIP2Rm1lblICPJxVnMHt"
+# No key-specific material or fingerprint is embedded in this scanner.
 KEY_ID_CONTEXT = re.compile(r"key|sign|auth|token|secret|credential", re.I)
-SELF = "scripts/verify_session_83f3916d.py"
 
 # Files/paths never scanned for secrets (they legitimately discuss them).
 SECRET_SCAN_SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"}
@@ -233,14 +229,13 @@ def audit_rows() -> dict:
 
 def secret_scan() -> dict:
     findings = []
-    compromised_found = False
     for p in ROOT.rglob("*"):
         if not p.is_file():
             continue
         rel = p.relative_to(ROOT).as_posix()
         if any(part in SECRET_SCAN_SKIP_DIRS for part in p.parts):
             continue
-        if rel in SECRET_SCAN_SKIP_FILES or rel == SELF:
+        if rel in SECRET_SCAN_SKIP_FILES:
             continue
         if p.suffix.lower() not in SECRET_SCAN_TEXT_EXT:
             continue
@@ -250,17 +245,11 @@ def secret_scan() -> dict:
             text = p.read_text(errors="replace")
         except Exception:  # noqa: BLE001
             continue
-        # 1. The known compromised brief key body — hard failure if present.
-        if COMPROMISED_KEY_BODY in text:
-            compromised_found = True
-            line = text.count("\n", 0, text.index(COMPROMISED_KEY_BODY)) + 1
-            findings.append({"file": rel, "line": line, "pattern": "compromised_key_body",
-                             "severity": "critical", "match": "MC4C…REDACTED"})
+        # Pattern-only scan; no key-specific credential or fingerprint is embedded.
         for name, pat in SECRET_PATTERNS:
             for m in pat.finditer(text):
                 line = text.count("\n", 0, m.start()) + 1
-                snippet = m.group(0)
-                redacted = snippet[:8] + "…REDACTED" if len(snippet) > 8 else "…REDACTED"
+                redacted = "[REDACTED]"
                 if name == "pem_header":
                     after = text[m.end():m.end() + 400]
                     body_lines = [ln for ln in after.splitlines()[:4]
@@ -287,7 +276,7 @@ def secret_scan() -> dict:
         counts[f["pattern"]] = counts.get(f["pattern"], 0) + 1
     return {"findings": findings, "count": len(findings),
             "critical_count": sum(1 for f in findings if f["severity"] == "critical"),
-            "compromised_key_body_present": compromised_found,
+            "key_specific_check": "disabled_no_secret_material_embedded",
             "by_pattern": counts}
 
 
@@ -452,8 +441,8 @@ def write_report(audit: dict) -> None:
         "",
         f"Patterns: PEM private key headers, UUIDs, GitHub tokens, AWS keys. "
         f"Total findings: **{sec['count']}** (critical: **{sec.get('critical_count', 0)}**).",
-        f"Compromised brief-key body present anywhere in repo: **{sec.get('compromised_key_body_present', False)}** "
-        "(must be `False`; the key pasted in the brief is rotated/never stored).",
+        f"Key-specific comparison: **{sec.get('key_specific_check', 'disabled_no_secret_material_embedded')}**. "
+        "No secret value or fingerprint is embedded; this does not establish key rotation or Git-history cleanup.",
         "",
         "Severity classes: `critical` = real secret material; `review` = identifier in key/auth context "
         "(evidence rows, key-id references — manual review); `info` = format-string code in signers/tests, "
@@ -479,8 +468,8 @@ def write_report(audit: dict) -> None:
         lines.append("material; they remain flagged for manual review per the verification rule.")
         lines.append("")
     else:
-        lines += ["No critical secret material found in the repository tree. The compromised chat-pasted",
-                  "key body is not present in any file (verified by this scan).", ""]
+        lines += ["No critical generic-pattern match was found in this current-tree scan.",
+                  "The scanner does not contain a key-specific value/fingerprint and cannot establish rotation or Git-history cleanup.", ""]
     lines += [
         "## 3. Tamper-evident ledger",
         "",
@@ -647,7 +636,7 @@ def write_session_page(audit: dict) -> None:
         cls = "sess-bad" if name.startswith("missing") and n else ("sess-ok" if n == 0 and name.startswith("missing") else "")
         tbl.append(f'<tr><td>{name}</td><td class="{cls}">{n}</td><td>{meaning}</td></tr>')
     tbl.append("</table>")
-    sec_ok = sec.get("critical_count", 0) == 0 and not sec.get("compromised_key_body_present")
+    sec_ok = sec.get("critical_count", 0) == 0
     audit_html = f"""
     <p>Independent audit of every published table row in <code>docs/data/*.json</code>, a
     repository-wide secret scan, and independent re-verification of the tamper-evident ledger
@@ -656,12 +645,10 @@ def write_session_page(audit: dict) -> None:
     {''.join(tbl)}
     <h3>Secret scan</h3>
     <p class="{'sess-ok' if sec_ok else 'sess-bad'}">
-    findings: {sec['count']} · critical: {sec.get('critical_count', 0)} ·
-    compromised brief-key body present anywhere in repo: {'YES — ACTION REQUIRED' if sec.get('compromised_key_body_present') else 'no'}
-    <br><span class="sess-note">Severity: critical = real secret material · review = identifier in
-    key/auth context (evidence rows) · info = format-string code in signers/tests or bare
-    order-id UUIDs. The private key pasted in the project brief is compromised (F-03/X24-37)
-    and must be rotated; it is never stored in this repository (scan-verified).</span></p>
+    findings: {sec['count']} · generic-pattern critical: {sec.get('critical_count', 0)}
+    <br><span class="sess-note">No key-specific value or fingerprint is embedded in this scanner.
+    The generic PEM/token scan is not proof of rotation or Git-history cleanup. The chat-exposed
+    key remains compromised and must be rotated.</span></p>
     <h3>Tamper-evident ledger</h3>
     <p class="{'sess-ok' if led.get('ok') else 'sess-bad'}">
     entries: {led.get('entries')} · chain head: <code>{led.get('head')}</code> ·
@@ -682,7 +669,7 @@ def write_session_page(audit: dict) -> None:
         "totals": t,
         "secret_count": sec["count"],
         "secret_critical": sec.get("critical_count", 0),
-        "compromised_key_body_present": sec.get("compromised_key_body_present", False),
+        "key_specific_check": sec.get("key_specific_check", "disabled_no_secret_material_embedded"),
         "ledger_ok": led.get("ok"),
         "ledger_head": led.get("head"),
         "site_check_ok": sc.get("ok"),
