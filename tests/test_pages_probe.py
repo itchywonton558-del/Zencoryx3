@@ -232,6 +232,30 @@ def test_failures_become_readable_annotations(monkeypatch, capsys) -> None:
     assert "::notice title=live-site probe::checked 2 files" in capsys.readouterr().out
 
 
+def test_probe_checks_out_the_deployed_commit_not_main_head() -> None:
+    """HEAD runs a commit ahead of the site; probing it reports unpublished files.
+
+    Measured: run 50215700164 flagged docs/live-console.* as 404 — they existed on
+    main but the site had not been rebuilt for that commit yet.
+    """
+    text = WF.read_text(encoding="utf-8")
+    assert "Resolve the commit that is actually deployed" in text
+    assert "github.event.workflow_run.head_sha" in text, (
+        "the workflow_run trigger must probe the commit it was triggered by"
+    )
+    assert "actions/workflows/pages.yml/runs?branch=main&status=success" in text, (
+        "dispatch/schedule must ask GitHub which commit the newest successful deploy built"
+    )
+    # checkout must resolve the SHA first
+    assert text.index("id: deployed") < text.index("actions/checkout@v4")
+    assert "ref: ${{ steps.deployed.outputs.sha }}" in text
+    # reading workflow runs needs actions: read, and only read
+    assert "actions: read" in text
+    assert "actions: write" not in text
+    # an API failure must fall back rather than break the probe
+    assert 'if [ -z "$sha" ]; then sha="$FALLBACK_SHA"; fi' in text
+
+
 def test_vacuous_pass_is_refused(monkeypatch) -> None:
     """A probe that checked nothing must never be reported as a pass."""
     # Keep Actions workflow-command output out of the CI log for this synthetic case.
