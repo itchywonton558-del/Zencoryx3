@@ -227,3 +227,38 @@ beyond rotating the Kalshi key and reviewing flagged items.
   columns, the 9-of-10 badges and the ρ-vs-naive parlay quotes.
 - **Still required from the owner:** rotate the chat-exposed Kalshi key (F-03/Q14). It is in no
   file, log, workflow or page. No authenticated Kalshi call was made this session.
+
+
+---
+
+## Live Status Update — 2026-12-18T23:55Z (`arena-1b496f4e`)
+
+> **Why this section matters:** Earlier sections above capture the 2026-12-17 / early 2026-12-18
+> state (when Kalshi auth was unverified and only NBA logs existed). The numbers below are read
+> verbatim from committed repository artifacts via `scripts/build_command_center.py` →
+> `docs/data/command_center.json` (`0` errors, `17 fresh / 2 aging / 0 stale / 0 missing`).
+
+### Current headline metrics (strictly separated by evidence class)
+
+| Surface / Class | Metric | Value (UTC timestamp) | Source artifact |
+|---|---|---|---|
+| **OBSERVED · Kalshi Demo** | Auth probe | `HTTP 200`, `auth_ok: true`, `external-api.demo.kalshi.co` (`2026-12-18T23:43:19Z`) | `data/demo/probe.json` |
+| **OBSERVED · Kalshi Demo** | Account balance / positions | `$4,979.9658` cash, `$14.12` portfolio value, `18` exchange positions | `data/demo/portfolio.json` |
+| **OBSERVED · Kalshi Demo** | Runner settled P&L / gate | `+$0.42` net settled (`$0.16` fees), `10` filled/open, `12` rejected, `insufficient sample (5/200)` (`23:54:38Z`) | `data/demo/summary.json` |
+| **OBSERVED · Kalshi Demo** | Hash-chained demo ledger | `168` entries, `verifies: true` (head `9ec2220661de…`) | `data/demo/summary.json` |
+| **OBSERVED · Trade analytics** | Demo-runner rows | `84` rows (`53` no-fill, `13` resting, `12` rejected-observe, `4` settled-verified, `2` filled-unsettled) | `docs/data/trade_analytics.json` |
+| **SIMULATED · Paper tracker** | Continuous jump-reversion v2 | `1,542` markets seen, `16` entries (`15` settled, `1` open), `-216.25¢` (`-$2.16`) settled (`23:46:40Z`) | `data/site/paper_summary.json` |
+| **SIMULATED · Baseline fixture** | Pipeline fixture portfolio | `$964.52` equity, `17` trades (`0` graded), ledger `23` entries verified | `docs/data/paper.json`, `docs/data/ledger.json` |
+| **RECORDED-REPLAY · Market lab** | After-fee strategy replays | `2,358` trades (`274` graded), `-11.4%` ROI, `0` promising, `0` robust (`23:48:46Z`) | `docs/data/market_lab.json` |
+| **RECORDED-REPLAY · Time × price** | Series / resolved sample | `8,085` tickers, `22,264` pts, `144` resolved mkts (`783` obs, `23:48:08Z`) | `docs/data/time_price.json` |
+| **OBSERVED · Game logs** | Five-league log rows | `107,542` rows (`NBA 10,185 · NFL 427 · NCAAF 73 · NCAAB-M 49,216 · NCAAB-W 47,641`) | `docs/data/game_logs.json` |
+| **PROJECTION · Props** | 9-of-10 / Morning props | `32` scanned (`4` hit 9/10, `2` parlay pool); `23` morning rows, `0` bets, `1` cond, `5` parlays | `docs/data/props_9of10.json`, `docs/data/morning_props.json` |
+| **LIVE · Public capture** | Kalshi sports capture | `48` markets, `19` jumps ≥ `$0.10`, `trading_active: true` (`22:17:37Z`) | `docs/data/kalshi_sports.json` |
+| **GATED · Bets** | Published picks | `0` (`dk_odds_captured: false` on `main`; PR #206 pending for DK feed) | `docs/data/picks.json` |
+| **GOVERNANCE · Sources / Flags** | Registry & review queue | `12/23` validated; `33` flagged (`4` high, `23` medium, `6` low) | `docs/data/sources.json`, `docs/data/flagged.json` |
+
+### What changed this session (`arena-1b496f4e`)
+- **Command Center landing page (`docs/index.html`)** rebuilt on top of a deterministic, zero-inference aggregator (`scripts/build_command_center.py` → `docs/data/command_center.json` + `docs/assets/js/command_center.js`): dataset freshness/cadence badges (`D16`), live observed demo card separated from simulated paper & replay cards (`D17`), 5-league coverage matrix, complete **41/41 page directory** (including `docs/timeprice.html` from PR #205 and the 7 pages not yet in `site.js` nav), JSON exports (`D15`), and trader keyboard shortcuts `1–6` (`D13`).
+- **Connected-apps live audit & security check (E6-2):** verified committed `supabase/functions/zencoryx3-demo/bundle.ts` is byte-identical (`90,382 B`, `sha256: 718a96ec…5c756d`) to `scripts/build_edge_function.mjs`, confirmed live Supabase `zencoryx3-demo` is still v16 (pre-hardening), and documented why an inline 90 KB MCP paste without post-upload SHA verification was refused in favor of CLI deployment (`supabase functions deploy zencoryx3-demo --no-verify-jwt --project-ref feaxzaenefobyfiuyyur`). Also synced factual status to Linear (`X24-39`, `X24-42`) and Notion.
+- **No profitability claim:** neither recorded replays (`-11.4%` ROI, `0` robust) nor the `4/200` demo sample (`+$0.14`) establishes a profitable edge. Promotion gates remain closed.
+- **Still needed from owner:** rotate the chat-exposed Ed25519 key (`X24-37`), deploy hardened `zencoryx3-demo` v17 via Supabase CLI, decide official DraftKings feed acceptance (`X24-40` / PR #206), and answer `X24-44` (`z7_ticks` export) / Q17–Q18.

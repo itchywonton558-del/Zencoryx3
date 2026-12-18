@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard · Zencoryx3</title>
-<meta name="description" content="Evidence-gated sports prediction-market research dashboard: what is verified, what is simulated, and what is refused.">
+<meta name="description" content="Command center for Zencoryx3: live Kalshi demo state, dataset freshness badges, 5-league coverage, gated betting surfaces, research audits, and complete 40-page directory.">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -13,13 +13,14 @@
 
 <main id="main">
   <section class="page-head">
-    <p class="kicker">Daily player props · NBA · NFL · NCAAF · NCAAB men &amp; women</p>
-    <h1>One page that tells you what is real, what is simulated, and what is refused</h1>
+    <p class="kicker">Command center · NBA · NFL · NCAAF · NCAAB men &amp; women</p>
+    <h1>What is observed live, what is simulated, and what stays gated</h1>
     <p class="lede">
-      The system is built to publish a small number of strong picks and nothing else. Right now it
-      publishes <strong>zero</strong> picks, and that is the correct output: the official feeds that
-      would justify a pick could not be verified from this build environment. Every gate below ran;
-      every value it could not verify is blank on purpose.
+      Authenticated Kalshi demo checks, 5-league player game logs, LIVE public sports captures, and
+      time–price replay studies are running. The <strong>BET</strong> surface still publishes
+      <strong>zero</strong> picks until DraftKings pricing is verified on <code>main</code> and
+      sample-size gates clear. Every number below comes verbatim from committed artifacts — observed
+      demo orders, simulated paper trades, and recorded replays are never mixed.
     </p>
   </section>
 
@@ -27,224 +28,131 @@
 
   <div class="grid cols-4" id="top-stats" style="margin-bottom:18px"></div>
 
+  <div class="pill-row small" style="margin-bottom:16px">
+    <span class="badge neutral">Shortcuts</span>
+    <span class="muted"><code>1</code> Dashboard · <code>2</code> Live tracker · <code>3</code> Live sports · <code>4</code> Morning props · <code>5</code> Trade analytics · <code>6</code> Flagged</span>
+  </div>
+
+  <h2>Demo account vs simulated paper (kept strictly separate)</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Kalshi demo account <span class="badge verified">OBSERVED · demo funds</span></h3>
+      <p class="card-sub">Signed read/trade snapshots committed under <code>data/demo/</code> from <code>demo_trades.yml</code>. Real exchange responses on demo money only.</p>
+      <dl class="kv" id="demo-kv"></dl>
+      <div id="demo-topic-table" style="margin-top:10px"></div>
+      <p class="small muted" id="demo-disclaimer" style="margin:8px 0"></p>
+      <details>
+        <summary class="small" style="cursor:pointer">Show open exchange positions (<code>data/demo/portfolio.json</code>)</summary>
+        <div id="demo-positions-table" style="margin-top:8px"></div>
+      </details>
+      <p style="margin-top:10px"><a href="trade-analytics.html">Open trade analytics →</a> · <a href="ledger.html">Ledger →</a></p>
+    </div>
+    <div class="card">
+      <h3>Paper &amp; replay portfolios <span class="badge simulated">SIMULATED / REPLAY</span></h3>
+      <p class="card-sub">Continuous paper tracker (<code>data/site/paper_summary.json</code>), baseline fixture (<code>paper.json</code>), and recorded-replay market lab. Never combined with demo P&amp;L.</p>
+      <dl class="kv" id="paper-kv"></dl>
+      <p class="small muted" id="paper-summary-note" style="margin:8px 0"></p>
+      <p style="margin-top:10px"><a href="paper.html">Open paper portfolio →</a> · <a href="market-lab.html">Market lab →</a></p>
+    </div>
+  </div>
+
+  <h2>Dataset freshness &amp; cadence</h2>
+  <p class="prose" id="cadence-summary">loading…</p>
+  <div id="cadence-table"></div>
+
   <h2>The three surfaces, kept apart</h2>
   <div class="grid cols-3">
     <div class="card">
       <h3>Projection <span class="badge neutral">safe to publish</span></h3>
-      <p class="card-sub">Model output only: two independent estimators, their disagreement, the blend underneath. No prices ever appear here.</p>
+      <p class="card-sub">Model output only: two independent estimators, their disagreement, and the blend underneath. No prices ever appear here.</p>
       <p><a href="projections.html">Open projections →</a></p>
     </div>
     <div class="card">
       <h3>Bet <span class="badge blocked">gated</span></h3>
-      <p class="card-sub">Anything with a price. Requires verified inputs, a verified pre-registration, a measured ρ and a Wilson lower bound above the fee-inclusive break-even.</p>
+      <p class="card-sub">Anything with a price. Requires verified inputs, a frozen pre-registration, measured ρ, and a Wilson lower bound above fee-inclusive break-even.</p>
       <p><a href="picks.html">Open picks →</a></p>
     </div>
     <div class="card">
       <h3>Flagged <span class="badge unverified">for review</span></h3>
-      <p class="card-sub">Every irregularity, unverified source and exposed secret, with the link a human needs to check it.</p>
+      <p class="card-sub">Every irregularity, unverified source, stale mirror, and exposed secret, with the link a human needs to verify it.</p>
       <p><a href="flagged.html">Open flags →</a></p>
     </div>
   </div>
 
-  <h2>Today's player props</h2>
-  <div class="grid cols-2">
-    <div class="card">
-      <h3>Daily props &amp; parlays <span class="badge unverified">gated board</span></h3>
-      <p class="card-sub">
-        The morning board across the NBA, NFL, NCAAF, NCAAB-M and NCAAB-W. A prop is posted only
-        where the model number beats the price on offer — a few strong picks, never a long list —
-        plus the daily 9-of-10 parlay card priced with measured correlation beside the naive product.
-      </p>
-      <p><a href="props.html">Open the props board →</a></p>
-    </div>
-    <div class="card">
-      <h3>Live sports board</h3>
-      <p class="card-sub">
-        The captured demo-exchange board: per-league markets, price history with jump detection,
-        order-book depth and tracked resolution. The feed the props board prices against.
-      </p>
-      <p><a href="live-sports.html">Open the live board →</a></p>
-    </div>
-  </div>
-
-  <h2>Why the picks page is empty</h2>
+  <h2>Five-league coverage matrix</h2>
   <p class="prose">
-    A pick needs four verified inputs — the official schedule, the official injury report, the
-    official team/player stats, and a live market price. None of them was reachable, so no pick
-    cleared the gates. The table below is the gate output, not a summary of it.
+    Combines <code>docs/data/game_logs.json</code> (5 leagues loaded) with <code>docs/data/edge_board.json</code> (Kalshi series and market capture coverage). Blank cells stay blank rather than guessed.
   </p>
-  <div id="gate-table"></div>
+  <div id="league-table"></div>
 
-  <h2>Market tracker</h2>
+  <h2>Today's player props &amp; injuries</h2>
   <div class="grid cols-2">
     <div class="card">
-      <h3>Live tracker <span class="badge verified">Kalshi demo capture</span></h3>
-      <p class="card-sub">Price chart with selectable windows from 30 seconds to all, order-book ladder with contracts resting at each price, and jump detection at ≥ $0.10. Fed by the provenance-stamped exchange capture; the badge on the page states REAL, LIVE or SIMULATED.</p>
-      <p><a href="kalshi.html">Open the tracker →</a></p>
+      <h3>Daily props &amp; 9-of-10 workflow <span class="badge unverified">gated board</span></h3>
+      <p class="card-sub" id="props-summary">loading…</p>
+      <p><a href="morning-props.html">Morning props →</a> · <a href="props-board.html">9-of-10 board →</a> · <a href="props.html">Daily props &amp; parlays →</a></p>
     </div>
     <div class="card">
-      <h3>Paper portfolio <span class="badge simulated">simulated fills</span></h3>
-      <p class="card-sub" id="paper-summary">loading…</p>
-      <p><a href="paper.html">Open the portfolio →</a></p>
+      <h3>Official injury reports <span class="badge verified">dual-timestamped</span></h3>
+      <div id="injuries-summary"><p class="card-sub">loading…</p></div>
     </div>
   </div>
 
-  <h2>Research status</h2>
+  <h2>Market tracker &amp; research status</h2>
   <div class="grid cols-2">
+    <div class="card">
+      <h3>Live tracker &amp; console <span class="badge verified">Kalshi demo capture</span></h3>
+      <p class="card-sub">Interactive price-vs-time chart (seconds/minutes/hours), order-book depth ladder, and ≥&nbsp;$0.10 jump detection with exchange links.</p>
+      <p><a href="kalshi.html">Live tracker →</a> · <a href="live-sports.html">Live sports board →</a> · <a href="live-console.html">Live console →</a></p>
+    </div>
+    <div class="card">
+      <h3>Time × price &amp; robustness <span class="badge simulated">RECORDED-REPLAY</span></h3>
+      <p class="card-sub" id="tp-summary">loading…</p>
+      <p><a href="time-price.html">Time × price →</a> · <a href="time-price-robustness.html">Robustness →</a> · <a href="temporal-research.html">Temporal research →</a></p>
+    </div>
     <div class="card">
       <h3>Strategy leaderboard</h3>
       <p class="card-sub" id="lab-summary">loading…</p>
-      <p><a href="strategies.html">Open the leaderboard →</a></p>
+      <p><a href="strategies.html">Strategy leaderboard →</a> · <a href="market-lab.html">Market lab →</a></p>
     </div>
     <div class="card">
-      <h3>Validation &amp; robustness</h3>
+      <h3>Validation &amp; falsification</h3>
       <p class="card-sub" id="val-summary">loading…</p>
-      <p><a href="validation.html">Open validation →</a></p>
+      <p class="small muted" id="fal-summary" style="margin:6px 0"></p>
+      <p><a href="validation.html">Validation →</a> · <a href="falsification.html">Falsification audit →</a></p>
     </div>
   </div>
 
-  <h2>Can the gates fail?</h2>
-  <div class="card" style="border-color:rgba(251,191,36,.35)">
-    <h3>Falsification audit <span class="badge simulated">SIMULATED</span></h3>
-    <p class="card-sub" id="fal-summary">loading…</p>
-    <p class="small">
-      Four worlds where the right answer is known: one where the fixture builds the edge in by
-      construction, one where the price <em>is</em> the true probability, and two with a real edge
-      planted (in the model's direction, and on one side of the book). The same unmodified
-      strategies and gates run against all four. <a href="falsification.html">Read the audit →</a>
-    </p>
-  </div>
+  <h2>Legacy pipeline gate snapshot (<code>slate.json</code>)</h2>
+  <p class="prose" id="slate-table-note">loading…</p>
+  <div id="gate-table"></div>
 
-  <h2>What to read first</h2>
-  <div class="prose">
-    <ul>
-      <li><a href="falsification.html">Falsification audit</a> — whether any published number measures skill or the generator.</li>
-      <li><a href="executive-summary.html">Executive summary</a> — the state of the project in one page.</li>
-      <li><a href="questions.html">Open questions</a> — what must be answered before any decision.</li>
-      <li><a href="limitations.html">Limitations</a> — what this environment and these connections cannot do.</li>
-      <li><a href="methodology.html">Methodology</a> — the hypothesis, the gates, the maths, and how it is tested.</li>
-      <li><a href="suggestions.html">Suggestions</a> — proposed changes, each with a status.</li>
-      <li><a href="sources.html">Source registry &amp; reachability</a> — which official sources were actually fetched and hashed (runner probe + registry).</li>
-    </ul>
-  </div>
+  <h2>All pages — categorized directory</h2>
+  <p class="prose" id="dir-summary">loading…</p>
+  <div id="site-directory"></div>
 
-  <h2>Demo execution (Kalshi demo)</h2>
+  <h2>Data exports (JSON)</h2>
   <div class="card">
-    <p>
-      Signed demo trading runs on a Supabase Edge relay (<code>zencoryx3-demo</code>): the Ed25519
-      key never leaves server-side secrets, every cycle re-checks balance, positions and open orders
-      against the frozen pre-registration
-      (<a href="strategies.html">XVENUE_ML_v1 · sha256 5c65dcd5…345e1</a>), and any price it cannot
-      read from an official source is a refusal, never an estimate.
+    <p class="small" style="margin:0">
+      <a href="data/command_center.json" download>command_center.json</a> ·
+      <a href="data/morning_props.json" download>morning_props.json</a> ·
+      <a href="data/props_9of10.json" download>props_9of10.json</a> ·
+      <a href="data/trade_analytics.json" download>trade_analytics.json</a> ·
+      <a href="data/kalshi_sports.json" download>kalshi_sports.json</a> ·
+      <a href="data/time_price.json" download>time_price.json</a> ·
+      <a href="data/time_price_robustness.json" download>time_price_robustness.json</a> ·
+      <a href="data/flagged.json" download>flagged.json</a> ·
+      <a href="data/sources.json" download>sources.json</a> ·
+      <a href="data/ledger.json" download>ledger.json</a>
     </p>
-    <ul>
-      <li><strong>Verified 2026-12-17:</strong> signed balance HTTP 200
-        ($4,988.62 as of 05:26Z), public markets HTTP 200, all engine gates HTTP 200
-        (<a href="flagged.html">see F-XV3-* flags</a> for the live caveats).</li>
-      <li><strong>First gated order:</strong> pending a both-sides pair — Kalshi has no Dec 17 NBA
-        events and DraftKings has not posted Dec 18 NBA lines yet; the engine refuses
-        (<code>no_qualifying_signal</code>) instead of trading on one-sided or stale data.</li>
-      <li><strong>Evidence:</strong> <code>data/demo_exec/</code> holds the probe/execute read-backs
-        with timestamps; other sessions' orders on the shared demo account are excluded by the
-        <code>xv1:</code> client-order-id namespace.</li>
-    </ul>
   </div>
 
-  <h2>Build</h2>
+  <h2>Build &amp; provenance</h2>
   <dl class="kv" id="build-kv"></dl>
 </main>
 
 <footer id="page-footer"></footer>
 <script src="assets/js/site.js"></script>
-<script>
-(async function () {
-  try {
-    const status = await Z.data("status.json");
-    const slate = await Z.data("slate.json");
-    const lab = await Z.data("strategies.json");
-    const val = await Z.data("validation.json");
-    const paper = await Z.data("paper.json");
-    const fal = await Z.data("falsification.json");
-
-    const c = status.counts;
-    Z.stats(Z.q("top-stats"), [
-      { label: "Picks published", value: c.picks_published, sub: "gated surface", tone: "warn" },
-      { label: "Sources validated", value: c.sources_validated + " / " + c.sources_registered,
-        sub: "official feeds", tone: c.sources_validated ? "ok" : "bad" },
-      { label: "Datasets passing gates", value: c.datasets_publishable + " / " + c.datasets_gated,
-        sub: "schedule · stats · injuries", tone: c.datasets_publishable ? "ok" : "bad" },
-      { label: "Ledger", value: status.integrity.ledger_ok ? "verified" : "broken",
-        sub: c.ledger_entries + " entries · head " + Z.fmt.short(status.integrity.ledger_head, 12),
-        tone: status.integrity.ledger_ok ? "ok" : "bad" },
-    ]);
-
-    const unverified = slate.gates.filter((g) => !g.publishable);
-    Z.banner(Z.q("gate-banner"), {
-      tone: "blocked",
-      title: "Publication is blocked by design — " + unverified.length + " of " + slate.gates.length + " datasets failed their freshness/provenance gate",
-      text: "The engine, the paper account and the ledger all run. The inputs do not exist in this environment, so the site shows blanks plus the exact reason for each blank.",
-      items: unverified.slice(0, 4).map((g) => g.dataset + " — " + g.reason.slice(0, 150)),
-    });
-
-    Z.table(Z.q("gate-table"), {
-      rows: slate.gates,
-      empty: "No datasets registered.",
-      rowClass: (r) => (r.publishable ? "row-ok" : "row-bad"),
-      columns: [
-        { key: "dataset", label: "Dataset", mono: true },
-        { key: "purpose", label: "Needed for" },
-        { key: "window_hours", label: "Freshness window", num: true, render: (r) => r.window_hours + " h" },
-        { label: "Gate", render: (r) => Z.passBadge(r.publishable) },
-        { key: "value", label: "Value", render: (r) => (r.value === null ? Z.badge("UNVERIFIED", "blank") : String(r.value)) },
-        { key: "reason", label: "Reason it is blank" },
-        { label: "Source", render: (r) => r.source_url ? Z.link(r.source_url, Z.fmt.short(new URL(r.source_url).host, 22)) : "—" },
-      ],
-    });
-
-    const rep = paper.report;
-    Z.q("paper-summary").textContent =
-      "Equity " + Z.fmt.usd(rep.equity) + " across " + rep.trades + " paper trades (" +
-      rep.open_trades + " open, " + rep.graded_trades + " graded). ROI " + Z.fmt.pct(rep.roi) +
-      ", luck z " + Z.fmt.num(rep.luck.z, 2) + ". Every fill is simulated and labelled as such.";
-
-    const fh = fal.headline || {};
-    Z.q("fal-summary").textContent = fal.status === "run"
-      ? ("On a calibrated null the gates accepted " + Z.fmt.pct(fh.null_false_positive_rate ?? 0, 1) +
-         " of strategies across " + fh.seeds + " seeds (expected: 0). On a world with a real " +
-         "planted edge they accepted " + Z.fmt.pct(fh.planted_detection_rate, 1) +
-         " — so they fail closed, but they are underpowered. The fixture's own +P&L is a plumbing " +
-         "result, not evidence.")
-      : "The harness has not been run in this build.";
-
-    const ranked = lab.leaderboard;
-    const s0 = ranked.find((r) => r.strategy_id === "S0_null_control");
-    Z.q("lab-summary").textContent =
-      ranked.length + " strategies graded, " + lab.prereg_verified + " pre-registrations verified. " +
-      (s0 ? "The null control fails the edge gate (" +
-        (s0.gates.find((g) => g.name === "G2_wilson_edge").passed ? "did not" : "correctly rejected") +
-        "); see the falsification audit for the power measurement behind that claim." : "");
-
-    const cal = val.gate_calibration || {};
-    Z.q("val-summary").textContent =
-      "Estimator disagreement headline, ρ-priced parlays, and a " +
-      (val.robustness_attacks || []).length + "-attack robustness review. Gate calibration: null rejected = " +
-      String(cal.null_control_rejected_by_edge_gate) + ", false negatives " + cal.false_negative_count + ".";
-
-    const kv = Z.q("build-kv");
-    const rows = [
-      ["Built at", Z.fmt.ts(status.generated_at)],
-      ["Build hash", status.build_hash],
-      ["Data files", Object.keys(status.data_files).join(", ")],
-      ["Source", "github.com/itchywonton558-del/Zencoryx3"],
-    ];
-    rows.forEach(([k, v]) => {
-      kv.appendChild(Z.el("dt", { text: k }));
-      kv.appendChild(Z.el("dd", { class: k === "Build hash" ? "mono" : "", text: v }));
-    });
-  } catch (e) {
-    Z.fail(Z.q("gate-banner"), e);
-  }
-})();
-</script>
+<script src="assets/js/command_center.js"></script>
 </body>
 </html>

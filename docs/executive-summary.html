@@ -24,6 +24,33 @@
 
   <div class="grid cols-4" id="es-stats" style="margin-bottom:20px"></div>
 
+  <div class="card" style="margin-bottom:20px;border-color:rgba(74,222,128,.35)">
+    <h3>Live Status Update · 2026-12-18T23:55Z <span class="badge verified">UPDATED</span></h3>
+    <p class="small">
+      Historical sections below preserve the 2026-12-17 baseline. Current verified/observed state read
+      verbatim from <code>docs/data/command_center.json</code> (built by
+      <code>scripts/build_command_center.py</code>, 0 errors, 17 fresh / 2 aging / 0 stale feeds):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surface / Class</th><th>Current observed value</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr class="row-ok"><td><strong>Kalshi demo (OBSERVED)</strong></td><td>HTTP 200 <code>auth_ok: true</code> · <strong>$4,979.97</strong> cash · $14.12 value · 18 positions · 5 settled (+$0.42 net, $0.16 fees, gate 5/200) · 168 verified ledger entries</td><td class="mono small">data/demo/{probe,portfolio,summary}.json</td></tr>
+          <tr><td><strong>Paper tracker (SIMULATED)</strong></td><td>1,542 markets seen · 16 entries (15 settled, 1 open) · −216.25¢ settled; baseline fixture $964.52 (17 trades)</td><td class="mono small">data/site/paper_summary.json</td></tr>
+          <tr><td><strong>Market lab (RECORDED-REPLAY)</strong></td><td>2,358 trades (274 graded) · −11.4% ROI after fees · 0 promising · 0 robust</td><td class="mono small">docs/data/market_lab.json</td></tr>
+          <tr class="row-ok"><td><strong>5-league game logs (OBSERVED)</strong></td><td><strong>107,542 rows</strong> — NBA 10,185 · NFL 427 · NCAAF 73 · NCAAB-M 49,216 · NCAAB-W 47,641</td><td class="mono small">docs/data/game_logs.json</td></tr>
+          <tr><td><strong>Props / Morning props</strong></td><td>32 markets scanned (4 hit 9/10, 2 parlay pool); 23 morning rows, <strong>0 bets</strong>, 1 cond, 5 parlays (DK odds unverified on main; PR #206 open)</td><td class="mono small">docs/data/{props_9of10,morning_props}.json</td></tr>
+          <tr class="row-ok"><td><strong>Kalshi sports capture (LIVE)</strong></td><td>48 markets · 19 jumps ≥ $0.10 · <code>trading_active: true</code></td><td class="mono small">docs/data/kalshi_sports.json</td></tr>
+          <tr><td><strong>Dashboard &amp; governance</strong></td><td>41/41 HTML pages indexed on <a href="index.html">Command Center</a> · 12/23 sources validated · 33 flagged (4 high, 23 med, 6 low)</td><td class="mono small">docs/data/command_center.json</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin:8px 0 0">
+      No profitability claim is made: replays are negative after fees and the 5/200 demo sample is too small.
+      Still needed: rotate the chat-exposed key (<code>X24-37</code>), deploy hardened Supabase <code>zencoryx3-demo</code> v17 via CLI, and review DraftKings PR #206.
+    </p>
+  </div>
+
   <h2>What exists now</h2>
   <div class="table-wrap">
     <table>
@@ -190,14 +217,14 @@
 <script>
 (async function () {
   try {
-    const s = await Z.data("status.json");
-    const p = await Z.data("paper.json");
-    const f = await Z.data("flagged.json");
+    const cc = await Z.data("command_center.json");
+    const bal = cc.demo && cc.demo.balance_dollars !== null ? Z.fmt.usd(Number(cc.demo.balance_dollars)) : "—";
+    const sev = (cc.surfaces && cc.surfaces.flagged_by_severity) || {};
     Z.stats(Z.q("es-stats"), [
-      { label: "Picks published", value: s.counts.picks_published, sub: "gated surface", tone: "warn" },
-      { label: "Sources verified", value: s.counts.sources_validated + "/" + s.counts.sources_registered, sub: "official", tone: "bad" },
-      { label: "Paper equity", value: Z.fmt.usd(p.report.equity), sub: p.report.trades + " simulated trades", tone: "sim" },
-      { label: "Flagged items", value: f.count, sub: f.by_severity.high + " high severity", tone: "bad" },
+      { label: "Demo balance (OBSERVED)", value: bal, sub: (cc.demo.positions_count ?? "—") + " pos · HTTP " + (cc.demo.auth_status ?? "—"), tone: cc.demo.auth_ok ? "ok" : "warn" },
+      { label: "Game log rows", value: (cc.sports.total_game_log_rows ?? 0).toLocaleString("en-US"), sub: "5/5 leagues", tone: "ok" },
+      { label: "Picks published", value: cc.surfaces.picks_published ?? 0, sub: "gated · DK pending on main", tone: "warn" },
+      { label: "Flagged items", value: cc.surfaces.flagged_count ?? "—", sub: (sev.high ?? 0) + " high severity", tone: "bad" },
     ]);
   } catch (e) {
     Z.fail(Z.q("es-stats"), e);

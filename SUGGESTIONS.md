@@ -130,3 +130,20 @@
 - **S-98: Jump-annotation feed tied to the falsification log.** Every ≥10¢ move on tracked markets
   gets a row: timestamp, before/after price, suspected cause (game clock event, injury wire,
   resolution window) with a link or blank+flag. Feeds both the dashboard and the reversion research.
+
+
+---
+
+## Status updates & new live/interactivity ideas — 2026-12-18T23:55Z (`arena-1b496f4e`)
+
+| # | Suggestion | Status | Implemented / detail |
+|---|---|---|---|
+| D13 | Keyboard shortcuts for trader navigation (`1`–`6`) | done (partial; mobile responsive polish still open) | `docs/assets/js/command_center.js` (`1` Dashboard, `2` Live tracker, `3` Live sports, `4` Morning props, `5` Trade analytics, `6` Flagged) |
+| D15 | Export datasets to JSON for external review | done (JSON links; CSV button still proposed) | `docs/index.html` Data exports section |
+| D16 | Snapshot age / cadence badge on the dashboard | done | `scripts/build_command_center.py` + `docs/data/command_center.json` + `docs/index.html` (`fresh` / `aging` / `stale` / `missing`) |
+| D17 | Surface `paper_summary.json` directly on root dashboard card (alongside separate observed demo card) | done | `docs/index.html` + `docs/assets/js/command_center.js` |
+| D18 | Automated Supabase CLI deploy workflow (`SUPABASE_ACCESS_TOKEN`) for `zencoryx3-demo` with post-deploy health + 405/401 contract probe | proposed | Eliminates MCP 90 KB inline-paste risk for E6-2 |
+| D19 | Live WebSocket / Supabase Realtime ticker stream feeding `kalshi.html` without page reload | proposed | Reuses existing `wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2` spec |
+| D20 | Jump-to-news RSS & official injury diff auto-linker on ≥ `$0.10` move pins | proposed | Turns "cause unverified" jump pins into sourced timestamps |
+| D21 | Nightly auto-mirror from `docs/data/command_center.json` to Notion & Google Sheets | proposed | Replaces hand-maintained snapshots so mirrors never drift from git |
+| D22 | Add the 7 `index-linked` pages into shared `docs/assets/js/site.js` `NAV` + wire `build_command_center.py` into `pages.yml` after PR #205 merges | proposed | Logged as cross-scope request in `COORDINATION.md` |

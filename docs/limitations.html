@@ -231,15 +231,26 @@
         <tr><td class="mono">2026-12-17 00:13</td><td>Linear + Notion connected apps</td><td>5 issues created (X24-37…41); review page created</td><td>mirror status weekly</td></tr>
         <tr><td class="mono">2026-12-17 03:31</td><td><code>python3 tools/falsify.py --days 60 --seeds 8</code>: same strategies and gates against a generator world, a calibrated null, and planted-edge worlds</td><td>generator 71.4% acceptance (tautological), null 0.0%, planted 6¢ edge 21.4%; Monte Carlo power check 80.2% at n=960</td><td>publish on <a href="falsification.html">Falsification audit</a>; fix G3 scoring (F-16)</td></tr>
         <tr><td class="mono">2026-12-17 03:33</td><td><code>pytest tests/ python/tests -q</code> after adding the harness tests</td><td>259 passed</td><td>keep green in CI</td></tr>
-
---- union-merge (integration pass R531-7, block 1): incoming tail kept verbatim ---
-
         <tr><td class="mono">2026-12-17 03:30</td><td>Live fetch of Kalshi docs, demo exchange status, demo markets, NBA schedule, NFL schedules, NCAA MBB scoreboard, NBA injury-report hub (session arena-01bf323f)</td><td>all reachable; signing convention docs-verified; demo exchange <code>trading_active: true</code>; sports series present on demo. Evidence: <code>docs/data/source_validation.json</code></td><td>collector runs to fetch+hash datasets; authenticated call needs rotated key via secrets (X24-37/39)</td></tr>
         <tr><td class="mono">2026-12-17 03:30</td><td>Connector inventory: Supabase, Vercel, Linear, Notion, Google Docs/Drive/Sheets</td><td>Supabase <code>zencoryx-kalshi-demo</code> ACTIVE_HEALTHY; Vercel relay READY with Kalshi env set (bound to Zencoryx2 repo); Linear team X24; Notion hub pages; 20 Drive files, 8 Sheets. Recorded in <code>data/connections.json</code></td><td>decide relay repo binding (L-CONN-01)</td></tr>
         <tr><td class="mono">2026-12-17 03:30</td><td>Secret scan for the chat-pasted Ed25519 key</td><td>key fragment NOT found in tracked files; PEM private-key header hits are code strings + test fixtures only; <code>check-site</code> secret scan 0 hits</td><td>rotate the key anyway — it was pasted in chat again this session (X24-37)</td></tr>
         <tr><td class="mono">2026-12-17 03:30</td><td>Scheduled workflow audit + PR #34 merge conflict</td><td>Main-branch safety revision makes <code>daily.yml</code> read-only: it rebuilds locally and uploads evidence. The earlier branch proposal to commit from daily was superseded. Existing <code>refresh.yml</code> commits <code>docs/data/</code> only when at least one dataset passes freshness/provenance gates.</td><td>Preserved read-only daily workflow + regression test; no direct push or order runner in daily</td></tr>
+        <tr class="row-ok"><td class="mono">2026-12-18 23:55</td><td>Full 8-connector live re-audit &amp; E6-2 bundle check (<code>arena-1b496f4e</code>)</td><td>Supabase <code>feaxzaenefobyfiuyyur</code> ACTIVE_HEALTHY (<code>zencoryx3-demo</code> still v16 pre-hardening; <code>XV3_RELAY_TOKEN</code> set; committed <code>bundle.ts</code> byte-identical 90,382 B sha256 <code>718a96ec…5c756d</code>). Vercel <code>zencoryx3-demo-relay</code> linked to <code>Zencoryx3</code>, prod READY/PROMOTED, SSO protection blocks external probes (302/401). Linear <code>X24-39</code> &amp; <code>X24-42</code> updated; Notion subpage created.</td><td>Deploy hardened v17 via CLI (<code>supabase functions deploy zencoryx3-demo --no-verify-jwt --project-ref feaxzaenefobyfiuyyur</code>); rotate key (<code>X24-37</code>); decide Vercel legacy project cleanup.</td></tr>
       </tbody>
     </table>
+  </div>
+  <h2>Live connected-apps status (2026-12-18T23:55Z)</h2>
+  <div class="card" style="margin-bottom:16px">
+    <p class="small">
+      All 8 connectors (<code>supabase</code>, <code>vercel</code>, <code>notion</code>, <code>linear</code>,
+      <code>google_docs</code>, <code>google_drive</code>, <code>google_sheets</code>, <code>google_slides</code>)
+      are <strong>enabled</strong>. No secret values were read or committed.
+      Note: the top banner above reflects the sandbox's own egress rule (no direct sports/Kalshi access from bash);
+      GitHub Actions runners <em>do</em> reach Kalshi demo (<code>data/demo/probe.json</code>: HTTP 200, <code>auth_ok: true</code>, $4,982.22).
+      Inline 90&nbsp;KB MCP upload of <code>bundle.ts</code> to Supabase was deliberately skipped because
+      <code>get_edge_function</code> truncates its response and prevents post-upload SHA verification of vendored Ed25519 code.
+      Full matrix lives in <code>LIMITATIONS.md</code> §9 and <code>reports/session-1b496f4e-2026-12-18.md</code>.
+    </p>
   </div>
   <h2>Archived work from earlier sessions</h2>
   <div class="card">

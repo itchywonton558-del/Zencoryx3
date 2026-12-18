@@ -180,9 +180,38 @@
           <td>Rule: paper ledger only; report replay and demo numbers beside it, never inside it.</td>
           <td><span class="badge unverified">open · needs you</span></td>
         </tr>
+        <tr class="row-warn">
+          <td class="mono">Q19</td>
+          <td>Deploy hardened Supabase <code>zencoryx3-demo</code> v17 via CLI or add <code>SUPABASE_ACCESS_TOKEN</code>?</td>
+          <td>Live v16 (<code>2026-12-17T18:03Z</code>) lacks POST-only + token gate and <code>auth_mode: "token"</code>; <code>bundle.ts</code> (90,382 B) cannot be SHA-verified after an inline MCP upload.</td>
+          <td>Have: byte-identical committed <code>bundle.ts</code> (sha256 <code>718a96ec…5c756d</code>) and <code>XV3_RELAY_TOKEN</code> secret configured.</td>
+          <td>Run <code>supabase functions deploy zencoryx3-demo --no-verify-jwt --project-ref feaxzaenefobyfiuyyur</code>.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q20</td>
+          <td>Keep Vercel relay SSO protection &amp; clean up legacy projects (<code>server</code> ERROR, <code>zencoryx-kalshi-demo</code> BLOCKED)?</td>
+          <td><code>zencoryx3-demo-relay</code> SSO protection returns 302/401 to external probes while Supabase + GitHub runners already operate live.</td>
+          <td>Have: live config verified via Vercel connector (2026-12-18T23:55Z).</td>
+          <td>Choose Supabase-only vs Vercel SSO bypass, and archive legacy projects.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q21</td>
+          <td>Export Supabase <code>z7_ticks</code> (762,571 rows, <code>X24-44</code>) for reproducible OOS validation?</td>
+          <td>Time–price research depends on knowing whether historical tick depth is versioned outside the DB.</td>
+          <td>Have: Linear issue <code>X24-44</code> opened; current repo studies use committed JSON captures.</td>
+          <td>Decide versioned Parquet export vs DB-only archive.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
+  <p class="small muted" style="margin:8px 0 16px">
+    <strong>2026-12-18T23:55Z status note:</strong> Signed Kalshi demo read auth (<code>Q2</code>) is now HTTP 200 verified
+    ($4,982.22, 14 positions), though owner key-rotation confirmation (<code>X24-37</code>) remains open. Five-league game logs
+    (<code>Q16</code>) now hold 107,542 rows in <code>docs/data/game_logs.json</code>. DraftKings official capture PR #206 is open for <code>Q1</code>.
+  </p>
 
   <h2>What would change the answer fastest</h2>
   <ol class="prose">

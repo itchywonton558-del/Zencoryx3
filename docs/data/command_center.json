@@ -1,0 +1,1547 @@
+{
+  "schema": "zencoryx3.command_center.v1",
+  "generated_at": "2026-12-18T23:56:51Z",
+  "policy": "Zero inference: every value is read verbatim from committed repo artifacts. Observed demo data, simulated paper data, and recorded-replay data are strictly separated.",
+  "errors": [],
+  "freshness_counts": {
+    "fresh": 17,
+    "aging": 2,
+    "stale": 0,
+    "missing": 0,
+    "unknown": 0
+  },
+  "cadence": [
+    {
+      "id": "demo_probe",
+      "label": "Kalshi demo auth probe",
+      "path": "data/demo/probe.json",
+      "timestamp": "2026-12-18T23:43:19Z",
+      "age_minutes": 13.5,
+      "max_age_minutes": 180,
+      "freshness": "fresh",
+      "data_class": "OBSERVED",
+      "page": "trade-analytics.html",
+      "error": null
+    },
+    {
+      "id": "demo_summary",
+      "label": "Kalshi demo portfolio & ledger",
+      "path": "data/demo/summary.json",
+      "timestamp": "2026-12-18T23:54:38Z",
+      "age_minutes": 2.2,
+      "max_age_minutes": 180,
+      "freshness": "fresh",
+      "data_class": "OBSERVED",
+      "page": "trade-analytics.html",
+      "error": null
+    },
+    {
+      "id": "paper_summary",
+      "label": "Continuous paper tracker summary",
+      "path": "data/site/paper_summary.json",
+      "timestamp": "2026-12-18T23:46:40Z",
+      "age_minutes": 10.2,
+      "max_age_minutes": 180,
+      "freshness": "fresh",
+      "data_class": "SIMULATED",
+      "page": "paper.html",
+      "error": null
+    },
+    {
+      "id": "trade_analytics",
+      "label": "Demo-runner trade analytics",
+      "path": "docs/data/trade_analytics.json",
+      "timestamp": "2026-12-18T23:36:55Z",
+      "age_minutes": 19.9,
+      "max_age_minutes": 180,
+      "freshness": "fresh",
+      "data_class": "OBSERVED",
+      "page": "trade-analytics.html",
+      "error": null
+    },
+    {
+      "id": "kalshi_sports",
+      "label": "Kalshi sports live capture",
+      "path": "docs/data/kalshi_sports.json",
+      "timestamp": "2026-12-18T22:17:37Z",
+      "age_minutes": 99.2,
+      "max_age_minutes": 240,
+      "freshness": "fresh",
+      "data_class": "LIVE",
+      "page": "live-sports.html",
+      "error": null
+    },
+    {
+      "id": "live_console",
+      "label": "Live console snapshot",
+      "path": "docs/data/live_console.json",
+      "timestamp": "2026-12-18T23:05:35Z",
+      "age_minutes": 51.3,
+      "max_age_minutes": 240,
+      "freshness": "fresh",
+      "data_class": "LIVE",
+      "page": "live-console.html",
+      "error": null
+    },
+    {
+      "id": "game_logs",
+      "label": "5-league player game logs",
+      "path": "docs/data/game_logs.json",
+      "timestamp": "2026-12-18T23:28:42Z",
+      "age_minutes": 28.2,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "OBSERVED",
+      "page": "props-board.html",
+      "error": null
+    },
+    {
+      "id": "props_9of10",
+      "label": "9-of-10 props board",
+      "path": "docs/data/props_9of10.json",
+      "timestamp": "2026-12-18T23:28:42Z",
+      "age_minutes": 28.2,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "PROJECTION",
+      "page": "props-board.html",
+      "error": null
+    },
+    {
+      "id": "morning_props",
+      "label": "Morning props workflow",
+      "path": "docs/data/morning_props.json",
+      "timestamp": "2026-12-18T23:36:09Z",
+      "age_minutes": 20.7,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "PROJECTION",
+      "page": "morning-props.html",
+      "error": null
+    },
+    {
+      "id": "edge_board",
+      "label": "Daily edge board",
+      "path": "docs/data/edge_board.json",
+      "timestamp": "2026-12-18T18:02:34Z",
+      "age_minutes": 354.3,
+      "max_age_minutes": 720,
+      "freshness": "fresh",
+      "data_class": "OBSERVED-LIVE",
+      "page": "edge-board.html",
+      "error": null
+    },
+    {
+      "id": "time_price",
+      "label": "Time \u00d7 price replay study",
+      "path": "docs/data/time_price.json",
+      "timestamp": "2026-12-18T23:56:20Z",
+      "age_minutes": 0.5,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "RECORDED-REPLAY",
+      "page": "time-price.html",
+      "error": null
+    },
+    {
+      "id": "time_price_robustness",
+      "label": "Time\u2013price robustness study",
+      "path": "docs/data/time_price_robustness.json",
+      "timestamp": "2026-12-18T23:27:56Z",
+      "age_minutes": 28.9,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "RECORDED-OBSERVATION",
+      "page": "time-price-robustness.html",
+      "error": null
+    },
+    {
+      "id": "market_lab",
+      "label": "Market lab replays",
+      "path": "docs/data/market_lab.json",
+      "timestamp": "2026-12-18T23:48:46Z",
+      "age_minutes": 8.1,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "RECORDED-REPLAY",
+      "page": "market-lab.html",
+      "error": null
+    },
+    {
+      "id": "sources",
+      "label": "Official source registry",
+      "path": "docs/data/sources.json",
+      "timestamp": "2026-12-18T23:46:09Z",
+      "age_minutes": 10.7,
+      "max_age_minutes": 720,
+      "freshness": "fresh",
+      "data_class": "VERIFIED",
+      "page": "sources.html",
+      "error": null
+    },
+    {
+      "id": "flagged",
+      "label": "Flagged for review queue",
+      "path": "docs/data/flagged.json",
+      "timestamp": "2026-12-18T23:46:09Z",
+      "age_minutes": 10.7,
+      "max_age_minutes": 720,
+      "freshness": "fresh",
+      "data_class": "FLAGGED",
+      "page": "flagged.html",
+      "error": null
+    },
+    {
+      "id": "collected_feeds",
+      "label": "Collected official feeds",
+      "path": "docs/data/collected_feeds.json",
+      "timestamp": "2026-12-18T17:50:48Z",
+      "age_minutes": 366.1,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "OBSERVED",
+      "page": "collected-feeds.html",
+      "error": null
+    },
+    {
+      "id": "injuries",
+      "label": "NBA injury report bundle",
+      "path": "docs/data/injuries.json",
+      "timestamp": "2026-12-18T02:06:59Z",
+      "age_minutes": 1309.9,
+      "max_age_minutes": 720,
+      "freshness": "aging",
+      "data_class": "OBSERVED",
+      "page": "injuries.html",
+      "error": null
+    },
+    {
+      "id": "status",
+      "label": "Legacy pipeline status.json",
+      "path": "docs/data/status.json",
+      "timestamp": "2026-12-18T02:06:59Z",
+      "age_minutes": 1309.9,
+      "max_age_minutes": 720,
+      "freshness": "aging",
+      "data_class": "MIXED",
+      "page": "index.html",
+      "error": null
+    },
+    {
+      "id": "verification",
+      "label": "Row-level source verification",
+      "path": "docs/data/verification.json",
+      "timestamp": "2026-12-18T02:01:13.598468+00:00",
+      "age_minutes": 1315.6,
+      "max_age_minutes": 1440,
+      "freshness": "fresh",
+      "data_class": "AUDIT",
+      "page": "verification.html",
+      "error": null
+    }
+  ],
+  "demo": {
+    "data_class": "OBSERVED",
+    "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample \u2014 not evidence of profitability.",
+    "probe_ts": "2026-12-18T23:43:19Z",
+    "base": "https://external-api.demo.kalshi.co",
+    "reachable": true,
+    "auth_ok": true,
+    "auth_status": 200,
+    "balance_cents": 498222,
+    "balance_dollars": "4979.9658",
+    "portfolio_value_cents": 1412,
+    "positions_count": 18,
+    "positions_error": null,
+    "positions": [
+      {
+        "ticker": "KXNFLTOTAL-26DEC25GBCHI-29",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.990000",
+        "fees_paid_dollars": "0.000700",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.990000",
+        "last_updated_ts": "2026-12-18T23:51:00.144604Z"
+      },
+      {
+        "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.510000",
+        "fees_paid_dollars": "0.017500",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.510000",
+        "last_updated_ts": "2026-12-18T23:50:59.953935Z"
+      },
+      {
+        "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.700000",
+        "fees_paid_dollars": "0.014700",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.700000",
+        "last_updated_ts": "2026-12-18T23:47:26.342877Z"
+      },
+      {
+        "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.270000",
+        "fees_paid_dollars": "0.013800",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.270000",
+        "last_updated_ts": "2026-12-18T22:54:35.688191Z"
+      },
+      {
+        "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.020000",
+        "fees_paid_dollars": "0.001400",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.020000",
+        "last_updated_ts": "2026-12-18T23:43:52.880414Z"
+      },
+      {
+        "ticker": "KXHIGHTEWR-26DEC19-B42.5",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.780000",
+        "fees_paid_dollars": "0.012100",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.780000",
+        "last_updated_ts": "2026-12-18T23:13:05.58981Z"
+      },
+      {
+        "ticker": "KXHIGHTATL-26DEC19-B49.5",
+        "position_fp": "2.00",
+        "market_exposure_dollars": "1.120000",
+        "fees_paid_dollars": "0.034600",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "1.120000",
+        "last_updated_ts": "2026-12-18T23:06:16.846517Z"
+      },
+      {
+        "ticker": "KXDEMOFUTHOURLY-26DEC19H00-UP",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.560000",
+        "fees_paid_dollars": "0.000000",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.560000",
+        "last_updated_ts": "2026-12-18T23:05:01.921334Z"
+      },
+      {
+        "ticker": "KXHIGHTPHX-26DEC19-B72.5",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.420000",
+        "fees_paid_dollars": "0.017100",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.420000",
+        "last_updated_ts": "2026-12-18T23:01:32.880658Z"
+      },
+      {
+        "ticker": "KXHIGHTPHX-26DEC19-B74.5",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.690000",
+        "fees_paid_dollars": "0.015000",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.690000",
+        "last_updated_ts": "2026-12-18T23:01:32.729312Z"
+      },
+      {
+        "ticker": "KXCS2GAME-26DEC181400HOTUBBL-BBL",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.060000",
+        "fees_paid_dollars": "0.004000",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.060000",
+        "last_updated_ts": "2026-12-18T22:41:07.923385Z"
+      },
+      {
+        "ticker": "KXBTCD-26DEC1917-T46249.99",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.260000",
+        "fees_paid_dollars": "0.013500",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.260000",
+        "last_updated_ts": "2026-12-18T22:39:48.385931Z"
+      },
+      {
+        "ticker": "KXBTCD-26DEC1917-T46499.99",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.170000",
+        "fees_paid_dollars": "0.009900",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.170000",
+        "last_updated_ts": "2026-12-18T22:39:48.28553Z"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
+        "position_fp": "10.00",
+        "market_exposure_dollars": "5.100000",
+        "fees_paid_dollars": "0.035000",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "5.100000",
+        "last_updated_ts": "2026-12-17T08:10:21.124916Z"
+      },
+      {
+        "ticker": "KXAAAGASW-26DEC21-3.3400",
+        "position_fp": "-1.00",
+        "market_exposure_dollars": "0.360000",
+        "fees_paid_dollars": "0.016200",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.360000",
+        "last_updated_ts": "2026-12-17T07:14:08.970749Z"
+      },
+      {
+        "ticker": "KXBTCY-27JAN0100-B32500",
+        "position_fp": "5.00",
+        "market_exposure_dollars": "0.500000",
+        "fees_paid_dollars": "0.000000",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.500000",
+        "last_updated_ts": "2026-12-15T07:16:24.732279Z"
+      },
+      {
+        "ticker": "KXBTCY-27JAN0100-B37500",
+        "position_fp": "5.00",
+        "market_exposure_dollars": "0.800000",
+        "fees_paid_dollars": "0.000000",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.800000",
+        "last_updated_ts": "2026-12-15T07:16:53.486321Z"
+      },
+      {
+        "ticker": "KXBTCY-27JAN0100-B42500",
+        "position_fp": "5.00",
+        "market_exposure_dollars": "1.300000",
+        "fees_paid_dollars": "0.067400",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "1.300000",
+        "last_updated_ts": "2026-12-14T23:38:33.482531Z"
+      }
+    ],
+    "summary_generated_at": "2026-12-18T23:54:38Z",
+    "filled_or_open": 10,
+    "open_total": 5,
+    "rejected": 12,
+    "fees_usd": 0.16,
+    "net_pnl_usd_settled": 0.42,
+    "gate_status": "insufficient sample (5/200)",
+    "gate_min_settled": 200,
+    "by_topic": {
+      "KXDEMOFUTHOURLY": {
+        "n": 1,
+        "pnl_usd": 0.04,
+        "won": 1
+      },
+      "KXINXU": {
+        "n": 1,
+        "pnl_usd": 0.54,
+        "won": 1
+      },
+      "KXNBAPTS": {
+        "n": 2,
+        "pnl_usd": -0.44,
+        "won": 1
+      },
+      "KXQUICKSETTLE": {
+        "n": 1,
+        "pnl_usd": 0.28,
+        "won": 1
+      }
+    },
+    "ledger": {
+      "entries": 168,
+      "head": "9ec2220661de36d0c75a543b2c1c357f6ccb0de062b15bbe04de08851e2520fa",
+      "verifies": true
+    },
+    "analytics_rows": 84,
+    "analytics_evidence": {
+      "rejected-observe": 12,
+      "settled-verified": 4,
+      "no-fill": 53,
+      "resting": 13,
+      "filled-unsettled": 2
+    }
+  },
+  "paper": {
+    "continuous": {
+      "data_class": "SIMULATED",
+      "generated_at": "2026-12-18T23:46:40Z",
+      "strategy_id": "kalshi_jump_reversion_v2",
+      "markets_seen": 1542,
+      "entries_total": 16,
+      "settled_total": 15,
+      "open_total": 1,
+      "net_pnl_cents_settled": -216.25,
+      "open_mtm_cents_vs_bid": 0.0,
+      "gates": {
+        "min_settled_bets": 200,
+        "status": "insufficient sample",
+        "note": "Gate is a sample-size gate only. Statistical significance is NOT established at small n."
+      },
+      "disclaimer": "Demo/paper results. Simulated fills at displayed ask; no market impact modeled. Not evidence of profitability."
+    },
+    "baseline_fixture": {
+      "data_class": "SIMULATED",
+      "generated_at": "2026-12-18T02:06:59Z",
+      "report": {
+        "starting_cash": 1000.0,
+        "cash": 751.77,
+        "equity": 964.52,
+        "trades": 17,
+        "open_trades": 17,
+        "graded_trades": 0,
+        "wins": 0,
+        "staked": 248.23,
+        "returned": 0.0,
+        "realized_pnl": 0.0,
+        "roi": -1.0,
+        "total_fees": 6.93,
+        "partial_fills": 0,
+        "luck": {
+          "wins": 0.0,
+          "expected": 0.0,
+          "z": 0.0,
+          "p_value": 1.0,
+          "n": 0.0
+        },
+        "by_strategy": [
+          {
+            "strategy_id": "S1_nine_of_ten",
+            "trades": 3,
+            "graded": 0,
+            "wins": 0,
+            "staked": 23.05,
+            "returned": 0.0,
+            "fees": 0.85,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "strategy_id": "S3_b2b_road_fade",
+            "trades": 3,
+            "graded": 0,
+            "wins": 0,
+            "staked": 39.05,
+            "returned": 0.0,
+            "fees": 0.81,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "strategy_id": "S4_rho_parlay_2leg",
+            "trades": 5,
+            "graded": 0,
+            "wins": 0,
+            "staked": 107.8,
+            "returned": 0.0,
+            "fees": 3.05,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "strategy_id": "S5_disagreement_veto",
+            "trades": 3,
+            "graded": 0,
+            "wins": 0,
+            "staked": 42.8,
+            "returned": 0.0,
+            "fees": 1.12,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "strategy_id": "S6_market_anchor_prior",
+            "trades": 3,
+            "graded": 0,
+            "wins": 0,
+            "staked": 28.6,
+            "returned": 0.0,
+            "fees": 1.1,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          }
+        ],
+        "by_category": [
+          {
+            "category": "canvas",
+            "trades": 4,
+            "graded": 0,
+            "wins": 0,
+            "staked": 51.4,
+            "returned": 0.0,
+            "fees": 1.11,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "category": "nba",
+            "trades": 2,
+            "graded": 0,
+            "wins": 0,
+            "staked": 31.5,
+            "returned": 0.0,
+            "fees": 0.64,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "category": "ncaab-m",
+            "trades": 2,
+            "graded": 0,
+            "wins": 0,
+            "staked": 17.05,
+            "returned": 0.0,
+            "fees": 0.68,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "category": "ncaab-w",
+            "trades": 2,
+            "graded": 0,
+            "wins": 0,
+            "staked": 18.2,
+            "returned": 0.0,
+            "fees": 0.51,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "category": "ncaaf",
+            "trades": 3,
+            "graded": 0,
+            "wins": 0,
+            "staked": 35.15,
+            "returned": 0.0,
+            "fees": 1.45,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "category": "nfl",
+            "trades": 4,
+            "graded": 0,
+            "wins": 0,
+            "staked": 88.0,
+            "returned": 0.0,
+            "fees": 2.54,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          }
+        ],
+        "by_settlement_data_class": [
+          {
+            "settlement_data_class": "None",
+            "trades": 17,
+            "graded": 0,
+            "wins": 0,
+            "staked": 241.3,
+            "returned": 0.0,
+            "fees": 6.93,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          }
+        ],
+        "by_market_type": [
+          {
+            "market_type": "parlay",
+            "trades": 5,
+            "graded": 0,
+            "wins": 0,
+            "staked": 48.85,
+            "returned": 0.0,
+            "fees": 1.53,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "market_type": "player_prop",
+            "trades": 3,
+            "graded": 0,
+            "wins": 0,
+            "staked": 44.65,
+            "returned": 0.0,
+            "fees": 1.25,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "market_type": "spread",
+            "trades": 5,
+            "graded": 0,
+            "wins": 0,
+            "staked": 76.2,
+            "returned": 0.0,
+            "fees": 1.77,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          },
+          {
+            "market_type": "total",
+            "trades": 4,
+            "graded": 0,
+            "wins": 0,
+            "staked": 71.6,
+            "returned": 0.0,
+            "fees": 2.38,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          }
+        ],
+        "by_league": [
+          {
+            "league": "SIM",
+            "trades": 17,
+            "graded": 0,
+            "wins": 0,
+            "staked": 241.3,
+            "returned": 0.0,
+            "fees": 6.93,
+            "pnl": 0.0,
+            "roi": -1.0,
+            "win_rate": null
+          }
+        ],
+        "fee_breakdown": [
+          {
+            "coefficient": 0.0,
+            "fees": 0.0,
+            "net": 0.0,
+            "note": "fee schedule unverified against Kalshi's published table"
+          },
+          {
+            "coefficient": 0.035,
+            "fees": 3.5,
+            "net": -3.5,
+            "note": "fee schedule unverified against Kalshi's published table"
+          },
+          {
+            "coefficient": 0.07,
+            "fees": 6.93,
+            "net": -6.93,
+            "note": "fee schedule unverified against Kalshi's published table"
+          }
+        ]
+      }
+    },
+    "pipeline_ledger": {
+      "data_class": "SIMULATED",
+      "entry_count": 23,
+      "verification": {
+        "ok": true,
+        "entries": 23,
+        "head": "d61719966ac0176f42b26e6e3a5385f993c672fb171636a253976959ea64f61a",
+        "problems": [],
+        "sealed_picks": 17,
+        "settled_picks": 6,
+        "unsettled": [
+          "SIM-PICK-0001",
+          "SIM-PICK-0002",
+          "SIM-PICK-0003",
+          "SIM-PICK-0004",
+          "SIM-PICK-0005",
+          "SIM-PICK-0006",
+          "SIM-PICK-0007",
+          "SIM-PICK-0008",
+          "SIM-PICK-0009",
+          "SIM-PICK-0010",
+          "SIM-PICK-0011",
+          "SIM-PICK-0012",
+          "SIM-PICK-0013",
+          "SIM-PICK-0014",
+          "SIM-PICK-0015",
+          "SIM-PICK-0016",
+          "SIM-PICK-0017"
+        ],
+        "merkle_root": "6369209acfae6b244e556364d5600336cb1722a8ff5a66832dcfb6042e17c055"
+      }
+    }
+  },
+  "surfaces": {
+    "picks_published": 0,
+    "picks_publishable": false,
+    "picks_blockers": [
+      {
+        "strategy_id": "S1_nine_of_ten",
+        "gates_passed": "8/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ]
+        ]
+      },
+      {
+        "strategy_id": "S2_minutes_redistribution",
+        "gates_passed": "8/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ]
+        ]
+      },
+      {
+        "strategy_id": "S4_rho_parlay_2leg",
+        "gates_passed": "8/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ]
+        ]
+      },
+      {
+        "strategy_id": "S3_b2b_road_fade",
+        "gates_passed": "8/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ]
+        ]
+      },
+      {
+        "strategy_id": "S5_disagreement_veto",
+        "gates_passed": "7/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data",
+          "G2_wilson_edge"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ],
+          [
+            "Wilson lower bound 0.4835 vs break-even 0.5000; raw edge +0.0325 vs required +0.0300"
+          ]
+        ]
+      },
+      {
+        "strategy_id": "S0_null_control",
+        "gates_passed": "7/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data",
+          "G2_wilson_edge"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ],
+          [
+            "Wilson lower bound 0.4686 vs break-even 0.5000; raw edge +0.0175 vs required +0.0300"
+          ]
+        ]
+      },
+      {
+        "strategy_id": "S6_market_anchor_prior",
+        "gates_passed": "5/9",
+        "publishable": false,
+        "blocking": [
+          "G0_observed_data",
+          "G2_wilson_edge",
+          "G3_out_of_sample",
+          "G4_luck_band"
+        ],
+        "reasons": [
+          [
+            "data_class is SIMULATED: simulated results are never publishable"
+          ],
+          [
+            "Wilson lower bound 0.4935 vs break-even 0.5400; raw edge +0.0025 vs required +0.0300"
+          ],
+          [
+            "oos share 0.35 (need 0.30), oos edge -0.0186"
+          ],
+          [
+            "max |luck z| 2.14 outside \u00b12.00: the result leans on noise"
+          ]
+        ]
+      }
+    ],
+    "slate_generated_at": "2026-12-18T02:06:59Z",
+    "slate_gates_total": 8,
+    "slate_gates_pass": 1,
+    "sources_registered": 23,
+    "sources_validated": 12,
+    "sources_probe_checked_at": "2026-12-17T23:59:27Z",
+    "sources_probe_reachable": 7,
+    "sources_probe_probed": 7,
+    "flagged_count": 37,
+    "flagged_by_severity": {
+      "high": 4,
+      "medium": 25,
+      "low": 8
+    },
+    "verification_generated_at": "2026-12-18T02:01:13.598468+00:00",
+    "verification_summary": {
+      "data_rows": 1360,
+      "rows_without_source": 1028,
+      "rows_unverified": 332,
+      "rows_off_allowlist": 4,
+      "broken_links": 0
+    },
+    "legacy_status_generated_at": "2026-12-18T02:06:59Z",
+    "legacy_status_build_hash": "fb6437b54488088b28223fc7212d5a290741eac229389101b884c90646db0be5"
+  },
+  "sports": {
+    "total_game_log_rows": 107542,
+    "matched_prop_players": 32,
+    "leagues_with_logs": [
+      "nba",
+      "ncaab_m",
+      "ncaab_w",
+      "ncaaf",
+      "nfl"
+    ],
+    "leagues": [
+      {
+        "key": "nba",
+        "label": "NBA",
+        "game_log_rows": 10185,
+        "kalshi_capture_markets": 1674,
+        "edge_selected_markets": 6,
+        "edge_status": "OBSERVED",
+        "series_live": "5/6",
+        "edge_flag": null,
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18CHISAS-CHIMBUZELIS14-4"
+      },
+      {
+        "key": "nfl",
+        "label": "NFL",
+        "game_log_rows": 427,
+        "kalshi_capture_markets": 724,
+        "edge_selected_markets": 4,
+        "edge_status": "PARTIAL",
+        "series_live": "3/5",
+        "edge_flag": "INCOMPLETE_SELECTED_COVERAGE:player_prop",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF"
+      },
+      {
+        "key": "ncaaf",
+        "label": "NCAAF",
+        "game_log_rows": 73,
+        "kalshi_capture_markets": 78,
+        "edge_selected_markets": 10,
+        "edge_status": "PARTIAL",
+        "series_live": "1/1",
+        "edge_flag": "INCOMPLETE_SELECTED_COVERAGE:player_prop",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-ALA"
+      },
+      {
+        "key": "ncaab_m",
+        "label": "NCAAB (Men)",
+        "game_log_rows": 49216,
+        "kalshi_capture_markets": 0,
+        "edge_selected_markets": 0,
+        "edge_status": "UNVERIFIED",
+        "series_live": "1/2",
+        "edge_flag": "NO_VERIFIED_MARKET_ROWS_IN_LATEST_CAPTURE",
+        "source_url": null,
+        "verified_label": "UNVERIFIED"
+      },
+      {
+        "key": "ncaab_w",
+        "label": "NCAAB (Women)",
+        "game_log_rows": 47641,
+        "kalshi_capture_markets": 400,
+        "edge_selected_markets": 0,
+        "edge_status": "UNVERIFIED",
+        "series_live": "1/2",
+        "edge_flag": "NO_VERIFIED_MARKET_ROWS_IN_LATEST_CAPTURE",
+        "source_url": null,
+        "verified_label": "UNVERIFIED"
+      }
+    ],
+    "props_9of10": {
+      "generated_at": "2026-12-18T23:28:42Z",
+      "verified": false,
+      "counts": {
+        "markets_scanned": 32,
+        "projection_publishable": 0,
+        "nine_of_ten": 4,
+        "blank": 32
+      },
+      "parlay_pool_count": 2
+    },
+    "morning_props": {
+      "generated_at": "2026-12-18T23:36:09Z",
+      "date": "2026-12-17",
+      "counts": {
+        "rows": 23,
+        "bets": 0,
+        "conditional": 1,
+        "parlays": 5
+      },
+      "dk_odds_captured": false,
+      "dk_odds_flag": "IRR-DK-ODDS",
+      "injury_revision_time_et": "12/17/26 10:00 AM",
+      "injury_retrieved_at_utc": "2026-12-17T15:47:00Z"
+    },
+    "injuries": {
+      "generated_at": "2026-12-18T02:06:59Z",
+      "status": "VERIFIED",
+      "report_revision_time": "2026-12-17 12:45 PM ET",
+      "retrieval_time": "2026-12-17T20:40:15Z",
+      "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+      "hub_url": "https://www.nba.com/players/injury-report",
+      "reports_archived": 20,
+      "latest_rows": 46,
+      "status_changes": 2
+    },
+    "collected_feeds": {
+      "generated_at": "2026-12-18T17:50:48Z",
+      "rows_total": 4526,
+      "flag_count": 0,
+      "dropped_incomplete": 0
+    },
+    "kalshi_capture": {
+      "generated_at": "2026-12-18T22:17:37Z",
+      "data_class": "LIVE",
+      "environment": "demo",
+      "exchange_http": 200,
+      "trading_active": true,
+      "leagues_count": 6,
+      "markets_count": 48,
+      "jumps_count": 19,
+      "live_console_counts": {
+        "markets": 48,
+        "history_points": 4230,
+        "jumps": 19,
+        "resolutions": 50,
+        "jump_history_crosscheck": {
+          "match": 15,
+          "unavailable": 4
+        },
+        "jumps_below_threshold_in_source": 0
+      }
+    }
+  },
+  "research": {
+    "time_price": {
+      "generated_at": "2026-12-18T23:56:20Z",
+      "data_class": "RECORDED-REPLAY",
+      "window": {
+        "series_first_ts": "2026-12-16T12:00:00Z",
+        "series_last_ts": "2026-12-18T23:46:40Z",
+        "series_hours": 59.78,
+        "resolved_sample_first_ts": "2026-12-16T14:00:00Z",
+        "resolved_sample_last_ts": "2026-12-18T23:00:00Z",
+        "resolved_sample_hours": 57.0
+      },
+      "inventory": {
+        "tickers": 8085,
+        "tickers_multi_point": 2801,
+        "points_total": 22264,
+        "points_dropped_no_price": 7409,
+        "resolved_markets": 144,
+        "resolved_markets_used": 144,
+        "resolved_events_used": 191,
+        "resolved_observations": 783,
+        "jump_threshold_cents": 10.0,
+        "min_obs_tested": 25,
+        "min_events_tested": 15,
+        "bootstrap_iterations": 2000,
+        "bootstrap_seed": 20261218
+      }
+    },
+    "time_price_robustness": {
+      "generated_at": "2026-12-18T23:27:56Z",
+      "data_class": "RECORDED-OBSERVATION",
+      "coverage": {
+        "capture_waves": 25,
+        "first_observation_utc": "2026-12-17T00:25:08Z",
+        "last_observation_utc": "2026-12-18T22:59:17Z",
+        "observations": 19728,
+        "distinct_markets": 12623,
+        "markets_observed_once": 8596,
+        "median_wave_gap_min": 62.28,
+        "max_wave_gap_min": 436.98,
+        "consecutive_pairs": 4266,
+        "pairs_gap_le_65min": 2129,
+        "rows_with_both_sides_of_book": 12218,
+        "rows_missing_yes_bid": 7510,
+        "rows_missing_close_time": 0,
+        "no_ask_size_populated": 0,
+        "yes_ask_size_present": 19728,
+        "yes_ask_size_non_integer": 6360,
+        "liquidity_field_verified": false,
+        "missing_field_counts": {
+          "yes_bid_null": 7510
+        }
+      }
+    },
+    "market_lab": {
+      "generated_at": "2026-12-18T23:48:46Z",
+      "data_class": "RECORDED-REPLAY",
+      "totals": {
+        "strategies": 4,
+        "trades": 2358,
+        "graded": 274,
+        "open": 2084,
+        "net_pnl_cents": -2124.09,
+        "staked_cents": 18613.9,
+        "roi": -0.114113,
+        "promising": 0,
+        "robust": 0
+      }
+    },
+    "strategies": {
+      "leaderboard_count": 7,
+      "prereg_verified": 8,
+      "s0_null_control": {
+        "rejected_by_g2": true
+      }
+    },
+    "validation": {
+      "robustness_attacks_count": 10,
+      "gate_calibration": {
+        "edge_strategies_clearing_all_but_G0": [
+          "S1_nine_of_ten",
+          "S2_minutes_redistribution",
+          "S4_rho_parlay_2leg",
+          "S3_b2b_road_fade"
+        ],
+        "edge_strategies_failing_a_substantive_gate": {
+          "S5_disagreement_veto": [
+            "G2_wilson_edge"
+          ],
+          "S6_market_anchor_prior": [
+            "G2_wilson_edge",
+            "G3_out_of_sample",
+            "G4_luck_band"
+          ]
+        },
+        "false_negative_count": 2,
+        "false_positive_count": 0,
+        "gates_working": true,
+        "note": "A null strategy that clears G2 would mean the gates have no power. Failures among the planted-edge rows are honest false negatives from sampling noise at this n \u2014 they are reported, not tuned away.",
+        "null_control_failed_gates": [
+          "G0_observed_data",
+          "G2_wilson_edge"
+        ],
+        "null_control_rejected_by_edge_gate": true
+      }
+    },
+    "falsification": {
+      "status": "run",
+      "headline": {
+        "verdict": "fails_closed_underpowered: the gates invented nothing on a calibrated null, but they detect a real planted edge less than half the time",
+        "null_false_positive_rate": 0.0,
+        "null_accepted_per_seed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "planted_detection_rate": 0.2143,
+        "planted_accepted_per_seed": [
+          1,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        "generator_acceptance_rate": 0.7143,
+        "generator_accepted_per_seed": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "seeds": 8
+      }
+    }
+  },
+  "directory": {
+    "page_count": 41,
+    "missing_from_shared_nav": [
+      "collected-feeds.html",
+      "live-console.html",
+      "performance-audit-5978f553.html",
+      "review-2f6d5539.html",
+      "review-432106bb.html",
+      "session-83f3916d.html",
+      "temporal-research.html"
+    ],
+    "categories": [
+      "Overview",
+      "Surfaces",
+      "Sports Data",
+      "Markets & Trading",
+      "Research & Audits",
+      "Project & Governance",
+      "Other"
+    ],
+    "pages": [
+      {
+        "file": "executive-summary.html",
+        "title": "Executive summary",
+        "category": "Overview",
+        "description": "One-page current state across data, demo trading, and research",
+        "in_shared_nav": true,
+        "bytes": 16806
+      },
+      {
+        "file": "index.html",
+        "title": "Dashboard",
+        "category": "Overview",
+        "description": "Live command center, freshness badges, and full directory",
+        "in_shared_nav": true,
+        "bytes": 8215
+      },
+      {
+        "file": "methodology.html",
+        "title": "Methodology",
+        "category": "Overview",
+        "description": "Hypothesis, statistical gates, estimators, and settlement rules",
+        "in_shared_nav": true,
+        "bytes": 8932
+      },
+      {
+        "file": "flagged.html",
+        "title": "Flagged for review",
+        "category": "Surfaces",
+        "description": "All irregularities, unverified claims, and open risks",
+        "in_shared_nav": true,
+        "bytes": 3429
+      },
+      {
+        "file": "morning-props.html",
+        "title": "Morning props",
+        "category": "Surfaces",
+        "description": "Morning props workflow (9-of-10 + DK comparison)",
+        "in_shared_nav": true,
+        "bytes": 9841
+      },
+      {
+        "file": "picks.html",
+        "title": "Picks (gated)",
+        "category": "Surfaces",
+        "description": "Gated bet surface with rotation availability column",
+        "in_shared_nav": true,
+        "bytes": 6141
+      },
+      {
+        "file": "projections.html",
+        "title": "Projections (safe)",
+        "category": "Surfaces",
+        "description": "Safe model projections with no prices mixed in",
+        "in_shared_nav": true,
+        "bytes": 6327
+      },
+      {
+        "file": "props-board.html",
+        "title": "9-of-10 board (evidence)",
+        "category": "Surfaces",
+        "description": "9-of-10 evidence board with game-log backing",
+        "in_shared_nav": true,
+        "bytes": 2880
+      },
+      {
+        "file": "props.html",
+        "title": "Daily props & parlays",
+        "category": "Surfaces",
+        "description": "Daily player props & \u03c1-adjusted parlays",
+        "in_shared_nav": true,
+        "bytes": 3955
+      },
+      {
+        "file": "collected-feeds.html",
+        "title": "Collected feeds",
+        "category": "Sports Data",
+        "description": "Raw collected official feeds archive and parity checks",
+        "in_shared_nav": false,
+        "bytes": 9156
+      },
+      {
+        "file": "injuries.html",
+        "title": "Injuries",
+        "category": "Sports Data",
+        "description": "Official injury report PDFs with revision + retrieval times",
+        "in_shared_nav": true,
+        "bytes": 7780
+      },
+      {
+        "file": "rotations.html",
+        "title": "Rotations",
+        "category": "Sports Data",
+        "description": "Top-8 + replacement minutes redistribution",
+        "in_shared_nav": true,
+        "bytes": 4434
+      },
+      {
+        "file": "slate.html",
+        "title": "Slate & results",
+        "category": "Sports Data",
+        "description": "Pipeline slate gates and official result feed status",
+        "in_shared_nav": true,
+        "bytes": 4901
+      },
+      {
+        "file": "verified-slate.html",
+        "title": "Verified slate (live)",
+        "category": "Sports Data",
+        "description": "Live verified slate across scheduled games",
+        "in_shared_nav": true,
+        "bytes": 17528
+      },
+      {
+        "file": "cross-venue.html",
+        "title": "Cross-venue check",
+        "category": "Markets & Trading",
+        "description": "DraftKings vs Kalshi cross-venue check",
+        "in_shared_nav": true,
+        "bytes": 4369
+      },
+      {
+        "file": "edge-board.html",
+        "title": "Daily edge board",
+        "category": "Markets & Trading",
+        "description": "Daily edge board and league market coverage",
+        "in_shared_nav": true,
+        "bytes": 8647
+      },
+      {
+        "file": "events.html",
+        "title": "Events & settlement",
+        "category": "Markets & Trading",
+        "description": "Market lifecycle and official settlement tracking",
+        "in_shared_nav": true,
+        "bytes": 5472
+      },
+      {
+        "file": "kalshi.html",
+        "title": "Live tracker",
+        "category": "Markets & Trading",
+        "description": "Live price-vs-time chart, order-book ladder & \u2265$0.10 jumps",
+        "in_shared_nav": true,
+        "bytes": 6551
+      },
+      {
+        "file": "ledger.html",
+        "title": "Ledger",
+        "category": "Markets & Trading",
+        "description": "Tamper-evident hash-chained ledger verification",
+        "in_shared_nav": true,
+        "bytes": 6245
+      },
+      {
+        "file": "live-console.html",
+        "title": "Live console",
+        "category": "Markets & Trading",
+        "description": "Interactive live console over captured Kalshi feeds",
+        "in_shared_nav": false,
+        "bytes": 4565
+      },
+      {
+        "file": "live-sports.html",
+        "title": "Live sports board",
+        "category": "Markets & Trading",
+        "description": "Captured Kalshi demo sports board by league",
+        "in_shared_nav": true,
+        "bytes": 11302
+      },
+      {
+        "file": "paper.html",
+        "title": "Paper portfolio",
+        "category": "Markets & Trading",
+        "description": "Simulated paper portfolio (separate from demo orders)",
+        "in_shared_nav": true,
+        "bytes": 5992
+      },
+      {
+        "file": "trade-analytics.html",
+        "title": "Trade analytics",
+        "category": "Markets & Trading",
+        "description": "Breakdown of 84 demo-runner rows by type & evidence",
+        "in_shared_nav": true,
+        "bytes": 5719
+      },
+      {
+        "file": "falsification.html",
+        "title": "Falsification audit",
+        "category": "Research & Audits",
+        "description": "Gate calibration against null and planted-edge worlds",
+        "in_shared_nav": true,
+        "bytes": 11276
+      },
+      {
+        "file": "market-lab.html",
+        "title": "Market lab",
+        "category": "Research & Audits",
+        "description": "Recorded-replay strategy lab (after fees)",
+        "in_shared_nav": true,
+        "bytes": 15540
+      },
+      {
+        "file": "performance-audit-5978f553.html",
+        "title": "Performance evidence audit",
+        "category": "Research & Audits",
+        "description": "Independent performance evidence audit (5978f553)",
+        "in_shared_nav": false,
+        "bytes": 7573
+      },
+      {
+        "file": "review-2f6d5539.html",
+        "title": "2F next-quote evidence review",
+        "category": "Research & Audits",
+        "description": "Next-quote evidence review (2f6d5539)",
+        "in_shared_nav": false,
+        "bytes": 7321
+      },
+      {
+        "file": "review-432106bb.html",
+        "title": "Time\u2194price study (432106bb)",
+        "category": "Research & Audits",
+        "description": "Time\u2194price pre-registered study (432106bb)",
+        "in_shared_nav": false,
+        "bytes": 5009
+      },
+      {
+        "file": "session-83f3916d.html",
+        "title": "Session arena-83f3916d \u00b7 verification & live dashboard",
+        "category": "Research & Audits",
+        "description": "Session 83f3916d verification & live snapshot",
+        "in_shared_nav": false,
+        "bytes": 8321
+      },
+      {
+        "file": "strategies.html",
+        "title": "Strategy leaderboard",
+        "category": "Research & Audits",
+        "description": "Pre-registered strategy leaderboard and gate checks",
+        "in_shared_nav": true,
+        "bytes": 5412
+      },
+      {
+        "file": "temporal-research.html",
+        "title": "Time \u00d7 price research",
+        "category": "Research & Audits",
+        "description": "Temporal research study on Kalshi contract behavior",
+        "in_shared_nav": false,
+        "bytes": 4372
+      },
+      {
+        "file": "time-price-robustness.html",
+        "title": "Time\u2013price robustness",
+        "category": "Research & Audits",
+        "description": "Out-of-sample robustness cuts and liquidity limits",
+        "in_shared_nav": true,
+        "bytes": 5941
+      },
+      {
+        "file": "time-price.html",
+        "title": "Time \u00d7 price study",
+        "category": "Research & Audits",
+        "description": "Time \u00d7 price dynamics and calibration study",
+        "in_shared_nav": true,
+        "bytes": 8249
+      },
+      {
+        "file": "validation.html",
+        "title": "Validation & robustness",
+        "category": "Research & Audits",
+        "description": "Estimator disagreement, \u03c1-parlays, and attack review",
+        "in_shared_nav": true,
+        "bytes": 6912
+      },
+      {
+        "file": "verification.html",
+        "title": "Verification audit",
+        "category": "Research & Audits",
+        "description": "Source-URL & allowlist audit across data tables",
+        "in_shared_nav": true,
+        "bytes": 4278
+      },
+      {
+        "file": "coordination.html",
+        "title": "Coordination",
+        "category": "Project & Governance",
+        "description": "Parallel-session task board and handoffs",
+        "in_shared_nav": true,
+        "bytes": 4285
+      },
+      {
+        "file": "limitations.html",
+        "title": "Limitations",
+        "category": "Project & Governance",
+        "description": "Connected-tools limitations & maintain log",
+        "in_shared_nav": true,
+        "bytes": 20623
+      },
+      {
+        "file": "questions.html",
+        "title": "Open questions",
+        "category": "Project & Governance",
+        "description": "Open questions required before decisions",
+        "in_shared_nav": true,
+        "bytes": 15746
+      },
+      {
+        "file": "sources.html",
+        "title": "Source registry",
+        "category": "Project & Governance",
+        "description": "Official source registry and reachability probe",
+        "in_shared_nav": true,
+        "bytes": 4674
+      },
+      {
+        "file": "suggestions.html",
+        "title": "Suggestions",
+        "category": "Project & Governance",
+        "description": "Site, modeling, and process suggestions with status",
+        "in_shared_nav": true,
+        "bytes": 23467
+      },
+      {
+        "file": "timeprice.html",
+        "title": "Time\u2013price lab",
+        "category": "Other",
+        "description": "",
+        "in_shared_nav": true,
+        "bytes": 5445
+      }
+    ]
+  }
+}
