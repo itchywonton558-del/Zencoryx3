@@ -55,3 +55,7 @@ data/injuries/pdfs/*.pdf
 # Injury PDFs are stored as JSON snapshots + manifest; raw PDFs optional
 kalshi-key*
 !tests/fixtures/*.pem
+
+# Signal Desk local captures and temporary caches
+data/local/
+data/cache/

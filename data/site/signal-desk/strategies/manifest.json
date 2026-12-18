@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "note": "Strategy registrations are pre-bet, paper-only hypotheses. Hashes pin the exact registration bytes; a new version is required for any change. Git commit history is the public timestamped record.",
+  "strategies": [
+    {
+      "strategy_id": "ncaab-correlated-parlays-v1",
+      "path": "strategies/preregistrations/ncaab-correlated-parlays-v1.json",
+      "sha256": "046b3cb4c4001275db5430075853db2d60e960fef4e50477f7f44b26d3ec7eec"
+    },
+    {
+      "strategy_id": "ncaab-game-lines-v1",
+      "path": "strategies/preregistrations/ncaab-game-lines-v1.json",
+      "sha256": "5a4d5b64938c2435749d5feee20ee1edd4575f9d7bf3c3619696744fc8932ed7"
+    },
+    {
+      "strategy_id": "player-props-minutes-v1",
+      "path": "strategies/preregistrations/player-props-minutes-v1.json",
+      "sha256": "befb6b10eb346a8f604d1fab6f03bf4ef4fd12b4a4fdabc0c482b627b094e208"
+    }
+  ]
+}
