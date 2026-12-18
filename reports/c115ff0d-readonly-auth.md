@@ -39,6 +39,14 @@ The current authoritative artifacts remain **NO BET / NOT CERTIFIED**: `trading_
 
 These are simulated fills on recorded demo prices, not an executable track record. The c115 branch authentication failure and these strategy gates block any c115 demo order. The later successful `main` auth run does not satisfy or promote any strategy gate. No fill, execution P&L, or profitability is claimed.
 
+## Point-in-time GitHub Pages evidence
+
+- The exact PR #183 Pages run `50407876585` was previously cancelled. Descendant run [50408087971](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50408087971) for `9b50ba101fe96cf709d64657b841016254912457` later succeeded.
+- A later Pages run [50410186326](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326) for `816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8` passed tests, build, and its first deploy step. GitHub deployment `8677382013` for that SHA reached **success** at `2026-12-18T23:28:09Z`, then **inactive** at `23:29:32Z` when superseded. Sources: [Pages run](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326) · [deployment status API](https://api.github.com/repos/itchywonton558-del/Zencoryx3/deployments/8677382013/statuses).
+- Hosted probe [50410471264](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410471264) started immediately after that Pages run and completed **success** at `23:28:27Z`. The workflow checks out `github.event.workflow_run.head_sha`; the probe run's **own** `head_sha=720c06b…` is not treated as deployed-SHA proof. The trigger timeline and checkout rule bind this observation to the successful `816c369` Pages run; the raw step log was unavailable.
+- An offline archive of `816c369` passes `tools/pages_probe.py` self-test with **200 expected files**, including `site/arena-03c44f2c-review.html`. The hosted probe's exit-0 contract requires no file/marker failures and at least 50 files. Thus the earlier close-out review was covered by a successful point-in-time live-content probe. The artifact/raw log still ended in storage `EOF`, so no per-file artifact was independently inspected and no artifact totals are invented.
+- This is **not current-content or all-deployers-green proof**. The `816c369` deployment is inactive; separate deployment `8677414170` for non-triggering `720c06b` reports `error`; and later Pages run [50410552461](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410552461) failed at **Tests (fail closed — no deploy on red)** with all deploy steps skipped. Current live content remains unverified.
+
 ## Flagged for review / manual review links
 
 1. **Authentication failure:** a repository administrator can inspect the [run](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332), its status artifact, and [Actions secret configuration](https://github.com/itchywonton558-del/Zencoryx3/settings/secrets/actions). This session does not request or receive secret values.
@@ -47,6 +55,7 @@ These are simulated fills on recorded demo prices, not an executable track recor
 4. **Evidence retrieval limitation:** artifact/log storage redirects returned `EOF`; the precise c115 remote failure reason remains unknown rather than inferred.
 5. **CI blocker:** the exact time–price resolution fingerprint mismatch above is assigned to its owning session/integrator in `COORDINATION.md`. PR #188 must not merge until a fresh combined-tree check is green.
 6. **Order gate:** do not dispatch an order-capable workflow unless authentication succeeds in a fresh read-only run and the applicable frozen strategy, settlement, provenance, and robustness gates independently pass.
-7. **Publication boundary:** this evidence is a GitHub report/JSON artifact. Shared site navigation, generated tables, and the shared Flagged for Review feed were not edited under this session's non-overlap claim.
+7. **Pages irregularity/currentness:** the successful `816c369` deployment is now inactive, a separate `720c06b` deployment reports `error`, and the later Pages run failed closed at tests. Only the point-in-time hosted probe above is claimed; current content and every deployer remain unverified.
+8. **Publication boundary:** this evidence is a GitHub report/JSON artifact. Shared site navigation, generated tables, and the shared Flagged for Review feed were not edited under this session's non-overlap claim.
 
 Machine-readable evidence: [`data/demo_exec/c115ff0d_auth_check.json`](../data/demo_exec/c115ff0d_auth_check.json).

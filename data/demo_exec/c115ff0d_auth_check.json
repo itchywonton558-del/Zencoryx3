@@ -99,6 +99,44 @@
     "Recorded-replay fills are simulated and are not an executable track record.",
     "PR 188 is not mergeable under the repository's green-check requirement while the out-of-scope time-price fingerprint failure remains."
   ],
+  "pages_verification": {
+    "point_in_time_live_content_verified": true,
+    "current_live_content_verified": false,
+    "all_deployers_green": false,
+    "deployed_sha": "816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8",
+    "deployed_sha_binding": "successful triggering Pages run timeline plus workflow checkout of github.event.workflow_run.head_sha; raw step log unavailable",
+    "pages_run_id": 50410186326,
+    "pages_run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326",
+    "pages_run_conclusion": "success",
+    "deployment_id": 8677382013,
+    "deployment_succeeded_at": "2026-12-18T23:28:09Z",
+    "deployment_inactive_at": "2026-12-18T23:29:32Z",
+    "probe_run_id": 50410471264,
+    "probe_run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410471264",
+    "probe_run_conclusion": "success",
+    "probe_completed_at": "2026-12-18T23:28:27Z",
+    "probe_run_own_head_sha": "720c06b8f843199872126536211e7a4e0710ee83",
+    "probe_run_own_head_used_as_deployed_proof": false,
+    "expected_files_at_deployed_sha": 200,
+    "expected_set_self_test": "ok",
+    "includes_closeout_review": "site/arena-03c44f2c-review.html",
+    "probe_exit_contract": "exit 0 requires no file/content-marker failures and at least 50 expected files",
+    "probe_artifact_and_raw_log_inspected": false,
+    "probe_artifact_and_raw_log_error": "storage redirect EOF",
+    "later_pages_run": {
+      "run_id": 50410552461,
+      "head_sha": "b02d6cf9330115bf3c7ebde146beecc388b59cbf",
+      "conclusion": "failure",
+      "failed_step": "Tests (fail closed — no deploy on red)",
+      "deploy_steps_skipped": true
+    },
+    "separate_irregularity": {
+      "deployment_id": 8677414170,
+      "sha": "720c06b8f843199872126536211e7a4e0710ee83",
+      "state": "error",
+      "used_as_content_proof": false
+    }
+  },
   "ci_verification": {
     "head_sha": "435b309938059ba52348791e7fc77d13890db77b",
     "head_status": "exact_tested_head_before_later_evidence_only_rebase",
@@ -152,6 +190,21 @@
     {
       "name": "Reused authentication script",
       "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/20277571c66381eba4776405c3dc884c7d0df887/scripts/kalshi_auth_check.py",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Successful Pages run for deployed sha 816c369",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410186326",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Successful hosted live-content probe",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410471264",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Later fail-closed Pages run",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410552461",
       "retrieved_by_c115": true
     },
     {
