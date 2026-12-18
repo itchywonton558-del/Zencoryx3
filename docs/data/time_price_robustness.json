@@ -1,7 +1,7 @@
 {
  "data_class": "RECORDED-OBSERVATION",
  "version": "1.0.0",
- "generated_at": "2026-12-18T23:37:48Z",
+ "generated_at": "2026-12-18T23:27:56Z",
  "note": "RECORDED-OBSERVATION: descriptive statistics over recorded Kalshi demo top-of-book snapshots plus the exchange's own finalized results. No order was placed, nothing is imputed, and no causal or predictive claim is made. Not a track record and not betting advice.",
  "method": {
   "question": "How do spread, price extremity, price movement per unit time and jump frequency vary with time-to-close and time-of-day, and how does the last observed price before close relate to the official result?",

@@ -4156,6 +4156,24 @@ files or left blank and flagged; no value is inferred; data class is `RECORDED-O
   exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
   materially improve every time-based analysis, including this one. Logged, not edited.
 
+### RP-3 close (arena-68a699b8, 2026-12-18T23:2xZ)
+
+- **Follow-up record PR:** [#191](https://github.com/itchywonton558-del/Zencoryx3/pull/191)
+  (`arena/68a699b8-zencoryx3` → `main`) — CI `tests + site checks` **SUCCESS** on head
+  `2157dc6`, **MERGED** 2026-12-18T23:23:43Z as `d9d908d`. (Non-required `Vercel` check again
+  FAILED on the external `upgradeToPro=build-rate-limit` status; no Vercel project used.)
+- **Pages confirmed:** build API → **`built`** (commit `816c369`, no error) at ~23:27Z.
+- **Live-site probe (browser-level, GitHub-hosted):** run
+  [50410234078](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410234078)
+  **success**, annotation verbatim: `checked 200 files, 200 served correctly, 2/2 content markers`.
+  This session additionally verified offline that all three new files are inside the probe's
+  expected set (`tools/pages_probe.py::expected_files`, 197 entries):
+  `docs/time-price-robustness.html`, `docs/assets/js/time_price_robustness.js`,
+  `docs/data/time_price_robustness.json` — so the probe's 200/200 includes this study's page.
+- **RP-1, RP-2, RP-3: done.** No credential read, no order placed, no strategy registered by this
+  session; flagged items (REQ-RP-01 capture cadence, REQ-RP-02 size-field semantics) remain open
+  for their owners and do not block anything.
+
 ### RP-3 integration record — `arena/68a699b8-zencoryx3` (2026-12-18)
 
 | Item | Result |
