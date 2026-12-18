@@ -2006,7 +2006,7 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 
 | ID | Task | Status | Owner | File scope |
 |---|---|---|---|---|
-| AAA9-01 | Repair the published-row provenance auditor's `source`-URL schema mismatch and add a regression test for injury status-change rows | in progress | `arena/aaa9c200` | `scripts/verify_session_83f3916d.py`, new `tests/test_injury_provenance.py`, this board |
+| AAA9-01 | Repair the published-row provenance auditor's `source`-URL schema mismatch and add a regression test for injury status-change rows | done | `arena/aaa9c200` | `scripts/verify_session_83f3916d.py`, new `tests/test_injury_provenance.py`, this board |
 
 Scope is limited to the auditor and its new test. The two failing rows already contain official
 NBA PDF URLs in `source`; this session does not infer, replace, or refresh any sports value.
@@ -2014,3 +2014,24 @@ The baseline suite result was 500 passed / 1 failed (`test_every_row_sourced_or_
 No Kalshi credential was read, stored, or used. Vercel was inspected read-only; no deployment or
 connector write is claimed. Manual code-review link:
 https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session_83f3916d.py
+
+### AAA9-01 verification and integration record
+
+- Pull request: **#111** — https://github.com/itchywonton558-del/Zencoryx3/pull/111
+- Final local verification on the rebased tree: `pytest tests/ python/tests` — **505 passed**;
+  relay tests — **15 passed**; `pipeline.cli check-site` — **28 pages**, 21 JSON files, 115
+  internal links, 0 secret-scan hits, ledger (25 entries) and 7 pre-registrations verified;
+  headless render — **28/28 pages**; Kalshi tracker assertions and browser ledger recomputation
+  passed.
+- The auditor now accepts compact `source` URLs and validates parsed HTTPS hostnames with
+  official-domain suffix rules. Look-alike domains, userinfo-host tricks, query-string mentions,
+  and non-HTTPS links are rejected. WNBA is recognized as an official host; DraftKings remains
+  explicitly non-allowlisted for review.
+- Existing committed NBA PDF URL for manual review (not re-fetched here):
+  https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf
+- No external sports/DraftKings/Kalshi payload was re-fetched; no picks, demo orders, or profit
+  claims were made. The exposed Kalshi credential was not used or stored and still requires
+  rotation. Vercel was read-only; existing projects linked to other repositories, so no Vercel
+  deployment for this repo is claimed.
+- Integration was rebased onto `origin/main` `126103b` without conflicts. Generated timestamp-only
+  changes were reverted. Merge result and Pages deployment will be appended after the merge.
