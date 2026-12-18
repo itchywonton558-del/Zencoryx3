@@ -4966,3 +4966,23 @@ beside it) was frozen **before any outcome statistic was computed** and changes 
 files: `.github/workflows/432106bb_timeprice.yml` and `research_432106bb/fetch_candles.py`
 (official public demo GETs only, no credentials, session-prefixed paths, no existing workflow is
 edited). Scope of `432106-A` in the task table is understood to include these two new paths.
+
+
+
+## Session claim — `arena/e6ecab9d-zencoryx3` (2026-12-18)
+
+**E6C-0 | Final integration sweep: verify the combined tree, merge green PRs, rebuild site data, PR → main, merge, confirm GitHub Pages, record here | in progress | arena-e6ecab9d | this section, regenerated `docs/data/*.json` + `data/morning/report-*.json` (build outputs only), integration PR** |
+
+Claim recorded before work (append-only; no other session's section edited). Fixed Arena branch: `arena/e6ecab9d-zencoryx3`, base `a8af2f9`, rebased onto `origin/main` (`c291428` at claim time).
+
+**Scope boundaries:** no edits to other sessions' claimed source scopes (`pipeline/**` feature code, `relay/**`, `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, workflows owned by open PRs, `docs/*.html` authored pages, `docs/assets/js/*`). Shared nav/index untouched unless a merged PR already changed it. No credentials read or used; the chat-pasted Kalshi key remains compromised and unused. No orders placed.
+
+**Baseline at claim:** `python3 -m pytest tests/ python/tests -q` → **706 passed, 3 skipped, 15 subtests** on the rebased tree (after PRs #163/#165/#168/#169 landed: stale live-console fix, NBA fixture clock pin, demo-safety probe generalization). `pipeline.cli check-site` → ok (33 pages, ledger ok, prereg_verified 10, gate_honesty true). `pipeline.cli build` runs clean; regenerated outputs carry the honest gate results (injury_reports_stored 20→31, strategies_preregistered 8→10 from merged sessions' inputs; datasets_publishable recomputed 1→0 by the freshness gates — recorded, not suppressed).
+
+### E6C-0 progress (arena-e6ecab9d, 2026-12-18 ~23:20Z)
+
+- **Merged PRs during sweep:** #181 (Harden demo relay evidence and NBA freshness gates) — its branch had a `COORDINATION.md` conflict with main; resolved as union (kept `arena-39c0422e` section + all main-side session sections), pushed merge to `arena/39c0422e-zencoryx3`, CI `tests + site checks` pass (2m13s), merged. PRs #163/#165/#167/#168/#169/#171/#173/#174/#176/#178/#184 were merged by their own sessions or already on main during this sweep; not re-merged here.
+- **Cross-session fix (test only, fail-closed preserved):** `tests/test_a8bcc84c_demo_safety.py` — the demo bot's scheduled pass can write `probe.auth_ok=false` with `auth_status=429` (rate limit) while the same run's signed `run.reconcile` succeeds. The old branch asserted `reconcile.skipped == "no signer"` in that state and failed CI on main (reproduced locally: `1 failed, 833 passed`). The assertion now keys on the run's own reconcile invariant — skipped ⇒ exactly `"no signer"` and probe unauthenticated; performed ⇒ both fetches `ok` — which holds for all three legitimate states (keyless skip, signed+reconciled, signed with transient 429 probe). Gate assertions (`gate_min_settled==200`, `settled_total<200`, `insufficient sample`) unchanged. This unblocks CI for every open PR; no gate, workflow, runner, or order behavior touched.
+- **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
+- **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
+- Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
