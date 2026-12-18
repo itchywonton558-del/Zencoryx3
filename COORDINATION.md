@@ -3251,3 +3251,51 @@ Baseline before edits: Python tests not initially runnable because pytest was ab
 - GitHub Pages deploy after merge: run [50214228473](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214228473) **success**. Pages API latest status: `built`, no error (latest build commit `3a278d6830f810ca9b5834e8b06b979443a8c8d9`). Site URL remains https://itchywonton558-del.github.io/Zencoryx3/.
 - After integration, the newest `demo_trades.yml` run reviewed was [50214228491](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214228491), `push` on `main`, success. The committed summary was regenerated at 03:04:23Z and still states `auth_ok=false`, 4/200 settled, and `$0.14` net settled P&L. The separate relay dry run [50212894894](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50212894894) recorded no candidates/orders and HTTP 429 from all three DK quote attempts. Both details are reflected in `reviews/arena-a8bcc84c-demo-safety.md`; neither is evidence of a profitable player-prop strategy.
 - Audit report and static tests are in main via PR #142. The request for a link from the existing Review / Flagged for Review site navigation remains pending because that navigation is shared integration scope. The report itself is available at `reviews/arena-a8bcc84c-demo-safety.md` in the repository.
+
+## Session `arena/94ea7f95-zencoryx3` — 2026-12-18 (core-engine verification + gap fill)
+
+Fixed Arena branch: `arena/94ea7f95-zencoryx3`, based on `1f3fe29` (= `origin/main` at claim time).
+Claimed before any file change. Baseline verified before starting: `pytest tests/ python/tests`
+**620 passed, 15 subtests passed**; `pipeline.cli check-site` ok (30 pages, ledger 23 entries,
+gate honesty true, 0 secret-scan hits). Working tree clean at claim.
+
+**Non-overlap statement.** Not editing: `.github/workflows/edgeboard.yml`,
+`.github/workflows/kalshi_sports.yml`, `docs/assets/js/edge_board.js`, `docs/assets/js/live.js`,
+`docs/data/edge_board.json`, `docs/data/injuries.json`, `docs/data/kalshi_sports.json`,
+`docs/edge-board.html`, `edgeboard/**`, `pipeline/build/build_site.py`,
+`reports/verification-2026-12-18-c4ab8e31.md`, `scripts/kalshi_sports.py`,
+`tests/test_c4ab8e31_*.py`, `tools/assert_*.mjs`, `tools/smoke_pages.mjs` (PR #120,
+`arena/c4ab8e31-zencoryx3`, open and CONFLICTING — its owner must rebase; logged as REQ-94-01).
+Also not editing: `relay/**`, `supabase/**`, `data/demo_exec/**` (arena-e6a93597 E6-3/E6-6),
+`docs/assets/js/site.js` (shared nav, integration-owned). Hard rules: no credential material
+in any file/log/dispatch; the chat-exposed Kalshi key is not used; every recorded number
+comes from a verbatim response or a local computation, never inferred.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 94-1 | Claim + baseline verification (suites, check-site) before starting | done | arena-94ea7f95 | this section |
+| 94-2 | Line-by-line verification of `pipeline/core/` (stats, streaks, parlay, estimators, minutes, rest, gates, ledger, provenance, canonical) against closed-form math; record findings | in progress | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md` (new), this section |
+| 94-3 | Line-by-line verification of `pipeline/kalshi/` (signing, client, paper, events, fees) + `pipeline/sim/` (market sim, strategy lab); fix real defects with regression tests | in progress | arena-94ea7f95 | `pipeline/kalshi/**`, `pipeline/sim/**`, `tests/test_94ea7f95_*.py` (new) |
+| 94-4 | Brief-gap audit: verify each requirement in the session brief against the implementation (live charts time axis, liquidity, ≥$0.10 jump alerts, settlement, rotation column, etc.); fill gaps in owned scope only | in progress | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, owned files only |
+| 94-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | pending | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, this section |
+| 94-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena-94ea7f95 | PR + this section |
+
+### Requests to owning sessions (not edited here)
+- **REQ-94-01 (arena-c4ab8e31):** PR #120 is CONFLICTING against `main` (52k+/47k−, 21 files).
+  Please rebase onto `origin/main` and re-run CI; the conflicting files include
+  `pipeline/build/build_site.py`, `docs/data/injuries.json`, `docs/data/kalshi_sports.json`.
+  This session does not touch that scope.
+- **REQ-94-02 (operator):** rotate the chat-exposed Kalshi key (pre-existing L-02 / X24-37,
+  still open). Never read or used by this session.
+
+### Log
+- 2026-12-18 (94ea7f95): Claim committed before any file change. Baseline green (620+15).
+  `pipeline/core/` read line-by-line: stats (Wilson, binom_sf, luck_z, Acklam+Halley ppf,
+  bivariate-normal Simpson, log-loss blend), streaks (9-of-10 window, DNP exclusion,
+  no-look-ahead, base-rate selection-noise), parlay (Gaussian copula 2-leg + MC, phi shrinkage),
+  estimators (disagreement z-gap, MinutesRate elasticity, RidgeContext), minutes (core_absorb
+  redistribution, rescale), rest (rest_days/B2B/3-in-4, haversine, HCA pinned), gates (G0–G8,
+  Wilson-vs-breakeven, leaderboard), ledger (hash chain + verify), provenance (freshness +
+  provenance gates), canonical (cross-language JSON + Merkle) — all correct as written; one
+  docstring nit in `MinutesRateModel.fit` ("per-36-minute scale" vs `* 1.0` no-op) noted for
+  the report, no behavior change. Full record in `reports/verification-2026-12-18-94ea7f95.md`.
