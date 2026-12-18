@@ -28,9 +28,12 @@ is not evidence that the current committed documents are aligned.
 - Focused audit tests: **6 passed**.
 - Full local Python suites at inspected base `722e1ce`, before the final rebase:
   **756 passed, 15 subtests passed** (100.44s).
-- Final-branch GitHub CI: [50406024003](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406024003)
-  **succeeded** in 2m8s. GitHub emitted a clean-rebuild annotation; the required CI job nevertheless
-  exited successfully. The separate Vercel status remains the known account build-rate-limit failure.
+- GitHub CI for code commit `9d88cc6`: runs [50406024003](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406024003)
+  and [50406042826](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406042826) both
+  **succeeded**. Documentation commit `419bc50`: run [50406457314](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406457314)
+  also **succeeded** in 2m8s. GitHub emitted a clean-rebuild annotation on the earlier run; the
+  required CI job nevertheless exited successfully. The separate Vercel status remains the known
+  account build-rate-limit failure.
 - Workflow YAML parser check: passed.
 - Test-generated timestamp changes in `data/morning/report-2026-12-17.json`,
   `docs/data/flagged.json`, `docs/data/morning_props.json`, and `docs/data/sources.json` were
@@ -66,10 +69,12 @@ was changed by this branch to accomplish that owner-owned repair.
 
 During this pass the GitHub Pages API first reported `status: errored`, then later `built`, with source
 `main` / `/`. The inspected run [50405437793](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405437793)
-was **cancelled**. At the latest check, newer main Pages runs [50406221103](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406221103)
+was **cancelled**. At the `2026-12-18T22:59:38Z` observation, newer main Pages runs
+[50406221103](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406221103)
 (pending) and [50406172486](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406172486)
-(in progress) had not completed. Therefore this branch makes **no claim of a successful final Pages
-deployment or live-site probe**. PR #167's CI checks passed, but its Vercel status was the pre-existing
+(in progress) had not completed. A later check showed `50406172486` succeeding while `50406221103`
+was still in progress. These are point-in-time observations, not a current deployment attestation.
+Therefore this branch makes **no claim of a successful final Pages deployment or live-site probe**. PR #167's CI checks passed, but its Vercel status was the pre-existing
 account build-rate-limit failure; that is not a Pages deployment confirmation.
 
 ## Safety limits

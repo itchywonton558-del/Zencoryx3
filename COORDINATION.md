@@ -3797,10 +3797,11 @@ base `ba0923f` hash `be6abb19…` (summary generated 22:54:25Z, console generate
 owners must refresh the console and keep subsequent demo-summary updates aligned; this session did
 not edit generated data. See `reports/verification-2026-12-18-ba55a393.md` for exact hashes and the
 handoff. Draft PR [#180](https://github.com/itchywonton558-del/Zencoryx3/pull/180) is open and not
-merged; final-branch CI run 50406024003 passed (2m8s), with the known non-required Vercel
-build-rate-limit failure. Pages API later reported `built`, but newer inspected main Pages runs
-50406221103 (pending) and 50406172486 (in progress) had not completed, so no final deployment or
-live-site success is claimed.
+merged; code-commit CI runs 50406024003 and 50406042826 passed, and documentation commit `419bc50`
+CI run 50406457314 passed (2m8s), with the known non-required Vercel build-rate-limit failure. Pages
+API later reported `built`; at 22:59:38Z newer main Pages runs 50406221103 (pending) and 50406172486
+(in progress) had not completed. A later check showed 50406172486 succeeded while 50406221103 was
+still running, so no final deployment or live-site success is claimed.
 
 ---
 
