@@ -3544,3 +3544,29 @@ Tests at close: **652 passed, 15 subtests passed**. Site verified by reading it:
 | CI | GitHub `tests + site checks` passed on PR head `86b9c58` (run [50215816997](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215816997)); the Vercel context failed with the non-required `upgradeToPro=build-rate-limit` status. No Vercel connector/project was used. |
 | Pages | Post-merge GitHub Pages workflow [50216101776](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50216101776) completed successfully. GitHub-hosted deployed-content probe [50216659274](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50216659274) passed for commit `58fb76c`. At the later API check a newer build `c550958` was still in progress; public `github.io` content was not directly fetchable in this sandbox. |
 | Integration follow-up | This post-merge record for PR #147 is included in a follow-up documentation PR from the same assigned branch; no other branch is created or pushed. |
+
+## Session arena-176d26d3 — second claim: prop coverage (F5)
+
+**F5 | Props-board starvation fix — capture publishes only 8 prop markets, all NFL, so the 9-of-10 board can never reach the leagues that have verified logs | in progress | arena-176d26d3 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py`, `.github/workflows/kalshi_sports.yml` (flags only), `reports/verification-2026-12-18-176d26d3.md` (append), this section**
+
+Evidence for the defect (committed, not inferred):
+- `docs/data/kalshi_sports.json` @ 2026-12-18T03:39Z → `counts.props_published: 8`, `truncation.props_tradable: 211`, `top_props: 8`, `prop_selection_shortfalls: ["ncaaf","ncaab","ncaawb"]`; only league with prop rows is `nfl` (7 KXNFLRECYDS + 1 KXNBAPTS).
+- `docs/data/props_board.json` @ 2026-12-18T02:59:32Z → 8 rows, all NFL, every row `insufficient_evidence` with flag `no verified nfl game-log feed: streak not computable`; 0 candidates, 0 parlay cards.
+- `data/game_logs/` holds `nba` only (10,109 rows). NBA player-prop series exist and answer 200 (`series_status`: KXNBAPTS, KXNBAREB, KXNBAAST, KXNBAPRA) and the capture saw 211 tradable props, yet the 8-slot cap means almost none of the NBA props that *can* be scored are ever published.
+
+Scope of the fix: publish a player-diverse prop set instead of the top 8 by volume (one slot per core league, then round-robin over distinct players, then rank fill), and raise the default caps (`top` 12→16, `top` 20→32 for props). No rule, gate, threshold, preregistration, price or settlement semantics change; no credential use; no orders.
+
+**Non-overlap:** not editing `pipeline/**`, `relay/**`, `scripts/build_props_board.py`, `docs/data/*.json`, `docs/**`, or any other session's workflow. `scripts/kalshi_sports.py` is carried in earlier sections only as a "not editing" statement, never as an active claim.
+
+**F6 | Selection-noise honesty: the board prints a raw per-row p-value but never corrects for screening ~30+ lines, and the base rate is league-wide, not the player's own history — so a 9-of-10 streak can read as skill when it is market-selection | in progress | arena-176d26d3 | `scripts/build_props_board.py`, `tests/test_props_board.py`, `reports/verification-2026-12-18-176d26d3.md` (append), this section**
+
+Evidence (from the F5 capture rebuild): the first `candidate_9of10` row is Yaxel Lendeborg 6+ rebounds (`KXNBAREB-26DEC18GSWTOR-GSWYLENDEBORG1-6`), 10/10, `hit_rate 1.0`, `wilson_95 [0.7225, 1.0]`, `base_rate 0.2546`, `selection_noise_p 1e-06`, `streak_z_vs_base 5.41`, Kalshi bid 0.66 / ask 0.77. The frozen S1 rule (candidate = 9/10) is untouched; what is missing is a multiplicity correction and an explicit statement that the null being rejected is "a league-average player", not "this player's own history". Without that, a screen of 32 rows reports its best p-value as if it were pre-registered.
+
+Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that actually computed one, a per-row `noise_gate` (`pass|fail|unmeasured`) and a board-level `noise_gate` summary, plus the player-baseline caveat in `methodology`. Candidate status, gates, prices, prereg S1 and settlement semantics are unchanged; a failing gate is published as a flag, not used to delete the row.
+
+### F5/F6 outcome (176d26d3)
+- **F5 done.** `select_diverse_props` + caps 16/32 in `scripts/kalshi_sports.py`; tests added. Runner capture [50219522044](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50219522044) on this branch: props 8→**32** (25 NBA / 7 NFL), distinct players **23**, markets 20→48, size 1.40→1.87 MB, requests 188/193 ok. NCAAF/NCAAB/NCAAWB remain reported shortfalls — no verified game-log feed for those leagues.
+- **F6 done.** `apply_noise_gate` in `scripts/build_props_board.py` (Bonferroni across measured rows, `noise_gate` pass/fail/unmeasured, board summary naming the league-scoped null) + 2 tests. On the 03:45Z capture: tests 25, pass 3, fail 22, unmeasured 7. A failing gate flags, never hides.
+- **First candidate ever produced:** Yaxel Lendeborg 6+ rebounds, `KXNBAREB-26DEC18GSWTOR-GSWYLENDEBORG1-6`, 10/10, hit 1.0, Wilson [0.7225, 1.0], league base 0.2546, raw p 1e-06, adj p 2.5e-05 (pass), Kalshi 0.66/0.77 with **10-contract** book and 0 24h volume. **Projection surface only** — no DK price (F-02), so it is not and cannot be a published pick.
+- Local verification: `pytest` **653 passed, 3 skipped, 15 subtests**; `check-site` ok (31 pages); `build_props_board --check` clean; `build_live_console.py` re-run unmodified so the console matches the new capture (its own test enforces that).
+- Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.

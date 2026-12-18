@@ -178,3 +178,47 @@ def test_parlay_card_carries_both_prices(tmp_path):
     for c in doc["parlay_card"]["cards"]:
         assert c["naive_prob"] is not None and c["rho_prob"] is not None
         assert c["rho_source"] and c["rho_n"] is not None
+
+
+def test_noise_gate_applies_bonferroni_and_never_hides_a_failure():
+    """Screening many lines inflates the smallest p-value; the board must correct and publish.
+
+    Fixtures only: three rows, two with a measured p (1e-06 and 5e-03) and one without a base
+    rate. With m=2 the corrected values are 2e-06 (pass) and 1e-02 (pass) at alpha=0.05; a third
+    row at p=4e-02 must FAIL after correction (m*p = 8e-02) and keep its row + flag.
+    """
+    rows = [
+        {"id": "A", "flags": [], "evidence": {"selection_noise_p": 1e-06}},
+        {"id": "B", "flags": [], "evidence": {"selection_noise_p": 5e-03}},
+        {"id": "C", "flags": [], "evidence": {"selection_noise_p": None}},
+    ]
+    gate = B.apply_noise_gate(rows)
+    assert gate["method"] == "bonferroni" and gate["tests"] == 2
+    assert rows[0]["evidence"]["selection_noise_p_adj"] == 2e-06
+    assert rows[0]["evidence"]["noise_gate"] == "pass"
+    assert rows[2]["evidence"]["noise_gate"] == "unmeasured"
+    assert any("noise gate unmeasured" in f for f in rows[2]["flags"])
+    # a row that fails correction is still published, with the failure written down
+    # (two rows at p=4e-02 -> m=2 -> adj 8e-02 > 0.05 for both)
+    failing = [
+        {"id": "D", "flags": [], "evidence": {"selection_noise_p": 4e-02}},
+        {"id": "E", "flags": [], "evidence": {"selection_noise_p": 4e-02}},
+    ]
+    gate2 = B.apply_noise_gate(failing)
+    assert gate2["failed"] == 2
+    assert failing[0]["evidence"]["noise_gate"] == "fail"
+    assert failing[0]["evidence"]["selection_noise_p_adj"] == 8e-02
+    assert any("noise gate FAILS" in f for f in failing[0]["flags"])
+
+
+def test_candidate_status_is_decided_by_9_of_10_not_by_the_noise_gate(tmp_path):
+    """Frozen S1 owns candidate status: a failing diagnostic must not demote or delete a row."""
+    cap = _write_capture(tmp_path, "LIVE")
+    logs = _write_logs(tmp_path)
+    doc = B.build(cap, logs)
+    by = {r["player"]: r for r in doc["rows"]}
+    caleb = by["Caleb Martin"]
+    assert caleb["status"] == "candidate_9of10"
+    assert caleb["evidence"]["noise_gate"] in {"pass", "fail", "unmeasured"}
+    assert "noise_gate" in doc and doc["noise_gate"]["method"] == "bonferroni"
+    assert "player's own baseline" in doc["noise_gate"]["null_hypothesis"]
