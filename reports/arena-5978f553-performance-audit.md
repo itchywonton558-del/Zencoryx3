@@ -1,0 +1,47 @@
+# Performance evidence audit — `arena/5978f553-zencoryx3`
+
+**Decision:** Do not promote any strategy, call this positive ROI, or use it to size a demo/live order. The current `reports/trades.jsonl` evidence is explicitly simulated and is derived from a synthetic fixture whose data-generating process gives the model privileged access to the latent probability. This is useful for exercising software, not for establishing a market edge. This audit independently recomputes the ledger totals and documents the denominator issue below.
+
+## Evidence table
+
+All figures in this table are independently recalculated from the committed rows; they are not verified sports outcomes or exchange-account results. Each row links to the repository artifact or code used.
+
+| Finding | Recomputed / observed value | Interpretation | Source |
+|---|---:|---|---|
+| Rows in the paper ledger | 367; 200 `settled`, 167 `filled` | `filled` rows are open in this file, not settled results. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Data class | 367 / 367 `SIMULATED` | These rows do not document actual Kalshi demo-account fills. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Settled P&L | $2,965.28 | Sum of `settlement.pnl_usd` on the 200 rows marked settled. This is a recorded fixture result, not verified profit. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Total stake on all 367 rows | $18,291.01 | Includes the 167 still-open rows. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Stake on the 200 settled rows | $9,968.72 | Settled-only denominator; open stake ($8,322.29) is excluded. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Published ratio, P&L / all-row stake | 16.21% | Matches the published 0.1621, but combines settled P&L with stake still exposed in open rows. It is not a realized settled-trade ROI. | [`reports/performance.json`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.json), [`reports/performance.md`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.md) |
+| P&L / settled-only stake | 29.75% | Recomputed descriptive ratio only. Not a reliable ROI estimate: the inputs are synthetic, source outcomes are not linked, and the numerator is not actual realized exchange P&L. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Binary wins (descriptive only) | 128 / 200 = 64%; naïve Wilson 95% interval: 57.1%–70.3% | This interval ignores dependence/selection and says nothing about expected contract P&L; all observations are simulated. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Input provenance in trade rows | 0 / 367 have `source_url`, `market_url`, `source_hash`, or `source_sha256` | Pick hashes do not attest to source quotes, lines, outcomes, or result provenance. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Fixture declaration | 21,000 rows; labeled `SIMULATED`; declared synthetic, not real sports results | The fixture's generator explicitly says model `raw_p` contains the latent probability plus noise, while market pricing omits the minutes/rotation component. That is a built-in edge, not a blind prospective test. | [`fixture metadata`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/data/fixtures/props_simulated.jsonl.meta.json), [`fixture generator`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/src/data/fixtures.py) |
+| Settlement timing | Settled timestamps span about 1.12 seconds; every `settled_ts - ts` is under 8 seconds | Consistent with a fast offline simulation cycle; it does not verify settlement against a final score or market result. | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+
+The existing falsification report already identifies the fixture's built-in edge and says its positive result measures the generator rather than skill. See [`docs/falsification.html`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/falsification.html) and the corresponding [`falsification data`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/data/falsification.json). This audit is a ledger-level cross-check, not an independent replication of that experiment.
+
+## Findings and robust interpretation
+
+1. **No profitability evidence.** All rows are marked `SIMULATED`; fixture source code supplies a signal unavailable to a real strategy. The positive aggregate is a known construction property. Label it as a software fixture result, not an edge, return, or reason to trade.
+2. **The published ratio mixes settled P&L and open stake.** `$2,965.28 / $18,291.01 = 16.21%` is arithmetically correct, but the denominator includes `$8,322.29` allocated to unsettled rows while the numerator has no mark-to-market for them. `$2,965.28 / $9,968.72 = 29.75%` uses settled-only stake, but is still only a descriptive simulation ratio. Publish both denominators explicitly and do not call either actual performance.
+3. **The 200-settlement count does not satisfy an evidence gate.** It is 200 simulated labels, not 200 independently verified demo-account settlements. A sample-size threshold cannot convert synthetic observations into real evidence.
+4. **Hashes are incomplete provenance.** `pick_hash` is present and unique in the rows, but no input quote / line / result source link or source-data hash is carried alongside it. It cannot establish that a pick was made from the stated contemporaneous information.
+5. **A 64% win rate is not a profitability test.** The naïve Wilson interval is 57.1%–70.3% for the 128/200 binary outcomes, but it assumes independent observations and is shown only as a descriptive simulation statistic. It does not establish real win probability or expected P&L; odds, fees, slippage, correlation, selection, and stake-weighted verified returns matter.
+
+## Gates before any strategy promotion
+
+| Gate | Required evidence | Current status | Source / specification |
+|---|---|---|---|
+| Actual execution | Demo exchange order/fill identifiers, observed fills and fee values, linked to each preregistered pick | **Not established by this paper ledger** | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl), [`pre-registration lockfile`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/prereg/LOCKFILE.json) |
+| Verified settlement | Per-contract resolution linked to an official result source, result retrieval timestamp and settlement evidence | **Not established by this paper ledger** | [`reports/trades.jsonl`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Out-of-sample skill | Frozen rule, no feature/threshold tuning after results, untouched chronological holdout, and comparison against the market prior | **Fixture is invalid for this purpose** | [`fixture generator`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/src/data/fixtures.py), [`falsification report`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/falsification.html) |
+| Net returns | Settled-only stake and P&L, plus separate open exposure/mark-to-market, all fees, spread, and conservative slippage | **Not established; published ratio blends settled numerator and all-row stake** | [`performance report`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.md), [`trade rows`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl) |
+| Robustness | Confidence interval on net ROI, time-split and league/market-family stress tests, clustered uncertainty by game/player, null and planted-edge controls, and multiplicity correction | **Not established for real prices/outcomes** | [`falsification data`](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/data/falsification.json) |
+
+## Recommended reporting change (integration request)
+
+Keep the fixture for CI and software tests, but separate it visually and semantically from demo-account performance. On all summary surfaces, display: data class; settled count; settled stake; settled P&L; realized ROI on settled stake; open count and open stake; mark-to-market timestamp/source when available; and demo-account fills in a separate panel. Before marks exist, use `unmarked open exposure` rather than silently treating open stake as realized performance. Keep strategy promotion blocked until every gate above is populated from auditable records.
+
+No source feeds, account, orders, key material, or external non-GitHub services were accessed for this review. The pasted private key remains compromised and should be revoked/rotated; this session did not use it.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance evidence audit · Zencoryx3</title>
+<meta name="description" content="Independent reconciliation of the published simulated paper-trade ledger and its performance claims.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Flagged for review · research evidence</p>
+    <h1>Performance evidence audit</h1>
+    <p class="lede">Current decision: <strong>no strategy has verified profitability evidence.</strong> This page reconciles the repository's paper-trade report to its ledger. The ledger labels every row SIMULATED; this is not a Kalshi account statement or a record of real sports outcomes.</p>
+  </section>
+  <div class="banner blocked" role="alert">
+    <strong>Do not promote or size trades from these figures.</strong> The synthetic fixture gives the model privileged latent information, and the published ratio combines settled P&amp;L with stake still tied up in open rows. No non-GitHub sources or account credentials were accessed for this audit.
+  </div>
+
+  <h2>Reconciled values</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Measure</th><th>Repository value / recomputation</th><th>Interpretation</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Ledger rows</td><td>367 total: 200 settled, 167 filled/open</td><td>Only the 200 settled rows contribute to recorded P&amp;L.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Data mode</td><td>367 / 367 SIMULATED</td><td>Not demo-account fills or verified final-score settlements.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Settled P&amp;L</td><td>$2,965.28</td><td>Sum of the settlement field on rows marked settled; simulation only.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Stake, all rows</td><td>$18,291.01</td><td>Includes $8,322.29 on 167 open rows.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Stake, settled rows only</td><td>$9,968.72</td><td>Settled-only denominator; it does not make the synthetic observations real.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Published P&amp;L ÷ all-row stake</td><td>16.21%</td><td>Arithmetic matches the report, but the numerator excludes any open-position mark-to-market while the denominator includes open stake. Do not label it realized ROI.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.json">Performance JSON</a> · <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.md">Performance report</a></td></tr>
+      <tr><td>P&amp;L ÷ settled-only stake</td><td>29.75%</td><td>Descriptive ratio only—not reliable ROI or proof of skill; its input is simulated and lacks source-linked outcomes.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Binary wins (descriptive only)</td><td>128 / 200 = 64%; naïve Wilson 95% interval 57.1%–70.3%</td><td>Assumes independent outcomes; ignores selection and dependence. Does not estimate expected contract P&amp;L. All rows are simulated.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Input source provenance</td><td>0 / 367 rows include a URL or source hash</td><td>Pick hashes do not authenticate the price, line, event result, or input snapshot.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+      <tr><td>Fixture source</td><td>21,000 rows, labeled SIMULATED</td><td>Generator says the model observes latent probability while the simulated market omits a minutes/rotation component: a built-in edge, not a blind test.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/data/fixtures/props_simulated.jsonl.meta.json">Fixture metadata</a> · <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/src/data/fixtures.py">Generator</a></td></tr>
+      <tr><td>Settlement timing</td><td>All settled rows in &lt; 8 sec after `ts`; settlement timestamps span &lt; 2 sec</td><td>Offline simulation timing, not proof of result-feed settlement.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Trade ledger</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Promotion gates</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Gate</th><th>Required before claiming an edge</th><th>Status</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Execution</td><td>Demo exchange fill IDs, observed quantities/prices/fees tied to frozen picks</td><td>Not established by this paper ledger</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/prereg/LOCKFILE.json">Pre-registration lockfile</a> · <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Paper ledger</a></td></tr>
+      <tr><td>Settlement</td><td>Official result URL, retrieval time and settlement evidence for each contract</td><td>Not established by this paper ledger</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl">Paper ledger</a></td></tr>
+      <tr><td>Out-of-sample skill</td><td>Frozen rule, chronological holdout, market-prior comparator, no post-result tuning</td><td>Current fixture invalid for this claim</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/src/data/fixtures.py">Fixture generator</a> · <a href="falsification.html">Falsification report</a></td></tr>
+      <tr><td>Net returns</td><td>Settled-only capital and P&amp;L; open exposure and marks separately; include fees and slippage</td><td>Not established</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.md">Performance report</a></td></tr>
+      <tr><td>Robustness</td><td>Pre-set sample size, ROI uncertainty, temporal and league stress tests, clustered error, null/planted-edge tests</td><td>Not established on real prices/outcomes</td><td><a href="https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/data/falsification.json">Falsification data</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">Recommended reporting: mark fixture results as software-test-only; show settled P&amp;L and settled stake together; separate open count, open exposure and a timestamped mark-to-market; show demo-account trades in a separate data class. Keep promotion blocked until all required evidence is independently auditable.</p>
+  <p class="prose"><a href="flagged.html">Flagged for Review</a> · <a href="strategies.html">Strategy leaderboard</a> · <a href="limitations.html">Limitations</a></p>
+</main>
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
