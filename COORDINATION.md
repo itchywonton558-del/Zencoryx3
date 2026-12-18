@@ -2001,3 +2001,16 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+## Current session — `arena/aaa9c200-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| AAA9-01 | Repair the published-row provenance auditor's `source`-URL schema mismatch and add a regression test for injury status-change rows | in progress | `arena/aaa9c200` | `scripts/verify_session_83f3916d.py`, new `tests/test_injury_provenance.py`, this board |
+
+Scope is limited to the auditor and its new test. The two failing rows already contain official
+NBA PDF URLs in `source`; this session does not infer, replace, or refresh any sports value.
+The baseline suite result was 500 passed / 1 failed (`test_every_row_sourced_or_flagged`).
+No Kalshi credential was read, stored, or used. Vercel was inspected read-only; no deployment or
+connector write is claimed. Manual code-review link:
+https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session_83f3916d.py
