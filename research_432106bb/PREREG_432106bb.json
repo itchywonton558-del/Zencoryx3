@@ -1,0 +1,133 @@
+{
+  "id": "T1_time_price_atlas_v1",
+  "session": "arena/432106bb-zencoryx3",
+  "frozen_at": "2026-12-18T23:05:00Z",
+  "frozen_before_outcome_computation": true,
+  "note": "Frozen before any hypothesis statistic, strategy PnL, or arbitration frequency was computed. Schema inspection of docs/data/kalshi_sports.json (keys of markets[0], history entry shape) was performed to define the universe and is not outcome analysis. A changed byte refuses to load (sha256 sidecar).",
+  "data_class": "LIVE (Kalshi demo public market capture, committed history)",
+  "universe": {
+    "source_path": "docs/data/kalshi_sports.json",
+    "capture_commits": [
+      "636e67f0", "3ed515dd", "f518fbed", "397c9826", "f86e7545",
+      "f24cd93a", "d72e40e0", "4e008b32", "d2b73318", "f1d657b0",
+      "610af175", "e13b7255", "3d8d7126", "0529c1d4", "a8af2f99"
+    ],
+    "capture_commit_resolution": "each 8-char prefix resolves to the unique commit on origin/main touching docs/data/kalshi_sports.json",
+    "commit_window": "2026-12-17T03:37:14Z .. 2026-12-18T22:18:12Z",
+    "panel_rule": "merge history points from all captures; on (ticker, t) conflict the later capture wins; parse failures are counted and dropped, never imputed",
+    "exclusions": [
+      "tickers without both a history series and a settlement outcome are excluded from outcome tests but retained for descriptive time-to-close stats",
+      "SIMULATED fixtures (data/kalshi_history.json, data/emulator) are never used"
+    ]
+  },
+  "fee_model": {
+    "taker_fee": "0.07 * contracts * p * (1 - p) dollars, p in dollars, rounded up to the centicent",
+    "source": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "in_repo_reference": "marketlab/fees.py (FEE_COEFFICIENT=0.07)"
+  },
+  "hypotheses": {
+    "H1_convergence": {
+      "statement": "For markets with a recorded settlement outcome, mean |mid - result| is smaller in the final 6 hours before expiration than in the 24h-to-48h-before window.",
+      "windows": {"near": "[-6h, 0h]", "far": "[-48h, -24h]"} ,
+      "anchor": "expected_expiration_time, else settlement_ts",
+      "statistic": "per-ticker mean |mid - result| in each window; paired difference (near - far) across tickers with >= 20 points in both windows",
+      "direction": "mean paired difference < 0",
+      "min_tickers": 10,
+      "insufficient_rule": "n < min_tickers -> insufficient, no conclusion"
+    },
+    "H2_volatility_decay": {
+      "statement": "Median absolute 1-hour mid change in the final 6 hours before expiration is smaller than in the 24h-to-12h-before window.",
+      "windows": {"near": "[-6h, 0h]", "far": "[-24h, -12h]"},
+      "statistic": "per-ticker median |delta mid| over 1h steps in each window; paired difference (near - far)",
+      "direction": "median paired difference < 0",
+      "min_tickers": 10
+    },
+    "H3_spread_time": {
+      "statement": "Quoted spread and book depth vary systematically with time-to-close (descriptive; no directional gate).",
+      "bins_hours_to_close": [">48", "24-48", "6-24", "1-6", "<1"],
+      "statistics": ["median spread (ask-bid)", "median relative spread / mid", "median yes depth from liquidity snapshot when the observation coincides with a capture (<= 90s)"],
+      "role": "descriptive only; excluded from the Bonferroni family"
+    },
+    "H4_jump_timing": {
+      "statement": "$0.10-or-greater mid jumps per ticker-hour are more dense in the final 12 hours before expiration than in the 36h-to-24h-before window.",
+      "windows": {"near": "[-12h, 0h]", "far": "[-36h, -24h]"},
+      "statistic": "jump counts / ticker-hours in each window; rate ratio with 2000-replicate bootstrap CI (seed 432106)",
+      "direction": "rate ratio > 1 with CI excluding 1",
+      "min_tickers": 10,
+      "jump_definition": "abs(mid_t - mid_{t-1}) >= 0.10 between consecutive panel points <= 120s apart (mid = (bid+ask)/2, else last px)"
+    }
+  },
+  "strategies": {
+    "ST1_late_drift": {
+      "statement": "In the final 6h before expiration, a >= 4c mid drift over the trailing 3h continues often enough that taking the drifting side at the recorded ask settles positive after fees.",
+      "distinction": "marketlab momentum_v1 fires on any >=5c single gap at any time on 30-min snapshots; ST1 is windowed to the final 6h, uses a 3h drift on the minute-level capture panel, and grades the time-conditioning itself.",
+      "universe": "tickers with >= 6h of panel history before expiration, market_type binary, mid in [0.10, 0.90] at signal",
+      "signals": "hourly marks in [-6h, 0h); drift = mid(t) - mid(t-3h); first qualifying signal only (one position per ticker)",
+      "entry": "side = yes if drift >= +0.04, no if drift <= -0.04; fill at that side's recorded ask; require ask > bid, spread <= 0.05, ask > 0, bid > 0",
+      "exit": "hold to settlement; winning side pays $1, entry price and taker fee are sunk",
+      "fill_caveat": "history points carry no book size; every fill is flagged size_unverified and ST1 cannot be promoted to a live/paper recommendation on this evidence alone",
+      "gates": {
+        "G1_n": "n_graded >= 30",
+        "G2_pnl": "net PnL after fees > 0",
+        "G3_bootstrap": "2000-replicate bootstrap (seed 432106) 95% lower bound of mean PnL > 0",
+        "G4_split": "both chronological halves of the capture window have PnL >= 0",
+        "G5_concentration": "no single league/topic carries > 80% of positive PnL",
+        "G6_bonferroni": "Bonferroni-corrected lower bound > 0 (family k=5)",
+        "G7_fill_size": "size evidence required for promotion; size_unverified -> promotable = false regardless of G1-G6"
+      },
+      "promotion_rule": "promising only if G1-G6 all pass AND G7 passes; otherwise published as tested-and-not-promoted"
+    },
+    "ST2_event_pair_arb": {
+      "statement": "Within a two-outcome game event, simultaneous asks for both sides can sum to less than $1 minus fees, locking a riskless positive payoff; the frequency and persistence of such windows is a function of time-to-event.",
+      "universe": "captures where an event publishes exactly two binary game markets (series in KXNBAGAME, KXNFLGAME, KXNCAAFGAME, KXNCAAMBGAME, KXNCAAWBGAME) and both liquidity books are present",
+      "rule": "at each capture timestamp, if ask_yes_A + ask_yes_B + fee(ask_A) + fee(ask_B) <= 1 - 0.01 cushion and both ask sizes >= 1, buy both YES legs for size = min(10, floor(ask_size_A), floor(ask_size_B))",
+      "exit": "hold both legs to settlement; exactly one leg pays $1",
+      "cushion": 0.01,
+      "max_size": 10,
+      "one_entry_per": "event per capture timestamp",
+      "gates": {
+        "G1_n": "n_graded >= 10",
+        "G2_pnl": "net PnL after fees > 0",
+        "G3_bootstrap": "2000-replicate bootstrap (seed 432106) 95% lower bound of mean PnL > 0",
+        "G4_split": "both chronological capture halves have PnL >= 0",
+        "G5_concentration": "no single league carries > 80% of positive PnL",
+        "G6_bonferroni": "Bonferroni-corrected lower bound > 0 (family k=5)",
+        "G7_size": "sizes come from the capture's own liquidity book (verified); missing book -> no fill"
+      },
+      "promotion_rule": "promising only if G1-G6 all pass (G7 is structural)"
+    }
+  },
+  "audit": {
+    "A5_resolution_crosscheck": {
+      "statement": "For game markets resolved inside the capture window, compare the exchange's yes/no result against the official final score recorded in data/results/*.json; report agreement, disagreement and unmatched counts. Unmatched or unconfirmable rows stay blank and flagged; nothing is inferred.",
+      "sources": [
+        "docs/data/kalshi_sports.json resolutions[] (exchange result, with api_market_url)",
+        "data/results/nba_results_web.json",
+        "data/results/nfl_results_web.json",
+        "data/results/ncaa_results_web.json"
+      ],
+      "matching_rule": "same league + same local game date + both team names present in the official row; no fuzzy matching; ambiguous -> unmatched",
+      "role": "verification only; no hypothesis test"
+    }
+  },
+  "statistics": {
+    "bootstrap_replicates": 2000,
+    "seed": 432106,
+    "bonferroni_family": ["H1_convergence", "H2_volatility_decay", "H4_jump_timing", "ST1_late_drift", "ST2_event_pair_arb"],
+    "alpha": 0.05,
+    "alpha_per_test": 0.01,
+    "robustness_cuts": ["per-league", "chronological halves", "leave-one-capture-out for H3 medians", "latest-capture-only vs merged panel for H1"],
+    "insufficient_rule": "any gate whose inputs fall below its frozen minimum reports insufficient/not_evaluable, never pass and never a conclusion"
+  },
+  "data_handling": {
+    "no_look_ahead": "signals at time t use only panel points with timestamp <= t and settlement fields only at grading",
+    "never_impute": "missing values stay missing and are counted",
+    "raw_captures": "fetched blobs stored under research_432106bb/.raw/ (gitignored); only derived, sized outputs are committed",
+    "credential_use": "none; public GETs only via gh api against github.com for committed blobs"
+  },
+  "out_of_scope": [
+    "any order placement or credential use",
+    "edits to relay/**, supabase/** files, scripts/**, pipeline/**, marketlab/**, shared navigation",
+    "profit claims outside the frozen gates"
+  ]
+}
