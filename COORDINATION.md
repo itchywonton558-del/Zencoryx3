@@ -3638,3 +3638,8 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+### ca10ffdf — in progress: F5 follow-up, atomic console refresh (.github/workflows/kalshi_sports.yml refresh/staging only, tests/test_capture_refresh.py, this log)
+- ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
+- ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
+- ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).
