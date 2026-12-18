@@ -4058,3 +4058,4 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
 ### Latest-main sync (2c53d4f)
 
 - PR #164's base advanced with the scheduled demo snapshot to `2c53d4f` while review checks were running. Merged latest main and resolved its single `COORDINATION.md` append conflict by union; no generated data or session record was dropped. The new commit will rerun required CI before merge.
+- Pre-push `git pull --rebase` after the 2c53d4f sync again tried to replay already-integrated time/price work and stopped with coordination/site-check/time-price file conflicts (`6766be6`). Rebase aborted; all integration work remains in the merge commit and `origin/arena/5978f553-zencoryx3` is an ancestor. The fast-forward push preserves main's time/price research and site changes.
