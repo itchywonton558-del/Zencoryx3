@@ -3700,3 +3700,64 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 - No demo data, workflow, credential, strategy, or order behavior was changed by 1BC-04.
 
 Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
+## Session `arena/4a4ab24f` (branch `arena/4a4ab24f-zencoryx3`, base `74a28f4`) — 2026-12-17
+
+| ID | Task | Status | Owner | Files touched |
+|----|------|--------|-------|---------------|
+| AM1 | Claim + baseline verification (test suites, site checks on current main) | in progress | arena-4a4ab24f | COORDINATION.md |
+| AM2 | **Morning verified props run** (core brief): fetch today's slates (NBA, NFL, NCAAF, NCAAB-M, NCAAB-W), player last-10 game logs, and DraftKings prop prices from official sources via line-by-line capture with source URLs + checksums; run the props engine; publish only picks whose numbers beat the DK price; 9-of-10 rule; rho-priced parlay; rotation availability column; hash picks pre-publish | in progress | arena-4a4ab24f | `scripts/morning_props.py`, `data/inputs/morning/**`, `data/morning/**`, `reports/morning/**`, `tests/test_morning_props.py` |
+| AM3 | Picks publication + ledger + prereg wiring for the morning run (projection/bet surface split preserved; bet surface stays fail-closed unless DK price is verified) | unclaimed→ next | arena-4a4ab24f | `docs/morning-props.html`, `docs/data/morning_props.json`, `docs/assets/js/site.js` (nav link only) |
+| AM4 | Strategy testing on recorded Kalshi data (simulated trades, leaderboard refresh, validation gates, correlation, luck z-score) + NCAAB line-origination signal research note | unclaimed→ next | arena-4a4ab24f | `reports/morning/**`, `data/leaderboard.json` (generated), `PRE_REGISTRATIONS/` (append-only) |
+| AM5 | Dashboard interactivity improvements + suggestions section update | unclaimed→ next | arena-4a4ab24f | `docs/suggestions.html`-generator inputs, `assets/` (root dashboard, stale owner) |
+| AM6 | Integration of stale open PRs (#23, #31, #34, #42, #53, #70 — all owners >60 min stale per handoff rule): check CI, merge green ones, flag red ones | unclaimed→ next | arena-4a4ab24f | PR merges + this file |
+| AM7 | Final integration: PR → `main`, merge without waiting, Pages deploy verification, record here | unclaimed→ next | arena-4a4ab24f | PR + this file |
+
+**Scope rules for this session:** no edits to `.github/workflows/demo_trades.yml`, `tests/test_demo_workflow_credentials.py`, or `reports/audit-2026-12-17-session-259925ea.md` (arena-259925ea active). COORDINATION.md edits are append-only with union merges. Key pasted in chat is NOT written to the repo; `gh secret set` re-tested this session → HTTP 403 `Resource not accessible by integration` (re-confirmed 15:40Z), so authenticated demo trading via CI remains owner-blocked (F-02/F-11/C-01 unchanged); simulated/paper trading and marketlab replay continue as the test vehicle.
+
+### Log (arena-4a4ab24f)
+- 2026-12-17 15:40Z: Claim written before touching any other file. Baseline = origin/main `07768d0` (includes PR #79 credential hardening). `fetch_page` confirmed able to reach official sources (nba.com standings fetched live) — line-by-line verification is possible from this session, unlike earlier sandboxes that recorded egress blocks for platform fetchers.
+
+---
+
+## arena/4a4ab24f-zencoryx3 — Morning props run (AM2/AM3), 2026-12-17
+
+**Scope claimed (AM1–AM7 board):** morning player-prop review + picks/ledger/prereg publication,
+marketlab replay usage, dashboard interactivity, stale-PR integration queue, PR→main→Pages. Avoids
+the 3 files of arena-259925ea (logged at claim). This section and the new paths below are this
+session's writes.
+
+**Done this pass:**
+- Captures in `data/inputs/morning/2026-12-17/`: `game_logs.json` (6 NBA players, 90 parity-checked
+  rows from official NBA.com boxscores-traditional; one REB split blanked+flagged per no-inference
+  rule), `injury_report.json` (official 10:00 AM PDF parsed, revision+retrieval times), `board.json`
+  (DK event/player IDs + SGP threshold legs; DK odds IRR-DK-ODDS), `slates.json` (NBA/NFL/NCAAB-M/W/NCAAF).
+- `scripts/morning_props.py` — `--from-captures` runner (wraps `python/props_engine.py`):
+  projection vs bet surface split, S7 gates (edge, disagreement, luck z ≥20g, rotation verified,
+  executable-side book rule), S8 parlay board (9/10 legs, naive vs measured-rho joint).
+- Pre-registrations frozen before first evaluation: `PRE_REGISTRATIONS/S7-prop-singles-price-edge.md`
+  (+.sha256), `PRE_REGISTRATIONS/S8-morning-9of10-parlay.md` (+.sha256), machine `prereg/S7_*` +
+  `prereg/S8_*` via core.prereg.freeze (check-site prereg_verified now 9).
+- Site: `docs/morning-props.html` (+ nav link in `docs/assets/js/site.js`), payload
+  `docs/data/morning_props.json`. Reports: `reports/morning/2026-12-17-props.md`; suggestions
+  S-91..94, questions Q-91..94, limitations appended.
+- Verification: `pytest tests/ python/tests` **454 passed** (8 new: parity, gates, no-invented-prices,
+  prereg seals); `pipeline.cli check-site` ok (26 pages, ledger ok, prereg 9); `node tools/smoke_pages.mjs`
+  all 26 pages clean.
+
+**Board result (2026-12-17):** 0 bets, 1 conditional (Flagg 4+ STOCK, edge +12.4¢, blocked: luck
+sample <20g + DAL report NOT YET SUBMITTED), 6 parlay pairs (projections — DK parlay prices
+IRR-DK-ODDS). Gafford 2+ STOCK 9/10 vetoed: estimator disagreement 0.21 + luck z +4.08. Details:
+`reports/morning/2026-12-17-props.md`.
+
+**REQ (integration owner, `pipeline/build/build_site.py` build_flagged + docs/data/flagged.json):**
+please add flagged rows: F-MP-1 "DK odds unrecoverable (IRR-DK-ODDS) — parity price gap",
+F-MP-2 "Gafford 2+ STOCK 9/10 run luck-flagged (z +4.08) + estimator disagreement 0.21",
+F-MP-3 "DAL/IND injury reports NOT YET SUBMITTED at 10:00 AM revision", and REQ-M3's F-XV3-1..4 so a
+rebuild does not drop them. Not edited here to avoid clashing with claimed scopes.
+
+**REQ-M4 (this session, next pass):** validate a genuinely independent E2 (team pace/defense context
+from verified_inputs) on the captured logs; measure E1/E2 error correlation; until then
+`estimators_independent_validated` stays false and the independence claim is withheld.
+
+**Note for stale-PR queue (AM6):** PRs #23/#31/#34/#42/#53/#70 reviewed for integration next pass;
+no merges performed in this commit.
