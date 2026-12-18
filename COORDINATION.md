@@ -2017,3 +2017,13 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 - The key supplied in the session brief is treated as exposed and will not be read from chat,
   stored, echoed, dispatched, or used for an API call. Repository secret names may be checked, but
   secret values must never be requested or printed.
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-02 | Fix the published-row provenance auditor's `source`-URL schema mismatch and add a regression test; do not alter official values or weaken the no-silent-gaps invariant | in progress | arena/8d465bee-zencoryx3 | `scripts/verify_session_83f3916d.py`, new `tests/test_provenance_source_field.py`, this section |
+
+- **Handoff basis:** the prior auditor's last code commit was 2026-12-17T15:53:27Z and its PR #96
+  is merged; there is no open PR for this file. The full suite found two injury-diff rows with an
+  official NBA PDF in `source` but no recognized `source_url`. The fix will recognize an HTTP
+  `source` value exactly as the row iterator already does, preserving the official link and the
+  requirement that every row be sourced or explicitly flagged.
