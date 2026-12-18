@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import textwrap
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -179,6 +180,17 @@ def test_dry_candidate_and_rejected_order_are_not_accepted():
     assert accepted_order(_live_document(echoed_client_id="different")) is None
 
 
+def test_accepted_order_requires_matching_echoed_ticker():
+    for echoed_ticker in (None, "DIFFERENT-TICKER"):
+        document = _live_document()
+        echoed = document["relay_result"]["order_response"]["body"]["order"]
+        if echoed_ticker is None:
+            echoed.pop("ticker")
+        else:
+            echoed["ticker"] = echoed_ticker
+        assert accepted_order(document) is None
+
+
 def test_accepted_order_is_not_fill_evidence():
     entry = accepted_order(_live_document())
     assert entry is not None
@@ -260,6 +272,53 @@ def test_verified_preflight_allows_one_explicit_live_post_without_leaking_token(
     assert summary["result_role"] == "live_response"
     document = {"mode": "live", "relay_result": json.loads((tmp_path / "relay_result.json").read_text())}
     assert accepted_order(document)["order_id"] == "order-1"
+    for path in tmp_path.iterdir():
+        if path.is_file():
+            assert "unit-test-token" not in path.read_text()
+
+
+def test_nested_token_echo_is_redacted_from_all_evidence(tmp_path):
+    payload = _valid_preflight()
+    payload["echo"] = {
+        "message": "prefix unit-test-token suffix",
+        "items": ["unit-test-token"],
+        "unit-test-token": "value",
+    }
+    transport = _Transport((200, payload))
+    summary = run_cycle("dry", token="unit-test-token", transport=transport, output_dir=tmp_path)
+    assert summary["result_role"] == "dry_run_response"
+    result = json.loads((tmp_path / "relay_result.json").read_text())
+    assert result["echo"]["message"] == "prefix [REDACTED] suffix"
+    assert result["echo"]["items"] == ["[REDACTED]"]
+    assert result["echo"]["[REDACTED]"] == "value"
+    for path in tmp_path.iterdir():
+        if path.is_file():
+            assert "unit-test-token" not in path.read_text()
+
+
+def test_invalid_json_response_redacts_token_before_evidence(tmp_path, monkeypatch):
+    class Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b"not-json unit-test-token"
+
+    class Opener:
+        def open(self, request, timeout):
+            return Response()
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *args: Opener())
+    summary = run_cycle("dry", token="unit-test-token", output_dir=tmp_path)
+    assert summary["result_role"] == "dry_run_response"
+    result = json.loads((tmp_path / "relay_result.json").read_text())
+    assert result["error"] == "invalid_json"
+    assert result["raw"] == "not-json [REDACTED]"
     for path in tmp_path.iterdir():
         if path.is_file():
             assert "unit-test-token" not in path.read_text()

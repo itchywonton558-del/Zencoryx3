@@ -109,7 +109,7 @@ def accepted_order(document: Any) -> dict | None:
         return None
     if not isinstance(ticker, str) or not ticker:
         return None
-    if echoed.get("ticker") not in (None, ticker):
+    if echoed.get("ticker") != ticker:
         return None
     request = order.get("request")
     if not isinstance(request, dict):
@@ -178,6 +178,22 @@ def derive_gross_pnl(entry: Any, official_result: Any) -> dict:
     }
 
 
+def _redact_token(value: Any, token: str) -> Any:
+    """Remove a relay token from nested response data before evidence is written."""
+    if not token:
+        return value
+    if isinstance(value, str):
+        return value.replace(token, "[REDACTED]")
+    if isinstance(value, list):
+        return [_redact_token(item, token) for item in value]
+    if isinstance(value, dict):
+        return {
+            _redact_token(key, token) if isinstance(key, str) else key: _redact_token(item, token)
+            for key, item in value.items()
+        }
+    return value
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: N802
         return None
@@ -201,6 +217,9 @@ def _post_json(url: str, body: dict, token: str, timeout: int) -> tuple[int, Any
         text = exc.read().decode("utf-8", errors="replace")
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return 0, {"ok": False, "error": "transport_error", "error_type": type(exc).__name__}
+    # A server or proxy must never be able to echo the header into evidence,
+    # including a non-JSON error body retained for diagnosis.
+    text = _redact_token(text, token)
     try:
         return status, json.loads(text)
     except (json.JSONDecodeError, TypeError):
@@ -234,6 +253,9 @@ def run_cycle(
         # remains dry; live is reachable only after the new auth proof passes.
         url = f"{RELAY_BASE_URL}&max={max_fetches}" + ("&dry_run=1" if dry_run else "")
         status, payload = send(url, {"dry_run": dry_run, "max": max_fetches}, token, 240)
+        # Also cover injected/alternate transports: redaction belongs at the
+        # evidence boundary, not only inside the default urllib implementation.
+        payload = _redact_token(payload, token)
         calls.append({"dry_run": dry_run, "http_status": status})
         return status, payload
 
