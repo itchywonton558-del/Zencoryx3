@@ -156,26 +156,38 @@ jobs:
           PY
 
       # Failure evidence must land even when the capture step failed (exit 1).
+      # The push is retried against a moving branch instead of `|| true`: an earlier
+      # run silently lost its evidence file to a non-fast-forward race with a
+      # concurrent data commit (see reports/verification-2026-12-18-1242aca9.md).
       - name: Commit capture evidence and feed [skip ci]
         if: always()
         run: |
+          set -e
           git config user.name "zencoryx-dk-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for p in data/dk data/verification/dk_capture.json \
-                   data/verification/dk_probe.json data/verification/dk_capture_failure.json \
-                   docs/data/dk_feed.json; do
+          # `git add` aborts atomically when ANY pathspec is missing — add one by one.
+          for p in data/dk data/verification docs/data/dk_feed.json; do
             git add "$p" 2>/dev/null || true
           done
-          # verification records are timestamped files: add the whole directory
-          git add data/verification 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "nothing changed"
-          else
-            git commit -m "data: dk sportscontent ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'capture' || 'probe') }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
-            git push origin "HEAD:${GITHUB_REF_NAME}" || true
-            echo "::notice title=dk capture committed::$(git rev-parse --short HEAD)"
+            exit 0
           fi
+          git commit -m "data: dk sportscontent ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'capture' || 'probe') }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          pushed=""
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=1
+              break
+            fi
+            echo "push attempt $i failed; retrying in ${i}0s"
+            sleep $((i * 10))
+          done
+          if [ -z "$pushed" ]; then
+            echo "::error title=dk evidence push failed::could not push $(git rev-parse --short HEAD) to ${GITHUB_REF_NAME} after 4 attempts"
+            exit 1
+          fi
+          echo "::notice title=dk capture committed::$(git rev-parse --short HEAD)"
 
       - name: Redeploy the site so the fresh feed is what visitors see
         if: ${{ github.ref == 'refs/heads/main' && steps.run.outputs.rc == '0' }}

@@ -72,10 +72,13 @@ def newest_daily(dk_dir: str = DK_DIR) -> str | None:
     return best_path
 
 
-def history_stats(history_dir: str = HISTORY_DIR, window_hours: int = HISTORY_WINDOW_HOURS) -> list[dict]:
-    stats = []
+def history_stats(history_dir: str = HISTORY_DIR, window_hours: int = HISTORY_WINDOW_HOURS,
+                  events_limit: int = 150) -> tuple[list[dict], list[dict]]:
+    """Per-league change counts plus the most recent price-move events (for the page)."""
+    stats: list[dict] = []
+    events: list[dict] = []
     if not os.path.isdir(history_dir):
-        return stats
+        return stats, events
     cutoff = datetime.now(timezone.utc).timestamp() - window_hours * 3600
     for path in sorted(glob.glob(os.path.join(history_dir, "*.jsonl"))):
         league = os.path.basename(path)[: -len(".jsonl")]
@@ -98,19 +101,36 @@ def history_stats(history_dir: str = HISTORY_DIR, window_hours: int = HISTORY_WI
                     first_ts = ts
                 last_ts = ts
                 dt = parse_ts(ts)
-                if dt and dt.timestamp() >= cutoff:
+                in_window = bool(dt and dt.timestamp() >= cutoff)
+                if in_window:
                     recent += 1
-                    if rec.get("change") == "price":
-                        delta = rec.get("delta_true_odds")
-                        if isinstance(delta, (int, float)) and abs(delta) > max_abs_delta:
-                            max_abs_delta = abs(delta)
-                            max_row = {"captured_at": ts, "event": rec.get("event"),
-                                       "market": rec.get("market"),
-                                       "selection": rec.get("selection"),
-                                       "delta_true_odds": delta,
-                                       "prev_true_odds": rec.get("prev_true_odds"),
-                                       "true_odds": rec.get("true_odds"),
-                                       "source_url": rec.get("source_url")}
+                if rec.get("change") == "price":
+                    delta = rec.get("delta_true_odds")
+                    if in_window and isinstance(delta, (int, float)) and abs(delta) > max_abs_delta:
+                        max_abs_delta = abs(delta)
+                        max_row = {"captured_at": ts, "event": rec.get("event"),
+                                   "market": rec.get("market"),
+                                   "selection": rec.get("selection"),
+                                   "delta_true_odds": delta,
+                                   "prev_true_odds": rec.get("prev_true_odds"),
+                                   "true_odds": rec.get("true_odds"),
+                                   "source_url": rec.get("source_url")}
+                    events.append({
+                        "captured_at": ts,
+                        "league": rec.get("league", league),
+                        "event": rec.get("event"),
+                        "start": rec.get("start"),
+                        "status": rec.get("status"),
+                        "market": rec.get("market"),
+                        "selection": rec.get("selection"),
+                        "points": rec.get("points"),
+                        "prev_true_odds": rec.get("prev_true_odds"),
+                        "true_odds": rec.get("true_odds"),
+                        "delta_true_odds": delta,
+                        "american": rec.get("american"),
+                        "source_url": rec.get("source_url"),
+                        "doc_sha256": rec.get("doc_sha256"),
+                    })
         stats.append({
             "league": league,
             "lines": total,
@@ -122,7 +142,8 @@ def history_stats(history_dir: str = HISTORY_DIR, window_hours: int = HISTORY_WI
             "max_delta_row": max_row,
             "source_file": f"data/dk/history/{league}.jsonl",
         })
-    return stats
+    events.sort(key=lambda e: str(e.get("captured_at") or ""), reverse=True)
+    return stats, events[:events_limit]
 
 
 def cap_rows(rows: list[dict]) -> tuple[list[dict], dict]:
@@ -167,6 +188,7 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
         "counts": {"leagues": 0, "rows": 0, "events": 0},
         "rows": [],
         "history": [],
+        "history_events": [],
         "unobserved": [],
         "truncation": None,
         "limitations": [
@@ -243,7 +265,7 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
         "events": len({(r.get("league"), r.get("event_id")) for r in published}),
         "game_line_rows": sum(1 for r in published if r.get("market") in GAME_LINE_MARKETS),
     }
-    doc["history"] = history_stats(history_dir)
+    doc["history"], doc["history_events"] = history_stats(history_dir)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
