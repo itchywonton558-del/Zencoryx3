@@ -3666,7 +3666,7 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - The additional timing check found settled timestamps spanning <2 seconds and all row settlement lags <8 seconds; report treats this as offline simulation timing, not verified final-score settlement. No trade row has source URL/hash fields; unique pick hashes alone do not prove input provenance.
 - Focused tests: `.venv/bin/python -m pytest tests/test_5978f553_performance_audit.py -q` → **5 passed**. Site check: `python -m pipeline.cli check-site` → **ok, 33 pages, 140 internal links, 28 parsed data files, 0 secret-scan hits, gate honesty true**. Generated check snapshots were reverted after verification.
 - Initial PR suite exposed two stale failures (run [50402299031](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402299031)): the committed live-console snapshot did not match its current capture, and the NBA CDN test's fixed 2026-12-17 schedule metadata correctly failed the production 36-hour freshness gate. This session ran the existing source-driven builder and corrected the deterministic NBA fixture, adding a regression that confirms stale metadata fails closed. During the subsequent `origin/main` merge, another session `ca10ffdf`'s concurrent equivalent fixes were discovered (their claim and [PR #163](https://github.com/itchywonton558-del/Zencoryx3/pull/163)); to avoid overwriting their current output, the branch now uses `origin/main`'s matching snapshot at `generated_at=2026-12-18T22:29:20Z` / capture `2026-12-18T22:17:37Z` and its deterministic fixed-clock test, plus this session's separate stale-gate regression. No production collector behavior changed; both sessions' work and evidence are retained in the coordination log.
-- Final verification on the resolved latest-main tree: focused audit/NBA/live-console/demo-safety tests **24 passed**; full `.venv/bin/python -m pytest tests/ python/tests -q` **703 passed, 3 skipped, 15 subtests passed**; `python -m pipeline.cli check-site` **ok, 33 pages, 140 internal links, 28 parsed data files, 0 secret hits, gate honesty true**. Generated checker snapshots were reverted.
+- Final verification after adopting `origin/main`'s merged PR #165 work: focused audit/NBA/live-console/demo-safety tests **24 passed**; `.venv/bin/python -m pytest tests/ python/tests -q` **724 passed, 3 skipped, 15 subtests passed**; `python -m pipeline.cli check-site` **ok, 34 pages, 143 internal links, 29 parsed data files, 10 preregistrations, 0 secret hits, gate honesty true**. Generated `artifacts/site_check.json` was reverted.
 - **Integration request REQ-5978-01:** final site integrator, add a link to `docs/performance-audit-5978f553.html` on the shared review/flagged surface and site navigation. This task did not edit shared navigation (`docs/assets/js/site.js`) or `docs/flagged.html`.
 - Sources/manual review (GitHub-only): [trade ledger at base](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl), [performance report](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.md), [fixture metadata](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/data/fixtures/props_simulated.jsonl.meta.json), [fixture generator](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/src/data/fixtures.py), [falsification report](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/falsification.html). No external official results, sportsbook prices, market data, or account API were fetched. Chat-exposed private key remains compromised and was not used; revocation/rotation remains an operator security action.
 
@@ -3729,7 +3729,7 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 |---|---|---|---|
 | 1BC-01 | NBA CDN freshness fixture repair and stale-schedule fail-closed regression | combined fixture repair done in PR #163; additional stale regression in follow-up PR #165 | `tests/test_nba_cdn.py` (only the new stale test in this follow-up) |
 | 1BC-02 | Atomic live-console refresh and deployment | done in PR #163; Pages run `50402908574` succeeded | no files in this follow-up; owner PR #163 |
-| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | local verification done; PR #165 ready for final CI/merge | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
+| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | done: PR #165 merged `ea86640`; CI and replacement Pages deploy plus live probe passed | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
 | 1BC-04 | Handoff: make the demo-summary safety assertion valid for both authenticated and unauthenticated observed states, requiring reconciliation when authenticated | done; focused 11 tests and full 701 tests + 15 subtests passed | `tests/test_a8bcc84c_demo_safety.py` |
 
 **1BC-04 handoff:** the file's last commit was `5000337826` at 2026-12-18T02:59:35Z, over 60 minutes ago, and no open PR touches it. Only the test is in scope; the observed demo summary, workflows, runner, credentials, and orders are not changed.
@@ -3739,9 +3739,98 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 - `pipeline.cli check-site`: ok, 32 pages, 28/28 JSON, zero secret hits, ledger and eight preregistrations verified. Headless smoke: all 32 pages clean; tracker, browser ledger, and link checks passed.
 - No demo data, workflow, credential, strategy, or order behavior was changed by 1BC-04.
 
+### 1BC final integration (2026-12-18T22:45Z)
+- PR #165 merged as `ea866400ea0cc458e09f08c41d79f970665bddc0` at 22:44:35Z. PR CI `50403842903` and post-merge main CI `50404209926` passed.
+- First post-merge Pages run `50404207765` was canceled for a higher-priority request. Replacement Pages run `50404280593` succeeded on `3380b118af746b8410b73001b75f5b86d8ecfdd6`; Pages API reported `built` at 22:45:42Z and live probe `50404474834` passed.
+- PR #164 now conflicts in the two repaired test files. Its owner was asked to rebase and preserve both sessions' assertions by union; no performance-audit files were changed by 1BC.
+
 Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
 
 ### Latest-main conflict resolution (3380b11)
 
 - `origin/main` advanced again to `3380b11` during PR #164 review. The merge conflicted in `COORDINATION.md` and the two already-overlapping tests (`tests/test_nba_cdn.py`, `tests/test_a8bcc84c_demo_safety.py`). Resolved as a union: retained all current-session, `ca10ffdf`, `1d4dc88b`, and `1bc058bd` entries; for test files used current main's stronger fixed-clock / authenticated-reconciliation versions and its stale-schedule regression, not the duplicate local versions. No production code or upstream test coverage was discarded. After resolution, focused four-file suite **24 passed**, full Python suite **703 passed, 3 skipped, 15 subtests passed**, and `check-site` **ok (33 pages / 140 links / 28 JSON / zero secret hits / gates honest)**. Generated checker timestamp-only edits were reverted.
 - Before pushing the second latest-main merge, `git pull --rebase origin arena/5978f553-zencoryx3` was attempted and again failed while replaying an already-merged `origin/main` coordination commit (`fef8da0`, 1d4dc88b verification section). Rebase was aborted without discarding the resolved `d710a72` merge; remote feature ref remains an ancestor. The current branch retains all main changes and session logs; push is fast-forward only. This second rebase conflict is recorded here for review.
+
+## Session `arena/4a4ab24f` (branch `arena/4a4ab24f-zencoryx3`, base `74a28f4`) — 2026-12-17
+
+| ID | Task | Status | Owner | Files touched |
+|----|------|--------|-------|---------------|
+| AM1 | Claim + baseline verification (test suites, site checks on current main) | in progress | arena-4a4ab24f | COORDINATION.md |
+| AM2 | **Morning verified props run** (core brief): fetch today's slates (NBA, NFL, NCAAF, NCAAB-M, NCAAB-W), player last-10 game logs, and DraftKings prop prices from official sources via line-by-line capture with source URLs + checksums; run the props engine; publish only picks whose numbers beat the DK price; 9-of-10 rule; rho-priced parlay; rotation availability column; hash picks pre-publish | in progress | arena-4a4ab24f | `scripts/morning_props.py`, `data/inputs/morning/**`, `data/morning/**`, `reports/morning/**`, `tests/test_morning_props.py` |
+| AM3 | Picks publication + ledger + prereg wiring for the morning run (projection/bet surface split preserved; bet surface stays fail-closed unless DK price is verified) | unclaimed→ next | arena-4a4ab24f | `docs/morning-props.html`, `docs/data/morning_props.json`, `docs/assets/js/site.js` (nav link only) |
+| AM4 | Strategy testing on recorded Kalshi data (simulated trades, leaderboard refresh, validation gates, correlation, luck z-score) + NCAAB line-origination signal research note | unclaimed→ next | arena-4a4ab24f | `reports/morning/**`, `data/leaderboard.json` (generated), `PRE_REGISTRATIONS/` (append-only) |
+| AM5 | Dashboard interactivity improvements + suggestions section update | unclaimed→ next | arena-4a4ab24f | `docs/suggestions.html`-generator inputs, `assets/` (root dashboard, stale owner) |
+| AM6 | Integration of stale open PRs (#23, #31, #34, #42, #53, #70 — all owners >60 min stale per handoff rule): check CI, merge green ones, flag red ones | unclaimed→ next | arena-4a4ab24f | PR merges + this file |
+| AM7 | Final integration: PR → `main`, merge without waiting, Pages deploy verification, record here | unclaimed→ next | arena-4a4ab24f | PR + this file |
+
+**Scope rules for this session:** no edits to `.github/workflows/demo_trades.yml`, `tests/test_demo_workflow_credentials.py`, or `reports/audit-2026-12-17-session-259925ea.md` (arena-259925ea active). COORDINATION.md edits are append-only with union merges. Key pasted in chat is NOT written to the repo; `gh secret set` re-tested this session → HTTP 403 `Resource not accessible by integration` (re-confirmed 15:40Z), so authenticated demo trading via CI remains owner-blocked (F-02/F-11/C-01 unchanged); simulated/paper trading and marketlab replay continue as the test vehicle.
+
+### Log (arena-4a4ab24f)
+- 2026-12-17 15:40Z: Claim written before touching any other file. Baseline = origin/main `07768d0` (includes PR #79 credential hardening). `fetch_page` confirmed able to reach official sources (nba.com standings fetched live) — line-by-line verification is possible from this session, unlike earlier sandboxes that recorded egress blocks for platform fetchers.
+
+---
+
+## arena/4a4ab24f-zencoryx3 — Morning props run (AM2/AM3), 2026-12-17
+
+**Scope claimed (AM1–AM7 board):** morning player-prop review + picks/ledger/prereg publication,
+marketlab replay usage, dashboard interactivity, stale-PR integration queue, PR→main→Pages. Avoids
+the 3 files of arena-259925ea (logged at claim). This section and the new paths below are this
+session's writes.
+
+**Done this pass:**
+- Captures in `data/inputs/morning/2026-12-17/`: `game_logs.json` (6 NBA players, 90 parity-checked
+  rows from official NBA.com boxscores-traditional; one REB split blanked+flagged per no-inference
+  rule), `injury_report.json` (official 10:00 AM PDF parsed, revision+retrieval times), `board.json`
+  (DK event/player IDs + SGP threshold legs; DK odds IRR-DK-ODDS), `slates.json` (NBA/NFL/NCAAB-M/W/NCAAF).
+- `scripts/morning_props.py` — `--from-captures` runner (wraps `python/props_engine.py`):
+  projection vs bet surface split, S7 gates (edge, disagreement, luck z ≥20g, rotation verified,
+  executable-side book rule), S8 parlay board (9/10 legs, naive vs measured-rho joint).
+- Pre-registrations frozen before first evaluation: `PRE_REGISTRATIONS/S7-prop-singles-price-edge.md`
+  (+.sha256), `PRE_REGISTRATIONS/S8-morning-9of10-parlay.md` (+.sha256), machine `prereg/S7_*` +
+  `prereg/S8_*` via core.prereg.freeze (check-site prereg_verified now 9).
+- Site: `docs/morning-props.html` (+ nav link in `docs/assets/js/site.js`), payload
+  `docs/data/morning_props.json`. Reports: `reports/morning/2026-12-17-props.md`; suggestions
+  S-91..94, questions Q-91..94, limitations appended.
+- Verification: `pytest tests/ python/tests` **454 passed** (8 new: parity, gates, no-invented-prices,
+  prereg seals); `pipeline.cli check-site` ok (26 pages, ledger ok, prereg 9); `node tools/smoke_pages.mjs`
+  all 26 pages clean.
+
+**Board result (2026-12-17):** 0 bets, 1 conditional (Flagg 4+ STOCK, edge +12.4¢, blocked: luck
+sample <20g + DAL report NOT YET SUBMITTED), 6 parlay pairs (projections — DK parlay prices
+IRR-DK-ODDS). Gafford 2+ STOCK 9/10 vetoed: estimator disagreement 0.21 + luck z +4.08. Details:
+`reports/morning/2026-12-17-props.md`.
+
+**REQ (integration owner, `pipeline/build/build_site.py` build_flagged + docs/data/flagged.json):**
+please add flagged rows: F-MP-1 "DK odds unrecoverable (IRR-DK-ODDS) — parity price gap",
+F-MP-2 "Gafford 2+ STOCK 9/10 run luck-flagged (z +4.08) + estimator disagreement 0.21",
+F-MP-3 "DAL/IND injury reports NOT YET SUBMITTED at 10:00 AM revision", and REQ-M3's F-XV3-1..4 so a
+rebuild does not drop them. Not edited here to avoid clashing with claimed scopes.
+
+**REQ-M4 (this session, next pass):** validate a genuinely independent E2 (team pace/defense context
+from verified_inputs) on the captured logs; measure E1/E2 error correlation; until then
+`estimators_independent_validated` stays false and the independence claim is withheld.
+
+**Note for stale-PR queue (AM6):** PRs #23/#31/#34/#42/#53/#70 reviewed for integration next pass;
+no merges performed in this commit.
+
+## Session arena-e8a8c909 — NCAA basketball line-origin research (2026-12-18)
+
+| Task | Scope | Status | Owner | Files |
+|---|---|---|---|---|
+| E8-01 | Build a reproducible, provenance-gated research harness for independently originated NCAAB men's and women's game lines; freeze the hypotheses before scoring, use chronological validation and uncertainty/selection controls, and keep outputs research-only unless official inputs and bet gates pass | in progress | `arena/e8a8c909-zencoryx3` | `ncaab_lab/**` (new), `tests/test_ncaab_lab_e8a8c909.py` (new), `reports/ncaab-line-research-2026-12-18-e8a8c909.md` (new), `.github/workflows/ncaab_line_research.yml` (new), this section only |
+
+**Non-overlap:** uses existing NCAA result/game-log artifacts read-only; does not edit collectors, shared feed JSON, published index/navigation, existing strategy specs, existing workflows, or another session's files. The only automation file in scope is the new `.github/workflows/ncaab_line_research.yml`. No external connector calls, credentials, live orders, or profit claims in this scope. Session works only on its Arena-assigned branch (not a new `session-*/` branch).
+
+### E8-01 execution notes
+- The v1 preregistration remains frozen at SHA-256 `68824d75d8c858b87c0ccad37fdfc6687f2321b885150b87ced8310625535cb9`; v2 remains frozen at `5863cbf946b1a8a085a8b49b4b2b9da694240c058ecab156f06244fa38ff1508`. Both hashes verify locally; the new CI workflow also checks them.
+- v2's first report attempt exposed a report/renderer contract bug (`leagues` missing); the contract is fixed and the pinned `run-v2` replay now exits 0, writes both JSON and Markdown, and remains `NO_BET`.
+- Current v1 replay: 1,317 men's and 1,373 women's OOS rows; MAE improvements 0.388 and 2.651 points respectively, but skill gates are not evaluable/fail and residual correlation is 1.000 in both leagues. Current v2 replay: 1,133 men's and 1,369 women's OOS rows; both rotation skill gates fail (MAE 16.716 men, 17.587 women); all v2 model gates fail.
+- Home-rate caveat surfaced without changing either frozen method: the committed result schema has no venue/neutral-site field (`venue_or_neutral_fields_seen: []`). The preregistered prior-only mapping produces 22.169 men's / 22.532 women's points at the first OOS cutoff and 13.223–22.872 across the evaluated dates. These are not identified venue effects; opponent/schedule selection is uncontrolled. Full-archive descriptive rates are not used as model input.
+- Player-log audit: 95 files / 96,857 rows; all 96,857 matched a verified official NCAA boxscore URL/hash after whitespace normalization of team/player labels. Clean full-game boxscores: 1,896 men and 2,245 women; remaining games are excluded when rows are missing or player points fail exact final-score reconciliation. Local artifact-only audit; NCAA sources were not fetched independently.
+- All 13 NCAAB unit tests pass; `py_compile` and `git diff --check` pass. `pipeline.cli build` + `check-site` pass (32 pages, 134 internal links); the static-site build/check and public-artifact staging checks also pass (11-page and 33-page checks).
+- Official manual-review pointers in reports: [NCAA men's scoreboard](https://www.ncaa.com/scoreboard/basketball-men/d1) and [NCAA women's scoreboard](https://www.ncaa.com/scoreboard/basketball-women/d1). No external page/API verification, DraftKings quotes, totals inputs, current schedule projections, Kalshi demo calls, trades, or credentials were used. The exposed private key remains out of files/output and must be rotated.
+- PR, GitHub Actions result, merge, and Pages deployment verification: pending.
+
+### Latest-main integration follow-up (47a1f0e)
+
+- PR #164 again conflicted after main advanced; merged the latest main snapshot and resolved the only content conflict (`COORDINATION.md`) by preserving both current-session records and the incoming sessions' claims/logs, including AM and E8. No incoming work was deleted. Current local verification is **724 passed, 3 skipped, 15 subtests passed**, site check **34 pages, 143 links, 29 JSON, 10 preregs, 0 secret hits**. Rebased/pushed PR status and deployment verification remain pending.

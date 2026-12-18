@@ -1,0 +1,57 @@
+{
+  "definition": {
+    "pricing": {
+      "fee_model": "no fee modelled; demo exchange fill price used as-is (UNVERIFIED for live fees)",
+      "market_prior": "the recorded Kalshi demo book price is the market anchor; model must beat it by min_edge after spread reality (executable side only)",
+      "parlay": "not applicable (single bets only)",
+      "rho_source": "not applicable"
+    },
+    "settlement": {
+      "final_marker": "the word FINAL on the official league scoreboard plus a complete box score (all periods present)",
+      "rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the player does not appear (DNP) or the game is postponed past close; push = void",
+      "source": "official NBA.com box score / league scoreboard (data/inputs/morning/<date>/game_logs.json captures carry the source URL per player)",
+      "tie_handling": "push/no-action returns the stake where the market rules allow it"
+    },
+    "signal": {
+      "computation": "scripts/morning_props.py::evaluate wrapping python/props_engine.py (estimator_e1/estimator_e2/luck_zscore) \u2014 frozen hash covers this text",
+      "features": [
+        "last10_clear_rate",
+        "logistic_mean_vs_line",
+        "luck_z_recent10_vs_baseline",
+        "estimator_disagreement"
+      ],
+      "model": "E1 empirical clear rate + E2 logistic((mean10 - line)/sd10); blend = mean(E1,E2); disagreement = |E1-E2| is the headline confidence signal",
+      "summary": "Single player-prop bet where the model blend beats the resting executable price on the recorded Kalshi demo book (or a captured DK odds value)."
+    },
+    "thresholds": {
+      "hit_rate_floor": 0.3,
+      "luck_band_z": 2.0,
+      "luck_min_games": 20,
+      "market_freshness_minutes": 60,
+      "max_disagreement": 0.15,
+      "min_bets": 1,
+      "min_edge": 0.05,
+      "min_oos_share": 0.3
+    },
+    "universe": {
+      "date_range": "each morning board; strategy first frozen 2026-12-17",
+      "filters": "rows with a verified quoted resting price (yes_ask with size>0, or no_ask<100); official game log captured and parity-checked; team injury report submitted with player not Out/Doubtful",
+      "leagues": [
+        "NBA"
+      ],
+      "markets": [
+        "PTS",
+        "REB",
+        "AST",
+        "STL",
+        "BLK",
+        "STOCK",
+        "PRA",
+        "3PM"
+      ]
+    }
+  },
+  "frozen_at": "2026-12-17T16:20:00Z",
+  "sha256": "2874e45f4881b1f1a5ecaef3aa6ffba8c491a020e5e52c4890160b86f1e523ad",
+  "strategy_id": "S7_prop_singles_price_edge"
+}

@@ -1,0 +1,54 @@
+{
+  "definition": {
+    "pricing": {
+      "fee_model": "no fee modelled (UNVERIFIED)",
+      "market_prior": "parlay is projection-only until a verified market parlay price exists (DK SGP price unverified -> IRR-DK-ODDS)",
+      "parlay": "naive product printed next to rho-adjusted two-leg joint; 3+ legs report naive only",
+      "rho_source": "Pearson correlation of date-aligned clear/miss indicators over >=10 aligned games (min_pairs=10; engine default 30 reports None below that \u2014 unknown is None, never 0)"
+    },
+    "settlement": {
+      "final_marker": "the word FINAL on the official league scoreboard plus a complete box score (all periods present)",
+      "rule": "YES if the official final box score, as published by the league, satisfies the market's stated condition; NO otherwise; VOID if the player does not appear (DNP) or the game is postponed past close; push = void",
+      "source": "official NBA.com box score / league scoreboard (data/inputs/morning/<date>/game_logs.json captures carry the source URL per player)",
+      "tie_handling": "push/no-action returns the stake where the market rules allow it"
+    },
+    "signal": {
+      "computation": "scripts/morning_props.py parlay section \u2014 frozen hash covers this text",
+      "features": [
+        "last10_clear_rate",
+        "aligned_binary_outcomes",
+        "measured_rho"
+      ],
+      "model": "leg prob = model blend from S7 estimators; joint = p1*p2 + rho*sqrt(var1*var2) Frechet-clamped (python/props_engine.parlay_price)",
+      "summary": "Daily parlay board from prop legs that cleared their line in >=9 of the last 10 games, priced with measured rho next to the naive product."
+    },
+    "thresholds": {
+      "leg_clear_min": 0.9,
+      "luck_band_z": 2.0,
+      "min_bets": 1,
+      "min_edge": 0.05,
+      "min_oos_share": 0.3,
+      "rho_min_aligned_pairs": 10
+    },
+    "universe": {
+      "date_range": "daily morning board; strategy first frozen 2026-12-17",
+      "filters": "legs at captured market thresholds (Kalshi quoted or DK SGP leg captured verbatim); no hand-picked thresholds",
+      "leagues": [
+        "NBA"
+      ],
+      "markets": [
+        "PTS",
+        "REB",
+        "AST",
+        "STL",
+        "BLK",
+        "STOCK",
+        "PRA",
+        "3PM"
+      ]
+    }
+  },
+  "frozen_at": "2026-12-17T16:20:00Z",
+  "sha256": "33132083a12cbeecceae9d02699a36d77347640f645bdb7deec52681c21c34b5",
+  "strategy_id": "S8_morning_9of10_parlay"
+}
