@@ -1,0 +1,19 @@
+{
+ "session": "arena/e6a93597",
+ "mode": "probe_vercel",
+ "run_id": "50210895374",
+ "ts": "2026-12-18T02:38:07Z",
+ "channel": "e6a93597-relay.yml",
+ "vercel_base": "https://zencoryx3.vercel.app/api/demo",
+ "note": "Vercel runs relay/ from main (current engine: NCAAF skip + hardened execute); dry_run=true so no order can be placed",
+ "health_http": "404",
+ "health": {
+  "_raw": "The deployment could not be found on Vercel.\n\nDEPLOYMENT_NOT_FOUND\n\niad1::l9ghv-1797561487583-1785461dc698\n",
+  "_error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "execute_http": "404",
+ "execute": {
+  "_raw": "The deployment could not be found on Vercel.\n\nDEPLOYMENT_NOT_FOUND\n\niad1::jq7hl-1797561487611-1a4bcc1457fc\n",
+  "_error": "Expecting value: line 1 column 1 (char 0)"
+ }
+}
