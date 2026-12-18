@@ -1,0 +1,51 @@
+{
+  "captured_at": "2026-12-17T15:52:00Z",
+  "dk_board": {
+    "source": "https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=player-props",
+    "event_pages": {
+      "DAL@PHI": "https://sportsbook.draftkings.com/event/dal-mavericks-%40-phi-76ers/35200572",
+      "POR@IND": "https://sportsbook.draftkings.com/event/por-trail-blazers-%40-ind-pacers/35200570",
+      "ATL@DEN": "https://sportsbook.draftkings.com/event/atl-hawks-%40-den-nuggets/35200573"
+    },
+    "prices_captured": false,
+    "prices_note": "DraftKings odds widgets do not serialize into fetched HTML (JS-rendered); player names + SGP threshold legs captured verbatim, numeric odds UNVERIFIED and never inferred (flag IRR-DK-ODDS).",
+    "games": [
+      {"game": "DAL@PHI", "tip_et": "2026-12-17 19:10", "players": ["Cooper Flagg", "Tyrese Maxey", "Joel Embiid", "LeBron James", "Jaylen Brown", "Naji Marshall", "Daniel Gafford", "VJ Edgecombe", "Zaccharie Risacher", "Morez Johnson Jr.", "Anfernee Simons", "Caleb Martin", "Kentavious Caldwell-Pope"]},
+      {"game": "POR@IND", "tip_et": "2026-12-17 19:10", "players": ["Deni Avdija", "Pascal Siakam", "Ja Morant", "Andrew Nembhard", "Toumani Camara", "Scoot Henderson", "Kelly Oubre Jr.", "Aaron Nesmith", "Ivica Zubac", "Donovan Clingan", "Obi Toppin", "Sidy Cissoko", "Robert Williams III"]},
+      {"game": "ATL@DEN", "tip_et": "2026-12-17 21:10", "players": ["Nikola Jokić", "Jamal Murray", "Nickeil Alexander-Walker", "Aaron Wiggins", "Onyeka Okongwu", "Christian Braun", "Cameron Johnson", "Kingston Flemings", "Luguentz Dort", "DeMar DeRozan", "Dyson Daniels", "Trevon Brazile"]}
+    ],
+    "captured_sgp_threshold_legs": [
+      {"leg": "25+ Cooper Flagg Points", "market": "PTS", "player": "Cooper Flagg", "threshold": 25, "source_card": "Scoring Royalty"},
+      {"leg": "25+ Jamal Murray Points", "market": "PTS", "player": "Jamal Murray", "threshold": 25, "source_card": "Scoring Royalty"},
+      {"leg": "25+ Tyrese Maxey Points", "market": "PTS", "player": "Tyrese Maxey", "threshold": 25, "source_card": "Scoring Royalty"},
+      {"leg": "25+ Nikola Jokic Points", "market": "PTS", "player": "Nikola Jokić", "threshold": 25, "source_card": "Scoring Royalty"},
+      {"leg": "25+ Deni Avdija Points", "market": "PTS", "player": "Deni Avdija", "threshold": 25, "source_card": "Scoring Royalty"},
+      {"leg": "20+ Cooper Flagg Points", "market": "PTS", "player": "Cooper Flagg", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "20+ Deni Avdija Points", "market": "PTS", "player": "Deni Avdija", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "20+ Nikola Jokic Points", "market": "PTS", "player": "Nikola Jokić", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "20+ Pascal Siakam Points", "market": "PTS", "player": "Pascal Siakam", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "20+ Jamal Murray Points", "market": "PTS", "player": "Jamal Murray", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "20+ Nickeil Alexander-Walker Points", "market": "PTS", "player": "Nickeil Alexander-Walker", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "20+ Ja Morant Points", "market": "PTS", "player": "Ja Morant", "threshold": 20, "source_card": "Pure Buckets"},
+      {"leg": "35+ Cooper Flagg Pts + Reb + Ast", "market": "PRA", "player": "Cooper Flagg", "threshold": 35, "source_card": "Stat Stuffers"},
+      {"leg": "35+ Joel Embiid Pts + Reb + Ast", "market": "PRA", "player": "Joel Embiid", "threshold": 35, "source_card": "Stat Stuffers"},
+      {"leg": "35+ Nikola Jokic Pts + Reb + Ast", "market": "PRA", "player": "Nikola Jokić", "threshold": 35, "source_card": "Stat Stuffers"},
+      {"leg": "35+ Deni Avdija Pts + Reb + Ast", "market": "PRA", "player": "Deni Avdija", "threshold": 35, "source_card": "Stat Stuffers"}
+    ]
+  },
+  "kalshi_markets": {
+    "source": "data/site/kalshi/state.json (recorded demo-exchange snapshot, public API, no credentials)",
+    "snapshot_ts": "2026-12-17T15:35:12Z",
+    "capture_note": "Extracted mechanically from the recorded snapshot by scripts/morning_props.py at run time; this entry documents provenance only.",
+    "quoted_player_props_observed_at_capture": [
+      {"ticker": "KXNBABLK-26DEC17DALPHI-DALDGAFFORD21-3", "title": "Daniel Gafford: 3+ blocks", "yes_ask": 25, "no_bid": 75, "yes_ask_size": 10},
+      {"ticker": "KXNBASTOCK-26DEC17DALPHI-DALCFLAGG32-2", "title": "Cooper Flagg: 2+ combined steals and blocks", "yes_ask": 80, "no_bid": 20, "yes_ask_size": 10},
+      {"ticker": "KXNBASTOCK-26DEC17DALPHI-DALCFLAGG32-3", "title": "Cooper Flagg: 3+ combined steals and blocks", "yes_ask": 55, "no_bid": 45, "yes_ask_size": 10},
+      {"ticker": "KXNBASTOCK-26DEC17DALPHI-DALCFLAGG32-4", "title": "Cooper Flagg: 4+ combined steals and blocks", "yes_ask": 33, "no_bid": 67, "yes_ask_size": 10},
+      {"ticker": "KXNBASTOCK-26DEC17DALPHI-DALDGAFFORD21-2", "title": "Daniel Gafford: 2+ combined steals and blocks", "yes_ask": 77, "no_bid": 23, "yes_ask_size": 10},
+      {"ticker": "KXNBASTOCK-26DEC17DALPHI-DALDGAFFORD21-3", "title": "Daniel Gafford: 3+ combined steals and blocks", "yes_ask": 54, "no_bid": 46, "yes_ask_size": 10},
+      {"ticker": "KXNBASTOCK-26DEC17DALPHI-DALDGAFFORD21-4", "title": "Daniel Gafford: 4+ combined steals and blocks", "yes_ask": 33, "no_bid": 67, "yes_ask_size": 10}
+    ],
+    "dust_note": "All other tonight player-prop markets were one-sided dust rows (yes_ask=100, size 0) at the snapshot and are shown as UNQUOTED, never priced."
+  }
+}
