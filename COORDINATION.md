@@ -3651,8 +3651,8 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
-| 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | in progress | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
-| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | pending | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new) |
+| 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | in progress | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new) |
 | 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
 | 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
 | 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
@@ -3724,3 +3724,16 @@ will be logged here rather than edited.
   only: frozen spec hashes, entries, trades and PnL logic are untouched. Focused tests now pass 28;
   a same-input rerun under a new code commit is required before final reporting. No promotion changed
   in the preserved run or is expected from relabeling.
+- 2026-12-18T22:59Z, 2F-2 complete: same-input run 2 under pushed `7cf678a` preserved byte-identical
+  trades/skips and changed only timestamp, code lineage and intended gate labels. Report SHA-256 is
+  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`; trades SHA-256 remains
+  `e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe`. An independent Decimal audit
+  (`data/review/2f6d5539/audit/accounting_check.json`) passed all 52 entries, exact fees/PnL, raw
+  lineage, next-quote timing, settlement and centicent alignment. Full suite: **728 passed, 3 skipped,
+  15 subtests passed**. Momentum's +80.04c is only 7 graded trades in one topic/two event clusters;
+  G1/G2/G7 do not pass and G8 fails. Fade is negative. Neither is promising/robust; no bet is published.
+- 2026-12-18T22:59Z: claimed 2F-3 before page edits. Scope is only the new standalone
+  `docs/review-2f6d5539.html`, `docs/assets/js/review_2f6d5539.js` and
+  `docs/data/review_2f6d5539.json`. Shared index/navigation/generated feeds remain read-only. The page
+  must label RECORDED-REPLAY/demo/simulated data, separate research projections from any bet surface,
+  show sources/flags/limitations and missing-information Q&A, and must not promote the 7-trade result.
