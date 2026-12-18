@@ -222,3 +222,21 @@ def test_candidate_status_is_decided_by_9_of_10_not_by_the_noise_gate(tmp_path):
     assert caleb["evidence"]["noise_gate"] in {"pass", "fail", "unmeasured"}
     assert "noise_gate" in doc and doc["noise_gate"]["method"] == "bonferroni"
     assert "player's own baseline" in doc["noise_gate"]["null_hypothesis"]
+
+
+def test_committed_capture_hash_and_timestamp_gate(tmp_path):
+    cap = _write_capture(tmp_path, "LIVE")
+    logs = _write_logs(tmp_path)
+    doc = B.build(cap, logs)
+    board = tmp_path / "board.json"
+    board.write_text(json.dumps(doc))
+
+    # The exact bytes and timestamp of the input capture are the freshness contract.
+    assert B.validate_committed(doc, cap) == []
+
+    changed = json.loads(Path(cap).read_text())
+    changed["generated_at"] = "2026-12-17T13:00:00Z"
+    Path(cap).write_text(json.dumps(changed))
+    problems = B.validate_committed(doc, cap)
+    assert any("SHA-256" in p for p in problems)
+    assert any("timestamp" in p for p in problems)
