@@ -4156,3 +4156,19 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
 - The recorded demo artifact reports `auth_ok=true`, 4/200 settled, and `$0.14` net settled P&L, with recorded order/fill fetch results. Its exact `generated_at` is copied into the audit report from the current artifact. These are copied values, not independently verified current account state or profitability; the audit does not duplicate account positions/balance details.
 - Final local checks on the combined tree: **760 pytest tests + 15 subtests**, **87 unittest tests**. The prior combined checkpoint also passed relay engine **15**, pipeline `check-site` (**32 pages, 28/28 JSON, 134 links, 0 secret hits**), browser smoke checks, tracker, browser ledger, static site build, and falsification. GitHub CI must revalidate the newest tree after the audit-detector fix; no failed run is being hidden.
 - GitHub evidence before the rebase: CI run [50402718953](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402718953) passed on `6430d44`; read-only safety dispatch run [50403142781](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403142781) passed on the same pre-rebase SHA. A fresh CI run is required for the rebased SHA; these earlier runs are not represented as final validation.
+#### arena/4a4ab24f — turn close-out (2026-12-18T23:06Z)
+
+- PRs **#169** and **#176** merged; **Pages deploy 50406221103 = success** (site live with morning
+  props page, Time × price study, full nav).
+- **Demo trading state:** read-only auth probe succeeded (2026-12-18T22:49:22Z, auth_ok=true,
+  http 200, balance 498615¢ read-only). demo_cycle engine=jumpfade mode=live run 50405019204:
+  engine ran + secret scan passed; its audit commit hit a rebase conflict and safely pushed nothing
+  (re-run needed for the audit trail — expected output file: data/demo_exec/). demo_trades
+  mode=cycle run 50406242920: still in progress at rate-limit pause (its report + settle commits
+  land with [skip ci]; first cycle dispatch was cancelled by push-triggered concurrency).
+- **AM6 stale-PR queue: RESOLVED** — #23/#31/#34/#42/#53/#70 all MERGED (verified via gh pr view).
+  Open PRs #140-#180 belong to live parallel sessions and are their owners' to merge.
+- SUGGESTIONS S-95..98 added (live tape s/m/h + jump pins, positions strip, depth ladder, jump
+  annotation feed).
+- GitHub API rate limit hit at 23:06Z (shared user quota across parallel sessions) — status checks
+  paused; runs continue server-side.
