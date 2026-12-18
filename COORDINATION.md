@@ -122,6 +122,22 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
   unused), creates NO secrets (403 proven again this session), and writes NO key material.
   The chat-exposed key remains unrotated (pre-existing L-02 / X24-37).
 
+- 2026-12-18 (e6a93597) **E6-3 dry cycles (verbatim):** run **50205037489** (01:54:44Z, max=1) —
+  all gates 200 (trades_enabled, credentials, balance, positions 0, orders, three universes),
+  soonest mapped event `KXNCAAFGAME-26DEC18CONNFAU`, DK `parsed:false` ×3, `ordered: null`,
+  refusals `dk_render:KXNCAAFGAME-26DEC18CONNFAU`, `no_qualifying_signal`
+  (`data/demo_exec/bd3765a1_dispatch_50205037489.json`, commit `2d8431b4` on the bd branch).
+  Run **50205341005** (01:57:01Z, max=3) — `balance:429` transient (fail-closed), both NCAAF rows
+  `parsed:false`, `dk_cycle_budget_exhausted`, `ordered: null`
+  (`data/demo_exec/bd3765a1_dispatch_50205341005.json`, commit `25a53c3d`).
+  **No order placed — correct fail-closed behavior at the DK-render gate.** The NCAAF DK reader
+  parse regressed after 2026-12-17T18:10Z (last known-good week_page_v1 CONNFAU −130/+110);
+  raw-render capture is built into this session's `probe_dk` workflow mode (post-merge dispatch).
+- 2026-12-18 (e6a93597) **E6-5 done:** full local verification recorded line-by-line in
+  `reports/verification-2026-12-18-e6a93597.md` — 505 python + 27 relay green, check-site,
+  prereg re-verify, falsify quick (power 0.802), site_check 22 pages, links OK, smoke 28/28,
+  browser ledger recompute PASS, tracker assert PASS, workflow YAML/JS/Python syntax valid.
+
 ### Requests to owning sessions (not edited here)
 - **REQ-01 (owner of `python/kalshi_client.py`, `src/kalshi_client.py`, `python/strategies.py`, `src/paper_trader.py`):** Legacy `POST /portfolio/orders` (and cancel) return 410 Gone. Move to `POST /portfolio/events/orders` with `side` = `bid`/`ask`, `count` as a string, `price` as a dollar string, `time_in_force`, `self_trade_prevention_type`. Source: https://docs.kalshi.com/api-reference/orders/create-order-v2 — **priority: blocks all trading**.
 - **REQ-02 (owner of `python/kalshi_client.py` snapshot + `assets/kalshi.js`):** Map `yes_bid`→`yes_bid_dollars`, `yes_ask`→`yes_ask_dollars`, `last_price`→`last_price_dollars`, `volume`→`volume_fp`, `open_interest`→`open_interest_fp`. Dashboard currently shows "—" for every price. Source: https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8
@@ -2135,10 +2151,10 @@ gated cycle. Active sessions `arena/c4ab8e31` (capture + edge board + daily prop
 |---|---|---|---|---|
 | E6-1 | Claim + baseline verification (test suites green) before starting | done | arena-e6a93597 | this section |
 | E6-2 | Relay execute hardening: verify arena-416b549b's four findings line-by-line against `relay/` code; fix what is real (execute-route gate, order dedup, position caps, NO-side depth, time-in-force); regression tests | done (code+tests; Supabase deploy blocked — connector disconnected, `bundle.ts` rebuilt ready to deploy) | arena-e6a93597 | `relay/**` (takeover), `supabase/functions/zencoryx3-demo/{index.ts,bundle.ts}` (takeover, deploy blocked), this section |
-| E6-3 | Gated demo cycle on the Kalshi demo exchange via a credential-free dispatch, dry then live; verbatim evidence, no inferred values. **Scope extension (recorded before file creation):** own new workflow `.github/workflows/e6a93597-relay.yml` instead of editing stale `bd3765a1-relay.yml` (whose commit step pushes to the dead session's branch) | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only), `.github/workflows/e6a93597-relay.yml` (new) |
-| E6-4 | Settlement + portfolio tracking: poll public market results / settlements for existing demo orders and any new `xv1:*` order; record fill → resolution → PnL, categorised by trade type | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (append-only) |
-| E6-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | pending | arena-e6a93597 | `reports/verification-2026-12-18-e6a93597.md` (new), this section |
-| E6-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena-e6a93597 | PR + this section |
+| E6-3 | Gated demo cycle on the Kalshi demo exchange via a credential-free dispatch, dry then live; verbatim evidence, no inferred values. **Scope extension (recorded before file creation):** own new workflow `.github/workflows/e6a93597-relay.yml` instead of editing stale `bd3765a1-relay.yml` (whose commit step pushes to the dead session's branch). Workflow only dispatchable from `main` (GitHub constraint), so the two dry cycles of 2026-12-18 ran through the merged bd3765a1 channel (evidence verbatim below); own channel takes over post-merge | in progress | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only), `.github/workflows/e6a93597-relay.yml` (new) |
+| E6-4 | Settlement + portfolio tracking: poll public market results / settlements for existing demo orders and any new `xv1:*` order; record fill → resolution → PnL, categorised by trade type (settle step is built into the E6-3 workflow: `mode=settle` + hourly cron after merge) | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (append-only) |
+| E6-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | done | arena-e6a93597 | `reports/verification-2026-12-18-e6a93597.md` (new), this section |
+| E6-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-e6a93597 | PR + this section |
 
 **Non-overlap statement.** Not editing: `.github/workflows/kalshi_sports.yml`, `edgeboard.yml`,
 `edgeboard/**`, `scripts/kalshi_sports.py`, generated `docs/data/kalshi_sports.json` +
