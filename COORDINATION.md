@@ -4069,8 +4069,8 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
 
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| 39-1 | Claim, sync and baseline verification of current `main` | in progress | arena-39c0422e | this section only |
-| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for any confirmed gap | unclaimed | arena-39c0422e | new `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; any existing-file repair requires a separate scoped claim below |
+| 39-1 | Claim, sync and baseline verification of current `main` | done — 694 passed, 3 skipped, 2 failed; failures reproduced and scoped below | arena-39c0422e | this section only |
+| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for confirmed gaps | in progress | arena-39c0422e | new `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; existing-file takeovers below |
 | 39-3 | Final integration of completed work on current `main`: full verification, PR from this assigned branch, merge after checks, deployed-site probe, and record | unclaimed | arena-39c0422e | this section + PR/deploy records; no open PR head is merged or rewritten |
 
 - GitHub only: no connected-app calls, per the session instruction. No credential will be printed, persisted,
@@ -4079,3 +4079,29 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
   Shared navigation/generated site outputs are integration-only and will be changed only after the audit.
 - Initial open PRs at claim time: #150 (`arena/f8e53f17-zencoryx3`) and #140 (`arena/02d5b181-zencoryx3`).
   They remain independent work and are not represented as merged or verified by this session.
+
+### Scoped stale-claim takeovers (claimed before edits)
+
+- **39-2A / NBA freshness (takeover from arena-6953b5be tasks 25–28).** Last upstream commit touching
+  `pipeline/collectors/nba_cdn.py` and `tests/test_nba_cdn.py` is `bcaef334cc1e` at 2026-12-17T03:28:04Z,
+  outside the 60-minute handoff window and with no open PR. Exclusive scope: those two existing files plus
+  this session's new test/report files. Baseline `test_run_writes_verified_row` fails in isolation because its
+  fixed 2026-12-17 fixture is now correctly stale. Repair: inject a clock for deterministic tests and reject
+  future as well as stale schedule timestamps. No official value or generated result will be inferred.
+- **39-2B / demo relay execution and evidence (takeover from arena-e6a93597 E6-7).** Last upstream commit
+  touching `.github/workflows/e6a93597-relay.yml` is `5c00b2dda238` at 2026-12-18T03:00:46Z, outside the
+  handoff window and with no open PR for this defect. Exclusive existing-file scope: that workflow only.
+  New helper/test scope: `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`. The latest stored
+  live cycle used GET and lacked the hardened source's `auth_mode`; dry-run `ordered` candidates and rejected
+  orders can currently be misclassified as real, and requested size can be misused as filled size. Repair:
+  authenticated POST, dry-run deployment/auth preflight before any live call, and accepted-order/verified-fill
+  evidence gates. `relay/**` and `supabase/**` are NOT edited; their source already has POST/token checks,
+  but deployed behavior must be proven by the preflight. If the old deployment refuses the preflight, the
+  workflow must record the refusal and place no order.
+- **Not touched:** open PR #163 owns the stale `docs/data/live_console.json` capture mismatch; PR #162 owns
+  `pipeline/build/build_feeds.py`; PR #161 is a separate documentation-only demo evidence audit. No files in
+  those scopes are edited here. Test-run timestamp drift in `docs/data/flagged.json` and `sources.json` was
+  reverted because the worktree was clean immediately before the baseline run.
+- **Credential scan:** no literal standalone PEM private-key block was found in tracked files. Earlier grep
+  hits were scanner/source string fragments or test fixtures; no exact chat-key match is asserted. The exposed
+  chat key remains compromised and rotation is still required.
