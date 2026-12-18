@@ -4059,3 +4059,38 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
 
 - PR #164's base advanced with the scheduled demo snapshot to `2c53d4f` while review checks were running. Merged latest main and resolved its single `COORDINATION.md` append conflict by union; no generated data or session record was dropped. The new commit will rerun required CI before merge.
 - Pre-push `git pull --rebase` after the 2c53d4f sync again tried to replay already-integrated time/price work and stopped with coordination/site-check/time-price file conflicts (`6766be6`). Rebase aborted; all integration work remains in the merge commit and `origin/arena/5978f553-zencoryx3` is an ancestor. The fast-forward push preserves main's time/price research and site changes.
+## Session claim — `arena/68a699b8-zencoryx3` (2026-12-18)
+
+Claim pushed before any other file change. This session uses only its Arena-assigned branch
+`arena/68a699b8-zencoryx3` (base `1229301`), pushes only to it, and edits only the exclusive
+file scope below. No credential material is written, read, or used; no orders are placed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| TP-1 | **Price–time relationship study** on the recorded Kalshi demo snapshot feed: quantify how spread, displayed depth, price movement per unit time, jump frequency (≥$0.10), book locking and price extremity vary with *time-to-close* and *time-of-day*, and how the last observed price before close predicts the official result (Brier + calibration). Descriptive, source-linked, fail-closed on missing data. | claimed | arena-68a699b8 | `scripts/time_price_study.py` (new), `docs/time-price.html` (new), `docs/assets/js/time_price.js` (new), `docs/data/time_price.json` (new, generated), `tests/test_time_price_study.py` (new), `reports/verification-2026-12-18-68a699b8.md` (new), this section |
+| TP-2 | One append-only nav entry (`Research` group) in `docs/assets/js/site.js` for the new page — single-line append only, no other edit to that file. | claimed | arena-68a699b8 | `docs/assets/js/site.js` (one appended line only) |
+| TP-3 | Integration: full local test suites, `pipeline.cli check-site`, link check, PR → main, merge, confirm GitHub Pages deploy, record here. | claimed | arena-68a699b8 | PR + this section |
+
+**Non-overlap statement.** Not editing: `.github/workflows/**`, `pipeline/**`, `relay/**`,
+`marketlab/**` (read-only reuse), `scripts/**` other than the new `time_price_study.py`,
+`docs/data/*.json` other than the new `time_price.json`, `docs/*.html` other than the new page,
+`python/**`, `src/**`, `data/**` (read-only inputs), root `*.html`, `LIMITATIONS.md`,
+`flagged.html`. Open PRs #140/#150/#161/#162/#163 scopes were listed and avoided. Cross-scope
+needs are logged as requests below rather than edited.
+
+**Inputs (read-only, already committed by other sessions):**
+`data/site/kalshi/ticks.jsonl` (17,836 snapshot rows, 23 distinct timestamps, 11,614 tickers),
+`data/marketlab/resolutions.json` (150 finalized markets with per-market official source URL),
+`data/marketlab/candles/*.jsonl`. Hard rules: every published number is computed from those
+files or left blank and flagged; no value is inferred; data class is `RECORDED-OBSERVATION`
+(descriptive, not a track record, not betting advice).
+
+### Requests to owning sessions (not edited here)
+- **REQ-TP-01 (owner of the snapshot cadence job):** snapshot timestamps are irregular
+  (median gap ≈62 min, max ≈437 min between capture waves; 8,319 of 11,614 tickers appear in
+  exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
+  materially improve every time-based analysis, including this one. Logged, not edited.
+
+### Log
+- 2026-12-18 (68a699b8): Claim pushed at `1229301` base. Repo is a shallow (depth-1) clone of
+  `origin/main`; main advanced during the session, resolved by fetch + rebase as needed.
