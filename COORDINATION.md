@@ -5279,3 +5279,13 @@ frequent commits; conflict unions preserve other sessions' records.
   next session's settle/verify should reconcile that batch's settled rows into the trade
   categorization (docs/trade-analytics.html) and keep the S-54 promotion gate closed until
   verified settled n>=200.
+
+## Session `arena/0e3b3842` — player-level receipts page (suggestion S14) — 2026-12-18
+
+Board read before this claim (open PRs #211, #210, #209, #208, #206, #204, #201, #198, #193, #192, #190, #189, #162, #150 and the active claims in this file were checked; none touches the paths below). This session edits only its own branch `arena/0e3b3842-zencoryx3`.
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| 0E-1 | S14 — player-level receipts page: per-player verified game log (every row linked to the official box score), minutes trend, official NBA injury-report timeline (every entry linked to the stored PDF revision), and the captured prop price history with depth/jumps — for the players with a live prop market on the current slate | in progress | `arena/0e3b3842` | `scripts/build_player_pages.py` (new), `docs/data/players.json` (new), `docs/player.html` (new), `docs/assets/js/player.js` (new), `tests/test_player_page.py` (new), `reports/session-0e3b3842-2026-12-18.md` (new), `.github/workflows/player_pages.yml` (new), `docs/assets/js/site.js` (**one appended nav link only**, Data group), `docs/suggestions.html` (**S14 row only**), this section |
+
+**Scope rules followed:** every row carries its official source link (nba.com box score / nfl.com gamebook PDF / Kalshi demo market API URL) or is blank with an explicit reason; nothing is inferred; the page shows no DraftKings price (IRR-DK-ODDS / F-02 stays open) and publishes no pick or bet — projection/bet surfaces stay untouched. Read-only inputs (never edited here): `docs/data/props_9of10.json`, `docs/data/game_logs.json`, `docs/data/kalshi_sports.json`, `data/game_logs/**`, `data/injuries/nba/**`. No credentials, no orders, no non-GitHub connector. No shared table/nav/index is restructured beyond the single nav append.
