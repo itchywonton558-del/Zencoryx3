@@ -2015,7 +2015,7 @@ recorded handoff under the board rule.
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py` (new), generated `docs/data/kalshi_sports.json` |
-| C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | in progress | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
+| C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | in progress | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `docs/edge-board.html`, `docs/assets/js/edge_board.js`, `tools/assert_edge_board.mjs` (new), `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
 | C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | pending | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
 
 Hard boundaries: GitHub and local repository evidence only; no connected-app writes; no credential
@@ -2037,3 +2037,11 @@ committed capture. Every published value must retain its direct source URL or re
   refusing the synthetic capture, while the current truthful fallback is the existing LIVE
   `docs/data/live/markets.json` feed. The fix must assert the selected tier and its provenance,
   not label the LIVE fallback as synthetic or accept the fixture as REAL.
+- C4-2 baseline: the workflow's exact pytest command exits **4** because
+  `tests/test_marketlab_replay.py` does not exist; the existing real files
+  (`tests/test_edgeboard.py` + `tests/test_marketlab.py`) pass **46/46**. Review also found
+  non-injected wall-clock close checks, a prop publication path with no DK comparison, stale
+  hard-coded page commentary, and dollar quotes formatted through a cents formatter. The C4-2
+  scope above was expanded to the page/renderer/new render assertion **before** those edits.
+- C4-4 local fix committed as `588c5ae`; focused tests + the previously failing independent row
+  audit pass **5/5**. Push integration follows with the next coordination commit.
