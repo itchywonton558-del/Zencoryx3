@@ -3,9 +3,9 @@
 ## Scope and evidence boundary
 
 - Branch: `arena/775dff50-zencoryx3` (fixed Arena branch).
-- Controlled comparison input snapshot: originally main `1cabaece2b1f4f4a72fda72847410ffc8c07fd44`; all replay inputs remain byte-identical through latest integrated main `7d4738611c1da772029bac5478b60ec2d24abc33` (local merge `c9654caa05b483f5597b8404ce4eb46ed121a621`). Actual fingerprint `e5a01fdc273034575c54e5a6c47388a7ba4303044f719bd84a7a233c8229bfd8`. The durable BEFORE report was generated with main's archived code; every derived value matches main's published report, with only generation timestamps and the fetch rate-limit note differing. Earlier fingerprints/checkpoints are historical only.
-- **Local verification complete; GitHub integration pending:** the combined suite passes **929 tests and 15 subtests** on the candidate integrated through main `7d47386`. Latest integrated main and the actual assigned remote tip were merged locally without force-push. PR, hosted CI, merge, and Pages evidence are not yet claimed.
-- This session used local Git/GitHub operations and offline computations only. It made no external sports/Kalshi fetches, no connected-app writes, no credential use, and no orders. Incoming main contains separately generated demo artifacts; their account claims were not independently validated here.
+- Controlled comparison input snapshot: originally main `1cabaece2b1f4f4a72fda72847410ffc8c07fd44`; all replay inputs remain byte-identical through latest integrated main `4175c12cc9cc0cd7df3bde0a318d1e8af4e66b0b` (local merge `4cd7e39`). Actual fingerprint `e5a01fdc273034575c54e5a6c47388a7ba4303044f719bd84a7a233c8229bfd8`. The durable BEFORE report was generated with main's archived code; every derived value matches main's published report, with only generation timestamps and the fetch rate-limit note differing. Earlier fingerprints/checkpoints are historical only.
+- **Local verification complete; GitHub integration pending:** the combined suite passes **1,008 tests and 15 subtests** on the candidate integrated through main `4175c12`. Latest integrated main and the actual assigned remote tip were merged locally without force-push. PR, hosted CI, merge, and Pages evidence are not yet claimed.
+- This session used local Git/GitHub operations and offline computations only. It made no external sports/Kalshi fetches, no connected-app writes, no credential use, and no orders. Incoming main contains separately generated demo and research artifacts, including externally fetched candles from another session; their account/evidence claims were not independently validated or re-fetched here.
 - No frozen signal, threshold, universe, spec file, settlement formula, or promotion threshold was changed. The report now reads bootstrap settings already present in the frozen specs; their current values are unchanged.
 - The chat-supplied Kalshi private key was not read, reproduced, or persisted. It is exposed and must be rotated before any account use.
 - The GitHub-only instruction conflicts with the requested Supabase/Vercel/Linear/Notion/Google connector suite. No connector writes were made; this needs explicit reconciliation rather than silent non-GitHub writes.
@@ -54,9 +54,9 @@ The PnL change is **not** evidence that a strategy improved or became profitable
 | Guarded `marketlab/replay.py` | `9c5f69c9df6d11f6a914f4c60aa09ecb7d2de96ef4cf6ca727e14be54e3fbb01` |
 | Regenerated `data/marketlab/report.json` and `docs/data/market_lab.json` | `74d5f881ff21184e7f52e0a6d1a273a5bbad2b7f635a6ddd865079ac89f5bd75` |
 | Recorded resolutions input | `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62` |
-| Refreshed `docs/data/live_console.json` | `fc15880cd681c0150905b8e8088749326cda96bb00cb6d6cf546fd712208730c` |
+| Refreshed `docs/data/live_console.json` | `a9c749dcbf62f54b0c152ef58ee6b383db5c912fac1f9d7873ee231f94a65678` |
 | Main/PR #200 `docs/data/time_price_robustness.json`, retained exactly | `22fda59591c402cffb747059aad265fe57a72ef88e046174c74c5eba778690d7` |
-| Inherited main `docs/data/time_price.json` at `7d47386` | `a8cd0c0d95d6d1d91396140c05f71a0b5eb39dabbdd0a18aeec24196b8c5cfc4` |
+| Inherited main `docs/data/time_price.json` at `4175c12` | `bb37ae9204c28ca61af4ac81817034becc04a1bb15735bf8bcebbdec15630656` |
 
 Both complete replay documents are byte-preserved. The after replay and report have the same `replayed_at` (`2026-12-18T23:28:21Z`); the after audit's report hash equals the regenerated report bytes, and both audits carry the same explicit 64-hex input fingerprint and validated code hashes. The page summary carries hashes for its published evidence copies.
 
@@ -85,7 +85,7 @@ Positive verified-subset values in three small samples do not establish an edge.
 
 ## Live derived console
 
-The console was rebuilt only from existing committed inputs; no live evidence was fetched to make a test pass. After main PR #199 advanced the demo summary, the all-input check failed closed and the existing offline builder refreshed the source hash/timestamps. The freshness check now passes. The current derived document was generated at `2026-12-18T23:41:03Z` and records capture `2026-12-18T22:17:37Z`, incoming demo summary `2026-12-18T23:40:32Z`, 48 markets, 4,230 history points, 19 recorded jumps, 50 resolutions, and 84 demo-trade rows. Four jump-history crosschecks remain unavailable; no causal attribution is made. The incoming demo summary's small-sample account claims are reproduced as sourced data, not independently authenticated or treated as profitability evidence by this session.
+The console was rebuilt only from existing committed inputs; no live evidence was fetched to make a test pass. Newer demo summaries from main PR #199 and the subsequent combined-main merge each triggered the all-input staleness check, and the existing offline builder refreshed the source hash/timestamps. The freshness check now passes. The current derived document was generated at `2026-12-18T23:47:22Z` and records capture `2026-12-18T22:17:37Z`, incoming demo summary `2026-12-18T23:42:32Z`, 48 markets, 4,230 history points, 19 recorded jumps, 50 resolutions, and 84 demo-trade rows. Four jump-history crosschecks remain unavailable; no causal attribution is made. The incoming demo summary's small-sample account claims are reproduced as sourced data, not independently authenticated or treated as profitability evidence by this session.
 
 ## Verification executed
 
@@ -93,24 +93,25 @@ The console was rebuilt only from existing committed inputs; no live evidence wa
 |---|---|
 | Previous full suite at `e2e2db3` | **906 passed, 15 subtests passed; no skips reported** (historical checkpoint) |
 | Previous merged candidate through main `3d9acd6` | **925 passed, 15 subtests passed** (historical checkpoint) |
-| Full combined suite on the exact candidate through main `7d47386`: `.venv/bin/python -m pytest tests/ python/tests -q` | **929 passed, 15 subtests passed; no skips reported** |
-| Latest-main focused analytics/console/time-price selection | **56 passed**; after the console rebuild, `tests/test_live_console.py` passed **8/8** |
-| `node tools/smoke_pages.mjs` | **39/39 pages rendered cleanly**; new audit page: 8 tables, 46 rows |
+| Previous merged candidate through main `7d47386` | **929 passed, 15 subtests passed** (historical checkpoint) |
+| Full combined suite on the exact candidate through main `4175c12`: `.venv/bin/python -m pytest tests/ python/tests -q` | **1,008 passed, 15 subtests passed; no skips reported** |
+| Combined-main overlapping NBA/console/Kalshi selection | **64 passed**, including the corrected retrieval-time fixture and main's null/depth integrity tests |
+| `node tools/smoke_pages.mjs` | **41/41 pages rendered cleanly**; new audit page: 8 tables, 46 rows |
 | `node tools/smoke_signal_desk.mjs` | **11/11 pages rendered cleanly** |
-| `node --test relay/tests/engine.test.js` | **15/15 passed** |
+| `node --test relay/tests/*.test.js` | **27/27 passed** |
 | Tracker and browser ledger checks | Passed; 48 capture markets rendered, synthetic data refused, and 23 ledger entries recomputed and matched |
 | `.venv/bin/python -m unittest discover -s tests -v` | **112 tests passed** |
-| `.venv/bin/python -m pipeline.cli check-site` | **39 pages, 36/36 JSON parsed, 168 internal links, 18 data links, 0 secret hits, 10 preregistrations, gate honesty true** |
+| `.venv/bin/python -m pipeline.cli check-site` | **41 pages, 38/38 JSON parsed, 177 internal links, 18 data links, 0 secret hits, 10 preregistrations, gate honesty true** |
 | `tools/check_site.py` and `python/site_check.py` | Static checks passed; public-only artifact validated 33 pages |
-| Independent `verify_session_83f3916d.py` row audit | **0 missing provenance rows**; 2,883 sourced (9 non-allowlist), 29 flagged, 11 inherited-flagged, 3,368 derived |
+| Independent `verify_session_83f3916d.py` row audit | **0 missing provenance rows**; 2,941 sourced (9 non-allowlist), 30 flagged, 150 inherited-flagged, 3,368 derived |
 | `scripts/build_live_console.py --check` | Passed after the offline rebuild, non-writing |
 | `scripts/build_cluster_audit_page_775dff50.py --check` | Passed, non-writing |
 | `scripts/time_price_robustness.py --check` | Passed, non-writing; fresh build has 19,728 observations, 12,623 markets, 25 waves, and 125/150 resolved/eligible |
 | `.venv/bin/python -m marketlab.cli verify-specs` | All four frozen specs verified |
-| `.venv/bin/python tools/falsify.py --quick --out /tmp/final2_falsification_775.json` | Completed; calibrated-null arm accepted **0/0** strategies per seed and Monte-Carlo power was **0.802** at the stated 960-bet check. All arms are synthetic, not real profitability evidence |
+| `.venv/bin/python tools/falsify.py --quick --out /tmp/final3_falsification_775.json` | Completed; calibrated-null arm accepted **0/0** strategies per seed and Monte-Carlo power was **0.802** at the stated 960-bet check. All arms are synthetic, not real profitability evidence |
 | Static compilation, ledger, Signal Desk and legacy site checks | Passed |
 
-The 929-test result followed the NBA clock/fixture reconciliations, durable-provenance/publisher corrections, post-backfill fingerprint fix, and generated-document reconciliation. No test was removed or weakened. PR #200 produced a derived-value-identical robustness document and merged as `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; the merge retained main's exact bytes. Latest main PR #199 added four tests and the trade-analytics page. Its newer demo summary correctly triggered the all-input console staleness check; the offline rebuild changed only the source hash and generation timestamps, not the recorded counts. Test-only generated timestamp/content churn was restored after inspection.
+The 1,008-test result followed the NBA clock/fixture reconciliations, durable-provenance/publisher corrections, post-backfill fingerprint fix, and generated-document reconciliation. No test was removed or weakened. PR #200 produced a derived-value-identical robustness document and merged as `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; the merge retained main's exact bytes. The final combined-main merge preserved PRs #194/#196/#197/#202, both coordination records, main's external-output-path behavior, and this session's all-input check. Main's added injected-clock NBA fixture was corrected to make its own retrieval evidence 37 hours old; its stale/no-boxscore assertions and the production retrieval-time gate remain intact. Newer demo summaries correctly triggered offline console rebuilds without changing recorded counts. Test-only generated timestamp/content churn was restored after inspection.
 
 ## Flagged for Review / missing-information register
 
@@ -136,4 +137,4 @@ The standalone page is `docs/cluster-audit-775dff50.html`; its machine-readable 
 
 ## Integration record
 
-Local integration through main `7d4738611c1da772029bac5478b60ec2d24abc33` (merge `c9654caa05b483f5597b8404ce4eb46ed121a621`) and assigned remote tip `24bba228121cf8a9452903e11a87ff932c635b07` is complete by normal merges; at that checkpoint the branch was zero commits behind each fetched remote ref. Hosted PR/CI, PR merge, and Pages deployment remain pending. Append their actual numbers, run links, commits, and timestamps only after those operations complete; no hosted merge or deployment success is claimed in this version.
+Local integration through main `4175c12cc9cc0cd7df3bde0a318d1e8af4e66b0b` (merge `4cd7e39`) and assigned remote tip `24bba228121cf8a9452903e11a87ff932c635b07` is complete by normal merges; at that checkpoint the branch was zero commits behind each fetched remote ref. Hosted PR/CI, PR merge, and Pages deployment remain pending. Append their actual numbers, run links, commits, and timestamps only after those operations complete; no hosted merge or deployment success is claimed in this version.
