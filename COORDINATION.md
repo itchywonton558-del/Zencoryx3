@@ -3638,3 +3638,32 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+---
+
+## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
+
+Fixed Arena branch: `arena/2f6d5539-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+Session ID: `arena-2f6d5539`. Many other Arena branches were actively pushing during the initial
+board review, so this claim uses **new, session-prefixed paths only** and does not take over any
+existing implementation, generated feed, shared navigation, workflow, connector, or trading path.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
+| 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | in progress | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | pending | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new) |
+| 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
+
+Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
+credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
+thresholds in existing preregistrations. The private key pasted in chat is treated as compromised
+and will not be repeated, stored, or used. Every reported number must come from a committed capture,
+a direct official/public response, or reproducible local arithmetic; otherwise it stays blank and is
+flagged. Existing shared files are read-only. Requests for shared navigation/index/generated feeds
+will be logged here rather than edited.
+
+### Claim log
+- 2026-12-18T22:30Z: baseline checkout was clean at `a8af2f9`; 1,333 tracked files and extensive
+  historical coordination records were present. Open PRs #140 and #150 were conflicting; numerous
+  other branches had queued/running CI, so no shared-scope takeover was attempted.
