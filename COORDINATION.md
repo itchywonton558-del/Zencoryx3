@@ -4534,3 +4534,31 @@ Claim recorded before any edit (parallel-sessions protocol). Arena-assigned bran
 **Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
 
 **Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
+---
+
+## Session `arena/775dff50` — baseline repair + independent robustness audit (2026-12-18)
+
+Fixed Arena branch: `arena/775dff50-zencoryx3`, branched from `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+Claim recorded before implementation. GitHub/local evidence only; no connected-app calls, no
+credential use, no orders, no frozen-rule changes, and no shared index/navigation edits.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | in progress | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new `tests/test_775dff50_*.py` |
+| 775-2 | Add an independent cluster-aware robustness audit for recorded replay evidence; do not promote or alter any frozen strategy | unclaimed→in progress | arena-775dff50 | new `research_validation/cluster_audit.py`, new `tests/test_775dff50_cluster_audit.py`, new `data/review/cluster_audit_775dff50.json`, new `reports/verification-2026-12-18-775dff50.md` |
+| 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | pending | arena-775dff50 | PR/deploy record in this section only |
+
+**Non-overlap:** open PR #150 owns `reports/f8e53f17/**` and `tests/test_flagged_links.py`;
+open PR #140 owns `reports/demo-reconciliation.md`, `scripts/demo_reconcile.py`, and
+`tests/test_demo_reconcile.py`. Neither is touched. No active board claim owns the 775-1/775-2
+paths; earlier owners are inactive well beyond 60 minutes, so this is a recorded handoff limited
+to the reproduced failures and new audit. Existing tests will not be weakened or edited to hide a
+failure. Shared generated `docs/data/flagged.json` and `docs/data/sources.json` timestamp-only
+changes from the baseline test run were restored before this claim.
+
+**Baseline actually executed:** `.venv/bin/python -m pytest tests/ python/tests -q` → **694 passed,
+2 failed, 3 skipped, 15 subtests passed**. Failures: `test_committed_console_matches_capture_schema`
+(console 2026-12-18T06:13:04Z vs capture 2026-12-18T22:17:37Z) and
+`test_run_writes_verified_row` (fixture schedule aged out against the wall clock). The NBA fix
+will compare official `meta.time` with the fetch's own `retrieved_at`, not processing time, and
+will add future/invalid/stale retrieval regression cases rather than relaxing the 36-hour gate.
