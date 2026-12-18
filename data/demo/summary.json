@@ -22,7 +22,7 @@
  "filled_or_open": 4,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (4/200)",
- "generated_at": "2026-12-18T20:50:07Z",
+ "generated_at": "2026-12-18T22:36:14Z",
  "ledger": {
   "entries": 143,
   "head": "711015f5bc9e0832881eb941abbc8b1c17eb4275388fb64256a856250f4d71d6",
@@ -30,21 +30,101 @@
  },
  "net_pnl_usd_settled": 0.14,
  "open_total": 0,
- "portfolio": null,
+ "portfolio": {
+  "balance_cents": 498667,
+  "balance_dollars": "4986.6701",
+  "portfolio_value_cents": 702,
+  "positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.035000",
+    "last_updated_ts": "2026-12-17T08:10:21.124916Z",
+    "market_exposure_dollars": "5.100000",
+    "netting_enabled": false,
+    "position_fp": "10.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
+    "total_traded_dollars": "5.100000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.016200",
+    "last_updated_ts": "2026-12-17T07:14:08.970749Z",
+    "market_exposure_dollars": "0.360000",
+    "netting_enabled": false,
+    "position_fp": "-1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXAAAGASW-26DEC21-3.3400",
+    "total_traded_dollars": "0.360000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.000000",
+    "last_updated_ts": "2026-12-15T07:16:24.732279Z",
+    "market_exposure_dollars": "0.500000",
+    "netting_enabled": false,
+    "position_fp": "5.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCY-27JAN0100-B32500",
+    "total_traded_dollars": "0.500000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.000000",
+    "last_updated_ts": "2026-12-15T07:16:53.486321Z",
+    "market_exposure_dollars": "0.800000",
+    "netting_enabled": false,
+    "position_fp": "5.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCY-27JAN0100-B37500",
+    "total_traded_dollars": "0.800000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.067400",
+    "last_updated_ts": "2026-12-14T23:38:33.482531Z",
+    "market_exposure_dollars": "1.300000",
+    "netting_enabled": false,
+    "position_fp": "5.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCY-27JAN0100-B42500",
+    "total_traded_dollars": "1.300000"
+   }
+  ],
+  "positions_error": null,
+  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+  "ts": "2026-12-18T22:36:14Z",
+  "updated_ts": 1797633374
+ },
  "probe": {
-  "auth_ok": false,
+  "auth_error": null,
+  "auth_ok": true,
+  "auth_status": 200,
+  "balance_cents": 498667,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-18T20:50:06Z"
+  "ts": "2026-12-18T22:36:13Z"
  },
  "rejected": 10,
  "run": {
   "adopted_from_account": 0,
   "reconcile": {
-   "skipped": "no signer"
+   "fills_adopted": 0,
+   "fills_fetch": {
+    "error": null,
+    "fetched": 76,
+    "ok": true
+   },
+   "orders_adopted": 0,
+   "orders_fetch": {
+    "error": null,
+    "fetched": 63,
+    "ok": true
+   },
+   "total_adopted": 0
   },
   "settled_this_run": 0
  },

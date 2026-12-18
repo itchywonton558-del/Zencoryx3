@@ -3684,17 +3684,18 @@ row audit has zero missing-source rows. The NBA fixture is fixed-clock; its new 
 schedule test passes while the production 36-hour rule is unchanged. See
 `reports/verification-2026-12-18-2e26e00c.md` for exact artifacts and limitations.
 
-Concurrent conflict/handoff: PR #163 (`arena/ca10ffdf-zencoryx3`) independently claims the
-console refresh in `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, and the
-NBA fixture test. This branch preserves the remote claim history and does not merge or close #163.
-Final integration must deduplicate that overlap; this branch's broader atomic capture/props/console
-transaction is the consolidated implementation. PR #165 (`arena/1bc058bd-zencoryx3`) independently
-owns the NBA fixture repair and explicitly leaves the console to #163; PR #166 also edits the sports
-capture workflow for a separate temporal-research feature. Those PRs remain open and unmerged here;
-their owners must integrate their distinct scope without discarding this branch's atomic transaction.
-No other session's files were discarded.
+Integration history: PR #163 (`arena/ca10ffdf-zencoryx3`) was merged into `main` as `3d883bc`;
+its console-refresh and NBA-fixture intent is retained here alongside this branch's broader atomic
+capture/props/console transaction. PR #165 (`arena/1bc058bd-zencoryx3`) and PR #166 are separate
+concurrent scopes; final integration must preserve their distinct work and deduplicate overlapping
+tests/workflow changes without discarding this branch's atomic transaction. No other session's
+files were discarded.
 
 PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) is open from this fixed branch.
 GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403194888)
 passed on implementation head `f55339c`; its non-fatal clean-rebuild warning is recorded in the
 verification report. A final documentation checkpoint will rerun CI before merge and Pages verification.
+### ca10ffdf — in progress: F5 follow-up, atomic console refresh (.github/workflows/kalshi_sports.yml refresh/staging only, tests/test_capture_refresh.py, this log)
+- ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
+- ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
+- ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).

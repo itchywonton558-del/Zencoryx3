@@ -122,11 +122,18 @@ jobs:
               print(f"{len(errors)} recorded request errors; first: {errors[0]}")
           PY
 
+      - name: Refresh and verify the live console before publication
+        run: |
+          if ! git diff --quiet -- docs/data/kalshi_sports.json; then
+            python scripts/build_live_console.py
+          fi
+          python -m pytest -q tests/test_live_console.py tests/test_capture_refresh.py
+
       - name: Commit the capture (only when the document actually changed)
         run: |
           git config user.name "zencoryx-capture-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/kalshi_sports.json docs/data/props_board.json docs/data/live_console.json
+          git add docs/data/kalshi_sports.json docs/data/live_console.json docs/data/props_board.json
           if git diff --cached --quiet; then
             echo "capture identical to the committed document; nothing to do"
             exit 0
