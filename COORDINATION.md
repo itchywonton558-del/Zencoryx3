@@ -2250,12 +2250,41 @@ edge-board work.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive official injury reports | in progress | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `data/injuries/nba/latest.json`, generated `data/injuries/nba/reports.jsonl` (only if reparsing changes derived counts), generated `docs/data/injuries.json`, `docs/injuries.html` (source-link columns and consecutive-revision labels only), `tests/test_e5902e60_injuries.py` (new) |
-| E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | pending | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
-| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | pending | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
+| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive stored-manifest official injury reports | done | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `data/injuries/nba/latest.json`, generated `data/injuries/nba/reports.jsonl` (only if reparsing changes derived counts), generated `docs/data/injuries.json`, `docs/injuries.html` (source-link columns and consecutive-revision labels only), `tests/test_e5902e60_injuries.py` (new) |
+| E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | done | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
+| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | in progress | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
 
 Hard boundaries: GitHub/local repository evidence and direct official-source fetches only; no
 connected-app writes, credential reads, credential dispatch, demo orders, or real-money activity.
 The chat-exposed private key is not used or stored. No missing value may be inferred. Synthetic
 fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
 files are out of scope; any needed change there will be logged as a request instead.
+
+### E59 completion log (2026-12-18T01:20:58Z)
+
+- **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
+  unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
+  09:45 AM ET while the immediate stored-manifest predecessor was 12:30 PM ET. Collector ordering,
+  late/batched PDF handling, no-op idempotency, dual-report provenance, exact text/diff
+  recomputation, fail-closed publication, and user-facing source links were repaired. Offline
+  reparse preserved all 16 manifest rows and corrected latest.json to 12:45 PM ET vs 12:30 PM ET;
+  46 latest rows and two changes recompute exactly. The manifest itself did not change.
+- **Direct official content check (page-fetch channel, 2026-12-18; exact fetch time not exposed):**
+  [12:30 PM PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf)
+  shows Philon Questionable and no Walker row; [12:45 PM PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf)
+  shows Philon Probable and Walker added Questionable. Both headers and both changed-player rows
+  match the recomputed output. This was a targeted check, not a full external comparison of all 46 rows.
+- **E59-2 done.** Evidence: `reports/verification-2026-12-18-e5902e60.md` and
+  `data/verification/e5902e60_injuries.json`. Executed results: **509 passed** across
+  `tests/ python/tests/`; 8 new injury regressions passed; all 28 pages rendered cleanly; root link
+  checker OK; tracked-file credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true
+  (21/21 data files, 115 internal links, 18 data links, 0 secret hits, 25-entry ledger, 7 preregs,
+  gate honesty true). Timestamp-only side effects in unrelated generated files were reverted.
+- **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
+  reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
+  git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
+  official check did not compare all 46 rows externally line by line). Sources and next steps are
+  linked in the evidence report. **Request to shared review-surface owner:** surface E59-F1…F3;
+  this session did not edit the shared generator, index, or navigation.
+- **Boundaries kept:** no credentials used/stored, no connected-app writes, no demo orders, no
+  real-money activity, no profitability claim. E59-3 scoped PR/deploy record follows below.
