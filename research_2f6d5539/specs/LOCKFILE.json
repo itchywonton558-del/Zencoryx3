@@ -1,0 +1,48 @@
+{
+  "schema": "research_2f6d5539/lockfile/v1",
+  "revision": 3,
+  "created_before_first_replay": true,
+  "no_replay_before_this_revision": true,
+  "created_at": "2026-12-18T22:35:14Z",
+  "revised_at": "2026-12-18T22:44:06Z",
+  "revision_reason": "Resolved series-specific multipliers and combined fee+positionCost rounding using pinned official evidence before the first PnL replay; narrowed universe by pre-outcome coverage only.",
+  "superseded_pre_replay_revisions": [
+    {
+      "revision": 2,
+      "created_at": "2026-12-18T22:35:14Z",
+      "reason": "Clarified open-market entry close validation and verified settlement timestamp ordering before any outcome was computed.",
+      "specs": [
+        {
+          "id": "jump_fade_next_quote_v1",
+          "file": "research_2f6d5539/specs/jump_fade_next_quote_v1.json",
+          "sha256": "6a72621db239011e63a7e5cfd21b431ed43e58b418f4b615967f047379c0f08e",
+          "frozen_at": "2026-12-18T22:35:14Z"
+        },
+        {
+          "id": "jump_momentum_next_quote_v1",
+          "file": "research_2f6d5539/specs/jump_momentum_next_quote_v1.json",
+          "sha256": "dd0d69f8a7029cc9a4a2acc1d8981914ea5c448e5f0deaa2e921de7b57de087c",
+          "frozen_at": "2026-12-18T22:35:14Z"
+        }
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "id": "jump_fade_next_quote_v1",
+      "file": "research_2f6d5539/specs/jump_fade_next_quote_v1.json",
+      "sha256": "e38d46db05e669f219bb9d2000d403607acd8b3fa2d9c96b61b4cfa117857685",
+      "frozen_at": "2026-12-18T22:44:06Z"
+    },
+    {
+      "id": "jump_momentum_next_quote_v1",
+      "file": "research_2f6d5539/specs/jump_momentum_next_quote_v1.json",
+      "sha256": "b1c679ffcdfd23adcfef231b748416d47218097d3ce482c18f8594b41229693f",
+      "frozen_at": "2026-12-18T22:44:06Z"
+    }
+  ],
+  "pinned_fee_evidence": {
+    "path": "research_2f6d5539/evidence/fee_schedule.json",
+    "sha256": "ad05c0e5ab25fc5d6b5f3aa057eae8c361c70786db678225c045c11bdd12c65a"
+  }
+}

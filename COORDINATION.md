@@ -3654,9 +3654,9 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 | 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | in progress | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
 | 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | pending | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new) |
 | 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
-| 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | in progress | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
-| 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | in progress | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
-| 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | in progress | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
+| 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
+| 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
+| 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | complete (`6f641e8`) | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
 
 Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
 credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
@@ -3700,3 +3700,16 @@ will be logged here rather than edited.
   rejected as non-fast-forward. After verifying the remote branch contained only my own claim, I used
   an explicit `--force-with-lease` tied to that exact remote SHA; the lease-protected push succeeded.
   No concurrent or other-session commit was overwritten.
+- 2026-12-18T22:52Z: 2F-5/2F-6 completed in pushed `0edb059`; 2F-7 completed in pushed `6f641e8`.
+  The full suite at `6f641e8` passed **700 passed, 3 skipped, 15 subtests passed** before the new
+  study tests were added. The generated-console capture crosscheck and external-`--out` regression are
+  retained; no unknown CI run is treated as passing.
+- 2026-12-18T22:52Z, 2F-2 pre-replay: revision 3 froze 29 coverage-eligible sports series and pinned
+  official per-series fee evidence after finding that a universal multiplier was invalid. The code now
+  uses explicit multipliers and combined positionCost+fee centicent rounding, and fails closed on an
+  unmodeled fee change. Twenty-seven isolated/synthetic tests pass. `verify-specs` returned
+  `replay_executed=false`; eligible schema coverage is 6,844 rows, 3,503 tickers, 1,464 multi-point
+  tickers and 73 multi-point verified-final YES/NO records. NO ask size is missing on all 6,844 rows,
+  so affected fills are only `liquidity_unverified`. The subsequent full repository suite passed
+  **727 passed, 3 skipped, 15 subtests passed**. **No pinned PnL replay or outcome table has run.**
+  The actual run now awaits only the clean, committed Git preflight.
