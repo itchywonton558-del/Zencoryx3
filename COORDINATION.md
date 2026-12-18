@@ -3040,3 +3040,5 @@ the repository publishes — not merely that a Pages build finished.
 | X4 row-provenance auditor | superseded by PR #111; this session took main's version and dropped its own hunk |
 | X5 Pages deploy race | done — PR #126; 12/12 deploys green since (was 8 failures in 40) |
 | X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
+
+### 02d5b181 — in progress: demo execution evidence reconciliation (new scripts/demo_reconcile.py, tests/test_demo_reconcile.py, reports/demo-reconciliation.md). Integration reserved by E6-6; request inclusion by that owner.
