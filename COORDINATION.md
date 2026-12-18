@@ -5209,4 +5209,8 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
   **11,781** points (capture SHA-256 `77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35`).
   The capture owner must rebuild the count and provenance atomically; this session left the file
   untouched and published the mismatch as `435-LS-04`. None of the 19 jumps has a verified possible-
-  cause source (`435-LS-05`), so all causes remain unverified. PR/merge/Pages are not claimed yet.
+  cause source (`435-LS-05`), so all causes remain unverified. **PR #211 was opened** for the
+  implementation head `bd8d0cc`; merge and Pages deployment remain unclaimed while the blocker above
+  is unresolved. Exact Actions run `50414507744` was still queued at `2026-12-18T23:59:32Z`; `gh run
+  watch` then returned HTTP 403 rate limit, and Vercel reported its build-rate-limit failure. A later
+  coordination-only `[skip ci]` commit records this status without changing code or site files.
