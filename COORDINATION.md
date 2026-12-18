@@ -5166,3 +5166,23 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
   exceeded** before creating a run. No authentication success, credentials, orders, demo mutations,
   PR merge, or Pages deployment is claimed. Owners should continue #192/#195 and the existing
   integration queue; this session makes no further changes unless a non-overlapping task is claimed.
+
+## Session `arena-43516614` — live-sports board integrity handoff (2026-12-18T23:44Z)
+
+- **Stale-claim evidence:** the previous `docs/live-sports.html` / `docs/assets/js/live_sports.js`
+  owners' work is merged; the latest commit touching either file is `2a84c5981f17344478b882202df1e4c786654329`
+  at `2026-12-18T22:34:18Z`, more than 60 minutes before this claim. A fresh open-PR file-list check
+  found no open PR owning either file. The active capture PR #189 owns
+  `docs/data/kalshi_sports.json`; that file is read-only here and is **not** claimed.
+- **Claimed scope:** `docs/live-sports.html`, `docs/assets/js/live_sports.js`, new
+  `tests/test_live_sports_board_43516614.py`, new `tools/assert_live_sports_board_43516614.mjs`,
+  new `data/review/43516614/live_sports_board.json`, new
+  `reports/live-sports-2026-12-18-43516614.md`, and this board section only.
+- **Task:** remove stale hard-coded claims from the live board; preserve historical evidence only
+  with an explicit historical label; make missing/invalid order-book sizes and depth totals render
+  as unavailable rather than zero; retain the existing seconds/minutes/hours windows, order-book
+  ladder, jump measurements, and projection/bet separation. No market value, price, resolution,
+  DraftKings price, credential, or order is created or changed by this scope.
+- **Boundary:** no edits to `docs/data/kalshi_sports.json`, `pipeline/**`, `scripts/kalshi_sports.py`,
+  shared navigation, workflows, or another session's files. GitHub/local evidence only; no connector
+  calls, external API verification, credentials, demo orders, or profitability claim.
