@@ -4156,6 +4156,18 @@ files or left blank and flagged; no value is inferred; data class is `RECORDED-O
   exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
   materially improve every time-based analysis, including this one. Logged, not edited.
 
+### RP-3 integration record — `arena/68a699b8-zencoryx3` (2026-12-18)
+
+| Item | Result |
+|---|---|
+| PR | [#186](https://github.com/itchywonton558-del/Zencoryx3/pull/186) (`arena/68a699b8-zencoryx3` → `main`) — *Time–price robustness study: spread, jumps, time-of-day and confound controls on recorded Kalshi data* |
+| Merge | **MERGED** 2026-12-18T23:15:12Z, merge commit `d02de13a61dcf64e1a7152a4ba3972c289c58256` (`gh pr merge 186 --merge`, no `--auto`) |
+| CI | `tests + site checks` **SUCCESS** on every head of the PR (50407521401 for `d5f120c`, then `6ff57b4` and `d873955`; run IDs for the last two not retrieved — GitHub Actions API returned HTTP 403 rate-limit at 23:19Z). `Verify preregistration and offline replays` **pass**. `Vercel` check **FAILURE** is the repo-wide non-required external `upgradeToPro=build-rate-limit` status; no Vercel project or connector was used by this session. |
+| Conflicts | Main advanced three times during publishing (`722e1ce → 5b992b5 → 3f8a0f9 → 9b50ba1`). Every conflict was `COORDINATION.md` only; resolved by **union** each time (both boards retained, markers verified 0, my section verified present once). No other session's work discarded. |
+| Pages | `https://itchywonton558-del.github.io/Zencoryx3/` — GitHub Pages build API reported **`built`** (commit `605dda2`, no error) at 2026-12-18T23:19Z, after the merge. The automatic `pages_probe.yml` (`workflow_run` on every deploy) could not be queried: Actions API rate-limited (HTTP 403). The sandbox cannot open `*.github.io` (egress), so browser-level confirmation of the new page is recorded as **not performed here** — same limitation every session has logged. |
+| Local verification at publish | `pytest tests/ python/tests -q` → **822 passed, 15 subtests** · `pipeline.cli check-site` ok (**36 pages**, 0 secret hits, ledger 23 entries, prereg 10, gate honesty true) · `node tools/smoke_pages.mjs` → **all 36 pages render** (incl. `time-price-robustness.html`) · `scripts/time_price_robustness.py --check` → document matches a fresh build · full local CI battery EXIT=0 (details: `reports/verification-2026-12-18-68a699b8.md` §7). |
+| Follow-up | This post-merge record ships in a documentation-only PR from the same assigned branch (no branch created or pushed other than `arena/68a699b8-zencoryx3`). |
+
 ### Log
 - 2026-12-18 (68a699b8): Claim pushed at `1229301` base. Repo is a shallow (depth-1) clone of
   `origin/main`; main advanced during the session, resolved by fetch + rebase as needed.
