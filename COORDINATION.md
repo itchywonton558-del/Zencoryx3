@@ -2236,3 +2236,26 @@ demo prices are play money and that a cross-venue gap is an observation, not a c
   commit the regenerated artifacts.”* The files involved are `docs/data/flagged.json` and
   `docs/data/sources.json`, regenerated with new timestamps by `pipeline.cli build` (owned by
   other sessions' builders). They are not committed here to avoid racing those owners.
+---
+
+## Session `arena/e5902e60` — 2026-12-18 (injury provenance repair)
+
+Fixed Arena branch: `arena/e5902e60-zencoryx3`, based on
+`b51d708748c5a25a8084d644943625dbfd3b9825`. Active-session scopes checked immediately before
+this claim: `arena/c4ab8e31` owns Kalshi capture recovery and the daily edge board;
+`arena-416b549b` owns only its independent demo-safety audit report. Neither owns the injury
+scope below. The earlier injury collector/publisher claims are inactive for more than 60 minutes;
+this is a recorded handoff limited to the failing provenance path, not a takeover of capture or
+edge-board work.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive official injury reports | in progress | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `docs/data/injuries.json`, `tests/test_e5902e60_injuries.py` (new) |
+| E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | pending | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
+| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | pending | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
+
+Hard boundaries: GitHub/local repository evidence and direct official-source fetches only; no
+connected-app writes, credential reads, credential dispatch, demo orders, or real-money activity.
+The chat-exposed private key is not used or stored. No missing value may be inferred. Synthetic
+fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
+files are out of scope; any needed change there will be logged as a request instead.
