@@ -3130,3 +3130,23 @@ Also not editing: `pipeline/**`, `python/**`, `src/**`, existing `docs/*.html`,
 `live_console.json`). Hard rules: no credential material in any file; the chat-exposed
 Kalshi private key is NOT used (rotation required, pre-existing L-02/X24-37); every number
 comes verbatim from a committed capture/evidence file; blanks stay blank.
+
+### Session `arena-fa067b5e-zencoryx3` — results (2026-12-18)
+
+- FA-1..FA-3 **done**: `scripts/build_live_console.py` -> `docs/data/live_console.json`
+  (capture LIVE 2026-12-18T01:29:57Z; 20 markets, 3,572 points, 10 jumps all
+  history-crosscheck `match`, 50 resolutions, 72 demo rows); `docs/live-console.html`
+  + `docs/assets/js/live_console.js` (league->event->contract, sec/min/hr windows,
+  depth tables, jump feed with market/settlement-source/search links, resolutions,
+  demo portfolio by strategy); `tests/test_live_console.py` (8 tests). Full suite
+  **628 passed**; `check-site` ok (31 pages). Cross-check note: strict
+  preceding-point test falsely mismatched 3 jumps — shipped check verifies landing
+  (exact-t) and departure (earlier point) halves separately; see report F-FA3.
+- FA-4 **done (attempted; blocked F-FA1)**: runs 50213859879 (dry) + 50213971074
+  (live) both downgraded cycle->settle: repo secret `KALSHI_PRIVATE_KEY` unset ->
+  no signer -> no orders. Demo probe reachable HTTP 200, `auth_ok:false`. Settled
+  demo PnL unchanged +$0.14 (4/200 gate). Evidence:
+  `data/demo_exec/fa067b5e_dispatch_*.json`. Chat-pasted key NOT used.
+- FA-5 **done**: `reports/session-fa067b5e-2026-12-18.md`; LIMITATIONS §8 (Vercel
+  relay verified READY read-only via connector; env values not read; F-FA1/F-FA2).
+- FA-6 integration: PR from this branch -> main, then Pages verification recorded here.

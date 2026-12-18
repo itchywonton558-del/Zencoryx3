@@ -1,0 +1,38 @@
+{
+ "session": "arena-fa067b5e-zencoryx3",
+ "workflow": "demo_trades.yml",
+ "dispatch": "dry cycle dispatched (mode=cycle, dry_run=true)",
+ "run": {
+  "conclusion": "success",
+  "createdAt": "2026-12-18T03:01:07Z",
+  "databaseId": 50213859879,
+  "headBranch": "arena/fa067b5e-zencoryx3",
+  "status": "completed",
+  "updatedAt": "2026-12-18T03:01:34Z",
+  "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213859879"
+ },
+ "annotations": [
+  {
+   "level": "notice",
+   "title": "demo-commit",
+   "message": "final-head=72ffdcf"
+  },
+  {
+   "level": "notice",
+   "title": "demo-commit",
+   "message": "outcome=pushed try=1"
+  },
+  {
+   "level": "notice",
+   "title": "demo-commit",
+   "message": "outcome=committed sha=72ffdcf files=[data/demo/probe.json data/demo/summary.json reports/demo/README.md ]"
+  },
+  {
+   "level": "notice",
+   "title": "demo-pass",
+   "message": "mode=settle { \"ledger\": {  \"entries\": 143,  \"head\": \"711015f5bc9e0832881eb941abbc8b1c17eb4275388fb64256a856250f4d71d6\",  \"verifies\": true }, \"net_pnl_usd_settled\": 0.14, \"settled_this_run\": 0, \"settled_total\": 4}"
+  }
+ ],
+ "interpretation": "Workflow downgraded cycle->settle because repo secret KALSHI_PRIVATE_KEY is unset (workflow guard verbatim in .github/workflows/demo_trades.yml). Public demo API reachable (probe HTTP 200, auth_ok=false, no signer). No new orders placed by these runs; settled demo PnL unchanged at +$0.14 over 4 settled (data/demo/summary.json). Chat-pasted key deliberately NOT used; operator must rotate it and set repo secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY.",
+ "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213859879"
+}

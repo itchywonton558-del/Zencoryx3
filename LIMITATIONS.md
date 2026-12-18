@@ -248,3 +248,25 @@ Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a
   The existing `refresh.yml` is the publishing path: it rebuilds and commits
   `docs/data/` only if one or more datasets pass freshness/provenance gates. No
   direct push or order runner is in `daily.yml`.
+
+## 8. Session `arena-fa067b5e-zencoryx3` addendum (2026-12-18)
+
+- **Vercel relay — present and READY (verified read-only this session).** The Vercel
+  connector lists project `zencoryx3-demo-relay` with a production deployment in
+  READY/PROMOTED state from `main` (alias `zencoryx3-demo-relay.vercel.app`). This
+  upgrades the §1 "Present, not verified" row for deployment existence only: env-var
+  *values* were not read, no deploy was triggered, and relay signer health still
+  depends on rotating the chat-exposed key (L-02) — if the relay holds that key, it
+  must receive the rotated one too (operator action). A second project,
+  `zencoryx-demo-exec`, has no deployments.
+- **GitHub Actions demo signer — secrets unset (new flag F-FA1).** Two `cycle`
+  dispatches on 2026-12-18 (runs 50213859879 dry, 50213971074 live) both downgraded
+  to keyless settle passes because repo secret `KALSHI_PRIVATE_KEY` is unset
+  (workflow guard, verbatim in `.github/workflows/demo_trades.yml`); the demo probe
+  reported reachable/HTTP 200 with `auth_ok: false`. No orders were placed by these
+  runs. Evidence: `data/demo_exec/fa067b5e_dispatch_*.json`, summary in
+  `reports/session-fa067b5e-2026-12-18.md`. The chat-pasted key was not used.
+- **Live console data limits.** `docs/live-console.html` charts the committed LIVE
+  capture only (20 markets, hourly-ish points): the seconds/minutes windows are
+  honestly sparse for most markets, jump causes are unverified by construction, and
+  the morning props gate still publishes 0 picks (no verified DraftKings feed, F-02).
