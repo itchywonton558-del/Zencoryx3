@@ -725,8 +725,11 @@ def collect(
             continue
         box_meta = LEAGUES[key][2]
         gql_cfg: Optional[dict[str, Any]] = None
-        n_final_page = 0
         for url, coverage_date in league_scoreboard_urls(key, dates):
+            # per-page verification budget: one date's finals must not consume
+            # the whole league's allowance (a per-league cap silently skipped
+            # later dates — observed on the 2026-12-18 run)
+            n_final_page = 0
             f = _fetch(url, fetch_fn=fetch_fn)
             counts["scoreboards_fetched"] += 1
             if not f["ok"]:
