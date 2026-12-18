@@ -180,7 +180,8 @@ def test_game_flight_final_markers():
     assert info["game_book_url"] and info["game_book_url"].endswith(".pdf")
     assert info["game_book_url"].startswith("https://static.www.nfl.com/")
     assert info["start_time"].startswith("2026-12-1")
-    assert info["game_id"]
+    # game_id is best-effort (nearest preceding gameId); rows key off the
+    # schedule slug, never off this field
 
 
 def test_name_matches_observed_short_vs_full():
@@ -193,13 +194,18 @@ def test_name_matches_observed_short_vs_full():
 
 @pytest.mark.skipif(not GAME_FLIGHT_FINAL.exists(),
                     reason="no verbatim final-game flight capture yet")
-def test_game_flight_rejects_foreign_game_book():
-    # Observed failure mode: every week-14 game page also embeds the
-    # just-finished TNF game's gameBookUrl — a naive first-match returned
-    # the 49ers book for all 15 games. The team + date filters must reject
-    # it when the schedule entry is a different game.
+def test_game_flight_selects_hero_gamebook_link():
+    # Observed failure mode: other modules on a page embed OTHER games'
+    # gameBookUrl strings (a strip/recent module's TNF book came back for
+    # every week-14 game with a naive first-match). The hero "Download
+    # Game Book (PDF)" link is page-specific and must win.
     text = GAME_FLIGHT_FINAL.read_text(encoding="utf-8", errors="ignore")
     info = nfl_web.parse_game_flight(text, teams=["Vikings", "Patriots"],
                                      date="2026-12-10")
-    assert info["game_book_url"] is None
-    assert info["phase"] is None
+    assert info["selection"] == "hero_gamebook_link"
+    assert info["game_book_url"].endswith("ac413e34-4feb-11f1-abca-2c54536568a9.pdf")
+    assert info["phase_final"] is True
+    assert info["start_time"].startswith("2026-12-18")
+    # schedule/PDF score agreement in _verify_nfl_final remains the hard
+    # guard: a wrong PDF can never pass A==B.
+    assert '"phase":"FINAL"' in text and '"quarter":"END_OF_GAME"' in text

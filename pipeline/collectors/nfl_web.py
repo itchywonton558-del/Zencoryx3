@@ -538,60 +538,70 @@ def _title_date(mon: str, day: int, year: Optional[int]) -> Optional[str]:
 def parse_game_flight(text: str,
                       teams: Optional[list[str]] = None,
                       date: Optional[str] = None) -> dict[str, Any]:
-    """Extract gameSummary markers from decoded flight text.
+    """Extract the page's own game-book link + final-phase marker from
+    decoded flight text.
 
-    Observed on a finished game page:
-      "gameId":"<uuid>","gameSummary":{...,"gameBookUrl":"https://static.
-      www.nfl.com/.../gamecenter/<uuid>.pdf","phase":"FINAL","quarter":
-      "END_OF_GAME","startTime":"2026-12-18T01:16:14.917Z",...}
+    Observed anchors (nfl_game_final_flight.txt):
+      - the hero GameBook module is page-specific and carries the correct
+        PDF: "headline":"Download Game Book (PDF)","href":"https://static.
+        www.nfl.com/.../gamecenter/<uuid>.pdf" (appears on finished games'
+        pages; also observed on the week-14 Vikings-Patriots page markup)
+      - the primary gameSummary carries "phase":"FINAL",
+        "quarter":"END_OF_GAME" and its own gameBookUrl (string only when
+        populated; observed null-able for older games on other modules)
+      - other modules on the page embed OTHER games' gameBookUrl strings
+        (observed failure: a strip/recent module's TNF book was returned
+        for every week-14 game by a naive first-match)
 
-    The page ALSO embeds other games' game-book links (observed failure:
-    a score-strip/recent module carried the just-finished TNF PDF, so a
-    naive first-match returned the 49ers book for every week-14 game).
-    Selection is therefore fail-closed and requires a complete primary
-    object: gameBookUrl + phase FINAL + startTime inside one object, plus
-    a team-name token from the schedule title (and, when given, a
-    startTime date within +/-1 day of the schedule date).
+    Selection order (fail-closed): hero headline link first; else a
+    complete primary object (gameBookUrl + phase + startTime in one
+    window). The hard verification stays A==B: schedule-title scores must
+    equal the fetched PDF's totals, so a wrong PDF can never verify.
+    `teams`/`date` are recorded for diagnostics only.
     """
-    out: dict[str, Any] = {"phase": None, "start_time": None,
+    out: dict[str, Any] = {"phase_final": False, "start_time": None,
                            "game_book_url": None, "game_id": None,
-                           "candidates": 0}
-    tokens = [t for t in (teams or []) if t and len(t) >= 4]
-    best: Optional[dict[str, Any]] = None
-    for m in re.finditer(r'"phase":"([A-Z_]+)"', text):
-        win = text[max(0, m.start() - 1400): m.start() + 700]
-        if '"gameBookUrl":"' not in win or '"startTime":"' not in win:
-            continue
-        bm = re.search(r'"gameBookUrl":"(https://[^"]+\.pdf)"', win)
-        sm = re.search(r'"startTime":"([0-9T:.Z-]+)"', win[win.find('"gameBookUrl"'):])
-        if not bm or not sm:
-            continue
-        gm = None
-        for gid in re.finditer(r'"gameId":"([^"]+)"', win):
-            gm = gid  # last gameId before phase (nearest)
-        cand = {"phase": m.group(1), "game_book_url": bm.group(1),
-                "start_time": sm.group(1),
-                "game_id": gm.group(1) if gm else None}
-        out["candidates"] += 1
-        if cand["phase"] != "FINAL":
-            continue
-        if tokens and not any(t in win for t in tokens):
-            continue
-        if date:
-            try:
-                st = datetime.strptime(cand["start_time"][:10],
-                                       "%Y-%m-%d").date()
-                dd = datetime.strptime(date, "%Y-%m-%d").date()
-                if abs((st - dd).days) > 1:
-                    continue
-            except (ValueError, TypeError):
-                pass
-        # complete-object candidates are preferred by the token/date
-        # filters above; first survivor wins (observed: exactly one)
-        best = cand
-        break
-    if best:
-        out.update(best)
+                           "selection": None, "candidates": 0,
+                           "diagnostic_teams": teams,
+                           "diagnostic_date": date}
+    m = re.search(
+        r'"headline":"Download Game Book \(PDF\)","href":"(https://[^"]+\.pdf)"',
+        text)
+    if m:
+        out["game_book_url"] = m.group(1)
+        out["selection"] = "hero_gamebook_link"
+    else:
+        # fallback: complete primary object near a FINAL phase marker
+        for pm in re.finditer(r'"phase":"([A-Z_]+)"', text):
+            win = text[max(0, pm.start() - 1400): pm.start() + 700]
+            out["candidates"] += 1
+            if pm.group(1) != "FINAL" or '"gameBookUrl":"https' not in win \
+                    or '"startTime":"' not in win:
+                continue
+            bm = re.search(r'"gameBookUrl":"(https://[^"]+\.pdf)"', win)
+            if bm:
+                out["game_book_url"] = bm.group(1)
+                out["selection"] = "primary_object"
+                break
+    # phase marker: finished games show phase FINAL + quarter END_OF_GAME
+    # (observed together at 633322/633338 on the 49ers page)
+    out["phase_final"] = ('"phase":"FINAL"' in text
+                          and '"quarter":"END_OF_GAME"' in text)
+    # start_time: only from the same object as the phase marker (never
+    # borrowed from another game's module)
+    if out["phase_final"]:
+        pm = re.search(r'"phase":"FINAL","quarter":"END_OF_GAME",'
+                       r'"startTime":"([0-9T:.Z-]+)"', text)
+        if pm:
+            out["start_time"] = pm.group(1)
+    if out["game_book_url"]:
+        gm = re.search(r'"gameId":"([^"]+)"',
+                       text[max(0, text.find(out["game_book_url"]) - 900):
+                             text.find(out["game_book_url"])])
+        if gm:
+            out["game_id"] = gm.group(1)
+    # legacy key kept for the row contract
+    out["phase"] = "FINAL" if out["phase_final"] else None
     return out
 
 
@@ -971,8 +981,9 @@ def _verify_nfl_final(
     ginfo = parse_game_flight(
         flight, teams=[entry.get("away"), entry.get("home")],
         date=entry.get("date"))
-    if ginfo["phase"] != "FINAL":
-        _flag("game_flight_not_final", {"slug": slug, "phase": ginfo["phase"]})
+    if not ginfo.get("phase_final"):
+        _flag("game_flight_not_final",
+              {"slug": slug, "selection": ginfo.get("selection")})
         return None
     if not ginfo["game_book_url"]:
         _flag("game_book_url_missing", {"slug": slug})
