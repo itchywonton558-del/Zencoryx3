@@ -1,10 +1,10 @@
 {
  "base": "https://demo-api.kalshi.co/trade-api/v2",
- "fetched_at": "2026-12-17T22:28:02Z",
+ "fetched_at": "2026-12-18T01:24:41Z",
  "markets": {
   "KXAAAGASD-26DEC18-3.3650": {
    "close_time": "2026-12-18T04:59:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXAAAGASD-26DEC18-3.3650",
    "status": "active",
@@ -12,7 +12,7 @@
   },
   "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT": {
    "close_time": "2026-12-17T07:20:29Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT",
    "status": "finalized",
@@ -20,7 +20,7 @@
   },
   "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR": {
    "close_time": "2026-12-17T07:20:29Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR",
    "status": "finalized",
@@ -28,7 +28,7 @@
   },
   "KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV",
    "status": "finalized",
@@ -36,7 +36,7 @@
   },
   "KXATPCHALLENGERMATCH-26DEC16MORDEV-MOR": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MORDEV-MOR",
    "status": "finalized",
@@ -44,7 +44,7 @@
   },
   "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR": {
    "close_time": "2026-12-17T10:21:41Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR",
    "status": "finalized",
@@ -52,7 +52,7 @@
   },
   "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL": {
    "close_time": "2026-12-17T10:21:41Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL",
    "status": "finalized",
@@ -60,7 +60,7 @@
   },
   "KXBTC15M-26DEC170015-15": {
    "close_time": "2026-12-17T05:15:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC15M-26DEC170015-15",
    "status": "finalized",
@@ -68,7 +68,7 @@
   },
   "KXBTC15M-26DEC170100-00": {
    "close_time": "2026-12-17T06:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC15M-26DEC170100-00",
    "status": "finalized",
@@ -76,7 +76,7 @@
   },
   "KXBTC15M-26DEC170130-30": {
    "close_time": "2026-12-17T06:30:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC15M-26DEC170130-30",
    "status": "finalized",
@@ -84,7 +84,7 @@
   },
   "KXBTC1M-D-27JAN2209-T41031.71": {
    "close_time": "2027-01-22T14:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC1M-D-27JAN2209-T41031.71",
    "status": "active",
@@ -92,31 +92,15 @@
   },
   "KXBTC1M-M-27JAN2209-T45590.79": {
    "close_time": "2027-01-22T14:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC1M-M-27JAN2209-T45590.79",
    "status": "active",
    "verified": true
   },
-  "KXBTC1M-M-27JAN2209-T50149.87": {
-   "close_time": "2027-01-22T14:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC1M-M-27JAN2209-T50149.87",
-   "status": "active",
-   "verified": true
-  },
-  "KXBTC1M-R-27JAN2209-T45590.79": {
-   "close_time": "2027-01-22T14:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXBTC1M-R-27JAN2209-T45590.79",
-   "status": "active",
-   "verified": true
-  },
   "KXDEMOFUTHOURLY-26DEC17H01-UP": {
    "close_time": "2026-12-17T01:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H01-UP",
    "status": "finalized",
@@ -124,7 +108,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H04-UP": {
    "close_time": "2026-12-17T04:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H04-UP",
    "status": "finalized",
@@ -132,7 +116,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H05-UP": {
    "close_time": "2026-12-17T05:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H05-UP",
    "status": "finalized",
@@ -140,7 +124,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H06-UP": {
    "close_time": "2026-12-17T06:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H06-UP",
    "status": "finalized",
@@ -148,7 +132,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H07-UP": {
    "close_time": "2026-12-17T07:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H07-UP",
    "status": "finalized",
@@ -156,7 +140,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H14-UP": {
    "close_time": "2026-12-17T14:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H14-UP",
    "status": "finalized",
@@ -164,7 +148,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H16-UP": {
    "close_time": "2026-12-17T16:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H16-UP",
    "status": "finalized",
@@ -172,7 +156,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H17-UP": {
    "close_time": "2026-12-17T17:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H17-UP",
    "status": "finalized",
@@ -180,7 +164,7 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H18-UP": {
    "close_time": "2026-12-17T18:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H18-UP",
    "status": "finalized",
@@ -188,15 +172,31 @@
   },
   "KXDEMOFUTHOURLY-26DEC17H19-UP": {
    "close_time": "2026-12-17T19:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H19-UP",
    "status": "finalized",
    "verified": true
   },
+  "KXDEMOFUTHOURLY-26DEC17H23-UP": {
+   "close_time": "2026-12-17T23:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": "no",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H23-UP",
+   "status": "finalized",
+   "verified": true
+  },
+  "KXDEMOFUTHOURLY-26DEC18H02-UP": {
+   "close_time": "2026-12-18T02:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC18H02-UP",
+   "status": "active",
+   "verified": true
+  },
   "KXDIESELD-26DEC18-T5.110": {
    "close_time": "2026-12-18T04:59:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXDIESELD-26DEC18-T5.110",
    "status": "active",
@@ -204,7 +204,7 @@
   },
   "KXEUROLEAGUESPREAD-26DEC171300ZALHTA-HTA23": {
    "close_time": "2026-12-17T20:21:45Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXEUROLEAGUESPREAD-26DEC171300ZALHTA-HTA23",
    "status": "finalized",
@@ -212,7 +212,7 @@
   },
   "KXINDSLTOTAL-26DEC17BFCEB-7": {
    "close_time": "2026-12-17T16:22:09Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINDSLTOTAL-26DEC17BFCEB-7",
    "status": "finalized",
@@ -220,7 +220,7 @@
   },
   "KXINDSLTOTAL-26DEC17BFCEB-8": {
    "close_time": "2026-12-17T16:22:09Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINDSLTOTAL-26DEC17BFCEB-8",
    "status": "finalized",
@@ -228,7 +228,7 @@
   },
   "KXINXU-26DEC17H1600-T7124.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7124.9999",
    "status": "finalized",
@@ -236,7 +236,7 @@
   },
   "KXINXU-26DEC17H1600-T7129.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7129.9999",
    "status": "finalized",
@@ -244,7 +244,7 @@
   },
   "KXINXU-26DEC17H1600-T7134.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7134.9999",
    "status": "finalized",
@@ -252,7 +252,7 @@
   },
   "KXINXU-26DEC17H1600-T7139.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7139.9999",
    "status": "finalized",
@@ -260,7 +260,7 @@
   },
   "KXINXU-26DEC17H1600-T7144.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7144.9999",
    "status": "finalized",
@@ -268,7 +268,7 @@
   },
   "KXINXU-26DEC17H1600-T7149.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7149.9999",
    "status": "finalized",
@@ -276,7 +276,7 @@
   },
   "KXINXU-26DEC17H1600-T7154.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7154.9999",
    "status": "finalized",
@@ -284,7 +284,7 @@
   },
   "KXINXU-26DEC17H1600-T7159.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7159.9999",
    "status": "finalized",
@@ -292,7 +292,7 @@
   },
   "KXINXU-26DEC17H1600-T7164.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7164.9999",
    "status": "finalized",
@@ -300,7 +300,7 @@
   },
   "KXINXU-26DEC17H1600-T7169.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7169.9999",
    "status": "finalized",
@@ -308,7 +308,7 @@
   },
   "KXINXU-26DEC17H1600-T7174.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7174.9999",
    "status": "finalized",
@@ -316,7 +316,7 @@
   },
   "KXINXU-26DEC17H1600-T7179.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7179.9999",
    "status": "finalized",
@@ -324,7 +324,7 @@
   },
   "KXINXU-26DEC17H1600-T7184.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7184.9999",
    "status": "finalized",
@@ -332,7 +332,7 @@
   },
   "KXINXU-26DEC17H1600-T7189.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7189.9999",
    "status": "finalized",
@@ -340,7 +340,7 @@
   },
   "KXINXU-26DEC17H1600-T7194.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7194.9999",
    "status": "finalized",
@@ -348,7 +348,7 @@
   },
   "KXINXU-26DEC17H1600-T7199.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7199.9999",
    "status": "finalized",
@@ -356,7 +356,7 @@
   },
   "KXINXU-26DEC17H1600-T7204.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7204.9999",
    "status": "finalized",
@@ -364,7 +364,7 @@
   },
   "KXINXU-26DEC17H1600-T7209.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7209.9999",
    "status": "finalized",
@@ -372,7 +372,7 @@
   },
   "KXINXU-26DEC17H1600-T7214.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7214.9999",
    "status": "finalized",
@@ -380,7 +380,7 @@
   },
   "KXINXU-26DEC17H1600-T7219.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7219.9999",
    "status": "finalized",
@@ -388,7 +388,7 @@
   },
   "KXINXU-26DEC17H1600-T7224.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7224.9999",
    "status": "finalized",
@@ -396,7 +396,7 @@
   },
   "KXINXU-26DEC17H1600-T7229.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7229.9999",
    "status": "finalized",
@@ -404,7 +404,7 @@
   },
   "KXINXU-26DEC17H1600-T7234.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7234.9999",
    "status": "finalized",
@@ -412,7 +412,7 @@
   },
   "KXINXU-26DEC17H1600-T7239.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7239.9999",
    "status": "finalized",
@@ -420,7 +420,7 @@
   },
   "KXINXU-26DEC17H1600-T7244.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7244.9999",
    "status": "finalized",
@@ -428,7 +428,7 @@
   },
   "KXINXU-26DEC17H1600-T7249.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7249.9999",
    "status": "finalized",
@@ -436,7 +436,7 @@
   },
   "KXINXU-26DEC17H1600-T7254.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7254.9999",
    "status": "finalized",
@@ -444,7 +444,7 @@
   },
   "KXINXU-26DEC17H1600-T7259.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7259.9999",
    "status": "finalized",
@@ -452,7 +452,7 @@
   },
   "KXINXU-26DEC17H1600-T7264.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7264.9999",
    "status": "finalized",
@@ -460,7 +460,7 @@
   },
   "KXINXU-26DEC17H1600-T7269.9999": {
    "close_time": "2026-12-17T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7269.9999",
    "status": "finalized",
@@ -468,7 +468,7 @@
   },
   "KXITFMATCH-26DEC16STESAT-SAT": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16STESAT-SAT",
    "status": "finalized",
@@ -476,23 +476,15 @@
   },
   "KXITFMATCH-26DEC16STESAT-STE": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC16STESAT-STE",
    "status": "finalized",
    "verified": true
   },
-  "KXITFMATCH-26DEC17TEPMAK-TEP": {
-   "close_time": "2026-12-17T10:21:41Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": "yes",
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFMATCH-26DEC17TEPMAK-TEP",
-   "status": "finalized",
-   "verified": true
-  },
   "KXITFWMATCH-26DEC16KARBOE-BOE": {
    "close_time": "2026-12-17T11:26:21Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16KARBOE-BOE",
    "status": "finalized",
@@ -500,23 +492,15 @@
   },
   "KXITFWMATCH-26DEC16KARBOE-KAR": {
    "close_time": "2026-12-17T11:26:21Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16KARBOE-KAR",
    "status": "finalized",
    "verified": true
   },
-  "KXITFWMATCH-26DEC16LINAPI-LIN": {
-   "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": "yes",
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16LINAPI-LIN",
-   "status": "finalized",
-   "verified": true
-  },
   "KXITFWMATCH-26DEC16NEPONO-NEP": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16NEPONO-NEP",
    "status": "finalized",
@@ -524,7 +508,7 @@
   },
   "KXITFWMATCH-26DEC16POPCIR-CIR": {
    "close_time": "2026-12-17T10:21:41Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16POPCIR-CIR",
    "status": "finalized",
@@ -532,7 +516,7 @@
   },
   "KXITFWMATCH-26DEC16POPCIR-POP": {
    "close_time": "2026-12-17T10:21:41Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC16POPCIR-POP",
    "status": "finalized",
@@ -540,7 +524,7 @@
   },
   "KXITFWMATCH-26DEC17EIGPRI-EIG": {
    "close_time": "2026-12-17T15:22:27Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC17EIGPRI-EIG",
    "status": "finalized",
@@ -548,7 +532,7 @@
   },
   "KXITFWMATCH-26DEC17EIGPRI-PRI": {
    "close_time": "2026-12-17T15:22:27Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC17EIGPRI-PRI",
    "status": "finalized",
@@ -556,63 +540,23 @@
   },
   "KXNBA2D-26DEC16CLEORL-ORLJSUGGS4": {
    "close_time": "2026-12-17T02:57:14Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA2D-26DEC16CLEORL-ORLJSUGGS4",
    "status": "finalized",
    "verified": true
   },
-  "KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-1": {
-   "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": "no",
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBA3PT-26DEC16WASBOS-BOSNQUETA88-1",
-   "status": "finalized",
-   "verified": true
-  },
-  "KXNBAGAME-26DEC20HOUTOR-HOU": {
-   "close_time": "2026-12-22T20:30:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20HOUTOR-HOU",
-   "status": "active",
-   "verified": true
-  },
-  "KXNBAGAME-26DEC20HOUTOR-TOR": {
-   "close_time": "2026-12-22T20:30:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20HOUTOR-TOR",
-   "status": "active",
-   "verified": true
-  },
-  "KXNBAGAME-26DEC20PHXMEM-MEM": {
-   "close_time": "2026-12-22T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-MEM",
-   "status": "active",
-   "verified": true
-  },
   "KXNBAGAME-26DEC20PHXMEM-PHX": {
    "close_time": "2026-12-22T21:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX",
    "status": "active",
    "verified": true
   },
-  "KXNBAGAME-26DEC20SACMIA-MIA": {
-   "close_time": "2026-12-22T23:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20SACMIA-MIA",
-   "status": "active",
-   "verified": true
-  },
   "KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15",
    "status": "finalized",
@@ -620,7 +564,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45",
    "status": "finalized",
@@ -628,7 +572,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50",
    "status": "finalized",
@@ -636,7 +580,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55",
    "status": "finalized",
@@ -644,7 +588,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60",
    "status": "finalized",
@@ -652,7 +596,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65",
    "status": "finalized",
@@ -660,7 +604,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10",
    "status": "finalized",
@@ -668,7 +612,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15",
    "status": "finalized",
@@ -676,7 +620,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20",
    "status": "finalized",
@@ -684,7 +628,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5",
    "status": "finalized",
@@ -692,7 +636,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10",
    "status": "finalized",
@@ -700,7 +644,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15",
    "status": "finalized",
@@ -708,7 +652,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5",
    "status": "finalized",
@@ -716,7 +660,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30",
    "status": "finalized",
@@ -724,7 +668,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINLBALL1-30",
    "status": "finalized",
@@ -732,7 +676,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10",
    "status": "finalized",
@@ -740,7 +684,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15",
    "status": "finalized",
@@ -748,7 +692,7 @@
   },
   "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5",
    "status": "finalized",
@@ -756,7 +700,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20",
    "status": "finalized",
@@ -764,7 +708,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40",
    "status": "finalized",
@@ -772,7 +716,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45",
    "status": "finalized",
@@ -780,7 +724,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-10": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-10",
    "status": "finalized",
@@ -788,7 +732,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15",
    "status": "finalized",
@@ -796,7 +740,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20",
    "status": "finalized",
@@ -804,7 +748,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20",
    "status": "finalized",
@@ -812,7 +756,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35",
    "status": "finalized",
@@ -820,7 +764,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30",
    "status": "finalized",
@@ -828,7 +772,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASASARR20-10": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASASARR20-10",
    "status": "finalized",
@@ -836,7 +780,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASASARR20-15": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASASARR20-15",
    "status": "finalized",
@@ -844,7 +788,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASASARR20-5": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASASARR20-5",
    "status": "finalized",
@@ -852,7 +796,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASKGEORGE18-25": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASKGEORGE18-25",
    "status": "finalized",
@@ -860,7 +804,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10",
    "status": "finalized",
@@ -868,7 +812,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-15",
    "status": "finalized",
@@ -876,7 +820,7 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5",
    "status": "finalized",
@@ -884,31 +828,55 @@
   },
   "KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30": {
    "close_time": "2026-12-17T04:24:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30",
    "status": "finalized",
    "verified": true
   },
+  "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10": {
+   "close_time": "2026-12-20T00:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10",
+   "status": "active",
+   "verified": true
+  },
+  "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15": {
+   "close_time": "2026-12-20T00:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15",
+   "status": "active",
+   "verified": true
+  },
+  "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5": {
+   "close_time": "2026-12-20T00:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5",
+   "status": "active",
+   "verified": true
+  },
+  "KXNBASPREAD-26DEC18NYKWAS-NYK13": {
+   "close_time": "2026-12-21T00:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC18NYKWAS-NYK13",
+   "status": "active",
+   "verified": true
+  },
   "KXNBATOTAL-26DEC16LALMIN-254": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBATOTAL-26DEC16LALMIN-254",
    "status": "finalized",
    "verified": true
   },
-  "KXNBATOTAL-26DEC17PORIND-218": {
-   "close_time": "2026-12-20T00:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBATOTAL-26DEC17PORIND-218",
-   "status": "active",
-   "verified": true
-  },
   "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16SOUORE-ORE2",
    "status": "finalized",
@@ -916,7 +884,7 @@
   },
   "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16SOUORE-ORE4",
    "status": "finalized",
@@ -924,7 +892,7 @@
   },
   "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBSPREAD-26DEC16SOUORE-ORE54",
    "status": "finalized",
@@ -932,7 +900,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16MEMTEX-135": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16MEMTEX-135",
    "status": "finalized",
@@ -940,7 +908,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-128": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-128",
    "status": "finalized",
@@ -948,7 +916,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-129": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-129",
    "status": "finalized",
@@ -956,7 +924,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-133": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-133",
    "status": "finalized",
@@ -964,7 +932,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-179": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-179",
    "status": "finalized",
@@ -972,7 +940,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-183": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-183",
    "status": "finalized",
@@ -980,7 +948,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-187": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-187",
    "status": "finalized",
@@ -988,7 +956,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-191": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-191",
    "status": "finalized",
@@ -996,7 +964,7 @@
   },
   "KXNCAAMBTOTAL-26DEC16SOUORE-195": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC16SOUORE-195",
    "status": "finalized",
@@ -1004,15 +972,23 @@
   },
   "KXNCAAMBTOTAL-26DEC17COPPLIB-137": {
    "close_time": "2026-12-20T00:00:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17COPPLIB-137",
    "status": "active",
    "verified": true
   },
+  "KXNCAAMBTOTAL-26DEC17MSMNEB-123": {
+   "close_time": "2026-12-20T00:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC17MSMNEB-123",
+   "status": "active",
+   "verified": true
+  },
   "KXNCAAWBSPREAD-26DEC17DSUWIS-WIS48": {
    "close_time": "2026-12-17T19:23:25Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBSPREAD-26DEC17DSUWIS-WIS48",
    "status": "finalized",
@@ -1020,7 +996,7 @@
   },
   "KXNCAAWBSPREAD-26DEC17EIUDEP-DEP42": {
    "close_time": "2026-12-17T19:23:25Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBSPREAD-26DEC17EIUDEP-DEP42",
    "status": "finalized",
@@ -1028,7 +1004,7 @@
   },
   "KXNCAAWBTOTAL-26DEC16RADCHAT-101": {
    "close_time": "2026-12-17T00:52:29Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC16RADCHAT-101",
    "status": "finalized",
@@ -1036,7 +1012,7 @@
   },
   "KXNCAAWBTOTAL-26DEC16RADCHAT-106": {
    "close_time": "2026-12-17T00:52:29Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC16RADCHAT-106",
    "status": "finalized",
@@ -1044,7 +1020,7 @@
   },
   "KXNCAAWBTOTAL-26DEC16RADCHAT-91": {
    "close_time": "2026-12-17T00:52:29Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC16RADCHAT-91",
    "status": "finalized",
@@ -1052,7 +1028,7 @@
   },
   "KXNCAAWBTOTAL-26DEC16RADCHAT-96": {
    "close_time": "2026-12-17T00:52:29Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "yes",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC16RADCHAT-96",
    "status": "finalized",
@@ -1060,7 +1036,7 @@
   },
   "KXNCAAWBTOTAL-26DEC17EIUDEP-156": {
    "close_time": "2026-12-17T19:23:25Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17EIUDEP-156",
    "status": "finalized",
@@ -1068,7 +1044,7 @@
   },
   "KXNCAAWBTOTAL-26DEC17EIUDEP-161": {
    "close_time": "2026-12-17T19:23:25Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17EIUDEP-161",
    "status": "finalized",
@@ -1076,7 +1052,7 @@
   },
   "KXNCAAWBTOTAL-26DEC17EIUDEP-166": {
    "close_time": "2026-12-17T19:23:25Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17EIUDEP-166",
    "status": "finalized",
@@ -1084,7 +1060,7 @@
   },
   "KXNCAAWBTOTAL-26DEC17EIUDEP-171": {
    "close_time": "2026-12-17T19:23:25Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNCAAWBTOTAL-26DEC17EIUDEP-171",
    "status": "finalized",
@@ -1092,23 +1068,31 @@
   },
   "KXNFLFIRSTTD-26DEC17SFLAC-SFJCOWING4": {
    "close_time": "2026-12-20T01:15:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLFIRSTTD-26DEC17SFLAC-SFJCOWING4",
    "status": "active",
    "verified": true
   },
-  "KXNFLTD-26DEC20NYJARI-ARIKSLOVIS17-1": {
-   "close_time": "2026-12-22T21:05:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+  "KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-1": {
+   "close_time": "2026-12-22T18:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTD-26DEC20NYJARI-ARIKSLOVIS17-1",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-1",
+   "status": "active",
+   "verified": true
+  },
+  "KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-2": {
+   "close_time": "2026-12-22T18:00:00Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNFLTD-26DEC20JACHOU-JACPWASHINGTON11-2",
    "status": "active",
    "verified": true
   },
   "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2",
    "status": "finalized",
@@ -1116,7 +1100,7 @@
   },
   "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1",
    "status": "finalized",
@@ -1124,7 +1108,7 @@
   },
   "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2",
    "status": "finalized",
@@ -1132,7 +1116,7 @@
   },
   "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3",
    "status": "finalized",
@@ -1140,7 +1124,7 @@
   },
   "KXNHLSPREAD-26DEC16NYICOL-COL4": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLSPREAD-26DEC16NYICOL-COL4",
    "status": "finalized",
@@ -1148,7 +1132,7 @@
   },
   "KXNHLSPREAD-26DEC16NYICOL-COL5": {
    "close_time": "2026-12-17T05:23:51Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLSPREAD-26DEC16NYICOL-COL5",
    "status": "finalized",
@@ -1156,7 +1140,7 @@
   },
   "KXNHLSPREAD-26DEC16SJVGK-VGK4": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLSPREAD-26DEC16SJVGK-VGK4",
    "status": "finalized",
@@ -1164,7 +1148,7 @@
   },
   "KXNHLSPREAD-26DEC16SJVGK-VGK5": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLSPREAD-26DEC16SJVGK-VGK5",
    "status": "finalized",
@@ -1172,7 +1156,7 @@
   },
   "KXNHLTOTAL-26DEC16SJVGK-11": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLTOTAL-26DEC16SJVGK-11",
    "status": "finalized",
@@ -1180,7 +1164,7 @@
   },
   "KXNHLTOTAL-26DEC16SJVGK-12": {
    "close_time": "2026-12-17T06:21:28Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNHLTOTAL-26DEC16SJVGK-12",
    "status": "finalized",
@@ -1188,18 +1172,34 @@
   },
   "KXSAUDIPLTOTAL-26DEC17HILABH-7": {
    "close_time": "2026-12-17T18:22:35Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
    "result": "no",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSAUDIPLTOTAL-26DEC17HILABH-7",
    "status": "finalized",
    "verified": true
   },
-  "KXSERIEA1HSCORE-26DEC18FROLAZ-FRO1LAZ0": {
-   "close_time": "2026-12-20T23:30:00Z",
-   "fetched_at": "2026-12-17T22:28:02Z",
-   "result": null,
-   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXSERIEA1HSCORE-26DEC18FROLAZ-FRO1LAZ0",
-   "status": "active",
+  "KXTACAPORTSPREAD-26DEC17BENTON-BEN5": {
+   "close_time": "2026-12-18T00:59:43Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": "no",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXTACAPORTSPREAD-26DEC17BENTON-BEN5",
+   "status": "finalized",
+   "verified": true
+  },
+  "KXTACAPORTTOTAL-26DEC17BENTON-7": {
+   "close_time": "2026-12-18T00:59:43Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": "no",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXTACAPORTTOTAL-26DEC17BENTON-7",
+   "status": "finalized",
+   "verified": true
+  },
+  "KXTACAPORTTOTAL-26DEC17BENTON-8": {
+   "close_time": "2026-12-18T00:59:43Z",
+   "fetched_at": "2026-12-18T01:24:41Z",
+   "result": "no",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXTACAPORTTOTAL-26DEC17BENTON-8",
+   "status": "finalized",
    "verified": true
   }
  },
