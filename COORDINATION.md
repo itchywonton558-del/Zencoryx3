@@ -3202,6 +3202,26 @@ the repository publishes — not merely that a Pages build finished.
 | X5 Pages deploy race | done — PR #126; 12/12 deploys green since (was 8 failures in 40) |
 | X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
 
+### Flagged for review — GitHub's *legacy* Pages build errored while the site stayed correct (2026-12-18T02:59–03:05Z)
+
+- `GET /repos/…/pages/builds` recorded three consecutive **`errored` / `"Page build failed."`**
+  entries at 02:59:42 (`fba2d5a`), 02:59:45 (`c1fe95b`) and 03:00:29 (`d2b7331`) — GitHub's own
+  **legacy branch build**, which runs alongside this repo's `actions/deploy-pages` path because
+  `pages` settings still report `build_type: legacy`, `source: branch main`.
+- The repo's own `Deploy GitHub Pages` runs for the same commits were **green** (02:59:43
+  `fba2d5a`, 03:00:31 `d2b7331`), and by 03:05:13 the Pages API was back to `status=built`
+  (commit `3a278d6`, no error).
+- **The site was never broken during that window.** The live probe dispatched at 03:06 returned
+  `notice: checked 182 files, 182 served correctly, 2/2 content markers` — i.e. the artifact
+  deploy is what readers were being served the whole time.
+- Interpretation for the owner: this is evidence that the **legacy branch build is redundant**
+  (and intermittently failing), while the `_site/` artifact deploy is the path that actually
+  serves the site. Removing the duplicate would need a Pages-settings change
+  (`build_type: workflow`) — **not attempted here**: it needs admin API rights this token has
+  not been shown to have, and no session can fetch `*.github.io` directly to confirm the
+  content swap. The probe now provides the content evidence needed to make that call safely.
+- Non-blocking; the site is live and verified either way.
+
 ## Session claim — `arena/a8bcc84c-zencoryx3` (2026-12-18)
 
 | ID | Task | Status | Owner | Exclusive file scope |
