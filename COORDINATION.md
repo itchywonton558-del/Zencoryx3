@@ -4570,3 +4570,4 @@ Claim recorded before any edit (parallel-sessions protocol). Arena-assigned bran
 ### Follow-up PR sync (816c369)
 
 - The coordination-only record PR #182 base advanced to `816c369` during CI. Merged latest main; all new session notes are retained via union. Only this documentation PR remains to integrate.
+- Pre-push rebase after `816c369` conflicted on the coordination claim from the newly merged morning-props session (`c717893`). Aborted without losing `a02d6be`; remote feature tip is an ancestor, so the update is a fast-forward. New session records remain intact.
