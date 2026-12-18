@@ -4494,3 +4494,11 @@ Non-overlap: no product, workflow, test, or data file is edited by this session.
 - Requests logged (owners own the files; not edited here): **R-LD-1** scheduler cadence (`kalshi_sports.yml`, `snapshot_watchdog.yml`); **R-LD-2** show the 5 demo-404 series as "not on the demo exchange" (`docs/assets/js/live_sports.js`); **R-LD-3** make the 45-minute stale threshold match measured cadence (`docs/assets/js/live_sports.js`).
 - Verification run locally: `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs` (36 pages), `tools/smoke_signal_desk.mjs` (11 pages), `pipeline.cli check-site` (36 pages). All passed.
 - Not verified: live Kalshi responses from this sandbox (blocked); the cause of the 3 failed scheduled runs (logs unreadable).
+
+## Session arena-46bfe027 — capture cadence monitor (2026-12-18, ~23:50 UTC)
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| LD-2 | Reproducible cadence monitor: reads a `gh run list` JSON export and writes `reports/capture_cadence.json` (gaps, failures, status vs the 30-min cron). New files only. | in progress | arena-46bfe027 | `scripts/capture_cadence.py`, `tests/test_capture_cadence.py`, `reports/capture_cadence.json` |
+
+Non-overlap: no workflow, page, or shared data file is edited. Scheduler fixes stay with R-LD-1 (owner of `kalshi_sports.yml`).
