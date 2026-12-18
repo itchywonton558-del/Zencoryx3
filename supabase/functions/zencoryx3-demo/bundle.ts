@@ -2144,7 +2144,12 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
       { slug: row.dk_slug as string, eventId: row.dk_event_id as string,
         awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string,
         league: row.league as string, source: row.dk_source as string,
-        skipEventPage: row.league === "NFL" },
+        // NCAAF event pages have systematically rendered without parseable
+        // odds since 2026-12-17T1554Z (execute-dry attempts parsed:false x2-x3
+        // every cycle) while the league/week page parses (week_page_v1 observed
+        // 2026-12-18T02:22Z and 02:24Z). Same channel fix class as the NFL
+        // skip above — signal, thresholds, universe and sizing are untouched.
+        skipEventPage: row.league === "NFL" || row.league === "NCAAF" },
       { deadline },
     );
     report.dk.push({ event: event.event_ticker, dk_event: row.dk_event_id,
