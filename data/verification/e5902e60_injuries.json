@@ -1,16 +1,43 @@
 {
   "session": "arena/e5902e60",
-  "generated_at": "2026-12-18T01:33:28Z",
+  "generated_at": "2026-12-18T01:42:58Z",
   "base_commit": "b51d708748c5a25a8084d644943625dbfd3b9825",
   "scope": "NBA injury-report consecutive-revision provenance and publication gates",
   "integration": {
-    "rebased_onto": "ee16d3e8cbd5db2c30ba25bf7c0fb39ef9a47926 (latest pre-merge rebase)",
-    "concurrent_prs": [111, 113, 114, 115, 117],
-    "conflict": "Three COORDINATION.md append conflicts resolved without discarding code/evidence; the newer PR #111 merge/Pages record from PR #115 superseded only its outdated pending line",
+    "rebased_onto": "ac2aa46f0ceb13171965ff90d46c4820628bac34 (final pre-merge rebase; merge's main parent was 55cd978)",
+    "concurrent_prs": [111, 113, 114, 115, 117, 118, 119, 121],
+    "conflict": "Four COORDINATION.md append conflicts resolved without discarding code/evidence; the newer PR #111 merge/Pages record from PR #115 superseded only its outdated pending line",
     "cross_session_regression": "PR #111 requires the legacy source alias; the first combined run was 512 passed / 1 failed",
-    "resolution": "Publish source and source_url with the identical verified URL; latest combined result 530 passed",
-    "latest_conflict_resolution": "Rebase onto ee16d3e stopped on the shared board after PR #114. Removed only conflict markers, retained the complete incoming cross-venue record, and appended the E59 claim after it. All 530 combined tests and 29 page renders passed; no incoming source or test file was edited.",
-    "incoming_files_edited": false
+    "resolution": "Publish source and source_url with the identical verified URL; latest post-merge-base combined result 532 passed",
+    "latest_conflict_resolution": "The fourth rebase onto e66c0f3 retained PR #118's complete record and appended E59 after it. A final data-only rebase onto ac2aa46 was clean. No incoming source or test file was edited.",
+    "incoming_source_test_or_evidence_files_edited": false,
+    "pull_request": {
+      "number": 116,
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/pull/116",
+      "state": "MERGED",
+      "merged_at": "2026-12-18T01:39:11Z",
+      "merge_commit": "2f087e973da4ac4092175182340631db284ee9eb",
+      "final_branch_head": "ac1cfe6d032f3a13ce7c80d0ce7ee8ffcb108594",
+      "main_parent": "55cd978b6b3499ffb0ce4f7b0387feb526f7b36e",
+      "premerge_ci_runs": [50202659960, 50202665271],
+      "merged_main_ci_run": 50202939778,
+      "github_ci_result": "success",
+      "vercel_result": "external build-rate-limit failure; not a Pages deployment"
+    },
+    "pages": {
+      "exact_merge_custom_deploy_run": 50202939870,
+      "exact_merge_custom_deploy_result": "success",
+      "exact_merge_builtin_run": 50202938015,
+      "exact_merge_builtin_result": "cancelled as superseded",
+      "exact_merge_pages_api_status": "errored after built-in cancellation/supersession; not represented as built",
+      "confirmed_built_descendants": [
+        {"sha": "f5f8d630056613572c3373a72bf6697483c6d94f", "built_at": "2026-12-18T01:41:32Z"},
+        {"sha": "e560f73ef806b28a2d0b4bf5b1adc3a5190a24fb", "built_at": "2026-12-18T01:42:54Z"}
+      ],
+      "merge_commit_is_ancestor_of_confirmed_built_descendants": true,
+      "live_url": "https://itchywonton558-del.github.io/Zencoryx3/",
+      "confirmation_channel": "GitHub Actions, commit ancestry, and Pages API; direct public HTTP fetch unavailable"
+    }
   },
   "official_source_review": {
     "channel": "Arena fetch_page",
@@ -104,7 +131,7 @@
   "verification": [
     {
       "command": ".venv/bin/python -m pytest tests/ python/tests/ -q",
-      "result": "530 passed in 50.24s on the ee16d3e-based tree including PRs #111, #113, #114, and #117; earlier combined result: 513 passed"
+      "result": "532 passed in 51.55s on post-merge base e560f73; earlier pre-merge combined results: 530 passed in 50.24s/54.45s and 513 passed"
     },
     {
       "command": ".venv/bin/python -m pytest tests/test_e5902e60_injuries.py -q",
