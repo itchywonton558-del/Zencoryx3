@@ -2081,6 +2081,13 @@ committed capture. Every published value must retain its direct source URL or re
   with this branch's older `01:26:27Z` snapshot. Main's cross-venue and demo-cycle changes are
   preserved; merged-tree tests pass **540/540**. The repaired selector must recapture and the board
   must be rebuilt from that new input before the final PR; no main capture was discarded.
+- Final candidate `848b1d1`: capture run `50202229456` succeeded and committed `029ab47` (LIVE
+  `2026-12-18T01:35:13Z`, 20 markets, 3,746 points); edge-board run `50202463898` succeeded and
+  committed `848b1d1` (board `01:36:19Z`, capture hash matched, 24 signals, **0 published /
+  0 candidates**, all 20 fired prop signals DK-blocked). Final local verification: **540 passed**,
+  15 relay tests, 7 preregistrations, 22 JSON files, 118 internal links, 0 secret hits, 25 ledger
+  entries, 29 rendered pages, and all behavioral/build/link checks. Full evidence and unresolved
+  limits: `reports/verification-2026-12-18-c4ab8e31.md`. PR-head CI, merge and Pages remain pending.
 
 
 ## Session claim — `arena/8d465bee-zencoryx3` (2026-12-18)
