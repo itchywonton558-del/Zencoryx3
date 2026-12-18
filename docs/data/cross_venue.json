@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T01:19:26Z",
-  "reference_time": "2026-12-18T01:19:26Z",
+  "generated_at": "2026-12-18T01:37:45Z",
+  "reference_time": "2026-12-18T01:37:45Z",
   "schema": "ee229337/cross-venue/1",
   "surface": "research",
   "data_class": "OBSERVED",
@@ -73,6 +73,59 @@
     "The join is on NBA tricodes and requires both sides to be observed; fixtures missing either side are listed as NOT COMPARABLE rather than estimated.",
     "No DraftKings player-prop prices were captured: the league endpoint returns game lines only, and the event subcategory endpoints were not retrievable through this channel. So this page cannot yet answer the player-prop question."
   ],
+  "engine_probe": {
+    "evidence_path": "data/session_ee229337/relay_probe_50202553575.json",
+    "run_id": "50202553575",
+    "captured_at": "2026-12-18T01:36:54Z",
+    "relay_url": "https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo",
+    "health_time": "2026-12-18T01:36:42.772Z",
+    "environment": "demo",
+    "strategy": "XVENUE_ML_v1",
+    "trades_enabled": true,
+    "dry_run": true,
+    "gates": {
+      "trades_enabled": true,
+      "credentials_configured": true,
+      "balance_http": 200,
+      "balance_ok": true,
+      "positions_http": 200,
+      "open_contracts": 0,
+      "positions_cap_ok": true,
+      "orders_http": 200,
+      "universe_KXNBAGAME": 200,
+      "universe_KXNFLGAME": 200,
+      "universe_KXNCAAFGAME": 200,
+      "signal_present": false
+    },
+    "candidates": [],
+    "refusals": [
+      "dk_render:KXNCAAFGAME-26DEC18CONNFAU",
+      "no_qualifying_signal"
+    ],
+    "orders_placed": null,
+    "dk_attempts": [
+      {
+        "event": "KXNCAAFGAME-26DEC18CONNFAU",
+        "result": "no_signal",
+        "attempts": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "parsed": false
+          },
+          {
+            "attempt": 2,
+            "http": 429
+          },
+          {
+            "fallback": "leagues/football/ncaaf",
+            "http": 429
+          }
+        ]
+      }
+    ],
+    "reading": "The engine was live and fully gated (credentials present, balance and positions readable, universe reachable) and placed nothing because no signal qualified; its DraftKings reader also returned HTTP 429 on two of three attempts, which alone is enough to suppress a signal."
+  },
   "games": [
     {
       "game": "OKC Thunder @ CHA Hornets",

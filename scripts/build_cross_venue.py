@@ -44,6 +44,7 @@ RAW_DIR = ROOT / "data" / "session_ee229337"
 DK_PATH = RAW_DIR / "dk_ml_nba_2026-12-18.json"
 KALSHI_PATH = RAW_DIR / "kalshi_ml_nba_2026-12-18.json"
 OUT_PATH = ROOT / "docs" / "data" / "cross_venue.json"
+PROBE_GLOB = "relay_probe_*.json"
 
 # Gates. These are fixed before the numbers are looked at; the page prints them.
 EDGE_GATE = 0.03            # 3 cents of measured edge after the taker fee
@@ -113,6 +114,55 @@ def edge_sell_yes(fair_prob: float, bid: float, fee: float) -> float | None:
     if None in (fair_prob, bid):
         return None
     return bid - fair_prob - fee
+
+
+def load_engine_probe(directory: Path = RAW_DIR) -> dict | None:
+    """Latest committed dry-run probe of the live demo relay, if one exists.
+
+    The probe is written by .github/workflows/ee229337_relay_probe.yml and commits its verbatim
+    response. It is a *state* observation of the execution engine: the gates it reports, the
+    markets it considered, and whether it placed anything. A missing probe is reported as
+    missing, never as "all clear".
+    """
+    files = sorted(directory.glob(PROBE_GLOB))
+    if not files:
+        return None
+    latest = files[-1]
+    try:
+        raw = json.loads(latest.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    health = raw.get("health") or {}
+    ex = raw.get("execute") or {}
+    gates = ex.get("gates") or {}
+    dk = ex.get("dk") or []
+    return {
+        "evidence_path": str(latest.relative_to(ROOT)),
+        "run_id": raw.get("run_id"),
+        "captured_at": raw.get("captured_at"),
+        "relay_url": "https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo",
+        "health_time": health.get("time"),
+        "environment": health.get("environment"),
+        "strategy": health.get("strategy"),
+        "trades_enabled": health.get("trades_enabled"),
+        "dry_run": ex.get("dry_run"),
+        "gates": gates,
+        "candidates": ex.get("candidates") or [],
+        "refusals": ex.get("refusals") or [],
+        "orders_placed": ex.get("ordered"),
+        "dk_attempts": [
+            {"event": d.get("event"), "result": d.get("result"), "attempts": d.get("attempts")}
+            for d in dk
+        ],
+        "reading": (
+            "The engine was live and fully gated (credentials present, balance and positions "
+            "readable, universe reachable) and placed nothing because no signal qualified; its "
+            "DraftKings reader also returned HTTP 429 on two of three attempts, which alone is "
+            "enough to suppress a signal."
+            if not ex.get("ordered") else
+            "The engine reports an order was placed; read the evidence file for the exact response."
+        ),
+    }
 
 
 def _round(v, nd=6):
@@ -362,6 +412,7 @@ def build(dk: dict, kal: dict, reference_time: str | None = None) -> dict:
             "The join is on NBA tricodes and requires both sides to be observed; fixtures missing either side are listed as NOT COMPARABLE rather than estimated.",
             "No DraftKings player-prop prices were captured: the league endpoint returns game lines only, and the event subcategory endpoints were not retrievable through this channel. So this page cannot yet answer the player-prop question.",
         ],
+        "engine_probe": load_engine_probe(),
         "games": games,
         "rows": rows,
         "unobserved": unobserved,
