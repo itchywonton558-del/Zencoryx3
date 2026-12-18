@@ -56,8 +56,11 @@ jobs:
                   body = json.load(response)
               if not isinstance(body, dict):
                   raise ValueError('bad response')
-              for name in ('positions', 'market_positions', 'event_positions'):
-                  print(name + '_array=' + str(isinstance(body.get(name), list)).lower())
+              lines = [name + '_array=' + str(isinstance(body.get(name), list)).lower()
+                       for name in ('positions', 'market_positions', 'event_positions')]
+              print('\n'.join(lines))
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+                  summary.write('### Schema only\n\n' + '\n\n'.join(lines) + '\n')
           except Exception:
               print('positions schema not confirmed')
               sys.exit(1)
