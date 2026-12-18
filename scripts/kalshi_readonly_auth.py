@@ -9,9 +9,11 @@ from __future__ import annotations
 import os
 import sys
 import time
+from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.kalshi.signing import headers_for, load_signing_key
 
 BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
