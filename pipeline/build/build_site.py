@@ -337,6 +337,9 @@ def build_injuries() -> dict[str, Any]:
     changes = latest.get("changes_vs_previous", []) if isinstance(latest, dict) else []
     status_changes = []
     for c in changes:
+        # `source` is the page column; `source_url` is the repo-wide per-row
+        # provenance key the row auditor (scripts/verify_session_83f3916d.py)
+        # requires. Same value, both keys, so no row is silently unsourced.
         status_changes.append({
             "player": c.get("player"),
             "team": c.get("team"),
@@ -346,6 +349,7 @@ def build_injuries() -> dict[str, Any]:
             "change": c.get("change"),
             "changed_at": latest.get("revision_label"),
             "source": latest.get("pdf_url"),
+            "source_url": latest.get("pdf_url"),
         })
 
     has_reports = bool(manifest)
