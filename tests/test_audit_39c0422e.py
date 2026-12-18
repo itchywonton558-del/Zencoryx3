@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
+import sys
 import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.collectors import nba_cdn
+from tools.audit_39c0422e import run_audit, secret_markers_in_text
 from tools.demo_relay_evidence import (
     EXPECTED_PREREG_SHA256,
     accepted_order,
@@ -298,3 +301,48 @@ def test_workflow_does_not_mask_rebase_conflicts():
     commit_step = text.split("- name: Commit evidence [skip ci]", 1)[1]
     assert 'git pull --rebase origin "${GITHUB_REF_NAME}" || true' not in commit_step
     assert 'git pull --rebase origin "${GITHUB_REF_NAME}"\n          git push origin "HEAD:${GITHUB_REF_NAME}"' in commit_step
+
+
+def test_redacted_secret_scanner_detects_complete_material_not_header_reference():
+    header = "-----BEGIN " + "PRIVATE KEY-----"
+    footer = "-----END " + "PRIVATE KEY-----"
+    prefix = "MC4CAQAwBQYDK2Vw" + "BCIEI"
+    assert secret_markers_in_text(header) == {
+        "literal_pem_blocks": 0,
+        "ed25519_pkcs8_prefix_markers": 0,
+    }
+    counts = secret_markers_in_text(header + "\n" + prefix + "\n" + footer)
+    assert counts == {"literal_pem_blocks": 1, "ed25519_pkcs8_prefix_markers": 1}
+    assert prefix not in json.dumps(counts)
+
+
+def test_offline_audit_passes_current_changed_surfaces_without_network():
+    report = run_audit(Path(__file__).parents[1])
+    assert report["network_calls"] == 0
+    assert report["credential_values_output"] is False
+    assert report["workflow"]["ok"] is True
+    assert report["nba"]["ok"] is True
+    assert report["secret_marker_hits_redacted"] == []
+    assert report["ok"] is True
+
+
+def test_audit_cli_invokes_directly_outside_repository_cwd(tmp_path):
+    root = Path(__file__).parents[1]
+    output = tmp_path / "audit.json"
+    result = subprocess.run(
+        [sys.executable, str(root / "tools/audit_39c0422e.py"), "--output", str(output)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(output.read_text())["ok"] is True
+    help_result = subprocess.run(
+        [sys.executable, str(root / "tools/demo_relay_evidence.py"), "--help"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert help_result.returncode == 0, help_result.stderr

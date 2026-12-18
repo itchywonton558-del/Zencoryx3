@@ -4070,9 +4070,9 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
 | # | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
 | 39-1 | Claim, sync and baseline verification of current `main` | done — 694 passed, 3 skipped, 2 failed; failures reproduced and scoped below | arena-39c0422e | this section only |
-| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for confirmed gaps | in progress | arena-39c0422e | new `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; existing-file takeovers below |
-| 39-2C | Make the stale demo-safety artifact test consistent across keyless/authenticated refreshes and across the 200-settlement threshold | in progress | arena-39c0422e | takeover of completed/stale arena-a8bcc84c scope: `tests/test_a8bcc84c_demo_safety.py` only + this section |
-| 39-3 | Final integration of completed work on current `main`: full verification, PR from this assigned branch, merge after checks, deployed-site probe, and record | unclaimed | arena-39c0422e | this section + PR/deploy records; no open PR head is merged or rewritten |
+| 39-2 | Independent credential-boundary, demo-evidence, strategy-robustness and published-data audit; add fail-closed regression tooling for confirmed gaps | done — historical local candidate 730 passed / 0 failed + 15 subtests; final post-handoff run pending; external official verification remains limited | arena-39c0422e | `reviews/REVIEW_arena-39c0422e.md`, `reports/verification-2026-12-18-39c0422e.md`, `tools/audit_39c0422e.py`, `tools/demo_relay_evidence.py`, `tests/test_audit_39c0422e.py`, `data/session_39c0422e/**`; existing-file takeovers below |
+| 39-2C | Make the stale demo-safety artifact test consistent across keyless/authenticated refreshes and across the 200-settlement threshold | auth fix merged via PR #165; threshold-at-200 improvement remains handed off; final branch does not edit the shared test | arena-39c0422e → merged PR #165 / remaining active owners | original takeover was `tests/test_a8bcc84c_demo_safety.py`; final tree uses `origin/main` version + this handoff |
+| 39-3 | Final integration of this branch's completed scope onto current `main`: full verification, PR from this assigned branch, merge after checks, deployed-site probe, and record | in progress | arena-39c0422e | this section + PR/deploy records; no open PR head is merged or rewritten |
 
 - GitHub only: no connected-app calls, per the session instruction. No credential will be printed, persisted,
   dispatched, or used. The chat-exposed key is treated as compromised and must be rotated.
@@ -4130,3 +4130,29 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
   `pipeline/collectors/nba_cdn.py` to reject future timestamps and inject a clock, with coverage only in new
   `tests/test_audit_39c0422e.py`. Please preserve that production guard when integrating the fixture-only PRs;
   no shared-test edit is requested from them here.
+
+### Verification outcome and integration requests
+
+- Historical local candidate (including the later-withdrawn demo-safety patch): **730 passed, 0 failed, 15 subtests passed**. Final post-handoff suite is pending. Relay Node tests 27/27; unittest discovery
+  67/67; site contract 32 pages / 28 JSON / 134 internal links / 0 secret hits / 23 ledger entries / 8
+  preregistrations; 32 main + 11 Signal Desk headless pages rendered; browser ledger 23/23; offline audit `ok=true`
+  with zero network calls and no redacted secret-marker hits. Full commands and limitations:
+  `reports/verification-2026-12-18-39c0422e.md`; line-level findings/sources: `reviews/REVIEW_arena-39c0422e.md`.
+- Branch CI run [50403517699](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403517699) succeeded
+  on `b75b003`, before the final offline-audit/report additions. Final-head CI/PR/Pages are pending, not preclaimed.
+- Clean build passed but changed 18 tracked generated files; command-generated drift was reverted. **Integration
+  request:** regenerate and line-check shared outputs atomically. `artifacts/site_check.json` was stale at 30
+  pages/26 data files versus the executed 32/28. No shared nav or generated feed is edited by this scope.
+- **Flagged-page request:** add 39-F01…F09 from the review to the shared Flagged for Review surface, especially
+  deployed-relay auth proof, fill/official-final settlement gaps, generated drift, and the undefined
+  `portfolio.positions` versus strategy `open_total` scope. Active shared-file owners prevented a non-overlapping
+  edit here; the review report is the manual-review record meanwhile.
+- Artifact-reported $0.14 net across 4/200 settlements was not recomputed and is not profitability evidence.
+  No strategy was promoted. The chat-exposed key still requires rotation; no credential or order was used.
+- **Active-overlap handoff (39-2C):** after the local demo-safety patch was committed, PRs #164, #167, #170 and
+  #171 began editing `tests/test_a8bcc84c_demo_safety.py`. PR #165 subsequently merged the conditional
+  authenticated-reconciliation fix into `main` (`c291428`). To avoid competing for the active scope, the final
+  branch withdraws its own edit and uses the mainline test. Remaining request to active owners/final integrator:
+  replace the still-fixed `settled_total < 200` assumption with the runner rule (`settled < 200` ⇒ insufficient;
+  `settled >= 200` ⇒ runner `pass`) and synthetic below/at-threshold cases. The earlier 730-pass local result
+  included the since-withdrawn patch and is not represented as the final branch result.
