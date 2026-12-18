@@ -5,12 +5,13 @@
 This session repaired the props evidence pipeline and the derived live-console publication
 path. The implementation covers tasks 2E-1 through 2E-4 and the deterministic NBA fixture
 fix (2E-6). Task 2E-5 is this report. The branch initially used `main` commit
-`12293012372c2f924d61cffe1bd3315cf276dfb4`; `origin/main` commit `202d608` was merged into the
-fixed branch before this checkpoint, and the complete suite was rerun green afterward.
+`12293012372c2f924d61cffe1bd3315cf276dfb4`; latest `main` commit `ec89f9f` and the #165
+integration head `4b856e8` were then merged into the fixed branch, and the complete suite was
+rerun green afterward.
 
-**Integration status at the time of this report: implementation verified locally; PR, merge,
-and GitHub Pages deployment are not yet claimed.** No new market API request, order,
-settlement, or profitability claim was made.
+**Integration status at the time of this report: the combined tree is verified locally and PR
+#167 is open; merge and GitHub Pages deployment are not yet claimed.** No new market API request,
+order, settlement, or profitability claim was made.
 
 ## Changes delivered
 
@@ -30,8 +31,10 @@ settlement, or profitability claim was made.
   commits capture, board, and console together. Pages render smoke checks include the console.
 - `tests/test_streaks.py`, `tests/test_props_board.py`: regression coverage for slate-day and
   future exclusion, missing-date refusal, estimator cutoff, and committed capture freshness.
-- `tests/test_nba_cdn.py`: the NBA fixture now uses a fixed clock; a companion test proves a
-  37-hour-old schedule is still rejected. The production 36-hour freshness rule is unchanged.
+- `tests/test_nba_cdn.py`: the NBA fixture now uses a fixed clock; companion tests prove both a
+  37-hour-old schedule and a year-2000 schedule are rejected. The production 36-hour freshness
+  rule is unchanged. The #165 integration also makes the demo safety assertion accept an
+  authenticated probe only when fill/order reconciliation succeeds, preserving the no-signer path.
 - `docs/data/props_board.json` and `docs/data/live_console.json`: regenerated from the same
   committed capture and props snapshot using the existing builders.
 
@@ -54,9 +57,11 @@ settlement, or profitability claim was made.
   filters, not bets. The board's Bonferroni diagnostic currently marks two of them `fail`
   and two `pass`; a failing diagnostic is published as a flag and does not change the frozen
   S1 candidate rule.
-- Live console: `docs/data/live_console.json`, generated `2026-12-18T22:28:47Z`, capture
-  timestamp `2026-12-18T22:17:37Z`; it carries the same props-board timestamp and counts.
-  Its source records match the capture and board SHA-256 values. It contains 48 markets,
+- Live console: `docs/data/live_console.json`, generated `2026-12-18T22:41:19Z`, capture
+  timestamp `2026-12-18T22:17:37Z`; SHA-256
+  `0dfaf3d655919fb53afdff3e2cbba9bb40faf9a13743256f71d83de6d7c00cbf`. It carries the same
+  props-board timestamp and counts. Its source records match the capture and board SHA-256 values.
+  It contains 48 markets,
   4,230 history points, 19 jumps, and 50 resolved markets grouped into 4 league/event topics.
   Fifteen jump/history crosschecks match and four are unavailable; no cause is inferred.
 
@@ -67,8 +72,8 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
 
 ## Verification performed
 
-- `.venv/bin/python -m pytest tests/ python/tests -q` → **704 passed, 15 subtests passed**.
-- `.venv/bin/python -m pytest tests/test_streaks.py tests/test_props_board.py tests/test_live_console.py tests/test_nba_cdn.py -q` → **48 passed**.
+- `.venv/bin/python -m pytest tests/ python/tests -q` → **706 passed, 15 subtests passed** on the combined tree.
+- `.venv/bin/python -m pytest tests/test_streaks.py tests/test_props_board.py tests/test_live_console.py tests/test_nba_cdn.py tests/test_capture_refresh.py tests/test_a8bcc84c_demo_safety.py -q` → **54 passed**.
 - `python3 scripts/build_props_board.py --check-committed` → passed for 32 rows and capture
   `2026-12-18T22:17:37Z` / `77a6aaa16e49…`.
 - Independent `scripts/verify_session_83f3916d.py::audit_rows()` → `missing: 0`;
@@ -84,6 +89,10 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
   recomputation passed; static source/link checks and `python/site_check.py` passed.
 - `tools/falsify.py --quick` completed. Its output is synthetic harness evidence only; no ROI
   or profitability conclusion is drawn from it.
+- The first merged-tree run exposed an upstream stale assertion (`probe.auth_ok` had become
+  `true` in the 22:36Z demo summary). The #165 reconciliation-aware regression was integrated;
+  the rerun above is green. No demo data, credentials, workflow, or order behavior was changed
+  by this session.
 - JavaScript syntax, Python compilation, workflow YAML parsing, and `git diff --check` were
   checked locally. Test-run timestamp/count side effects in `docs/data/flagged.json`,
   `docs/data/sources.json`, and `artifacts/site_check.json` were restored and are not part of
@@ -103,16 +112,15 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
   reason to invent replacement values.
 - The Kalshi private key exposed in the prompt is compromised, was not persisted or used by
   this session, and still requires rotation through approved secret handling. Do not reuse it.
-- **Concurrent-work conflicts:** open PR [#163](https://github.com/itchywonton558-del/Zencoryx3/pull/163)
-  independently claims the console refresh in `.github/workflows/kalshi_sports.yml`,
-  `docs/data/live_console.json`, and the NBA fixture test. PR [#165](https://github.com/itchywonton558-del/Zencoryx3/pull/165)
-  independently owns the NBA fixture repair and explicitly leaves the console to #163. PR
-  [#166](https://github.com/itchywonton558-del/Zencoryx3/pull/166) also edits the sports capture
-  workflow for a separate temporal-research feature. This branch preserves remote claim history
-  and does not merge or close those PRs. Final integration must deduplicate the overlapping
-  console/workflow/test changes; this branch's broader atomic props/console transaction is the
-  intended consolidated implementation, while #166's separate research scope must be integrated
-  by its owner rather than discarded.
+- **Concurrent-work integration:** PR [#163](https://github.com/itchywonton558-del/Zencoryx3/pull/163)
+  was merged into `main` as `3d883bc`; its console-refresh regression is retained. PR
+  [#165](https://github.com/itchywonton558-del/Zencoryx3/pull/165) supplied the additional NBA
+  stale-schedule regression and the authenticated-demo reconciliation assertion; its head
+  `4b856e8` was merged into this fixed branch for the combined verification. PR #165 remains open
+  for final deduplication, and PR [#166](https://github.com/itchywonton558-del/Zencoryx3/pull/166)
+  remains a separate temporal-research scope that also edits the capture workflow. No remote PR
+  was closed by this session. Final integration must preserve #166's distinct work and deduplicate
+  overlapping console/workflow/test changes without discarding this branch's atomic transaction.
 - No line-by-line repository audit, secret rotation, live deployment, or profitability
   verification is claimed by this report.
 
@@ -123,5 +131,6 @@ branch. GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencor
 passed `tests + site checks` on implementation head `f55339c`. The run emitted the repository's
 non-fatal “clean rebuild changed tracked files” warning and Node deprecation annotation; its
 site checks still passed. Log download returned EOF in this sandbox, so no more detailed log
-claim is made. A documentation-only checkpoint will trigger one final CI run; merge and Pages
-deployment remain pending until that run and the post-merge deployment are observed.
+claim is made. Subsequent merges of latest `main` and #165 changed the head, so that earlier run
+is not used as final approval. A fresh CI run on the resolved head, followed by merge and Pages
+verification, remains pending.
