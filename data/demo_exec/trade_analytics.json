@@ -1,0 +1,365 @@
+{
+ "generated_at": "2026-12-18T23:36:55Z",
+ "source_file": "data/demo/trades.jsonl",
+ "source_rows": 84,
+ "strategy_ids": {
+  "kalshi_jump_reversion_v2": 84
+ },
+ "data_class": {
+  "OBSERVED": 84
+ },
+ "evidence_classes": {
+  "rejected-observe": 12,
+  "settled-verified": 4,
+  "no-fill": 53,
+  "resting": 13,
+  "filled-unsettled": 2
+ },
+ "by_type": {
+  "direction": {
+   "fade-down": {
+    "rows": 18,
+    "evidence_breakdown": {
+     "rejected-observe": 12,
+     "settled-verified": 4,
+     "filled-unsettled": 2
+    },
+    "verified_outcomes": 4,
+    "verified_wins": 3,
+    "verified_losses": 1,
+    "verified_win_rate": 0.75,
+    "local_pnl_usd_sum": 0.14,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "unknown": {
+    "rows": 66,
+    "evidence_breakdown": {
+     "no-fill": 53,
+     "resting": 13
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   }
+  },
+  "price_band": {
+   "favorite-70plus": {
+    "rows": 10,
+    "evidence_breakdown": {
+     "rejected-observe": 7,
+     "settled-verified": 2,
+     "filled-unsettled": 1
+    },
+    "verified_outcomes": 2,
+    "verified_wins": 2,
+    "verified_losses": 0,
+    "verified_win_rate": 1.0,
+    "local_pnl_usd_sum": 0.14,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "longshot-34minus": {
+    "rows": 3,
+    "evidence_breakdown": {
+     "rejected-observe": 3
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": null,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "mid-35to69": {
+    "rows": 5,
+    "evidence_breakdown": {
+     "rejected-observe": 2,
+     "settled-verified": 2,
+     "filled-unsettled": 1
+    },
+    "verified_outcomes": 2,
+    "verified_wins": 1,
+    "verified_losses": 1,
+    "verified_win_rate": 0.5,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "unknown": {
+    "rows": 66,
+    "evidence_breakdown": {
+     "no-fill": 53,
+     "resting": 13
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   }
+  },
+  "gap_band": {
+   "fast-lt5m": {
+    "rows": 16,
+    "evidence_breakdown": {
+     "rejected-observe": 12,
+     "settled-verified": 2,
+     "filled-unsettled": 2
+    },
+    "verified_outcomes": 2,
+    "verified_wins": 2,
+    "verified_losses": 0,
+    "verified_win_rate": 1.0,
+    "local_pnl_usd_sum": 0.14,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "medium-5to30m": {
+    "rows": 2,
+    "evidence_breakdown": {
+     "settled-verified": 2
+    },
+    "verified_outcomes": 2,
+    "verified_wins": 1,
+    "verified_losses": 1,
+    "verified_win_rate": 0.5,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "unknown": {
+    "rows": 66,
+    "evidence_breakdown": {
+     "no-fill": 53,
+     "resting": 13
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   }
+  },
+  "family": {
+   "crypto": {
+    "rows": 8,
+    "evidence_breakdown": {
+     "rejected-observe": 3,
+     "resting": 5
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": null,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "demo-futures": {
+    "rows": 4,
+    "evidence_breakdown": {
+     "rejected-observe": 1,
+     "settled-verified": 1,
+     "no-fill": 1,
+     "resting": 1
+    },
+    "verified_outcomes": 1,
+    "verified_wins": 1,
+    "verified_losses": 0,
+    "verified_win_rate": 1.0,
+    "local_pnl_usd_sum": 0.04,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "nba-game": {
+    "rows": 33,
+    "evidence_breakdown": {
+     "no-fill": 32,
+     "resting": 1
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "nba-props": {
+    "rows": 16,
+    "evidence_breakdown": {
+     "rejected-observe": 2,
+     "settled-verified": 2,
+     "no-fill": 12
+    },
+    "verified_outcomes": 2,
+    "verified_wins": 1,
+    "verified_losses": 1,
+    "verified_win_rate": 0.5,
+    "local_pnl_usd_sum": -0.44,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "ncaab": {
+    "rows": 1,
+    "evidence_breakdown": {
+     "resting": 1
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": null,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "nhl": {
+    "rows": 6,
+    "evidence_breakdown": {
+     "rejected-observe": 1,
+     "no-fill": 5
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "other": {
+    "rows": 5,
+    "evidence_breakdown": {
+     "settled-verified": 1,
+     "no-fill": 3,
+     "resting": 1
+    },
+    "verified_outcomes": 1,
+    "verified_wins": 1,
+    "verified_losses": 0,
+    "verified_win_rate": 1.0,
+    "local_pnl_usd_sum": 0.54,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "tennis-soccer": {
+    "rows": 5,
+    "evidence_breakdown": {
+     "rejected-observe": 5
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": null,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "weather-commodity": {
+    "rows": 6,
+    "evidence_breakdown": {
+     "resting": 4,
+     "filled-unsettled": 2
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": null,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   }
+  },
+  "writer": {
+   "adopted-accumulator": {
+    "rows": 66,
+    "evidence_breakdown": {
+     "no-fill": 53,
+     "resting": 13
+    },
+    "verified_outcomes": 0,
+    "verified_wins": 0,
+    "verified_losses": 0,
+    "verified_win_rate": null,
+    "local_pnl_usd_sum": 0.0,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   },
+   "jump-reversion-runner": {
+    "rows": 18,
+    "evidence_breakdown": {
+     "rejected-observe": 12,
+     "settled-verified": 4,
+     "filled-unsettled": 2
+    },
+    "verified_outcomes": 4,
+    "verified_wins": 3,
+    "verified_losses": 1,
+    "verified_win_rate": 0.75,
+    "local_pnl_usd_sum": 0.14,
+    "local_pnl_note": "local arithmetic only \u2014 not authenticated P&L (account_verified=false)"
+   }
+  }
+ },
+ "verified_outcome_rows": [
+  {
+   "ts": "2026-12-17T04:35:25Z",
+   "ticker": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5",
+   "family": "nba-props",
+   "direction": "fade-down",
+   "price_band": "mid-35to69",
+   "gap_band": "medium-5to30m",
+   "won": 0,
+   "pnl_usd": -0.54,
+   "pick_hash": "6c63836d1f1fd21c2d00f75020dc5120568e338c858a627e7ae21a548e6645cb",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5"
+  },
+  {
+   "ts": "2026-12-17T04:38:14Z",
+   "ticker": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5",
+   "family": "nba-props",
+   "direction": "fade-down",
+   "price_band": "favorite-70plus",
+   "gap_band": "fast-lt5m",
+   "won": 1,
+   "pnl_usd": 0.1,
+   "pick_hash": "5fc767be429d429d7881ebf3e81264d02839ff75547e886e4e81ec2aa8c6466e",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5"
+  },
+  {
+   "ts": "2026-12-17T17:09:30Z",
+   "ticker": "KXDEMOFUTHOURLY-26DEC17H18-UP",
+   "family": "demo-futures",
+   "direction": "fade-down",
+   "price_band": "favorite-70plus",
+   "gap_band": "fast-lt5m",
+   "won": 1,
+   "pnl_usd": 0.04,
+   "pick_hash": "9d75c4e841c2783fb1577ffd248080c526eaa837791af14e5b2d0d7fbdd1331d",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H18-UP"
+  },
+  {
+   "ts": "2026-12-17T17:16:55Z",
+   "ticker": "KXINXU-26DEC17H1600-T7169.9999",
+   "family": "other",
+   "direction": "fade-down",
+   "price_band": "mid-35to69",
+   "gap_band": "medium-5to30m",
+   "won": 1,
+   "pnl_usd": 0.54,
+   "pick_hash": "1a22f6c3abc36fb0c359f4920fcaf2cbb349805bfde326cc0c904591edf88d73",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7169.9999"
+  }
+ ],
+ "stamps": {
+  "account_verified": false,
+  "promotion_allowed": false,
+  "profitability_claimed": false,
+  "note": "OBSERVED demo-exchange records; outcome stats only over settlement_source-verified rows; no-fill/rejected/resting rows are picks, not trades, and never enter performance numbers."
+ },
+ "flags": [
+  {
+   "id": "F-TA-1",
+   "what": "adopted-accumulator rows record the LEGACY order endpoint /portfolio/orders (the API returns 410 for legacy writes; V2 is POST /portfolio/events/orders \u2014 REQ-01)",
+   "rows": 66,
+   "source": "data/demo/trades.jsonl (order.endpoint field)"
+  },
+  {
+   "id": "F-TA-2",
+   "what": "66 adopted rows have no time-price features (jump_delta_c/price_cents/gap_min are null) \u2014 categorized as 'unknown' on those dimensions, never inferred",
+   "rows": 66,
+   "source": "data/demo/trades.jsonl"
+  }
+ ]
+}
