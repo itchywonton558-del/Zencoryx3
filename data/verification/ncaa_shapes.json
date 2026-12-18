@@ -1,5 +1,5 @@
 {
- "captured_at": "2026-12-18T05:06:07Z",
+ "captured_at": "2026-12-18T05:13:01Z",
  "note": "Verbatim structure capture from official ncaa.com pages and the sdataprod.ncaa.com GraphQL endpoint. Raw payloads under data/verification/ncaa_raw/ are size-capped and used to write and test the parsers.",
  "pages": [
   {
@@ -70,7 +70,7 @@
     "raw_bytes": 111476,
     "raw_capped": false,
     "raw_file": "data/verification/ncaa_raw/ncaab_m_scoreboard_2026-12-14.html",
-    "raw_sha256": "7b9a289df872f958b015bd030aaf845f6dc64204419b1e611acc60fb9c27bfbc",
+    "raw_sha256": "26a845751bb32919d4d274966322383869dd95b2f1da4b79e8e893616f6302de",
     "sample_final": {
      "__typename": "Contest",
      "bracketId": null,
@@ -128,7 +128,7 @@
      ],
      "url": "/game/6653164"
     },
-    "sha256": "7b9a289df872f958b015bd030aaf845f6dc64204419b1e611acc60fb9c27bfbc",
+    "sha256": "26a845751bb32919d4d274966322383869dd95b2f1da4b79e8e893616f6302de",
     "status": 200,
     "url": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/14/all-conf"
    },
@@ -301,7 +301,7 @@
    "raw_capped": false,
    "raw_file": "data/verification/ncaa_raw/ncaab_m_boxgql_6652630.json",
    "raw_sha256": "471026ea3f59cc60d6d86d5ef35fe772894eff94c64923b2d37a6782bbc9b160",
-   "sha256": "5bac664daaa56db45781e1a772cbb8baa6fbfc7cd6bb0240bdeb6c9f536fa8a4",
+   "sha256": "dfaf541852b56878517f97af49bec0699cf280ad6e3fd8213099e3c725e5428d",
    "status": 200,
    "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
   },
@@ -373,7 +373,7 @@
     "raw_bytes": 113693,
     "raw_capped": false,
     "raw_file": "data/verification/ncaa_raw/ncaab_w_scoreboard_2026-12-14.html",
-    "raw_sha256": "3107621ba5b84b8ae0fca4f5007bfde3e8f18a24e6b6953708e5bcdd6e78b603",
+    "raw_sha256": "595e40393a214c4b48966d41b2ac2efc6e25efd030b1aa12b3f0c94cf359f8b7",
     "sample_final": {
      "__typename": "Contest",
      "bracketId": null,
@@ -431,7 +431,7 @@
      ],
      "url": "/game/6650253"
     },
-    "sha256": "3107621ba5b84b8ae0fca4f5007bfde3e8f18a24e6b6953708e5bcdd6e78b603",
+    "sha256": "595e40393a214c4b48966d41b2ac2efc6e25efd030b1aa12b3f0c94cf359f8b7",
     "status": 200,
     "url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/14/all-conf"
    },
@@ -614,7 +614,7 @@
    "raw_capped": false,
    "raw_file": "data/verification/ncaa_raw/ncaab_w_boxgql_6648052.json",
    "raw_sha256": "98f8fe84d05d2d979225863b11c10a95b119671e901cf658a7d3a56506c1d5f6",
-   "sha256": "e5ad75997c41d2f8661278c6a5601c485770de708e25a6df4e99f2a00596250a",
+   "sha256": "310f863213d572e09651f082daf4d80098126d4565ee6f7d6cb29e776b3b0f6e",
    "status": 200,
    "url": "https://www.ncaa.com/scoreboard/basketball-women/d1"
   },
@@ -814,7 +814,7 @@
    "raw_capped": false,
    "raw_file": "data/verification/ncaa_raw/ncaaf_boxgql_6679716.json",
    "raw_sha256": "26fbadc877a155917822169ec8dbe4c0c12e2c711bcb43101d56883f37482ed3",
-   "sha256": "061442a4dd63eef2d77d407bd34d4c7ace32c79aef8e9d59c7d92550c4af5f0b",
+   "sha256": "c0685952585ee16d257424f113e62423d0864a40100be643fe4b5410fe287fcb",
    "status": 200,
    "url": "https://www.ncaa.com/scoreboard/football/fbs"
   }
