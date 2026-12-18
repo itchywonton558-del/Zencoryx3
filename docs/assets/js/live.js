@@ -6,7 +6,8 @@
                   price history, order-book liquidity, >= $0.10 jumps, resolutions
                   and one provenance row per request. Accepted only when
                   data_class === "LIVE" (a SYNTHETIC fixture is never charted here).
-     LIVE      -> data/live/markets.json    written by the refresh workflow.
+     LIVE      -> data/live/markets.json    written by the refresh workflow; accepted only
+                  when data_class === "LIVE" (synthetic input falls through).
      SIMULATED -> data/markets.json         synthetic paths from pipeline/sim/market_sim.py.
 
    Neither REAL nor LIVE invents a point, a size or a cause: the chart only plots
@@ -165,7 +166,7 @@
         const r = await fetch(LIVE_URL, { cache: "no-store" });
         if (r.ok) {
           const live = await r.json();
-          if (live && Array.isArray(live.markets) && live.markets.length) {
+          if (live && live.data_class === "LIVE" && Array.isArray(live.markets) && live.markets.length) {
             S.mode = "LIVE";
             S.markets = mapPointSeries(live.markets);
             S.pollUrl = LIVE_URL;
@@ -708,7 +709,10 @@
       const r = await fetch(LIVE_URL, { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const live = await r.json();
-      const m = (live.markets || []).find(
+      if (!live || live.data_class !== "LIVE" || !Array.isArray(live.markets) || !live.markets.length) {
+        throw new Error("workflow feed missing or not LIVE");
+      }
+      const m = live.markets.find(
         (x) => x.market_ticker === S.current.market_ticker);
       if (!m) return;
       S.liveFailures = 0;
