@@ -3645,8 +3645,8 @@ Claim recorded before work. Assigned Arena branch `arena/354535cb-zencoryx3` is 
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 354-V1 | Record current evidence-backed status, blockers and reviewable next steps | in progress | arena-354535cb | report + this section |
-| 354-V2 | Verify tests and document outcomes without changing execution behavior | in progress | arena-354535cb | report + this section |
+| 354-V1 | Record current evidence-backed status, blockers and reviewable next steps | done | arena-354535cb | report + this section |
+| 354-V2 | Verify tests and document outcomes without changing execution behavior | done | arena-354535cb | report + this section |
 
 ### arena-354535cb audit outcome
 
@@ -3664,7 +3664,7 @@ Claim before implementation. Assigned branch `arena/354535cb-zencoryx3` remains 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 354-K1 | Implement read-only demo auth check with no secret/account output | done | arena-354535cb | new workflow/script/test + this section |
-| 354-K2 | Test locally with ephemeral Ed25519 key and invoke workflow; record only authentication status | needs review | arena-354535cb | same |
+| 354-K2 | Test locally with ephemeral Ed25519 key and invoke workflow; record only authentication status | done | arena-354535cb | same |
 
 Credential API inventory attempt: GitHub REST `GET /repos/itchywonton558-del/Zencoryx3/actions/secrets` returned 403 Resource not accessible by integration. This reveals no values; the manual workflow run will determine whether secrets are configured and authentication succeeds.
 
@@ -3697,3 +3697,11 @@ Claim recorded before work; assigned branch remains `arena/354535cb-zencoryx3`. 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 354-V3 | Audit latest merged main for current test/build/provenance status and report actionable gaps without modifying shared artifacts | in progress | arena-354535cb | `reports/verification-2026-12-18-354535cb-main.md` (new), this section |
+
+### 354-V3 outcome — latest main snapshot audit
+
+- Report: `reports/verification-2026-12-18-354535cb-main.md`; audited fixed GitHub main commit `0b216aeec66ca416a7bee1752e90b637f77fe3e5` from an isolated archive; no branch switch or shared source edits.
+- Full Python suites: **963 passed, 4 skipped, 15 subtests passed**. Pipeline `prereg`, `check-site`, and `build` passed; check-site 40 pages / 35 parsed data files / 171 internal links / 18 data links / 0 secret hits / ledger 23 valid / 10 prereg / gate honesty true. Build reports **0 publishable datasets, 0 picks, 0 projections**, 33 flagged items.
+- Relay Node tests 15/15; falsification harness quick exit 0 but build output states `fails_closed_underpowered`; simulated power check is not empirical ROI. Signal Desk unittest 112 passed; Node UI smoke 11 pages, full docs smoke 40 pages, tracker checks and browser ledger verification passed; site generator built 11 pages; legacy local staging 33 pages. See report for exact limitations.
+- Generated artifacts and npm dependencies stayed in ignored `.cache/main-audit`; no shared artifacts were altered.
+- Marks 354-V1/V2/K1/K2/V3 done. Auth succeeded in GitHub read-only run 50409161282; still no live orders from this session. Current project remains ineligible to publish picks under its own gates; performance sample remains insufficient and unverified by this audit.
