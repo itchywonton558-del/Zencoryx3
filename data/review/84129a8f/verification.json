@@ -1,0 +1,111 @@
+{
+  "base_at_verification": "3380b118af746b8410b73001b75f5b86d8ecfdd6",
+  "branch": "arena/84129a8f-zencoryx3",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_demo_reconcile.py tests/test_a8bcc84c_demo_safety.py -q",
+      "exit_code": 0,
+      "result": "29 passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/ python/tests/ -q",
+      "exit_code": 0,
+      "result": "723 passed, 3 skipped, 15 subtests passed"
+    },
+    {
+      "command": ".venv/bin/python -m pipeline.cli check-site",
+      "exit_code": 0,
+      "result": {
+        "checked_at": "2026-12-18T22:48:49Z",
+        "checks": {
+          "data_files": 28,
+          "data_files_parsed": 28,
+          "data_links": 18,
+          "gate_honesty": true,
+          "internal_links": 134,
+          "ledger": {
+            "entries": 23,
+            "head": "d61719966ac0176f",
+            "ok": true
+          },
+          "prereg_verified": 8,
+          "secret_scan_hits": 0
+        },
+        "failures": [],
+        "ok": true,
+        "pages": 32
+      }
+    },
+    {
+      "command": "python3 scripts/demo_reconcile.py --output /tmp/zencoryx-final-strict.json",
+      "exit_code": 2,
+      "meaning": "Expected fail-closed result; strict mode did not pass."
+    },
+    {
+      "command": "python3 scripts/demo_reconcile.py --audit-only --output data/review/84129a8f/reconciliation.json --markdown reports/demo-reconciliation.md --commit 3380b118af746b8410b73001b75f5b86d8ecfdd6",
+      "exit_code": 0,
+      "meaning": "Audit artifacts written only; this is not a reconciliation pass."
+    }
+  ],
+  "generated_at": "2026-12-18T22:49:04Z",
+  "generated_side_effects": "Test/check timestamps in docs/data/flagged.json, docs/data/sources.json, and artifacts/site_check.json were restored; no generated shared output is included.",
+  "head_at_verification": "a43455409710d939dcd87ba6e5c3b1d4bad48e36",
+  "limitations": [
+    "No credential read/use, network endpoint refetch, order submission, connected-app call, or independent official-result verification.",
+    "Committed auth_ok and OBSERVED labels are not independent account verification."
+  ],
+  "pending": [
+    "GitHub PR checks",
+    "Merge",
+    "GitHub Pages deployment and deployed-content verification"
+  ],
+  "reconciliation": {
+    "account_verified": false,
+    "coverage": {
+      "all_ledger_rows_have_known_type": true,
+      "all_trade_rows_classified": true,
+      "blockers": 70,
+      "classifications": {
+        "LOCAL_SETTLED_ARITHMETIC": 4,
+        "REJECTED_NO_ORDER": 10,
+        "UNRECONCILED_NO_FILL": 53,
+        "UNRECONCILED_RESTING": 8
+      },
+      "issues_by_code": {
+        "EXCHANGE_ENDPOINTS_NOT_REFETCHED": 1,
+        "EXECUTED_ORDER_MARKED_NO_FILL": 53,
+        "EXECUTED_ORDER_MARKED_RESTING": 8,
+        "FEE_PROVENANCE_UNVERIFIED": 1,
+        "POSITION_WITH_ZERO_RECORDED_FILL": 8,
+        "PRE_TIP_PUBLICATION_NOT_VERIFIED": 1,
+        "SUMMARY_OPEN_TOTAL_MISMATCH": 1
+      },
+      "ledger_rows_by_type": {
+        "adoption": 61,
+        "no_fill": 53,
+        "order": 4,
+        "order_error": 10,
+        "pick": 14,
+        "settlement": 4
+      },
+      "ledger_rows_total": 146,
+      "local_settled_rows": 4,
+      "raw_open_rows_including_resting": 8,
+      "raw_settled_rows": 4,
+      "trade_rows_classified": 75,
+      "trade_rows_total": 75,
+      "warnings": 3
+    },
+    "markdown_sha256": "043b323954676223848ee06ee1652695440f893868487e6371f4f73f7a98f84e",
+    "promotion_allowed": false,
+    "report_sha256": "c7b14a0953ad146baff0c81fae98070dddb461ddf45022b168dc98883e1d633d",
+    "snapshot_concordance": {
+      "portfolio_matches_summary": true,
+      "probe_matches_summary": true
+    },
+    "status": "FAIL_CLOSED"
+  },
+  "schema_version": "1.0",
+  "scope": "Local offline verification only; GitHub CI, merge, and Pages are pending.",
+  "source_snapshot": "3380b118af746b8410b73001b75f5b86d8ecfdd6"
+}
