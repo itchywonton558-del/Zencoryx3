@@ -2336,7 +2336,7 @@ edge-board work.
 |---|---|---|---|---|
 | E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive stored-manifest official injury reports | done | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `data/injuries/nba/latest.json`, generated `data/injuries/nba/reports.jsonl` (only if reparsing changes derived counts), generated `docs/data/injuries.json`, `docs/injuries.html` (source-link columns and consecutive-revision labels only), `tests/test_e5902e60_injuries.py` (new) |
 | E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | done | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
-| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | in progress | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
+| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | done | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
 
 Hard boundaries: GitHub/local repository evidence and direct official-source fetches only; no
 connected-app writes, credential reads, credential dispatch, demo orders, or real-money activity.
@@ -2344,7 +2344,7 @@ The chat-exposed private key is not used or stored. No missing value may be infe
 fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
 files are out of scope; any needed change there will be logged as a request instead.
 
-### E59 completion log (updated 2026-12-18T01:37:04Z)
+### E59 completion log (updated 2026-12-18T01:46:39Z)
 
 - **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
   unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
@@ -2359,7 +2359,7 @@ files are out of scope; any needed change there will be logged as a request inst
   shows Philon Probable and Walker added Questionable. Both headers and both changed-player rows
   match the recomputed output. This was a targeted check, not a full external comparison of all 46 rows.
 - **E59-2 done.** Evidence: `reports/verification-2026-12-18-e5902e60.md` and
-  `data/verification/e5902e60_injuries.json`. Executed results on the final combined tree:
+  `data/verification/e5902e60_injuries.json`. Executed pre-merge results (post-merge result below):
   **530 passed in 50.24s** on the latest `ee16d3e`-based tree across `tests/ python/tests/`; 8 new
   injury regressions passed; all 29 pages rendered cleanly; root link checker OK; tracked-file
   credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true (22/22 data files,
@@ -2401,7 +2401,29 @@ files are out of scope; any needed change there will be logged as a request inst
   linked in the evidence report. **Request to shared review-surface owner:** surface E59-F1…F3;
   this session did not edit the shared generator, index, or navigation.
 - **Boundaries kept:** no credentials used/stored, no connected-app writes, no demo orders, no
-  real-money activity, no profitability claim. E59-3 scoped PR/deploy record follows below.
+  real-money activity, no profitability claim.
+- **E59-3 done — actual PR/merge/Pages record (2026-12-18T01:42:58Z):** PR #116
+  https://github.com/itchywonton558-del/Zencoryx3/pull/116 merged at **2026-12-18T01:39:11Z** as
+  `2f087e973da4ac4092175182340631db284ee9eb` (main parent `55cd978`, branch head `ac1cfe6`).
+  Pre-merge GitHub CI runs `50202659960` and `50202665271` passed; merged-main CI `50202939778`
+  passed. Vercel separately failed with its external `build-rate-limit` response, not a code-test
+  or Pages result. Custom Pages run `50202939870` succeeded on exact merge `2f087e9`, including
+  tests/build/artifact/deploy. Built-in run `50202938015` was cancelled as superseded, so the Pages
+  API marks exact merge `2f087e9` `errored`; it is **not** claimed as API-built. Subsequent descendant
+  `f5f8d63` was API-built at 01:41:32Z, and then-current post-merge base
+  `e560f73ef806b28a2d0b4bf5b1adc3a5190a24fb` was API-**built at 2026-12-18T01:42:54Z**; both contain
+  `2f087e9`. Live: https://itchywonton558-del.github.io/Zencoryx3/ and `/injuries.html`. Confirmation
+  used Actions/API/ancestry because direct public HTTP fetch was unavailable. On post-merge base
+  `e560f73`: **532 passed in 51.55s**, all 29 pages rendered, root/site/link/pipeline checks passed
+  (22/22 JSON, 118 internal links, zero secret hits, verified ledger/seven preregs, gate honesty
+  true); generated timestamp side effects were restored. E59-F1…F3 remain open and non-blocking.
+- **Completion-record follow-up (PR #123, 2026-12-18T01:46:39Z):** while this documentation-only
+  record awaited CI, PR #112 advanced main to `89f7148` and conflicted at the shared append point.
+  Rebased the single record commit; retained the E59 completion record in its own section and the
+  complete incoming B096 decision-readiness section after it. No incoming source/test/evidence file
+  was edited. Reverification on `89f7148`: **539 passed in 50.46s**, all 29 existing docs pages
+  rendered, root/site/link/pipeline checks passed (22/22 JSON, 118 internal links, zero secret hits,
+  verified ledger/seven preregs, gate honesty true). Generated timestamp side effects were restored.
 
 ## Session `arena/b096bba1` — decision-readiness audit (2026-12-18)
 
@@ -2415,11 +2437,11 @@ Scope is limited to new files plus this coordination record. No private credenti
 
 ### B096-01 completion record
 
-- **Status: done on this branch; integration/navigation remain a request.** Added an offline report builder, JSON + Markdown evidence, and a standalone site page with source-linked replay, slate status, missing-information questions, and limitations. The report makes no external requests and preserves the no-bet decision.
+- **Status: integrated.** Added an offline report builder, JSON + Markdown evidence, and a standalone site page with source-linked replay, slate status, missing-information questions, and limitations. The report makes no external requests and preserves the no-bet decision. Navigation and GitHub Pages publication are recorded under B096-02 below.
 - **Committed evidence used:** `data/marketlab/report.json` (source timestamp 2026-12-18T01:28:36Z), `data/marketlab/backfill_status.json`, `docs/data/picks.json` and `docs/data/slate.json` (latest timestamp 2026-12-17T23:59:53Z), `docs/data/injuries.json`. Official manual-review URLs are copied from these records or existing repo references: Kalshi demo REST base + fee schedule, NBA team stats and injury report PDF, NCAA scoreboard, and DraftKings Sportsbook. No official remote page was fetched in this session; URL presence is explicitly not treated as fresh verification.
 - **Key findings from artifacts:** 0 sports prop picks published; DraftKings comparison unavailable; all 4 Kalshi replay strategies are not robust. Replay aggregate is 1,457 trades / 263 graded / 1,194 open / −1,712.03¢ / ROI −0.10316 (recorded-replay, not a sports-pick or live-account result). Eight slate rows include one `VERIFIED` status and seven not marked verified. See the generated report for per-strategy confidence intervals and failed gates.
-- **Verification:** 6 new unit tests pass; `pipeline.cli check-site` passed (28 pages, 115 internal links, 0 secret-scan hits, ledger and prereg checks pass); `scripts/check-site.mjs` passed (22 pages); `marketlab verify-specs` passed; relay engine tests 15/15 passed; `git diff --check` clean. New page's relative links and colocated assets were checked. Full pytest suite and legacy Python mock suites could not run because `pytest` and `cryptography` are not installed in this runner; Node checks and focused tests did run.
-- **Irregularities / manual review:** exposed demo private key must be rotated/revoked; no credential was used or repeated. Data snapshots are from Dec 17, not current to the Dec 18 audit date. Kalshi replay results do not answer DraftKings player-prop value. The new page is at `site/decision-readiness.html`; shared navigation was subsequently updated under the B096-02 stale-integration handoff and rebuilt.
+- **Verification:** 6 focused unit tests pass; full suite passes (537 tests). `pipeline.cli check-site` passed (29 pages, 118 internal links, 0 secret-scan hits, ledger and prereg checks pass); `scripts/check-site.mjs` passed (22 pages); `marketlab verify-specs` passed; relay engine tests 15/15 passed; browser smoke rendered 29 pages; `git diff --check` clean. New page's relative links and colocated assets were checked.
+- **Irregularities / manual review:** exposed demo private key must be rotated/revoked; no credential was used or repeated. The player-prop BET and slate snapshots are from Dec 17 and stale for the Dec 18 audit; the Kalshi recorded-replay snapshot is Dec 18. Kalshi replay results do not answer DraftKings player-prop value. The new page is at `site/decision-readiness.html`; shared navigation was updated and rebuilt under B096-02.
 - **Integration handoff resolved:** `site/decision-readiness.html` is linked from the shared generated navigation; the no-bet/UNVERIFIED labels remain. The follow-up navigation and audit-parser edits are documented under B096-02.
 
 ### B096-02 — stale integration handoff and CI repair claim (2026-12-18)
@@ -2469,3 +2491,12 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 - Merge is executed per the platform directive (no review wait). The merge commit and the
   Pages deployment confirmation are appended here by the follow-up record commit, per the
   board's integration convention.
+
+- Initial PR CI run `50200172571` failed at the sourced-row audit regression described above; run `50201954856` caught a stale test assumption that replay data could not be updated within the same calendar date. The test now compares the snapshot date with the requested as-of date, and the report was regenerated from the newer committed Dec 18 replay. After rebasing onto PR #116's injury-source provenance repair, the full local suite is 537/537 and current-head CI run `50203269890` passed. Vercel's optional check remains failed with the known free-tier `build-rate-limit`; no Vercel app was used.
+
+#### B096 integration / deployment record (2026-12-18)
+
+- **PR #112:** https://github.com/itchywonton558-del/Zencoryx3/pull/112 — merged via `gh pr merge 112 --merge` at 2026-12-18T01:43:39Z; merge commit `d8a65b7351b2ab4e78801b7f4e624ece050673b0`.
+- **Checks:** current-head GitHub Actions CI `50203269890` succeeded, including tests, site checks, full falsification harness, and 29-page jsdom smoke. Optional Vercel context failed on the pre-existing free-tier `build-rate-limit`; it is outside this GitHub-only deployment path.
+- **Pages:** the first `Deploy GitHub Pages` run `50203556043` failed because the deploy action detected another deployment in progress; no competing deployment was canceled. The competing deployment completed, and `gh api repos/itchywonton558-del/Zencoryx3/pages/builds/latest` subsequently returned status `built`, commit `89f7148a15072be28a79f98001a46e59380a3e04`. That commit has `d8a65b7` as an ancestor, and the deployed source contains `site/decision-readiness.html`, `site/decision-readiness.json`, `site/decision-readiness-report.md`, plus the generated navigation entry. Pages URL: https://itchywonton558-del.github.io/Zencoryx3/site/decision-readiness.html . The sandbox cannot fetch the `github.io` host; deployment is verified by GitHub Actions/Pages API and the deployed source commit, not a browser HTTP check.
+- **Final no-bet state remains:** 0 DraftKings-comparable player-prop picks published; snapshots and URL references remain clearly labeled with their staleness/verification limitations. No credentials or orders were used.
