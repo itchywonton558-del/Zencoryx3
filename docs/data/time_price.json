@@ -1,14 +1,14 @@
 {
  "schema": "time_price/1",
  "data_class": "RECORDED-REPLAY",
- "generated_at": "2026-12-18T23:03:40Z",
+ "generated_at": "2026-12-18T23:08:25Z",
  "note": "RECORDED-REPLAY: every number is computed from recorded Kalshi demo prices and exchange-recorded results already committed in this repository. Nothing was fetched, synthesised or imputed. This is a research measurement, not a track record and not betting advice.",
  "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
  "sources": [
   {
    "id": "snapshot_30m",
    "url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "rows": 19106,
+   "rows": 19728,
    "what": "scheduled 30-min public demo snapshots (prices in cents, ask sizes, result once resolved)"
   },
   {
@@ -26,17 +26,17 @@
  ],
  "window": {
   "series_first_ts": "2026-12-16T12:00:00Z",
-  "series_last_ts": "2026-12-18T22:36:04Z",
-  "series_hours": 58.6,
+  "series_last_ts": "2026-12-18T22:59:17Z",
+  "series_hours": 58.99,
   "resolved_sample_first_ts": "2026-12-16T14:00:00Z",
   "resolved_sample_last_ts": "2026-12-18T22:00:00Z",
   "resolved_sample_hours": 56.0
  },
  "inventory": {
-  "tickers": 7694,
-  "tickers_multi_point": 2636,
-  "points_total": 21293,
-  "points_dropped_no_price": 7055,
+  "tickers": 7960,
+  "tickers_multi_point": 2694,
+  "points_total": 21915,
+  "points_dropped_no_price": 7330,
   "resolved_markets": 147,
   "resolved_markets_used": 147,
   "resolved_events_used": 194,
@@ -48,8 +48,8 @@
   "bootstrap_seed": 20261218
  },
  "inputs": {
-  "ticks_sha256": "624fbd2afbc2f0e964448e567a567ed69801e9bc384ce7b2e7a78c50bd65d4db",
-  "ticks_lines": 19106,
+  "ticks_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+  "ticks_lines": 19728,
   "candles_sha256": "a30676bd58de373da42d0c4323198111a6794e87986166374380d73c5ed07c13",
   "candle_files": 377,
   "resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590"
@@ -313,13 +313,13 @@
    "bucket": "0-30 min",
    "lo_min": 0,
    "hi_min": 31,
-   "n_pairs": 1296,
+   "n_pairs": 1373,
    "median_abs_cents": 1.0,
-   "rms_cents": 12.5095,
-   "jumps_ge_10c": 138,
-   "pair_hours": 389.211,
-   "jumps_per_hour": 0.3546,
-   "at_or_below_one_cent": 0.5802
+   "rms_cents": 12.3593,
+   "jumps_ge_10c": 145,
+   "pair_hours": 419.006,
+   "jumps_per_hour": 0.3461,
+   "at_or_below_one_cent": 0.595
   },
   {
    "bucket": "30-60 min",
@@ -349,13 +349,13 @@
    "bucket": "3-6 h",
    "lo_min": 181,
    "hi_min": 361,
-   "n_pairs": 829,
+   "n_pairs": 833,
    "median_abs_cents": 0.5,
-   "rms_cents": 15.8887,
-   "jumps_ge_10c": 64,
-   "pair_hours": 3461.657,
-   "jumps_per_hour": 0.0185,
-   "at_or_below_one_cent": 0.7141
+   "rms_cents": 15.8764,
+   "jumps_ge_10c": 65,
+   "pair_hours": 3475.756,
+   "jumps_per_hour": 0.0187,
+   "at_or_below_one_cent": 0.7131
   },
   {
    "bucket": "6-24 h",
@@ -545,33 +545,33 @@
  "persistence": [
   {
    "condition": "all_nonzero_moves",
-   "n": 2161,
-   "n_events": 194,
-   "p_same_sign": 0.3882,
-   "ci_lo": 0.3371,
-   "ci_hi": 0.433,
+   "n": 2164,
+   "n_events": 196,
+   "p_same_sign": 0.3891,
+   "ci_lo": 0.3384,
+   "ci_hi": 0.4328,
    "p_random_walk": 0.5,
-   "mean_next_abs_cents": 6.1115
+   "mean_next_abs_cents": 6.1192
   },
   {
    "condition": "trade_prints_only",
-   "n": 387,
-   "n_events": 71,
-   "p_same_sign": 0.3876,
-   "ci_lo": 0.3236,
-   "ci_hi": 0.4457,
+   "n": 388,
+   "n_events": 72,
+   "p_same_sign": 0.3892,
+   "ci_lo": 0.3219,
+   "ci_hi": 0.4419,
    "p_random_walk": 0.5,
-   "mean_next_abs_cents": 14.9044
+   "mean_next_abs_cents": 14.9536
   },
   {
    "condition": "prior_move_ge_10c",
-   "n": 261,
-   "n_events": 66,
-   "p_same_sign": 0.3716,
-   "ci_lo": 0.2815,
-   "ci_hi": 0.443,
+   "n": 262,
+   "n_events": 67,
+   "p_same_sign": 0.374,
+   "ci_lo": 0.2846,
+   "ci_hi": 0.4431,
    "p_random_walk": 0.5,
-   "mean_next_abs_cents": 25.1724
+   "mean_next_abs_cents": 25.2061
   }
  ],
  "power": [
@@ -5388,11 +5388,11 @@
  ],
  "verdict": {
   "calibration_buckets_tested": 7,
-  "persistence_p_same_sign_all": 0.3882,
-  "persistence_p_same_sign_trade_only": 0.3876,
+  "persistence_p_same_sign_all": 0.3891,
+  "persistence_p_same_sign_trade_only": 0.3892,
   "persistence_trade_only_ci": [
-   0.3236,
-   0.4457
+   0.3219,
+   0.4419
   ],
   "reversion_survives_bounce_control": true,
   "calibration_buckets_clearing_bonferroni": [],
