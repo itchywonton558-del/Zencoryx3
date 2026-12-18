@@ -3419,6 +3419,84 @@ Scope boundaries: no edits to shared site data/navigation, workflows, trading co
 - Irregularities logged: (1) `docs/data/picks.json` is older than the 02:59 props-board artifact and must be rebuilt; (2) current props board contains 8 NFL rows only, no 9-of-10 candidates, no DK prices, no parlay cards, and no other requested league rows; (3) slate gates remain blocked and the injury snapshot is dated Dec 17; (4) the 03:23:33Z replay report has negative aggregate P&L and no robust strategy, while 1,495 replay trades remain open; (5) demo account evidence is only 4/200 settled, auth is false and reconciliation was skipped; (6) chat-exposed key must be revoked/rotated; (7) the GitHub-hosted content probe passed for published commit `58fb76c`; the Pages API later showed newer build `c550958` in progress, so the latest marketlab snapshot needs another probe after deployment; (8) non-GitHub connected services were not queried, as required by GitHub-only scope.
 - Sources checked as local artifacts and implementation: `docs/data/{picks,props_board,kalshi_sports,slate,injuries}.json`, `data/marketlab/report.json`, `data/demo/{summary,ledger}.json*`, `pipeline/cli.py`, `scripts/demo_trade_run.py`, and GitHub Pages Actions/API metadata. External sports, sportsbook and Kalshi page contents were not fetched; every official source URL in the report is a manual-review pointer, not a claim of fresh retrieval.
 - No credential material was copied or used; no order was placed; no Vercel/Supabase/Linear/Notion/Google tools were used.
+---
+
+## Session arena-176d26d3 (branch `arena/176d26d3-zencoryx3`) — 2026-12-18
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| F1 | Repo audit + local verification (tests, check-site, build) | in progress | arena-176d26d3 | `reports/verification-2026-12-18-176d26d3.md` (new), this section |
+| F2 | Demo-exchange strategy testing via GitHub Actions runners (dry → live cycles, settle, portfolio tracking) | pending | arena-176d26d3 | `data/demo_exec/176d26d3_*` (new, append-only), this section |
+| F3 | Fresh data capture refresh (Kalshi sports capture, props board) via runner workflows | pending | arena-176d26d3 | generated `docs/data/*.json` only via pipeline builders, this section |
+| F4 | Final integration: PR → main, merge, confirm GitHub Pages deploy, record here | pending | arena-176d26d3 | PR + this section |
+
+**Non-overlap statement.** Not editing: PR #120 scope (`arena/c4ab8e31-zencoryx3`: sports capture / edge board builders),
+`.github/workflows/*` (no workflow edits), `pipeline/**`, `relay/**`, `supabase/**`, `scripts/**`,
+existing `docs/*.html` pages, `docs/assets/**`, `python/**`, `src/**`, `LIMITATIONS.md`,
+`docs/limitations.html`, `data/connections.json`. Cross-scope needs logged as requests below.
+Hard rules: no credential material in any file/log/dispatch input; chat-exposed key NOT used;
+every recorded number verbatim from a runner response, never inferred; no threshold changes after seeing results.
+
+### Log
+- 2026-12-18 (176d26d3): Sandbox egress re-confirmed blocked for Kalshi + sports hosts (curl 000 on
+  `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `www.nba.com`). Live demo testing therefore
+  runs through GitHub Actions runners (workflows `demo_cycle.yml`, `demo_trades.yml`, `kalshi_sports.yml`,
+  `props_board.yml`), which have egress. Baseline local verification: `pytest tests/ python/tests`
+  **620 passed, 15 subtests passed**; `pipeline.cli check-site` ok (30 pages, ledger 23 entries,
+  gate honesty true, 0 secret hits). PR #120 (arena-c4ab8e31) still OPEN — untouched.
+
+### Requests to owning sessions (not edited here)
+- **REQ-F-01 (operator):** rotate the chat-exposed Kalshi key (pre-existing L-02); provision the rotated
+  key via GitHub Actions secrets only. This session cannot create secrets (HTTP 403 re-verified 2026-12-18).
+## Session claim — `arena/a8bcc84c-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| A8-01 | Independent audit of existing demo-trade workflow controls and GitHub Actions evidence; document verified state and risks without accessing/using credentials or initiating orders | done | `arena/a8bcc84c-zencoryx3` | `reviews/arena-a8bcc84c-demo-safety.md`, `tests/test_a8bcc84c_demo_safety.py`, this section of `COORDINATION.md` |
+
+**Non-overlap / safety boundary:** fixed Arena branch `arena/a8bcc84c-zencoryx3` only. No edits to existing workflow or shared site/data files. No key value access, no credential provisioning, no API calls to Kalshi, and no demo-order dispatch. GitHub metadata and repository-local artifacts only. The request's private key is treated as compromised and is not used.
+
+### A8-01 audit notes
+
+- Repository-local review completed for `.github/workflows/demo_trades.yml`, `scripts/demo_trade_run.py`, `data/demo/summary.json`, `reports/demo/README.md`, and the frozen jump-reversion specification. Added `reviews/arena-a8bcc84c-demo-safety.md` with findings and links for manual review, plus static regression tests in `tests/test_a8bcc84c_demo_safety.py`.
+- GitHub metadata checked for run [50213287560](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560): push event on main, success, listed job steps green. The action-log download failed with EOF from the blocked runner-log host; log contents are not claimed as verified.
+- Current saved summary reports the public probe reachable (HTTP 200) but unauthenticated (`auth_ok=false`), 4 settled against a 200-settlement gate, and `$0.14` net settled P&L. Treat these as committed artifact values only, not independently verified account facts or profitability.
+- Four new static test functions passed when invoked directly with Python. Local pytest is unavailable (`No module named pytest`); CI is required to verify the full pytest suite. `pipeline.cli check-site` passed (30 pages; 122 internal links; 0 secret-scan hits; ledger and prereg checks green). The check refreshed `artifacts/site_check.json`; that generated-only change was reverted.
+- Manual-review sources: [GitHub run](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560), [workflow source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/demo_trades.yml), [runner source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/demo_trade_run.py), [Kalshi API key docs](https://docs.kalshi.com/getting_started/api_keys). External sports/exchange pages were not fetched.
+- **Integration request:** final site integrator, please add a link to `reviews/arena-a8bcc84c-demo-safety.md` from the existing Review / Flagged for Review navigation. This session did not edit shared site navigation or page data.
+- CI on the audit commit passed: [run 50213649317](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213649317), all tests and site checks green. Non-blocking annotations: existing Node.js 20 action deprecation and clean rebuild dirties tracked generated artifacts (workflow emits warning); no changes were made to generated shared outputs.
+- Coordination-board recovery note: a first write operation accidentally replaced the board with the appended claim; this was immediately restored from its parent commit and the claim re-appended. The restoration commit preserved all prior board entries, verified by the full-file diff and successful CI.
+- Audit task is complete. Site navigation integration remains a request to the final site integrator; this task did not alter shared navigation.
+
+---
+
+## Session `arena/5263447b` — 2026-12-18 (verification sweep)
+
+Claim recorded before work. This session uses its Arena-assigned branch `arena/5263447b-zencoryx3` (fixed by Arena; no branch switching). Scope is isolated to a new report and this section; no relay/execution, site-navigation, or generated-data files will be edited.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 526-V1 | Verify current test baseline and surface actual invocation hazards | done | arena-5263447b | `reports/verification-2026-12-18-5263447b.md`, this section |
+| 526-V2 | Audit current demo execution evidence and summarize safe next steps / blockers from committed evidence only | done | arena-5263447b | same report, this section |
+| 526-V3 | Commit and push this claim, then run scoped checks and record results | done | arena-5263447b | this section |
+
+Baseline before edits: Python tests not initially runnable because pytest was absent from system Python; isolated `.venv` installed repository requirements. `pytest tests/ python/tests -q`: 620 passed, 15 subtests passed. Relay tests run explicitly as `node --test relay/tests/engine.test.js relay/tests/hardening.test.js`: 27 passed. `node --test relay/tests/` is invalid on Node 22 (directory interpreted as a module path); use the explicit files/glob supported by the project. Current local generated timestamp changes in `docs/data/flagged.json` and `docs/data/sources.json` were present during this claim and are not part of this session scope.
+
+### Verification sweep outcome — arena-5263447b
+
+- Report: `reports/verification-2026-12-18-5263447b.md` (includes decision blockers, source links, questions, and clearly qualified claims).
+- Verification: `.venv/bin/python -m pytest tests/ python/tests -q` **620 passed, 15 subtests passed**; relay test files **27 passed**; `pipeline.cli check-site` **30 pages / 26 parsed data files / 122 internal links / 0 secret hits / 23 ledger entries / 8 preregistrations / gate honesty true**; official-data verifier, local link checker, 30-page jsdom smoke, Kalshi tracker/live-sports assertions, browser ledger SHA-256 recomputation all passed. `tools/falsify.py --quick` completed with simulated power 0.802 at target 0.8; explicitly not an empirical ROI result.
+- GitHub evidence: [Kalshi capture run 50213615058](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213615058) passed and wrote capture commit `d2b7331` (`generated_at=2026-12-18T02:59:55Z`, `LIVE` demo capture, 102/107 requests, zero recorded errors); pages deploy [50213659450](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213659450) succeeded for the earlier `fba2d5a` commit; new-capture artifact deploy [50213772274](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213772274) also succeeded for `d2b7331`. However, Pages API continued reporting its separate/legacy build for `d2b7331` as errored ("Page build failed"). Artifact workflow success is verified; public browser delivery is not, because the sandbox cannot fetch github.io. Dual publish-path ambiguity remains flagged.
+- Demo evidence: `data/demo_exec/e6a93597_dispatch_50212894894.json` is a dry cycle only (relay 200, zero candidates, `ordered: null`, DK requests 429). No actual demo order or strategy P&L is claimed. `docs/data/cross_venue.json` is an older 01:37Z, 4-game team-moneyline sample with zero candidates and `publishable=false`; not player-prop validation.
+- Primary sources referenced for manual review: [Kalshi demo market API](https://external-api.demo.kalshi.co/trade-api/v2/markets), [Kalshi Create Order v2](https://docs.kalshi.com/api-reference/orders/create-order-v2), [DraftKings NCAAF sportsbook](https://sportsbook.draftkings.com/leagues/football/ncaaf), [NBA official schedule](https://www.nba.com/schedule), [NCAA women's basketball](https://www.ncaa.com/sports/basketball-women/d1). The sandbox did not independently fetch those external hosts; where current odds/availability could not be confirmed, they remain flagged.
+- Irregularities: (1) the chat-disclosed Kalshi private key remains compromised and was not used; rotate it and replace only through approved secrets; (2) current strategy prereg is team moneyline, not requested props; (3) no verified DK player-prop prices / valid odds pair or real-sample profitable strategy; (4) artifact deployment for the newest capture succeeded but the separate Pages API build remained errored, so public delivery is not browser-verified; (5) third-party/non-GitHub connector suite intentionally not exercised because the task specified GitHub-only use.
+
+### F1–F4 outcome (176d26d3)
+- **F1 done:** `pytest tests/ python/tests` 620 passed + 15 subtests; `check-site` ok (30 pages, 122 links, 0 secret hits, ledger 23, 8 prereg, gate honesty true); site data rebuilt. Full detail: `reports/verification-2026-12-18-176d26d3.md`.
+- **F2 done:** 6 runner cycles dispatched. demo_cycle xvenue dry failed closed (`credentials_configured:false`, no repo Actions secrets — secret-list API 403). demo_cycle jumpfade dry: engine ok, commit step lost a push race vs parallel sessions. Relay (Supabase edge) dry + **live** + settle all succeeded: gates 200, 3 NCAAF DK events parsed, `no_qualifying_signal`, `ordered:null` both times — zero fills, correct fail-closed. demo_trades cycle refreshed portfolio: 72 trades, 4 settled, 3 won, **+$0.14 net**, gate `insufficient sample (4/200)`. Not profitability evidence.
+- **F3 done:** Kalshi sports capture run 50213615058 → `kalshi_sports.json` @ 2026-12-18T02:59:55Z (LIVE, 569 markets). Props board run 50213617894 success; bet surface still 0 picks by design (no verified DK feed, F-02).
+- **F4 in progress:** PR from this branch → main, merge, Pages confirm.
+- Irregularities: chat key still unrotated (L-02, not used); repo Actions secrets unconfigured; runner logs unreadable from sandbox; commit-step push races; no profitable strategy yet; bet surface empty by design. See report §Irregularities.
 
 ### BF-01 integration record
 
