@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-18 (UTC)
 
-**Status:** audit implemented and tested; committed-data drift and deployment integration remain blocked.
+**Status:** draft PR [#180](https://github.com/itchywonton558-del/Zencoryx3/pull/180); audit implemented and CI-tested; committed-data drift and deployment integration remain blocked.
 
 ## Scope and non-overlap
 
@@ -26,8 +26,11 @@ is not evidence that the current committed documents are aligned.
 ## Verification performed
 
 - Focused audit tests: **6 passed**.
-- Full local Python suites on the current branch after rebasing onto the then-current `main`:
+- Full local Python suites at inspected base `722e1ce`, before the final rebase:
   **756 passed, 15 subtests passed** (100.44s).
+- Final-branch GitHub CI: [50406024003](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406024003)
+  **succeeded** in 2m8s. GitHub emitted a clean-rebuild annotation; the required CI job nevertheless
+  exited successfully. The separate Vercel status remains the known account build-rate-limit failure.
 - Workflow YAML parser check: passed.
 - Test-generated timestamp changes in `data/morning/report-2026-12-17.json`,
   `docs/data/flagged.json`, `docs/data/morning_props.json`, and `docs/data/sources.json` were
@@ -47,8 +50,9 @@ At the inspected commits:
 
 - `docs/data/live_console.json`: generated `2026-12-18T22:47:43Z`; its `demo_summary` source hash is
   `8b7a6ba0bea4e96f44771119da44801177031e098ee6d3c724f1d2911efc9d33`.
-- `data/demo/summary.json`: generated `2026-12-18T22:53:24Z`; current SHA-256 is
-  `972edae00cfd74579f9d707f9df37a22bf7a0a81d66999f9ed527d158a807c08`.
+- `data/demo/summary.json` at inspected base `ba0923f`: generated `2026-12-18T22:54:25Z`; SHA-256
+  was `be6abb19f3d642d88095731bec25bd5826fcf09396af071920ee2efea995ba4d`. Later demo-trade commits
+  can change this value; the recorded console hash remained `8b7a6ba0…`.
 - The capture, props-board, and demo-trades source hashes matched; the demo-summary hash did not.
 - The mismatch is caused by an independent demo-trades commit after the console refresh. The audit
   reports it rather than silently refreshing or weakening the gate.
@@ -60,9 +64,11 @@ was changed by this branch to accomplish that owner-owned repair.
 
 ## Deployment status
 
-GitHub Pages API reported `status: errored` during this check, with source `main` / `/`. The most
-recent inspected Pages run, [50405437793](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405437793),
-was **cancelled**, not successful. Therefore this branch makes **no claim of a successful Pages
+During this pass the GitHub Pages API first reported `status: errored`, then later `built`, with source
+`main` / `/`. The inspected run [50405437793](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405437793)
+was **cancelled**. At the latest check, newer main Pages runs [50406221103](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406221103)
+(pending) and [50406172486](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406172486)
+(in progress) had not completed. Therefore this branch makes **no claim of a successful final Pages
 deployment or live-site probe**. PR #167's CI checks passed, but its Vercel status was the pre-existing
 account build-rate-limit failure; that is not a Pages deployment confirmation.
 
