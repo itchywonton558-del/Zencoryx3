@@ -3654,6 +3654,8 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 | 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | in progress | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
 | 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | pending | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new) |
 | 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
+| 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | in progress | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
+| 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | in progress | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
 
 Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
 credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
@@ -3667,3 +3669,24 @@ will be logged here rather than edited.
 - 2026-12-18T22:30Z: baseline checkout was clean at `a8af2f9`; 1,333 tracked files and extensive
   historical coordination records were present. Open PRs #140 and #150 were conflicting; numerous
   other branches had queued/running CI, so no shared-scope takeover was attempted.
+
+### Narrow stale-handoff amendment (2026-12-18T22:35Z)
+- Baseline after installing the ignored `.venv`: **694 passed, 2 failed, 3 skipped, 15 subtests
+  passed**. Failures: `test_committed_console_matches_capture_schema` (console `06:13:04Z` vs capture
+  `22:17:37Z`) and `test_run_writes_verified_row` (fixture `meta.time` is now outside the collector's
+  36-hour freshness window). GitHub custom Pages run
+  [50400190257](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257) stopped at
+  the same fail-closed test step; the separate legacy Pages run succeeding is not treated as proof of
+  the custom artifact deployment.
+- Handoff check: open PRs #140/#150 do not touch these paths. Latest commits found through GitHub's
+  path API: `pipeline/collectors/nba_cdn.py` + `tests/test_nba_cdn.py` 2026-12-17T03:28:04Z;
+  `scripts/build_live_console.py` 2026-12-18T03:02:50Z; `.github/workflows/kalshi_sports.yml`
+  2026-12-18T01:16:25Z; generated console last rebuilt 2026-12-18T10:01:58Z. All are beyond the
+  board's 60-minute stale-claim threshold. Previous owners are therefore handed off only for these
+  two narrow repairs; no other part of their scopes is taken.
+- Added 2F-5: make the NBA test clock deterministic without weakening the production 36-hour gate;
+  scope `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, new
+  `tests/test_2f6d5539_*.py`. Added 2F-6: rebuild the console from the current capture and make the
+  capture workflow rebuild it in the same job so the next capture cannot leave it stale; scope
+  `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new regression
+  tests. Shared index/navigation and all other workflows remain untouched.
