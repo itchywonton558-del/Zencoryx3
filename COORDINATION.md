@@ -3045,7 +3045,7 @@ the repository publishes — not merely that a Pages build finished.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| A8-01 | Independent audit of existing demo-trade workflow controls and GitHub Actions evidence; document verified state and risks without accessing/using credentials or initiating orders | in progress | `arena/a8bcc84c-zencoryx3` | `reviews/arena-a8bcc84c-demo-safety.md`, `tests/test_a8bcc84c_demo_safety.py`, this section of `COORDINATION.md` |
+| A8-01 | Independent audit of existing demo-trade workflow controls and GitHub Actions evidence; document verified state and risks without accessing/using credentials or initiating orders | done | `arena/a8bcc84c-zencoryx3` | `reviews/arena-a8bcc84c-demo-safety.md`, `tests/test_a8bcc84c_demo_safety.py`, this section of `COORDINATION.md` |
 
 **Non-overlap / safety boundary:** fixed Arena branch `arena/a8bcc84c-zencoryx3` only. No edits to existing workflow or shared site/data files. No key value access, no credential provisioning, no API calls to Kalshi, and no demo-order dispatch. GitHub metadata and repository-local artifacts only. The request's private key is treated as compromised and is not used.
 
@@ -3057,3 +3057,6 @@ the repository publishes — not merely that a Pages build finished.
 - Four new static test functions passed when invoked directly with Python. Local pytest is unavailable (`No module named pytest`); CI is required to verify the full pytest suite. `pipeline.cli check-site` passed (30 pages; 122 internal links; 0 secret-scan hits; ledger and prereg checks green). The check refreshed `artifacts/site_check.json`; that generated-only change was reverted.
 - Manual-review sources: [GitHub run](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560), [workflow source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/demo_trades.yml), [runner source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/demo_trade_run.py), [Kalshi API key docs](https://docs.kalshi.com/getting_started/api_keys). External sports/exchange pages were not fetched.
 - **Integration request:** final site integrator, please add a link to `reviews/arena-a8bcc84c-demo-safety.md` from the existing Review / Flagged for Review navigation. This session did not edit shared site navigation or page data.
+- CI on the audit commit passed: [run 50213649317](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213649317), all tests and site checks green. Non-blocking annotations: existing Node.js 20 action deprecation and clean rebuild dirties tracked generated artifacts (workflow emits warning); no changes were made to generated shared outputs.
+- Coordination-board recovery note: a first write operation accidentally replaced the board with the appended claim; this was immediately restored from its parent commit and the claim re-appended. The restoration commit preserved all prior board entries, verified by the full-file diff and successful CI.
+- Audit task is complete. Site navigation integration remains a request to the final site integrator; this task did not alter shared navigation.
