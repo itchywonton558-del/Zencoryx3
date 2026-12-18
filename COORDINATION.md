@@ -3497,6 +3497,7 @@ Baseline before edits: Python tests not initially runnable because pytest was ab
 - **F3 done:** Kalshi sports capture run 50213615058 → `kalshi_sports.json` @ 2026-12-18T02:59:55Z (LIVE, 569 markets). Props board run 50213617894 success; bet surface still 0 picks by design (no verified DK feed, F-02).
 - **F4 in progress:** PR from this branch → main, merge, Pages confirm.
 - Irregularities: chat key still unrotated (L-02, not used); repo Actions secrets unconfigured; runner logs unreadable from sandbox; commit-step push races; no profitable strategy yet; bet surface empty by design. See report §Irregularities.
+- **F4 done:** PR [#154](https://github.com/itchywonton558-del/Zencoryx3/pull/154) opened from `arena/176d26d3-zencoryx3`, CI `tests + site checks` **pass** (1m49s), Vercel check fails only on account build-rate-limit (no code impact), merged **2026-12-18T03:33:31Z** as `ad3ba2d`. Pages deploy run 50218056516 **success**; Pages API status `built` at https://itchywonton558-del.github.io/Zencoryx3/. Session F1–F4 complete.
 
 ### X6 final fix — probe the deployed commit, not main HEAD (PR #152, merged 2026-12-18)
 
