@@ -575,6 +575,31 @@ document that states them.
 4. The private key pasted into the session transcript remains compromised and
    must be rotated in the Kalshi demo account regardless of this merge.
 
+--- union-merge (integration pass R531-7, block 1): incoming tail kept verbatim ---
+
+## Session `arena-01bf323f` (branch `arena/01bf323f-zencoryx3`, 2026-12-17)
+
+### Task board (this session)
+
+| ID | Task | Status | File scope |
+|---|---|---|---|
+| U01 | Claim + secret scan (private key absent from repo) | done | COORDINATION.md |
+| U02 | Full verification: both test suites, pipeline all, check-site, site_check, research-site build | done | — |
+| U03 | Live source validation via fetch (Kalshi docs + official sports hubs) | done | docs/data/source_validation.json |
+| U04 | Audit scheduled build/publish path; keep daily checks read-only and confirm gate-only docs/data publishing | done | .github/workflows/daily.yml, .github/workflows/refresh.yml |
+| U05 | Connector inventory (Supabase/Vercel/Linear/Notion/Google) → data/connections.json + limitations log | done | data/connections.json, LIMITATIONS.md, docs/limitations.html |
+| U06 | Final integration: PR → main, merge, confirm Pages deploy, record link | in progress | COORDINATION.md |
+
+### Log
+- 2026-12-17 (01bf323f): Claimed U01–U06. Secret scan: pasted Ed25519 key fragment NOT found in tracked files (grep exit 1); `BEGIN PRIVATE KEY` hits are code strings + test fixtures only. Key must still be rotated (F-03) — it was pasted in chat again this session.
+
+### Integration record — arena-01bf323f
+- 2026-12-17: 251 tests pass (both suites); `pipeline.cli all` green (probe 1/7 reachable via bash egress, prereg 7/7 verified, lab gates working, paper 17 SIM trades equity $979.92, ledger ok, check-site ok 21 pages, 0 secret hits).
+- Live validation via fetch path: Kalshi docs signing convention confirmed; demo exchange trading_active=true; demo markets list KXNBAGAME/KXNCAAMBGAME/KXNCAAWBGAME/KXNFLGAME; NBA/NFL/NCAA-MBB/injury hubs all reachable. Evidence: docs/data/source_validation.json. No dataset marked publishable; picks stay 0 by gate design.
+- Connector inventory recorded in data/connections.json (Supabase ACTIVE_HEALTHY, Vercel relay READY bound to Zencoryx2, Linear X24, Notion hub, Google 20 files/8 sheets).
+- Workflow reconciliation: daily.yml remains read-only per the main-branch safety fix (it rebuilds locally and uploads evidence); refresh.yml is the existing publishing workflow and commits docs/data only when at least one dataset passes gates. No direct push or order runner was added to daily.yml.
+- No demo orders placed with the chat-pasted key (deliberate; F-03 rotation first). This session configured no order execution. Existing refresh.yml only probes Kalshi status; daily.yml remains read-only. Vercel relay was inventoried only and is bound to Zencoryx2.
+
 ## Safety follow-up — arena/0996689c-zencoryx3 (2026-12-17)
 
 | Task | Status | Owner | Files |
@@ -2175,3 +2200,10 @@ The fixed Arena branch takes precedence over the requested branch naming convent
 - **Strategy/trader owner:** fixture data encode assumed edge; validation defaults pass absent depth and expose test labels to strategy functions; `run_pass` uses fixtures even under `LIVE_DEMO`; execution does not recheck fill edge. Fail closed for account orders until verified data, preregistration, independent gates, executable price and risk checks pass. See EA-01–EA-06 for paths and precise evidence. PR #29 separately addresses another synthetic-order path; do not assume it fixes this trader.
 - **Site integration owner:** expose EA-01–EA-07 on Flagged for Review and label all synthetic metrics as simulations. Key revocation status is unverified; no credential was stored or used in this audit.
 - Local `pytest` unavailable (module not installed); official documentation fetched, no official sports prices/results or live demo account tested.
+
+--- union-merge (integration pass R531-7, block 2): incoming tail kept verbatim ---
+
+
+### Merge conflict record — PR #34 (2026-12-17)
+- `git merge origin/main` conflicted in `.github/workflows/daily.yml` and `COORDINATION.md`. Resolved by retaining the main-branch read-only daily workflow and its regression tests (S01; no credentials, write permissions, or order runner), while preserving this session's U01–U06 evidence and the safety follow-up/coordination entries from main. The previous branch proposal to push scheduled data from `daily.yml` was superseded: `refresh.yml` already commits `docs/data/` only when a dataset passes freshness/provenance gates; daily checks upload evidence only.
+- Required pre-push `git pull --rebase origin arena/01bf323f-zencoryx3` then attempted to replay the already-merged `origin/main` history and conflicted in `COORDINATION.md` at the first safety commit. Aborted the rebase to preserve the explicit merge topology and conflict resolution; verified the remote session branch was still at `bf7682c` (an ancestor of this merge commit), so no remote work was discarded. The `git merge origin/main` conflict itself remains resolved and recorded above.
