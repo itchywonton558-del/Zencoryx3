@@ -1,14 +1,15 @@
 {
   "session": "arena/e5902e60",
-  "generated_at": "2026-12-18T01:29:36Z",
+  "generated_at": "2026-12-18T01:33:28Z",
   "base_commit": "b51d708748c5a25a8084d644943625dbfd3b9825",
   "scope": "NBA injury-report consecutive-revision provenance and publication gates",
   "integration": {
-    "rebased_onto": "94525ae (follow-up; initial combined verification on f1c0c71)",
-    "concurrent_pr": 111,
-    "conflict": "Two COORDINATION.md append conflicts resolved without discarding code/evidence; the newer PR #111 merge/Pages record from PR #115 superseded only its outdated pending line",
+    "rebased_onto": "ee16d3e8cbd5db2c30ba25bf7c0fb39ef9a47926 (latest pre-merge rebase)",
+    "concurrent_prs": [111, 113, 114, 115, 117],
+    "conflict": "Three COORDINATION.md append conflicts resolved without discarding code/evidence; the newer PR #111 merge/Pages record from PR #115 superseded only its outdated pending line",
     "cross_session_regression": "PR #111 requires the legacy source alias; the first combined run was 512 passed / 1 failed",
-    "resolution": "Publish source and source_url with the identical verified URL; final combined result 513 passed",
+    "resolution": "Publish source and source_url with the identical verified URL; latest combined result 530 passed",
+    "latest_conflict_resolution": "Rebase onto ee16d3e stopped on the shared board after PR #114. Removed only conflict markers, retained the complete incoming cross-venue record, and appended the E59 claim after it. All 530 combined tests and 29 page renders passed; no incoming source or test file was edited.",
     "incoming_files_edited": false
   },
   "official_source_review": {
@@ -103,7 +104,7 @@
   "verification": [
     {
       "command": ".venv/bin/python -m pytest tests/ python/tests/ -q",
-      "result": "513 passed in 50.54s on the newest combined tree including PR #111"
+      "result": "530 passed in 50.24s on the ee16d3e-based tree including PRs #111, #113, #114, and #117; earlier combined result: 513 passed"
     },
     {
       "command": ".venv/bin/python -m pytest tests/test_e5902e60_injuries.py -q",
@@ -111,7 +112,7 @@
     },
     {
       "command": "node tools/smoke_pages.mjs",
-      "result": "All 28 pages rendered cleanly; injuries.html rendered 3 tables and 64 rows"
+      "result": "All 29 pages rendered cleanly on the latest combined tree; injuries.html rendered 3 tables and 64 rows"
     },
     {
       "command": "node scripts/check-site.mjs",
@@ -123,7 +124,7 @@
     },
     {
       "command": ".venv/bin/python -m pipeline.cli check-site",
-      "result": "ok=true; 28 pages; 21/21 data files parsed; 115 internal links; 18 data links; 0 secret-scan hits; 25-entry ledger verified; 7 preregistrations verified; gate_honesty=true"
+      "result": "ok=true on the latest combined tree; 29 pages; 22/22 data files parsed; 118 internal links; 18 data links; 0 secret-scan hits; 25-entry ledger verified; 7 preregistrations verified; gate_honesty=true"
     },
     {
       "command": "Inline injury-page script extracted to stdout | node --check -",

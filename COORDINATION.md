@@ -2260,7 +2260,7 @@ The chat-exposed private key is not used or stored. No missing value may be infe
 fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
 files are out of scope; any needed change there will be logged as a request instead.
 
-### E59 completion log (updated 2026-12-18T01:29:36Z)
+### E59 completion log (updated 2026-12-18T01:33:28Z)
 
 - **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
   unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
@@ -2276,10 +2276,11 @@ files are out of scope; any needed change there will be logged as a request inst
   match the recomputed output. This was a targeted check, not a full external comparison of all 46 rows.
 - **E59-2 done.** Evidence: `reports/verification-2026-12-18-e5902e60.md` and
   `data/verification/e5902e60_injuries.json`. Executed results on the final combined tree:
-  **513 passed** across `tests/ python/tests/`; 8 new injury regressions passed; all 28 pages rendered cleanly; root link
-  checker OK; tracked-file credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true
-  (21/21 data files, 115 internal links, 18 data links, 0 secret hits, 25-entry ledger, 7 preregs,
-  gate honesty true). Timestamp-only side effects in unrelated generated files were reverted.
+  **530 passed in 50.24s** on the latest `ee16d3e`-based tree across `tests/ python/tests/`; 8 new
+  injury regressions passed; all 29 pages rendered cleanly; root link checker OK; tracked-file
+  credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true (22/22 data files,
+  118 internal links, 18 data links, 0 secret hits, 25-entry ledger, 7 preregs, gate honesty true).
+  Timestamp-only side effects in unrelated generated files were reverted.
 - **Rebase/conflict log:** the required final `git pull --rebase origin main` stopped at
   `COORDINATION.md` after main advanced to `f1c0c71`, including PR #111 (`arena/aaa9c200`).
   Resolved as a union and continued; all incoming and E59 records were retained. PR #111 fixed
@@ -2293,6 +2294,14 @@ files are out of scope; any needed change there will be logged as a request inst
   replayed older text said it was pending. Kept the newer completed record, removed only that
   contradictory outdated pending line, and appended the E59 section; no code/evidence from either
   session was discarded. Main's other changes in this window were demo data, not E59 scope.
+- **Third rebase log (2026-12-18T01:33:28Z):** main advanced through PRs #113, #114, and #117 to
+  `ee16d3e`; the only conflict was the shared board append. Removed only the conflict markers,
+  retained the complete incoming cross-venue record, and appended the E59 claim after it. No
+  incoming source/test/evidence file was edited. The rebased tree passed **530 tests in 50.24s**,
+  all 29 page renders, root/site/link checks, inline JS syntax, and compile checks. Pipeline
+  check-site passed with 22/22 JSON files, 118 internal links, 18 data links, zero secret hits,
+  verified 25-entry ledger and seven preregistrations, and gate honesty true. Generated timestamp-
+  only side effects were restored. Earlier 513-test/28-page results remain historical evidence.
 - **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
   reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
   git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
