@@ -3638,3 +3638,12 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+## Session arena-354535cb — execution-safety and current-state audit
+
+Claim recorded before work. Assigned Arena branch `arena/354535cb-zencoryx3` is fixed; no branch switching. Scope is `reports/verification-2026-12-18-354535cb.md` and this section of `COORDINATION.md` only. This session honors the user's GitHub-only constraint; no connected-app tools or non-GitHub connectors will be used. No secrets, keys, live orders, or site data are in scope.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 354-V1 | Record current evidence-backed status, blockers and reviewable next steps | in progress | arena-354535cb | report + this section |
+| 354-V2 | Verify tests and document outcomes without changing execution behavior | in progress | arena-354535cb | report + this section |
