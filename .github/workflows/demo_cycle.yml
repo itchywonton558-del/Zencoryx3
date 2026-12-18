@@ -1,17 +1,14 @@
 name: Demo cycle (XVENUE node engine / jump-fade runner)
 
-# Places or dry-runs REAL orders on the Kalshi DEMO exchange from a GitHub
-# runner (the only network path this project has to the exchange — sandbox
-# egress to Kalshi is TLS-blocked, runners are proven reachable).
+# Places or dry-runs orders on the Kalshi DEMO exchange from a GitHub runner.
+# This is a demo-account research path, not evidence of profitability.
 #
-# Credential transport (documented deviation, flagged for review):
-#   PR #79 removed key inputs from demo_trades.yml and pointed it at repo
-#   secrets. The integration token cannot write repo secrets or variables
-#   (HTTP 403 evidence in COORDINATION.md, session arena-06b99bf5), so an
-#   operator-keyed dispatch is the only remaining way to run a signed pass
-#   in this environment. Inputs are visible to repo collaborators only, never
-#   enter git history, and are never echoed to logs. This file does NOT touch
-#   demo_trades.yml; if KALSHI_* secrets are ever provisioned, prefer them.
+# Credential transport is deliberately fail-closed:
+#   * private-key material is accepted ONLY from repository Actions secrets;
+#   * workflow_dispatch inputs never carry a key id or private key;
+#   * live mode requires both secrets and KALSHI_ENABLE_DEMO_ORDERS=1;
+#   * a missing credential or a failed engine run produces no order and a
+#     non-zero workflow result. Secret values are never printed or committed.
 #
 # Engines:
 #   xvenue   — relay/execute.js (frozen XVENUE_ML_v1: DK vs Kalshi moneyline
@@ -34,12 +31,6 @@ on:
         type: choice
         options: [dry, live]
         default: dry
-      key_id:
-        description: "Kalshi demo API key id"
-        required: true
-      private_key:
-        description: "Kalshi demo Ed25519 private key (PEM, single-line ok)"
-        required: true
       max:
         description: "xvenue: max DK page fetches (1..3)"
         required: false
@@ -77,7 +68,7 @@ jobs:
 
       - name: Offline unit tests (fail closed)
         run: |
-          python -m pytest tests/test_demo_trade_run.py -q
+          python -m pytest tests/test_demo_trade_run.py tests/test_demo_cycle_credentials.py -q
           node --test relay/tests/engine.test.js
 
       - name: Run engine
@@ -85,27 +76,31 @@ jobs:
         env:
           ENGINE: ${{ inputs.engine || 'xvenue' }}
           MODE: ${{ inputs.mode || 'dry' }}
-          KALSHI_KEY_ID: ${{ inputs.key_id }}
-          KALSHI_PRIVATE_KEY: ${{ inputs.private_key }}
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID || secrets.KALSHI_ACCESS_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           MAX: ${{ inputs.max || '3' }}
           POLL_MINUTES: ${{ inputs.poll_minutes || '14' }}
           INTERVAL_S: ${{ inputs.interval_s || '180' }}
         run: |
           set -euo pipefail
-          # Never xtrace: inputs carry the PEM. Never echo them.
           stamp="$(date -u +%Y-%m-%dT%H%MZ)"
           mkdir -p data/demo_exec
           out="data/demo_exec/cycle_${ENGINE}_${MODE}_${stamp}.json"
+
           # The engine gates ALL passes (incl. dry evaluation) on
           # ENABLE_DEMO_TRADES=1 — the same posture as the relay deployments,
           # where dry_run is the ordering switch. The xvenue POST is additionally
-          # unreachable in dry mode (runExecute returns before the order call);
-          # the jumpfade runner has its own --dry-run flag (not used here).
+          # unreachable in dry mode (runExecute returns before the order call).
           export ENABLE_DEMO_TRADES=1
           if [ "$MODE" = "live" ]; then
+            if [ -z "${KALSHI_KEY_ID:-}" ] || [ -z "${KALSHI_PRIVATE_KEY:-}" ]; then
+              printf '{"ok":false,"refusal":"credentials_missing","mode":"live"}\n' > "$out"
+              echo "::error::live mode refused: repository Kalshi secrets are not configured"
+              exit 3
+            fi
             export KALSHI_ENABLE_DEMO_ORDERS=1
           else
-            unset KALSHI_ENABLE_DEMO_ORDERS || true
+            unset KALSHI_ENABLE_DEMO_ORDERS
           fi
           if [ "$ENGINE" = "xvenue" ]; then
             MAX_DK_FETCHES="$MAX" OUT="$out" MODE="$MODE" node - <<'JS' | tee "$out"
@@ -113,16 +108,27 @@ jobs:
           const dryRun = process.env.MODE !== 'live';
           const max = Number(process.env.MAX_DK_FETCHES) || 3;
           runExecute({ dryRun, maxDkFetches: max })
-            .then((r) => { console.log(JSON.stringify(r)); process.exit(r && r.ok ? 0 : 0); })
+            .then((r) => { console.log(JSON.stringify(r)); process.exit(r && r.ok ? 0 : 1); })
             .catch((e) => { console.log(JSON.stringify({ ok: false, error: String(e) })); process.exit(1); });
           JS
           else
-            python scripts/demo_trade_run.py --mode cycle \
-              --poll-minutes "$POLL_MINUTES" --interval-s "$INTERVAL_S" | tee "$out"
+            if [ "$MODE" = "dry" ]; then
+              python scripts/demo_trade_run.py --mode cycle \
+                --poll-minutes "$POLL_MINUTES" --interval-s "$INTERVAL_S" \
+                --dry-run | tee "$out"
+            else
+              python scripts/demo_trade_run.py --mode cycle \
+                --poll-minutes "$POLL_MINUTES" --interval-s "$INTERVAL_S" | tee "$out"
+            fi
           fi
           echo "out=$out" >> "$GITHUB_OUTPUT"
 
+      # Preserve a sanitized failure report when the engine itself failed, but
+      # never commit after an earlier setup/test step failed or a secret scan
+      # finds credential material.
       - name: Secret scan of outputs
+        id: secret_scan
+        if: always() && (steps.run.outcome == 'failure' || steps.run.outcome == 'success')
         run: |
           if grep -RIl --exclude-dir=.git "BEGIN PRIVATE KEY" data/demo_exec/ 2>/dev/null; then
             echo "::error::private key material found in cycle outputs"
@@ -131,16 +137,29 @@ jobs:
           echo "no key material in outputs"
 
       - name: Commit outputs
+        if: always() && (steps.run.outcome == 'failure' || steps.run.outcome == 'success') && steps.secret_scan.outcome == 'success'
         run: |
-          set -uo pipefail
+          set -euo pipefail
           git config user.name "zencoryx-demo-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/demo_exec/ data/demo/ reports/demo/ || true
+          git add data/demo_exec/ data/demo/ reports/demo/
           if git diff --cached --quiet; then echo "no-changes"; exit 0; fi
           git commit -m "demo cycle: ${{ inputs.engine || 'xvenue' }}/${{ inputs.mode || 'dry' }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          pushed=0
           for i in 1 2 3; do
-            if git pull --rebase origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 && git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              echo "pushed try=$i"; break
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "::error::rebase conflict; local outputs preserved, nothing pushed"
+              exit 1
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "pushed try=$i"
+              pushed=1
+              break
             fi
             sleep 5
           done
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::push retries exhausted"
+            exit 1
+          fi

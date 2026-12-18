@@ -2004,6 +2004,79 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 
 ---
 
+## Session claim — `arena/8d465bee-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-01 | Handoff and harden the demo-cycle credential boundary: remove private-key dispatch inputs, require repository Actions secrets, fail closed when absent, and add regression coverage without using or persisting credential material | done | arena/8d465bee-zencoryx3 | `.github/workflows/demo_cycle.yml`, new `tests/test_demo_cycle_credentials.py`, this section |
+
+- **Handoff basis:** the prior `arena-06b99bf5` claim for this workflow was completed and merged in
+  PR #102; its last code commit was 2026-12-17T16:39:52Z, more than 60 minutes before this claim.
+  There is no open PR for this file. This is a scoped security/fail-closed takeover, not a rewrite of
+  the strategy or a claim of live profitability. No other session's files are edited.
+- The key supplied in the session brief is treated as exposed and will not be read from chat,
+  stored, echoed, dispatched, or used for an API call. Repository secret names may be checked, but
+  secret values must never be requested or printed.
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-02 | Fix the published-row provenance auditor's `source`-URL schema mismatch and add a regression test; do not alter official values or weaken the no-silent-gaps invariant | done (upstream PR #111) | arena/8d465bee-zencoryx3 | `scripts/verify_session_83f3916d.py` (upstream), this section |
+
+- **Handoff basis:** the prior auditor's last code commit was 2026-12-17T15:53:27Z and its PR #96
+  is merged; there is no open PR for this file. The full suite found two injury-diff rows with an
+  official NBA PDF in `source` but no recognized `source_url`. The fix will recognize an HTTP
+  `source` value exactly as the row iterator already does, preserving the official link and the
+  requirement that every row be sourced or explicitly flagged.
+- **Duplicate-work resolution:** `arena/aaa9c200` independently completed the same repair and
+  stronger parsed-hostname validation in PR #111. The merged tree retains that upstream auditor and
+  `tests/test_injury_provenance.py`; this branch's redundant auditor patch/test is not retained.
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-03 | Final integration: PR to `main`, merge after checks, confirm GitHub Pages deployment, and record the result | in progress | arena/8d465bee-zencoryx3 | PR + this section |
+
+### DC-01/DC-02 completion and verification — 2026-12-18T01:20Z
+
+- **Workflow correction:** `demo_cycle.yml` no longer accepts key id/private-key dispatch inputs.
+  Credentials come only from repository Actions secrets; live mode refuses missing credentials and
+  sets the demo-mutation switch only after both are present. Engine failures now propagate through
+  `pipefail`, and a failed engine/secret scan cannot be committed as a successful pass. No strategy
+  thresholds, order sizes, or frozen specifications were changed.
+- **Runner dry-run:** GitHub Actions run
+  https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50200042566 completed successfully
+  on this branch with `engine=jumpfade`, `mode=dry`, public data only. Its committed evidence
+  `data/demo_exec/cycle_jumpfade_dry_2026-12-18T0119Z.json` reports `dry_run: true`,
+  `orders_placed: 0`, `signals: 0`, and `reconcile.skipped: no signer`. The pre-existing demo summary
+  remains `insufficient sample (4/200)`; its small historical PnL is **not** a new profit claim.
+- **Pre-merge local verification:** `.venv/bin/python -m pytest tests/ python/tests -q` → **509 passed**;
+  `node --test relay/tests/engine.test.js` → **15 passed**; `node scripts/check-site.mjs` → PASS;
+  all 28 pages rendered in `node tools/smoke_pages.mjs`; tracker and browser-ledger checks passed;
+  `python -m pipeline.cli check-site` → OK (28 pages, 21 JSON files, zero secret hits, ledger and
+  seven pre-registrations verified). The independent row audit reports **0 missing** source/flag
+  rows. Generated timestamp-only changes from local checks were restored; the runner's public-data
+  dry-run snapshot commit is retained as evidence.
+- **Integration conflict and resolution:** PR #113 initially conflicted after `main` advanced to
+  `f1c0c71`. The resolution kept both coordination records, retained upstream PR #111's stronger
+  auditor and `tests/test_injury_provenance.py`, kept main's newer shared demo outputs, and retained
+  this branch's unique dry-run evidence. No upstream work was discarded; the redundant local
+  auditor patch/test was removed. The final tree differs from main only in the intended workflow,
+  its regression test, dry-run evidence/snapshot, and this coordination record.
+- **Merged-tree verification:** `.venv/bin/python -m pytest tests/ python/tests -q` → **510 passed**;
+  relay tests **15 passed**; all 28 pages rendered; tracker, browser-ledger, link, JSON, secret,
+  ledger, pre-registration, and gate-honesty checks passed. Generated timestamp-only changes from
+  these checks were restored.
+- **Manual-review links:** workflow
+  https://github.com/itchywonton558-del/Zencoryx3/blob/arena/8d465bee-zencoryx3/.github/workflows/demo_cycle.yml
+  · auditor
+  https://github.com/itchywonton558-del/Zencoryx3/blob/arena/8d465bee-zencoryx3/scripts/verify_session_83f3916d.py
+  · GitHub Actions secrets guidance
+  https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+- **Irregularities / limits (non-blocking for this code fix):** the pasted Kalshi private key remains
+  exposed in chat and was not used or stored; it must be rotated by the account owner. Repository
+  secret listing returned HTTP 403 to the integration token, so no repository secret was created or
+  verified. No live demo order was placed by this session. DraftKings prices, a complete verified
+  multi-league slate, and strategy-grade profitability remain unverified; the Bet surface stays
+  empty rather than inferring values.
 ## Session `arena/6b9b4e7e-zencoryx3` — 2026-12-18 (CI repair + verification)
 
 | Field | Value |
