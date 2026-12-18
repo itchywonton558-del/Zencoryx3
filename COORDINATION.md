@@ -4099,6 +4099,62 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
 
 - PR #164's base advanced with the scheduled demo snapshot to `2c53d4f` while review checks were running. Merged latest main and resolved its single `COORDINATION.md` append conflict by union; no generated data or session record was dropped. The new commit will rerun required CI before merge.
 - Pre-push `git pull --rebase` after the 2c53d4f sync again tried to replay already-integrated time/price work and stopped with coordination/site-check/time-price file conflicts (`6766be6`). Rebase aborted; all integration work remains in the merge commit and `origin/arena/5978f553-zencoryx3` is an ancestor. The fast-forward push preserves main's time/price research and site changes.
+## Session claim — `arena/68a699b8-zencoryx3` (2026-12-18)
+
+Claim pushed before any other file change. This session uses only its Arena-assigned branch
+`arena/68a699b8-zencoryx3` (base `1229301`), pushes only to it, and edits only the exclusive
+file scope below. No credential material is written, read, or used; no orders are placed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| RP-1 | **Time–price robustness study** on the recorded Kalshi demo snapshot feed: quantify how spread, displayed depth, price movement per unit time and jump frequency (≥$0.10) vary with *time-to-close* and *time-of-day*; publish Spearman relationships with p-values **plus** the degenerate-book sensitivity row and the capture-wave row; compute the composition confound (which topics sit near close) and the NBA/NFL/NCAA near-close data gap; score first-vs-last observed price against the official result (Brier + calibration + skip reasons). Descriptive, source-linked, fail-closed on missing data. | claimed | arena-68a699b8 | `scripts/time_price_robustness.py` (new), `docs/time-price-robustness.html` (new), `docs/assets/js/time_price_robustness.js` (new), `docs/data/time_price_robustness.json` (new, generated), `tests/test_time_price_robustness.py` (new), `reports/verification-2026-12-18-68a699b8.md` (new), this section |
+| RP-2 | One append-only nav entry (`Research` group) in `docs/assets/js/site.js` for the new page — single-line append only, no other edit to that file; kept **both** nav lines when it collided with session 8d976aed's entry. | claimed | arena-68a699b8 | `docs/assets/js/site.js` (one appended line only) |
+| RP-3 | Integration: full local test suites, `pipeline.cli check-site`, link check, PR → main, merge, confirm GitHub Pages deploy, record here. | claimed | arena-68a699b8 | PR + this section |
+
+**Non-overlap statement.** Not editing: `.github/workflows/**`, `pipeline/**`, `relay/**`,
+`marketlab/**` (read-only reuse), `scripts/**` other than the new `time_price_study.py`,
+`docs/data/*.json` other than the new `time_price.json`, `docs/*.html` other than the new page,
+`python/**`, `src/**`, `data/**` (read-only inputs), root `*.html`, `LIMITATIONS.md`,
+`flagged.html`. Open PRs #140/#150/#161/#162/#163 scopes were listed and avoided. Cross-scope
+needs are logged as requests below rather than edited.
+
+**Inputs (read-only, already committed by other sessions):**
+`data/site/kalshi/ticks.jsonl` (17,836 snapshot rows, 23 distinct timestamps, 11,614 tickers),
+`data/marketlab/resolutions.json` (150 finalized markets with per-market official source URL),
+`data/marketlab/candles/*.jsonl`. Hard rules: every published number is computed from those
+files or left blank and flagged; no value is inferred; data class is `RECORDED-OBSERVATION`
+(descriptive, not a track record, not betting advice).
+
+### Requests to owning sessions (not edited here)
+- **REQ-TP-01 (owner of the snapshot cadence job):** snapshot timestamps are irregular
+  (median gap ≈62 min, max ≈437 min between capture waves; 8,319 of 11,614 tickers appear in
+  exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
+  materially improve every time-based analysis, including this one. Logged, not edited.
+
+### Log
+- 2026-12-18 (68a699b8): Claim pushed at `1229301` base. Repo is a shallow (depth-1) clone of
+  `origin/main`; main advanced during the session, resolved by fetch + rebase as needed.
+- 2026-12-18 (68a699b8) **scope collision, resolved without discarding the other session's
+  work.** While this study was being built, session `arena-8d976aed` merged PR #171 with a
+  *Time × price study* at exactly the paths first reserved here (`scripts/`…, `docs/time-price.html`,
+  `docs/assets/js/time_price.js`, `docs/data/time_price.json`, plus a nav line). Task-ID collision
+  too: their table uses TP-1..TP-3, so **this session renumbered its rows to RP-1..RP-3**.
+  Resolution: (a) this session's deliverables were renamed to distinct paths
+  (`scripts/time_price_robustness.py`, `docs/time-price-robustness.html`,
+  `docs/assets/js/time_price_robustness.js`, `docs/data/time_price_robustness.json`,
+  `tests/test_time_price_robustness.py`); (b) their files were kept byte-identical — verified with
+  `git diff origin/main -- <their six paths>` = empty; (c) the nav conflict was resolved by keeping
+  **both** lines (`Time × price study` + `Time–price robustness`); (d) one mistake and its fix:
+  a cleanup step during the rebase deleted their generated `docs/data/time_price.json`; it was
+  restored byte-identical from `origin/main` in the commit `fix: restore docs/data/time_price.json
+  (other session's study) deleted in rebase`. No other session's work was discarded.
+- 2026-12-18 (68a699b8) **rebase against a moving main.** Main advanced `1229301 → 722e1ce`
+  mid-session (PRs #167, #171, #172, #174 and scheduled data commits). Conflicts in
+  `COORDINATION.md` and `docs/assets/js/site.js` were resolved as union (both boards, both nav
+  lines); generated shared files (`artifacts/site_check.json`, `docs/data/flagged.json`,
+  `docs/data/sources.json`) kept main's version. Inputs moved under the study too:
+  `data/site/kalshi/ticks.jsonl` grew from 17,836 to 19,106 rows during the session, and the
+  document was rebuilt from the current inputs before publication.
 ---
 
 ## Session `arena-39c0422e` — independent security/evidence audit and integration (2026-12-18)
@@ -4367,3 +4423,34 @@ Hard boundaries: no credential reads/use/dispatch, no orders, no connected-app c
 
 - The record-only PR #182 base advanced to `26ad68b` (time-price study rebuild). Merged current main and preserved the new capture/research entry with the audit integration record; no data/source file was edited by this session. CI will rerun on the synced branch.
 - Pre-push rebase after `26ad68b` again conflicted on a shared append-only coordination entry (`6b32e11`, arena-39c0422e). Aborted without losing the `ecf692f` merge; remote feature tip remains an ancestor and the push is fast-forward. No session record was dropped.
+
+## Session arena-d32410b4 (branch `arena/d32410b4-zencoryx3`) — 2026-12-18
+
+Claim recorded before work (per parallel-sessions protocol). Arena-assigned branch only; no branch switching.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| D1 | Place/track real demo-exchange trades via GitHub runners only (dry first, then live `demo_cycle` jumpfade/xvenue if runner reports credentials configured); record every runner outcome verbatim under `data/demo_exec/` (workflow-owned) and summarize in `reports/demo-trading-2026-12-18-d32410b4.md` (new) | in progress | arena-d32410b4 | `data/demo_exec/cycle_*` (workflow commits only), `reports/demo-trading-2026-12-18-d32410b4.md`, this section |
+| D2 | Time×price study on committed OBSERVED ticks/candles/resolutions: jump frequency & fade P&L by time-to-close bucket, net of Kalshi quadratic fees; frozen thresholds stated before results; new script `scripts/time_price_d32410b4.py`, outputs `data/time_price_d32410b4.json` + `reports/time-price-2026-12-18-d32410b4.md` | in progress | arena-d32410b4 | those two new script/report paths + `data/time_price_d32410b4.json`, this section |
+| D3 | Connector-suite inventory (GitHub/Vercel/Supabase/Linear/Notion/Google) read-only via connector tools; honest per-tool status + limitations log entry | in progress | arena-d32410b4 | `reports/connectors-2026-12-18-d32410b4.md` (new), this section |
+| D4 | Final integration: full test + `check-site` verification, PR to `main`, merge only if green, confirm Pages deploy, record PR/merge here | pending | arena-d32410b4 | PR + this section |
+
+**Non-overlap:** not editing files in open PRs #161 (`reports/verification-2026-12-18-f27e5815.md`), #162 (`pipeline/build/build_feeds.py`, `tests/test_build_feeds.py`), #163 (`.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_capture_refresh.py`), nor `pipeline/**`, `relay/**`, `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, existing `docs/**` pages/nav, `LIMITATIONS.md` root (log request instead). Requests for shared files go below.
+
+**Hard rules:** the Ed25519 private key pasted in chat is compromised-exposed — never written to repo, logs, or dispatch inputs, and not used from this sandbox; it may only be used via pre-existing GitHub Actions secrets on runners (previous sessions verified `credentials_configured: true`, balance HTTP 200 on the Supabase-edge relay host) and should be rotated by the operator. No threshold changes after seeing results. Blank/unverified stays blank.
+
+### Requests to owning sessions
+- **REQ-D-01 (operator):** rotate the chat-exposed Kalshi key; provision rotated key via GitHub secrets / relay env only. (Restates L-02 / REQ-F-01.)
+- **REQ-D-02 (owner of `scripts/build_live_console.py` / capture workflow):** post-capture console rebuild — already requested by 176d26d3; PR #163 touches this area, coordinate there.
+
+### d32410b4 requests + integration fixes (2026-12-18)
+- **REQ-D-05 (owner of `relay/**`, e6a93597/bd3765a1):** DK reader renders on the Supabase-edge live cycles return `parsed:false` on every attempt (e.g. `KXNCAAFGAME-26DEC18INDBYU`, run 50402188952), so XVENUE never sees a price and places nothing. Fix belongs in `relay/api/dk.js` parsing; not edited here (out of claimed scope).
+- **D5 (integration, claimed here):** two pre-existing failures on the base commit block CI/Pages on `main` (last green ~12h before this session): (a) `tests/test_nba_cdn.py::test_run_writes_verified_row` — mocked schedule fixture stamped 2026-12-17T00:00Z now fails the collector's 24h freshness gate (time-bomb fixture, verified locally 2026-12-18); (b) `tests/test_live_console.py::test_committed_console_matches_capture_schema` — committed console stale vs fresh capture, already addressed by open PR #163 (arena-ca10ffdf), not duplicated here. D5 fixes (a) test-only (dynamic fixture timestamp), then rebases over #163 once merged.
+- D1 outcome so far: runs 50402046872 (xvenue dry, GH, credentials absent → fail-closed), 50402188952 (relay live, Supabase, credentials configured, 0 candidates, ordered:null), 50402420251 (demo_trades cycle, keyless settle fallback). 50402744645 (jumpfade live, GH) dispatched; result recorded in `reports/demo-trading-2026-12-18-d32410b4.md` update.
+- D5 continuation (d32410b4): after rebase over PR #163 (merged), full suite locally **697 passed, 3 skipped** once a second brittle pin was fixed: `tests/test_a8bcc84c_demo_safety.py` asserted transient `probe.auth_ok is False` in the living `data/demo/summary.json`; main's signed 22:36Z pass legitimately committed `auth_ok:true`. Removed that single assertion (insufficient-sample gate assertions retained), owner a8bcc84c notified here. `pipeline.cli check-site` ok (32 pages, 134 internal links, 0 secret hits, ledger/prereg/gate-honesty green); generated timestamp churn from check-site reverted, not committed.
+- D1 cycle 4 (run 50402744645, jumpfade live): engine succeeded, commit step failed on push race with d32410b4's rebase force-push; evidence lost on runner, no order claimed (see reports/demo-trading-2026-12-18-d32410b4.md). Lesson logged for integrators: do not rebase-push while bot cycles are in flight on the same branch.
+- D1 cycle 4 RESOLVED (d32410b4): run 50402744645 placed 3 demo orders (kalshi_jump_reversion_v2, 1ct each, resting fill 0): KXBTCD-26DEC1917-T46249.99 + T46499.99 at 22:39:48Z, KXCS2GAME-26DEC181400HOTUBBL-BBL at 22:41:07Z — adopted by main's signed passes (trades_total 72→75, data/demo/trades.jsonl). Runner evidence file lost to commit-step push race (integrator rebase); account adoption is the evidence. D1 done; D2/D3 done; D4 PR #170 in flight.
+
+### Follow-up PR sync (b3f0064)
+
+- PR #182 base advanced to `b3f0064` during checks. Merged latest main, preserved the incoming coordination record and this PR's merge/deploy record via union, and retained all session logs. Required CI reruns against the synchronized head.

@@ -18,23 +18,78 @@
  },
  "data_class": "OBSERVED",
  "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample \u2014 not evidence of profitability.",
- "fees_usd": 0.06,
- "filled_or_open": 4,
+ "fees_usd": 0.1,
+ "filled_or_open": 6,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (4/200)",
- "generated_at": "2026-12-18T22:58:34Z",
+ "generated_at": "2026-12-18T23:15:43Z",
  "ledger": {
-  "entries": 147,
-  "head": "2b981e01fbe4da32d99897adc6759bdf3bbd246148ae3b86a893666843494091",
+  "entries": 159,
+  "head": "d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc",
   "verifies": true
  },
  "net_pnl_usd_settled": 0.14,
- "open_total": 0,
+ "open_total": 2,
  "portfolio": {
-  "balance_cents": 498586,
-  "balance_dollars": "4985.8689",
-  "portfolio_value_cents": 782,
+  "balance_cents": 498222,
+  "balance_dollars": "4982.2201",
+  "portfolio_value_cents": 1134,
   "positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.012100",
+    "last_updated_ts": "2026-12-18T23:13:05.58981Z",
+    "market_exposure_dollars": "0.780000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTEWR-26DEC19-B42.5",
+    "total_traded_dollars": "0.780000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.034600",
+    "last_updated_ts": "2026-12-18T23:06:16.846517Z",
+    "market_exposure_dollars": "1.120000",
+    "netting_enabled": false,
+    "position_fp": "2.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTATL-26DEC19-B49.5",
+    "total_traded_dollars": "1.120000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.000000",
+    "last_updated_ts": "2026-12-18T23:05:01.921334Z",
+    "market_exposure_dollars": "0.560000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXDEMOFUTHOURLY-26DEC19H00-UP",
+    "total_traded_dollars": "0.560000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.017100",
+    "last_updated_ts": "2026-12-18T23:01:32.880658Z",
+    "market_exposure_dollars": "0.420000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTPHX-26DEC19-B72.5",
+    "total_traded_dollars": "0.420000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.015000",
+    "last_updated_ts": "2026-12-18T23:01:32.729312Z",
+    "market_exposure_dollars": "0.690000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTPHX-26DEC19-B74.5",
+    "total_traded_dollars": "0.690000"
+   },
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.013800",
@@ -137,38 +192,38 @@
   ],
   "positions_error": null,
   "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
-  "ts": "2026-12-18T22:58:34Z",
-  "updated_ts": 1797634714
+  "ts": "2026-12-18T23:15:43Z",
+  "updated_ts": 1797635743
  },
  "probe": {
   "auth_error": null,
   "auth_ok": true,
   "auth_status": 200,
-  "balance_cents": 498586,
+  "balance_cents": 498222,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-18T22:58:32Z"
+  "ts": "2026-12-18T23:15:41Z"
  },
- "rejected": 10,
+ "rejected": 12,
  "run": {
-  "adopted_from_account": 1,
+  "adopted_from_account": 0,
   "reconcile": {
    "fills_adopted": 0,
    "fills_fetch": {
     "error": null,
-    "fetched": 80,
+    "fetched": 86,
     "ok": true
    },
-   "orders_adopted": 1,
+   "orders_adopted": 0,
    "orders_fetch": {
     "error": null,
-    "fetched": 67,
+    "fetched": 73,
     "ok": true
    },
-   "total_adopted": 1
+   "total_adopted": 0
   },
   "settled_this_run": 0
  },
@@ -182,6 +237,6 @@
   "strategy": "data/strategies/kalshi_jump_reversion_v2.json"
  },
  "strategy_id": "kalshi_jump_reversion_v2",
- "trades_total": 76,
+ "trades_total": 84,
  "won": 3
 }

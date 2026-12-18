@@ -1,8 +1,63 @@
 {
- "balance_cents": 498586,
- "balance_dollars": "4985.8689",
- "portfolio_value_cents": 782,
+ "balance_cents": 498222,
+ "balance_dollars": "4982.2201",
+ "portfolio_value_cents": 1134,
  "positions": [
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.012100",
+   "last_updated_ts": "2026-12-18T23:13:05.58981Z",
+   "market_exposure_dollars": "0.780000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXHIGHTEWR-26DEC19-B42.5",
+   "total_traded_dollars": "0.780000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.034600",
+   "last_updated_ts": "2026-12-18T23:06:16.846517Z",
+   "market_exposure_dollars": "1.120000",
+   "netting_enabled": false,
+   "position_fp": "2.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXHIGHTATL-26DEC19-B49.5",
+   "total_traded_dollars": "1.120000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.000000",
+   "last_updated_ts": "2026-12-18T23:05:01.921334Z",
+   "market_exposure_dollars": "0.560000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXDEMOFUTHOURLY-26DEC19H00-UP",
+   "total_traded_dollars": "0.560000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.017100",
+   "last_updated_ts": "2026-12-18T23:01:32.880658Z",
+   "market_exposure_dollars": "0.420000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXHIGHTPHX-26DEC19-B72.5",
+   "total_traded_dollars": "0.420000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.015000",
+   "last_updated_ts": "2026-12-18T23:01:32.729312Z",
+   "market_exposure_dollars": "0.690000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXHIGHTPHX-26DEC19-B74.5",
+   "total_traded_dollars": "0.690000"
+  },
   {
    "exchange_index": 0,
    "fees_paid_dollars": "0.013800",
@@ -105,6 +160,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-18T22:58:34Z",
- "updated_ts": 1797634714
+ "ts": "2026-12-18T23:15:43Z",
+ "updated_ts": 1797635743
 }
