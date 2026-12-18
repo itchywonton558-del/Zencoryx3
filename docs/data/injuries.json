@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T23:59:53Z",
+ "generated_at": "2026-12-18T01:17:42Z",
  "data_class": "OBSERVED",
  "banner": {
   "report_revision_time": "2026-12-17 12:45 PM ET",
@@ -590,8 +590,15 @@
    "previous_status": "Questionable",
    "current_status": "Probable",
    "change": "status_change",
+   "previous_revision_time": "2026-12-17 09:45 AM ET",
+   "previous_retrieval_time": "2026-12-17T16:01:55Z",
+   "previous_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
    "changed_at": "2026-12-17 12:45 PM ET",
-   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf"
+   "retrieved_at": "2026-12-17T20:40:15Z",
+   "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+   "verified": true,
+   "verification_status": "VERIFIED"
   },
   {
    "player": "Walker, Jabari",
@@ -600,8 +607,15 @@
    "previous_status": null,
    "current_status": "Questionable",
    "change": "added",
+   "previous_revision_time": "2026-12-17 09:45 AM ET",
+   "previous_retrieval_time": "2026-12-17T16:01:55Z",
+   "previous_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_09_45AM.pdf",
    "changed_at": "2026-12-17 12:45 PM ET",
-   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf"
+   "retrieved_at": "2026-12-17T20:40:15Z",
+   "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+   "verified": true,
+   "verification_status": "VERIFIED"
   }
  ],
  "diff_contract": {

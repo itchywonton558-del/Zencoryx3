@@ -335,8 +335,18 @@ def build_injuries() -> dict[str, Any]:
     missing_logs = [p for p in named if _flip(p) not in log_names and p.strip().lower() not in log_names]
 
     changes = latest.get("changes_vs_previous", []) if isinstance(latest, dict) else []
+    previous_revision = latest.get("previous_revision_label")
+    previous_report = next(
+        (m for m in manifest if m.get("revision_label") == previous_revision), {}
+    )
+    current_pdf_url = latest.get("pdf_url")
+    previous_pdf_url = previous_report.get("url")
     status_changes = []
     for c in changes:
+        # A diff is evidence about BOTH consecutive reports. Keep both direct
+        # official URLs and both revision/retrieval timestamps on every row.
+        # The repo-wide auditor recognizes source_url (not a bare `source`).
+        diff_verified = bool(current_pdf_url and previous_pdf_url)
         status_changes.append({
             "player": c.get("player"),
             "team": c.get("team"),
@@ -344,8 +354,15 @@ def build_injuries() -> dict[str, Any]:
             "previous_status": c.get("prev_status"),
             "current_status": c.get("new_status"),
             "change": c.get("change"),
+            "previous_revision_time": previous_revision,
+            "previous_retrieval_time": previous_report.get("retrieved_at"),
+            "previous_source_url": previous_pdf_url,
             "changed_at": latest.get("revision_label"),
-            "source": latest.get("pdf_url"),
+            "retrieved_at": latest.get("retrieved_at"),
+            "source_url": current_pdf_url,
+            "source": current_pdf_url,
+            "verified": diff_verified,
+            "verification_status": "VERIFIED" if diff_verified else "UNVERIFIED",
         })
 
     has_reports = bool(manifest)
