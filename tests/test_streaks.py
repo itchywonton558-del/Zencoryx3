@@ -234,3 +234,44 @@ def test_no_look_ahead_through_slate_day_in_card():
     rows = [log("Caleb Martin", f"2026-12-{d:02d}", reb=3) for d in range(1, 17)]
     out = streaks.build_rows([market()], {"nba": rows})
     assert all(g["date"] < "2026-12-17" for g in out["rows"][0]["evidence"]["games"])
+
+
+def test_base_rate_excludes_slate_day_and_future_games():
+    prior = [log("Caleb Martin", f"2026-12-{d:02d}", reb=3) for d in range(1, 12)]
+    prior += [log("Other Guy", f"2026-12-{d:02d}", reb=1) for d in range(1, 12)]
+    # These rows would change a league-wide base rate if the engine read them.
+    with_future = prior + [
+        log("Other Guy", "2026-12-17", reb=100),
+        log("Other Guy", "2026-12-18", reb=100),
+    ]
+    row = streaks.build_rows([market()], {"nba": with_future})["rows"][0]
+    # 11 clears / 22 prior appeared games; the two future Other Guy rows are excluded.
+    assert row["evidence"]["base_rate"] == 0.5
+    assert row["evidence"]["selection_noise_p"] is not None
+
+
+def test_estimator_a_excludes_slate_day_and_future_games():
+    prior = [log("Caleb Martin", f"2026-12-{d:02d}", reb=3, minutes=25 + d)
+             for d in range(1, 12)]
+    with_future = prior + [
+        log("Caleb Martin", "2026-12-17", reb=100, minutes=100),
+        log("Caleb Martin", "2026-12-18", reb=100, minutes=100),
+    ]
+    before = streaks.build_rows([market()], {"nba": prior})["rows"][0]
+    after = streaks.build_rows([market()], {"nba": with_future})["rows"][0]
+    model = after["model"]
+    assert model["a_training_games"] == 11
+    assert model["a_game_date_cutoff"] == "2026-12-17"
+    assert model["a_no_lookahead"] is True
+    assert model["a_excluded_not_prior"] == 2
+    assert model["a_mean"] == before["model"]["a_mean"]
+    assert model["a_prob_clear"] == before["model"]["a_prob_clear"]
+
+
+def test_unparseable_market_date_fails_closed():
+    rows = [log("Caleb Martin", f"2026-12-{d:02d}", reb=3) for d in range(1, 12)]
+    row = streaks.build_rows([market(event="not-a-date")], {"nba": rows})["rows"][0]
+    assert row["status"] == "insufficient_evidence"
+    assert row["evidence"]["games_in_window"] == 0
+    assert row["model"]["a_training_games"] == 0
+    assert any("market date unparseable" in f for f in row["flags"])

@@ -3666,13 +3666,72 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - The additional timing check found settled timestamps spanning <2 seconds and all row settlement lags <8 seconds; report treats this as offline simulation timing, not verified final-score settlement. No trade row has source URL/hash fields; unique pick hashes alone do not prove input provenance.
 - Focused tests: `.venv/bin/python -m pytest tests/test_5978f553_performance_audit.py -q` → **5 passed**. Site check: `python -m pipeline.cli check-site` → **ok, 33 pages, 140 internal links, 28 parsed data files, 0 secret-scan hits, gate honesty true**. Generated check snapshots were reverted after verification.
 - Initial PR suite exposed two stale failures (run [50402299031](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402299031)): the committed live-console snapshot did not match its current capture, and the NBA CDN test's fixed 2026-12-17 schedule metadata correctly failed the production 36-hour freshness gate. This session ran the existing source-driven builder and corrected the deterministic NBA fixture, adding a regression that confirms stale metadata fails closed. During the subsequent `origin/main` merge, another session `ca10ffdf`'s concurrent equivalent fixes were discovered (their claim and [PR #163](https://github.com/itchywonton558-del/Zencoryx3/pull/163)); to avoid overwriting their current output, the branch now uses `origin/main`'s matching snapshot at `generated_at=2026-12-18T22:29:20Z` / capture `2026-12-18T22:17:37Z` and its deterministic fixed-clock test, plus this session's separate stale-gate regression. No production collector behavior changed; both sessions' work and evidence are retained in the coordination log.
-- Final verification after adopting `origin/main`'s merged PR #165 work: focused audit/NBA/live-console/demo-safety tests **24 passed**; `.venv/bin/python -m pytest tests/ python/tests -q` **724 passed, 3 skipped, 15 subtests passed**; `python -m pipeline.cli check-site` **ok, 34 pages, 143 internal links, 29 parsed data files, 10 preregistrations, 0 secret hits, gate honesty true**. Generated `artifacts/site_check.json` was reverted.
+- Final verification after adopting merged PRs #165/#177 and latest-main site additions: focused audit/NBA/live-console/demo-safety tests **24 passed**; `.venv/bin/python -m pytest tests/ python/tests -q` **752 passed, 3 skipped, 15 subtests passed**; `python -m pipeline.cli check-site` **ok, 35 pages, 150 internal links, 30 parsed data files, 10 preregistrations, 0 secret hits, gate honesty true**. Test-generated timestamp-only worktree changes were restored.
 - **Integration request REQ-5978-01:** final site integrator, add a link to `docs/performance-audit-5978f553.html` on the shared review/flagged surface and site navigation. This task did not edit shared navigation (`docs/assets/js/site.js`) or `docs/flagged.html`.
 - Sources/manual review (GitHub-only): [trade ledger at base](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/trades.jsonl), [performance report](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/reports/performance.md), [fixture metadata](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/data/fixtures/props_simulated.jsonl.meta.json), [fixture generator](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/src/data/fixtures.py), [falsification report](https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f9/docs/falsification.html). No external official results, sportsbook prices, market data, or account API were fetched. Chat-exposed private key remains compromised and was not used; revocation/rotation remains an operator security action.
 
 ### 5978-A4 handoff — CI failure follow-up
 
 The PR CI run [50402299031](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402299031) failed in two existing tests. Taking over only these stale scopes under the stated >60-minute inactivity handoff rule: FA-1's console snapshot at base had `capture_generated_at=2026-12-18T06:13:04Z` while its committed capture was `2026-12-18T22:17:37Z`; the NBA collector task's `tests/test_nba_cdn.py` still hard-coded `2026-12-17T00:00:00Z`, now stale under the production 36-hour gate. Prior owner records showed completion earlier that day / Dec 17; another session `ca10ffdf`'s concurrent work was discovered only when fetching the newly advanced `origin/main` during merge-conflict resolution. The overlap and preserved upstream snapshot/test are documented above and in the ca10ffdf entry. Scope: source-driven snapshot reconciliation and mocked freshness coverage only; no production collector behavior is weakened.
+
+## Session `arena/2e26e00c-zencoryx3` — 2026-12-18 (props freshness handoff)
+
+Fixed Arena branch: `arena/2e26e00c-zencoryx3`; base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+GitHub only; no connector calls, credentials, orders, or external data fetches.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 2E-1 | Rebuild the stale props board from the latest committed LIVE capture and observed logs; preserve projection/bet separation and per-row provenance | done (local verification; integration pending) | arena-2e26e00c | `docs/data/props_board.json` |
+| 2E-2 | Add a committed-capture freshness/hash regression check to the props builder, tests, and scheduled validation; never publish a board tied to a different capture | done (local verification; integration pending) | arena-2e26e00c | `scripts/build_props_board.py`, `tests/test_props_board.py`, `.github/workflows/props_board.yml` |
+| 2E-3 | Remove look-ahead from model/base-rate evidence and correct misleading evidence badges/freshness display | done (local verification; integration pending) | arena-2e26e00c | `pipeline/core/streaks.py`, `tests/test_streaks.py`, `docs/assets/js/props_board.js` |
+| 2E-4 | Rebuild the stale live console and make capture/props/console publication atomic | done (local verification; integration pending) | arena-2e26e00c | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json` |
+| 2E-5 | Record verification, sources, irregularities, and handoff result | in progress | arena-2e26e00c | `reports/verification-2026-12-18-2e26e00c.md`, this section |
+| 2E-6 | Make the NBA CDN freshness regression test deterministic without weakening the 36-hour production gate | done (local verification; integration pending) | arena-2e26e00c | `tests/test_nba_cdn.py` |
+
+Scope addition for derived-view drift: the live-console claim from `arena-fa067b5e` is stale
+ (>60 minutes without a commit and no open PR owns it), and its committed consistency test fails
+against the current capture. The capture workflow will rebuild props and console after each
+capture, run their focused tests/freshness checks, and commit the three JSON documents together.
+No capture parser, market selection rule, demo execution path, or shared navigation is changed.
+The full-suite run also exposed a time-sensitive NBA CDN fixture; task 2E-6 fixes only its clock
+so the existing 36-hour production freshness rule remains intact.
+
+Scope addition before any implementation edit: the model and league base-rate calculations must
+also exclude games on/after the market date, and observed evidence must not be presented as an
+account-verified result or as synthetic data. No strategy threshold, candidate definition, price,
+or settlement rule is changed.
+
+Handoff rationale: the earlier props-board claims (`arena-0bb41987`, `arena-176d26d3`) are marked
+done/merged; the published board was generated at `2026-12-18T19:43:25Z` from capture
+`2026-12-18T18:16:17Z`, while the current committed capture is `2026-12-18T22:17:37Z` and
+contains 32 prop markets. The earlier claims have no commits in the last 60 minutes and no open
+PR owns this scope. This is a narrow handoff under the board's stale-claim rule. Shared navigation,
+the capture parser, demo execution path, and other sessions' files are not edited. The only pipeline
+file changed is the explicitly claimed `pipeline/core/streaks.py`; the live-console JSON is
+regenerated by its existing builder under task 2E-4. Any other cross-scope need will be logged here
+rather than changed.
+
+Implementation checkpoint: after merging the #165 integration head (`4b856e8`) and `main` commit
+`3380b11`, the complete Python suite is green (**706 passed, 15 subtests**), all 32 Pages render
+smoke checks pass, the committed capture/board hash gate passes, and the independent row audit has
+zero missing-source rows. The NBA fixture is fixed-clock; its stale-schedule tests pass while the
+production 36-hour rule is unchanged. See `reports/verification-2026-12-18-2e26e00c.md` for exact
+artifacts and limitations.
+
+Integration history: PR #163 (`arena/ca10ffdf-zencoryx3`) was merged into `main` as `3d883bc`;
+its console-refresh and NBA-fixture intent is retained here alongside this branch's broader atomic
+capture/props/console transaction. PR #165's head (`4b856e8`) was merged into this fixed branch to
+retain its additional NBA regression and demo reconciliation assertion; PR #165 was subsequently
+merged into `main` as `ea86640`. PR #166 is a separate temporal-research scope. Final integration must preserve
+their distinct work and deduplicate overlapping tests/workflow changes without discarding this
+branch's atomic transaction. No other session's files were discarded.
+
+PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) is open from this fixed branch.
+GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403194888)
+passed on implementation head `f55339c`; its non-fatal clean-rebuild warning is recorded in the
+verification report. The resolved head now also contains latest `main` and #165, and the console
+was rebuilt at `2026-12-18T22:47:43Z` with matching source hashes, so a fresh CI run is required
+before merge and Pages verification.
 
 ## Session `arena/1d4dc88b-zencoryx3` — 2026-12-18 (branch verification sweep, requests only)
 
@@ -3751,6 +3810,84 @@ Not touched: production collector logic, strategy gates, props/source data, rela
 - `origin/main` advanced again to `3380b11` during PR #164 review. The merge conflicted in `COORDINATION.md` and the two already-overlapping tests (`tests/test_nba_cdn.py`, `tests/test_a8bcc84c_demo_safety.py`). Resolved as a union: retained all current-session, `ca10ffdf`, `1d4dc88b`, and `1bc058bd` entries; for test files used current main's stronger fixed-clock / authenticated-reconciliation versions and its stale-schedule regression, not the duplicate local versions. No production code or upstream test coverage was discarded. After resolution, focused four-file suite **24 passed**, full Python suite **703 passed, 3 skipped, 15 subtests passed**, and `check-site` **ok (33 pages / 140 links / 28 JSON / zero secret hits / gates honest)**. Generated checker timestamp-only edits were reverted.
 - Before pushing the second latest-main merge, `git pull --rebase origin arena/5978f553-zencoryx3` was attempted and again failed while replaying an already-merged `origin/main` coordination commit (`fef8da0`, 1d4dc88b verification section). Rebase was aborted without discarding the resolved `d710a72` merge; remote feature ref remains an ancestor. The current branch retains all main changes and session logs; push is fast-forward only. This second rebase conflict is recorded here for review.
 
+## Session `arena/8d976aed-zencoryx3` — 2026-12-18 (time × price study) — FINAL RECORD
+
+> This section supersedes the claim commit `89d1c6a` from the same branch (the branch was rebased
+> onto `main`; the claim text is preserved in that commit).
+
+| ID | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| TP-1 | NBA CDN freshness test was time-dependent (main CI red, run 50402206333) | **closed as duplicate** — `dcc8731` fixed it on main at 22:33Z while I was working; my equivalent fix was dropped rather than shipped twice. No main work discarded | arena-8d976aed | none (superseded) |
+| TP-2 | Time × price study from recorded inputs: calibration vs time-to-close, \|Δp\| vs Δt, liquidity, friction, persistence with a trade-print bounce control, power | **done** | arena-8d976aed | `scripts/build_time_price.py`, `docs/data/time_price.json`, `docs/time-price.html`, `docs/assets/js/time_price.js`, `tests/test_time_price.py`, `.github/workflows/time_price.yml` |
+| TP-3 | Nav entry (single append) | **done** | arena-8d976aed | `docs/assets/js/site.js` |
+| TP-4 | Session record, PR, merge, Pages confirm | **done** (see below) | arena-8d976aed | `reports/session-8d976aed-2026-12-18.md`, this section |
+| TP-5 | Cross-session repair: `tests/test_a8bcc84c_demo_safety.py` asserted `probe.auth_ok is False`, which became false when demo credentials were configured (probe now `auth_ok:true`, balance 4,986.67 USD at 22:36Z) | **closed as duplicate** — session `1bc058bd` (PR #165, merged `ea86640`) landed a stronger version that requires reconciliation evidence when authenticated; **that version was kept**, mine was dropped during the rebase. No work discarded | arena-8d976aed | none (superseded) |
+
+### Measured results (recorded inputs, demo environment)
+
+147 resolved markets / 194 resolved events / 792 quotes, 56 h window (2026-12-16T12:00Z →
+2026-12-18T20:00Z):
+
+- **Calibration:** 7 testable price buckets; **0 survive Bonferroni** (α = 0.05/7). Largest raw gap
+  is the 0.30–0.40 bucket (33.9¢ priced vs 48.5% realised) — a lead, not a result.
+- **Power:** 0/7 buckets have enough events (e.g. 0.00–0.10 needs ~720 events, has 99). The table is
+  underpowered, not flat.
+- **Persistence:** p(same sign) 0.391 [0.338, 0.434] overall and **0.393 [0.328, 0.451] on trade
+  prints only** — the bounce control excludes 0.5, so short-horizon **mean reversion is the one
+  structure that survives every control**. After a ≥10¢ jump: 0.373 [0.283, 0.444].
+- **Friction:** round-trip cost (median spread + two official taker fees) beats the median move in
+  **5 of 6** time-to-close bands, and the frozen `jump_fade_v1` replay over the same prices lost
+  13.1% on 257 graded trades. Structure yes; monetisable edge no — both published side by side.
+
+### Verification (this session)
+
+- `pytest tests/ python/tests -q` → **723 passed, 15 subtests passed** (after TP-5).
+- `pipeline.cli check-site` → ok · 33 pages · 29 JSON · 140 links · 0 secret hits · ledger 23 ·
+  8 preregistrations · gate honesty true.
+- `node tools/smoke_pages.mjs` → all 33 pages render; `time-price.html tables=7 rows=40`.
+- Deterministic rebuild asserted by test; committed JSON is drift-safe by design (see below).
+
+### Root-cause note for the integrator (repeated CI reds)
+
+Three red builds in two hours came from the same class of defect: **committed tests that assert over
+live-updated generated data**. `test_live_console` (fixed by #163), `test_nba_cdn` (fixed by
+`dcc8731`), and `test_a8bcc84c_demo_safety` (fixed here) all broke because scheduled jobs rewrote
+their fixtures. `tests/test_time_price.py` was written against this from the start: it requires an
+exact rebuild only when the recorded-input SHA-256 fingerprints still match, and otherwise requires
+the committed document to be a genuine earlier snapshot of the same append-only inputs. Recommend
+porting that pattern to `live_console.json` and `demo/summary.json`.
+
+### Connector evidence (measured, not claimed)
+
+- **Supabase** `zencoryx-kalshi-demo` (`feaxzaenefobyfiuyyur`): ACTIVE_HEALTHY, Postgres 17.12, 111
+  tables/views. Row counts via `execute_query`: `z7_ticks` **762,571**, `live_ticks` 83,
+  `live_resolutions` 31, `live_trades` 3, `demo_autopilot_orders` 1, `demo_autopilot_paper_trades`
+  9, `kalshi_price_ticks` 0, `price_ticks` 0, `kalshi_resolutions` 0, `kalshi_simulated_trades` 0,
+  `trades` 0.
+- A follow-up coverage query on `z7_ticks` (time range / distinct tickers) **failed** with
+  `provider_unavailable — "Supabase could not be reached"`. Not retried in this turn. **REQ-NEXT:** the
+  762k-row tick history is ~38× the committed capture and is the highest-value upgrade to the
+  calibration/persistence tables — but it is owned by another session and is not in git, so it cannot
+  back a "reproducible from the repo" page until it is exported (or the page is explicitly stamped
+  SUPABASE-ONLY / NOT REPRODUCIBLE FROM REPO).
+- Linear, Notion, Google Docs/Sheets/Drive/Slides and Vercel were **not** used by this session; this
+  session claims nothing about them. Prior logs: Vercel SSO-blocked for runners, Google suite unused
+  (LIMITATIONS L-07).
+
+### Sources for manual review
+
+[demo markets](https://demo-api.kalshi.co/trade-api/v2/markets) ·
+[demo candlesticks](https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks) ·
+[Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf) ·
+recorded result + `close_time` per market in `data/marketlab/resolutions.json` (each row has its own
+`source_url` and `fetched_at`) · `data/demo/summary.json` for the demo-account state quoted above.
+
+### PR / deploy record
+
+- PR: [#171](https://github.com/itchywonton558-del/Zencoryx3/pull/171) (`arena/8d976aed-zencoryx3` → `main`).
+- CI: `tests + site checks` **pass** (2m6s, run [50403925941](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403925941)). The Vercel status context fails on the account build-rate-limit (`upgradeToPro=build-rate-limit`), which is the pre-existing non-required failure every PR in this repo carries.
+- Merge + Pages: see the final line of this section, written after the merge.
+
 ## Session `arena/4a4ab24f` (branch `arena/4a4ab24f-zencoryx3`, base `74a28f4`) — 2026-12-17
 
 | ID | Task | Status | Owner | Files touched |
@@ -3817,7 +3954,7 @@ no merges performed in this commit.
 
 | Task | Scope | Status | Owner | Files |
 |---|---|---|---|---|
-| E8-01 | Build a reproducible, provenance-gated research harness for independently originated NCAAB men's and women's game lines; freeze the hypotheses before scoring, use chronological validation and uncertainty/selection controls, and keep outputs research-only unless official inputs and bet gates pass | in progress | `arena/e8a8c909-zencoryx3` | `ncaab_lab/**` (new), `tests/test_ncaab_lab_e8a8c909.py` (new), `reports/ncaab-line-research-2026-12-18-e8a8c909.md` (new), `.github/workflows/ncaab_line_research.yml` (new), this section only |
+| E8-01 | Build a reproducible, provenance-gated research harness for independently originated NCAAB men's and women's game lines; freeze the hypotheses before scoring, use chronological validation and uncertainty/selection controls, and keep outputs research-only unless official inputs and bet gates pass | done | `arena/e8a8c909-zencoryx3` | `ncaab_lab/**` (new), `tests/test_ncaab_lab_e8a8c909.py` (new), `reports/ncaab-line-research-2026-12-18-e8a8c909.md` (new), `.github/workflows/ncaab_line_research.yml` (new), this section only |
 
 **Non-overlap:** uses existing NCAA result/game-log artifacts read-only; does not edit collectors, shared feed JSON, published index/navigation, existing strategy specs, existing workflows, or another session's files. The only automation file in scope is the new `.github/workflows/ncaab_line_research.yml`. No external connector calls, credentials, live orders, or profit claims in this scope. Session works only on its Arena-assigned branch (not a new `session-*/` branch).
 
@@ -3835,3 +3972,10 @@ no merges performed in this commit.
 
 - PR #164 again conflicted after main advanced; merged the latest main snapshot and resolved the only content conflict (`COORDINATION.md`) by preserving both current-session records and the incoming sessions' claims/logs, including AM and E8. No incoming work was deleted. Current local verification is **724 passed, 3 skipped, 15 subtests passed**, site check **34 pages, 143 links, 29 JSON, 10 preregs, 0 secret hits**. Rebased/pushed PR status and deployment verification remain pending.
 - Before pushing the 47a1f0e integration, the required `git pull --rebase origin arena/5978f553-zencoryx3` was attempted after cleaning generated check timestamps. In this shallow checkout Git tried to replay the repository's entire 233-commit history and stopped on an add/add conflict at the initial `README.md` (`5bdf9a5`). Aborted the rebase without altering the merge commit; `origin/arena/5978f553-zencoryx3` remains an ancestor of HEAD. The resulting push is fast-forward and preserves the latest main merge. This third rebase limitation is recorded for review.
+
+- **Merged PR:** [#174](https://github.com/itchywonton558-del/Zencoryx3/pull/174) merged at `2026-12-18T22:49:35Z` as `d4a5cb0ff0a898a24bbea7606a43cca7783f2c65`. The PR-head NCAAB replay workflow [50404925539](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50404925539) and site CI [50404925410](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50404925410) passed; merge-commit CI [50404950934](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50404950934) also passed. GitHub displayed a non-required Vercel status failure (`upgradeToPro=build-rate-limit`); no Vercel connector or project was used.
+- **Pages:** Deploy workflow [50404951010](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50404951010) succeeded. GitHub Pages build `1480193887` and deployment `8676768851` both report success for the exact merge commit `d4a5cb0`; environment URL: https://itchywonton558-del.github.io/Zencoryx3/. At the `2026-12-18T22:52:56Z` GitHub API check, the *global* Pages status was `errored` after newer concurrent main commits (`700d03c`, `47a1f0e`, `1e603ab`, `e9edde6`, `33989af`) had failed their build entries; a still-newer `68f1e45` build was in progress. Thus this PR's deployment is confirmed built, but the repository's latest global Pages state was not green at that observation. The sandbox could not directly fetch the public Pages host.
+
+### Latest-main integration follow-up (ba0923f)
+
+- PR #164 again conflicted after main merged PR #177 and added the time/price page. Merged `origin/main` (`ba0923f`) and resolved the sole content conflict in this board using append/union semantics; all current-main site, research, and session records were retained. Latest local validation: **752 passed, 3 skipped, 15 subtests passed**; site check **ok (35 pages, 150 internal links, 30 JSON, 10 preregistrations, zero secret hits)**. Check-generated timestamp edits were restored; generated data committed by main remains intact.
