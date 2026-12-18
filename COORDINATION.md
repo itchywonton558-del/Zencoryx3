@@ -4628,3 +4628,11 @@ hits, 10 preregistrations; independent row audit: zero missing provenance rows (
 flagged, 11 inherited-flagged, 3,368 derived). Exact hashes, commands, limitations, and the
 connector/credential register are in `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages
 evidence remains pending and must be appended only after execution.
+
+**Remote-history preservation merge:** the assigned remote tip still contained pre-rebase commits
+`69d43c7`, `241bae2`, and `24bba22`, so a normal push would be non-fast-forward. They were merged as a
+second parent rather than force-pushed. Patch inspection found `241bae2` and `24bba22` represented in
+the rebased HEAD; `69d43c7` was the earlier claim whose scope/status is advanced above. The three
+board conflicts were inspected and resolved to the current complete record (the remote side had no
+unique sections in the large conflicts and only superseded statuses in the claim table). No code or
+generated-data conflict was resolved by discarding incoming work.
