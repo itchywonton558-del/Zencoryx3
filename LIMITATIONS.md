@@ -208,3 +208,43 @@ Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a
   (n small, not promoted). Live demo fills settled: 2 trades, net −$0.44. No strategy passes
   its gates; the correct output of the system today is *no promotion*, and jump-fade demo
   orders must not be described as a profit-seeking edge until a pre-registered variant earns it.
+
+--- union-merge (integration pass R531-7, block 1): incoming tail kept verbatim ---
+
+## 8. Session `arena-01bf323f` — live source validation + connector inventory (2026-12-17)
+
+- **Live fetches (fetch path, not sandbox bash egress).** Kalshi docs
+  (https://docs.kalshi.com/getting_started/api_keys) confirm the signing convention:
+  `base64(Ed25519(timestamp_ms + METHOD + path))`, path without query parameters,
+  headers `KALSHI-ACCESS-KEY/TIMESTAMP/SIGNATURE`, 30 s timestamp tolerance.
+  This closes the *convention* half of F-04; API *acceptance* (X24-39) still needs a
+  signed call with the rotated key. Evidence: `docs/data/source_validation.json`.
+- **Kalshi demo exchange is live and trading.** `GET /trade-api/v2/exchange/status`
+  returns `exchange_active: true, trading_active: true`; `GET /markets?status=open`
+  lists KXNBAGAME / KXNCAAMBGAME / KXNCAAWBGAME / KXNFLGAME markets. F-02 is
+  therefore "reachable via fetch path" — sandbox bash egress is still blocked, and
+  no authenticated call was made.
+- **Official sports hubs validated.** NBA schedule (Week 9, Dec 14–20; Dec 16 finals +
+  Dec 17 slate), NFL schedules (Dec 17 TNF 49ers at Chargers; Week 15), NCAA MBB
+  scoreboard (live + FINAL games), NBA injury-report hub (2026-27, Dec 16 PDFs at
+  ak-static.cms.nba.com). URL validation only — datasets stay unpublished until
+  collectors fetch, hash, and pass freshness + provenance gates. F-01 narrows to
+  "collector run pending", not "source unknown".
+- **Connector inventory (observed via list/search tools).** Supabase
+  `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel `zencoryx2-demo-relay` READY with
+  Kalshi env set (bound to the Zencoryx2 repo — L-CONN-01); Linear team X24;
+  Notion "Zencoryx — Kalshi Demo" hub; Google Drive 20 files / Sheets 8
+  spreadsheets / Docs + Slides present. Full record: `data/connections.json`.
+- **Secret scan.** The chat-pasted Ed25519 key fragment is NOT in tracked files
+  (grep exit 1); PEM header strings are code + test fixtures only. The key was
+  pasted in chat again this session, so rotation (X24-37) is still required before
+  any authenticated use. This session deliberately did NOT place demo orders with
+  the chat-pasted key. No order execution was configured by this session.
+- **Workflow reconciliation after merge with main.** The initial branch edit tried
+  to make `daily.yml` commit refreshed data. The main-branch safety follow-up
+  replaced that design with read-only scheduled checks, backed by
+  `tests/test_workflow_safety.py`; this safer version was retained during PR #34
+  conflict resolution. `daily.yml` rebuilds locally and uploads evidence only.
+  The existing `refresh.yml` is the publishing path: it rebuilds and commits
+  `docs/data/` only if one or more datasets pass freshness/provenance gates. No
+  direct push or order runner is in `daily.yml`.

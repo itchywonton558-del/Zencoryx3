@@ -23,7 +23,9 @@ import json
 import math
 import os
 import time
+import ipaddress
 from typing import Dict, List, Optional
+from urllib.parse import urlparse
 
 from ..kalshi.client import KalshiClient, KalshiAPIError
 from ..strategy.estimators import basket_report, pairwise_rho
@@ -41,6 +43,35 @@ def _trades_path() -> str:
     """Allow the workflow to redirect the trade journal without touching the
     committed research report (``reports/trades.jsonl``)."""
     return os.environ.get("TRADES_PATH", TRADES_PATH)
+
+
+def is_loopback_base_url(base_url: str) -> bool:
+    """Allow only explicit loopback URLs for fixture-backed simulated runs."""
+    try:
+        parsed = urlparse(base_url)
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme not in {"http", "https"} or not host:
+            return False
+        if host == "localhost":
+            return True
+        return ipaddress.ip_address(host).is_loopback
+    except (ValueError, TypeError):
+        return False
+
+
+def validate_execution_target(base_url: str, data_mode: str) -> None:
+    """Keep this fixture-backed trader fail-closed pending verified input gates."""
+    if data_mode != "SIMULATED":
+        raise RuntimeError(
+            "LIVE_DEMO is disabled: this trader does not yet validate official "
+            "signal provenance, injury/game inputs, or DraftKings pricing. "
+            "A real-market intent is not proof of a verified betting edge."
+        )
+    if not is_loopback_base_url(base_url):
+        raise RuntimeError(
+            "SIMULATED mode is restricted to a loopback emulator; remote API targets "
+            "are refused. No order was sent."
+        )
 
 
 def _today_iso() -> str:
@@ -228,6 +259,7 @@ def execute(client: KalshiClient, bets: List[dict], ledger: Ledger,
     it is never omitted — a row without a provenance tag cannot be confused
     with a verified pick.
     """
+    validate_execution_target(getattr(client, "base_url", ""), data_mode)
     os.makedirs(os.path.dirname(_trades_path()) or ".", exist_ok=True)
     trades: List[dict] = []
     equity = float(client.balance()["balance"])
@@ -401,6 +433,17 @@ def run_pass(base_url: str, key_id: str, pem: str, data_mode: str = "SIMULATED",
              allow_synthetic_signals: bool = False,
              signal_source: str = "SIMULATED_FIXTURE",
              intents: Optional[list] = None) -> dict:
+    # Reject before client construction or reading signal data. The intent-based
+    # live path remains disabled until provenance and price-vs-market gates are
+    # independently validated; an exchange ticker alone does not establish edge.
+    try:
+        validate_execution_target(base_url, data_mode)
+    except RuntimeError as exc:
+        return {
+            "error": str(exc), "blocked": True, "data_mode": data_mode,
+            "signal_source": signal_source,
+            "warning": "No demo order was sent; live execution remains disabled.",
+        }
     client = KalshiClient(key_id=key_id, private_key_pem=pem, base_url=base_url)
     ledger = Ledger(os.environ.get("LEDGER_PATH", "ledger/picks.jsonl"))
     spec_dir = os.environ.get("STRATEGY_DIR", "strategies")
@@ -559,6 +602,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                          "object per line) that maps fixture rows to exchange "
                          "tickers. A real pass cannot use synthetic SIG- tickers.")
     args = ap.parse_args(argv)
+
+    try:
+        validate_execution_target(args.base_url, args.data_mode)
+    except RuntimeError as exc:
+        ap.error(str(exc))
 
     key_id = os.environ.get("KALSHI_KEY_ID", "") or open(
         "secrets/kalshi_demo_key_id.txt").read().strip()

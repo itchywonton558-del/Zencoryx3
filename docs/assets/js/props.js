@@ -23,7 +23,7 @@
     nba: "NBA", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAB-M", ncaawb: "NCAAB-W", wnba: "WNBA",
   };
 
-  const state = { filter: "all", doc: null, picks: null, board: null, boardMissing: false };
+  const state = { filter: "all", doc: null, picks: null, board: null, boardMissing: false, analysis: null };
 
   const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
   const cents = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : (Number(v) * 100).toFixed(0) + "¢");
@@ -203,6 +203,11 @@
     });
   }
 
+  function analysisOf(r) {
+    const rows = (state.analysis && state.analysis.rows) || [];
+    return rows.find((a) => a.ticker === r.ticker) || null;
+  }
+
   function renderPropBoard() {
     const rows = visible(propsOf(state.doc));
     table(
@@ -212,17 +217,50 @@
         { label: "Player", render: (r) => playerOf(r), sub: (r) => (r.close_time ? "closes " + clock(r.close_time) : "") },
         { label: "Prop", render: (r) => propOf(r), sub: (r) => r.rules_primary || "" },
         { label: "Line", mono: true, render: (r) => lineOf(r) },
+        { label: "Cleared in last 10", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || !a.games_logged) return unverified("no logs");
+            const txt = a.clears_last_n + " / " + a.games_logged;
+            return a.nine_of_ten
+              ? el("span", { class: "badge verified", text: txt + " · 9-of-10" })
+              : el("span", { text: txt });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.line_definition ? a.line_definition : "";
+          } },
         { label: "Kalshi demo bid/ask", num: true, render: (r) => money(r.yes_bid) + " / " + money(r.yes_ask), sub: (r) => "spread " + cents(r.spread) },
         { label: "Vol / OI", num: true, render: (r) => size(r.volume) + " / " + size(r.open_interest) },
-        { label: "Model prob (est. A / B)", num: true, render: () => unverified("not estimated") },
+        { label: "Model prob (est. A / B)", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.model_e1 === null) return unverified("not estimated");
+            return el("span", { class: "mono", text: a.model_e1.toFixed(2) + " / " + (a.model_e2 === null ? "—" : a.model_e2.toFixed(2)) });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.estimator_disagreement === null) return "";
+            return "disagreement " + a.estimator_disagreement.toFixed(3) + " (headline confidence signal)";
+          } },
         { label: "DK price", num: true, render: () => unverified("F-06") },
-        { label: "Edge vs price", num: true, render: () => "—" },
+        { label: "Edge vs price", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.edge_vs_ask === null) return "—";
+            return el("span", { class: "mono", text: (a.edge_vs_ask >= 0 ? "+" : "") + cents(a.edge_vs_ask) });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.edge_vs_ask !== null ? "vs Kalshi ask (DK price unverified — F-06)" : "";
+          } },
         { label: "Verdict", render: (r) => {
+            const a = analysisOf(r);
             const hasBook = r.yes_bid !== null && r.yes_ask !== null && (r.yes_ask - r.yes_bid) < 0.5;
+            if (a && a.verdict === "projection-publishable") {
+              return el("span", { class: "badge verified", text: "projection — numbers beat the ask" });
+            }
             return el("span", {
               class: "badge unverified",
               text: hasBook ? "gated — awaiting model + DK price" : "gated — no usable book (spread " + cents(r.spread) + ")",
             });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.reasons && a.reasons.length ? a.reasons.join("; ") : "";
           } },
         { label: "Source", render: (r) => (r.api_market_url ? extLink(r.api_market_url, "API") : "—") },
       ],
@@ -423,6 +461,14 @@
     } catch (e) {
       state.board = null;
       state.boardMissing = true; // a 404 is a state: the evidence board has not been published
+    }
+    try {
+      // Projection surface: two-estimator model output over sourced inputs (session
+      // arena-531ef79b). Optional — an absent file means the model pass has not run
+      // and every model cell stays unverified.
+      state.analysis = await fetchJson("data/props_9of10.json");
+    } catch (e) {
+      state.analysis = null;
     }
     renderBoardBadge();
     renderFilter();

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "description": "Manifest of archived point-in-time source snapshots. An entry is usable only after its official source, retrieval/revision timestamps, content hash, coverage, and freshness limit are independently verified.",
+  "required_snapshots": [
+    {"family": "schedule", "scope": "NBA"},
+    {"family": "schedule", "scope": "NFL"},
+    {"family": "schedule", "scope": "NCAA college football (division coverage to be selected)"},
+    {"family": "schedule", "scope": "NCAA men's basketball (Division I pre-registration)"},
+    {"family": "schedule", "scope": "NCAA women's basketball (Division I pre-registration)"},
+    {"family": "standings", "scope": "NBA"},
+    {"family": "standings", "scope": "NFL"},
+    {"family": "team_stats_traditional", "scope": "NBA"},
+    {"family": "team_stats_opponent", "scope": "NBA"},
+    {"family": "team_stats_advanced", "scope": "NBA"},
+    {"family": "team_stats_traditional", "scope": "NCAA basketball men and women (scope to verify)"},
+    {"family": "team_stats_opponent", "scope": "NCAA basketball men and women (scope to verify)"},
+    {"family": "team_stats_advanced", "scope": "NCAA basketball men and women (scope to verify)"},
+    {"family": "results", "scope": "All selected leagues"},
+    {"family": "injury_report", "scope": "All selected leagues/teams"},
+    {"family": "player_game_logs", "scope": "Players on official injury reports and all candidate props"},
+    {"family": "draftkings_quotes", "scope": "Exact candidate market and both sides"},
+    {"family": "kalshi_market_snapshots", "scope": "Tracked demo markets and order books"}
+  ],
+  "snapshots": []
+}

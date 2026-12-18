@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:24:24Z",
+ "generated_at": "2026-12-18T02:06:59Z",
  "data_class": "OBSERVED",
  "banner": {
   "report_revision_time": "2026-12-17 12:45 PM ET",
@@ -131,6 +131,42 @@
    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_10_45AM.pdf",
    "rows_parsed": 45,
    "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_10_45AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_11_00AM.pdf",
+   "report_revision_time": "2026-12-17 11:00 AM ET",
+   "retrieved_at": "2026-12-18T01:24:22Z",
+   "sha256": "4ab37a9149bdeed52f11238ab91075dad2fcb5a6934aff42596fc318ec486cb5",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_11_00AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_11_00AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_11_15AM.pdf",
+   "report_revision_time": "2026-12-17 11:15 AM ET",
+   "retrieved_at": "2026-12-18T01:24:23Z",
+   "sha256": "65fa8255d79c78275ce7b0359f4d98299d8c0a440d970fae85f638b4df9c8eb8",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_11_15AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_11_15AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_11_30AM.pdf",
+   "report_revision_time": "2026-12-17 11:30 AM ET",
+   "retrieved_at": "2026-12-18T01:24:23Z",
+   "sha256": "d536b532f0e99b255e778978458cc61989b0783387dc9d1e4bdf5bd09fa7c9d9",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_11_30AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_11_30AM.txt"
+  },
+  {
+   "report_id": "Injury-Report_2026-12-17_11_45AM.pdf",
+   "report_revision_time": "2026-12-17 11:45 AM ET",
+   "retrieved_at": "2026-12-18T01:24:23Z",
+   "sha256": "e2af642926f9786dd4e332af287b5b95821a39801af4f553445d48ec106c075a",
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_11_45AM.pdf",
+   "rows_parsed": 45,
+   "text_path": "data/injuries/nba/pdfs/Injury-Report_2026-12-17_11_45AM.txt"
   },
   {
    "report_id": "Injury-Report_2026-12-17_12_00PM.pdf",
@@ -697,5 +733,5 @@
  ],
  "game_log_rows": 10109,
  "distinct_players_with_logs": 599,
- "note": "Latest official revision parsed: 46 rows (20 named players, 26 team placeholders). 16 stored revisions, each with retrieval time + sha256. Game logs: 10109 rows across 599 players (name-matched injury 'Last, First' to box-score 'First Last'). Immediate predecessor: 2026-12-17 12:30 PM ET."
+ "note": "Latest official revision parsed: 46 rows (20 named players, 26 team placeholders). 20 stored revisions, each with retrieval time + sha256. Game logs: 10109 rows across 599 players (name-matched injury 'Last, First' to box-score 'First Last'). Immediate predecessor: 2026-12-17 12:30 PM ET."
 }
