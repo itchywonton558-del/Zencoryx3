@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T22:57:18Z",
+ "generated_at": "2026-12-18T23:36:09Z",
  "date": "2026-12-17",
  "mode": "from-captures",
  "sources": {
@@ -973,25 +973,6 @@
   {
    "legs": [
     "Cooper Flagg 35+ PRA (L10 9/10)",
-    "Cooper Flagg 20+ PTS (L10 9/10)"
-   ],
-   "leg_probs": [
-    0.831,
-    0.852
-   ],
-   "naive_product": 0.708,
-   "aligned_games": 15,
-   "measured_rho": 1.0,
-   "rho_adjusted_joint": null,
-   "dependence_status": "insufficient_dependence_model",
-   "market_parlay_price": "unverified",
-   "market_parlay_price_flag": "IRR-DK-ODDS",
-   "executable": false,
-   "note": "projection only — DK SGP parlay price unverified (IRR-DK-ODDS); legs must pass S7 gates vs a verified price before this becomes a bet (S8). rho measured on date-aligned clear/miss indicators (min_pairs=10 per S8; engine default is 30 and reports None below that)."
-  },
-  {
-   "legs": [
-    "Cooper Flagg 35+ PRA (L10 9/10)",
     "Daniel Gafford 2+ STOCK (L10 9/10)"
    ],
    "leg_probs": [
@@ -1089,7 +1070,7 @@
   "rows": 23,
   "bets": 0,
   "conditional": 1,
-  "parlays": 6
+  "parlays": 5
  },
  "strategy_versions": [
   "S7-prop-singles-price-edge",
