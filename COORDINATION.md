@@ -3980,3 +3980,81 @@ no merges performed in this commit.
 
 - PR #164 again conflicted after main merged PR #177 and added the time/price page. Merged `origin/main` (`ba0923f`) and resolved the sole content conflict in this board using append/union semantics; all current-main site, research, and session records were retained. Latest local validation: **752 passed, 3 skipped, 15 subtests passed**; site check **ok (35 pages, 150 internal links, 30 JSON, 10 preregistrations, zero secret hits)**. Check-generated timestamp edits were restored; generated data committed by main remains intact.
 - The required pre-push rebase was retried after the ba0923f merge. It again attempted to replay the shallow repository's shared history and stopped on a coordination-only conflict while applying `8754c39` (2e26e00c props freshness handoff). Aborted without losing the committed `e1b4dd0` main merge; the remote feature ref is an ancestor of HEAD, so the upcoming push is fast-forward. Rebase conflict recorded; no conflicting claim/log was discarded.
+
+---
+
+## Session `arena-03c44f2c` — recorded-replay robustness (consolidated 2026-12-18)
+
+Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`. The original claim was committed and pushed before implementation. GitHub only; no other branch or connector used.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 03-01 | Audit marketlab recorded replay only; do not duplicate PR #140/#161 live-demo audits | done | arena-03c44f2c | `reviews/arena-03c44f2c-*.md`, `reports/verification-2026-12-18-03c44f2c.md`, this section |
+| 03-02 | Isolated chronological-fold / multiplicity / uncertainty harness; no threshold fitting or promotion | done | arena-03c44f2c | `research_validation/arena_03c44f2c/**`, `tests/test_03c44f2c_robustness.py` |
+| 03-03 | Exercise keyless CI only; no credentialed demo dispatch until exposed-key rotation is proven | in progress | arena-03c44f2c | PR/run metadata + this section; no credential or order files |
+| 03-04 | Scoped/full verification and standalone source-linked review | done locally; remote CI pending | arena-03c44f2c | scopes above + `site/arena-03c44f2c-review.html` |
+| 03-05 | PR, merge if checks pass, Pages verification, and integration record | in progress | arena-03c44f2c | PR/deploy metadata + this section |
+
+**Boundary:** no edits to existing production code, workflows, tests, shared data/navigation, or another session's claim. The chat-exposed key was not read, copied, logged, committed, used, or dispatched. No external market retrieval or order occurred. `auth_ok=true` in a newer artifact is not treated as proof of key rotation. Shared navigation/data remain a request for the designated final integrator.
+
+### Conflict and consolidation log
+- Five pre-push rebases stopped only at shared board append points (`ec89f9f`, `3380b11`, `d4a5cb0`, then `ba0923f`). Each conflict was union-resolved and logged; incoming session text and this claim were retained. The `d4a5cb0` rebase preserved morning-props/NCAAB entries; the `ba0923f` rebase retained the newer NCAAB merge record (superseding its old pending line) and incoming props/time-price work. No marketlab input changed.
+- Main advanced through PRs #163/#165/#168/#174 and automated artifacts. PR #165 independently fixed the stale authenticated-demo-summary assertion. This session withdrew its duplicate 03-06 handoff and did **not** edit `tests/test_a8bcc84c_demo_safety.py`.
+- To avoid replaying superseded board history, the branch was consolidated onto `3380b118af746b8410b73001b75f5b86d8ecfdd6`; only assigned paths were restored from saved implementation commit `2ee1d35`. No incoming work was discarded. The original claim had already been pushed; this rewrite will use an exact-SHA lease only on the assigned branch.
+
+### Final offline result and verification
+- Manual review `reviews/arena-03c44f2c-robustness.md`; standalone page `site/arena-03c44f2c-review.html`; verification `reports/verification-2026-12-18-03c44f2c.md`; method/corrections `research_validation/arena_03c44f2c/README.md`.
+- Protocol SHA-256 `d094b2f5c0cc1323b7981d026080f7021d5541b60a334afc82c0b8cdfa20295a` verified by sidecar. It discloses prior-summary inspection; this is not prospective pre-registration and thresholds did not change.
+- Final run `2026-12-18T22:47:29Z`: **4 strategies / 2,227 simulated positions / 278 graded / 1,949 open / 12.4832% coverage / 0 all-gates-pass**. Input `f393e529629dcf804c6c25098d17b6e2a97e5697bc8712c55ed553b001682aa8` (389 files); code `64c8d0c1ee9eace2599357a02e9eb9a3189c15507294c97a5ea6be914811b8aa`. Current published display: 500 rows / only 66 graded. Earlier 2,057/257 results are historical only.
+- Decision **NO BET / NOT CERTIFIED**. Every strategy fails coverage/clusters/folds/stress; G4 is not evaluable. Pearson values are blank below five shared days, not zero. No luck z-score is inferred. Outputs forbid trading, bet publication, and promotion.
+- Final rebased full Python suites **739 passed, 15 subtests passed** (no skips reported); scoped **17 passed**; unittest **67 passed**; relay **15 passed**. The prior consolidated `3380b11` run was 715 passed / 3 skipped. Original base had two distinct failures (console/NBA clock), intermediate rebase had one stale auth assertion; PRs #163/#165 resolved those externally. Final green result does not erase that history.
+- Final combined pipeline check-site **ok**: 33 pages, 29/29 JSON, 137 internal links, 18 data links, 0 secret hits, 23 ledger entries, 10 preregistrations. Root checker 33 pages; prereg command seven listed kept. Static Signal Desk 11 pages and public artifact 33 pages passed.
+- Quick falsification passed with venv (calibrated null 0/2 accepted; power 0.802). Headless **11/11 Signal Desk + 33/33 public pages**, tracker assertions, and browser ledger **23/23** passed. Standalone HTML: 4 tables / 23 rows / 56 links / 0 missing local links.
+- First-run equal-length moving-block and entry-time drawdown defects were corrected without threshold changes; `robustness.first-run.json` is preserved and explicitly superseded. Generated Markdown hard-break whitespace was fixed in the renderer; redundant first-run Markdown was removed while its complete JSON evidence remains.
+
+### Integration requests / pending evidence
+- Final integrator: deduplicate against PRs #140/#150/#161 and add the standalone review to shared Flagged for Review navigation only during final combined-data integration; re-verify all combined links/data then.
+- Data owners: preserve sourced event ids, complete official settlement timestamps, order-book depth, actual fills/fees, and ex-ante probabilities. Do not infer missing values from tickers.
+- Credential owner: revoke/rotate the chat-exposed key. Before any authenticated dispatch, prove inside the runner that the configured public key differs from the published compromised public key without printing private material.
+- Remote PR/CI/merge/Pages identifiers are **pending**, not claimed. Append actual GitHub returned evidence after each step.
+- PR, GitHub Actions result, merge, and Pages deployment verification: pending.
+### arena/4a4ab24f-zencoryx3 — integration record + time-price research pass (2026-12-18Z)
+
+- **PR #169 MERGED** (morning props run 2026-12-17: captures, frozen S7/S8, runner, picks page).
+  https://github.com/itchywonton558-del/Zencoryx3/pull/169 — merged after 3 union-resolve rounds
+  with main (COORDINATION/LIMITATIONS/QUESTIONS/SUGGESTIONS/LOCKFILE/site.js nav preserved both
+  sides; adopted main's generalized demo-safety probe assertions over this session's simpler edit).
+  Pages deploy triggered on merge (in progress at record time).
+- **Kalshi demo auth: read-only check SUCCEEDED.** `gh workflow run demo_trades.yml -f mode=probe`
+  (run 50404841312, 2026-12-18T22:49:22Z): auth_ok=true, auth_status=200, balance_cents=498615
+  (read-only). No key material printed/saved/committed. Secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY
+  are configured in Actions (owner-provisioned). Demo trade cycles dispatched:
+  demo_trades mode=cycle (jump-fade,1ct) — first dispatch cancelled by push-concurrency, re-run
+  pending; demo_cycle engine=jumpfade mode=live (run 50405019204) in progress.
+- **Time x price research pass (session mandate: price/time relationship for contracts/perps):**
+  `scripts/time_price_analysis.py` over 19,106 tick rows + 2,564 candle rows (1,322 markets, 4,576
+  price deltas). Findings (EXPLORATORY, strategy_claimed=false): (1) volatility term structure —
+  jump rate 3.3% (>24h) → 55.6% (1–6h), median |Δ|/30min 0.0048 → 0.0704; 0–15m n=2 flagged; (2)
+  lag-1 autocorrelation negative in all families (crypto-15m perp-like −0.50 strongest; NCAAB +0.04);
+  (3) post-≥10¢-jump reversion share 52.4% (273 jumps) — thin, NOT an edge alone. Dust rows (10,375)
+  counted, never priced. Outputs: data/marketlab/time_price_stats.json, docs/data/time_price.json,
+  docs/time-price.html (+nav), reports/time-price/2026-12-18.md, tests/test_time_price_analysis.py.
+- **Takeover note (60-min rule):** this session edited tests/test_a8bcc84c_demo_safety.py (stale
+  auth_ok assertion) mid-merge; main's session then landed a better generalized version which was
+  adopted. Original credential-audit claim (06dc612) treated as stale; no other files touched.
+- **S7 ID collision note:** prereg/ now holds S7_prop_singles_price_edge + S8_morning_9of10_parlay
+  (this session) and S7_props_two_estimator (main session). Distinct full IDs, both in LOCKFILE;
+  future numbering should start at S9 to avoid prefix confusion.
+
+- **Time-price page ownership resolved at merge:** the richer `docs/time-price.html` +
+  `docs/data/time_price.json` ("Time × price study", schema time_price/1, calibration vs
+  time-to-close on 147 resolved markets + liquidity/friction/persistence/power — commit 9e5360a)
+  was ADOPTED from main; this session's duplicate page was dropped to avoid a second page. This
+  session's complementary cuts remain as the research layer: `scripts/time_price_analysis.py`
+  (family lag-1 autocorrelation, post-jump reversion probe, jump-by-hour, volatility term
+  structure), `data/marketlab/time_price_stats.json`, `reports/time-price/2026-12-18.md`,
+  `tests/test_time_price_analysis.py`. Nav keeps the study page's entry (duplicate link removed).
+
+### Latest-main sync (2c53d4f)
+
+- PR #164's base advanced with the scheduled demo snapshot to `2c53d4f` while review checks were running. Merged latest main and resolved its single `COORDINATION.md` append conflict by union; no generated data or session record was dropped. The new commit will rerun required CI before merge.
