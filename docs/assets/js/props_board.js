@@ -16,8 +16,10 @@
 
   function badgeFor(status) {
     const s = String(status || "");
-    if (s === "candidate_9of10") return Z.badge("VERIFIED", "9/10 candidate");
-    if (s === "streak_below_9of10") return Z.badge("SIMULATED", "below 9/10");
+    // These are observed projection evidence, not account-verified picks and not
+    // synthetic outcomes.  Unknown badge statuses intentionally use the neutral style.
+    if (s === "candidate_9of10") return Z.badge("PROJECTION", "9/10 candidate");
+    if (s === "streak_below_9of10") return Z.badge("OBSERVED", "below 9/10");
     return Z.badge("UNVERIFIED", "insufficient evidence");
   }
 
@@ -34,19 +36,34 @@
       { label: "Markets refused by parser", value: c.unmatched_markets },
       { label: "Market prices", value: doc.market_data_class, small: true },
       { label: "Game logs", value: doc.log_data_class, small: true },
+      { label: "Market capture", small: true,
+        value: doc.market_capture && doc.market_capture.generated_at ? Z.fmt.ts(doc.market_capture.generated_at) : "—",
+        sub: doc.market_capture ? (doc.market_capture.data_class || "unknown") + " · " + Z.fmt.short(doc.market_capture.sha256 || "—", 12) : "" },
     ]);
   }
 
-  function renderNote(doc) {
+  function captureIsCurrent(doc, capture) {
+    const mc = doc.market_capture || {};
+    return Boolean(mc.generated_at && capture && capture.generated_at &&
+      mc.generated_at === capture.generated_at && mc.data_class === capture.data_class);
+  }
+
+  function renderNote(doc, capture) {
+    const current = captureIsCurrent(doc, capture);
+    const mc = doc.market_capture || {};
+    const items = [
+      "Candidates are players who cleared this line in ≥9 of their last 10 appeared games — a selection filter, not an edge.",
+      "The beat-the-price gate (model number vs the DraftKings price) cannot run while the DK column is blank (F-02).",
+      "Preregistration: " + (doc.prereg ? (doc.prereg.strategy_id || "S1_nine_of_ten") + " frozen " + (doc.prereg.frozen_at || "?") : "S1_nine_of_ten"),
+    ];
+    if (!current) {
+      items.unshift("Board capture: " + (mc.generated_at || "missing") + " · current capture: " + (capture && capture.generated_at ? capture.generated_at : "unavailable"));
+    }
     Z.banner(Z.q("board-note"), {
-      tone: "warn",
-      title: "Projection surface — the bet surface stays gated",
-      text: doc.note || "",
-      items: [
-        "Candidates are players who cleared this line in ≥9 of their last 10 appeared games — a selection filter, not an edge.",
-        "The beat-the-price gate (model number vs the DraftKings price) cannot run while the DK column is blank (F-02).",
-        "Preregistration: " + (doc.prereg ? (doc.prereg.strategy_id || "S1_nine_of_ten") + " frozen " + (doc.prereg.frozen_at || "?") : "S1_nine_of_ten"),
-      ],
+      tone: current ? "warn" : "blocked",
+      title: current ? "Projection surface — the bet surface stays gated" : "STALE capture — projection rows withheld",
+      text: current ? (doc.note || "") : "The committed board was built from a different capture. Rebuild it from the current capture before using any price or candidate row.",
+      items,
     });
   }
 
@@ -133,7 +150,7 @@
           { label: "Opp", render: (g) => g.opponent || "—" },
           { label: "Stat", num: true, render: (g) => num(g.stat, 1) },
           { label: "Line", render: () => r.line },
-          { label: "Cleared", render: (g) => g.cleared ? Z.badge("VERIFIED", "cleared") : Z.badge("SIMULATED", "no") },
+          { label: "Cleared", render: (g) => g.cleared ? Z.badge("OBSERVED", "cleared") : Z.badge("OBSERVED", "not cleared") },
           { label: "Box score", render: (g) => g.source_url ? Z.link(g.source_url, "official") : Z.badge("UNVERIFIED", "no link") },
         ],
           rows: r.evidence.games,
@@ -226,20 +243,26 @@
 
   async function start() {
     try {
-      state.doc = await Z.data("props_board.json");
+      const [doc, capture] = await Promise.all([
+        Z.data("props_board.json"), Z.data("kalshi_sports.json"),
+      ]);
+      state.doc = doc;
+      renderStats(doc);
+      renderNote(doc, capture);
+      // Do not render a board whose prices/candidates came from another capture.
+      // The Python committed-hash check is the authoritative byte-level gate; this
+      // browser check makes a stale deploy visible immediately to a trader.
+      if (!captureIsCurrent(doc, capture)) return;
+      renderFilter();
+      renderRows();
+      renderWindows();
+      renderParlayCards();
+      renderGatesNote();
+      renderMethodology(doc);
+      renderProvenance(doc);
     } catch (e) {
       Z.fail(Z.q("board-note"), e);
-      return;
     }
-    renderStats(state.doc);
-    renderNote(state.doc);
-    renderFilter();
-    renderRows();
-    renderWindows();
-    renderParlayCards();
-    renderGatesNote();
-    renderMethodology(state.doc);
-    renderProvenance(state.doc);
   }
 
   document.addEventListener("DOMContentLoaded", start);

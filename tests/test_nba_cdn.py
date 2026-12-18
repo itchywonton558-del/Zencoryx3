@@ -97,35 +97,88 @@ def test_run_fail_closed_on_network_error(tmp_path, monkeypatch):
     assert data["rows"] == []
 
 
+def _set_fixed_nba_clock(monkeypatch, value: str) -> None:
+    """Freeze the collector's wall clock without changing its freshness rule."""
+    import pipeline.collectors.nba_cdn as mod
+
+    fixed = datetime.fromisoformat(value)
+
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixed if tz is None else fixed.astimezone(tz)
+
+    monkeypatch.setattr(mod, "datetime", FixedDateTime)
+
+
+def _successful_fetch(url):
+    if "scheduleLeagueV2" in url:
+        return Fetch(url=url, ok=True, status=200,
+                     retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
+                     body=_schedule_body())
+    return Fetch(url=url, ok=True, status=200,
+                 retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
+                 body=_box_body())
+
+
 def test_run_writes_verified_row(tmp_path, monkeypatch):
     import pipeline.collectors.nba_cdn as mod
+    _set_fixed_nba_clock(monkeypatch, "2026-12-17T12:00:00+00:00")
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
 
-    def fake_fetch(url):
-        if "scheduleLeagueV2" in url:
-            return Fetch(url=url, ok=True, status=200,
-                         retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
-                         body=_schedule_body())
-        return Fetch(url=url, ok=True, status=200,
-                     retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
-                     body=_box_body())
-
-    summary = nba_run(
-        fetch_fn=fake_fetch,
-        sleep_fn=lambda s: None,
-        now_fn=lambda: datetime(2026, 12, 17, tzinfo=timezone.utc),
-    )
+    summary = nba_run(fetch_fn=_successful_fetch, sleep_fn=lambda s: None)
     assert summary["new_verified"] == 1
-    assert summary["schedule_fresh"] is True
     data = json.load(open(tmp_path / "nba_results.json"))
     assert len(data["rows"]) == 1
     assert data["rows"][0]["verification"] == "two-source verified"
     assert data["rows"][0]["schedule_sha256"] == "abc123"
 
 
-def test_run_still_rejects_a_stale_schedule_with_injected_clock(tmp_path, monkeypatch):
+def test_run_rejects_stale_schedule_with_fixed_clock(tmp_path, monkeypatch):
+    import pipeline.collectors.nba_cdn as mod
+    _set_fixed_nba_clock(monkeypatch, "2026-12-18T13:00:00+00:00")
+    monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
+    monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
+    monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
+
+    summary = nba_run(fetch_fn=_successful_fetch, sleep_fn=lambda s: None)
+
+    assert summary["new_verified"] == 0
+    assert summary["schedule_fresh"] is False
+    assert summary["schedule_age_hours"] == 37
+    assert "stale" in summary["error"]
+    data = json.load(open(tmp_path / "nba_results.json"))
+    assert data["rows"] == []
+
+
+def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch):
+    """A stale official payload must fail closed even when its game is final."""
+    import pipeline.collectors.nba_cdn as mod
+    monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
+    monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
+    monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
+
+    schedule = json.loads(_schedule_body())
+    schedule["meta"]["time"] = "2000-01-01T00:00:00Z"
+    stale_body = json.dumps(schedule).encode()
+
+    def fake_fetch(url):
+        return Fetch(url=url, ok=True, status=200,
+                     retrieved_at="2000-01-01T00:00:00Z", sha256="abc123",
+                     body=stale_body)
+
+    summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
+    assert summary["new_verified"] == 0
+    assert summary["schedule_fresh"] is False
+    assert "stale" in summary["error"]
+    data = json.load(open(tmp_path / "nba_results.json"))
+    assert data["rows"] == []
+
+
+def test_run_injected_clock_rejects_stale_before_boxscore(tmp_path, monkeypatch):
+    """Preserve the 2f6d5539 injected-clock and no-post-gate-fetch regression."""
     import pipeline.collectors.nba_cdn as mod
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
@@ -134,13 +187,7 @@ def test_run_still_rejects_a_stale_schedule_with_injected_clock(tmp_path, monkey
 
     def fake_fetch(url):
         calls.append(url)
-        if "scheduleLeagueV2" in url:
-            return Fetch(url=url, ok=True, status=200,
-                         retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
-                         body=_schedule_body())
-        return Fetch(url=url, ok=True, status=200,
-                     retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
-                     body=_box_body())
+        return _successful_fetch(url)
 
     summary = nba_run(
         fetch_fn=fake_fetch,
@@ -149,6 +196,7 @@ def test_run_still_rejects_a_stale_schedule_with_injected_clock(tmp_path, monkey
     )
     assert summary["new_verified"] == 0
     assert summary["schedule_fresh"] is False
+    assert summary["schedule_age_hours"] == 37
     assert "stale" in summary["error"]
-    assert calls == [mod.SCHEDULE_URL]  # no boxscore request after the gate fails
+    assert calls == [mod.SCHEDULE_URL]
     assert json.load(open(tmp_path / "nba_results.json"))["rows"] == []

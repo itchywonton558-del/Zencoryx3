@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning props · Zencoryx3</title>
+<meta name="description" content="Daily player-prop review: 9-of-10 parlay legs, two independent estimators with disagreement as the headline signal, measured-rho parlay pricing, and a projection vs bet surface split. Every row source-linked.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research → Bets</p>
+    <h1>Morning player props</h1>
+    <p class="lede">
+      Each morning the board reviews the slate's player-prop lines against official NBA.com game logs.
+      Projections are kept strictly separate from bets: a row becomes a bet only when it beats the
+      price AND every pre-registered gate passes (estimator agreement, luck z on a 20-game log,
+      verified rotation, verified fresh price). Every cell below carries its source or is blank and
+      flagged. DraftKings odds could not be captured (IRR-DK-ODDS) and are never inferred — prices
+      come only from the recorded public Kalshi demo snapshot.
+    </p>
+  </section>
+
+  <div id="mp-banner"></div>
+  <div class="grid cols-4" id="mp-stats" style="margin-bottom:16px"></div>
+
+  <h2>Parlay board — 9-of-10 legs, measured rho vs naive product</h2>
+  <p class="prose">
+    Legs qualified at ≥9 of their last 10 games on a captured market line. The naive product ignores
+    correlation; the rho-adjusted joint adds <code>rho·sqrt(var₁·var₂)</code> using rho measured on
+    date-aligned clear/miss indicators (Frechet-clamped, engine default min 30 pairs — S8 allows 10,
+    and the alignment count is shown). When the dependence model is insufficient the adjusted column
+    stays blank. Parlay prices are projections until a verified market price exists (S8).
+  </p>
+  <div id="mp-parlays"></div>
+
+  <h2>Conditional candidates — what blocks each one</h2>
+  <p class="prose">
+    These rows clear the model-vs-price bar but fail a robustness gate. The blocker is named per row;
+    nothing here is a bet until every gate is green.
+  </p>
+  <div id="mp-conditional"></div>
+
+  <h2>Full projection board</h2>
+  <p class="prose">
+    All captured lines and quoted markets. E1 = empirical clear rate (last 10), E2 = logistic
+    mean-vs-line estimator, disagreement = |E1−E2| (the headline confidence signal), luck z = recent
+    window vs baseline (blank when the captured log is under 20 games). Blank price = unquoted or
+    unverified — never zero.
+  </p>
+  <div id="mp-board"></div>
+
+  <h2>Sources and gates</h2>
+  <div id="mp-sources"></div>
+  <div class="prose">
+    <p>
+      Strategies are pre-registered and frozen before use: <code>S7-prop-singles-price-edge</code>
+      and <code>S8-morning-9of10-parlay</code> (repo <code>PRE_REGISTRATIONS/</code>, sha256-sealed).
+      Settlement comes only from official finals through the
+      <a href="ledger.html">hash-sealed ledger</a>. Nothing here is betting advice.
+    </p>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async () => {
+  try {
+    const d = await Z.data("morning_props.json");
+    const src = d.sources || {};
+
+    Z.banner(Z.q("mp-banner"), {
+      tone: (d.bets && d.bets.length) ? "ok" : "neutral",
+      title: `${d.date} morning board — ${d.counts.bets} bet(s), ${d.counts.conditional} conditional, ${d.counts.parlays} parlay pair(s)`,
+      items: [
+        "Bets require: model beats price, estimator agreement ≤ 0.15, luck |z| ≤ 2 on a 20-game log, rotation verified, price verified and fresh.",
+        src.dk_odds_captured === false ? "DraftKings odds UNVERIFIED (IRR-DK-ODDS) — names/legs captured, numeric odds never inferred." : null,
+        "Kalshi prices: recorded public demo snapshot " + Z.fmt.ts((d.projection_board.find(r => r.market_retrieved_at) || {}).market_retrieved_at) + ", no credentials used.",
+      ].filter(Boolean),
+    });
+
+    Z.stats(Z.q("mp-stats"), [
+      { label: "Rows analyzed", value: d.counts.rows },
+      { label: "Bets (all gates green)", value: d.counts.bets },
+      { label: "Conditional", value: d.counts.conditional },
+      { label: "Parlay pairs", value: d.counts.parlays },
+    ]);
+
+    const link = (url, text) => url ? Z.link(url, text) : text;
+
+    Z.table(Z.q("mp-parlays"), {
+      rows: d.parlay_board,
+      columns: [
+        { key: "legs", label: "Legs", render: (r) => r.legs.join(" + ") },
+        { key: "leg_probs", label: "Leg probs", num: true, render: (r) => r.leg_probs.map(p => Z.fmt.pct(p, 0)).join(" × ") },
+        { key: "naive_product", label: "Naive", num: true, render: (r) => Z.fmt.pct(r.naive_product, 1) },
+        { key: "measured_rho", label: "rho (measured)", num: true, render: (r) => r.measured_rho === null ? Z.badge("unverified", "rho insufficient") : Z.fmt.num(r.measured_rho, 2) + " (n=" + r.aligned_games + ")" },
+        { key: "rho_adjusted_joint", label: "Rho-adjusted", num: true, render: (r) => r.rho_adjusted_joint === null ? "—" : Z.fmt.pct(r.rho_adjusted_joint, 1) },
+        { key: "market_parlay_price", label: "Market parlay price", render: (r) => Z.badge("unverified", "unverified (IRR-DK-ODDS)") },
+        { key: "executable", label: "Status", render: (r) => Z.badge(r.executable ? "verified" : "unverified", r.executable ? "bet" : "projection") },
+      ],
+    });
+
+    Z.table(Z.q("mp-conditional"), {
+      rows: d.conditional_candidates,
+      empty: "No conditional candidates on this board.",
+      columns: [
+        { key: "player", label: "Player" },
+        { key: "line", label: "Line", render: (r) => r.threshold + "+ " + r.market },
+        { key: "last10_cleared", label: "L10 clears", mono: true },
+        { key: "model_prob_blend", label: "Model", num: true, render: (r) => Z.fmt.pct(r.model_prob_blend, 0) },
+        { key: "price_yes_ask", label: "Ask", num: true, render: (r) => r.price_yes_ask == null ? null : r.price_yes_ask + "¢" },
+        { key: "edge_yes", label: "Edge", num: true, render: (r) => r.edge_yes == null ? null : Z.fmt.signed(r.edge_yes) },
+        { key: "blocked_by", label: "Blocked by", render: (r) => r.blocked_by.join(", ") },
+        { key: "rotation_availability", label: "Rotation", render: (r) => r.rotation_availability },
+      ],
+    });
+
+    Z.table(Z.q("mp-board"), {
+      rows: d.projection_board,
+      rowClass: (r) => r.surface === "bet" ? "row-good" : "",
+      columns: [
+        { key: "player", label: "Player", render: (r) => link(r.official_source, r.player), sub: (r) => r.games_analyzed ? r.games_analyzed + " games captured" : null },
+        { key: "market", label: "Market", render: (r) => r.threshold + "+ " + r.market },
+        { key: "last10_cleared", label: "L10", mono: true },
+        { key: "E1_clear_rate", label: "E1", num: true, render: (r) => Z.fmt.num(r.E1_clear_rate, 2) },
+        { key: "E2_logistic_mean_vs_line", label: "E2", num: true, render: (r) => Z.fmt.num(r.E2_logistic_mean_vs_line, 2) },
+        { key: "estimator_disagreement", label: "Disagree", num: true, render: (r) => {
+            if (r.estimator_disagreement == null) return null;
+            return r.estimator_disagreement > 0.15 ? Z.badge("FLAGGED", Z.fmt.num(r.estimator_disagreement, 2)) : Z.fmt.num(r.estimator_disagreement, 2);
+          } },
+        { key: "model_prob_blend", label: "Model", num: true, render: (r) => Z.fmt.pct(r.model_prob_blend, 0) },
+        { key: "luck_z", label: "Luck z", num: true, render: (r) => r.luck_z == null ? Z.badge("unverified", "log<20") : (Math.abs(r.luck_z) >= 2 ? Z.badge("FLAGGED", Z.fmt.num(r.luck_z, 2)) : Z.fmt.num(r.luck_z, 2)) },
+        { key: "price_yes_ask", label: "Kalshi ask", num: true, render: (r) => r.price_yes_ask == null ? null : r.price_yes_ask + "¢", sub: (r) => r.kalshi_ticker ? r.kalshi_ticker : null },
+        { key: "edge_yes", label: "Edge", num: true, render: (r) => r.edge_yes == null ? null : Z.fmt.signed(r.edge_yes) },
+        { key: "dk_price", label: "DK price", render: (r) => r.dk_sgp_leg ? Z.badge("unverified", "unverified (IRR-DK-ODDS)") : null, sub: (r) => r.dk_sgp_leg ? r.dk_sgp_leg : null },
+        { key: "surface", label: "Surface", render: (r) => r.surface === "bet" ? Z.badge("verified", "BET") : (r.unverified ? Z.badge("unverified", "unverified") : r.surface) },
+      ],
+    });
+
+    Z.table(Z.q("mp-sources"), {
+      rows: [
+        { what: "Game logs (official)", where: "NBA.com player boxscores-traditional (6 players)", link: (src.game_logs || [])[0], ts: src.game_logs_captured_at, note: src.game_logs_parity_check },
+        { what: "Injury report (official)", where: "NBA referee Injury-Report PDF 10:00 AM ET", link: src.injury_report, ts: src.injury_retrieved_at_utc, note: "revision " + src.injury_revision_time_et + " ET; DAL & IND teams NOT YET SUBMITTED at revision" },
+        { what: "Market prices", where: "Kalshi demo recorded snapshot data/site/kalshi/state.json", link: null, ts: null, note: "public demo API, no credentials; dust rows never priced" },
+        { what: "DK board (names/thresholds)", where: "DraftKings NBA player-props pages", link: "https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=player-props", ts: null, note: "numeric odds unrecoverable (IRR-DK-ODDS) — never inferred" },
+      ],
+      columns: [
+        { key: "what", label: "Input" },
+        { key: "where", label: "Source", render: (r) => link(r.link, r.where) },
+        { key: "ts", label: "Captured", mono: true },
+        { key: "note", label: "Note" },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("mp-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

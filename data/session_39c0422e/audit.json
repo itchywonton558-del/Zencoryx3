@@ -1,0 +1,63 @@
+{
+  "audit": "arena-39c0422e changed-surface offline audit",
+  "generated_at": "2026-12-18T23:02:34Z",
+  "network_calls": 0,
+  "credential_values_output": false,
+  "ok": true,
+  "secret_marker_hits_redacted": [],
+  "workflow": {
+    "ok": true,
+    "checks": {
+      "guarded_cycle_cli": true,
+      "relay_token_from_actions_secrets": true,
+      "legacy_get_execute_removed": true,
+      "strict_order_classifier_used": true,
+      "official_settlement_withheld": true,
+      "rebase_conflict_not_masked": true
+    }
+  },
+  "nba": {
+    "ok": true,
+    "checks": {
+      "clock_injection": true,
+      "future_timestamps_rejected": true,
+      "timezone_required": true
+    }
+  },
+  "relay_artifacts": {
+    "files": 10,
+    "modes": {
+      "dry": 6,
+      "live": 4
+    },
+    "legacy_ordered_candidates": 0,
+    "strict_accepted_orders": 0,
+    "basis": "offline committed artifacts; acceptance is not fill or profitability evidence"
+  },
+  "demo_summary": {
+    "artifact_generated_at": "2026-12-18T22:58:34Z",
+    "artifact_settled_total": 4,
+    "artifact_open_total": 0,
+    "artifact_gate_status": "insufficient sample (4/200)",
+    "artifact_probe_auth_ok": true,
+    "artifact_net_pnl_usd_settled_not_recomputed": 0.14,
+    "gate_consistent": true,
+    "auth_proof_consistent": true,
+    "warnings": [
+      {
+        "code": "position_scope_requires_review",
+        "detail": "portfolio position rows and strategy open_total differ; scope is not inferred",
+        "portfolio_position_rows": 9,
+        "artifact_open_total": 0
+      }
+    ],
+    "verification": "committed artifact observation only; account values and PnL were not independently recomputed"
+  },
+  "official_references_not_fetched": [
+    "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+    "https://docs.kalshi.com/getting_started/api_keys",
+    "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+    "https://external-api.demo.kalshi.co/trade-api/v2"
+  ],
+  "scope_limit": "No external official page was fetched; no whole-repository or profitability verification is claimed."
+}
