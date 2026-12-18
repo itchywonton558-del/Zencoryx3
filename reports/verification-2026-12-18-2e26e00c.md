@@ -119,5 +119,9 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
 ## Integration record
 
 PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) was opened from this fixed
-branch. GitHub CI, merge, and Pages deployment are pending; the actual run results must be
-appended here rather than inferred.
+branch. GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403194888)
+passed `tests + site checks` on implementation head `f55339c`. The run emitted the repository's
+non-fatal “clean rebuild changed tracked files” warning and Node deprecation annotation; its
+site checks still passed. Log download returned EOF in this sandbox, so no more detailed log
+claim is made. A documentation-only checkpoint will trigger one final CI run; merge and Pages
+deployment remain pending until that run and the post-merge deployment are observed.

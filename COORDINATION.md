@@ -3695,4 +3695,6 @@ their owners must integrate their distinct scope without discarding this branch'
 No other session's files were discarded.
 
 PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) is open from this fixed branch.
-GitHub CI, merge, and Pages deployment are pending; record actual run IDs and outcomes in task 2E-5.
+GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403194888)
+passed on implementation head `f55339c`; its non-fatal clean-rebuild warning is recorded in the
+verification report. A final documentation checkpoint will rerun CI before merge and Pages verification.
