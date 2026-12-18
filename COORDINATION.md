@@ -4659,7 +4659,7 @@ limitations, and the connector/credential register are in
 `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages evidence remains pending and must be
 appended only after execution.
 
-**Current integration checkpoint (`1cabaece2b1f4f4a72fda72847410ffc8c07fd44` fetched; merge pending):**
+**Current controlled-input checkpoint (raw inputs unchanged through main `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`):**
 main's scheduled backfill exposed a real provenance bug in `marketlab.cli`: the input fingerprint was
 computed before `--fetch`, then attached to the post-backfill report. The CLI now recomputes after
 backfill and has a two-test CLI regression checkpoint. Actual current fingerprint is
@@ -4670,12 +4670,15 @@ main's latest published report (only generation/rate-limit timestamps differ). G
 38 fully verified graded rows, zero research passes and zero trading authorizations. Both complete
 replays/reports/audits were regenerated with explicit provenance.
 
-The current full suite is **922 passed, 1 skipped, 2 failed, 15 subtests passed**. Both failures are
-incoming generated time-price documents stale after backfill (`time_price.json` resolution count and
-`time_price_robustness.json` resolutions SHA), not hidden or weakened. Their original sessions are
-merged; final integration will refresh only those generated JSON documents through the existing
-builders, log the handoff, and rerun the suite before any merge claim. Earlier green checkpoints above
-are historical, not a claim about this tree.
+The regenerated local candidate passed **925 tests and 15 subtests, with no skips reported**. Main's
+`time_price.json` already matched its inputs; the existing offline robustness builder refreshed the
+other stale document, and both previously failing tests passed. Active PR #200 independently produced
+a derived-value-identical robustness file (only `generated_at` differed), then merged as `3d9acd6`.
+The normal main merge retained PR #200/main's exact bytes rather than competing with that session.
+Latest main and the actual assigned remote tip are integrated locally with zero behind counts; the
+exact final-tree suite then passed again (**925 tests + 15 subtests**). Hosted PR/CI/merge/Pages
+evidence remains pending.
+Earlier green and red checkpoints above are historical, not claims about this tree.
 
 **Remote-history preservation merge (actual tip `24bba22`):** the earlier preservation merge
 `7a95a84` was rewritten by a subsequent merge-preserving rebase, so `241bae2` and `24bba22` remained
