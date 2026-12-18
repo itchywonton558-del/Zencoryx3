@@ -4546,6 +4546,7 @@ credential use, no orders, no frozen-rule changes, and no shared index/navigatio
 |---|---|---|---|---|
 | 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | in progress | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new `tests/test_775dff50_*.py` |
 | 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | in progress | arena-775dff50 | `marketlab/replay.py`, generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, new `reports/verification-2026-12-18-775dff50.md` |
+| 775-4 | Publish a standalone source-linked cluster audit + Flagged for Review page and verification report; no shared index/navigation edits | in progress | arena-775dff50 | new `scripts/build_cluster_audit_page_775dff50.py`, `docs/cluster-audit-775dff50.html`, `docs/data/cluster_audit_775dff50_{before,after,summary}.json`, new `tests/test_775dff50_cluster_page.py`, report named in 775-2 |
 | 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | pending | arena-775dff50 | PR/deploy record in this section only |
 
 **Non-overlap:** open PR #150 owns `reports/f8e53f17/**` and `tests/test_flagged_links.py`;
@@ -4570,3 +4571,17 @@ excluding those invalid rows gives −1,846.99c (244 graded). This is a validity
 profit claim. The before/after evidence will be retained, the replay execution gate will reject
 `entry_ts >= close_time`, missing/invalid close evidence will remain explicitly unverified, and the
 same frozen report gates will be rerun. No signal or threshold is being tuned.
+
+**Integration conflict log (2026-12-18):** main advanced to `202d608fc91ffbd1d0f64fcbd235dd918dc818be`
+while the first implementation commit was being rebased. Only `data/marketlab/report.json` and
+`docs/data/market_lab.json` conflicted. The incoming main report (2,057 trades / 278 graded /
+1,779 open / −2,265.85c) was preserved to finish the rebase, then a controlled pair was rebuilt
+on identical latest inputs (`d758b614cea19390c06768021563e69892c277c0d251375b2d12840c1e0bc9ff`).
+Legacy `origin/main` replay vs close-guarded replay: 2,057→2,044 trades, 278→265 graded, open
+1,779 unchanged, 13→0 close violations, net −2,265.85c→−1,800.69c. No incoming settled row was
+discarded. Commits `223d4aa` and `17f7500` record the resolution/regeneration. Earlier numbers in
+this section remain explicitly historical snapshots, not the final controlled comparison.
+
+**Publication scope amendment:** 775-4 adds only new standalone page/data/generator/test paths.
+Shared `docs/assets/js/site.js`, site index, existing Flagged generator, and other sessions' pages
+remain untouched; a navigation request will be logged for the final shared integrator.
