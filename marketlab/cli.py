@@ -1,6 +1,7 @@
 """marketlab command line — the whole testbed in one entry point.
 
     python -m marketlab.cli run            # offline: replay recorded data -> report
+    python -m marketlab.cli run --force    # offline: rebuild even if inputs are unchanged
     python -m marketlab.cli run --fetch    # CI: backfill public history first
     python -m marketlab.cli run --fetch --min-interval-min 55
                                            # rate guard: skip the network leg when
@@ -65,7 +66,7 @@ def _inputs_fingerprint() -> str:
 
 
 def cmd_run(fetch: bool = False, max_tickers: int = 150,
-            min_interval_min: int = 0) -> int:
+            min_interval_min: int = 0, force: bool = False) -> int:
     backfill_status = None
     status_path = STATUS_PATH
     if os.path.exists(status_path):
@@ -101,7 +102,7 @@ def cmd_run(fetch: bool = False, max_tickers: int = 150,
         except (json.JSONDecodeError, OSError, AttributeError):
             last_fp = None
 
-    if not fetch_now and last_fp == inputs_fp:
+    if not fetch_now and not force and last_fp == inputs_fp:
         print(json.dumps({"ok": True, "skipped": "inputs unchanged; fetch "
                           f"not due ({fetch_skipped_reason or 'no fetch requested'})",
                           "inputs_fingerprint": inputs_fp[:16]}))
@@ -166,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     min_interval = val
         return cmd_run(fetch=fetch, max_tickers=max_tickers,
-                       min_interval_min=min_interval)
+                       min_interval_min=min_interval, force="--force" in args)
     print(f"unknown command: {cmd}", file=sys.stderr)
     print(__doc__, file=sys.stderr)
     return 2

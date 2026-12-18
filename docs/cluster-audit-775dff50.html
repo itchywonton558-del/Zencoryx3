@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagged for Review · Cluster audit 775dff50 · Zencoryx3</title>
+<meta name="description" content="Standalone source-linked audit of recorded Kalshi demo replays. Close-time, settlement-observation, liquidity, cluster, luck and concentration diagnostics; no trading authorization.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Flagged for Review · independent offline audit</p>
+    <h1>Cluster audit 775dff50</h1>
+    <p class="lede">
+      Controlled before/after evidence for the recorded-market replay close guard.
+      Values below are recomputed from the complete offline replay, not live quotes or
+      realized trading results. <strong>No strategy is authorized or publishable as a bet.</strong>
+    </p>
+  </section>
+
+  <div id="audit-banner"></div>
+  <div class="grid cols-4" id="audit-stats" style="margin-bottom:16px"></div>
+
+  <h2>Controlled before/after comparison</h2>
+  <p class="prose">
+    Both audits use the same recorded-input fingerprint. “Before” is the preserved legacy
+    replay from the main-line code; “after” applies the close and observation validity guards.
+    Net PnL is in cents after recorded fees and is not a profit claim.
+  </p>
+  <div id="comparison"></div>
+
+  <h2>Strategy coverage and recorded PnL (after)</h2>
+  <p class="prose">
+    Fully verified rows require recorded ask depth ≥1 and settlement observation strictly
+    after entry. The verified subset is descriptive and is not blended with unverified fills.
+  </p>
+  <div id="strategy-coverage"></div>
+
+  <h2>Independent diagnostics — not frozen promotion gates</h2>
+  <div id="strategy-gates"></div>
+
+  <h2>Flagged for Review</h2>
+  <p class="prose">
+    These items block a claim that the affected value is verified; they do not silently
+    delete rows or turn missing evidence into zero. Follow the evidence and official-source
+    links before relying on any number.
+  </p>
+  <div id="irregularities"></div>
+
+  <h2>Methodology notes</h2>
+  <div id="methodology"></div>
+
+  <h2>Explicit questions / missing-information register</h2>
+  <div id="questions"></div>
+
+  <h2>Evidence and limitations</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Complete evidence files</h3>
+      <p class="small"><a href="data/cluster_audit_775dff50_before.json">Before audit JSON</a> ·
+        <a href="data/cluster_audit_775dff50_after.json">After audit JSON</a> ·
+        <a href="data/cluster_audit_775dff50_summary.json">Page summary JSON</a> ·
+        <a href="data/market_lab.json">Market-lab report JSON</a></p>
+      <p class="small"><a href="https://demo-api.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener">Recorded Kalshi demo markets endpoint</a> ·
+        <a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener">Kalshi fee schedule</a></p>
+      <div id="evidence-hashes"></div>
+    </div>
+    <div class="card">
+      <h3>Limitations</h3>
+      <div id="limitations"></div>
+    </div>
+  </div>
+</main>
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  const cents = (v) => v === null || v === undefined ? "—" : Number(v).toFixed(2) + "¢";
+  const int = (v) => v === null || v === undefined ? "—" : String(v);
+  const statusBadge = (s) => Z.badge(s === "PASS" ? "VERIFIED" : s === "FAIL" ? "FLAGGED" : "UNVERIFIED", s);
+  const evidenceLinks = (row, beforeToo) => Z.el("span", {}, [
+    beforeToo ? Z.link(row.before_evidence, "before") : null,
+    beforeToo ? document.createTextNode(" · ") : null,
+    Z.link(row.after_evidence || row.evidence, beforeToo ? "after" : "evidence"),
+    document.createTextNode(" · "),
+    Z.link(row.official_source || row.source_url, "official source")
+  ]);
+  try {
+    const doc = await Z.data("cluster_audit_775dff50_summary.json");
+    const after = doc.strategies || [];
+    const fullyVerified = after.reduce((n, s) => n + (s.fully_verified_graded || 0), 0);
+    const graded = after.reduce((n, s) => n + (s.graded || 0), 0);
+    const closeViolations = (doc.comparison || []).find((r) => r.metric === "Close-time violations");
+    const totals = doc.totals || {};
+    const researchPasses = (doc.comparison || []).find((r) => r.metric === "Research passes");
+    Z.banner(Z.q("audit-banner"), {
+      tone: "blocked",
+      title: "FLAGGED — trading authorizations: " + int(totals.trading_authorized) + " · publishable as bet: " + String(doc.publishable_as_bet),
+      text: doc.policy,
+      items: [
+        "Input fingerprint: " + (doc.inputs_fingerprint || "UNVERIFIED"),
+        "Official URLs identify recorded evidence; this offline audit did not re-fetch them.",
+        "Shared navigation was not edited; final integration must add and verify this page."
+      ]
+    });
+    Z.stats(Z.q("audit-stats"), [
+      {label: "Graded after", value: int(graded), sub: "complete replay"},
+      {label: "Fully verified subset", value: int(fullyVerified), sub: "depth + observation evidence", tone: fullyVerified ? "warn" : "bad"},
+      {label: "Close violations after", value: int(closeViolations && closeViolations.after), sub: "before: " + int(closeViolations && closeViolations.before), tone: "bad"},
+      {label: "Research passes", value: int(researchPasses && researchPasses.after), sub: "never trading authorization", tone: "bad"}
+    ]);
+
+    Z.table(Z.q("comparison"), {
+      rows: doc.comparison || [], empty: "No controlled comparison available.",
+      columns: [
+        {key: "metric", label: "Metric"},
+        {key: "before", label: "Before", num: true, render: (r) => r.unit === "cents" ? cents(r.before) : int(r.before)},
+        {key: "after", label: "After", num: true, render: (r) => r.unit === "cents" ? cents(r.after) : int(r.after)},
+        {key: "unit", label: "Unit"},
+        {key: "meaning", label: "Interpretation"},
+        {label: "Evidence", render: (r) => evidenceLinks(r, true)}
+      ]
+    });
+
+    Z.table(Z.q("strategy-coverage"), {
+      rows: after, empty: "No strategy rows.",
+      rowClass: (r) => r.status === "FAIL" ? "row-bad" : "",
+      columns: [
+        {key: "strategy_id", label: "Strategy", mono: true},
+        {key: "status", label: "Status", render: (r) => statusBadge(r.status)},
+        {key: "trades", label: "Trades", num: true},
+        {key: "graded", label: "Graded", num: true},
+        {key: "open", label: "Open", num: true},
+        {key: "fully_verified_graded", label: "Fully verified", num: true},
+        {key: "liquidity_unverified_graded", label: "Depth unverified", num: true},
+        {key: "observation_unverified_graded", label: "Observation unverified", num: true},
+        {key: "net_pnl_cents", label: "Recorded net", num: true, render: (r) => cents(r.net_pnl_cents)},
+        {key: "verified_subset_net_pnl_cents", label: "Verified subset net", num: true, render: (r) => cents(r.verified_subset_net_pnl_cents)},
+        {label: "Evidence", render: (r) => evidenceLinks(r, false)}
+      ]
+    });
+
+    Z.table(Z.q("strategy-gates"), {
+      rows: after, empty: "No diagnostics.",
+      columns: [
+        {key: "strategy_id", label: "Strategy", mono: true},
+        {key: "preclose_evidence", label: "Pre-close", render: (r) => statusBadge(r.preclose_evidence)},
+        {key: "settlement_observation", label: "Observation", render: (r) => statusBadge(r.settlement_observation)},
+        {key: "provenance", label: "Provenance", render: (r) => statusBadge(r.provenance)},
+        {key: "verified_sample", label: "n≥30 verified", render: (r) => statusBadge(r.verified_sample)},
+        {key: "cluster_ci", label: "Cluster CI", render: (r) => statusBadge(r.cluster_ci)},
+        {key: "bonferroni_ci", label: "Bonferroni", render: (r) => statusBadge(r.bonferroni_ci)},
+        {key: "trading_authorized", label: "Trading", render: (r) => Z.badge("BLOCKED", String(r.trading_authorized))},
+        {label: "Evidence", render: (r) => evidenceLinks(r, false)}
+      ]
+    });
+
+    Z.table(Z.q("irregularities"), {
+      rows: doc.irregularities || [], empty: "No irregularities recorded.",
+      rowClass: (r) => r.severity === "critical" || r.severity === "high" ? "row-bad" : "row-warn",
+      columns: [
+        {key: "id", label: "ID", mono: true},
+        {key: "severity", label: "Severity", render: (r) => Z.badge(r.severity === "critical" || r.severity === "high" ? "BLOCKED" : "UNVERIFIED", r.severity)},
+        {key: "count", label: "Count", num: true},
+        {key: "detail", label: "Finding"},
+        {key: "next_step", label: "Required review", render: (r) => r.next_step || "Review the complete evidence; do not infer missing values."},
+        {label: "Links", render: (r) => evidenceLinks(r, false)}
+      ]
+    });
+
+    Z.table(Z.q("methodology"), {
+      rows: (doc.methodology_notes || []).map((text, i) => ({id: "M" + (i + 1), text, official_source: doc.official_sources[0], evidence: "data/cluster_audit_775dff50_after.json"})),
+      columns: [{key: "id", label: "ID", mono: true}, {key: "text", label: "Method / limitation"}, {label: "Source", render: (r) => evidenceLinks(r, false)}]
+    });
+    Z.table(Z.q("questions"), {
+      rows: doc.questions || [],
+      columns: [{key: "id", label: "ID", mono: true}, {key: "question", label: "Unresolved question"}, {label: "Source", render: (r) => evidenceLinks(r, false)}]
+    });
+    Z.table(Z.q("evidence-hashes"), {
+      rows: doc.evidence || [],
+      columns: [{key: "file", label: "File", mono: true}, {key: "sha256", label: "Canonical SHA-256", mono: true}, {label: "Open", render: (r) => Z.link(r.url, "JSON")}]
+    });
+    Z.table(Z.q("limitations"), {
+      rows: (doc.limitations || []).map((text, i) => ({id: "L" + (i + 1), text,
+        official_source: doc.official_sources[0], evidence: "data/cluster_audit_775dff50_after.json"})),
+      columns: [{key: "id", label: "ID", mono: true}, {key: "text", label: "Limitation"},
+        {label: "Source", render: (r) => evidenceLinks(r, false)}]
+    });
+  } catch (e) {
+    Z.fail(Z.q("audit-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ import pytest
 from pipeline.collectors import nba_cdn
 from pipeline.collectors.base import Fetch
 from marketlab.replay import replay_strategy
+from marketlab import report as marketlab_report
 from marketlab.strategies import SPECS_DIR, load_spec
 from scripts.build_live_console import main as console_main
 
@@ -156,3 +157,88 @@ def test_replay_invalid_close_fails_closed():
     doc = replay_strategy(_spec(), {"MX": _points()}, _resolution("not-a-time"))
     assert doc["trades"] == []
     assert any(s["reason"].startswith("invalid_close_time") for s in doc["skips"])
+
+
+@pytest.mark.parametrize("observed,status", [
+    ("2026-12-17T00:30:00Z", "INVALID_NOT_AFTER_ENTRY"),
+    ("2026-12-17T00:29:59Z", "INVALID_NOT_AFTER_ENTRY"),
+    ("not-a-time", "UNVERIFIED_INVALID"),
+])
+def test_replay_withholds_explicit_invalid_settlement_observation(observed, status):
+    resolution = _resolution("2026-12-17T02:00:00Z")
+    resolution["MX"]["fetched_at"] = observed
+    trade = replay_strategy(_spec(), {"MX": _points()}, resolution)["trades"][0]
+    assert trade["graded"] is False
+    assert trade["result"] is None
+    assert trade["observed_result"] == "yes"
+    assert trade["pnl_cents"] is None
+    assert trade["settlement_observation_status"] == status
+
+
+def test_replay_marks_missing_settlement_observation_unverified():
+    resolution = _resolution("2026-12-17T02:00:00Z")
+    del resolution["MX"]["fetched_at"]
+    trade = replay_strategy(_spec(), {"MX": _points()}, resolution)["trades"][0]
+    assert trade["settlement_observation_status"] == "UNVERIFIED_MISSING"
+    assert trade["settlement_observed_at"] is None
+
+
+def test_replay_marks_post_entry_settlement_observation_verified():
+    resolution = _resolution("2026-12-17T02:00:00Z")
+    trade = replay_strategy(_spec(), {"MX": _points()}, resolution)["trades"][0]
+    assert trade["graded"] is True
+    assert trade["settlement_observation_status"] == "VERIFIED_AFTER_ENTRY"
+
+
+def test_resolution_result_does_not_borrow_snapshot_observation_time():
+    resolution = _resolution("2026-12-17T02:00:00Z")
+    del resolution["MX"]["fetched_at"]
+    points = _points()
+    points[1]["recorded_result"] = "no"
+    trade = replay_strategy(_spec(), {"MX": points}, resolution)["trades"][0]
+    assert trade["observed_result"] == "yes"
+    assert trade["settlement_observed_at"] is None
+    assert trade["settlement_observation_status"] == "UNVERIFIED_MISSING"
+
+
+def test_report_honors_frozen_bootstrap_configuration(monkeypatch):
+    spec = _spec()
+    spec["gates"] = dict(spec["gates"], bootstrap_seed=17,
+                         bootstrap_resamples=123, min_bootstrap_n=7)
+    captured = {}
+
+    def fake_bootstrap(pnls, seed, n_resamples):
+        captured.update(seed=seed, n_resamples=n_resamples)
+        return {"n": len(pnls), "seed": seed, "resamples": n_resamples,
+                "mean": None, "ci95_lb": None, "ci95_ub": None, "_totals": []}
+
+    monkeypatch.setattr(marketlab_report, "bootstrap_total_pnl", fake_bootstrap)
+    marketlab_report.strategy_summary({"spec": spec, "trades": [], "skips": []}, 4)
+    assert captured == {"seed": 17, "n_resamples": 123}
+
+    rows = [{"pnl_cents": 1.0, "topic": "A" if i % 2 else "B",
+             "entry_ts": f"2026-12-17T00:{i:02d}:00Z"} for i in range(6)]
+    gates = marketlab_report.evaluate_gates(
+        spec, rows, {"ci95_lb": 1.0, "bonferroni_lb": 1.0}, 4)
+    assert gates["G3_bootstrap_ci"]["status"] == "not_evaluable"
+    spec["gates"]["min_bootstrap_n"] = 6
+    gates = marketlab_report.evaluate_gates(
+        spec, rows, {"ci95_lb": 1.0, "bonferroni_lb": 1.0}, 4)
+    assert gates["G3_bootstrap_ci"]["status"] == "pass"
+
+
+def test_marketlab_cli_force_rebuilds_without_fetch(tmp_path, monkeypatch, capsys):
+    from marketlab import cli
+
+    report_path = tmp_path / "report.json"
+    monkeypatch.setattr(marketlab_report, "OUT_PATH", str(report_path))
+    monkeypatch.setattr(marketlab_report, "SITE_PATH", str(tmp_path / "site.json"))
+    monkeypatch.setattr(cli, "REPORT_PATH", str(report_path))
+    assert cli.main(["run"]) == 0
+    capsys.readouterr()
+    assert cli.main(["run"]) == 0
+    assert "skipped" in json.loads(capsys.readouterr().out)
+    assert cli.main(["run", "--force"]) == 0
+    forced = json.loads(capsys.readouterr().out)
+    assert forced["ok"] is True and "skipped" not in forced
+    assert forced["fetch_skipped_reason"] is None

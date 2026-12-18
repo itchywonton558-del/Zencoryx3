@@ -4545,7 +4545,7 @@ credential use, no orders, no frozen-rule changes, and no shared index/navigatio
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | in progress | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new `tests/test_775dff50_*.py` |
-| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | in progress | arena-775dff50 | `marketlab/replay.py`, generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, new `reports/verification-2026-12-18-775dff50.md` |
+| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | in progress | arena-775dff50 | `marketlab/replay.py`, `marketlab/report.py`, `marketlab/cli.py` (offline `--force` only), generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, new `reports/verification-2026-12-18-775dff50.md` |
 | 775-4 | Publish a standalone source-linked cluster audit + Flagged for Review page and verification report; no shared index/navigation edits | in progress | arena-775dff50 | new `scripts/build_cluster_audit_page_775dff50.py`, `docs/cluster-audit-775dff50.html`, `docs/data/cluster_audit_775dff50_{before,after,summary}.json`, new `tests/test_775dff50_cluster_page.py`, report named in 775-2 |
 | 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | pending | arena-775dff50 | PR/deploy record in this section only |
 
@@ -4585,3 +4585,14 @@ this section remain explicitly historical snapshots, not the final controlled co
 **Publication scope amendment:** 775-4 adds only new standalone page/data/generator/test paths.
 Shared `docs/assets/js/site.js`, site index, existing Flagged generator, and other sessions' pages
 remain untouched; a navigation request will be logged for the final shared integrator.
+
+**Validity amendment before observation/gate fixtures:** all 278 legacy and 265 guarded graded
+rows in the controlled latest-main pair already have settlement observations strictly after entry.
+The replay will nevertheless withhold grading for explicit at/before-entry or unparsable observation
+timestamps, preserve the raw observed result, and mark missing timestamps unverified; the independent
+audit will require post-entry evidence for a research pass. This does not change any frozen spec or
+settlement formula. Report wiring will honor the already-frozen per-spec bootstrap seed, resample
+count, and minimum sample (all current values unchanged). `marketlab.cli run --force` will provide an
+explicit offline rebuild when code changes but input hashes do not; ordinary no-op skip behavior stays.
+PR #163 merged its console refresh first; this branch retains that work and adds only the all-input
+non-writing freshness check/derived metadata refresh, with the overlap logged here.

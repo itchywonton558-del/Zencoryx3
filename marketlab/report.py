@@ -48,9 +48,22 @@ def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _frozen_int(gates: dict, key: str, default: int) -> int:
+    """Read an integer frozen gate setting, rejecting booleans/invalid values."""
+    value = gates.get(key, default)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"frozen gate {key} must be a positive integer")
+    return value
+
+
 def bootstrap_total_pnl(pnls: list[float], seed: int = BOOTSTRAP_SEED,
                         n_resamples: int = BOOTSTRAP_N) -> dict:
     """Percentile bootstrap of the TOTAL net PnL over graded trades."""
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("bootstrap seed must be an integer")
+    if (isinstance(n_resamples, bool) or not isinstance(n_resamples, int)
+            or n_resamples < 1):
+        raise ValueError("bootstrap resamples must be a positive integer")
     if not pnls:
         return {"n": 0, "seed": seed, "resamples": n_resamples,
                 "mean": None, "ci95_lb": None, "ci95_ub": None}
@@ -125,11 +138,12 @@ def evaluate_gates(spec: dict, graded: list[dict], bootstrap: dict,
     else:
         out["G2_positive_pnl"] = _gate("fail", f"net {net:+.2f}c <= 0 after fees")
 
-    # G3 bootstrap confidence interval
+    # G3 bootstrap confidence interval; the minimum is frozen per spec.
     lb = bootstrap.get("ci95_lb")
-    if n < MIN_FOR_BOOTSTRAP:
+    min_bootstrap = _frozen_int(g, "min_bootstrap_n", MIN_FOR_BOOTSTRAP)
+    if n < min_bootstrap:
         out["G3_bootstrap_ci"] = _gate(
-            "not_evaluable", f"n={n} < {MIN_FOR_BOOTSTRAP} for a bootstrap bound")
+            "not_evaluable", f"n={n} < {min_bootstrap} for a bootstrap bound")
     elif lb is not None and lb > 0:
         out["G3_bootstrap_ci"] = _gate("pass", f"95% CI lower bound {lb:+.2f}c > 0")
     elif lb is not None:
@@ -211,7 +225,12 @@ def strategy_summary(result: dict, k_strategies: int) -> dict:
     graded = [t for t in trades if t["graded"]]
     open_t = [t for t in trades if not t["graded"]]
     pnls = [float(t["pnl_cents"]) for t in graded]
-    boot = bootstrap_total_pnl(pnls)
+    frozen_gates = spec.get("gates") or {}
+    boot = bootstrap_total_pnl(
+        pnls,
+        seed=frozen_gates.get("bootstrap_seed", BOOTSTRAP_SEED),
+        n_resamples=_frozen_int(frozen_gates, "bootstrap_resamples", BOOTSTRAP_N),
+    )
     bon_lb = bonferroni_lower_bound(boot.pop("_totals", []), k_strategies) \
         if pnls else None
     boot["bonferroni_lb"] = bon_lb

@@ -1,6 +1,6 @@
 {
  "schema": "cluster-audit/1",
- "generated_at": "2026-12-18T22:36:02Z",
+ "generated_at": "2026-12-18T22:47:48Z",
  "label": "BEFORE_CLOSE_GUARD",
  "data_class": "RECORDED-REPLAY-AUDIT",
  "trading_authorized": false,
@@ -9,9 +9,9 @@
   "replay_ref": "202d608fc91ffbd1d0f64fcbd235dd918dc818be:marketlab/replay.py",
   "replay_doc_sha256": "d47f28ba37df3b6a387de2436824cd445785f79f7ce59d490c3d9bb32764a126",
   "replay_code_sha256": "8902672fc5940b0839e5a94e1bbe241def758d6cd0aebdf324026c715588407e",
-  "report_path": "/home/user/Zencoryx3/data/marketlab/report.json",
+  "report_path": "data/review/marketlab_report_before_775dff50.json",
   "report_sha256": "5576706d45d62405f47a0cb98173c289210343b24f67ca2593458ecfb3e1c483",
-  "resolutions_path": "/home/user/Zencoryx3/data/marketlab/resolutions.json",
+  "resolutions_path": "data/marketlab/resolutions.json",
   "resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
   "inputs_fingerprint": "d758b614cea19390c06768021563e69892c277c0d251375b2d12840c1e0bc9ff"
  },
@@ -202,6 +202,15 @@
    "flag": "INVALID_PRECLOSE_FILL"
   }
  ],
+ "settlement_observation_audit": {
+  "graded": 278,
+  "verified_after_entry": 278,
+  "missing": 0,
+  "invalid": 0,
+  "not_after_entry": 0,
+  "unverified_rows": 0
+ },
+ "settlement_observation_violations": [],
  "strategies": [
   {
    "strategy_id": "jump_fade_v1",
@@ -217,6 +226,8 @@
     "open": 207,
     "liquidity_checked_graded": 12,
     "liquidity_unverified_graded": 53,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 12,
     "valid_preclose_graded": 59
    },
    "all_recorded_graded": {
@@ -299,6 +310,15 @@
     "graded_rows": 6,
     "missing_close_rows": 205
    },
+   "settlement_observation": {
+    "graded": 65,
+    "verified_after_entry": 65,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
    "provenance": {
     "gaps": {
      "entry_retrieval_time_missing": 24
@@ -309,13 +329,15 @@
    "independent_checks_not_frozen_gates": {
     "preclose_evidence": "FAIL",
     "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
     "fill_coverage": "NOT_EVALUABLE",
     "verified_sample": "NOT_EVALUABLE",
     "positive_verified_pnl": "PASS",
     "verified_cluster_ci": "FAIL",
     "verified_bonferroni_ci": "FAIL",
     "chronological_halves": "PASS",
-    "concentration": "NOT_EVALUABLE"
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "limitations": [
     "UTC-day clustering is conservative but does not prove event-level independence.",
@@ -338,6 +360,8 @@
     "open": 1125,
     "liquidity_checked_graded": 1,
     "liquidity_unverified_graded": 86,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 1,
     "valid_preclose_graded": 87
    },
    "all_recorded_graded": {
@@ -420,6 +444,15 @@
     "graded_rows": 0,
     "missing_close_rows": 1124
    },
+   "settlement_observation": {
+    "graded": 87,
+    "verified_after_entry": 87,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
    "provenance": {
     "gaps": {
      "entry_retrieval_time_missing": 45
@@ -430,13 +463,15 @@
    "independent_checks_not_frozen_gates": {
     "preclose_evidence": "NOT_EVALUABLE",
     "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
     "fill_coverage": "NOT_EVALUABLE",
     "verified_sample": "NOT_EVALUABLE",
     "positive_verified_pnl": "PASS",
     "verified_cluster_ci": "NOT_EVALUABLE",
     "verified_bonferroni_ci": "NOT_EVALUABLE",
     "chronological_halves": "NOT_EVALUABLE",
-    "concentration": "NOT_EVALUABLE"
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "limitations": [
     "UTC-day clustering is conservative but does not prove event-level independence.",
@@ -459,6 +494,8 @@
     "open": 178,
     "liquidity_checked_graded": 10,
     "liquidity_unverified_graded": 39,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 10,
     "valid_preclose_graded": 44
    },
    "all_recorded_graded": {
@@ -542,6 +579,15 @@
     "graded_rows": 5,
     "missing_close_rows": 176
    },
+   "settlement_observation": {
+    "graded": 49,
+    "verified_after_entry": 49,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
    "provenance": {
     "gaps": {
      "entry_retrieval_time_missing": 19
@@ -552,13 +598,15 @@
    "independent_checks_not_frozen_gates": {
     "preclose_evidence": "FAIL",
     "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
     "fill_coverage": "NOT_EVALUABLE",
     "verified_sample": "NOT_EVALUABLE",
     "positive_verified_pnl": "PASS",
     "verified_cluster_ci": "NOT_EVALUABLE",
     "verified_bonferroni_ci": "NOT_EVALUABLE",
     "chronological_halves": "PASS",
-    "concentration": "NOT_EVALUABLE"
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "limitations": [
     "UTC-day clustering is conservative but does not prove event-level independence.",
@@ -581,6 +629,8 @@
     "open": 269,
     "liquidity_checked_graded": 17,
     "liquidity_unverified_graded": 60,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 17,
     "valid_preclose_graded": 75
    },
    "all_recorded_graded": {
@@ -663,6 +713,15 @@
     "graded_rows": 2,
     "missing_close_rows": 267
    },
+   "settlement_observation": {
+    "graded": 77,
+    "verified_after_entry": 77,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
    "provenance": {
     "gaps": {
      "entry_retrieval_time_missing": 35
@@ -673,13 +732,15 @@
    "independent_checks_not_frozen_gates": {
     "preclose_evidence": "FAIL",
     "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
     "fill_coverage": "NOT_EVALUABLE",
     "verified_sample": "NOT_EVALUABLE",
     "positive_verified_pnl": "FAIL",
     "verified_cluster_ci": "FAIL",
     "verified_bonferroni_ci": "FAIL",
     "chronological_halves": "FAIL",
-    "concentration": "NOT_EVALUABLE"
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
    },
    "limitations": [
     "UTC-day clustering is conservative but does not prove event-level independence.",
@@ -889,6 +950,7 @@
   "luck_null": "purchased-side ask is true probability; expected net is negative fee",
   "concentration": "gross winning PnL by UTC day and observed topic; limit 0.80",
   "verified_fill": "fill_quality=liquidity_checked and recorded size_at_ask>=1",
+  "settlement_observation": "graded result timestamp must be strictly after entry; missing/invalid evidence cannot pass",
   "status": "RESEARCH_PASS_ONLY never authorizes trading; FAIL includes nonpositive all-recorded net"
  },
  "limitations": [

@@ -13,7 +13,10 @@ Fill model (frozen in every spec's `entry_model`):
     by the independent audit;
   * hold to settlement; graded only when an official `result` ('yes'/'no') is
     recorded for the market (backfill GET /markets/{ticker} or the snapshot's
-    own result field). Open trades are never counted as P&L.
+    own result field). When an observation timestamp exists it must be strictly
+    after entry; explicit invalid ordering withholds grading and preserves the
+    raw `observed_result` for review. Missing observation time remains explicitly
+    unverified and cannot pass the independent audit. Open trades never carry P&L.
 
 Nothing here places an order. No credentials are read.
 """
@@ -120,27 +123,56 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
             fill_quality = ("liquidity_checked" if size is not None and float(size) >= 1
                             else "liquidity_unverified")
             fee = taker_fee_cents(price, 1)
-            result = res.get("result")
-            if result not in ("yes", "no"):
-                # fall back to a result recorded directly in the snapshot
-                result = None
+            observed_result = res.get("result")
+            result_from_resolution = observed_result in ("yes", "no")
+            if not result_from_resolution:
+                # Fall back to a result recorded directly in the snapshot. Keep
+                # this raw observation separate from the gradeable `result` below.
+                observed_result = None
                 for p in reversed(points):
                     if p.get("recorded_result") in ("yes", "no"):
-                        result = p["recorded_result"]
+                        observed_result = p["recorded_result"]
                         break
             # When was the official result first OBSERVED by our pipeline?
             # resolutions.json records per-ticker fetched_at; snapshot-sourced
             # results stamp the snapshot time. Never invented: None when the
             # observation time is unknown.
-            if result in ("yes", "no"):
-                observed = res.get("fetched_at")
-                if not observed:
+            observed = None
+            if observed_result in ("yes", "no"):
+                if result_from_resolution:
+                    # A resolution result may use only its own retrieval time;
+                    # never borrow a different snapshot result's timestamp.
+                    observed = res.get("fetched_at")
+                else:
                     for p in reversed(points):
-                        if p.get("recorded_result") in ("yes", "no"):
+                        if p.get("recorded_result") == observed_result:
                             observed = p.get("ts")
                             break
-            else:
-                observed = None
+
+            # A final observed before/at entry is look-ahead evidence, not a
+            # valid settlement for this replay. Withhold only explicit invalid
+            # ordering; missing evidence stays visible as UNVERIFIED_MISSING and
+            # is rejected by the independent promotion audit.
+            result = observed_result
+            observation_status = "NOT_SETTLED"
+            observation_error = None
+            if observed_result in ("yes", "no"):
+                observation_status = "UNVERIFIED_MISSING"
+                if observed:
+                    try:
+                        entry_for_observation = _parse_timestamp(cur.get("ts"), "entry_ts")
+                        observed_dt = _parse_timestamp(observed, "settlement_observed_at")
+                        if observed_dt <= entry_for_observation:
+                            observation_status = "INVALID_NOT_AFTER_ENTRY"
+                            observation_error = "settlement observation must be strictly after entry"
+                        else:
+                            observation_status = "VERIFIED_AFTER_ENTRY"
+                    except ValueError as exc:
+                        observation_status = "UNVERIFIED_INVALID"
+                        observation_error = str(exc)
+                if observation_status in ("INVALID_NOT_AFTER_ENTRY", "UNVERIFIED_INVALID"):
+                    result = None
+
             trade = {
                 "strategy_id": spec["id"],
                 "ticker": ticker,
@@ -160,9 +192,12 @@ def replay_strategy(spec: dict, series: dict[str, list[dict]],
                 "reason": sig["reason"],
                 "provenance": cur.get("provenance"),
                 "result": result if result in ("yes", "no") else None,
+                "observed_result": observed_result,
                 "settlement_source": (res.get("source_url") or
-                                      ("snapshot_result_field" if result else None)),
+                                      ("snapshot_result_field" if observed_result else None)),
                 "settlement_observed_at": observed,
+                "settlement_observation_status": observation_status,
+                "settlement_observation_error": observation_error,
                 "graded": result in ("yes", "no"),
             }
             if trade["graded"]:

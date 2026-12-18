@@ -117,6 +117,7 @@ def flatten_trades(replay_doc: dict) -> list[dict]:
             row["_day"] = entry.date().isoformat()
             row["_price"] = price
             row["_fee"] = fee
+            row["_observation_status"] = "NOT_SETTLED"
             if not isinstance(row.get("graded"), bool):
                 raise ValueError("trade graded must be a boolean")
             graded = row["graded"]
@@ -126,6 +127,20 @@ def flatten_trades(replay_doc: dict) -> list[dict]:
             if graded:
                 if row.get("result") not in ("yes", "no"):
                     raise ValueError("graded trade requires an observed yes/no result")
+                # Derive observation validity from timestamps, never trust a
+                # self-reported status field. Missing evidence is not a pass.
+                observed = row.get("settlement_observed_at")
+                if not observed:
+                    row["_observation_status"] = "UNVERIFIED_MISSING"
+                else:
+                    try:
+                        observed_dt = parse_ts(observed, "settlement_observed_at")
+                        row["_observation_status"] = (
+                            "VERIFIED_AFTER_ENTRY" if observed_dt > entry
+                            else "INVALID_NOT_AFTER_ENTRY"
+                        )
+                    except ValueError:
+                        row["_observation_status"] = "UNVERIFIED_INVALID"
                 pnl = finite_number(row.get("pnl_cents"), "pnl_cents")
                 expected = (100.0 if row["result"] == row["side"] else 0.0) - price - fee
                 if abs(pnl - expected) > 0.011:
@@ -198,6 +213,33 @@ def close_time_audit(rows: Iterable[dict], resolutions: dict[str, dict]) -> dict
         "missing_close_by_strategy": dict(sorted(missing_close_by_strategy.items())),
         "invalid_close_rows": invalid_close,
     }
+
+
+def settlement_observation_audit(rows: Iterable[dict]) -> dict:
+    """Fail closed on result evidence that is missing or not after entry."""
+    counts = {"graded": 0, "verified_after_entry": 0, "missing": 0,
+              "invalid": 0, "not_after_entry": 0}
+    violations: list[dict] = []
+    for row in rows:
+        if not row["_graded"]:
+            continue
+        counts["graded"] += 1
+        status = row["_observation_status"]
+        if status == "VERIFIED_AFTER_ENTRY":
+            counts["verified_after_entry"] += 1
+            continue
+        key = ("missing" if status == "UNVERIFIED_MISSING" else
+               "invalid" if status == "UNVERIFIED_INVALID" else "not_after_entry")
+        counts[key] += 1
+        violations.append({
+            "strategy_id": row["strategy_id"], "ticker": row["ticker"],
+            "entry_ts": row["entry_ts"],
+            "settlement_observed_at": row.get("settlement_observed_at"),
+            "status": status, "pnl_cents": row["_pnl"],
+            "source_url": (row.get("settlement_source")
+                           if official_url(row.get("settlement_source")) else None),
+        })
+    return {**counts, "unverified_rows": len(violations), "violations": violations}
 
 
 def _percentile(sorted_values: list[float], q: float) -> float:
@@ -358,9 +400,22 @@ def _provenance(rows: list[dict]) -> dict:
 def summarize_strategy(strategy_id: str, rows: list[dict], *, resamples: int,
                        seed: int, bonferroni_k: int, close: dict) -> dict:
     graded = [row for row in rows if row["_graded"]]
-    verified = [row for row in graded if row["fill_quality"] == "liquidity_checked"
-                and finite_number(row.get("size_at_ask"), "size_at_ask") >= 1]
-    unverified = [row for row in graded if row not in verified]
+    liquidity_checked = []
+    for row in graded:
+        if row["fill_quality"] != "liquidity_checked":
+            continue
+        try:
+            if finite_number(row.get("size_at_ask"), "size_at_ask") >= 1:
+                liquidity_checked.append(row)
+        except ValueError:
+            # A claimed checked fill without numeric depth is not verified.
+            continue
+    observation = settlement_observation_audit(graded)
+    verified = [row for row in liquidity_checked
+                if row["_observation_status"] == "VERIFIED_AFTER_ENTRY"]
+    unverified = [row for row in graded if row not in liquidity_checked]
+    observation_unverified = [row for row in graded
+                              if row["_observation_status"] != "VERIFIED_AFTER_ENTRY"]
     close_ids = {(v["strategy_id"], v["ticker"], v["entry_ts"])
                  for v in close["violations"]}
     valid_graded = [row for row in graded
@@ -389,6 +444,10 @@ def summarize_strategy(strategy_id: str, rows: list[dict], *, resamples: int,
         "preclose_evidence": "FAIL" if strategy_close["all_rows"] else (
             "NOT_EVALUABLE" if strategy_close["missing_close_rows"] else "PASS"),
         "provenance": provenance["status"],
+        "settlement_observation": (
+            "FAIL" if observation["invalid"] or observation["not_after_entry"] else
+            "NOT_EVALUABLE" if observation["missing"] else "PASS"
+        ),
         "fill_coverage": "PASS" if not unverified else "NOT_EVALUABLE",
         "verified_sample": "PASS" if len(verified) >= MIN_VERIFIED_SAMPLE else "NOT_EVALUABLE",
         "positive_verified_pnl": ("NOT_EVALUABLE" if verified_net is None else
@@ -407,6 +466,9 @@ def summarize_strategy(strategy_id: str, rows: list[dict], *, resamples: int,
                                         concentration["top_topic_gross_win_share"])
                           <= MAX_CONCENTRATION_SHARE else "FAIL"),
     }
+    # This dictionary is itself a published diagnostic row; keep its provenance
+    # explicit for the repository-wide row auditor as well as the strategy row.
+    checks["source_url"] = OFFICIAL_MARKETS_URL
     if any(value == "FAIL" for value in checks.values()) or (net is not None and net <= 0):
         status = "FAIL"
     elif any(value == "NOT_EVALUABLE" for value in checks.values()):
@@ -422,8 +484,11 @@ def summarize_strategy(strategy_id: str, rows: list[dict], *, resamples: int,
         "fee_schedule_url": FEE_SCHEDULE_URL,
         "source_note": "aggregate of recorded rows; official endpoints were not re-fetched by this audit",
         "counts": {"all_trades": len(rows), "graded": len(graded),
-                   "open": len(rows) - len(graded), "liquidity_checked_graded": len(verified),
+                   "open": len(rows) - len(graded),
+                   "liquidity_checked_graded": len(liquidity_checked),
                    "liquidity_unverified_graded": len(unverified),
+                   "observation_unverified_graded": len(observation_unverified),
+                   "fully_verified_graded": len(verified),
                    "valid_preclose_graded": len(valid_graded)},
         "all_recorded_graded": {
             "net_pnl_cents": net, "entry_stake_cents": entry_stake,
@@ -444,6 +509,8 @@ def summarize_strategy(strategy_id: str, rows: list[dict], *, resamples: int,
             "luck": luck_diagnostic(verified) if verified else None,
         },
         "close_time": strategy_close,
+        "settlement_observation": {k: v for k, v in observation.items() if k != "violations"},
+        "settlement_observation_violations": observation["violations"],
         "provenance": provenance,
         "independent_checks_not_frozen_gates": checks,
         "limitations": [
@@ -470,6 +537,7 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
 def correlation_audit(strategies: list[str], rows: list[dict], close: dict) -> list[dict]:
     invalid = {(v["strategy_id"], v["ticker"], v["entry_ts"]) for v in close["violations"]}
     eligible = [row for row in rows if row["_graded"]
+                and row["_observation_status"] == "VERIFIED_AFTER_ENTRY"
                 and (row["strategy_id"], row["ticker"], row["entry_ts"]) not in invalid]
     output = []
     for i, left in enumerate(strategies):
@@ -509,7 +577,21 @@ def build_audit(replay_doc: dict, resolutions: dict[str, dict], *, label: str,
                                     bonferroni_k=len(strategies), close=close)
                  for i, strategy_id in enumerate(strategies)]
     graded = [row for row in rows if row["_graded"]]
+    observation = settlement_observation_audit(graded)
     irregularities = []
+    if observation["invalid"] or observation["not_after_entry"]:
+        irregularities.append({
+            "id": "SETTLE-001", "severity": "critical",
+            "count": observation["invalid"] + observation["not_after_entry"],
+            "detail": "graded result observation is invalid or not strictly after entry",
+            "source_url": OFFICIAL_MARKETS_URL,
+        })
+    if observation["missing"]:
+        irregularities.append({
+            "id": "SETTLE-002", "severity": "high", "count": observation["missing"],
+            "detail": "graded result observation time is missing; ordering is unverified",
+            "source_url": OFFICIAL_MARKETS_URL,
+        })
     if close["count"]:
         irregularities.append({"id": "CLOSE-001", "severity": "critical",
                                "count": close["count"],
@@ -549,6 +631,8 @@ def build_audit(replay_doc: dict, resolutions: dict[str, dict], *, label: str,
                    "trading_authorized": 0},
         "close_time_audit": {k: v for k, v in close.items() if k != "violations"},
         "close_time_violations": close["violations"],
+        "settlement_observation_audit": {k: v for k, v in observation.items() if k != "violations"},
+        "settlement_observation_violations": observation["violations"],
         "strategies": summaries,
         "correlations": correlation_audit(strategies, rows, close),
         "irregularities": irregularities,
@@ -558,6 +642,7 @@ def build_audit(replay_doc: dict, resolutions: dict[str, dict], *, label: str,
             "luck_null": "purchased-side ask is true probability; expected net is negative fee",
             "concentration": "gross winning PnL by UTC day and observed topic; limit 0.80",
             "verified_fill": "fill_quality=liquidity_checked and recorded size_at_ask>=1",
+            "settlement_observation": "graded result timestamp must be strictly after entry; missing/invalid evidence cannot pass",
             "status": "RESEARCH_PASS_ONLY never authorizes trading; FAIL includes nonpositive all-recorded net",
         },
         "limitations": [

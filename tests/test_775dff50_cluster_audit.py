@@ -178,6 +178,30 @@ def test_correlation_uses_common_units_and_flags_zero_variance():
     assert {row["common"] for row in correlations} == {6}
 
 
+def test_missing_settlement_observation_prevents_research_pass():
+    rows = [trade(i, day=i % 10, topic="A" if i % 2 else "B") for i in range(40)]
+    rows[0]["settlement_observed_at"] = None
+    result = build_audit(replay(rows), resolutions(rows), label="TEST", resamples=500)
+    summary = result["strategies"][0]
+    assert summary["independent_checks_not_frozen_gates"]["settlement_observation"] == "NOT_EVALUABLE"
+    assert summary["counts"]["observation_unverified_graded"] == 1
+    assert summary["status"] != "RESEARCH_PASS_ONLY"
+    assert result["settlement_observation_audit"]["missing"] == 1
+    assert any(i["id"] == "SETTLE-002" for i in result["irregularities"])
+
+
+def test_preentry_settlement_observation_is_critical_and_not_verified():
+    rows = [trade(i, day=i % 10, topic="A" if i % 2 else "B") for i in range(40)]
+    rows[0]["settlement_observed_at"] = rows[0]["entry_ts"]
+    result = build_audit(replay(rows), resolutions(rows), label="TEST", resamples=500)
+    summary = result["strategies"][0]
+    assert summary["independent_checks_not_frozen_gates"]["settlement_observation"] == "FAIL"
+    assert summary["counts"]["fully_verified_graded"] == 39
+    assert summary["status"] == "FAIL"
+    assert result["settlement_observation_audit"]["not_after_entry"] == 1
+    assert any(i["id"] == "SETTLE-001" for i in result["irregularities"])
+
+
 def test_empty_replay_is_not_a_vacuous_pass():
     with pytest.raises(ValueError, match="at least one"):
         build_audit({"results": []}, {}, label="EMPTY")

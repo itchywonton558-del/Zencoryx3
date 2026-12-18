@@ -1,0 +1,799 @@
+{
+ "schema": "cluster-audit/1",
+ "generated_at": "2026-12-18T22:47:49Z",
+ "label": "AFTER_CLOSE_GUARD",
+ "data_class": "RECORDED-REPLAY-AUDIT",
+ "trading_authorized": false,
+ "publishable_as_bet": false,
+ "source": {
+  "replay_ref": "arena/775dff50 close+observation guards on 202d608fc91ffbd1d0f64fcbd235dd918dc818be inputs",
+  "replay_doc_sha256": "143d64d6c4e07fa0c1a9538abb3be245bb779095e715a700fdde063106fd1aa6",
+  "replay_code_sha256": "9c5f69c9df6d11f6a914f4c60aa09ecb7d2de96ef4cf6ca727e14be54e3fbb01",
+  "report_path": "data/marketlab/report.json",
+  "report_sha256": "caac5b0b9858f07734bbe2c34ca68bc430193bac88b521ed49e4b5d7b1a283ce",
+  "resolutions_path": "data/marketlab/resolutions.json",
+  "resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
+  "inputs_fingerprint": "d758b614cea19390c06768021563e69892c277c0d251375b2d12840c1e0bc9ff"
+ },
+ "official_sources": [
+  "https://demo-api.kalshi.co/trade-api/v2/markets",
+  "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+ ],
+ "source_note": "URLs identify recorded evidence; this offline audit did not re-fetch them",
+ "coverage": {
+  "trades": 2044,
+  "graded": 265,
+  "open": 1779,
+  "strategies": 4
+ },
+ "totals": {
+  "net_pnl_cents": -1800.69,
+  "research_pass_only": 0,
+  "trading_authorized": 0
+ },
+ "close_time_audit": {
+  "count": 0,
+  "graded_count": 0,
+  "invalid_graded_pnl_cents": 0.0,
+  "missing_close_rows": 1772,
+  "missing_close_by_strategy": {
+   "jump_fade_v1": 205,
+   "longshot_fade_v1": 1124,
+   "mean_reversion_v1": 176,
+   "momentum_v1": 267
+  },
+  "invalid_close_rows": 0
+ },
+ "close_time_violations": [],
+ "settlement_observation_audit": {
+  "graded": 265,
+  "verified_after_entry": 265,
+  "missing": 0,
+  "invalid": 0,
+  "not_after_entry": 0,
+  "unverified_rows": 0
+ },
+ "settlement_observation_violations": [],
+ "strategies": [
+  {
+   "strategy_id": "jump_fade_v1",
+   "status": "FAIL",
+   "trading_authorized": false,
+   "publishable_as_bet": false,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+   "source_note": "aggregate of recorded rows; official endpoints were not re-fetched by this audit",
+   "counts": {
+    "all_trades": 266,
+    "graded": 59,
+    "open": 207,
+    "liquidity_checked_graded": 12,
+    "liquidity_unverified_graded": 47,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 12,
+    "valid_preclose_graded": 59
+   },
+   "all_recorded_graded": {
+    "net_pnl_cents": -334.88,
+    "entry_stake_cents": 2474.0,
+    "fees_cents": 60.88,
+    "capital_at_risk_including_fees_cents": 2534.88,
+    "roi_on_entry_stake": -0.13536,
+    "roi_on_capital_including_fees": -0.132109,
+    "net_excluding_close_violations_cents": -334.88,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 3,
+     "resamples": 5000,
+     "seed": 20261218,
+     "ci95_lb": -1327.89,
+     "ci95_ub": 234.75,
+     "bonferroni_lb": -1327.89,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters"
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -60.88,
+     "centered_net_cents": -274.0,
+     "iid_z": -0.9309,
+     "utc_day_cluster_z": -0.6569,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": false,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "liquidity_checked_only": {
+    "net_pnl_cents": 112.22,
+    "entry_stake_cents": 375.0,
+    "fees_cents": 12.78,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 2,
+     "resamples": 5000,
+     "seed": 20261219,
+     "ci95_lb": -2.38,
+     "ci95_ub": 226.82,
+     "bonferroni_lb": -2.38,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters"
+    },
+    "chronological_split": {
+     "first_n": 6,
+     "second_n": 6,
+     "first_net_cents": 48.41,
+     "second_net_cents": 63.81,
+     "split_at": "2026-12-17T04:33:44Z",
+     "reason": null
+    },
+    "concentration": {
+     "top_day_gross_win_share": 0.628172,
+     "top_topic_gross_win_share": 0.382318,
+     "best_trade_gross_win_share": 0.252284,
+     "net_without_best_day_cents": -1.19,
+     "net_without_best_trade_cents": 30.21,
+     "gross_positive_pnl_cents": 325.07,
+     "limit": 0.8
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -12.78,
+     "centered_net_cents": 125.0,
+     "iid_z": 0.927,
+     "utc_day_cluster_z": 1.0659,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": false,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "close_time": {
+    "all_rows": 0,
+    "graded_rows": 0,
+    "missing_close_rows": 205
+   },
+   "settlement_observation": {
+    "graded": 59,
+    "verified_after_entry": 59,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
+   "provenance": {
+    "gaps": {
+     "entry_retrieval_time_missing": 24
+    },
+    "nonofficial_url_rows": 0,
+    "status": "NOT_EVALUABLE"
+   },
+   "independent_checks_not_frozen_gates": {
+    "preclose_evidence": "NOT_EVALUABLE",
+    "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
+    "fill_coverage": "NOT_EVALUABLE",
+    "verified_sample": "NOT_EVALUABLE",
+    "positive_verified_pnl": "PASS",
+    "verified_cluster_ci": "FAIL",
+    "verified_bonferroni_ci": "FAIL",
+    "chronological_halves": "PASS",
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+   },
+   "limitations": [
+    "UTC-day clustering is conservative but does not prove event-level independence.",
+    "Liquidity-checked rows are a subset, not a correction or reweighting of unverified fills.",
+    "Bootstrap and z diagnostics do not prove a stable future edge or exchange execution.",
+    "Freeze chronology and complete history require Git/exchange evidence outside this computation."
+   ]
+  },
+  {
+   "strategy_id": "longshot_fade_v1",
+   "status": "FAIL",
+   "trading_authorized": false,
+   "publishable_as_bet": false,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+   "source_note": "aggregate of recorded rows; official endpoints were not re-fetched by this audit",
+   "counts": {
+    "all_trades": 1212,
+    "graded": 87,
+    "open": 1125,
+    "liquidity_checked_graded": 1,
+    "liquidity_unverified_graded": 86,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 1,
+    "valid_preclose_graded": 87
+   },
+   "all_recorded_graded": {
+    "net_pnl_cents": -587.32,
+    "entry_stake_cents": 8258.9,
+    "fees_cents": 28.42,
+    "capital_at_risk_including_fees_cents": 8287.32,
+    "roi_on_entry_stake": -0.071114,
+    "roi_on_capital_including_fees": -0.07087,
+    "net_excluding_close_violations_cents": -587.32,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 3,
+     "resamples": 5000,
+     "seed": 20262227,
+     "ci95_lb": -1877.94,
+     "ci95_ub": 93.6,
+     "bonferroni_lb": -1877.94,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters"
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -28.42,
+     "centered_net_cents": -558.9,
+     "iid_z": -2.7868,
+     "utc_day_cluster_z": -0.9075,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": false,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "liquidity_checked_only": {
+    "net_pnl_cents": 0.09,
+    "entry_stake_cents": 99.9,
+    "fees_cents": 0.01,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 1,
+     "resamples": 5000,
+     "seed": 20262228,
+     "ci95_lb": null,
+     "ci95_ub": null,
+     "bonferroni_lb": null,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters",
+     "reason": "fewer than two UTC-day clusters"
+    },
+    "chronological_split": {
+     "first_n": 0,
+     "second_n": 1,
+     "first_net_cents": null,
+     "second_net_cents": null,
+     "reason": "fewer than 10 graded rows"
+    },
+    "concentration": {
+     "top_day_gross_win_share": 1.0,
+     "top_topic_gross_win_share": 1.0,
+     "best_trade_gross_win_share": 1.0,
+     "net_without_best_day_cents": 0.0,
+     "net_without_best_trade_cents": 0.0,
+     "gross_positive_pnl_cents": 0.09,
+     "limit": 0.8
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -0.01,
+     "centered_net_cents": 0.1,
+     "iid_z": 0.0316,
+     "utc_day_cluster_z": null,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": null,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "close_time": {
+    "all_rows": 0,
+    "graded_rows": 0,
+    "missing_close_rows": 1124
+   },
+   "settlement_observation": {
+    "graded": 87,
+    "verified_after_entry": 87,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
+   "provenance": {
+    "gaps": {
+     "entry_retrieval_time_missing": 45
+    },
+    "nonofficial_url_rows": 0,
+    "status": "NOT_EVALUABLE"
+   },
+   "independent_checks_not_frozen_gates": {
+    "preclose_evidence": "NOT_EVALUABLE",
+    "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
+    "fill_coverage": "NOT_EVALUABLE",
+    "verified_sample": "NOT_EVALUABLE",
+    "positive_verified_pnl": "PASS",
+    "verified_cluster_ci": "NOT_EVALUABLE",
+    "verified_bonferroni_ci": "NOT_EVALUABLE",
+    "chronological_halves": "NOT_EVALUABLE",
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+   },
+   "limitations": [
+    "UTC-day clustering is conservative but does not prove event-level independence.",
+    "Liquidity-checked rows are a subset, not a correction or reweighting of unverified fills.",
+    "Bootstrap and z diagnostics do not prove a stable future edge or exchange execution.",
+    "Freeze chronology and complete history require Git/exchange evidence outside this computation."
+   ]
+  },
+  {
+   "strategy_id": "mean_reversion_v1",
+   "status": "FAIL",
+   "trading_authorized": false,
+   "publishable_as_bet": false,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+   "source_note": "aggregate of recorded rows; official endpoints were not re-fetched by this audit",
+   "counts": {
+    "all_trades": 222,
+    "graded": 44,
+    "open": 178,
+    "liquidity_checked_graded": 10,
+    "liquidity_unverified_graded": 34,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 10,
+    "valid_preclose_graded": 44
+   },
+   "all_recorded_graded": {
+    "net_pnl_cents": -211.86,
+    "entry_stake_cents": 1965.0,
+    "fees_cents": 46.86,
+    "capital_at_risk_including_fees_cents": 2011.86,
+    "roi_on_entry_stake": -0.107817,
+    "roi_on_capital_including_fees": -0.105306,
+    "net_excluding_close_violations_cents": -211.86,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 2,
+     "resamples": 5000,
+     "seed": 20263236,
+     "ci95_lb": -289.16,
+     "ci95_ub": -134.56,
+     "bonferroni_lb": -289.16,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters"
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -46.86,
+     "centered_net_cents": -165.0,
+     "iid_z": -0.639,
+     "utc_day_cluster_z": -1.3265,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": false,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "liquidity_checked_only": {
+    "net_pnl_cents": 66.31,
+    "entry_stake_cents": 323.0,
+    "fees_cents": 10.69,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 1,
+     "resamples": 5000,
+     "seed": 20263237,
+     "ci95_lb": null,
+     "ci95_ub": null,
+     "bonferroni_lb": null,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters",
+     "reason": "fewer than two UTC-day clusters"
+    },
+    "chronological_split": {
+     "first_n": 5,
+     "second_n": 5,
+     "first_net_cents": 6.14,
+     "second_net_cents": 60.17,
+     "split_at": "2026-12-17T03:39:06Z",
+     "reason": null
+    },
+    "concentration": {
+     "top_day_gross_win_share": 1.0,
+     "top_topic_gross_win_share": 0.705852,
+     "best_trade_gross_win_share": 0.30184,
+     "net_without_best_day_cents": -0.0,
+     "net_without_best_trade_cents": -15.7,
+     "gross_positive_pnl_cents": 271.7,
+     "limit": 0.8
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -10.69,
+     "centered_net_cents": 77.0,
+     "iid_z": 0.6245,
+     "utc_day_cluster_z": null,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": null,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "close_time": {
+    "all_rows": 0,
+    "graded_rows": 0,
+    "missing_close_rows": 176
+   },
+   "settlement_observation": {
+    "graded": 44,
+    "verified_after_entry": 44,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
+   "provenance": {
+    "gaps": {
+     "entry_retrieval_time_missing": 19
+    },
+    "nonofficial_url_rows": 0,
+    "status": "NOT_EVALUABLE"
+   },
+   "independent_checks_not_frozen_gates": {
+    "preclose_evidence": "NOT_EVALUABLE",
+    "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
+    "fill_coverage": "NOT_EVALUABLE",
+    "verified_sample": "NOT_EVALUABLE",
+    "positive_verified_pnl": "PASS",
+    "verified_cluster_ci": "NOT_EVALUABLE",
+    "verified_bonferroni_ci": "NOT_EVALUABLE",
+    "chronological_halves": "PASS",
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+   },
+   "limitations": [
+    "UTC-day clustering is conservative but does not prove event-level independence.",
+    "Liquidity-checked rows are a subset, not a correction or reweighting of unverified fills.",
+    "Bootstrap and z diagnostics do not prove a stable future edge or exchange execution.",
+    "Freeze chronology and complete history require Git/exchange evidence outside this computation."
+   ]
+  },
+  {
+   "strategy_id": "momentum_v1",
+   "status": "FAIL",
+   "trading_authorized": false,
+   "publishable_as_bet": false,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+   "source_note": "aggregate of recorded rows; official endpoints were not re-fetched by this audit",
+   "counts": {
+    "all_trades": 344,
+    "graded": 75,
+    "open": 269,
+    "liquidity_checked_graded": 17,
+    "liquidity_unverified_graded": 58,
+    "observation_unverified_graded": 0,
+    "fully_verified_graded": 17,
+    "valid_preclose_graded": 75
+   },
+   "all_recorded_graded": {
+    "net_pnl_cents": -666.63,
+    "entry_stake_cents": 5099.0,
+    "fees_cents": 67.63,
+    "capital_at_risk_including_fees_cents": 5166.63,
+    "roi_on_entry_stake": -0.130737,
+    "roi_on_capital_including_fees": -0.129026,
+    "net_excluding_close_violations_cents": -666.63,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 3,
+     "resamples": 5000,
+     "seed": 20264245,
+     "ci95_lb": -1466.31,
+     "ci95_ub": -20.85,
+     "bonferroni_lb": -1466.31,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters"
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -67.63,
+     "centered_net_cents": -599.0,
+     "iid_z": -1.9319,
+     "utc_day_cluster_z": -1.2547,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": false,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "liquidity_checked_only": {
+    "net_pnl_cents": -227.7,
+    "entry_stake_cents": 1110.0,
+    "fees_cents": 17.7,
+    "utc_day_cluster_bootstrap": {
+     "clusters": 2,
+     "resamples": 5000,
+     "seed": 20264246,
+     "ci95_lb": -272.2,
+     "ci95_ub": -183.2,
+     "bonferroni_lb": -272.2,
+     "bonferroni_alpha": 0.0125,
+     "method": "nearest-rank percentile bootstrap of total PnL over UTC entry-day clusters"
+    },
+    "chronological_split": {
+     "first_n": 8,
+     "second_n": 9,
+     "first_net_cents": -75.24,
+     "second_net_cents": -152.46,
+     "split_at": "2026-12-17T04:40:11Z",
+     "reason": null
+    },
+    "concentration": {
+     "top_day_gross_win_share": 0.992171,
+     "top_topic_gross_win_share": 0.41176,
+     "best_trade_gross_win_share": 0.271139,
+     "net_without_best_day_cents": -136.1,
+     "net_without_best_trade_cents": -292.12,
+     "gross_positive_pnl_cents": 237.59,
+     "limit": 0.8
+    },
+    "luck": {
+     "null": "purchased-side ask is the true probability; expected net equals negative fee",
+     "expected_net_cents": -17.7,
+     "centered_net_cents": -210.0,
+     "iid_z": -1.3241,
+     "utc_day_cluster_z": -1.4018,
+     "noise_band_abs_z": 3.0,
+     "outside_noise_band": false,
+     "team_z": null,
+     "team_flag": "UNVERIFIED: source rows do not provide a verified team mapping; not inferred",
+     "interpretation": "diagnostic only; a z-score alone does not establish skill or causation"
+    }
+   },
+   "close_time": {
+    "all_rows": 0,
+    "graded_rows": 0,
+    "missing_close_rows": 267
+   },
+   "settlement_observation": {
+    "graded": 75,
+    "verified_after_entry": 75,
+    "missing": 0,
+    "invalid": 0,
+    "not_after_entry": 0,
+    "unverified_rows": 0
+   },
+   "settlement_observation_violations": [],
+   "provenance": {
+    "gaps": {
+     "entry_retrieval_time_missing": 35
+    },
+    "nonofficial_url_rows": 0,
+    "status": "NOT_EVALUABLE"
+   },
+   "independent_checks_not_frozen_gates": {
+    "preclose_evidence": "NOT_EVALUABLE",
+    "provenance": "NOT_EVALUABLE",
+    "settlement_observation": "PASS",
+    "fill_coverage": "NOT_EVALUABLE",
+    "verified_sample": "NOT_EVALUABLE",
+    "positive_verified_pnl": "FAIL",
+    "verified_cluster_ci": "FAIL",
+    "verified_bonferroni_ci": "FAIL",
+    "chronological_halves": "FAIL",
+    "concentration": "NOT_EVALUABLE",
+    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+   },
+   "limitations": [
+    "UTC-day clustering is conservative but does not prove event-level independence.",
+    "Liquidity-checked rows are a subset, not a correction or reweighting of unverified fills.",
+    "Bootstrap and z diagnostics do not prove a stable future edge or exchange execution.",
+    "Freeze chronology and complete history require Git/exchange evidence outside this computation."
+   ]
+  }
+ ],
+ "correlations": [
+  {
+   "a": "jump_fade_v1",
+   "b": "longshot_fade_v1",
+   "unit": "ticker",
+   "common": 31,
+   "pearson": 0.075601,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "jump_fade_v1",
+   "b": "longshot_fade_v1",
+   "unit": "utc_day",
+   "common": 3,
+   "pearson": -0.597416,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "jump_fade_v1",
+   "b": "mean_reversion_v1",
+   "unit": "ticker",
+   "common": 44,
+   "pearson": 0.938739,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "jump_fade_v1",
+   "b": "mean_reversion_v1",
+   "unit": "utc_day",
+   "common": 2,
+   "pearson": 1.0,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "jump_fade_v1",
+   "b": "momentum_v1",
+   "unit": "ticker",
+   "common": 59,
+   "pearson": -0.588013,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "jump_fade_v1",
+   "b": "momentum_v1",
+   "unit": "utc_day",
+   "common": 3,
+   "pearson": -0.264025,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "longshot_fade_v1",
+   "b": "mean_reversion_v1",
+   "unit": "ticker",
+   "common": 24,
+   "pearson": 0.069772,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "longshot_fade_v1",
+   "b": "mean_reversion_v1",
+   "unit": "utc_day",
+   "common": 2,
+   "pearson": -1.0,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "longshot_fade_v1",
+   "b": "momentum_v1",
+   "unit": "ticker",
+   "common": 46,
+   "pearson": 0.126667,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "longshot_fade_v1",
+   "b": "momentum_v1",
+   "unit": "utc_day",
+   "common": 3,
+   "pearson": 0.931208,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "mean_reversion_v1",
+   "b": "momentum_v1",
+   "unit": "ticker",
+   "common": 44,
+   "pearson": -0.576331,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  },
+  {
+   "a": "mean_reversion_v1",
+   "b": "momentum_v1",
+   "unit": "utc_day",
+   "common": 2,
+   "pearson": -1.0,
+   "reason": null,
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
+   "note": "descriptive pairwise correlation of valid recorded graded PnL; not independence proof"
+  }
+ ],
+ "irregularities": [
+  {
+   "id": "CLOSE-002",
+   "severity": "high",
+   "count": 1772,
+   "detail": "close time missing; pre-close execution cannot be proven",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "PROV-jump_fade_v1",
+   "severity": "high",
+   "count": 24,
+   "detail": "entry/settlement provenance incomplete or nonofficial",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "LIQ-jump_fade_v1",
+   "severity": "high",
+   "count": 47,
+   "detail": "graded fills without recorded ask depth; excluded from checked-only metrics",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "PROV-longshot_fade_v1",
+   "severity": "high",
+   "count": 45,
+   "detail": "entry/settlement provenance incomplete or nonofficial",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "LIQ-longshot_fade_v1",
+   "severity": "high",
+   "count": 86,
+   "detail": "graded fills without recorded ask depth; excluded from checked-only metrics",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "PROV-mean_reversion_v1",
+   "severity": "high",
+   "count": 19,
+   "detail": "entry/settlement provenance incomplete or nonofficial",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "LIQ-mean_reversion_v1",
+   "severity": "high",
+   "count": 34,
+   "detail": "graded fills without recorded ask depth; excluded from checked-only metrics",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "PROV-momentum_v1",
+   "severity": "high",
+   "count": 35,
+   "detail": "entry/settlement provenance incomplete or nonofficial",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  },
+  {
+   "id": "LIQ-momentum_v1",
+   "severity": "high",
+   "count": 58,
+   "detail": "graded fills without recorded ask depth; excluded from checked-only metrics",
+   "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets"
+  }
+ ],
+ "methodology": {
+  "cluster": "UTC entry day; whole clusters resampled with replacement",
+  "multiple_testing": "Bonferroni lower bootstrap quantile at alpha=0.05/k across audited strategies",
+  "luck_null": "purchased-side ask is true probability; expected net is negative fee",
+  "concentration": "gross winning PnL by UTC day and observed topic; limit 0.80",
+  "verified_fill": "fill_quality=liquidity_checked and recorded size_at_ask>=1",
+  "settlement_observation": "graded result timestamp must be strictly after entry; missing/invalid evidence cannot pass",
+  "status": "RESEARCH_PASS_ONLY never authorizes trading; FAIL includes nonpositive all-recorded net"
+ },
+ "limitations": [
+  "No network verification, order placement, account authentication, or real-money inference.",
+  "Recorded demo prices are play-money evidence, not DraftKings prices or realizable sportsbook edge.",
+  "Open trades are excluded from PnL; selective settlement can still bias a small resolved sample.",
+  "Team-level luck and causal jump attribution remain blank when verified mappings are absent.",
+  "A complete replay document is required; the published report's truncated trade sample is insufficient."
+ ]
+}
