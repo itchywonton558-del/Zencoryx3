@@ -402,6 +402,45 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                                          gflight.encode(), FLIGHT_CAP_BYTES))
             out["pages"].append(rec)
 
+    # ---- 4) Game Book PDF of the FINAL game (observed: gameSummary.
+    # gameBookUrl is non-null only on finished games; the PDF carries the
+    # quarter-by-quarter team table and per-player RUSHING/PASSING/PASS
+    # RECEIVING tables — captured as pypdf text, the exact bytes the parser
+    # will see). ----
+    final_game = next(
+        (r for r in out["pages"]
+         if r.get("game_slug")
+         and (r.get("raw_file") or "").endswith("nfl_game_final.html")
+         and "tab=" not in r["url"]),
+        None)
+    if final_game and final_game.get("ok"):
+        gf = _fetch(final_game["url"], fetch_fn=fetch_fn)
+        if gf["ok"]:
+            gflight = extract_flight_text(_decode(gf["body"]))
+            m = re.search(r'"gameBookUrl":"(https://static\.www\.nfl\.com/[^"]+\.pdf)"',
+                          gflight)
+            if m:
+                pdf_url = m.group(1)
+                pf = _fetch(pdf_url, fetch_fn=fetch_fn, max_bytes=8_000_000)
+                prec: dict[str, Any] = {
+                    "url": pdf_url, "status": pf["status"], "ok": pf["ok"],
+                    "sha256": pf["sha256"], "bytes": pf["content_length"],
+                    "error": pf["error"], "kind": "gamebook_pdf",
+                }
+                if pf["ok"]:
+                    try:
+                        import io
+                        from pypdf import PdfReader  # type: ignore
+                        reader = PdfReader(io.BytesIO(pf["body"]))
+                        text = "\f".join((pg.extract_text() or "")
+                                          for pg in reader.pages)
+                        prec["pages"] = len(reader.pages)
+                        prec.update(_save_raw("nfl_gamebook_final.txt",
+                                              text.encode(), FLIGHT_CAP_BYTES))
+                    except Exception as exc:  # noqa: BLE001 - fail-closed
+                        prec["error"] = f"pypdf: {type(exc).__name__}: {exc}"
+                out["pages"].append(prec)
+
     _write_json(SHAPES_PATH, out)
     return out
 
