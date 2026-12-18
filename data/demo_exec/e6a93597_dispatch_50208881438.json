@@ -1,0 +1,99 @@
+{
+ "session": "arena/e6a93597",
+ "branch": "main",
+ "mode": "dry",
+ "run_id": "50208881438",
+ "ts": "2026-12-18T02:23:33Z",
+ "channel": "e6a93597-relay.yml",
+ "relay_http": "200",
+ "relay_result": {
+  "ok": true,
+  "mode": "kalshi-demo-signed",
+  "dry_run": true,
+  "executed_at": "2026-12-18T02:22:52.036Z",
+  "strategy": {
+   "id": "XVENUE_ML_v1",
+   "preregistration": "strategies/demo_lab/xvenue_ml_v1.json @ sha256:5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1",
+   "demo_rule": "net edge >= 0.05 after taker fee, <= 10 contracts, <= $10, pre-game only, one order per market per day"
+  },
+  "host": "supabase-edge",
+  "gates": {
+   "trades_enabled": true,
+   "credentials_configured": true,
+   "balance_http": 200,
+   "balance_ok": true,
+   "positions_http": 200,
+   "open_contracts": 0,
+   "positions_cap_ok": true,
+   "orders_http": 200,
+   "universe_KXNBAGAME": 200,
+   "universe_KXNFLGAME": 200,
+   "universe_KXNCAAFGAME": 200,
+   "signal_present": false
+  },
+  "candidates": [
+   {
+    "event_ticker": "KXNCAAFGAME-26DEC18CONNFAU",
+    "candidates": [],
+    "notes": [],
+    "devig": {
+     "away": 0.5324675324675325,
+     "home": 0.4675324675324676,
+     "vig": 0.04336043360433606
+    },
+    "dk": {
+     "away_ml": "-125",
+     "home_ml": "+105",
+     "layout": "week_page_v1"
+    }
+   }
+  ],
+  "refusals": [
+   "dk_render:KXNCAAFGAME-26DEC18CINALA",
+   "no_qualifying_signal"
+  ],
+  "dk": [
+   {
+    "event": "KXNCAAFGAME-26DEC18CONNFAU",
+    "dk_event": "35157460",
+    "result": "week_page_v1",
+    "attempts": [
+     {
+      "attempt": 1,
+      "ok": true,
+      "parsed": false
+     },
+     {
+      "attempt": 2,
+      "ok": true,
+      "parsed": false
+     },
+     {
+      "fallback": "leagues/football/ncaaf",
+      "ok": true,
+      "layout": "week_page_v1"
+     }
+    ]
+   },
+   {
+    "event": "KXNCAAFGAME-26DEC18CINALA",
+    "dk_event": "35159059",
+    "result": "no_signal",
+    "attempts": [
+     {
+      "attempt": 1,
+      "ok": true,
+      "parsed": false
+     },
+     {
+      "fallback": "leagues/football/ncaaf",
+      "skipped": "deadline"
+     }
+    ]
+   }
+  ],
+  "ordered": null
+ },
+ "settlement_poll": [],
+ "orders_tracked": 0
+}
