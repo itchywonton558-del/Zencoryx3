@@ -3654,9 +3654,14 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 |---|---|---|---|
 | 1BC-01 | NBA CDN freshness fixture repair and stale-schedule fail-closed regression | combined fixture repair done in PR #163; additional stale regression in follow-up PR #165 | `tests/test_nba_cdn.py` (only the new stale test in this follow-up) |
 | 1BC-02 | Atomic live-console refresh and deployment | done in PR #163; Pages run `50402908574` succeeded | no files in this follow-up; owner PR #163 |
-| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | in progress | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
-| 1BC-04 | Handoff: make the demo-summary safety assertion valid for both authenticated and unauthenticated observed states, requiring reconciliation when authenticated | in progress | `tests/test_a8bcc84c_demo_safety.py` |
+| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | local verification done; PR #165 ready for final CI/merge | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
+| 1BC-04 | Handoff: make the demo-summary safety assertion valid for both authenticated and unauthenticated observed states, requiring reconciliation when authenticated | done; focused 11 tests and full 701 tests + 15 subtests passed | `tests/test_a8bcc84c_demo_safety.py` |
 
 **1BC-04 handoff:** the file's last commit was `5000337826` at 2026-12-18T02:59:35Z, over 60 minutes ago, and no open PR touches it. Only the test is in scope; the observed demo summary, workflows, runner, credentials, and orders are not changed.
+
+### 1BC verification (2026-12-18T22:41Z)
+- Focused demo-safety + NBA tests: **11 passed**. Full Python suites: **701 passed, 15 subtests passed**.
+- `pipeline.cli check-site`: ok, 32 pages, 28/28 JSON, zero secret hits, ledger and eight preregistrations verified. Headless smoke: all 32 pages clean; tracker, browser ledger, and link checks passed.
+- No demo data, workflow, credential, strategy, or order behavior was changed by 1BC-04.
 
 Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
