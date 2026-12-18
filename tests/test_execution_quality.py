@@ -208,9 +208,21 @@ def test_depth_buckets_are_not_marked_informative_on_six_rows(doc):
 
 # ---------------------------------------------------------------- reproducibility
 def test_committed_json_matches_a_fresh_build(doc):
+    """The published document must match a rebuild of its own recorded inputs.
+
+    The demo runner appends to `trades.jsonl` and rewrites `summary.json` on its own cadence, so a
+    byte comparison against a document built minutes ago would fail on every push to main for a
+    reason that has nothing to do with this code. When the input fingerprints have moved the test
+    skips and names the re-run command — the policy this repository already states in
+    `tests/test_time_price_robustness.py` — and a stale *builder* (inputs unchanged, output
+    different) still fails.
+    """
     if not os.path.exists(COMMITTED):
         pytest.skip("published JSON not built yet")
     committed = json.load(open(COMMITTED, encoding="utf-8"))
+    if committed.get("inputs") != doc.get("inputs"):
+        pytest.skip("demo inputs moved ahead of docs/data/execution_quality.json — "
+                    "re-run: python3 scripts/build_execution_report.py")
     for key in committed:
         if key == "generated_at":
             continue
