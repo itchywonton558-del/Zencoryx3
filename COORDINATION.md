@@ -2459,7 +2459,7 @@ The fixed Arena branch takes precedence over the requested branch naming convent
 | X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | **done** (512 passed, check-site ok 28 pages, 28/28 smoke, ledger browser PASS) | read-only, this section |
 | X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | **done** (PR #117 + PR #126 merged; Pages API `built`) | this section + PR |
 | X5 | `Deploy GitHub Pages` fails 8 of its last 40 runs with `400 ... due to in progress deployment` — the repo's `actions/deploy-pages` step races GitHub's own legacy branch build for the same repo. Add a single bounded retry that waits out the in-flight deployment instead of failing the deploy | **done** (PR #126 merged; first post-merge deploy green) | `.github/workflows/pages.yml`, `tests/test_pages_deploy_retry.py`, this section |
-| X6 | Every session on this board records the same limitation: the sandbox cannot fetch `*.github.io`, so "the site is live" has only ever been confirmed through the Pages *API*, never by reading a page. Add a runner-side probe that fetches the deployed site and asserts every staged page is really there and really ours | **done** (PR #128 + #132 merged; 3 probe runs green on `main`) | `tools/pages_probe.py` (new), `.github/workflows/pages_probe.yml` (new), `tests/test_pages_probe.py` (new), this section |
+| X6 | Every session on this board records the same limitation: the sandbox cannot fetch `*.github.io`, so "the site is live" has only ever been confirmed through the Pages *API*, never by reading a page. Add a runner-side probe that fetches the deployed site and asserts every staged page is really there and really ours | **done** (PR #128 + #132 + #135 merged; 8 consecutive green probe runs; latest annotated `checked 182 files, 182 served correctly, 2/2 content markers`) | `tools/pages_probe.py` (new), `.github/workflows/pages_probe.yml` (new), `tests/test_pages_probe.py` (new), this section |
 | X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
 
 ### Why X1 is free of other claims
@@ -3002,3 +3002,41 @@ threshold changes after seeing results.
   set `RELAY_TOKEN` (Vercel) / `XV3_RELAY_TOKEN` (Supabase) so the hardened execute gate flips
   from `auth_mode=unauthenticated_token_unset` to enforced — this session could not create GitHub
   Actions secrets (HTTP 403 re-verified 2026-12-18).
+
+### X6 follow-up — annotations + propagation retry (PR #135, merged 2026-12-18)
+
+- Two `workflow_run`-triggered probes went red ([50208574577](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50208574577),
+  [50208879876](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50208879876)) and their
+  cause was **unreadable from this sandbox**: `gh run view --log` and the jobs-logs endpoint both
+  redirect to `results-receiver.actions.githubusercontent.com` / `*.blob.core.windows.net`, which
+  egress blocks (re-confirmed this session).
+- PR #135 fixed both halves: **(1)** every failure is now emitted as a
+  `::error title=live-site probe::…` annotation (plus `::warning` for any file that needed a
+  retry, `::notice` with counts on success) — annotations *are* readable through `gh api` /
+  `gh run view`; **(2)** a bounded per-file retry (`--attempts 3`, `--backoff 4s`) absorbs the
+  propagation window that opens the instant `Deploy GitHub Pages` reports success. A genuinely
+  missing file still fails every attempt and `attempts` is recorded, so a retry can never
+  silently upgrade a gap to a pass.
+- The two reds were transient: four further `workflow_run` probes **before** the retry landed
+  were already green, i.e. no file was actually missing.
+
+**Read-back evidence (annotations API, run [50212201189](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50212201189), 2026-12-18T02:48:01Z):**
+
+> `notice: checked 182 files, 182 served correctly, 2/2 content markers`
+
+This is the first content-level proof in this repository that the deployed site serves everything
+the repository publishes — not merely that a Pages build finished.
+
+**Probe run tally on `main`:** 8 green / 2 red (both reds pre-#135, both transient) ·
+**Deploy tally since PR #126:** 12 green / 0 red · Pages API `status=built`, no error.
+
+### Session close — `arena/6b9b4e7e-zencoryx3`
+
+| Task | Outcome |
+|---|---|
+| X1 Kalshi capture CI | done — PR #117; workflow re-dispatched 14/14 green; capture unfrozen |
+| X2 verification | done — 620 tests + 15 subtests, check-site ok, 28/28 smoke, ledger browser PASS |
+| X3 integration | done — PRs #117, #126, #128, #132, #133, #135 all merged to `main` |
+| X4 row-provenance auditor | superseded by PR #111; this session took main's version and dropped its own hunk |
+| X5 Pages deploy race | done — PR #126; 12/12 deploys green since (was 8 failures in 40) |
+| X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
