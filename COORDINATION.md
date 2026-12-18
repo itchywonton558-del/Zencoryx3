@@ -4511,3 +4511,21 @@ CI follow-up for PR #161 head `e2b9d42`: CI rerun [50403221690](https://github.c
 
 - PR #182 base advanced with a scheduled demo snapshot to `605dda2`. Merged latest main, preserving all audit integration records and upstream logs through union resolution; CI reruns on this synchronized head.
 - Pre-push rebase after `605dda2` encountered another shared-board conflict while replaying a demo evidence handoff (`8efbdc8`). Aborted without losing the `971ce45` merge; remote feature tip is an ancestor. This shallow-history conflict is logged; push is fast-forward only.
+
+## Session arena/3fba5c19 — temporal price edge and resolved-history retention
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| Preserve captured quote history through resolution and add point-in-time temporal strategy readiness analysis | done | arena/3fba5c19 | temporal-research files and capture workflow |
+
+The S4 pre-close momentum protocol is frozen and SHA-locked at `PRE_REGISTRATIONS/S4-kalshi-preclose-momentum.md`. It compares recorded two-sided YES mids at T−120m and T−60m, requires quotes no more than 5 minutes old, enters at an observed ask / complement bid, excludes post-close observations, and evaluates chronological 70/30 development/holdout. Graduation gates require ≥200 holdout trades, ≥100 distinct events, ≥25 trades in each of three leagues, a positive event-cluster bootstrap lower 95% bound, and verified costs. No threshold tuning, pick, or order is authorized by this spec.
+
+The offline audit `scripts/temporal_research.py` reads only the Kalshi demo capture, and `docs/temporal-research.html` presents its results. In the initial 2026-12-18T22:17:37Z capture, there were 50 resolution rows, 0 same-ticker price histories, 0 candidate trades, and 1/6 gates passed. This is not evidence of profitability or evidence against the hypothesis. Collector retention carries only already observed points for tracked open markets or tickers present in the bounded settled feed. After integration with main, `.github/workflows/kalshi_sports.yml` runs the audit alongside the existing prop-board/live-console refresh and stages all resulting data files.
+
+Focused tests: 40 passed; page smoke and live sports assertions passed; site check at 33 pages/29 JSON/141 internal links/0 secret hits passed. Full test suite initially failed on stale console and another NBA collector fixture; main was subsequently advanced by other sessions that repaired/updated those files, so PR #166 was updated by merging current main and preserving their changes. No source values were inferred. No account credential was used; the private key pasted into chat remains exposed and should be rotated. Manual source/evidence URLs and hashes live in `docs/data/kalshi_sports.json` → `provenance`, `markets`, and `resolutions`; primary source base: https://external-api.demo.kalshi.co/trade-api/v2.
+
+PR #166 remains open pending fresh required checks after latest-main conflict resolution. The earlier stale-test failure is superseded by main's latest fixes, but this merged tree must still pass full CI before merge. Vercel's non-required check previously returned account build-rate-limit; no Vercel connector was used.
+
+### Follow-up PR sync (131b106)
+
+- PR #182 base advanced to `131b106` with a scheduled time/price rebuild. Merged latest main and preserved its capture record plus the PR #164 result. Shared conflict resolved by union; test reruns on the synchronized branch.
