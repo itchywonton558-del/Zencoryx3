@@ -2123,6 +2123,7 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 | X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
 | X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
 | X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+| X5 | `Deploy GitHub Pages` fails 8 of its last 40 runs with `400 ... due to in progress deployment` — the repo's `actions/deploy-pages` step races GitHub's own legacy branch build for the same repo. Add a single bounded retry that waits out the in-flight deployment instead of failing the deploy | claimed | `.github/workflows/pages.yml`, this section |
 | X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
 
 ### Why X1 is free of other claims
@@ -2188,6 +2189,16 @@ https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session
   Direct browser fetch is unavailable from this sandbox, so this confirmation uses Actions and
   the GitHub Pages API rather than an asserted page render.
   changes were reverted. Merge result and Pages deployment will be appended after the merge.
+
+### X5 — why `pages.yml` is in this session's scope
+Checked every open PR at claim time (#123, #122, #120, #95, #70, #53, #42, #34, #31, #23): none
+touches `.github/workflows/pages.yml`. No other session holds an open claim on it. The failure is
+reproducible from the run logs alone (no external fetch needed):
+`Failed to create deployment (status: 400) ... due to in progress deployment. Please cancel
+<sha> first or wait for it to complete.` — the blocking `<sha>` is a repo commit, i.e. GitHub's
+legacy branch build, not this workflow's own run (runs are already serialised by
+`concurrency: group: pages`).
+
 ---
 
 ## Session `arena/ee229337-zencoryx3` — 2026-12-18 (cross-venue price check: DK vs Kalshi demo)
