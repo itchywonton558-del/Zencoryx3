@@ -343,6 +343,25 @@ def test_missing_hash_preflight_fails_provenance_gate() -> None:
     assert promotion["promising"] is False and promotion["robust"] is False
 
 
+def test_small_sample_bootstrap_gates_do_not_invent_extra_cutoffs() -> None:
+    trades = [{
+        "graded": True, "ticker": f"T{i}", "event_cluster": "A" if i < 4 else "B",
+        "topic": "KXNBAPTS", "entry_ts": f"2026-12-18T0{i}:00:00Z",
+        "entry_price_cents": 50, "fee_cents": 1, "contracts": 1,
+        "pnl_cents": 10, "fill_quality": "liquidity_checked",
+    } for i in range(7)]
+    result = {"trades": trades, "errors": [],
+              "preflight": {"specs_and_inputs_verified": True}}
+    bootstrap = cluster_bootstrap(trades, resamples=100, seed=7, k_strategies=2)
+    gates, promotion = evaluate_gates(FADE, result, bootstrap, 2)
+    assert bootstrap["n_clusters"] == 2 and bootstrap["lower_95"] > 0
+    assert gates["G1_sample"]["status"] == "not_evaluable"
+    assert gates["G5_cluster_bootstrap"]["status"] == "pass"
+    assert gates["G6_multiple_testing"]["status"] == "pass"
+    assert gates["G8_concentration"]["status"] == "fail"
+    assert promotion["promising"] is False and promotion["robust"] is False
+
+
 def test_strategy_correlation_reports_sample_and_null_reason() -> None:
     def result(strategy_id: str, multiplier: float) -> dict:
         return {

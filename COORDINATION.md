@@ -3713,3 +3713,14 @@ will be logged here rather than edited.
   so affected fills are only `liquidity_unverified`. The subsequent full repository suite passed
   **727 passed, 3 skipped, 15 subtests passed**. **No pinned PnL replay or outcome table has run.**
   The actual run now awaits only the clean, committed Git preflight.
+- 2026-12-18T22:55Z: pushed pre-replay commit `2c8d117` passed the clean-Git/input preflight and the
+  first pinned replay completed. Run 1 produced 52 simulated fills (14 graded, 38 open), zero
+  provenance errors, fade net **-193.59c** on 7 graded and momentum net **+80.04c** on 7 graded;
+  neither strategy promoted. Exact-decimal accounting reconciled and every open row had null PnL.
+- 2026-12-18T22:56Z, post-run implementation audit: run 1 is preserved under
+  `data/review/2f6d5539/audit/` with SHA-256 manifest. The audit found extra unregistered n>=30 /
+  five-cluster cutoffs inside G5/G6 even though revision 3 assigns sample size to G1, plus an overly
+  soft `not_evaluable` label for known one-topic concentration. The correction changes gate labels
+  only: frozen spec hashes, entries, trades and PnL logic are untouched. Focused tests now pass 28;
+  a same-input rerun under a new code commit is required before final reporting. No promotion changed
+  in the preserved run or is expected from relabeling.

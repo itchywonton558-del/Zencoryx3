@@ -181,19 +181,19 @@ def evaluate_gates(spec: dict, result: dict, bootstrap: dict,
         f"net after {stress:g}c adverse entry stress: {stressed}",
         stressed_net_pnl_cents=stressed,
     )
-    enough_bootstrap = n >= need and int(bootstrap.get("n_clusters") or 0) >= 5
+    # G1 owns the frozen minimum-sample rule. G5/G6 evaluate their lower bounds
+    # whenever bootstrap estimation is computable; no extra cluster cutoff is added.
     lower = bootstrap.get("lower_95")
     gates["G5_cluster_bootstrap"] = gate(
-        "not_evaluable" if not enough_bootstrap or lower is None
-        else ("pass" if lower > 0 else "fail"),
-        f"one-sided 95% event-cluster lower bound {lower}", lower_95=lower,
+        "not_evaluable" if lower is None else ("pass" if lower > 0 else "fail"),
+        f"one-sided 95% event-cluster lower bound {lower}; G1 separately assesses sample size",
+        lower_95=lower, n_clusters=bootstrap.get("n_clusters"),
     )
     bonferroni = bootstrap.get("bonferroni_lb")
     gates["G6_multiple_testing"] = gate(
-        "not_evaluable" if not enough_bootstrap or bonferroni is None
-        else ("pass" if bonferroni > 0 else "fail"),
-        f"Bonferroni alpha=0.05/{k_strategies} lower bound {bonferroni}",
-        bonferroni_lb=bonferroni,
+        "not_evaluable" if bonferroni is None else ("pass" if bonferroni > 0 else "fail"),
+        f"Bonferroni alpha=0.05/{k_strategies} lower bound {bonferroni}; G1 separately assesses sample size",
+        bonferroni_lb=bonferroni, n_clusters=bootstrap.get("n_clusters"),
     )
     halves_evalable = split["first_half_pnl"] is not None and split["second_half_pnl"] is not None
     halves_pass = (halves_evalable and split["first_half_pnl"] > 0
@@ -204,9 +204,10 @@ def evaluate_gates(spec: dict, result: dict, bootstrap: dict,
     )
     share = concentration_row["top_topic_share"]
     without_best = concentration_row["net_without_best_trade_cents"]
-    if n == 0 or concentration_row["topics"] < 3:
+    if n == 0:
         concentration_status = "not_evaluable"
-    elif (share is None or share > 0.80 or without_best is None or without_best <= 0):
+    elif (concentration_row["topics"] < 3 or share is None or share > 0.80
+          or without_best is None or without_best <= 0):
         concentration_status = "fail"
     else:
         concentration_status = "pass"
