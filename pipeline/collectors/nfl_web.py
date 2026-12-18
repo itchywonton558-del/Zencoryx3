@@ -309,7 +309,7 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
         scores_rec["script_srcs_sample"] = srcs[:20]
         scores_rec["script_srcs_total"] = len(srcs)
         if hrefs:
-            game_slug = hrefs[0].lstrip("/")
+            game_slug = hrefs[0]  # path form: /games/<slug> (observed)
             m = re.search(r"-reg-(\d+)$", game_slug)
             if m:
                 cur_week = int(m.group(1))
@@ -347,8 +347,9 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                     {"slug": s, "title": t.strip()} for s, t in finals[:4]]
                 srec["final_titles_total"] = len(finals)
                 for s, _t in finals:
-                    if s not in final_slugs:
-                        final_slugs.append(s)
+                    path = s if s.startswith("/") else f"/games/{s}"
+                    if path not in final_slugs:
+                        final_slugs.append(path)
                 if url.endswith("/schedules/"):
                     stem = "schedules"
                 elif url.endswith(f"week-{cur_week}"):
@@ -375,8 +376,9 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
             break
     for idx, slug in enumerate(slugs):
         suffix = "" if idx == 0 else "_final"
+        base = slug if slug.startswith("/") else f"/{slug}"
         for tab, name in ((None, "game"), ("boxscore", "boxscore")):
-            url = f"https://www.nfl.com/{slug}"
+            url = f"https://www.nfl.com{base}"
             if tab:
                 url += f"?tab={tab}"
             gf = _fetch(url, fetch_fn=fetch_fn)
