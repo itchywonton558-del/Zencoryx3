@@ -58,7 +58,8 @@ jobs:
                   raise ValueError('bad response')
               lines = [name + '_array=' + str(isinstance(body.get(name), list)).lower()
                        for name in ('positions', 'market_positions', 'event_positions')]
-              print('\n'.join(lines))
+              for line in lines:
+                  print('::notice title=positions-schema::' + line)
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
                   summary.write('### Schema only\n\n' + '\n\n'.join(lines) + '\n')
           except Exception:
