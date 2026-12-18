@@ -3688,4 +3688,8 @@ Concurrent conflict/handoff: PR #163 (`arena/ca10ffdf-zencoryx3`) independently 
 console refresh in `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, and the
 NBA fixture test. This branch preserves the remote claim history and does not merge or close #163.
 Final integration must deduplicate that overlap; this branch's broader atomic capture/props/console
-transaction is the consolidated implementation. No other session's files were discarded.
+transaction is the consolidated implementation. PR #165 (`arena/1bc058bd-zencoryx3`) independently
+owns the NBA fixture repair and explicitly leaves the console to #163; PR #166 also edits the sports
+capture workflow for a separate temporal-research feature. Those PRs remain open and unmerged here;
+their owners must integrate their distinct scope without discarding this branch's atomic transaction.
+No other session's files were discarded.

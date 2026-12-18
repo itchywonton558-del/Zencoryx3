@@ -4,8 +4,9 @@
 
 This session repaired the props evidence pipeline and the derived live-console publication
 path. The implementation covers tasks 2E-1 through 2E-4 and the deterministic NBA fixture
-fix (2E-6). Task 2E-5 is this report. The branch is based on `main` commit
-`12293012372c2f924d61cffe1bd3315cf276dfb4`.
+fix (2E-6). Task 2E-5 is this report. The branch initially used `main` commit
+`12293012372c2f924d61cffe1bd3315cf276dfb4`; `origin/main` commit `202d608` was merged into the
+fixed branch before this checkpoint, and the complete suite was rerun green afterward.
 
 **Integration status at the time of this report: implementation verified locally; PR, merge,
 and GitHub Pages deployment are not yet claimed.** No new market API request, order,
@@ -102,12 +103,16 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
   reason to invent replacement values.
 - The Kalshi private key exposed in the prompt is compromised, was not persisted or used by
   this session, and still requires rotation through approved secret handling. Do not reuse it.
-- **Concurrent-work conflict:** open PR [#163](https://github.com/itchywonton558-del/Zencoryx3/pull/163)
+- **Concurrent-work conflicts:** open PR [#163](https://github.com/itchywonton558-del/Zencoryx3/pull/163)
   independently claims the console refresh in `.github/workflows/kalshi_sports.yml`,
-  `docs/data/live_console.json`, and the NBA fixture test. This branch preserves the remote
-  claim history and does not merge or close that PR. Final integration must deduplicate the
-  overlapping console/workflow/test changes; this branch's broader atomic props/console
-  transaction is the intended consolidated implementation.
+  `docs/data/live_console.json`, and the NBA fixture test. PR [#165](https://github.com/itchywonton558-del/Zencoryx3/pull/165)
+  independently owns the NBA fixture repair and explicitly leaves the console to #163. PR
+  [#166](https://github.com/itchywonton558-del/Zencoryx3/pull/166) also edits the sports capture
+  workflow for a separate temporal-research feature. This branch preserves remote claim history
+  and does not merge or close those PRs. Final integration must deduplicate the overlapping
+  console/workflow/test changes; this branch's broader atomic props/console transaction is the
+  intended consolidated implementation, while #166's separate research scope must be integrated
+  by its owner rather than discarded.
 - No line-by-line repository audit, secret rotation, live deployment, or profitability
   verification is claimed by this report.
 
