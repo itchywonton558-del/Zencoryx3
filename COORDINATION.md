@@ -3638,3 +3638,32 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+---
+
+## Session `arena-1242aca9-zencoryx3` — 2026-12-18 (verified DraftKings price feed → unlock F-02)
+
+Fixed Arena branch: `arena/1242aca9-zencoryx3`, base `1229301` (synced to `origin/main` `202d608` at claim time).
+Active claims checked immediately before claiming: `arena/3fba5c19` (PR #166, time-price research:
+`scripts/temporal_research.py`, `docs/temporal-research.html`), `arena/5978f553` (PR #164, paper-performance
+audit), `arena/92f07736` (PR #162, `pipeline/build/build_feeds.py`), `arena/f27e5815` (PR #161, demo-exec
+audit), `arena/432106bb` (time-price study + connector deploy verification), `arena/919b03c4` (read-only demo
+auth check). None of them claims the files below. Open request **REQ-EE-3** (scheduled server-side DraftKings
+capture adapter, logged by `arena-ee229337`) is unclaimed and is the core of this session.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 1242-1 | Claim + baseline verification (deps install, pytest suites, check-site) before starting | in progress | arena-1242aca9 | this section |
+| 1242-2 | DraftKings sportscontent capture adapter: strict fail-closed parser for the official `sportsbook-nash.draftkings.com` public sportscontent JSON covering NBA, NFL, NCAAF, NCAAB men's and women's; per-selection provenance (source URL, retrieved_at, sha256); league registry discovered from the official endpoint, never guessed | in progress | arena-1242aca9 | `pipeline/collectors/dk_sportscontent.py` (new), `tests/test_dk_sportscontent.py` (new) |
+| 1242-3 | Runner reachability probe + scheduled capture workflow (dispatch + daily cron, browser UA, pytest gate, `[skip ci]` data commit); records verbatim failure evidence when a host is blocked instead of fabricating rows | in progress | arena-1242aca9 | `.github/workflows/dk_capture.yml` (new), `data/dk/**` (new, generated), `data/verification/dk_*` (new) |
+| 1242-4 | Publish the feed on a new projection-surface page (game lines + provenance + freshness, blank cells for anything unobserved) with **one** append-only nav entry | in progress | arena-1242aca9 | `docs/dk-feed.html` (new), `docs/assets/js/dk_feed.js` (new), `docs/data/dk_feed.json` (new, generated), `docs/assets/js/site.js` (single nav append only) |
+| 1242-5 | Verification pass (pytest, check-site, secret scan, row-provenance audit of every published row) + sources/irregularities record | in progress | arena-1242aca9 | `reports/verification-2026-12-18-1242aca9.md` (new), this section |
+| 1242-6 | Final integration: PR → `main`, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-1242aca9 | PR + this section |
+
+Hard boundaries for this scope: no credential reads or use (the chat-pasted Kalshi key is not touched),
+no order placement, no edits to `edgeboard/**`, `scripts/kalshi_sports.py`, `scripts/build_props_board.py`,
+`scripts/build_cross_venue.py`, `pipeline/build/**`, `relay/**`, `docs/data/*.json` owned by other builders,
+or any other session's workflow. Integration of this feed into the props board / edge board is logged as a
+request to those owners below, not done here. No row is published unless its value was observed verbatim in
+a fetched official document; everything else stays blank and flagged.
+
