@@ -1,0 +1,31 @@
+name: Kalshi demo read-only authentication check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auth-check:
+    # Restrict secret use to the protected default branch. Do not run this
+    # workflow from pull-request refs or untrusted branches.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out protected default-branch code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal HTTP and key parsing dependencies
+        run: python -m pip install --disable-pip-version-check requests cryptography
+      - name: Authenticate against demo balance endpoint (GET only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python scripts/kalshi_readonly_auth_check.py

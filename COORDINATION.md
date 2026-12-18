@@ -4458,3 +4458,29 @@ Claim recorded before work (per parallel-sessions protocol). Arena-assigned bran
 - D5 continuation (d32410b4): after rebase over PR #163 (merged), full suite locally **697 passed, 3 skipped** once a second brittle pin was fixed: `tests/test_a8bcc84c_demo_safety.py` asserted transient `probe.auth_ok is False` in the living `data/demo/summary.json`; main's signed 22:36Z pass legitimately committed `auth_ok:true`. Removed that single assertion (insufficient-sample gate assertions retained), owner a8bcc84c notified here. `pipeline.cli check-site` ok (32 pages, 134 internal links, 0 secret hits, ledger/prereg/gate-honesty green); generated timestamp churn from check-site reverted, not committed.
 - D1 cycle 4 (run 50402744645, jumpfade live): engine succeeded, commit step failed on push race with d32410b4's rebase force-push; evidence lost on runner, no order claimed (see reports/demo-trading-2026-12-18-d32410b4.md). Lesson logged for integrators: do not rebase-push while bot cycles are in flight on the same branch.
 - D1 cycle 4 RESOLVED (d32410b4): run 50402744645 placed 3 demo orders (kalshi_jump_reversion_v2, 1ct each, resting fill 0): KXBTCD-26DEC1917-T46249.99 + T46499.99 at 22:39:48Z, KXCS2GAME-26DEC181400HOTUBBL-BBL at 22:41:07Z — adopted by main's signed passes (trades_total 72→75, data/demo/trades.jsonl). Runner evidence file lost to commit-step push race (integrator rebase); account adoption is the evidence. D1 done; D2/D3 done; D4 PR #170 in flight.
+
+### Session arena/f27e5815 — execution evidence audit
+
+Claim recorded before work. Scope limited to this report and this coordination section; no trading code, credentials, generated market data, or site navigation edited.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| F27-E1 | Audit committed demo execution artifacts; distinguish live-mode success from order/fill evidence and record limitations | done | arena/f27e5815 | `reports/verification-2026-12-18-f27e5815.md`, this section |
+
+No other session claim was found for these files. The report is based on existing JSON artifacts; no API calls or orders were made. Official source links are included for manual review, with explicit caveat that current page content was not independently fetched. The exposed Kalshi key was not used or reproduced.
+
+Verification: `python3 -m pipeline.cli check-site` passed (32 pages, 28/28 JSON parsed, 134 internal links, 18 data links, 0 secret-scan hits, ledger 23 entries, 8 preregistrations verified, gate honesty true). Full pytest was not run because system Python has no pytest and no `.venv` exists in this checkout; no dependencies installed.
+
+### Session arena/f27e5815 — read-only demo auth workflow
+
+Claim: implement a protected-`main` GitHub Actions workflow using only `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`, with a read-only GET balance probe and success/failure-only output. No order endpoints or secret values are included. GitHub Actions secret inventory query returned HTTP 403, so secret presence and authentication cannot be verified from this session; workflow execution must remain pending until repository Actions access is available.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| F27-A1 | Add Ed25519 demo read-only authentication probe, protected manual workflow, and mocked signature tests | done | arena/f27e5815 | `.github/workflows/kalshi_readonly_auth.yml`, `scripts/kalshi_readonly_auth_check.py`, `tests/test_kalshi_readonly_auth.py`, this section |
+
+Official endpoint provided by user: https://external-api.demo.kalshi.co/trade-api/v2. No live network request or authentication attempt has been made. The workflow dispatch is constrained to `refs/heads/main` so PR code cannot receive these secrets.
+
+F27-A1 verification: `.venv/bin/pytest tests/test_kalshi_readonly_auth.py -q` → 2 passed; Python compile passed; YAML parsed with BaseLoader and assertions confirmed `workflow_dispatch`, `main`-only execution, and expected setup. Signature is Ed25519 with base64 encoding. Secret inventory remains inaccessible (403), so the requested real auth outcome is **not established** and no workflow was run. The workflow is included in PR #161's branch; repository checks are still pending/failed as previously noted and the PR has not been merged.
+
+CI follow-up for PR #161 head `e2b9d42`: CI rerun [50403221690](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403221690) failed at full-suite tests. Local full-suite reproduction with repo requirements: **696 passed, 3 skipped, 15 subtests passed, 2 failed**. Failures are existing generated-capture mismatch (`tests/test_live_console.py::test_committed_console_matches_capture_schema`, capture timestamp 22:17Z vs console 06:13Z) and existing NBA collector fixture (`tests/test_nba_cdn.py::test_run_writes_verified_row`, expected 1 got 0); neither touches F27-A1 scope. Our focused auth tests pass. Do not merge until project CI is green. No authenticated check was performed because secret inventory access returned 403 and workflow is main-only.
