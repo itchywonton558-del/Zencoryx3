@@ -52,12 +52,12 @@
     "trade_rows_total": 75,
     "warnings": 3
   },
-  "generated_at": "2026-12-18T22:47:26Z",
+  "generated_at": "2026-12-18T22:53:53Z",
   "input_sha256": {
     "ledger.jsonl": "5ddcf4cfd0b0bb643a80cfc09e22d4f2c98bc6b1306b65266eb68abb2dbe2062",
-    "portfolio.json": "b288066e8820cce960c73f4ca2a95085e5200d50ec9d979f6596fbefb1b60296",
-    "probe.json": "4d9d1873472b36da3fceec8589b46e475e3dc557dcde71a790f7642daa7dc463",
-    "summary.json": "8b7a6ba0bea4e96f44771119da44801177031e098ee6d3c724f1d2911efc9d33",
+    "portfolio.json": "bffaf80a0fcf438d25bcfb911a0f194343bfcbe36b88a5c4c1a09728af95e848",
+    "probe.json": "6e5044761de0640ee2ba047e850eef5d2655784ec861d6d5a67203c97b11609d",
+    "summary.json": "c5e052edfbc9502fd456b604f4464903ad65966ffdc1b727157760dbfe30b1b4",
     "trades.jsonl": "2ddc5b1c880d9b465a9425c2c61d2a52ab7294dfb813b93f18d31a4b81641122"
   },
   "issues": [
@@ -1256,7 +1256,7 @@
     "portfolio_matches_summary": true,
     "probe_matches_summary": true
   },
-  "source_commit": "3380b118af746b8410b73001b75f5b86d8ecfdd6",
+  "source_commit": "1e603abdfe1df9ac046cc3c286fd7d454d3ef68b",
   "status": "FAIL_CLOSED",
   "trade_rows": [
     {

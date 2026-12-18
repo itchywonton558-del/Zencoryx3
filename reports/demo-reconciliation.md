@@ -2,9 +2,9 @@
 
 > **Not account-verified performance and not evidence of profitability.** This offline reconciler placed no orders and did not fetch Kalshi or sports endpoints. URLs below are manual-review pointers, not claims of fresh official verification.
 
-Report generated at `2026-12-18T22:47:26Z` (local report time). Input hashes below identify the exact bytes; the commit is the declared source snapshot.
+Report generated at `2026-12-18T22:53:53Z` (local report time). Input hashes below identify the exact bytes; the commit is the declared source snapshot.
 
-Declared input snapshot: [`3380b118af74`](https://github.com/itchywonton558-del/Zencoryx3/tree/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo).
+Declared input snapshot: [`1e603abdfe1d`](https://github.com/itchywonton558-del/Zencoryx3/tree/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo).
 
 Full row-level evidence: [`data/review/84129a8f/reconciliation.json`](../data/review/84129a8f/reconciliation.json).
 
@@ -12,11 +12,11 @@ Full row-level evidence: [`data/review/84129a8f/reconciliation.json`](../data/re
 
 | Input | SHA-256 | Evidence / manual review |
 |---|---|---|
-| `ledger.jsonl` | `5ddcf4cfd0b0bb643a80cfc09e22d4f2c98bc6b1306b65266eb68abb2dbe2062` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/ledger.jsonl) |
-| `portfolio.json` | `b288066e8820cce960c73f4ca2a95085e5200d50ec9d979f6596fbefb1b60296` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/portfolio.json) |
-| `probe.json` | `4d9d1873472b36da3fceec8589b46e475e3dc557dcde71a790f7642daa7dc463` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/probe.json) |
-| `summary.json` | `8b7a6ba0bea4e96f44771119da44801177031e098ee6d3c724f1d2911efc9d33` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/summary.json) |
-| `trades.jsonl` | `2ddc5b1c880d9b465a9425c2c61d2a52ab7294dfb813b93f18d31a4b81641122` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/trades.jsonl) |
+| `ledger.jsonl` | `5ddcf4cfd0b0bb643a80cfc09e22d4f2c98bc6b1306b65266eb68abb2dbe2062` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/ledger.jsonl) |
+| `portfolio.json` | `bffaf80a0fcf438d25bcfb911a0f194343bfcbe36b88a5c4c1a09728af95e848` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/portfolio.json) |
+| `probe.json` | `6e5044761de0640ee2ba047e850eef5d2655784ec861d6d5a67203c97b11609d` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/probe.json) |
+| `summary.json` | `c5e052edfbc9502fd456b604f4464903ad65966ffdc1b727157760dbfe30b1b4` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/summary.json) |
+| `trades.jsonl` | `2ddc5b1c880d9b465a9425c2c61d2a52ab7294dfb813b93f18d31a4b81641122` | [committed file](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/trades.jsonl) |
 
 ## Decision
 
@@ -28,17 +28,17 @@ The hash chain recomputes for **146 entries** with head `24749b0b87d88659891a6ed
 
 | Measure | Recomputed value | Committed evidence | Official manual-review endpoint |
 |---|---:|---|---|
-| Ledger entries | 146 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/ledger.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
-| Trade rows classified | 75/75 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
-| Raw settled rows | 4 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/summary.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills) |
-| Locally consistent settled arithmetic | 4 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills) |
-| Raw open rows including resting | 8 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/summary.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
-| Executed orders marked no_fill | 53 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills) |
-| Executed orders marked resting | 8 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
-| Zero-fill rows with nonzero stored position | 8 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/portfolio.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions) |
-| Summary open-total mismatches | 1 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/summary.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
-| Separate portfolio matches summary | true | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/portfolio.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Separate probe matches summary | true | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/probe.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Ledger entries | 146 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/ledger.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/markets) |
+| Trade rows classified | 75/75 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
+| Raw settled rows | 4 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/summary.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills) |
+| Locally consistent settled arithmetic | 4 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills) |
+| Raw open rows including resting | 8 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/summary.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
+| Executed orders marked no_fill | 53 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills) |
+| Executed orders marked resting | 8 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/trades.jsonl) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
+| Zero-fill rows with nonzero stored position | 8 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/portfolio.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions) |
+| Summary open-total mismatches | 1 | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/summary.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders) |
+| Separate portfolio matches summary | true | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/portfolio.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Separate probe matches summary | true | [artifact](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/probe.json) | [manual review](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
 
 **Included in local settled arithmetic: 4 rows. Excluded: 71 rows.** Exclusions remain visible below and in the row-level JSON; exclusion is not proof that no trade occurred.
 
@@ -64,7 +64,7 @@ Recorded net: **$0.14** across **4** rows and **4** contracts; recorded fees: **
 
 ### By topic — local arithmetic only
 
-Source: [committed trades](https://github.com/itchywonton558-del/Zencoryx3/blob/3380b118af746b8410b73001b75f5b86d8ecfdd6/data/demo/trades.jsonl); these are not authenticated account results.
+Source: [committed trades](https://github.com/itchywonton558-del/Zencoryx3/blob/1e603abdfe1df9ac046cc3c286fd7d454d3ef68b/data/demo/trades.jsonl); these are not authenticated account results.
 
 | Topic | Rows | Wins | Net |
 |---|---:|---:|---:|
@@ -115,7 +115,7 @@ Price is the recorded quote unless independent fill evidence is explicitly prese
 python scripts/demo_reconcile.py --audit-only \
   --output data/review/84129a8f/reconciliation.json \
   --markdown reports/demo-reconciliation.md \
-  --commit 3380b118af746b8410b73001b75f5b86d8ecfdd6
+  --commit 1e603abdfe1df9ac046cc3c286fd7d454d3ef68b
 ```
 
 Omit `--audit-only` for strict automation: any blocker **or missing account verification** returns exit code 2. A zero exit code in audit-only mode means the evidence was written, **not** that reconciliation passed.
