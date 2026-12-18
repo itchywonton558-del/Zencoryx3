@@ -16,6 +16,38 @@
 > on their assigned branch and push only to it. The `session-<id>/<task>` convention in the
 > request is recorded but not used, to avoid orphaning work.
 
+## Session `arena/daa00cc7-zencoryx3` — 2026-12-18 (decision-readiness and publication-integrity audit)
+
+Fixed Arena branch: `arena/daa00cc7-zencoryx3`; assigned base `0b216aeec66ca416a7bee1752e90b637f77fe3e5`.
+Session ID: `arena-daa00cc7`. The branch was fast-forwarded through current `main` before this claim;
+no other branch or worktree will be created, switched to, or pushed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| DAA-1 | Run the existing protected GET-only Kalshi demo authentication check and record only its success/failure plus run linkage; audit credential/output boundaries without reading secret values | in progress | arena-daa00cc7 | `reports/verification-2026-12-18-daa00cc7.md` (new), `data/review/daa00cc7/**` (new), this section |
+| DAA-2 | Build an offline, reproducible current-state auditor for operational README claims, evidence labels, workflow credential/order boundaries and generated-artifact drift; publish discrepancies rather than inferring missing facts | claimed | arena-daa00cc7 | `scripts/audit_daa00cc7.py` (new), `tests/test_daa00cc7_*.py` (new), `data/review/daa00cc7/**` (new), `reports/verification-2026-12-18-daa00cc7.md` (new) |
+| DAA-3 | Publish a standalone sourced decision-readiness review with separate projection/bet status, limitations, missing-information Q&A and manual-review links; do not edit shared navigation or generated feeds | claimed | arena-daa00cc7 | `docs/review-daa00cc7.html` (new), `docs/assets/js/review_daa00cc7.js` (new), `docs/data/review_daa00cc7.json` (new), `tests/test_daa00cc7_*.py` (new) |
+| DAA-4 | Run scoped/full/site verification, open a PR from this fixed branch, merge only with fresh required-check evidence, confirm Pages, and record exact results | claimed | arena-daa00cc7 | this section + PR/deploy metadata only |
+
+Non-overlap: open PRs #150, #162, #182, #188–#193, #195, #196, #198 and #201 were inspected at
+claim time. Their implementation files, all existing workflows, existing strategy/preregistration
+files, collectors, trading paths, shared index/navigation, README and generated data are read-only
+for this session. Requests for those files will be logged here instead of edited. GitHub and direct
+official/public source reads only; no connected-app calls. No demo or real-money order will be placed:
+authentication is not strategy validation, and no new strategy is promoted by this audit. Secret
+values will not be read, printed, saved, committed or dispatch inputs. Exact run
+[#50412827304](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412827304) was
+dispatched before implementation using the existing main-only `kalshi_readonly_auth.yml`; its result
+was still queued at claim time and is not preclaimed.
+
+### Claim log
+- 2026-12-18T23:47Z: claim recorded before auditor/page implementation. Initial checkout had 1,832
+  tracked files and substantial merged work from many prior sessions. The root README still says
+  “no demo orders” and describes old test/page counts while newer coordination/artifacts record demo
+  activity; this is a publication-consistency lead to test mechanically, not a fact to rewrite by
+  inference. The audit will preserve source hashes and distinguish executed local checks, committed
+  historical evidence, and live GitHub-hosted results.
+
 ## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
 
 Fixed Arena branch: `arena/2f6d5539-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
