@@ -1,0 +1,2671 @@
+{
+  "authentication_used": false,
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "candidate_classification": "UNVERIFIED",
+  "candidate_source": "scripts/kalshi_sports.py LEAGUES (repository candidates, not official verification)",
+  "capture_started_at": "2026-12-18T23:50:04Z",
+  "complete": false,
+  "counts": {
+    "candidates": 16,
+    "candlestick_points": 912,
+    "coarse_candlesticks_with_points": 13,
+    "detail_candidates": 1626,
+    "detail_coverage_rows": 150,
+    "detail_selected": 50,
+    "detail_truncated": 1576,
+    "fine_candlesticks_with_points": 18,
+    "http_status": {
+      "200": 185,
+      "404": 5
+    },
+    "kinds": {
+      "candlesticks_coarse": 50,
+      "candlesticks_fine": 50,
+      "open_markets": 11,
+      "open_markets_global": 2,
+      "orderbook": 50,
+      "series_metadata": 16,
+      "settled_markets": 11
+    },
+    "orderbooks_with_levels": 11,
+    "raw_bytes": 9531711,
+    "raw_files": 190,
+    "requests": 190,
+    "schema_valid": 185,
+    "warning_groups": 10,
+    "warnings": 1626
+  },
+  "coverage_limit": "Bounded raw sample, not the full market universe; complete only describes attempted requests with HTTP 200, valid JSON, and a recognized raw schema. detail_truncated records unselected eligible markets.",
+  "credential_read": false,
+  "detail_routing_disclosure": "A present mismatched raw series skips detail. If the raw series field is absent, the explicit candidate query is used only for detail URL routing; raw_series_ticker stays null and series_ticker_basis records that fact. No league is inferred.",
+  "detail_selection": "first eligible returned markets; no price/volume ranking",
+  "details": [
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000006_orderbook.json",
+          "source_sequence": 6,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC23UTANYK-UTA/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000007_candlesticks_fine.json",
+          "source_sequence": 7,
+          "source_sha256": "aaaeda31bfb6b4da667a5c0adc23e4246fad85cc810c176956e4c0dfc339db0e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23UTANYK-UTA/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000008_candlesticks_coarse.json",
+          "source_sequence": 8,
+          "source_sha256": "aaaeda31bfb6b4da667a5c0adc23e4246fad85cc810c176956e4c0dfc339db0e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23UTANYK-UTA/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000004_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:05Z",
+      "source_market_sha256": "139723cf45989c4b8baa1db76b0bce480490abca9f7b7aaa449c881ec9160e96",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAGAME",
+      "ticker": "KXNBAGAME-26DEC23UTANYK-UTA"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000009_orderbook.json",
+          "source_sequence": 9,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC23UTANYK-NYK/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000010_candlesticks_fine.json",
+          "source_sequence": 10,
+          "source_sha256": "375120abcb1756de4bb6be58506657ee0adde9e8c387ac3061410043f5151e98",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23UTANYK-NYK/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000011_candlesticks_coarse.json",
+          "source_sequence": 11,
+          "source_sha256": "375120abcb1756de4bb6be58506657ee0adde9e8c387ac3061410043f5151e98",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23UTANYK-NYK/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000004_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:05Z",
+      "source_market_sha256": "139723cf45989c4b8baa1db76b0bce480490abca9f7b7aaa449c881ec9160e96",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAGAME",
+      "ticker": "KXNBAGAME-26DEC23UTANYK-NYK"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000012_orderbook.json",
+          "source_sequence": 12,
+          "source_sha256": "abfb41f5f736180c0dd7d44df5de5349c6e311604e4202b13216caf093a482cf",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC23HOUPHI-PHI/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637800,
+          "min_end_period_ts": 1797629820,
+          "points": 22,
+          "source_response": "responses/000013_candlesticks_fine.json",
+          "source_sequence": 13,
+          "source_sha256": "ea1ddd62054f7d44e0f87d9be4a4fbdb0028bd594141a94a886514c69a36e0c6",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23HOUPHI-PHI/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797631200,
+          "points": 2,
+          "source_response": "responses/000014_candlesticks_coarse.json",
+          "source_sequence": 14,
+          "source_sha256": "456fe182268a163390fa428fddf91b7d7dd72e2761a387563f89bd3e06a1162e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23HOUPHI-PHI/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000004_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:05Z",
+      "source_market_sha256": "139723cf45989c4b8baa1db76b0bce480490abca9f7b7aaa449c881ec9160e96",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAGAME",
+      "ticker": "KXNBAGAME-26DEC23HOUPHI-PHI"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 4
+          },
+          "source_response": "responses/000015_orderbook.json",
+          "source_sequence": 15,
+          "source_sha256": "e7d2557a0a36c5047f5cc2418c4e2f58ada01e4142674b970456ce24d5a7cf4c",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC23HOUPHI-HOU/orderbook?depth=10",
+          "total_levels": 7
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637740,
+          "min_end_period_ts": 1797629820,
+          "points": 28,
+          "source_response": "responses/000016_candlesticks_fine.json",
+          "source_sequence": 16,
+          "source_sha256": "97a25c2fa6278dc75408fb0272c0c6ea8a74251f68aedfcc93ade1f9af694c9c",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23HOUPHI-HOU/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797631200,
+          "points": 2,
+          "source_response": "responses/000017_candlesticks_coarse.json",
+          "source_sequence": 17,
+          "source_sha256": "89ef9b6137c9460beaa8c80683c0791c450e425f2806aaf826be279b62e0a50b",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC23HOUPHI-HOU/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000004_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:05Z",
+      "source_market_sha256": "139723cf45989c4b8baa1db76b0bce480490abca9f7b7aaa449c881ec9160e96",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAGAME",
+      "ticker": "KXNBAGAME-26DEC23HOUPHI-HOU"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000018_orderbook.json",
+          "source_sequence": 18,
+          "source_sha256": "48dded1e79b43ca6550dce532d3757542a2889607d0589a36e9ec31af9fd46ee",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC22TORWAS-WAS/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797636720,
+          "min_end_period_ts": 1797626220,
+          "points": 62,
+          "source_response": "responses/000019_candlesticks_fine.json",
+          "source_sequence": 19,
+          "source_sha256": "4167b8117d266cd324a30ae3827856370165b40e98ab5e1d359c8b1350c80316",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC22TORWAS-WAS/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797627600,
+          "points": 3,
+          "source_response": "responses/000020_candlesticks_coarse.json",
+          "source_sequence": 20,
+          "source_sha256": "0461dceb756ed58cde026c3f22845a86c7150a778090373809386d1ffd4d5208",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC22TORWAS-WAS/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000004_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:05Z",
+      "source_market_sha256": "139723cf45989c4b8baa1db76b0bce480490abca9f7b7aaa449c881ec9160e96",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAGAME",
+      "ticker": "KXNBAGAME-26DEC22TORWAS-WAS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000024_orderbook.json",
+          "source_sequence": 24,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-20/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000025_candlesticks_fine.json",
+          "source_sequence": 25,
+          "source_sha256": "71f858bd6af258cc971e7d53f03c9e84575f30ccd74115f6f34bcaec2e6bab68",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-20/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000026_candlesticks_coarse.json",
+          "source_sequence": 26,
+          "source_sha256": "71f858bd6af258cc971e7d53f03c9e84575f30ccd74115f6f34bcaec2e6bab68",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-20/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000022_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:11Z",
+      "source_market_sha256": "d2eac29a2e8746cde8099e0b096527639583d9c5c7efb6e57623c7b4e5304836",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPTS",
+      "ticker": "KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-20"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000027_orderbook.json",
+          "source_sequence": 27,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-15/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000028_candlesticks_fine.json",
+          "source_sequence": 28,
+          "source_sha256": "88b982de942da00f1a47ec955d51fab62d8ec0b8248cb10a7c93636c48401738",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-15/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000029_candlesticks_coarse.json",
+          "source_sequence": 29,
+          "source_sha256": "88b982de942da00f1a47ec955d51fab62d8ec0b8248cb10a7c93636c48401738",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-15/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000022_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:11Z",
+      "source_market_sha256": "d2eac29a2e8746cde8099e0b096527639583d9c5c7efb6e57623c7b4e5304836",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPTS",
+      "ticker": "KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-15"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000030_orderbook.json",
+          "source_sequence": 30,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-10/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000031_candlesticks_fine.json",
+          "source_sequence": 31,
+          "source_sha256": "2e57680785dd4142590db8cdf98c383775f7ef5b5ec19863fb49cc2fa4ed3327",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-10/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000032_candlesticks_coarse.json",
+          "source_sequence": 32,
+          "source_sha256": "2e57680785dd4142590db8cdf98c383775f7ef5b5ec19863fb49cc2fa4ed3327",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-10/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000022_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:11Z",
+      "source_market_sha256": "d2eac29a2e8746cde8099e0b096527639583d9c5c7efb6e57623c7b4e5304836",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPTS",
+      "ticker": "KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-10"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000033_orderbook.json",
+          "source_sequence": 33,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-5/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000034_candlesticks_fine.json",
+          "source_sequence": 34,
+          "source_sha256": "a3106cb11b3c3ebc40ac0f2a12a5674185fe6256bb7de3331f863476b4e713b3",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-5/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000035_candlesticks_coarse.json",
+          "source_sequence": 35,
+          "source_sha256": "a3106cb11b3c3ebc40ac0f2a12a5674185fe6256bb7de3331f863476b4e713b3",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-5/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000022_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:11Z",
+      "source_market_sha256": "d2eac29a2e8746cde8099e0b096527639583d9c5c7efb6e57623c7b4e5304836",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPTS",
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-5"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000036_orderbook.json",
+          "source_sequence": 36,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-20/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000037_candlesticks_fine.json",
+          "source_sequence": 37,
+          "source_sha256": "4b24ea8f303c23b995c285ffaa520056bff304983124061addb69033eca8719d",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-20/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000038_candlesticks_coarse.json",
+          "source_sequence": 38,
+          "source_sha256": "4b24ea8f303c23b995c285ffaa520056bff304983124061addb69033eca8719d",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS/markets/KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-20/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000022_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:11Z",
+      "source_market_sha256": "d2eac29a2e8746cde8099e0b096527639583d9c5c7efb6e57623c7b4e5304836",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPTS",
+      "ticker": "KXNBAPTS-26DEC18ORLBKN-BKNJPOOLE3-20"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000042_orderbook.json",
+          "source_sequence": 42,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-8/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000043_candlesticks_fine.json",
+          "source_sequence": 43,
+          "source_sha256": "cad5e4067f1aaa652b8792ac3684ff31ad0365022547ac9398a77ec90e6047f3",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-8/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000044_candlesticks_coarse.json",
+          "source_sequence": 44,
+          "source_sha256": "cad5e4067f1aaa652b8792ac3684ff31ad0365022547ac9398a77ec90e6047f3",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-8/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000040_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:16Z",
+      "source_market_sha256": "525b4048942f0bc6abf51116aa9670d73feb13032c4caf66022fc287983d9028",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAREB",
+      "ticker": "KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-8"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000045_orderbook.json",
+          "source_sequence": 45,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-6/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637500,
+          "min_end_period_ts": 1797637320,
+          "points": 2,
+          "source_response": "responses/000046_candlesticks_fine.json",
+          "source_sequence": 46,
+          "source_sha256": "bd60bb0d8973ee5e9a54624d5dc6a96e0b69b2dd434b7e2f52a17ee1ff1a673e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-6/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000047_candlesticks_coarse.json",
+          "source_sequence": 47,
+          "source_sha256": "9e791904b5e4ac1cca74fb539395053ba01c6ec054f57820487dbbc3929b1972",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-6/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000040_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:16Z",
+      "source_market_sha256": "525b4048942f0bc6abf51116aa9670d73feb13032c4caf66022fc287983d9028",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAREB",
+      "ticker": "KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-6"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000048_orderbook.json",
+          "source_sequence": 48,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-4/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000049_candlesticks_fine.json",
+          "source_sequence": 49,
+          "source_sha256": "0b9a8dc5c27b4bdbbf8f0222b9d2c5ea4322efb5f303564685721cda03272efa",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-4/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000050_candlesticks_coarse.json",
+          "source_sequence": 50,
+          "source_sha256": "0b9a8dc5c27b4bdbbf8f0222b9d2c5ea4322efb5f303564685721cda03272efa",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-4/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000040_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:16Z",
+      "source_market_sha256": "525b4048942f0bc6abf51116aa9670d73feb13032c4caf66022fc287983d9028",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAREB",
+      "ticker": "KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-4"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000051_orderbook.json",
+          "source_sequence": 51,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-2/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000052_candlesticks_fine.json",
+          "source_sequence": 52,
+          "source_sha256": "675fad1ed42fb262ad4ca4f53bb9419d2dee76dc08218bede2897d2fa88daf16",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-2/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000053_candlesticks_coarse.json",
+          "source_sequence": 53,
+          "source_sha256": "675fad1ed42fb262ad4ca4f53bb9419d2dee76dc08218bede2897d2fa88daf16",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-2/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000040_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:16Z",
+      "source_market_sha256": "525b4048942f0bc6abf51116aa9670d73feb13032c4caf66022fc287983d9028",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAREB",
+      "ticker": "KXNBAREB-26DEC18GSWTOR-TORCMURRAYBOYLES30-2"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000054_orderbook.json",
+          "source_sequence": 54,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-GSWGSANTOS15-8/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637380,
+          "min_end_period_ts": 1797636540,
+          "points": 3,
+          "source_response": "responses/000055_candlesticks_fine.json",
+          "source_sequence": 55,
+          "source_sha256": "2fcff217d9b73595c836aab77e6561f98534f7dd3726163bdda90433a01bb6d1",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-GSWGSANTOS15-8/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000056_candlesticks_coarse.json",
+          "source_sequence": 56,
+          "source_sha256": "8c0c6fe6d3285bc883f77eab53072cddd42dd05c1941e950814672b680165f90",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-GSWGSANTOS15-8/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000040_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:16Z",
+      "source_market_sha256": "525b4048942f0bc6abf51116aa9670d73feb13032c4caf66022fc287983d9028",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAREB",
+      "ticker": "KXNBAREB-26DEC18GSWTOR-GSWGSANTOS15-8"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000060_orderbook.json",
+          "source_sequence": 60,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-6/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000061_candlesticks_fine.json",
+          "source_sequence": 61,
+          "source_sha256": "fdd7a051f117764e5f03436b619534b62b45b82e5215b3080acf1c80ac4c756b",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-6/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000062_candlesticks_coarse.json",
+          "source_sequence": 62,
+          "source_sha256": "fdd7a051f117764e5f03436b619534b62b45b82e5215b3080acf1c80ac4c756b",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-6/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000058_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:21Z",
+      "source_market_sha256": "543aab05bd8948335a0899c4ed51a84e16443af2ca1424159e84ebf9af2db364",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAAST",
+      "ticker": "KXNBAAST-26DEC18LACMIA-LACIJACKSON23-6"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000063_orderbook.json",
+          "source_sequence": 63,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-4/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000064_candlesticks_fine.json",
+          "source_sequence": 64,
+          "source_sha256": "6123e3e8acfa58c8ce24e24a7c1d1c100300b55fa193d43c5bf6f8024b5fb5e0",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-4/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000065_candlesticks_coarse.json",
+          "source_sequence": 65,
+          "source_sha256": "6123e3e8acfa58c8ce24e24a7c1d1c100300b55fa193d43c5bf6f8024b5fb5e0",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-4/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000058_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:21Z",
+      "source_market_sha256": "543aab05bd8948335a0899c4ed51a84e16443af2ca1424159e84ebf9af2db364",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAAST",
+      "ticker": "KXNBAAST-26DEC18LACMIA-LACIJACKSON23-4"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000066_orderbook.json",
+          "source_sequence": 66,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-2/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637260,
+          "min_end_period_ts": 1797637020,
+          "points": 5,
+          "source_response": "responses/000067_candlesticks_fine.json",
+          "source_sequence": 67,
+          "source_sha256": "e0ad664fcdf8767d628dcf479444dc541faac4d650ffa72a81e86222baec1e78",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-2/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000068_candlesticks_coarse.json",
+          "source_sequence": 68,
+          "source_sha256": "8a132ecee49048170f6cf97cb580c95ec163ab7bad075c426ebaae16f7d8cd4d",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACIJACKSON23-2/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000058_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:21Z",
+      "source_market_sha256": "543aab05bd8948335a0899c4ed51a84e16443af2ca1424159e84ebf9af2db364",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAAST",
+      "ticker": "KXNBAAST-26DEC18LACMIA-LACIJACKSON23-2"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000069_orderbook.json",
+          "source_sequence": 69,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-6/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797636240,
+          "min_end_period_ts": 1797636180,
+          "points": 2,
+          "source_response": "responses/000070_candlesticks_fine.json",
+          "source_sequence": 70,
+          "source_sha256": "f6b7b933e168a67a6700e80ee6e60804f233bc4bea37900adadea5e74d9a1000",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-6/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000071_candlesticks_coarse.json",
+          "source_sequence": 71,
+          "source_sha256": "65f9375c069e70af9e1f0de016b41e77a6b98c73064e5e278759bd877065d777",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-6/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000058_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:21Z",
+      "source_market_sha256": "543aab05bd8948335a0899c4ed51a84e16443af2ca1424159e84ebf9af2db364",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAAST",
+      "ticker": "KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-6"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000072_orderbook.json",
+          "source_sequence": 72,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-4/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797636240,
+          "min_end_period_ts": 1797636180,
+          "points": 2,
+          "source_response": "responses/000073_candlesticks_fine.json",
+          "source_sequence": 73,
+          "source_sha256": "433a7e98694aa02d2ba3ab8ad69f9f9a7ea24623817f063908b08da06bcdd019",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-4/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000074_candlesticks_coarse.json",
+          "source_sequence": 74,
+          "source_sha256": "553dfd1cbf595710e2418cbfe7d6b67f2dd3e4ad35c3b47c567ddb4aa9d38456",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-4/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000058_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:21Z",
+      "source_market_sha256": "543aab05bd8948335a0899c4ed51a84e16443af2ca1424159e84ebf9af2db364",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAAST",
+      "ticker": "KXNBAAST-26DEC18GSWTOR-GSWGSANTOS15-4"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000078_orderbook.json",
+          "source_sequence": 78,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-25/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000079_candlesticks_fine.json",
+          "source_sequence": 79,
+          "source_sha256": "5908ccdd1198dbf05b301b9f183cdece94ca400efdff3b89a1c82b5d590bd41b",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-25/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000080_candlesticks_coarse.json",
+          "source_sequence": 80,
+          "source_sha256": "5908ccdd1198dbf05b301b9f183cdece94ca400efdff3b89a1c82b5d590bd41b",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-25/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000076_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:26Z",
+      "source_market_sha256": "3efa17c97ede79be11023f10b59ddce105aeb8d031c70d9294253523b8677659",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPRA",
+      "ticker": "KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-25"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000081_orderbook.json",
+          "source_sequence": 81,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-20/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000082_candlesticks_fine.json",
+          "source_sequence": 82,
+          "source_sha256": "20b18a2bfe468b3956dbcb878fd8571d2c567f1997bea7261e85705b967a701f",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-20/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000083_candlesticks_coarse.json",
+          "source_sequence": 83,
+          "source_sha256": "20b18a2bfe468b3956dbcb878fd8571d2c567f1997bea7261e85705b967a701f",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-20/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000076_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:26Z",
+      "source_market_sha256": "3efa17c97ede79be11023f10b59ddce105aeb8d031c70d9294253523b8677659",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPRA",
+      "ticker": "KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-20"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000084_orderbook.json",
+          "source_sequence": 84,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-15/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000085_candlesticks_fine.json",
+          "source_sequence": 85,
+          "source_sha256": "05f0070022552ecee67749d4d8539c7172c5bcbe345c347bf28569aa49c0b211",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-15/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000086_candlesticks_coarse.json",
+          "source_sequence": 86,
+          "source_sha256": "05f0070022552ecee67749d4d8539c7172c5bcbe345c347bf28569aa49c0b211",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-15/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000076_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:26Z",
+      "source_market_sha256": "3efa17c97ede79be11023f10b59ddce105aeb8d031c70d9294253523b8677659",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPRA",
+      "ticker": "KXNBAPRA-26DEC18GSWTOR-TORCMURRAYBOYLES30-15"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000087_orderbook.json",
+          "source_sequence": 87,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18ORLBKN-BKNDWOLF2-25/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000088_candlesticks_fine.json",
+          "source_sequence": 88,
+          "source_sha256": "be468b6ddb95e114c1ae1828b60c4121a62f0efc34eb22e64d23662c2d24f515",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18ORLBKN-BKNDWOLF2-25/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000089_candlesticks_coarse.json",
+          "source_sequence": 89,
+          "source_sha256": "be468b6ddb95e114c1ae1828b60c4121a62f0efc34eb22e64d23662c2d24f515",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18ORLBKN-BKNDWOLF2-25/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000076_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:26Z",
+      "source_market_sha256": "3efa17c97ede79be11023f10b59ddce105aeb8d031c70d9294253523b8677659",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPRA",
+      "ticker": "KXNBAPRA-26DEC18ORLBKN-BKNDWOLF2-25"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000090_orderbook.json",
+          "source_sequence": 90,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18HOUMEM-HOUJSMITH10-30/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637320,
+          "min_end_period_ts": 1797637320,
+          "points": 1,
+          "source_response": "responses/000091_candlesticks_fine.json",
+          "source_sequence": 91,
+          "source_sha256": "ab4d6872fa6d85247a152c434923eff7e31d63eb72496a93d59d9c9bb84707ce",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18HOUMEM-HOUJSMITH10-30/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000092_candlesticks_coarse.json",
+          "source_sequence": 92,
+          "source_sha256": "3297313cae6e3e92e945fefdfa199ae5d253efc379cc75451123165d03e6b0ca",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA/markets/KXNBAPRA-26DEC18HOUMEM-HOUJSMITH10-30/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000076_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:26Z",
+      "source_market_sha256": "3efa17c97ede79be11023f10b59ddce105aeb8d031c70d9294253523b8677659",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNBAPRA",
+      "ticker": "KXNBAPRA-26DEC18HOUMEM-HOUJSMITH10-30"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000097_orderbook.json",
+          "source_sequence": 97,
+          "source_sha256": "b977ea35035b0aff6bea41bb27ee956228c2e18db1584d83643e8fc9b1cdb481",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC26WASMIN-WAS/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797631800,
+          "min_end_period_ts": 1797556620,
+          "points": 36,
+          "source_response": "responses/000098_candlesticks_fine.json",
+          "source_sequence": 98,
+          "source_sha256": "571c313830c025da4c98c5f80f4de0fc6844a117eb34008fa2279d2c51da4b68",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26WASMIN-WAS/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797336000,
+          "points": 49,
+          "source_response": "responses/000099_candlesticks_coarse.json",
+          "source_sequence": 99,
+          "source_sha256": "d1e97e21098ee19195984340e281aea7eb3a4f9558cad7feafa2f274c04de049",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26WASMIN-WAS/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000095_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:32Z",
+      "source_market_sha256": "b09b74ee2ef52373d2baf556aeddb9a76d601698e56aa9359428abab29336eff",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLGAME",
+      "ticker": "KXNFLGAME-26DEC26WASMIN-WAS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000100_orderbook.json",
+          "source_sequence": 100,
+          "source_sha256": "0ba6ef1caa82e96028f21b19006ced9c21f7a5e5b1dd9f77f55483a2942de25c",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC26WASMIN-MIN/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797635880,
+          "min_end_period_ts": 1797562500,
+          "points": 22,
+          "source_response": "responses/000101_candlesticks_fine.json",
+          "source_sequence": 101,
+          "source_sha256": "ed335ed206e2ec83fe0873752a49d074d4a15f200e27ff6499ff13603dd8d326",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26WASMIN-MIN/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797336000,
+          "points": 60,
+          "source_response": "responses/000102_candlesticks_coarse.json",
+          "source_sequence": 102,
+          "source_sha256": "54fdcc6531506e44e0ba282becc89f6e08d9467198f8613ae4f2057f0b35b8cc",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26WASMIN-MIN/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000095_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:32Z",
+      "source_market_sha256": "b09b74ee2ef52373d2baf556aeddb9a76d601698e56aa9359428abab29336eff",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLGAME",
+      "ticker": "KXNFLGAME-26DEC26WASMIN-MIN"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000103_orderbook.json",
+          "source_sequence": 103,
+          "source_sha256": "452519d07983209eb28e3c4ab555900fa7fbc410d718b3fab18e7ef061dac03c",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC26CININD-IND/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797636480,
+          "min_end_period_ts": 1797559920,
+          "points": 22,
+          "source_response": "responses/000104_candlesticks_fine.json",
+          "source_sequence": 104,
+          "source_sha256": "1f23bc2dfa16ded5258e0adad5f210d863ccaaa387be755104370c0e921da7a6",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26CININD-IND/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797336000,
+          "points": 44,
+          "source_response": "responses/000105_candlesticks_coarse.json",
+          "source_sequence": 105,
+          "source_sha256": "6e52c4689f54b06171494c911d71a9336bcf7f882f85303f7bbea17abe143cea",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26CININD-IND/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000095_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:32Z",
+      "source_market_sha256": "b09b74ee2ef52373d2baf556aeddb9a76d601698e56aa9359428abab29336eff",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLGAME",
+      "ticker": "KXNFLGAME-26DEC26CININD-IND"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000106_orderbook.json",
+          "source_sequence": 106,
+          "source_sha256": "91b4b79f9d383f8d8b84dca89f88788b00287e6429a7e2b01e8520ca61990b11",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC26CININD-CIN/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797633180,
+          "min_end_period_ts": 1797558720,
+          "points": 25,
+          "source_response": "responses/000107_candlesticks_fine.json",
+          "source_sequence": 107,
+          "source_sha256": "acc8d721b41879584ccdaf77fa82a6747dbdd6748493f812bbfd2fb1f3dfe7f6",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26CININD-CIN/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797336000,
+          "points": 52,
+          "source_response": "responses/000108_candlesticks_coarse.json",
+          "source_sequence": 108,
+          "source_sha256": "eb4abd43528d6aacbeacc0a219a9bdf43de9b21f440fde796d46d476de699035",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC26CININD-CIN/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000095_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:32Z",
+      "source_market_sha256": "b09b74ee2ef52373d2baf556aeddb9a76d601698e56aa9359428abab29336eff",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLGAME",
+      "ticker": "KXNFLGAME-26DEC26CININD-CIN"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 3,
+            "yes_dollars": 3
+          },
+          "source_response": "responses/000109_orderbook.json",
+          "source_sequence": 109,
+          "source_sha256": "494241c67a8cbcb95251ad50452e8b027294b58660d47ae19dc7b49dcabffaa9",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC27CARPIT-PIT/orderbook?depth=10",
+          "total_levels": 6
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797637620,
+          "min_end_period_ts": 1797565860,
+          "points": 14,
+          "source_response": "responses/000110_candlesticks_fine.json",
+          "source_sequence": 110,
+          "source_sha256": "71a1e5669e09b5793b45e527e7cc280c7f1b66a2cbf5bf52007611882d19e5b0",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC27CARPIT-PIT/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797336000,
+          "points": 36,
+          "source_response": "responses/000111_candlesticks_coarse.json",
+          "source_sequence": 111,
+          "source_sha256": "eb4ce6cec711d9561645a462591f6a581c4cc8edfe65376b85d9f25e87676d07",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC27CARPIT-PIT/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000095_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:32Z",
+      "source_market_sha256": "b09b74ee2ef52373d2baf556aeddb9a76d601698e56aa9359428abab29336eff",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLGAME",
+      "ticker": "KXNFLGAME-26DEC27CARPIT-PIT"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000115_orderbook.json",
+          "source_sequence": 115,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-325/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000116_candlesticks_fine.json",
+          "source_sequence": 116,
+          "source_sha256": "5400594a142d9ffaa9249da4202e709af145989d417241fdb906242c5cc8ae71",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-325/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000117_candlesticks_coarse.json",
+          "source_sequence": 117,
+          "source_sha256": "5400594a142d9ffaa9249da4202e709af145989d417241fdb906242c5cc8ae71",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-325/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000113_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:38Z",
+      "source_market_sha256": "1240c2faba16a77ef75d53b5684075fdf6d2c7373a653244426bbbc97a37d6e6",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLPASSYDS",
+      "ticker": "KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-325"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000118_orderbook.json",
+          "source_sequence": 118,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-300/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000119_candlesticks_fine.json",
+          "source_sequence": 119,
+          "source_sha256": "9a5b82707d8ad49809c99cd5e1f5f23757bd9b5b794308e87cb45b656f099284",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-300/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000120_candlesticks_coarse.json",
+          "source_sequence": 120,
+          "source_sha256": "9a5b82707d8ad49809c99cd5e1f5f23757bd9b5b794308e87cb45b656f099284",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-300/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000113_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:38Z",
+      "source_market_sha256": "1240c2faba16a77ef75d53b5684075fdf6d2c7373a653244426bbbc97a37d6e6",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLPASSYDS",
+      "ticker": "KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-300"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000121_orderbook.json",
+          "source_sequence": 121,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-275/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000122_candlesticks_fine.json",
+          "source_sequence": 122,
+          "source_sha256": "114d6f67907eafcd1b6ee86b407d27a4e9cc53dd7914d7b91eaf818bce09a5b4",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-275/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000123_candlesticks_coarse.json",
+          "source_sequence": 123,
+          "source_sha256": "114d6f67907eafcd1b6ee86b407d27a4e9cc53dd7914d7b91eaf818bce09a5b4",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-275/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000113_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:38Z",
+      "source_market_sha256": "1240c2faba16a77ef75d53b5684075fdf6d2c7373a653244426bbbc97a37d6e6",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLPASSYDS",
+      "ticker": "KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-275"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000124_orderbook.json",
+          "source_sequence": 124,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-250/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000125_candlesticks_fine.json",
+          "source_sequence": 125,
+          "source_sha256": "bb9e721a0dee03f0d4f98a99a8868c2efed05cd864be5629880e4415d87179e2",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-250/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000126_candlesticks_coarse.json",
+          "source_sequence": 126,
+          "source_sha256": "bb9e721a0dee03f0d4f98a99a8868c2efed05cd864be5629880e4415d87179e2",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-250/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000113_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:38Z",
+      "source_market_sha256": "1240c2faba16a77ef75d53b5684075fdf6d2c7373a653244426bbbc97a37d6e6",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLPASSYDS",
+      "ticker": "KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-250"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000127_orderbook.json",
+          "source_sequence": 127,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-225/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000128_candlesticks_fine.json",
+          "source_sequence": 128,
+          "source_sha256": "b71cb6d2091847b2a7a384e81c55e4d533f7fe1b91ef798cd4d95e2091ed8c35",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-225/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000129_candlesticks_coarse.json",
+          "source_sequence": 129,
+          "source_sha256": "b71cb6d2091847b2a7a384e81c55e4d533f7fe1b91ef798cd4d95e2091ed8c35",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS/markets/KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-225/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000113_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:38Z",
+      "source_market_sha256": "1240c2faba16a77ef75d53b5684075fdf6d2c7373a653244426bbbc97a37d6e6",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLPASSYDS",
+      "ticker": "KXNFLPASSYDS-26DEC20JACHOU-JACQEWERS10-225"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000134_orderbook.json",
+          "source_sequence": 134,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-90/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000135_candlesticks_fine.json",
+          "source_sequence": 135,
+          "source_sha256": "d91f3a2a9d8a2bf29aab91659dd292a896f81cef06c30e93cc99b67e336ba0bf",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-90/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000136_candlesticks_coarse.json",
+          "source_sequence": 136,
+          "source_sha256": "d91f3a2a9d8a2bf29aab91659dd292a896f81cef06c30e93cc99b67e336ba0bf",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-90/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000132_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:43Z",
+      "source_market_sha256": "96808ae5f7f591b922c997d4982709a0620921daec322483b0f04e5c9c680a86",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLRECYDS",
+      "ticker": "KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-90"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000137_orderbook.json",
+          "source_sequence": 137,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-80/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000138_candlesticks_fine.json",
+          "source_sequence": 138,
+          "source_sha256": "0c27141fb353e094b8b54e05a4575309fa123f7e1b32d8583f79ac4956f8c153",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-80/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000139_candlesticks_coarse.json",
+          "source_sequence": 139,
+          "source_sha256": "0c27141fb353e094b8b54e05a4575309fa123f7e1b32d8583f79ac4956f8c153",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-80/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000132_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:43Z",
+      "source_market_sha256": "96808ae5f7f591b922c997d4982709a0620921daec322483b0f04e5c9c680a86",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLRECYDS",
+      "ticker": "KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-80"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000140_orderbook.json",
+          "source_sequence": 140,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-70/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000141_candlesticks_fine.json",
+          "source_sequence": 141,
+          "source_sha256": "9db3d1e4380b87e00f28dce64da37b39a0fbfb53db9d3e70f359b86a631be44e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-70/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000142_candlesticks_coarse.json",
+          "source_sequence": 142,
+          "source_sha256": "9db3d1e4380b87e00f28dce64da37b39a0fbfb53db9d3e70f359b86a631be44e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-70/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000132_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:43Z",
+      "source_market_sha256": "96808ae5f7f591b922c997d4982709a0620921daec322483b0f04e5c9c680a86",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLRECYDS",
+      "ticker": "KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-70"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000143_orderbook.json",
+          "source_sequence": 143,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-60/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000144_candlesticks_fine.json",
+          "source_sequence": 144,
+          "source_sha256": "4826434ac40c99a8302a9e7114ce559b4e36a314e9ec7131f933ef8f36197e54",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-60/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000145_candlesticks_coarse.json",
+          "source_sequence": 145,
+          "source_sha256": "4826434ac40c99a8302a9e7114ce559b4e36a314e9ec7131f933ef8f36197e54",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-60/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000132_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:43Z",
+      "source_market_sha256": "96808ae5f7f591b922c997d4982709a0620921daec322483b0f04e5c9c680a86",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLRECYDS",
+      "ticker": "KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-60"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000146_orderbook.json",
+          "source_sequence": 146,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-50/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000147_candlesticks_fine.json",
+          "source_sequence": 147,
+          "source_sha256": "a995aeb669883d708213dcfd27aa7792bdd8a511718b322df18beab3231ea9af",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-50/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000148_candlesticks_coarse.json",
+          "source_sequence": 148,
+          "source_sha256": "a995aeb669883d708213dcfd27aa7792bdd8a511718b322df18beab3231ea9af",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-50/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000132_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:43Z",
+      "source_market_sha256": "96808ae5f7f591b922c997d4982709a0620921daec322483b0f04e5c9c680a86",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNFLRECYDS",
+      "ticker": "KXNFLRECYDS-26DEC20CLENYG-CLEHFANNIN44-50"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 1,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000153_orderbook.json",
+          "source_sequence": 153,
+          "source_sha256": "4a3250e97796561a8dfe353805c16fa4804ff371ed50172a97eab5f024b95a0d",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19SDAKSDST-SDST/orderbook?depth=10",
+          "total_levels": 1
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797633840,
+          "min_end_period_ts": 1797612480,
+          "points": 357,
+          "source_response": "responses/000154_candlesticks_fine.json",
+          "source_sequence": 154,
+          "source_sha256": "da79bb812594efcb53812623137828c136936dcfdb4839ac5827692f34b6eafd",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SDAKSDST-SDST/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797634800,
+          "min_end_period_ts": 1797526800,
+          "points": 10,
+          "source_response": "responses/000155_candlesticks_coarse.json",
+          "source_sequence": 155,
+          "source_sha256": "3531aa5758930a5e9e08239fc754f29259dbd78a8c06cc488e680d3008793827",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SDAKSDST-SDST/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000151_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:49Z",
+      "source_market_sha256": "42db0bf1979e643a8e538dac7410fcc75793e294b7dcce2e80d738ce4b80b357",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAFGAME",
+      "ticker": "KXNCAAFGAME-26DEC19SDAKSDST-SDST"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 1
+          },
+          "source_response": "responses/000156_orderbook.json",
+          "source_sequence": 156,
+          "source_sha256": "7217b89476cb0a52d85e9aeef807908c832b2ad571060fced7986c43a6e77208",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19SDAKSDST-SDAK/orderbook?depth=10",
+          "total_levels": 1
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797627660,
+          "min_end_period_ts": 1797616740,
+          "points": 3,
+          "source_response": "responses/000157_candlesticks_fine.json",
+          "source_sequence": 157,
+          "source_sha256": "fe6416c09aef3e27bb5a75bae3d7f908fae2ef0df27ab2501e2fb2641448ff13",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SDAKSDST-SDAK/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797631200,
+          "min_end_period_ts": 1797210000,
+          "points": 4,
+          "source_response": "responses/000158_candlesticks_coarse.json",
+          "source_sequence": 158,
+          "source_sha256": "78d87059b5fc8b0cba42da5b77647ce69a084d35f31a77786995b725591a9232",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SDAKSDST-SDAK/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000151_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:49Z",
+      "source_market_sha256": "42db0bf1979e643a8e538dac7410fcc75793e294b7dcce2e80d738ce4b80b357",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAFGAME",
+      "ticker": "KXNCAAFGAME-26DEC19SDAKSDST-SDAK"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000159_orderbook.json",
+          "source_sequence": 159,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19SFAMTST-SFA/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797614520,
+          "min_end_period_ts": 1797612120,
+          "points": 24,
+          "source_response": "responses/000160_candlesticks_fine.json",
+          "source_sequence": 160,
+          "source_sha256": "a9a732d3edf741a524cd048ca869ada76c46a1bd96751eae1f6bb7240e26dffc",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SFAMTST-SFA/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797616800,
+          "min_end_period_ts": 1797210000,
+          "points": 10,
+          "source_response": "responses/000161_candlesticks_coarse.json",
+          "source_sequence": 161,
+          "source_sha256": "7b16462024fe45a836e4a374e13704f5d42fdfb3c9c9c8cd8724c8ce77d6d26c",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SFAMTST-SFA/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000151_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:49Z",
+      "source_market_sha256": "42db0bf1979e643a8e538dac7410fcc75793e294b7dcce2e80d738ce4b80b357",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAFGAME",
+      "ticker": "KXNCAAFGAME-26DEC19SFAMTST-SFA"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000162_orderbook.json",
+          "source_sequence": 162,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19SFAMTST-MTST/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": 1797614520,
+          "min_end_period_ts": 1797612120,
+          "points": 3,
+          "source_response": "responses/000163_candlesticks_fine.json",
+          "source_sequence": 163,
+          "source_sha256": "bf16932a2329337256ee95487329db95eb96df479b27520c824212f2009751ac",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SFAMTST-MTST/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797616800,
+          "min_end_period_ts": 1797526800,
+          "points": 6,
+          "source_response": "responses/000164_candlesticks_coarse.json",
+          "source_sequence": 164,
+          "source_sha256": "24e413d9da0831650f0817c7dc99b8dee6bdd3063e484ddb538f6e0c721633ab",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19SFAMTST-MTST/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000151_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:49Z",
+      "source_market_sha256": "42db0bf1979e643a8e538dac7410fcc75793e294b7dcce2e80d738ce4b80b357",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAFGAME",
+      "ticker": "KXNCAAFGAME-26DEC19SFAMTST-MTST"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 1
+          },
+          "source_response": "responses/000165_orderbook.json",
+          "source_sequence": 165,
+          "source_sha256": "9d94df829dd2f03e4d7fef608c1cf057a9f14cb9812c6c43f7f0bd713cfd2522",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC23LIBUNM-UNM/orderbook?depth=10",
+          "total_levels": 1
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000166_candlesticks_fine.json",
+          "source_sequence": 166,
+          "source_sha256": "2a4ecbcbbac0ff2574e589d4126ea961d95a6e384e0f44df8049ab3fa0f86b11",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC23LIBUNM-UNM/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": 1797534000,
+          "min_end_period_ts": 1797534000,
+          "points": 1,
+          "source_response": "responses/000167_candlesticks_coarse.json",
+          "source_sequence": 167,
+          "source_sha256": "33a2b2d48bc453e35ba7a291a5f872ad27d410bba81cc96abea5b9f0fa319847",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC23LIBUNM-UNM/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000151_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:49Z",
+      "source_market_sha256": "42db0bf1979e643a8e538dac7410fcc75793e294b7dcce2e80d738ce4b80b357",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAFGAME",
+      "ticker": "KXNCAAFGAME-26DEC23LIBUNM-UNM"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000175_orderbook.json",
+          "source_sequence": 175,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC22AMCCPAC-PAC/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000176_candlesticks_fine.json",
+          "source_sequence": 176,
+          "source_sha256": "f4115892c0b911e8df3ea0be7bde242ad8f86c83ef2f8c3b56dc05ba70ce7e4d",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22AMCCPAC-PAC/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000177_candlesticks_coarse.json",
+          "source_sequence": 177,
+          "source_sha256": "f4115892c0b911e8df3ea0be7bde242ad8f86c83ef2f8c3b56dc05ba70ce7e4d",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22AMCCPAC-PAC/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000173_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:55Z",
+      "source_market_sha256": "aa19d188d72c84ad527f5c8d9fa9b1a5edc5b9ad0e7620dfe5c6295989c5440a",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAWBGAME",
+      "ticker": "KXNCAAWBGAME-26DEC22AMCCPAC-PAC"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000178_orderbook.json",
+          "source_sequence": 178,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC22AMCCPAC-AMCC/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000179_candlesticks_fine.json",
+          "source_sequence": 179,
+          "source_sha256": "2dc11ba72a6c886a16b632c9b9d7848b68a139841218e51dac74920c31528da5",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22AMCCPAC-AMCC/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000180_candlesticks_coarse.json",
+          "source_sequence": 180,
+          "source_sha256": "2dc11ba72a6c886a16b632c9b9d7848b68a139841218e51dac74920c31528da5",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22AMCCPAC-AMCC/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000173_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:55Z",
+      "source_market_sha256": "aa19d188d72c84ad527f5c8d9fa9b1a5edc5b9ad0e7620dfe5c6295989c5440a",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAWBGAME",
+      "ticker": "KXNCAAWBGAME-26DEC22AMCCPAC-AMCC"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000181_orderbook.json",
+          "source_sequence": 181,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC22LMUNEV-NEV/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000182_candlesticks_fine.json",
+          "source_sequence": 182,
+          "source_sha256": "1957e09476ef11ae706264c2d0cd3d292a42c8cb256310380cac7127c6a24e94",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22LMUNEV-NEV/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000183_candlesticks_coarse.json",
+          "source_sequence": 183,
+          "source_sha256": "1957e09476ef11ae706264c2d0cd3d292a42c8cb256310380cac7127c6a24e94",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22LMUNEV-NEV/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000173_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:55Z",
+      "source_market_sha256": "aa19d188d72c84ad527f5c8d9fa9b1a5edc5b9ad0e7620dfe5c6295989c5440a",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAWBGAME",
+      "ticker": "KXNCAAWBGAME-26DEC22LMUNEV-NEV"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000184_orderbook.json",
+          "source_sequence": 184,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC22LMUNEV-LMU/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000185_candlesticks_fine.json",
+          "source_sequence": 185,
+          "source_sha256": "0e4144a81ab2d4475f9e94a33785d40d451dd0bd26cbff1bf2651f5573ad003e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22LMUNEV-LMU/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000186_candlesticks_coarse.json",
+          "source_sequence": 186,
+          "source_sha256": "0e4144a81ab2d4475f9e94a33785d40d451dd0bd26cbff1bf2651f5573ad003e",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22LMUNEV-LMU/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000173_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:55Z",
+      "source_market_sha256": "aa19d188d72c84ad527f5c8d9fa9b1a5edc5b9ad0e7620dfe5c6295989c5440a",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAWBGAME",
+      "ticker": "KXNCAAWBGAME-26DEC22LMUNEV-LMU"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "coverage": [
+        {
+          "http_status": 200,
+          "kind": "orderbook",
+          "levels_by_raw_field": {
+            "no_dollars": 0,
+            "yes_dollars": 0
+          },
+          "source_response": "responses/000187_orderbook.json",
+          "source_sequence": 187,
+          "source_sha256": "e07d09f130e604a9e1acfc736fb57cbdfc33d8a5a253466a0cbd5c98cf6c9f74",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC22SMCBSU-SMC/orderbook?depth=10",
+          "total_levels": 0
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_fine",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000188_candlesticks_fine.json",
+          "source_sequence": 188,
+          "source_sha256": "8a6e9bfe7b69d058f10952c756fef059f36ad042f4001e6e3818589ed35df266",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22SMCBSU-SMC/candlesticks?period_interval=1&start_ts=1797551404&end_ts=1797637804"
+        },
+        {
+          "http_status": 200,
+          "kind": "candlesticks_coarse",
+          "max_end_period_ts": null,
+          "min_end_period_ts": null,
+          "points": 0,
+          "source_response": "responses/000189_candlesticks_coarse.json",
+          "source_sequence": 189,
+          "source_sha256": "8a6e9bfe7b69d058f10952c756fef059f36ad042f4001e6e3818589ed35df266",
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME/markets/KXNCAAWBGAME-26DEC22SMCBSU-SMC/candlesticks?period_interval=60&start_ts=1797033004&end_ts=1797637804"
+        }
+      ],
+      "raw_series_ticker": null,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME",
+      "series_ticker_basis": "explicit_candidate_query_raw_field_missing",
+      "source_market_response": "responses/000173_open_markets.json",
+      "source_market_retrieved_at": "2026-12-18T23:50:55Z",
+      "source_market_sha256": "aa19d188d72c84ad527f5c8d9fa9b1a5edc5b9ad0e7620dfe5c6295989c5440a",
+      "source_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=200&series_ticker=KXNCAAWBGAME",
+      "ticker": "KXNCAAWBGAME-26DEC22SMCBSU-SMC"
+    }
+  ],
+  "exhaustive": false,
+  "generated_at": "2026-12-18T23:51:00Z",
+  "ok": true,
+  "orders_placed": 0,
+  "request_bound": 290,
+  "request_interval_seconds": 0.12,
+  "request_methods": [
+    "GET"
+  ],
+  "schema": "beb60113-public-capture/2",
+  "series": [
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPTS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAREB"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAAST"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBAPRA"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nba_candidate",
+      "series_ticker": "KXNBATHREES"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLPASSYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRUSHYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECYDS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "nfl_candidate",
+      "series_ticker": "KXNFLRECEPTIONS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaaf_candidate",
+      "series_ticker": "KXNCAAFGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaab_candidate",
+      "series_ticker": "KXNCAABGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "ncaab_candidate",
+      "series_ticker": "KXNCAABPTS"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": true,
+      "http_status": 200,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBGAME"
+    },
+    {
+      "classification": "UNVERIFIED",
+      "exchange_metadata_returned": false,
+      "http_status": 404,
+      "repo_candidate_league": "ncaawb_candidate",
+      "series_ticker": "KXNCAAWBPTS"
+    }
+  ],
+  "verification_limit": "Raw public demo responses only. Official documentation, league classification, official sports finals, fills, and profitability were not independently verified.",
+  "warnings": [
+    {
+      "code": "detail_series_field_missing",
+      "count": 80,
+      "detail": "KXNBAGAME"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAPTS"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAREB"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAAST"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNBAPRA"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 70,
+      "detail": "KXNFLGAME"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNFLPASSYDS"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNFLRECYDS"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 76,
+      "detail": "KXNCAAFGAME"
+    },
+    {
+      "code": "detail_series_field_missing",
+      "count": 200,
+      "detail": "KXNCAAWBGAME"
+    }
+  ]
+}
