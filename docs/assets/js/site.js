@@ -38,6 +38,7 @@
       ["market-lab.html", "Market lab (replays)"],
       ["time-price.html", "Time × price study"],
       ["time-price-robustness.html", "Time–price robustness"],
+      ["perps-time-price.html", "Perps × time (index/FX/futures/weather)"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],

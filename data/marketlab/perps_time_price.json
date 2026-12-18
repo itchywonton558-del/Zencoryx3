@@ -1,0 +1,2478 @@
+{
+ "schema": "perps_time_price/1",
+ "generated_at": "2026-12-18T23:54:55Z",
+ "data_class": "OBSERVED (recorded public Kalshi demo snapshots; descriptive research)",
+ "note": "Time x price behavior of perp-style contracts (index/FX-at-hour/crypto/hourly demo futures/weather/gas). Nothing is imputed; missing stays missing. Not a track record and not betting advice.",
+ "inputs": {
+  "ticks": {
+   "path": "data/site/kalshi/ticks.jsonl",
+   "rows_read": 19728,
+   "rows_used_perp_families": 1841
+  },
+  "candles": {
+   "path": "data/marketlab/candles/",
+   "note": "hourly candlesticks used only where a family row cites them"
+  }
+ },
+ "families": {
+  "crypto_15m_lead": {
+   "rows_total": 212,
+   "rows_usable": 0,
+   "n_tickers": 0,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  },
+  "demo_btc_hourly": {
+   "rows_total": 25,
+   "rows_usable": 25,
+   "n_tickers": 19,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  },
+  "fx_at_hour": {
+   "rows_total": 3259,
+   "rows_usable": 74,
+   "n_tickers": 64,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  },
+  "gas_daily": {
+   "rows_total": 31,
+   "rows_usable": 25,
+   "n_tickers": 9,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  },
+  "index_sp_at_hour": {
+   "rows_total": 2360,
+   "rows_usable": 1625,
+   "n_tickers": 839,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  },
+  "weather_daily_high": {
+   "rows_total": 160,
+   "rows_usable": 91,
+   "n_tickers": 90,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  },
+  "weather_hourly_temp": {
+   "rows_total": 11,
+   "rows_usable": 1,
+   "n_tickers": 1,
+   "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
+  }
+ },
+ "q1_spread_by_time_to_close": {
+  "0-15m": {
+   "n_obs": 15,
+   "value": 0.79
+  },
+  "15m-1h": {
+   "n_obs": 47,
+   "value": 0.86
+  },
+  "1h-6h": {
+   "n_obs": 118,
+   "value": 0.96
+  },
+  "6h-24h": {
+   "n_obs": 732,
+   "value": 0.97
+  },
+  "24h-72h": {
+   "n_obs": 183,
+   "value": 0.96
+  },
+  "72h+": {
+   "n_obs": 687,
+   "value": 0.97
+  }
+ },
+ "q1_depth_by_time_to_close": {
+  "0-15m": {
+   "n_obs": 20,
+   "value": 10.0
+  },
+  "15m-1h": {
+   "n_obs": 59,
+   "value": 10.0
+  },
+  "1h-6h": {
+   "n_obs": 122,
+   "value": 734.615
+  },
+  "6h-24h": {
+   "n_obs": 758,
+   "value": 3022.0
+  },
+  "24h-72h": {
+   "n_obs": 195,
+   "value": 88.0
+  },
+  "72h+": {
+   "n_obs": 687,
+   "value": 3041.0
+  }
+ },
+ "q2_absdiff_rate_by_time_to_close": {
+  "0-15m": {
+   "n_pairs": 9,
+   "mean_abs_diff_per_hour": 0.26
+  },
+  "15m-1h": {
+   "n_pairs": 6,
+   "mean_abs_diff_per_hour": 0.19182
+  },
+  "1h-6h": {
+   "n_pairs": 46,
+   "mean_abs_diff_per_hour": 0.08864
+  },
+  "6h-24h": {
+   "n_pairs": 453,
+   "mean_abs_diff_per_hour": 0.06022
+  },
+  "24h-72h": {
+   "n_pairs": 18,
+   "mean_abs_diff_per_hour": 0.00443
+  },
+  "72h+": {
+   "n_pairs": 269,
+   "mean_abs_diff_per_hour": 0.02179
+  }
+ },
+ "q2_jumps_by_time_to_close": {
+  "0-15m": {
+   "up": 3,
+   "down": 3,
+   "n_pairs": 9
+  },
+  "15m-1h": {
+   "up": 3,
+   "down": 0,
+   "n_pairs": 6
+  },
+  "1h-6h": {
+   "up": 18,
+   "down": 0,
+   "n_pairs": 46
+  },
+  "6h-24h": {
+   "up": 27,
+   "down": 29,
+   "n_pairs": 453
+  },
+  "24h-72h": {
+   "up": 1,
+   "down": 0,
+   "n_pairs": 18
+  },
+  "72h+": {
+   "up": 20,
+   "down": 20,
+   "n_pairs": 269
+  }
+ },
+ "q3_lag1_autocorr_by_family": {
+  "demo_btc_hourly": {
+   "n_deltas": 6,
+   "rho": null,
+   "status": "insufficient (<12 deltas)"
+  },
+  "fx_at_hour": {
+   "n_deltas": 10,
+   "rho": null,
+   "status": "insufficient (<12 deltas)"
+  },
+  "gas_daily": {
+   "n_deltas": 16,
+   "rho": -0.0801,
+   "status": "descriptive; no edge claim (see falsification criteria)"
+  },
+  "index_sp_at_hour": {
+   "n_deltas": 768,
+   "rho": 0.1357,
+   "status": "descriptive; no edge claim (see falsification criteria)"
+  },
+  "weather_daily_high": {
+   "n_deltas": 1,
+   "rho": null,
+   "status": "insufficient (<12 deltas)"
+  }
+ },
+ "q4_jump_rate_by_hour_utc": {
+  "demo_btc_hourly": [
+   {
+    "hour_utc": 0,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 1,
+    "n_pairs": 1,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 2,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 3,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 4,
+    "n_pairs": 3,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 5,
+    "n_pairs": 1,
+    "jumps_up": 1,
+    "jumps_down": 0,
+    "jump_rate": 1.0
+   },
+   {
+    "hour_utc": 6,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 7,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 8,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 9,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 10,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 11,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 12,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 13,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 14,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 15,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 16,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 17,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 18,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 19,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 20,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 21,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 22,
+    "n_pairs": 1,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 23,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   }
+  ],
+  "fx_at_hour": [
+   {
+    "hour_utc": 0,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 1,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 2,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 3,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 4,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 5,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 6,
+    "n_pairs": 10,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 7,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 8,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 9,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 10,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 11,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 12,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 13,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 14,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 15,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 16,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 17,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 18,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 19,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 20,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 21,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 22,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 23,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   }
+  ],
+  "gas_daily": [
+   {
+    "hour_utc": 0,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 1,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 2,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 3,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 4,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 5,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 6,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 7,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 8,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 9,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 10,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 11,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 12,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 13,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 14,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 15,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 16,
+    "n_pairs": 4,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 17,
+    "n_pairs": 4,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 18,
+    "n_pairs": 4,
+    "jumps_up": 1,
+    "jumps_down": 0,
+    "jump_rate": 0.25
+   },
+   {
+    "hour_utc": 19,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 20,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 21,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 22,
+    "n_pairs": 4,
+    "jumps_up": 0,
+    "jumps_down": 2,
+    "jump_rate": 0.5
+   },
+   {
+    "hour_utc": 23,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   }
+  ],
+  "index_sp_at_hour": [
+   {
+    "hour_utc": 0,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 1,
+    "n_pairs": 148,
+    "jumps_up": 10,
+    "jumps_down": 10,
+    "jump_rate": 0.1351
+   },
+   {
+    "hour_utc": 2,
+    "n_pairs": 48,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 3,
+    "n_pairs": 63,
+    "jumps_up": 2,
+    "jumps_down": 0,
+    "jump_rate": 0.0317
+   },
+   {
+    "hour_utc": 4,
+    "n_pairs": 9,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 5,
+    "n_pairs": 14,
+    "jumps_up": 7,
+    "jumps_down": 3,
+    "jump_rate": 0.7143
+   },
+   {
+    "hour_utc": 6,
+    "n_pairs": 82,
+    "jumps_up": 3,
+    "jumps_down": 7,
+    "jump_rate": 0.122
+   },
+   {
+    "hour_utc": 7,
+    "n_pairs": 31,
+    "jumps_up": 0,
+    "jumps_down": 5,
+    "jump_rate": 0.1613
+   },
+   {
+    "hour_utc": 8,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 9,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 10,
+    "n_pairs": 315,
+    "jumps_up": 25,
+    "jumps_down": 22,
+    "jump_rate": 0.1492
+   },
+   {
+    "hour_utc": 11,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 12,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 13,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 14,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 15,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 16,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 17,
+    "n_pairs": 17,
+    "jumps_up": 12,
+    "jumps_down": 0,
+    "jump_rate": 0.7059
+   },
+   {
+    "hour_utc": 18,
+    "n_pairs": 34,
+    "jumps_up": 10,
+    "jumps_down": 3,
+    "jump_rate": 0.3824
+   },
+   {
+    "hour_utc": 19,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 20,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 21,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 22,
+    "n_pairs": 7,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": 0.0
+   },
+   {
+    "hour_utc": 23,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   }
+  ],
+  "weather_daily_high": [
+   {
+    "hour_utc": 0,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 1,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 2,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 3,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 4,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 5,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 6,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 7,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 8,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 9,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 10,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 11,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 12,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 13,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 14,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 15,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 16,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 17,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 18,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 19,
+    "n_pairs": 1,
+    "jumps_up": 1,
+    "jumps_down": 0,
+    "jump_rate": 1.0
+   },
+   {
+    "hour_utc": 20,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 21,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 22,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   },
+   {
+    "hour_utc": 23,
+    "n_pairs": 0,
+    "jumps_up": 0,
+    "jumps_down": 0,
+    "jump_rate": null
+   }
+  ]
+ },
+ "q5_position_paths_marked_at_last_quote": [
+  {
+   "ticker": "KXDEMOFUTHOURLY-26DEC17H05-UP",
+   "title": "Demo BTC at or above 45044.72 USD",
+   "family": "demo_btc_hourly",
+   "side": "yes",
+   "entry_price_cents": 99.0,
+   "entry_ts": "2026-12-17T04:10:00Z",
+   "n_observed_points": 4,
+   "last_marked_mid_cents": 50.0,
+   "last_mark_ts": "2026-12-17T04:40:11Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-17T04:04:22Z",
+     "mid": 0.55
+    },
+    {
+     "ts": "2026-12-17T04:31:49Z",
+     "mid": 0.5
+    },
+    {
+     "ts": "2026-12-17T04:33:44Z",
+     "mid": 0.5
+    },
+    {
+     "ts": "2026-12-17T04:40:11Z",
+     "mid": 0.5
+    }
+   ]
+  },
+  {
+   "ticker": "KXDEMOFUTHOURLY-26DEC17H18-UP",
+   "title": "Demo BTC at or above 45722.1 USD",
+   "family": "demo_btc_hourly",
+   "side": "yes",
+   "entry_price_cents": 95.0,
+   "entry_ts": "2026-12-17T17:09:30Z",
+   "n_observed_points": 1,
+   "last_marked_mid_cents": 55.0,
+   "last_mark_ts": "2026-12-17T17:41:49Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-17T17:41:49Z",
+     "mid": 0.55
+    }
+   ]
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7169.9999",
+   "title": "Will the S&P 500 be above 7169.9999 on Dec 17, 2026 at 4pm EST?",
+   "family": "index_sp_at_hour",
+   "side": "yes",
+   "entry_price_cents": 44.0,
+   "entry_ts": "2026-12-17T17:16:55Z",
+   "n_observed_points": 2,
+   "last_marked_mid_cents": 65.5,
+   "last_mark_ts": "2026-12-17T18:48:32Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-17T17:41:49Z",
+     "mid": 0.525
+    },
+    {
+     "ts": "2026-12-17T18:48:32Z",
+     "mid": 0.655
+    }
+   ]
+  },
+  {
+   "ticker": "KXHIGHTATL-26DEC19-B49.5",
+   "title": "Will the maximum temperature be 49-50\u00b0 on Dec 19, 2026?",
+   "family": "weather_daily_high",
+   "side": "yes",
+   "entry_price_cents": 56.0,
+   "entry_ts": "2026-12-18T23:06:16Z",
+   "n_observed_points": 1,
+   "last_marked_mid_cents": 56.0,
+   "last_mark_ts": "2026-12-18T19:27:48Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-18T19:27:48Z",
+     "mid": 0.56
+    }
+   ]
+  },
+  {
+   "ticker": "KXHIGHTEWR-26DEC19-B42.5",
+   "title": "Will the maximum temperature be 42-43\u00b0 on Dec 19, 2026?",
+   "family": "weather_daily_high",
+   "side": "yes",
+   "entry_price_cents": 78.0,
+   "entry_ts": "2026-12-18T23:13:05Z",
+   "n_observed_points": 1,
+   "last_marked_mid_cents": 54.5,
+   "last_mark_ts": "2026-12-18T19:27:48Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-18T19:27:48Z",
+     "mid": 0.545
+    }
+   ]
+  },
+  {
+   "ticker": "KXDEMOFUTHOURLY-26DEC19H00-UP",
+   "family": "demo_btc_hourly",
+   "status": "no observed ticks in corpus",
+   "entry_price_cents": null,
+   "entry_ts": "2026-12-18T23:05:01.695155Z",
+   "last_marked_mid_cents": null,
+   "mark_status": "unverified \u2014 not recorded in the corpus; never inferred"
+  },
+  {
+   "ticker": "KXHIGHTPHX-26DEC19-B72.5",
+   "title": null,
+   "family": "weather_daily_high",
+   "side": "yes",
+   "entry_price_cents": null,
+   "entry_ts": "2026-12-18T23:01:32.880658Z",
+   "n_observed_points": 1,
+   "last_marked_mid_cents": 34.5,
+   "last_mark_ts": "2026-12-18T19:27:48Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-18T19:27:48Z",
+     "mid": 0.345
+    }
+   ]
+  },
+  {
+   "ticker": "KXHIGHTPHX-26DEC19-B74.5",
+   "title": null,
+   "family": "weather_daily_high",
+   "side": "yes",
+   "entry_price_cents": null,
+   "entry_ts": "2026-12-18T23:01:32.729312Z",
+   "n_observed_points": 1,
+   "last_marked_mid_cents": 52.5,
+   "last_mark_ts": "2026-12-18T19:27:48Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-18T19:27:48Z",
+     "mid": 0.525
+    }
+   ]
+  }
+ ],
+ "annotated_jumps_perp_families": [
+  {
+   "ticker": "KXINXU-26DEC17H1200-T7059.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.475,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1200-T7059.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7064.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.485,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7064.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7059.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.485,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7059.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7054.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7054.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7049.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.485,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7049.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7044.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7044.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7039.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.48,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7039.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7034.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.47,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7034.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7029.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.48,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7029.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7024.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": -0.48,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7024.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXDEMOFUTHOURLY-26DEC17H06-UP",
+   "family": "demo_btc_hourly",
+   "ts_after": "2026-12-17T05:59:12Z",
+   "delta": 0.15,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC17H06-UP",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1200-T7059.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1200-T7059.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7064.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.485,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7064.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7059.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.485,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7059.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7054.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": 0.475,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7054.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7049.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.485,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7049.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7044.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": 0.48,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7044.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7039.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.48,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7039.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7034.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.47,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7034.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7029.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": -0.48,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7029.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7024.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T06:20:17Z",
+   "delta": 0.48,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7024.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1300-T7159.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.43,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1300-T7159.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1300-T7154.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.475,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1300-T7154.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1300-T7149.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.485,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1300-T7149.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7164.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.115,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7164.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7159.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.175,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7159.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7154.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.245,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7154.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7149.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.29,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7149.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7144.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.345,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7144.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7139.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.38,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7139.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7134.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.4,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7134.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7129.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.425,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7129.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7124.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T17:41:49Z",
+   "delta": 0.45,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7124.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXAAAGASD-26DEC18-3.3600",
+   "family": "gas_daily",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.265,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXAAAGASD-26DEC18-3.3600",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1400-T7159.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1400-T7159.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1400-T7154.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1400-T7154.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1500-T7159.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.475,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1500-T7159.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7164.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.12,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7164.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7159.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.12,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7159.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7154.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.11,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7154.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7149.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.105,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7149.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1400-T7179.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": -0.205,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1400-T7179.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1400-T7169.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.345,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1400-T7169.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1400-T7164.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.46,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1400-T7164.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7179.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.105,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7179.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7174.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.115,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7174.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC17H1600-T7169.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-17T18:48:32Z",
+   "delta": 0.13,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7169.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7144.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.135,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7144.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7139.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.18,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7139.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7134.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.185,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7134.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7129.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.19,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7129.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7124.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.215,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7124.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7119.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.245,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7119.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7114.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.265,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7114.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7109.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.285,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7109.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7104.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.3,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7104.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7099.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:22:19Z",
+   "delta": 0.31,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7099.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7144.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.135,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7144.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7139.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.185,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7139.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7134.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.19,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7134.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7129.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.195,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7129.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7124.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.305,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7124.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7119.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.32,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7119.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7114.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.33,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7114.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7109.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.34,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7109.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7104.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.345,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7104.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7099.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T01:55:11Z",
+   "delta": -0.35,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7099.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7234.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T03:33:48Z",
+   "delta": 0.42,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7234.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7229.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T03:33:48Z",
+   "delta": 0.41,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7229.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7234.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T07:42:58Z",
+   "delta": -0.44,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7234.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7229.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T07:42:58Z",
+   "delta": -0.43,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7229.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7179.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T07:42:58Z",
+   "delta": -0.225,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7179.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7169.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T07:42:58Z",
+   "delta": -0.185,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7169.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1000-T7214.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T07:42:58Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1000-T7214.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7254.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.965,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7254.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7234.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.44,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7234.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7229.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.43,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7229.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1600-T7169.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.185,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1600-T7169.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1000-T7214.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.475,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1000-T7214.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1000-T7274.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.11,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1000-T7274.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1100-T7064.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.11,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1100-T7064.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7249.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.46,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7249.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7244.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.46,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7244.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7239.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.455,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7239.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7234.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.45,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7234.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7229.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.44,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7229.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7224.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.435,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7224.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7219.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.425,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7219.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7214.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.405,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7214.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7209.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.395,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7209.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7204.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.375,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7204.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7199.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.355,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7199.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7194.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.325,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7194.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7189.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.305,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7189.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7184.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.275,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7184.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7179.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.245,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7179.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7174.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.215,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7174.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7169.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.185,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7169.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7164.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.145,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7164.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7159.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": 0.115,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7159.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7129.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.115,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7129.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7124.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.145,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7124.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7119.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.19,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7119.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7114.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.21,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7114.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7109.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.24,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7109.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7104.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.27,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7104.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7099.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.3,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7099.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7094.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.32,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7094.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7089.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.35,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7089.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7084.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.37,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7084.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7079.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.39,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7079.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7074.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.4,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7074.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7069.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.42,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7069.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7064.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.43,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7064.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7059.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.44,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7059.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7054.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.45,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7054.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7049.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.455,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7049.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7044.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.46,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7044.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC21H1600-T7039.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.46,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC21H1600-T7039.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1200-T7219.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1200-T7219.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXINXU-26DEC18H1500-T7229.9999",
+   "family": "index_sp_at_hour",
+   "ts_after": "2026-12-18T10:05:43Z",
+   "delta": -0.475,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC18H1500-T7229.9999",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXHIGHCHI-26DEC19-B40.5",
+   "family": "weather_daily_high",
+   "ts_after": "2026-12-18T19:27:48Z",
+   "delta": 0.135,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHCHI-26DEC19-B40.5",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXAAAGASD-26DEC19-3.3550",
+   "family": "gas_daily",
+   "ts_after": "2026-12-18T22:36:04Z",
+   "delta": -0.14,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXAAAGASD-26DEC19-3.3550",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXAAAGASD-26DEC19-3.3500",
+   "family": "gas_daily",
+   "ts_after": "2026-12-18T22:36:04Z",
+   "delta": -0.54,
+   "direction": "down",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXAAAGASD-26DEC19-3.3500",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  },
+  {
+   "ticker": "KXDEMOFUTHOURLY-26DEC18H23-UP",
+   "family": "demo_btc_hourly",
+   "ts_after": "2026-12-18T22:59:17Z",
+   "delta": 0.1,
+   "direction": "up",
+   "market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC18H23-UP",
+   "cause": null,
+   "cause_status": "unverified \u2014 cause not recorded at capture; never inferred"
+  }
+ ],
+ "flags": [
+  {
+   "id": "F-PP-1",
+   "what": "the tick corpus records result=null for every row (0/19,728 carry a resolution), so convergence-to-outcome is NOT measured \u2014 time-to-close buckets describe quote behavior only",
+   "source": "data/site/kalshi/ticks.jsonl"
+  },
+  {
+   "id": "F-PP-2",
+   "what": "candlestick files cover a subset of tickers (per-market fetch); families without candle files rely on snapshot spacing (minutes), not true tick-by-tick series",
+   "source": "data/marketlab/candles/"
+  },
+  {
+   "id": "F-PP-3",
+   "what": "one-sided quotes (no yes_bid) contribute to jump/\u0394mid stats through their last trade only; spread/depth stats use two-sided rows and say so via n_obs",
+   "source": "no-inference rule"
+  }
+ ],
+ "stamps": {
+  "profitability_claimed": false,
+  "settlement_claimed": false,
+  "account_verified": false,
+  "disclaimer": "demo-exchange public data; small observational sample"
+ }
+}
