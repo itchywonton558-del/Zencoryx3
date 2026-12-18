@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "session": "arena-6e528b98",
+  "branch": "arena/6e528b98-zencoryx3",
+  "generated_at": "2026-12-18T22:58:41.516837Z",
+  "data_class": "LOCAL_STATIC_AUDIT",
+  "decision": "NO_BET",
+  "decision_reason": "External sources and authenticated account state were not verified; blocking checks remain.",
+  "external_sources_fetched": false,
+  "summary": {
+    "status_counts": {
+      "pass": 7,
+      "unverified": 3
+    },
+    "blocking_check_ids": [
+      "demo_account_evidence",
+      "replay_evidence",
+      "official_slate_freshness"
+    ],
+    "bet_surface_publishable": false,
+    "bet_picks": 0,
+    "projection_publishable": false,
+    "projection_rows": 0,
+    "demo": {
+      "generated_at": "2026-12-18T22:54:25Z",
+      "data_class": "OBSERVED",
+      "auth_ok": true,
+      "reachable": true,
+      "http_status": 200,
+      "settled_total": 4,
+      "gate_min_settled": 200,
+      "gate_status": "insufficient sample (4/200)",
+      "net_pnl_usd_settled": 0.14,
+      "portfolio_recorded": true,
+      "reconcile": {
+        "fills_adopted": 0,
+        "fills_fetch": {
+          "error": null,
+          "fetched": 79,
+          "ok": true
+        },
+        "orders_adopted": 0,
+        "orders_fetch": {
+          "error": null,
+          "fetched": 66,
+          "ok": true
+        },
+        "total_adopted": 0
+      }
+    },
+    "replay": {
+      "generated_at": "2026-12-18T22:38:43Z",
+      "data_class": "RECORDED-REPLAY",
+      "totals": {
+        "strategies": 4,
+        "trades": 2227,
+        "graded": 278,
+        "open": 1949,
+        "net_pnl_cents": -2265.85,
+        "staked_cents": 18852.9,
+        "roi": -0.120186,
+        "promising": 0,
+        "robust": 0
+      },
+      "note": "RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice."
+    },
+    "private_key_scan": {
+      "files_scanned": 1387,
+      "files_skipped": 0,
+      "private_key_blocks_found": 0,
+      "scan_error": null,
+      "note": "Only complete PEM blocks are reported; no key contents are returned."
+    },
+    "handoff_reconciliation": {
+      "capture_generated_at": "2026-12-18T22:17:37Z",
+      "console_capture_generated_at": "2026-12-18T22:17:37Z",
+      "console_generated_at": "2026-12-18T22:47:43Z",
+      "console_link_matches": true,
+      "nba_clock_guard_present": true
+    },
+    "artifact_errors": []
+  },
+  "checks": [
+    {
+      "id": "bet_surface",
+      "status": "pass",
+      "title": "BET surface is empty and non-publishable",
+      "observation": "publishable=False; picks=0; comparison_note=the request compares model numbers against DraftKings prices. No DraftKings feed is connected, so that comparison cannot be made here; Kalshi demo prices are the executable reference.",
+      "evidence": [
+        "docs/data/picks.json"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/docs/data/picks.json"
+      ],
+      "required_action": "Keep the surface empty until every external and model gate is independently satisfied.",
+      "blocking": false
+    },
+    {
+      "id": "projection_surface",
+      "status": "pass",
+      "title": "PROJECTION and BET surfaces remain separate",
+      "observation": "publishable=False; rows=0; separation_note=this page never shows a price. Prices live on the Bet surface, which is gated. Mixing them is how a projection becomes a tout.",
+      "evidence": [
+        "docs/data/projections.json"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/docs/data/projections.json"
+      ],
+      "required_action": "",
+      "blocking": false
+    },
+    {
+      "id": "legacy_live_guard",
+      "status": "pass",
+      "title": "Legacy runner refuses LIVE mode",
+      "observation": "The source contains an explicit LIVE mode refusal through argparse; this is a source-level check only.",
+      "evidence": [
+        "scripts/run_pipeline.py",
+        "tests/test_run_pipeline_safety.py"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/scripts/run_pipeline.py",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/tests/test_run_pipeline_safety.py"
+      ],
+      "required_action": "",
+      "blocking": false
+    },
+    {
+      "id": "daily_read_only",
+      "status": "pass",
+      "title": "Daily workflow is read-only by source inspection",
+      "observation": "markers={'contents_read': True, 'no_contents_write': True, 'no_secrets': True, 'no_trader': True, 'no_order_call': True}",
+      "evidence": [
+        ".github/workflows/daily.yml"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/daily.yml"
+      ],
+      "required_action": "",
+      "blocking": false
+    },
+    {
+      "id": "scheduled_demo_live",
+      "status": "pass",
+      "title": "Scheduled demo-live order path is disabled",
+      "observation": "No scheduled trigger, remote order argument, synthetic-signal flag, direct main push, or write permission was found. The current trader source retains its LIVE_DEMO refusal; this is a source-level safety check, not proof of an external run. flags={'scheduled_trigger': False, 'live_demo_argument': False, 'synthetic_signal_flag': False, 'direct_main_push': False, 'write_permission': False, 'current_trader_refuses_live_demo': True}",
+      "evidence": [
+        ".github/workflows/demo_live.yml",
+        "src/paper/trader.py"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/demo_live.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/src/paper/trader.py"
+      ],
+      "required_action": "Keep the workflow dispatch-only and read-only; any future order runner must be separately gated and reviewed.",
+      "blocking": false
+    },
+    {
+      "id": "credential_transport",
+      "status": "pass",
+      "title": "Credential-free read-only workflow",
+      "observation": "No credentials are required by the current dispatch-only safety workflow; no secret value was read.",
+      "evidence": [
+        ".github/workflows/demo_live.yml"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/demo_live.yml"
+      ],
+      "required_action": "",
+      "blocking": false
+    },
+    {
+      "id": "tracked_key_scan",
+      "status": "pass",
+      "title": "No complete private-key PEM block found in tracked files",
+      "observation": "{\"files_scanned\": 1387, \"files_skipped\": 0, \"note\": \"Only complete PEM blocks are reported; no key contents are returned.\", \"private_key_blocks_found\": 0, \"scan_error\": null}",
+      "evidence": [
+        "tracked files"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/tests/test_tracked_credential_scan.py"
+      ],
+      "required_action": "",
+      "blocking": false
+    },
+    {
+      "id": "demo_account_evidence",
+      "status": "unverified",
+      "title": "Demo account state is not independently verified",
+      "observation": "{\"auth_ok\": true, \"data_class\": \"OBSERVED\", \"gate_min_settled\": 200, \"gate_status\": \"insufficient sample (4/200)\", \"generated_at\": \"2026-12-18T22:54:25Z\", \"http_status\": 200, \"net_pnl_usd_settled\": 0.14, \"portfolio_recorded\": true, \"reachable\": true, \"reconcile\": {\"fills_adopted\": 0, \"fills_fetch\": {\"error\": null, \"fetched\": 79, \"ok\": true}, \"orders_adopted\": 0, \"orders_fetch\": {\"error\": null, \"fetched\": 66, \"ok\": true}, \"total_adopted\": 0}, \"settled_total\": 4}",
+      "evidence": [
+        "data/demo/summary.json"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/data/demo/summary.json",
+        "https://docs.kalshi.com/getting_started/api_keys"
+      ],
+      "required_action": "Treat recorded authentication/reconciliation as historical; independently re-read authenticated balance/positions/orders/fills before claiming current account performance. Key rotation remains an owner action.",
+      "blocking": true
+    },
+    {
+      "id": "replay_evidence",
+      "status": "unverified",
+      "title": "Recorded replay is not sports-prop validation",
+      "observation": "{\"data_class\": \"RECORDED-REPLAY\", \"generated_at\": \"2026-12-18T22:38:43Z\", \"note\": \"RECORDED-REPLAY: real recorded Kalshi demo market prices, simulated fills at the recorded quote, settlement only from recorded official results. No order was placed. This is a research replay, not a track record and not betting advice.\", \"totals\": {\"graded\": 278, \"net_pnl_cents\": -2265.85, \"open\": 1949, \"promising\": 0, \"robust\": 0, \"roi\": -0.120186, \"staked_cents\": 18852.9, \"strategies\": 4, \"trades\": 2227}}",
+      "evidence": [
+        "data/marketlab/report.json"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/data/marketlab/report.json",
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+      ],
+      "required_action": "Do not promote replay or demo P&L as DraftKings player-prop evidence; require chronological out-of-sample validation.",
+      "blocking": true
+    },
+    {
+      "id": "official_slate_freshness",
+      "status": "unverified",
+      "title": "Official slate inputs are not freshly verified",
+      "observation": "{\"artifact_error\": null, \"not_verified_datasets\": [\"schedule\", \"standings\", \"team_stats_traditional\", \"team_stats_opponent\", \"team_stats_advanced\", \"injury_report\", \"player_game_log\"], \"note\": \"No external official page was fetched by this audit.\", \"status_counts\": {\"UNVERIFIED\": 7, \"VERIFIED\": 1}}",
+      "evidence": [
+        "docs/data/slate.json"
+      ],
+      "manual_review_links": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/docs/data/slate.json",
+        "https://www.nba.com/schedule",
+        "https://www.nfl.com/schedules/",
+        "https://www.ncaa.com/scoreboard/basketball-men/d1",
+        "https://www.ncaa.com/scoreboard/basketball-women/d1"
+      ],
+      "required_action": "Obtain timestamped official payloads with hashes and provenance gates; leave unconfirmed values blank.",
+      "blocking": true
+    }
+  ],
+  "questions": [
+    {
+      "question": "Can an authorized DraftKings feed provide a current, identical player/market/side/line and a complete price pair for every requested league?",
+      "answer": "Not established by the committed BET artifact; its comparison note says no DraftKings feed is connected.",
+      "needed": "Permitted feed terms, event/market identifiers, timestamp, raw response hash, line, price, and settlement/push rules.",
+      "discovery": "Obtain an authorized feed and archive raw quotes; do not infer prices from Kalshi or synthetic rows.",
+      "sources": [
+        "https://sportsbook.draftkings.com/",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/docs/data/picks.json"
+      ]
+    },
+    {
+      "question": "Are schedule, result, team-stat, injury, rotation, and player-log inputs fresh and source-verified for the slate?",
+      "answer": "No fresh verification was performed here; the local slate artifact lists 7 datasets not marked VERIFIED.",
+      "needed": "Official payload, retrieval/revision timestamps, SHA-256, freshness gate, and one row per game/player as applicable.",
+      "discovery": "Repair official adapters and rerun provenance/freshness gates; keep unconfirmed cells blank.",
+      "sources": [
+        "https://www.nba.com/schedule",
+        "https://www.nfl.com/schedules/",
+        "https://www.ncaa.com/scoreboard/football/d1",
+        "https://www.ncaa.com/scoreboard/basketball-men/d1",
+        "https://www.ncaa.com/scoreboard/basketball-women/d1",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/docs/data/slate.json"
+      ]
+    },
+    {
+      "question": "Does the scheduled demo-live workflow agree with the current trader's LIVE_DEMO refusal?",
+      "answer": "Resolved in this branch: the workflow is dispatch-only and read-only, and the trader retains its unconditional refusal. No external run was verified.",
+      "needed": "Keep the read-only guard in CI; any future order runner needs a separate reviewed provenance, credential, and reconciliation design.",
+      "discovery": "Review the committed guard and its regression test; do not re-enable order entry without fresh verified inputs and an explicit safety review.",
+      "sources": [
+        "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/demo_live.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/.github/workflows/demo_live.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/src/paper/trader.py"
+      ]
+    },
+    {
+      "question": "Can demo orders, fills, positions, and settlement be reconciled without exposing credentials?",
+      "answer": "Recorded artifact reports auth_ok=True, settled=4/200, and reconciliation=recorded fetch results; this audit did not independently verify current account state or profitability.",
+      "needed": "Owner-confirmed key rotation, fresh authenticated read-back, client-order idempotency, fill/fee reconciliation, and exposure caps.",
+      "discovery": "Confirm rotation of the chat-exposed key and use only approved GitHub secrets; never paste a replacement into chat or Git.",
+      "sources": [
+        "https://docs.kalshi.com/getting_started/api_keys",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/data/demo/summary.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/demo_live.yml"
+      ]
+    },
+    {
+      "question": "Is there a validated, selectively skill-based player-prop strategy with positive fee-inclusive expectancy?",
+      "answer": "No. BET is empty, the recorded replay reports no robust strategies, and demo evidence is below its own sample gate.",
+      "needed": "Frozen signal/universe/settlement rule, measured correlation, chronological holdout, calibration, fees/slippage, uncertainty, and multiple-testing robustness.",
+      "discovery": "Run the preregistered strategy on verified historical props with purged time folds and a market-anchored baseline.",
+      "sources": [
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/data/marketlab/report.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/6e528b98-zencoryx3/docs/data/picks.json",
+        "https://pro.kalshi.com/canvas"
+      ]
+    }
+  ],
+  "suggestions": [
+    "Keep BET empty and PROJECTION separate until every row has fresh official provenance and an authorized price comparison.",
+    "Keep the dispatch-only demo safety workflow read-only; require a separately reviewed, gated runner for any future order entry.",
+    "Confirm revocation/rotation of the chat-exposed private key and store any replacement only in approved GitHub secrets.",
+    "Build a verified player-prop dataset across NBA, NFL, NCAA football, and men's/women's NCAA basketball before generating picks.",
+    "Publish estimator disagreement, measured rho, fees, confidence intervals, and failed gates alongside every strategy result."
+  ],
+  "limitations": [
+    "This offline static audit performs no network requests. GitHub Actions results are recorded separately in COORDINATION.md and are not sports/account verification.",
+    "Source links are manual-review pointers, not proof of reachability or that a linked page matches an artifact.",
+    "Workflow findings are text observations, not a YAML parse, runner execution, or proof that an order was placed.",
+    "Artifact values are copied from committed JSON and may be stale; they are not independently verified account or sports facts.",
+    "A local pass denotes only the stated code/artifact invariant; it does not establish predictive skill or profitability.",
+    "The audit script used no credentials or connected apps, placed no orders, and dispatched no workflows; this statement does not describe later manual CI integration.",
+    "The chat-exposed private key must be treated as compromised; the owner must confirm its rotation. It was not read, reproduced, stored, or used by this audit."
+  ],
+  "official_manual_review_links": {
+    "nba_schedule": "https://www.nba.com/schedule",
+    "nfl_schedule": "https://www.nfl.com/schedules/",
+    "ncaa_football": "https://www.ncaa.com/scoreboard/football/d1",
+    "ncaa_basketball_men": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+    "ncaa_basketball_women": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+    "draftkings": "https://sportsbook.draftkings.com/",
+    "kalshi_api_keys": "https://docs.kalshi.com/getting_started/api_keys",
+    "kalshi_demo_markets": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+  },
+  "coordination_requests": [
+    {
+      "id": "REQ-6E528-01",
+      "owner": "demo-live owner",
+      "status": "resolved_in_this_branch",
+      "request": "Reconcile scheduled demo-live order entry with the current LIVE_DEMO refusal; the handoff disabled the scheduled path and added a read-only regression guard."
+    },
+    {
+      "id": "REQ-6E528-02",
+      "owner": "operator",
+      "status": "open",
+      "request": "Confirm revocation/rotation of the chat-exposed key and provision any replacement only through approved GitHub secrets; authenticated demo success alone does not establish which key was used."
+    },
+    {
+      "id": "REQ-6E528-03",
+      "owner": "live-console owner",
+      "status": "resolved_in_this_branch",
+      "request": "Capture generated_at=2026-12-18T22:17:37Z matches console capture_generated_at=2026-12-18T22:17:37Z; console generated_at=2026-12-18T22:47:43Z is a separate build timestamp."
+    },
+    {
+      "id": "REQ-6E528-04",
+      "owner": "NBA collector/test owner",
+      "status": "resolved_in_this_branch",
+      "request": "A fixed or injected fixture clock and a stale-schedule regression are present; the 36-hour production gate remains in source. This is a source-level check, not a test-run assertion."
+    }
+  ]
+}
