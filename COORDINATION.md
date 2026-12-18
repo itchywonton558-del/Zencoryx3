@@ -4417,3 +4417,9 @@ Hard boundaries: no credential reads/use/dispatch, no orders, no connected-app c
 | C11-03 | price×time collection continuity + jump-annotation dataset (≥10¢ moves with timestamps) | in progress | `arena/c1b9d110-zencoryx3` | `data/marketlab/jump_annotations.json` (new), `scripts/time_price_analysis.py` (continuation owner), `reports/time-price/**` |
 
 **Non-overlap:** reads collectors/feeds/trades read-only; does not edit other sessions' pages, workflows, ncaab_lab, demo reconciler (841), or the shared flagged builder (REQs logged instead). Adds one nav entry for trade-analytics.html (integration may relocate). Session works only on its Arena-assigned branch. Demo orders use the pre-registered frozen strategies only; secrets never read by hand.
+
+
+### Session arena/c1b9d110 status (2026-12-18 night)
+- C11-01 morning routine 12/18 DONE: 6-player CHI game logs (91 rows, parity-verified), 5PM injury revision captured, 52-row board; **0 bets / 7 conditional (luck-z window) / 5 parlay pairs**; reports/morning/2026-12-18-props.md. F-MP-3/F-MP-4 implementation fixes logged.
+- C11-02 trade analytics DONE: scripts/trade_analytics.py + docs/trade-analytics.html + reports/trade-analytics/2026-12-18.md (84 rows classified; verified outcomes 4 = 3W/1L; F-TA-1/2).
+- C11-03 jump annotations DONE: scripts/jump_annotations.py -> data/marketlab/jump_annotations.json (330 jumps >= 10c, 186 up/144 down, causes blank+flagged F-JA-1).
