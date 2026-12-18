@@ -1,0 +1,33 @@
+name: Public demo price time capture
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-price-time-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Capture public demo market and depth snapshots
+        run: python scripts/capture_price_time_92c2b998.py --samples 3 --interval 30 --output capture/price_time.json
+      - name: Retain captured data or failure evidence for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-time-${{ github.run_id }}
+          path: capture/price_time.json
+          if-no-files-found: warn
+          retention-days: 30
