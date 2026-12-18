@@ -333,6 +333,17 @@ def verify_two_source(card: dict[str, Any], box: dict[str, Any]) -> tuple[bool, 
 _PDF_RE = re.compile(r"https://ak-static\.cms\.nba\.com/referee/injury/(Injury-Report_(\d{4})-(\d{2})-(\d{2})_(\d{2})_(\d{2})(AM|PM))\.pdf")
 
 
+def injury_revision_key(record: dict[str, Any]) -> datetime:
+    """Return the official ET revision as a sortable datetime; never guess a missing time."""
+    label = record.get("revision_label")
+    if not isinstance(label, str) or not label.strip():
+        raise ValueError("injury report has no official revision_label")
+    try:
+        return datetime.strptime(label.strip(), "%Y-%m-%d %I:%M %p ET")
+    except ValueError as exc:
+        raise ValueError(f"invalid official injury revision_label: {label!r}") from exc
+
+
 def extract_injury_pdf_links(html: str) -> list[dict[str, Any]]:
     """Official PDF links on the NBA injury-report hub, with their revision parsed from the filename."""
     out: dict[str, dict[str, Any]] = {}
@@ -347,10 +358,9 @@ def extract_injury_pdf_links(html: str) -> list[dict[str, Any]]:
             "revision_label": f"{y}-{mo}-{d} {hh}:{mm} {ampm} ET",
             "game_date": f"{y}-{mo}-{d}",
         }
-    # sort by the compact timestamp embedded in the filename
-    def key(r: dict[str, Any]) -> str:
-        return r["filename"]
-    return sorted(out.values(), key=key)
+    # Preserve this helper's legacy filename ordering for callers; collect_injuries applies
+    # injury_revision_key because filename lexicography is not chronology (12 AM / PM matters).
+    return sorted(out.values(), key=lambda r: r["filename"])
 
 
 #: Official franchise names as printed on the NBA injury-report PDFs.
@@ -527,6 +537,56 @@ def diff_injury_rows(prev_rows: list[dict[str, Any]], new_rows: list[dict[str, A
             changes.append({"matchup": k[0], "team": k[1], "player": k[2],
                             "prev_status": r.get("status"), "new_status": None, "change": "removed"})
     return sorted(changes, key=lambda c: (c["matchup"] or "", c["team"] or "", c["player"] or ""))
+
+
+def _stored_injury_rows(entry: dict[str, Any],
+                        rows_by_url: Optional[dict[str, list[dict[str, Any]]]] = None
+                        ) -> list[dict[str, Any]]:
+    """Read parse output from the stored official text, never from an inferred value."""
+    url = entry.get("url") or ""
+    if rows_by_url is not None and url in rows_by_url:
+        return rows_by_url[url]
+    text_path = entry.get("text_path")
+    if not isinstance(text_path, str) or not text_path:
+        raise ValueError(f"injury report {url or '<unknown>'} has no stored text_path")
+    path = text_path if os.path.isabs(text_path) else os.path.join(ROOT, text_path)
+    with open(path, encoding="utf-8") as fh:
+        return parse_injury_text(fh.read())
+
+
+def _latest_injury_document(entries: list[dict[str, Any]], generated: str,
+                            hub_sha256: Optional[str] = None,
+                            rows_by_url: Optional[dict[str, list[dict[str, Any]]]] = None
+                            ) -> dict[str, Any]:
+    """Build latest + diff from the chronologically adjacent stored official reports.
+
+    Manifest append order is deliberately irrelevant: a late-arriving older PDF must not
+    replace a newer latest report or cause a batch to skip its immediate predecessor.
+    """
+    if not entries:
+        raise ValueError("cannot build latest injury document without a stored report")
+    ordered = sorted(entries, key=injury_revision_key)
+    last = ordered[-1]
+    prev = ordered[-2] if len(ordered) > 1 else None
+    last_rows = _stored_injury_rows(last, rows_by_url)
+    prev_rows = _stored_injury_rows(prev, rows_by_url) if prev else []
+    changes = diff_injury_rows(prev_rows, last_rows) if prev else []
+    return {
+        "generated_at": generated,
+        "league": "NBA",
+        "revision_label": last.get("revision_label"),
+        "pdf_url": last.get("url"),
+        "pdf_sha256": last.get("sha256"),
+        "retrieved_at": last.get("retrieved_at"),
+        "hub_url": INJURY_HUB_URL,
+        "hub_sha256": hub_sha256,
+        "previous_revision_label": prev.get("revision_label") if prev else None,
+        "previous_pdf_url": prev.get("url") if prev else None,
+        "previous_pdf_sha256": prev.get("sha256") if prev else None,
+        "previous_retrieved_at": prev.get("retrieved_at") if prev else None,
+        "rows": last_rows,
+        "changes_vs_previous": changes,
+    }
 
 
 def extract_pdf_text(pdf_bytes: bytes) -> str:
@@ -752,15 +812,14 @@ def collect_injuries(fetch_fn: Callable[..., dict[str, Any]] = fetch,
         return summary
     summary["hub_ok"] = True
     summary["hub_sha256"] = hub["sha256"]
-    links = extract_injury_pdf_links(hub["body"].decode("utf-8", "ignore"))
+    links = sorted(extract_injury_pdf_links(hub["body"].decode("utf-8", "ignore")),
+                   key=injury_revision_key)
     summary["pdfs_seen"] = len(links)
     manifest = _load_jsonl(INJ_MANIFEST)
     known = {m["url"] for m in manifest}
     new_links = [l for l in links if l["url"] not in known][-max_new:]
     os.makedirs(INJ_PDF_TEXT_DIR, exist_ok=True)
 
-    latest_rows: Optional[list[dict[str, Any]]] = None
-    latest_meta: Optional[dict[str, Any]] = None
     for link in new_links:
         f = fetch_fn(link["url"], max_bytes=1_500_000)
         if not f["ok"] or not f["body"]:
@@ -787,47 +846,48 @@ def collect_injuries(fetch_fn: Callable[..., dict[str, Any]] = fetch,
         _append_jsonl(INJ_MANIFEST, entry)
         manifest.append(entry)
         summary["stored_this_run"] += 1
-        latest_rows, latest_meta = rows, entry
 
-    if latest_rows is None:
-        prev = None
-        if os.path.exists(INJ_LATEST):
-            try:
-                prev = json.load(open(INJ_LATEST, encoding="utf-8"))
-            except Exception:  # noqa: BLE001
-                prev = None
-        if prev:
-            summary["rows_latest"] = len(prev.get("rows", []))
-            summary["latest_revision"] = prev.get("revision_label")
+    existing = None
+    if os.path.exists(INJ_LATEST):
+        try:
+            with open(INJ_LATEST, encoding="utf-8") as fh:
+                existing = json.load(fh)
+        except Exception:  # noqa: BLE001
+            existing = None
+
+    if not manifest:
+        if existing:
+            summary["rows_latest"] = len(existing.get("rows", []))
+            summary["latest_revision"] = existing.get("revision_label")
         _write_json(STATUS_PATH, summary)
         return summary
 
-    prev_rows: list[dict[str, Any]] = []
-    prev_rev = None
-    if os.path.exists(INJ_LATEST):
-        try:
-            prev = json.load(open(INJ_LATEST, encoding="utf-8"))
-            prev_rows = prev.get("rows", [])
-            prev_rev = prev.get("revision_label")
-        except Exception:  # noqa: BLE001
-            pass
-    changes = diff_injury_rows(prev_rows, latest_rows) if prev_rows else []
-    doc = {
-        "generated_at": generated,
-        "league": "NBA",
-        "revision_label": latest_meta["revision_label"],
-        "pdf_url": latest_meta["url"],
-        "pdf_sha256": latest_meta["sha256"],
-        "retrieved_at": latest_meta["retrieved_at"],
-        "hub_url": INJURY_HUB_URL,
-        "hub_sha256": hub["sha256"],
-        "previous_revision_label": prev_rev,
-        "rows": latest_rows,
-        "changes_vs_previous": changes,
-    }
-    _write_json(INJ_LATEST, doc)
-    summary.update({"rows_latest": len(latest_rows), "changes_vs_prev": len(changes),
-                    "latest_revision": latest_meta["revision_label"]})
+    try:
+        # A no-new-PDF run must not rewrite latest.json just because the hub HTML changed.
+        hub_sha256 = (hub["sha256"] if summary["stored_this_run"] or not existing
+                      else existing.get("hub_sha256"))
+        candidate = _latest_injury_document(manifest, generated, hub_sha256)
+    except (OSError, ValueError) as exc:
+        summary["errors"].append(f"consecutive-revision rebuild failed: {exc}")
+        if existing:
+            summary["rows_latest"] = len(existing.get("rows", []))
+            summary["latest_revision"] = existing.get("revision_label")
+        _write_json(STATUS_PATH, summary)
+        return summary
+
+    unchanged = False
+    if existing and not summary["stored_this_run"]:
+        def without_generated(doc: dict[str, Any]) -> dict[str, Any]:
+            return {k: v for k, v in doc.items() if k != "generated_at"}
+        unchanged = without_generated(existing) == without_generated(candidate)
+
+    doc = existing if unchanged else candidate
+    if not unchanged:
+        _write_json(INJ_LATEST, doc)
+    summary.update({"rows_latest": len(doc.get("rows", [])),
+                    "changes_vs_prev": len(doc.get("changes_vs_previous", [])),
+                    "latest_revision": doc.get("revision_label"),
+                    "previous_revision": doc.get("previous_revision_label")})
     _write_json(STATUS_PATH, summary)
     return summary
 
@@ -842,44 +902,40 @@ def reparse_stored_injuries() -> dict[str, Any]:
     """
     entries = _load_jsonl(INJ_MANIFEST)
     out: list[dict[str, Any]] = []
-    parsed_rows: list[list[dict[str, Any]]] = []
-    for e in entries:
-        text_path = os.path.join(ROOT, e.get("text_path", ""))
-        if not e.get("text_path") or not os.path.exists(text_path):
+    rows_by_url: dict[str, list[dict[str, Any]]] = {}
+    for original in entries:
+        e = dict(original)
+        text_path = e.get("text_path")
+        path = (text_path if isinstance(text_path, str) and os.path.isabs(text_path)
+                else os.path.join(ROOT, text_path or ""))
+        if not text_path or not os.path.exists(path):
             out.append(e)
-            parsed_rows.append([])
             continue
-        text = open(text_path, encoding="utf-8").read()
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
         rows = parse_injury_text(text)
-        e = dict(e)
+        rows_by_url[e.get("url") or ""] = rows
         e["text_chars"] = len(text)
         e["rows_parsed"] = len(rows)
         out.append(e)
-        parsed_rows.append(rows)
-    with open(INJ_MANIFEST, "w", encoding="utf-8") as fh:
-        for e in out:
-            fh.write(json.dumps(e, sort_keys=True) + "\n")
+    if out != entries:
+        _write_jsonl(INJ_MANIFEST, out)
     if not out:
         return {"reparsed": 0}
-    last, prev = out[-1], (out[-2] if len(out) > 1 else None)
-    last_rows = parsed_rows[-1]
-    prev_rows = parsed_rows[-2] if len(parsed_rows) > 1 else []
-    changes = diff_injury_rows(prev_rows, last_rows) if prev_rows else []
-    doc = {
-        "generated_at": now_iso(),
-        "league": "NBA",
-        "revision_label": last.get("revision_label"),
-        "pdf_url": last.get("url"),
-        "pdf_sha256": last.get("sha256"),
-        "retrieved_at": last.get("retrieved_at"),
-        "hub_url": INJURY_HUB_URL,
-        "previous_revision_label": prev.get("revision_label") if prev else None,
-        "rows": last_rows,
-        "changes_vs_previous": changes,
-    }
+
+    hub_sha256 = None
+    if os.path.exists(INJ_LATEST):
+        try:
+            with open(INJ_LATEST, encoding="utf-8") as fh:
+                hub_sha256 = json.load(fh).get("hub_sha256")
+        except Exception:  # noqa: BLE001
+            hub_sha256 = None
+    doc = _latest_injury_document(out, now_iso(), hub_sha256, rows_by_url)
     _write_json(INJ_LATEST, doc)
-    return {"reparsed": len(out), "rows_latest": len(last_rows),
-            "revision_label": doc["revision_label"], "changes_vs_prev": len(changes),
+    return {"reparsed": len(out), "rows_latest": len(doc["rows"]),
+            "revision_label": doc["revision_label"],
+            "previous_revision": doc["previous_revision_label"],
+            "changes_vs_prev": len(doc["changes_vs_previous"]),
             "rows_by_revision": {e.get("revision_label"): e.get("rows_parsed") for e in out}}
 
 

@@ -17,13 +17,16 @@
    "team": "Philadelphia 76ers"
   }
  ],
- "generated_at": "2026-12-17T20:40:14Z",
+ "generated_at": "2026-12-18T01:17:27Z",
  "hub_sha256": "234a1c5a3d4654cd3449e99a47df2938c830c3b338a6a9f61e22f2a62d4d03dd",
  "hub_url": "https://www.nba.com/players/injury-report",
  "league": "NBA",
  "pdf_sha256": "34cff91d4d632df50f471fc89d06640f72fc3df1e906dcb372d5ef78c6246b14",
  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
- "previous_revision_label": "2026-12-17 09:45 AM ET",
+ "previous_pdf_sha256": "83e4620ddd1bf6777463b25fc96921470d8219a24de0ae2712f9c417e9a9a97c",
+ "previous_pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf",
+ "previous_retrieved_at": "2026-12-17T20:40:15Z",
+ "previous_revision_label": "2026-12-17 12:30 PM ET",
  "retrieved_at": "2026-12-17T20:40:15Z",
  "revision_label": "2026-12-17 12:45 PM ET",
  "rows": [
