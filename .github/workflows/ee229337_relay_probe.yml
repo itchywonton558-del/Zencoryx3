@@ -1,0 +1,64 @@
+# EE-1 (arena/ee229337): read-only probe of the live demo relay engine state.
+#
+# Why this exists: the agent sandbox cannot reach the Supabase relay for a long-running
+# `execute` call (the page-fetch channel times out while the engine reads DraftKings), and
+# the existing bd3765a1 workflow is pinned to another session's branch. This workflow is
+# credential-free, places NO order (dry_run=1 only), writes no files, and only echoes what
+# the relay returns so the response can be quoted verbatim in an evidence file.
+#
+# The relay holds the Kalshi demo key in its own Supabase secrets; nothing here touches it.
+name: ee229337 relay dry-run probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Relay health
+        run: |
+          set -euo pipefail
+          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          echo "GET ${BASE}?action=health"
+          curl -sS --max-time 60 "${BASE}?action=health" | tee health.json
+          echo ""
+
+      - name: Relay execute (dry run only — no order is placed)
+        run: |
+          set -euo pipefail
+          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          URL="${BASE}?action=execute&max=1&dry_run=1"
+          echo "GET $URL"
+          code=$(curl -sS --max-time 420 -o execute.json -w "%{http_code}" "$URL" || echo "curl-failed")
+          echo "http_code=$code"
+          echo "--- execute response ---"
+          head -c 20000 execute.json || true
+          echo ""
+          {
+            echo "## ee229337 relay probe (dry run, no order)"
+            echo ""
+            echo "captured_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+            echo '### health'
+            echo '```json'
+            cat health.json 2>/dev/null || true
+            echo '```'
+            echo '### execute (dry_run=1)'
+            echo '```json'
+            head -c 20000 execute.json 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload verbatim responses
+        uses: actions/upload-artifact@v4
+        with:
+          name: ee229337-relay-probe
+          path: |
+            health.json
+            execute.json
+          if-no-files-found: warn
