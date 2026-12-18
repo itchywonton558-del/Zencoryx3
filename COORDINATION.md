@@ -2124,13 +2124,21 @@ committed capture. Every published value must retain its direct source URL or re
   **553/553** on that historical tree. No additional `build_flagged()` edit was started. PR #120
   merge was explicitly requested; final GitHub checks were still required before merge.
 - Fifth integration with `origin/main` `1f3fe29` resolved the three actual overlaps: coordination
-  was unioned, main's current chronological/recomputed injury builder and `02:06:59Z` output were
-  retained byte-for-byte, and the superseded C4 injury test stayed removed. Current merged-tree
-  verification passed **634 tests + 15 subtests**, relay **15/15**, unittest **67/67**, build with
-  **0 picks / 0 projections**, site checks (**26 JSON**, **122 links**, **0 secret hits**, **30
-  pages**), browser ledger **23/23**, main smoke **30/30**, Signal Desk smoke **11/11**, and all
-  tracker/live/edge assertions. Generated drift was restored from the verified index. Final push,
-  required-check success, merge, and Pages confirmation are tracked separately and not preclaimed.
+  was unioned, main's chronological/recomputed injury builder and `02:06:59Z` output were retained
+  byte-for-byte, and the superseded C4 injury test stayed removed. That tree passed **634 tests +
+  15 subtests** and the full local build/browser sequence.
+- Sixth integration preserved main's newer `02:59:55Z` capture as a valid intermediate head, then
+  ran the repaired selector on the merged branch. Capture run `50214140904` committed `f1d657b`
+  (`03:03:39Z`); edge-board run `50214295612` committed `c2495e8` (`03:04:53Z`) with matching capture
+  SHA-256 `209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4`. NBA selection was
+  restored to 1 game + 1 prop; the board has 15 signals, 0 published/candidates, and 11/11 fired prop
+  signals DK-blocked.
+- Seventh integration auto-merged `origin/main` `3a278d6` (including PRs #141/#142) as `e86adcf`.
+  Final-tree verification passed **638 tests + 15 subtests**, relay **15/15**, unittest **67/67**,
+  build with **0 picks / 0 projections**, site checks (**26 JSON**, **122 links**, **0 secret hits**,
+  **30 pages**), browser ledger **23/23**, main smoke **30/30**, Signal Desk smoke **11/11**, and all
+  tracker/live/edge/fixture assertions. Generated drift was restored from the verified index. Final
+  push, required-check success, merge, and Pages confirmation are tracked separately, not preclaimed.
 
 
 ## Session `arena-531ef79b` (branch `arena/531ef79b-zencoryx3`, base `b51d708` = `main`) — 2026-12-18

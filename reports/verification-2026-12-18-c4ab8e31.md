@@ -12,18 +12,18 @@ workflow/HTML surfaces listed below. Generated JSON was checked programmatically
 independent row-provenance test, rather than manually reading every generated price point. This is
 not a formal proof that every line of every historical session is correct.
 
-Five `origin/main` integrations (`47c848c`, `ee16d3e`, `637b2a4`, `d8a65b7`, then `1f3fe29`) were
-resolved without force-pushing. Shared coordination conflicts were resolved as unions. The tracker
-conflict retains both honest-fallback labels and exact tier/provenance assertions. During the second
-merge, main's newer `01:29:57Z` capture was preserved instead of overwritten by this branch's older
-file; the repaired selector then produced a new automation capture on the merged head. During the
-third merge, PR #116 had merged a stronger chronological/recomputed injury implementation, so main's
-version and broader injury tests were retained and this session's redundant handoff test was removed.
-The fourth merge preserved the decision-readiness and cross-venue dry-run changes from PRs #112 and
-#121. The fifth integrates later main through `1f3fe29`; its three overlaps were coordination, the
-injury JSON, and the injury builder. Main's current injury implementation/output was retained
-byte-for-byte, the coordination sections were unioned, and the superseded C4 injury test stayed
-removed.
+Seven `origin/main` integrations (`47c848c`, `ee16d3e`, `637b2a4`, `d8a65b7`, `1f3fe29`, `d2b7331`,
+then `3a278d6`) were resolved without force-pushing. Shared coordination conflicts were resolved as
+unions. The tracker conflict retains both honest-fallback labels and exact tier/provenance assertions.
+During the second merge, main's newer `01:29:57Z` capture was preserved instead of overwritten by this
+branch's older file; the repaired selector then produced a new automation capture on the merged head.
+During the third merge, PR #116 had merged a stronger chronological/recomputed injury implementation,
+so main's version and broader injury tests were retained and this session's redundant handoff test was
+removed. The fourth merge preserved PRs #112/#121. The fifth retained main's injury files byte-for-byte
+and unioned coordination. The sixth initially preserved main's newer `02:59:55Z` capture as a valid
+intermediate head, then ran the repaired selector on the merged branch: capture run `50214140904`
+committed `f1d657b`, and edge-board run `50214295612` committed the hash-matched `c2495e8`. The seventh
+auto-merged main through `3a278d6`, including PRs #141/#142, without conflicts.
 
 ## Changed-surface findings and repairs
 
@@ -39,14 +39,14 @@ removed.
 
 ## Final local verification
 
-The complete local build/link/browser sequence was executed on the resolved integration of PR head
-`7ef050a` with `origin/main` `1f3fe29`. Earlier `e05404f`/`42d894f` results are historical and are
-superseded by the current-tree results below. The capture/board automation commits remain `029ab47`
-and `848b1d1`. Final PR-head CI is tracked separately:
+The complete local build/link/browser sequence was executed on `e86adcf`, the resolved integration of
+the final automation head `c2495e8` with `origin/main` `3a278d6`. Earlier local results are historical
+and are superseded by the current-tree results below. The final capture/board automation commits are
+`f1d657b` and `c2495e8`. Final PR-head CI is tracked separately:
 
 | Check | Result |
 |---|---|
-| `.venv/bin/python -m pytest tests/ python/tests/ -q` | **634 passed, 15 subtests passed** in 52.99s |
+| `.venv/bin/python -m pytest tests/ python/tests/ -q` | **638 passed, 15 subtests passed** in 52.97s |
 | `node --test relay/tests/engine.test.js` | **15/15 passed** |
 | `python -m pipeline.cli prereg` | **7/7 kept and verified** by this command; the broader site check verifies 8 registrations |
 | `python -m pipeline.cli build` | Completed; 12 sources validated, 0 picks published, 0 projections published, ledger OK, 33 flagged items |
@@ -62,13 +62,15 @@ and `848b1d1`. Final PR-head CI is tracked separately:
 
 ## GitHub automation evidence
 
-- Capture run [50202229456](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50202229456)
-  at merged head `3276cde` completed **success** and committed `029ab47`.
-- Edge-board run [50202463898](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50202463898)
-  at capture `029ab47` completed **success** and committed `848b1d1`.
-- Earlier pre-merge CI run [50201346390](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50201346390)
-  completed **success**. Final PR-head CI and merged-main CI must be checked separately; neither is
-  preclaimed here.
+- Final capture run [50214140904](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214140904)
+  at integrated head `c9c23be` completed **success** and committed `f1d657b`. Its focused tests,
+  isolated-fixture assertions, live capture, and REAL-tier tracker check all passed.
+- Final edge-board run [50214295612](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214295612)
+  at capture `f1d657b` completed **success** and committed `c2495e8`. Its tests, frozen-spec
+  verification, fresh build, renders, and coverage/units/DK-gate assertions all passed.
+- Earlier capture/board runs `50202229456`/`50202463898` produced `029ab47`/`848b1d1`; those stored
+  heads are superseded by the final pair above. Earlier pre-merge CI run `50201346390` also passed.
+  Final PR-head CI and merged-main CI must be checked separately; neither is preclaimed here.
 - Non-fatal CI annotations remain for deprecated Node.js 20 action runtimes and clean-rebuild
   timestamp drift. They are not represented as failures or as proof that generated files are current.
 
@@ -76,22 +78,25 @@ and `848b1d1`. Final PR-head CI is tracked separately:
 
 ### Public demo-exchange capture
 
-`docs/data/kalshi_sports.json` is `LIVE`, generated **2026-12-18T01:35:13Z**: 20 selected markets
-(12 games, 8 props), 50 resolutions, 20 jumps, 3,746 history points, 105 requests/100 HTTP OK,
-12/17 candidate series found, and 1,861 open markets seen. `LIVE` here means a fresh HTTP capture
-from the **Kalshi demo exchange** with request provenance. It does not mean real-money activity,
-official-league verification, or a DraftKings quote.
+`docs/data/kalshi_sports.json` is `LIVE`, generated **2026-12-18T03:03:39Z**: 20 selected markets
+(12 games, 8 props), 50 resolutions, 60 jumps, 20 books, 4,195 history points, 107 requests/102 HTTP
+OK, 12/17 candidate series found, and 2,076 open markets seen. All 50 stored resolution rows are
+`yes`; the YES/NO rendering assertion was therefore run against the isolated synthetic fixture, not
+used to alter or reject the real capture. `LIVE` here means a fresh HTTP capture from the **Kalshi
+demo exchange** with request provenance. It does not mean real-money activity, official-league
+verification, or a DraftKings quote.
 
 ### Edge board
 
-`docs/data/edge_board.json` was generated **2026-12-18T01:36:19Z**. Its recorded capture SHA-256
-matches the final capture file. It contains 24 fired signals, **0 published rows, 0 candidates,
-0 promising strategies, and 0 robust strategies**. All **20/20 fired player-prop signals** are
-blocked and carry `draftkings_price_unverified` (other blockers may also be present).
+`docs/data/edge_board.json` was generated **2026-12-18T03:04:53Z**. Its recorded capture SHA-256
+`209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4` matches the final capture file.
+It contains 15 fired signals, **0 published rows, 0 candidates, 0 promising strategies, and 0 robust
+strategies**. All **11/11 fired player-prop signals** are blocked and carry
+`draftkings_price_unverified` (other blockers may also be present).
 
 | League | Observed open markets | Selected rows | Games | Props | Coverage |
 |---|---:|---:|---:|---:|---|
-| NBA | 641 | 2 | 1 | 1 | OBSERVED |
+| NBA | 856 | 2 | 1 | 1 | OBSERVED |
 | NFL | 742 | 12 | 5 | 7 | OBSERVED |
 | NCAA football | 78 | 6 | 6 | 0 | PARTIAL — player-prop gap |
 | NCAA men's basketball | 0 | 0 | 0 | 0 | UNVERIFIED |
@@ -102,8 +107,8 @@ game exists. Series 404s and selection shortfalls remain visible in the generate
 
 ### Recorded replay and injuries
 
-- `docs/data/market_lab.json` (`RECORDED-REPLAY`, `2026-12-18T01:28:36Z`) totals 1,457 trades,
-  263 graded, 1,194 open, net PnL **-1,712.03 cents**, ROI **-0.10316**, and 0 promising/robust
+- Latest main's `docs/data/market_lab.json` (`RECORDED-REPLAY`, `2026-12-18T02:44:05Z`) totals 1,678
+  trades, 263 graded, 1,415 open, net PnL **-1,712.03 cents**, ROI **-0.10316**, and 0 promising/robust
   strategies. This does **not** support a profitability claim.
 - Latest main's PR #116-derived `docs/data/injuries.json` (`2026-12-18T02:06:59Z`) contains two
   status-change rows with the current `12:45 PM` and immediate-predecessor `12:30 PM` official NBA
