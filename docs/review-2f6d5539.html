@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2F next-quote evidence review · Zencoryx3</title>
+<meta name="description" content="Standalone audit of two frozen Kalshi demo next-quote replay strategies: exact lineage, simulated fills, verified settlements, fees, liquidity, robustness gates, flags, and no promoted bets.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Session 2f6d5539 · standalone evidence review</p>
+    <h1>Next-quote replay: small sample, no promoted strategy</h1>
+    <p class="lede">
+      Two frozen alternatives replayed against pinned public <strong>Kalshi demo</strong>
+      snapshots. Prices are recorded; fills are simulated; no order or credential was used.
+      Settlement requires exact-ticker official evidence. This is not a real-money track record,
+      a DraftKings edge claim, or betting advice.
+    </p>
+  </section>
+
+  <div id="review-banner"></div>
+  <noscript><p class="banner blocked">JavaScript is required for the review tables.
+    The <a href="data/review_2f6d5539.json">raw sourced payload</a> remains available.</p></noscript>
+  <div class="grid cols-4" id="review-stats" style="margin-bottom:18px"></div>
+
+  <section id="projection-surface" aria-labelledby="projection-title">
+    <h2 id="projection-title">Projection / research surface</h2>
+    <p class="prose">
+      Research observations only — not pick projections. Fade and momentum are alternative
+      strategies, so their PnL is shown side by side and is <strong>never added</strong> into a
+      portfolio return. “Promising” and “robust” require actual gate passes;
+      <span class="mono">not_evaluable</span> never counts as a pass.
+    </p>
+    <div id="review-strategies"></div>
+    <p class="small muted" id="review-portfolio-note"></p>
+
+    <h3>Gate detail</h3>
+    <div id="review-gates"></div>
+
+    <h3>Signal-to-fill accounting</h3>
+    <div id="review-accounting"></div>
+    <p class="small muted" id="review-skips-note"></p>
+
+    <h3>Strategy overlap and robustness</h3>
+    <p class="prose">
+      Correlation uses common graded observations only. A small common sample is labeled, not
+      treated as independent confirmation. Bootstrap resamples event clusters, not individual
+      correlated contracts.
+    </p>
+    <div id="review-correlations"></div>
+    <div id="review-robustness" class="grid cols-2" style="margin-top:14px"></div>
+  </section>
+
+  <section id="bet-surface" class="card" aria-labelledby="bet-title" style="margin-top:28px">
+    <h2 id="bet-title" style="margin-top:0">Bet surface — gated</h2>
+    <div id="review-bet-banner"></div>
+    <p class="card-sub">
+      No market below is a recommendation. This study did not verify a DraftKings offered price,
+      a current player-prop edge, or a 9-of-10 parlay. Unsupported picks are not backfilled.
+    </p>
+    <div id="review-bets"></div>
+    <p class="small muted" id="review-reward-note"></p>
+  </section>
+
+  <section aria-labelledby="method-title">
+    <h2 id="method-title">Frozen execution, fee and settlement rules</h2>
+    <p class="prose">
+      These rules were fixed before run 2. The replay does not chase a missed entry, infer a
+      jump cause, substitute a later quote, or grade an unresolved market.
+    </p>
+    <div id="review-methodology" class="grid cols-2"></div>
+    <article class="card" id="review-fee-method" style="margin-top:14px"></article>
+  </section>
+
+  <section aria-labelledby="market-evidence-title">
+    <h2 id="market-evidence-title">Market evidence, time / price and depth</h2>
+    <p class="prose">
+      The separate <a href="live-console.html">live console</a> provides interactive contract
+      selectors, seconds/minutes/hours/all time windows, price history, jump-investigation links,
+      and order-book depth. It is a different capture surface; its charts do not prove that this
+      replay’s sparse simulated fills were executable. Every trade below also links its exact
+      official demo market and fee-series records.
+    </p>
+    <p class="small muted" id="review-depth-summary"></p>
+    <div id="review-coverage"></div>
+  </section>
+
+  <section aria-labelledby="trades-title">
+    <h2 id="trades-title">Simulated fills and settlement lineage</h2>
+    <p class="prose">
+      <span class="mono">RECORDED-REPLAY</span> watermark applies to every row. Open, unresolved,
+      unverified, or bad-provenance positions have null PnL and are excluded from stake, ROI,
+      wins, and losses. A blank PnL cell is not zero.
+    </p>
+    <div class="chart-toolbar" aria-label="Trade filters">
+      <label>Strategy <select id="review-trade-strategy"></select></label>
+      <label>State <select id="review-trade-state">
+        <option value="all">All fills</option>
+        <option value="graded">Graded only</option>
+        <option value="open">Open only</option>
+        <option value="liquidity_unverified">Liquidity unverified</option>
+        <option value="liquidity_checked">Displayed size checked</option>
+      </select></label>
+      <span class="small muted" id="review-trade-count"></span>
+    </div>
+    <div id="review-trades"></div>
+    <p class="small muted" id="review-trades-note"></p>
+  </section>
+
+  <section aria-labelledby="flags-title">
+    <h2 id="flags-title">Flagged for Review</h2>
+    <p class="prose">
+      These items are published but non-blocking. They limit interpretation and carry manual-review
+      links; none is silently treated as verified.
+    </p>
+    <div id="review-flags" class="grid cols-2"></div>
+  </section>
+
+  <section aria-labelledby="provenance-title">
+    <h2 id="provenance-title">Provenance, hashes and reproduction</h2>
+    <div id="review-inputs"></div>
+    <h3>Preserved audit trail</h3>
+    <div id="review-audits"></div>
+    <h3>Offline commands</h3>
+    <pre class="prose"><code>.venv/bin/python -m research_2f6d5539.cli verify-specs  # hashes/schema only
+.venv/bin/python -m pytest tests/test_2f6d5539_research.py -q
+.venv/bin/python -m pytest tests/ python/tests/ -q
+# Actual replay requires clean pinned Git paths:
+.venv/bin/python -m research_2f6d5539.cli run --site-out data/review/2f6d5539/site.json</code></pre>
+    <p class="small muted">
+      Raw page payload: <a href="data/review_2f6d5539.json">review_2f6d5539.json</a>.
+      Scheduled captures may change live input paths; the replay fails closed on a hash mismatch.
+    </p>
+  </section>
+
+  <section aria-labelledby="limitations-title">
+    <h2 id="limitations-title">Limitations</h2>
+    <ul id="review-limitations" class="prose"></ul>
+  </section>
+
+  <section aria-labelledby="qa-title">
+    <h2 id="qa-title">Missing-information Q&amp;A</h2>
+    <div id="review-qa"></div>
+  </section>
+
+  <p class="small muted">
+    Standalone session page: shared index, navigation, and generated feeds were not edited.
+    Integration requests and connector limitations are logged in <code>COORDINATION.md</code>.
+  </p>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/review_2f6d5539.js"></script>
+</body>
+</html>
