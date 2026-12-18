@@ -19,6 +19,12 @@ Do not treat a historical small-sample paper result or a generated/cached market
 
 For tests, install the project's test requirements in an isolated environment and rerun the documented test suite. This session did not change dependency state or attempt internet package installation.
 
+## Follow-up run evidence — 2026-12-18
+
+- Dispatched the existing `demo-paper.yml` workflow in `demo-read` mode. GitHub Actions run [50402803240](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402803240) passed the signed exchange-status and demo-balance GET checks (`http=200`); `preflight.json` explicitly says read-only and no order attempted. No secret values were exposed in logs or artifacts. The same run's paper-sim fixtures are synthetic, not actual exchange fills or P&L.
+- Dispatched public market capture workflow [50403039062](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403039062), which completed successfully and pushed capture commit `d2c9c9c` to this branch. Capture timestamp `2026-12-18T22:37:14Z`, classification `LIVE`; 188/193 requests succeeded, 48 markets with books, 4,309 history points, 20 reported jumps, 50 resolutions, and 32 published prop markets (see `docs/data/kalshi_sports.json` on branch). Public market capture used no credential and did not submit orders.
+- The committed props board is stamped `2026-12-18T19:43:25Z`, reports zero 9-of-10 candidates and zero parlay cards, and is older than the new market capture. It is not a current decision surface until rebuilt. Further, the board reports eight props and no publishable picks; no verified DraftKings price feed is in evidence. Thus no real-market intent was created and no demo order was justified. `demo-live` workflow's own gate requires real-market intents; do not bypass it with synthetic tickers.
+
 ## Limitations / irregularities
 
 - No independent official-source fetch was possible in this session; cited documentation URLs are for manual review, not evidence that a live endpoint was reached.
