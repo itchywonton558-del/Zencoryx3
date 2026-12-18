@@ -21,13 +21,17 @@ For tests, install the project's test requirements in an isolated environment an
 
 ## Follow-up run evidence — 2026-12-18
 
+The findings table above describes the initial audit only; later GitHub Actions work below supersedes its statement that no live request was made.
+
 - Dispatched the existing `demo-paper.yml` workflow in `demo-read` mode. GitHub Actions run [50402803240](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402803240) passed the signed exchange-status and demo-balance GET checks (`http=200`); `preflight.json` explicitly says read-only and no order attempted. No secret values were exposed in logs or artifacts. The same run's paper-sim fixtures are synthetic, not actual exchange fills or P&L.
 - Dispatched public market capture workflow [50403039062](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403039062), which completed successfully and pushed capture commit `d2c9c9c` to this branch. Capture timestamp `2026-12-18T22:37:14Z`, classification `LIVE`; 188/193 requests succeeded, 48 markets with books, 4,309 history points, 20 reported jumps, 50 resolutions, and 32 published prop markets (see `docs/data/kalshi_sports.json` on branch). Public market capture used no credential and did not submit orders.
-- The committed props board is stamped `2026-12-18T19:43:25Z`, reports zero 9-of-10 candidates and zero parlay cards, and is older than the new market capture. It is not a current decision surface until rebuilt. Further, the board reports eight props and no publishable picks; no verified DraftKings price feed is in evidence. Thus no real-market intent was created and no demo order was justified. `demo-live` workflow's own gate requires real-market intents; do not bypass it with synthetic tickers.
+- The committed props board was stamped `2026-12-18T19:43:25Z`, older than the 22:37Z capture. An attempt to dispatch `props_board.yml` was blocked by GitHub API HTTP 403 rate limiting; no workflow result is claimed. I ran `scripts/build_props_board.py --check` and built the latest capture into `/tmp` without modifying shared board data: check passed, 32 rows, 4 `candidate_9of10` projection candidates, 6 parlay cards, `publishable_as_bet=false`. Every row audit reported zero missing sources (2,186 sourced, 23 flagged, 3,343 derived). The model explicitly leaves the DK price/edge blank because a verified DraftKings feed is absent. This generated projection is not a bet recommendation and was not published; a current dashboard build still needs the official props-board workflow.
+- `python3 -m pipeline.cli check-site` passed: 32 pages, 134 internal links, 28/28 parsed data files, zero secret scan hits, ledger/prereg and gate-honesty checks passed. It updates `artifacts/site_check.json` locally; that generated artifact is not part of this report change.
+- No real-market intent was created and no demo order was justified. `demo-live` requires real-market intents; do not bypass it with synthetic tickers.
 
 ## Limitations / irregularities
 
-- No independent official-source fetch was possible in this session; cited documentation URLs are for manual review, not evidence that a live endpoint was reached.
-- The system pytest absence prevented local verification. Existing historical CI results are not substituted for a fresh run.
-- GitHub Actions, account secrets, connector apps, Kalshi demo API, Vercel, and GitHub Pages were not invoked. No orders were placed and no profitability claim is made.
+- Direct sandbox network access to the Kalshi API remained unavailable; the authenticated request was made only by the GitHub-hosted runner. Cited documentation URLs are for manual review; they were not independently fetched here.
+- The system pytest absence prevented local pytest verification. The capture and props-board Actions workflows did run their configured tests successfully; no claim is made about a local pytest suite.
+- The read-only demo workflow and public market capture workflow were invoked. Vercel, other connectors, and Pages deploy were not invoked in this follow-up. No orders were placed and no profitability claim is made.
 - The user's disclosed key remains a security incident requiring rotation, regardless of whether any current environment has access to it.
