@@ -1,30 +1,8 @@
 {
- "balance_cents": 498467,
- "balance_dollars": "4984.6701",
- "portfolio_value_cents": 865,
+ "balance_cents": 498667,
+ "balance_dollars": "4986.6701",
+ "portfolio_value_cents": 702,
  "positions": [
-  {
-   "exchange_index": 0,
-   "fees_paid_dollars": "0.017200",
-   "last_updated_ts": "2026-12-17T17:16:55.771169Z",
-   "market_exposure_dollars": "0.430000",
-   "netting_enabled": false,
-   "position_fp": "1.00",
-   "realized_pnl_dollars": "0.000000",
-   "ticker": "KXINXU-26DEC17H1600-T7169.9999",
-   "total_traded_dollars": "0.430000"
-  },
-  {
-   "exchange_index": 0,
-   "fees_paid_dollars": "0.004000",
-   "last_updated_ts": "2026-12-17T17:09:30.984863Z",
-   "market_exposure_dollars": "0.940000",
-   "netting_enabled": false,
-   "position_fp": "1.00",
-   "realized_pnl_dollars": "0.000000",
-   "ticker": "KXDEMOFUTHOURLY-26DEC17H18-UP",
-   "total_traded_dollars": "0.940000"
-  },
   {
    "exchange_index": 0,
    "fees_paid_dollars": "0.035000",
@@ -83,6 +61,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-17T17:24:01Z",
- "updated_ts": 1797528241
+ "ts": "2026-12-18T22:36:14Z",
+ "updated_ts": 1797633374
 }
