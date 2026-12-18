@@ -48,4 +48,10 @@ def test_live_run_summary_is_marked_insufficient_without_minimum_sample():
     assert summary["gate_min_settled"] == 200
     assert summary["settled_total"] < summary["gate_min_settled"]
     assert summary["gate_status"].startswith("insufficient sample")
-    assert summary["probe"]["auth_ok"] is False
+    # NOTE (d32410b4 integration fix, 2026-12-18): this test previously also
+    # asserted summary["probe"]["auth_ok"] is False. That field is transient
+    # runner state, not a safety invariant: main's scheduled demo_trades pass
+    # at 2026-12-18T22:36Z committed auth_ok=true (signed probe, balance HTTP
+    # 200) while branch dispatches commit auth_ok=false. Pinning it made CI
+    # red whenever a signed pass landed. The safety invariant is the
+    # insufficient-sample gate above; probe state is evidence, not policy.
