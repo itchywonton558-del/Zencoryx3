@@ -1,0 +1,30 @@
+{
+ "session": "arena/e6a93597",
+ "mode": "probe_vercel",
+ "run_id": "50212030847",
+ "ts": "2026-12-18T02:46:54Z",
+ "channel": "e6a93597-relay.yml",
+ "vercel_base": "https://zencoryx3-demo-relay-vercx.vercel.app/api/demo",
+ "note": "Vercel runs relay/ from main (current engine: NCAAF skip + hardened execute); dry_run=true so no order can be placed",
+ "health_http": "302",
+ "health": {
+  "_raw": "Protected by Vercel Authentication\nTo access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>\nWith an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.\n",
+  "_error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "execute_http": "401",
+ "execute": {
+  "error": {
+   "code": "401",
+   "message": "Protected deployment"
+  },
+  "message": "Protected by Vercel Authentication",
+  "access": "vercel curl <deployment-url>",
+  "protection": {
+   "password_enabled": false,
+   "vercel_auth_enabled": true,
+   "vercel_auth_callback": "https://vercel.com/sso-api?url=https%3A%2F%2Fzencoryx3-demo-relay-vercx.vercel.app%2Fapi%2Fdemo%3Faction%3Dexecute&nonce=0782e871472d6703048c7b7855b75032e6260c3e1ef950c21c933fd39599de42",
+   "auto_vercel_auth_redirect": true
+  },
+  "mcp": "With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL."
+ }
+}

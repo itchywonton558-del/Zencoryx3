@@ -11,6 +11,8 @@
   "use strict";
 
   const WINDOWS = [
+    { label: "30s", ms: 30 * 1000 },
+    { label: "1m", ms: 60 * 1000 },
     { label: "5m", ms: 5 * 60 * 1000 },
     { label: "15m", ms: 15 * 60 * 1000 },
     { label: "1h", ms: 60 * 60 * 1000 },
@@ -20,12 +22,22 @@
     { label: "All", ms: Infinity },
   ];
 
+  const POLL_MS = 30 * 1000;
+  const WS_URL = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2";
+  const CANVAS_URL = "https://pro.kalshi.com/canvas";
+
   const state = {
     doc: null,
     league: "all",
     ticker: null,
     windowMs: 24 * 60 * 60 * 1000,
     chart: null,
+    paused: false,
+    pollTimer: null,
+    ageTimer: null,
+    lastPollAt: null,
+    pollFailures: 0,
+    wsStatus: "probing",
   };
 
   const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
@@ -56,6 +68,25 @@
 
   function extLink(url, label) {
     return Z.el("a", { href: url, target: "_blank", rel: "noopener", text: label || url });
+  }
+
+  /* A news search is a candidate starting point for a human, never a claim that the
+     headline caused the move. Built from the market title + the jump date only. */
+  function newsSearchUrl(row) {
+    const title = (row.title || row.ticker || "").replace(/\s+/g, " ").trim();
+    const when = row.t ? new Date(row.t * 1000).toISOString().slice(0, 10) : "";
+    const q = encodeURIComponent((title + " " + when).trim());
+    return "https://news.google.com/search?q=" + q;
+  }
+
+  function ageLabel(doc) {
+    if (!doc || !doc.generated_at) return "";
+    const ageMs = Date.now() - Date.parse(doc.generated_at);
+    if (ageMs < 0) return " · capture timestamp is in the future (clock skew)";
+    const mins = Math.floor(ageMs / 60000);
+    if (mins < 1) return " · captured " + Math.max(1, Math.floor(ageMs / 1000)) + "s ago";
+    if (mins < 60) return " · captured " + mins + "m ago";
+    return " · captured " + Math.floor(mins / 60) + "h " + (mins % 60) + "m ago";
   }
 
   // ------------------------------------------------------------------ document + empty states
@@ -107,14 +138,80 @@
       note.textContent = synthetic
         ? (doc.note || "synthetic fixture: these rows are not exchange data")
         : live
-        ? `captured ${clock(Date.parse(doc.generated_at))} · ${counts.markets_published || 0} markets · ` +
+        ? `captured ${clock(Date.parse(doc.generated_at))}${ageLabel(doc)} · ${counts.markets_published || 0} markets · ` +
           `${counts.resolutions || 0} resolutions · ${counts.requests_ok || 0}/${counts.requests || 0} requests ok · ` +
           `exchange_active=${exchange.exchange_active}` +
+          (state.pollFailures ? ` · ${state.pollFailures} failed poll(s) — holding last capture` : "") +
+          (state.paused ? " · auto-poll paused" : ` · auto-poll every ${POLL_MS / 1000}s`) +
           (doc.truncation && doc.truncation.markets_seen
             ? ` · ${doc.truncation.markets_seen} open markets seen, top ${doc.truncation.markets_published} published`
             : "")
         : "the capture job has not published a document yet — run the “Kalshi sports capture” workflow";
     }
+    const dot = Z.q("live-dot");
+    if (dot) {
+      const ageMs = doc && doc.generated_at ? Date.now() - Date.parse(doc.generated_at) : Infinity;
+      dot.className = "live-dot " + (state.paused ? "paused" : ageMs > 45 * 60 * 1000 ? "stale" : "on");
+    }
+    renderWsBadge();
+  }
+
+  function renderWsBadge() {
+    const badge = Z.q("ws-badge");
+    if (!badge) return;
+    const map = {
+      probing: ["neutral", "WS: probing…"],
+      open: ["verified", "WS: connected (demo feed)"],
+      unavailable: ["unverified", "WS: unavailable — polling capture"],
+      unsupported: ["unverified", "WS: unsupported here — polling capture"],
+    };
+    const [cls, text] = map[state.wsStatus] || map.probing;
+    badge.className = "badge " + cls;
+    badge.textContent = text;
+  }
+
+  /* Fail-soft WebSocket probe. The page never depends on it: if the browser cannot
+     open the demo feed (CORS/WS policy, offline, jsdom), the badge says so and the
+     30s capture poll carries the page. No price is ever invented from this socket. */
+  function probeWs() {
+    if (typeof WebSocket === "undefined") {
+      state.wsStatus = "unsupported";
+      renderWsBadge();
+      return;
+    }
+    let ws;
+    try {
+      ws = new WebSocket(WS_URL);
+    } catch (e) {
+      state.wsStatus = "unavailable";
+      renderWsBadge();
+      return;
+    }
+    const timer = setTimeout(() => {
+      state.wsStatus = "unavailable";
+      renderWsBadge();
+      try { ws.close(); } catch (e) { /* already closed */ }
+    }, 8000);
+    ws.onopen = () => {
+      clearTimeout(timer);
+      state.wsStatus = "open";
+      renderWsBadge();
+      // The capture remains the source of truth for every number on this page;
+      // the socket is a liveness signal only, so close after the handshake.
+      try { ws.close(); } catch (e) { /* already closed */ }
+    };
+    ws.onerror = () => {
+      clearTimeout(timer);
+      state.wsStatus = "unavailable";
+      renderWsBadge();
+    };
+    ws.onclose = () => {
+      clearTimeout(timer);
+      if (state.wsStatus === "probing") {
+        state.wsStatus = "unavailable";
+        renderWsBadge();
+      }
+    };
   }
 
   function renderStats(doc) {
@@ -280,6 +377,45 @@
     applyWindow();
   }
 
+  function renderEventsStrip(doc) {
+    const host = Z.q("events-strip");
+    if (!host) return;
+    host.textContent = "";
+    const markets = ((doc && doc.markets) || []).slice().sort((a, b) => {
+      const ca = a.close_time ? Date.parse(a.close_time) : Infinity;
+      const cb = b.close_time ? Date.parse(b.close_time) : Infinity;
+      return ca - cb;
+    }).slice(0, 8);
+    if (!markets.length) {
+      host.appendChild(Z.el("p", { class: "small muted", text: "No open markets in the current capture." }));
+      return;
+    }
+    const now = Date.now();
+    markets.forEach((m) => {
+      const chip = Z.el("div", { class: "event-chip" });
+      chip.appendChild(Z.el("div", { class: "t", text: m.title || m.ticker }));
+      chip.appendChild(Z.el("div", { class: "m", text: m.ticker }));
+      const closeMs = m.close_time ? Date.parse(m.close_time) : null;
+      let countdown = "close time not stated";
+      if (closeMs) {
+        const diff = closeMs - now;
+        if (diff <= 0) countdown = "close time passed — awaiting resolution";
+        else {
+          const h = Math.floor(diff / 3600000);
+          const min = Math.floor((diff % 3600000) / 60000);
+          countdown = "closes in " + (h ? h + "h " : "") + min + "m · " + clock(closeMs);
+        }
+      }
+      const c = Z.el("div", { class: "c" });
+      c.appendChild(Z.el("span", { text: `${leagueLabel(doc, m.league)} · bid ${money(m.yes_bid)} / ask ${money(m.yes_ask)} · ${countdown}` }));
+      chip.appendChild(c);
+      const btn = Z.el("button", { type: "button", class: "badge neutral", text: "chart", style: "cursor:pointer;margin-top:6px" });
+      btn.addEventListener("click", () => selectMarket(m.ticker));
+      chip.appendChild(btn);
+      host.appendChild(chip);
+    });
+  }
+
   function renderLadder() {
     const host = Z.q("ladder");
     const meta = Z.q("book-meta");
@@ -317,21 +453,47 @@
     book.yes.slice().reverse().forEach((r) => host.appendChild(row(r[0], r[1], "yes", false)));
     host.appendChild(Z.el("div", { class: "small muted", text: "NO bids — each is a YES ask at 1 − price", style: "margin-top:8px" }));
     book.no.slice().reverse().forEach((r) => host.appendChild(row(r[0], r[1], "no", true)));
+
+    // Depth totals: how many contracts rest on each side in the captured levels.
+    const yesTotal = book.yes.reduce((s, r) => s + (Number(r[1]) || 0), 0);
+    const noTotal = book.no.reduce((s, r) => s + (Number(r[1]) || 0), 0);
+    const totals = Z.el("div", { class: "depth-totals" });
+    const yesBox = Z.el("div", { class: "depth-total" });
+    yesBox.appendChild(Z.el("div", { class: "small muted", text: "YES depth (captured levels)" }));
+    yesBox.appendChild(Z.el("div", { class: "v", text: size(yesTotal) + " contracts" }));
+    const noBox = Z.el("div", { class: "depth-total" });
+    noBox.appendChild(Z.el("div", { class: "small muted", text: "NO depth (captured levels)" }));
+    noBox.appendChild(Z.el("div", { class: "v", text: size(noTotal) + " contracts" }));
+    totals.appendChild(yesBox);
+    totals.appendChild(noBox);
+    host.appendChild(totals);
   }
 
   function renderJumps(doc) {
     const jumps = (doc && doc.jumps) || [];
+    const titleOf = (ticker) => {
+      const m = ((doc && doc.markets) || []).find((x) => x.ticker === ticker);
+      return m ? m.title : null;
+    };
     Z.table(Z.q("jump-table"), {
       empty: "No move of $0.10 or more in the captured window. That is a real result, not a missing row.",
       columns: [
         { label: "When", mono: true, render: (row) => clock(row.t * 1000) },
-        { label: "Market", render: (row) => row.ticker },
+        { label: "Market", render: (row) => row.ticker, sub: (row) => titleOf(row.ticker) || "" },
         { label: "Topic", render: (row) => leagueLabel(doc, row.league) },
         { label: "From → to", num: true, render: (row) => money(row.from) + " → " + money(row.to) },
         { label: "Move", num: true, render: (row) => (row.delta > 0 ? "+" : "") + cents(row.delta) },
         { label: "Basis", render: (row) => row.px_src },
         { label: "Cause", render: () => Z.el("span", { class: "badge unverified", text: "unverified" }) },
-        { label: "Record", render: (row) => (row.api_market_url ? extLink(row.api_market_url, "API") : "—") },
+        { label: "Check", render: (row) => {
+            const span = Z.el("span");
+            if (row.api_market_url) span.appendChild(extLink(row.api_market_url, "API"));
+            span.appendChild(document.createTextNode(" · "));
+            span.appendChild(extLink(CANVAS_URL, "Canvas"));
+            span.appendChild(document.createTextNode(" · "));
+            span.appendChild(extLink(newsSearchUrl({ ...row, title: titleOf(row.ticker) }), "news search"));
+            return span;
+          } },
       ],
       rows: jumps,
     });
@@ -578,6 +740,7 @@
   function renderAll(doc) {
     renderBadge(doc);
     renderStats(doc);
+    renderEventsStrip(doc);
     renderChips(doc);
     renderMarkets(doc, "game", "market-table");
     renderMarkets(doc, "prop", "prop-table");
@@ -590,6 +753,33 @@
     renderFlags();
     renderSpotChecks();
     renderQuestions();
+  }
+
+  async function pollOnce() {
+    if (state.paused) return;
+    try {
+      const doc = await loadDocument(true);
+      state.lastPollAt = Date.now();
+      state.pollFailures = 0;
+      if (doc && (doc.markets || []).length) renderAll(doc);
+      else renderBadge(doc);
+    } catch (error) {
+      state.pollFailures += 1;
+      renderBadge(state.doc);
+    }
+  }
+
+  function startPoll() {
+    if (state.pollTimer) clearInterval(state.pollTimer);
+    state.pollTimer = setInterval(pollOnce, POLL_MS);
+    if (state.ageTimer) clearInterval(state.ageTimer);
+    // Keep the age label + countdowns honest between polls.
+    state.ageTimer = setInterval(() => {
+      if (!state.paused && state.doc) {
+        renderBadge(state.doc);
+        renderEventsStrip(state.doc);
+      }
+    }, 30000);
   }
 
   function renderEmpty(error) {
@@ -643,6 +833,25 @@
         start(true);
       });
     }
+    const pause = Z.q("pause-btn");
+    if (pause) {
+      pause.addEventListener("click", () => {
+        state.paused = !state.paused;
+        pause.textContent = state.paused ? "Resume auto-poll" : "Pause auto-poll";
+        pause.setAttribute("aria-pressed", state.paused ? "true" : "false");
+        if (state.paused) {
+          if (state.pollTimer) clearInterval(state.pollTimer);
+          state.pollTimer = null;
+          if (state.doc) renderBadge(state.doc);
+        } else {
+          startPoll();
+          pollOnce();
+        }
+      });
+    }
+    renderWsBadge();
+    probeWs();
+    startPoll();
     start(false);
   });
 })();

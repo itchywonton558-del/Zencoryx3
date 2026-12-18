@@ -22,8 +22,9 @@ from ..core.gates import StrategyResult, evaluate, leaderboard
 from ..core.ledger import Ledger
 from ..core.minutes import Player, Rotation
 from ..core.parlay import estimate_rho, price_parlay
-from ..core.provenance import (FRESHNESS_HOURS, UNVERIFIED, Cell, Source, freshness_gate,
-                               iso, load_sources, provenance_gate, publishability, utcnow)
+from ..core.provenance import (FRESHNESS_HOURS, UNVERIFIED, VERIFIED, Cell, Source,
+                               freshness_gate, iso, load_sources, provenance_gate,
+                               publishability, utcnow)
 from ..core.rest import build_contexts, home_court_advantage
 from ..core.stats import binom_sf, binned_calibration
 from ..kalshi.events import Event, EventBook, PricePoint
@@ -55,6 +56,34 @@ def _load_artifact(name: str) -> Any | None:
     if not os.path.exists(path):
         return None
     return json.load(open(path, encoding="utf-8"))
+
+
+def _load_data(relpath: str) -> Any | None:
+    """Load a committed repo data file (relative to the repo root), or None if absent."""
+    path = os.path.join(ROOT, relpath)
+    if not os.path.exists(path):
+        return None
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _load_jsonl(relpath: str) -> list[dict[str, Any]]:
+    path = os.path.join(ROOT, relpath)
+    if not os.path.exists(path):
+        return []
+    out: list[dict[str, Any]] = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except Exception:  # noqa: BLE001
+                continue
+    return out
 
 
 # --------------------------------------------------------------------------------------
@@ -89,6 +118,23 @@ def build_sources() -> dict[str, Any]:
                 s["sha256"] = nba.get("schedule_sha256")
                 s["url_validated"] = True
                 s["collector"] = "pipeline/collectors/nba_cdn.py"
+    # Runner-egress probe: evidence captured on a GitHub runner (the build sandbox has no
+    # egress allowlist for these hosts). One row per (url, profile); a row is only a 200 with
+    # a non-empty body. Matched to the registry by exact URL, so the registry is unchanged.
+    rp = _load_data("data/verification/runner_sources_probe.json") or {}
+    rp_rows = rp.get("rows", []) if isinstance(rp, dict) else []
+    rp_ok: dict[str, dict[str, Any]] = {}
+    for row in rp_rows:
+        if row.get("ok") and row.get("http_status") == 200:
+            rp_ok.setdefault(row.get("url"), row)
+    for s in reg["sources"]:
+        hit = rp_ok.get(s["url"])
+        if hit:
+            s["retrieved_at"] = rp.get("probed_at")
+            s["http_status"] = hit.get("http_status")
+            s["sha256"] = hit.get("sha256_of_read_bytes") or hit.get("sha256")
+            s["url_validated"] = True
+            s["collector"] = "github-runner probe (data/verification/runner_sources_probe.json)"
     # Kalshi demo live markets (public snapshot)
     kl = _load_artifact("kalshi_live.json")
     if kl and kl.get("fetch", {}).get("ok") and kl.get("fetch", {}).get("http_status") == 200:
@@ -99,6 +145,13 @@ def build_sources() -> dict[str, Any]:
                 s["sha256"] = kl.get("fetch", {}).get("sha256")
                 s["url_validated"] = True
                 s["collector"] = "pipeline/collectors/kalshi_live.py"
+    reg["runner_probe"] = {
+        "probed_at": rp.get("probed_at") if isinstance(rp, dict) else None,
+        "rows": rp_rows,
+        "note": rp.get("note") if isinstance(rp, dict) else None,
+        "profiles": rp.get("profiles") if isinstance(rp, dict) else None,
+        "source": "data/verification/runner_sources_probe.json",
+    }
     reg["validated"] = sum(1 for s in reg["sources"] if s["url_validated"])
     _write("sources.json", reg)
     return reg
@@ -125,34 +178,36 @@ RESULT_FEED_COLUMNS = ["date", "league", "away_team", "home_team", "away_final",
 
 def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
     srcs = load_sources(sources_reg["sources"])
-    # NBA results feed from collector (two-source verified). Only rows that passed
-    # schedule+boxscore agreement and period-sum checks are in the artifact.
-    nba = _load_artifact("nba_results.json") or {}
+    # NBA results feed from the official web collector (two-source verified). Only rows that
+    # passed games-card + box-score agreement and period-sum checks are in the artifact.
+    nba = _load_data("data/results/nba_results_web.json") or {}
     nba_rows = nba.get("rows", []) if isinstance(nba, dict) else []
-    # Map to the slate result_feed contract: date, league, away/home, finals, quarters, ot, source
     feed_rows = []
     for r in nba_rows:
-        ap = str(r.get("away_periods", "")).split("-") if r.get("away_periods") else []
-        hp = str(r.get("home_periods", "")).split("-") if r.get("home_periods") else []
+        ap = r.get("away_periods") or []
+        hp = r.get("home_periods") or []
         def _q(parts, i):
             try:
-                return int(parts[i]) if len(parts) > i else None
-            except (ValueError, IndexError):
+                return int(parts[i]) if len(parts) > i and parts[i] is not None else None
+            except (ValueError, IndexError, TypeError):
                 return None
         feed_rows.append({
-            "date": r.get("date_et"),
+            "date": r.get("date"),
             "league": "NBA",
             "away_team": r.get("away_team"),
             "home_team": r.get("home_team"),
-            "away_final": r.get("away_score"),
-            "home_final": r.get("home_score"),
-            "q1": _q(ap, 0), "q2": _q(ap, 1), "q3": _q(ap, 2), "q4": _q(ap, 3),
-            "ot": r.get("ot_periods"),
-            "verified_source": r.get("boxscore_source") or r.get("schedule_source"),
-            "schedule_sha256": r.get("schedule_sha256"),
+            "away_final": r.get("away_final"),
+            "home_final": r.get("home_final"),
+            "q1": r.get("q1", _q(ap, 0)), "q2": r.get("q2", _q(ap, 1)),
+            "q3": r.get("q3", _q(ap, 2)), "q4": r.get("q4", _q(ap, 3)),
+            "ot": r.get("ot"),
+            "verified_source": r.get("verified_source") or r.get("schedule_source"),
+            "game_id": r.get("game_id"),
+            "schedule_source": r.get("schedule_source"),
+            "games_page_sha256": r.get("games_page_sha256"),
             "boxscore_sha256": r.get("boxscore_sha256"),
-            "retrieved_at": r.get("retrieved_at"),
-            "verification": r.get("verification", "two-source verified"),
+            "retrieved_at": r.get("retrieved_at") or r.get("boxscore_retrieved_at"),
+            "verification": r.get("verification"),
         })
     feed_rows.sort(key=lambda x: (x.get("date") or "", x.get("away_team") or ""), reverse=True)
     has_feed = len(feed_rows) > 0
@@ -211,13 +266,17 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
                              "a row is written only after the final score is VERIFIED"),
             "rows_verified": len(feed_rows),
             "status": VERIFIED if has_feed else UNVERIFIED,
-            "reason": (f"{len(feed_rows)} two-source verified NBA finals "
-                       f"(schedule {nba.get('schedule_sha256', '')[:12]}…)" if has_feed
+            "reason": (f"{len(feed_rows)} two-source verified NBA finals from nba.com games card "
+                       f"+ box score" if has_feed
                        else "no official final-score payload was fetched in this environment"),
-            "collector": "pipeline/collectors/nba_cdn.py" if has_feed else None,
+            "collector": "pipeline/collectors/nba_web.py" if has_feed else None,
+            "upcoming": nba.get("upcoming", []) if isinstance(nba, dict) else [],
+            "source_urls": nba.get("source_urls", []) if isinstance(nba, dict) else [],
+            "counts": nba.get("counts", {}) if isinstance(nba, dict) else {},
+            "rule": nba.get("rule") if isinstance(nba, dict) else None,
         },
         "hca": home_court_advantage(0, 0, 0, 0),
-        "note": (f"{len(feed_rows)} verified result rows from the NBA CDN collector; "
+        "note": (f"{len(feed_rows)} verified result rows from the NBA official web collector; "
                  "all other gates still fail until their own collectors land. "
                  "The gate engine is exercised, the values stay blank where unverified."
                  if has_feed else
@@ -233,31 +292,220 @@ def build_slate(sources_reg: dict[str, Any]) -> dict[str, Any]:
 # --------------------------------------------------------------------------------------
 
 def build_injuries() -> dict[str, Any]:
+    """Publish stored official revisions and only a verified consecutive-revision diff.
+
+    The manifest is ordered by the official ET revision, not append order or filename
+    lexicography. If latest.json does not identify the newest manifest row and its immediate
+    predecessor (including URLs, hashes and retrieval times), or the cached rows/diff do not
+    recompute exactly from the stored official texts, the latest table and diff are withheld as
+    UNVERIFIED. The report timeline remains available for manual review.
+    """
+    latest = _load_data("data/injuries/nba/latest.json") or {}
+    if not isinstance(latest, dict):
+        latest = {}
+    manifest = _load_jsonl("data/injuries/nba/reports.jsonl")
+    from ..collectors.nba_web import diff_injury_rows, injury_revision_key, parse_injury_text
+
+    manifest_order_error = None
+    try:
+        ordered_manifest = sorted(manifest, key=injury_revision_key)
+    except ValueError as exc:
+        ordered_manifest = list(manifest)
+        manifest_order_error = str(exc)
+
+    import glob as _glob
+    log_names: set[str] = set()
+    log_rows = 0
+    for _f in sorted(_glob.glob(os.path.join(ROOT, "data", "game_logs", "nba", "*.jsonl"))):
+        for _g in _load_jsonl(os.path.relpath(_f, ROOT)):
+            log_rows += 1
+            _n = (_g.get("player") or "").strip()
+            if _n:
+                log_names.add(_n.lower())
+
+    reports = [{
+        "report_id": m.get("filename"),
+        "report_revision_time": m.get("revision_label"),
+        "retrieved_at": m.get("retrieved_at"),
+        "sha256": m.get("sha256"),
+        "url": m.get("url"),
+        "rows_parsed": m.get("rows_parsed"),
+        "text_path": m.get("text_path"),
+    } for m in ordered_manifest]
+
+    has_reports = bool(manifest)
+    current = ordered_manifest[-1] if ordered_manifest and not manifest_order_error else None
+    previous = ordered_manifest[-2] if len(ordered_manifest) > 1 and not manifest_order_error else None
+    current_ok = bool(current and (
+        latest.get("revision_label") == current.get("revision_label")
+        and latest.get("pdf_url") == current.get("url")
+        and latest.get("pdf_sha256") == current.get("sha256")
+        and latest.get("retrieved_at") == current.get("retrieved_at")
+    ))
+    if not current_ok:
+        previous_ok = False
+    elif previous is None:
+        previous_ok = not latest.get("previous_revision_label")
+    else:
+        # Missing new-style fields may be backed by the official manifest; wrong values may not.
+        previous_ok = bool(
+            latest.get("previous_revision_label") == previous.get("revision_label")
+            and (latest.get("previous_pdf_url") or previous.get("url")) == previous.get("url")
+            and (latest.get("previous_pdf_sha256") or previous.get("sha256")) == previous.get("sha256")
+            and (latest.get("previous_retrieved_at") or previous.get("retrieved_at"))
+            == previous.get("retrieved_at")
+        )
+
+    def _rows_from_stored_text(entry: dict[str, Any]) -> list[dict[str, Any]]:
+        text_path = entry.get("text_path")
+        if not isinstance(text_path, str) or not text_path:
+            raise ValueError(f"manifest row {entry.get('url') or '<unknown>'} has no text_path")
+        path = text_path if os.path.isabs(text_path) else os.path.join(ROOT, text_path)
+        with open(path, encoding="utf-8") as fh:
+            return parse_injury_text(fh.read())
+
+    cached_rows = latest.get("rows", [])
+    cached_changes = latest.get("changes_vs_previous", [])
+    if not isinstance(cached_rows, list):
+        cached_rows = []
+    if not isinstance(cached_changes, list):
+        cached_changes = []
+    recomputed_rows: list[dict[str, Any]] = []
+    recomputed_changes: list[dict[str, Any]] = []
+    recompute_error = None
+    rows_recomputed = False
+    diff_recomputed = False
+    if current_ok and previous_ok:
+        try:
+            recomputed_rows = _rows_from_stored_text(current)
+            previous_rows = _rows_from_stored_text(previous) if previous else []
+            recomputed_changes = diff_injury_rows(previous_rows, recomputed_rows) if previous else []
+            rows_recomputed = cached_rows == recomputed_rows
+            diff_recomputed = cached_changes == recomputed_changes
+        except (OSError, ValueError) as exc:
+            recompute_error = str(exc)
+
+    publishable = bool(has_reports and current_ok and previous_ok and not recompute_error
+                       and rows_recomputed and diff_recomputed and recomputed_rows)
+    latest_rows = []
+    if publishable:
+        for row in recomputed_rows:
+            enriched = dict(row)
+            enriched["source_url"] = current.get("url")
+            latest_rows.append(enriched)
+
+    # players named on the published latest report that still need a game log
+    def _flip(name: str) -> str:
+        """Injury PDFs print 'Last, First'; game logs print 'First Last'."""
+        if "," in name:
+            last, first = [x.strip() for x in name.split(",", 1)]
+            return f"{first} {last}".lower()
+        return name.strip().lower()
+
+    named = sorted({(r.get("player") or "").strip() for r in latest_rows if r.get("player")})
+    missing_logs = [p for p in named if _flip(p) not in log_names and p.strip().lower() not in log_names]
+
+    changes = recomputed_changes if publishable else []
+    status_changes = []
+    for c in changes:
+        status_changes.append({
+            "player": c.get("player"),
+            "team": c.get("team"),
+            "matchup": c.get("matchup"),
+            "previous_status": c.get("prev_status"),
+            "current_status": c.get("new_status"),
+            "change": c.get("change"),
+            "previous_revision_time": previous.get("revision_label") if previous else None,
+            "previous_retrieval_time": previous.get("retrieved_at") if previous else None,
+            "previous_report_sha256": previous.get("sha256") if previous else None,
+            "previous_source_url": previous.get("url") if previous else None,
+            "changed_at": current.get("revision_label"),
+            "retrieval_time": current.get("retrieved_at"),
+            "report_sha256": current.get("sha256"),
+            # Keep the legacy alias used by tests/test_injury_provenance.py; both name one URL.
+            "source": current.get("url"),
+            "source_url": current.get("url"),
+        })
+
+    if not has_reports:
+        reason = "no injury PDF retrieved in this environment"
+    elif manifest_order_error:
+        reason = f"official revision ordering is invalid: {manifest_order_error}"
+    elif not current_ok:
+        reason = "latest.json does not match the chronologically newest manifest PDF and its retrieval metadata"
+    elif not previous_ok:
+        reason = "latest.json does not match the immediate predecessor's revision, URL, hash and retrieval metadata"
+    elif recompute_error:
+        reason = f"stored official text could not be reparsed: {recompute_error}"
+    elif not rows_recomputed:
+        reason = "cached latest rows do not recompute exactly from the newest stored official text"
+    elif not diff_recomputed:
+        reason = "cached status changes do not recompute exactly from the two consecutive stored official texts"
+    elif not recomputed_rows:
+        reason = "the newest official report has no parsed rows; nothing is inferred"
+    else:
+        reason = ("official NBA injury report retrieved and parsed; both the report's own "
+                  "revision time and our retrieval time are shown; the diff uses the immediate "
+                  "predecessor in the stored manifest; completeness against the current official hub is not asserted")
+
     out = {
         "generated_at": _now(),
-        "data_class": "GATED",
+        "data_class": "OBSERVED" if publishable else "GATED",
         "banner": {
-            "report_revision_time": None,
-            "retrieval_time": None,
-            "report_sha256": None,
-            "status": UNVERIFIED,
-            "reason": "no injury PDF retrieved in this environment",
+            "report_revision_time": latest.get("revision_label") if current_ok else None,
+            "retrieval_time": latest.get("retrieved_at") if current_ok else None,
+            "report_sha256": latest.get("pdf_sha256") if current_ok else None,
+            "pdf_url": latest.get("pdf_url") if current_ok else None,
+            "hub_url": latest.get("hub_url") if current_ok else None,
+            "status": VERIFIED if publishable else UNVERIFIED,
+            "reason": reason,
             "display_rule": "show BOTH the report's own revision time and our retrieval time",
         },
-        "reports": [],
-        "status_changes": [],
+        "provenance": {
+            "latest_manifest_revision": current.get("revision_label") if current else None,
+            "previous_manifest_revision": previous.get("revision_label") if previous else None,
+            "latest_matches_manifest": current_ok,
+            "consecutive_predecessor_matches": previous_ok,
+            "latest_rows_recompute_from_stored_text": rows_recomputed,
+            "diff_recomputes_from_stored_texts": diff_recomputed,
+            "recompute_error": recompute_error,
+            "latest_and_diff_publishable": publishable,
+            "adjacency_scope": ("consecutive stored manifest revisions; completeness against the "
+                                "current official hub is not asserted"),
+            "error": manifest_order_error,
+        },
+        "reports": reports,
+        "latest_rows": latest_rows,
+        "latest_columns": ["game_date", "game_time", "matchup", "team", "player", "status", "reason",
+                           "source_url"],
+        "status_changes": status_changes,
         "diff_contract": {
-            "key": "(report_id, player_id)",
-            "compared_fields": ["status", "reason", "expected_return"],
-            "emits": "status_change rows with previous/current status + both timestamps",
-            "storage": "every PDF stored with retrieval timestamp + sha256; consecutive "
-                       "reports diffed; nothing is overwritten",
+            "key": "(matchup, team, player)",
+            "compared_fields": ["status", "reason"],
+            "emits": "rows with previous/current status, both revision and retrieval timestamps, "
+                     "both report hashes and both official source URLs",
+            "storage": "every official PDF URL and extracted text stored with retrieval timestamp + "
+                       "sha256; consecutive reports diffed; binary PDFs are not committed to git",
+            "publication_status": VERIFIED if publishable else UNVERIFIED,
+            "adjacency_scope": ("consecutive stored manifest revisions; the current official hub "
+                                "may contain additional unfetched revisions"),
         },
         "coverage_requirement": ("player game logs are captured for at least every player who "
                                  "appears on an injury report"),
-        "players_needing_logs": 0,
-        "players_with_logs": 0,
-        "note": "Table is intentionally empty: the official PDF was not reachable from here.",
+        "players_needing_logs": len(named),
+        "players_with_logs": len(named) - len(missing_logs),
+        "players_missing_logs": missing_logs,
+        "game_log_rows": log_rows,
+        "distinct_players_with_logs": len(log_names),
+        "note": (("Latest official revision parsed: %d rows (%d named players, %d team "
+                  "placeholders). %d stored revisions, each with retrieval time + sha256. "
+                  "Game logs: %d rows across %d players (name-matched injury 'Last, First' to "
+                  "box-score 'First Last'). Immediate predecessor: %s."
+                  % (len(latest_rows), len(named), len(latest_rows) - len(named), len(manifest),
+                     log_rows, len(log_names),
+                     previous.get("revision_label") if previous else "none"))
+                if publishable else
+                "Latest table and status diffs withheld as UNVERIFIED: " + reason),
     }
     _write("injuries.json", out)
     return out
@@ -1064,6 +1312,30 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                       "workflow to artifact uploads.",
          "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
          "blocks_merge": False},
+        # F-XV3-1..4 (session arena-561458a0, 2026-12-17): these rows were
+        # hand-added to docs/data/flagged.json but missing from this generator,
+        # so every `pipeline.cli build` silently dropped them (34 -> 30 items,
+        # reproduced by arena-ec1f7a32). They live here now; REQ-M3 closed.
+        {"id": "F-XV3-1", "severity": "medium", "area": "market-data",
+         "item": "DraftKings odds channel is flaky: NFL event pages render with no odds (systematic) and NBA event-page odds hydrate only intermittently",
+         "detail": "Verified 2026-12-17: SEA@PHI game-lines render contained Spread/Total/Moneyline headings but zero price tokens (both parser paths correctly returned null); the DAL@PHI page that had produced +229/-280 in the morning fixture returned an empty odds widget later. The relay refuses to trade on a render it cannot parse - no prices are ever invented.",
+         "next_step": "Add a second reader or DK-side source, and retry with backoff; keep fail-closed refusal until an official price is read twice.",
+         "link": "https://sportsbook.draftkings.com/", "blocks_merge": False},
+        {"id": "F-XV3-2", "severity": "medium", "area": "infra",
+         "item": "Vercel relay deployment is quota-blocked (402 api-deployments-free-per-day) and git auto-deploy is disabled for the API-created project",
+         "detail": "Two Vercel deploys were attempted 2026-12-17: project prj_wCLziPNrRCTC3Jxx71lknPbzAhDj exists with env vars but create_deployment returns 402, and git push produces no deployment (createDeployments disabled). The signed demo relay therefore runs on Supabase Edge (project zencoryx-kalshi-demo, function zencoryx3-demo) instead; Vercel remains configured for a later retry.",
+         "next_step": "After the daily quota resets, redeploy root_directory=relay or enable git deployments; until then cite Supabase Edge as the live host.",
+         "link": "coordination.html", "blocks_merge": False},
+        {"id": "F-XV3-3", "severity": "medium", "area": "demo-trading",
+         "item": "First gated demo order not yet placed: no both-sides pair exists right now (Kalshi has no Dec 17 NBA events; DraftKings has not posted Dec 18 NBA lines)",
+         "detail": "Verified 2026-12-17 ~05:45Z: Kalshi KXNBAGAME open events start at Dec 18 (GSW@TOR, NYK@WAS) while DK league/event pages show no posted prices for those games (third-party line trackers also show zero book prices); Dec 16 games have started and are excluded by the pre-game gate. Live execute runs completed with all gates HTTP 200 and the correct refusal no_qualifying_signal.",
+         "next_step": "When DK posts Dec 18 lines (or an NFL render carries odds), re-run GET ?action=execute&max=1; the engine places at most one idempotent xv1:* order per event per day after the same gates pass.",
+         "link": "coordination.html", "blocks_merge": False},
+        {"id": "F-XV3-4", "severity": "low", "area": "demo-trading",
+         "item": "The Kalshi demo account is shared across sessions - other sessions' orders and fills interleave with this relay's reads",
+         "detail": "Orders read-back on 2026-12-17 showed zen-* and DB8-* client_order_ids from other sessions (and a moving balance, 4988.62 -> 4992.62 dollars) alongside this relay's xv1:* namespace. Balance/positions gates therefore measure the combined account, and one session's fill can change another's available balance.",
+         "next_step": "Keep client_order_id namespaces disjoint (xv1:*) and treat account-level caps as shared; document the sharing in any PnL attribution.",
+         "link": "coordination.html", "blocks_merge": False},
     ]
     # Links are rendered from docs/*.html, so a "docs/" prefix would resolve to
     # docs/docs/... (a 404). Normalise here, where the link is written, rather

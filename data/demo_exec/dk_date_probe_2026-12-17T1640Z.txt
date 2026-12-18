@@ -1,0 +1,35 @@
+=== candidate 1: https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&date=2026-12-18
+bytes=40410
+event_urls=12
+dec18_markers:
+team_markers(GSW|TOR|NYK|WAS|OKC|CHA):
+0
+
+=== candidate 2: https://sportsbook.draftkings.com/leagues/basketball/nba?date=2026-12-18
+bytes=39869
+event_urls=12
+dec18_markers:
+team_markers(GSW|TOR|NYK|WAS|OKC|CHA):
+0
+
+=== candidate 3: https://sportsbook.draftkings.com/leagues/basketball/nba/2026-12-18
+bytes=24160
+event_urls=0
+dec18_markers:
+team_markers(GSW|TOR|NYK|WAS|OKC|CHA):
+0
+
+=== candidate 4: https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&startDate=2026-12-18
+bytes=40469
+event_urls=12
+dec18_markers:
+team_markers(GSW|TOR|NYK|WAS|OKC|CHA):
+0
+
+=== candidate 5: https://sportsbook.draftkings.com/page/nba-odds
+bytes=9868
+event_urls=0
+dec18_markers:
+team_markers(GSW|TOR|NYK|WAS|OKC|CHA):
+0
+

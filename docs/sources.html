@@ -24,9 +24,13 @@
   <div id="src-banner"></div>
   <div class="grid cols-4" id="src-stats" style="margin-bottom:16px"></div>
 
-  <h2>Reachability evidence</h2>
+  <h2>Reachability evidence — build sandbox (no outbound allowlist)</h2>
   <p class="prose" id="probe-text"></p>
   <div id="probe-table"></div>
+
+  <h2>Reachability evidence — GitHub runner (real outbound egress)</h2>
+  <p class="prose" id="runner-probe-text"></p>
+  <div id="runner-probe-table"></div>
 
   <h2>Registry</h2>
   <div id="registry-table"></div>
@@ -65,6 +69,29 @@
         { key: "http_status", label: "HTTP", num: true, render: (r) => (r.http_status == null ? "—" : String(r.http_status)) },
         { key: "error", label: "Error" },
         { key: "elapsed_ms", label: "ms", num: true },
+      ],
+    });
+
+    const rp = s.runner_probe || {};
+    Z.q("runner-probe-text").textContent =
+      "Why a second probe exists: the build sandbox only reaches github.com / pypi.org, so a " +
+      "blocked row there proves nothing about the publisher. This table is a real fetch from a " +
+      "GitHub runner (three header profiles per URL). " + (rp.note || "") +
+      " Probed at " + (rp.probed_at || "never") + ".";
+
+    Z.table(Z.q("runner-probe-table"), {
+      rows: rp.rows || [],
+      empty: "No runner probe stored.",
+      rowClass: (r) => (r.ok ? "row-ok" : "row-bad"),
+      columns: [
+        { key: "group", label: "Group" },
+        { key: "label", label: "Target" },
+        { key: "url", label: "URL", mono: true, render: (r) => Z.link(r.url, Z.fmt.short(r.url.replace("https://", ""), 46)) },
+        { key: "profile", label: "Profile", mono: true },
+        { key: "http_status", label: "HTTP", num: true, render: (r) => (r.http_status == null ? "—" : String(r.http_status)) },
+        { key: "ok", label: "OK", render: (r) => Z.passBadge(r.ok) },
+        { key: "bytes_read", label: "Bytes", num: true },
+        { key: "error", label: "Error" },
       ],
     });
 

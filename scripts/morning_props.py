@@ -204,6 +204,9 @@ def main() -> int:
     injury = load(f"data/inputs/morning/{d}/injury_report.json")
     games_by_player = {p["player"]: p for p in logs["players"]}
 
+    # Quoted prices come from the FROZEN capture (board.json) when present, so a
+    # --from-captures run is reproducible even after the live snapshot rolls on.
+    # Live snapshot extraction remains the capture-time mechanism (CI --fetch).
     quotes: dict = {}
     for r in kalshi_rows(d):
         parsed = parse_ticker(r.get("ticker", ""))
@@ -213,6 +216,22 @@ def main() -> int:
         for p in logs["players"]:
             if p["team"] == team and p["num"] == num:
                 quotes[(p["player"], kind, thresh)] = r
+    for q in board.get("kalshi_markets", {}).get("quoted_player_props_observed_at_capture", []):
+        parsed = parse_ticker(q.get("ticker", ""))
+        if not parsed:
+            continue
+        kind, team, num, thresh = parsed
+        for p in logs["players"]:
+            if p["team"] == team and p["num"] == num:
+                key = (p["player"], kind, thresh)
+                if key not in quotes:
+                    quotes[key] = {
+                        "ticker": q["ticker"], "title": q.get("title"),
+                        "yes_ask": q.get("yes_ask"), "yes_ask_size": q.get("yes_ask_size"),
+                        "no_bid": q.get("no_bid"), "yes_bid": None, "no_ask": 100,
+                        "ts": board["kalshi_markets"].get("snapshot_ts"),
+                        "captured_from": "board.json frozen capture",
+                    }
 
     dk_legs = {}
     for leg in board["dk_board"]["captured_sgp_threshold_legs"]:

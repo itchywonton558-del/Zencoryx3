@@ -169,6 +169,60 @@
     </table>
   </div>
 
+  <h2>Shipped this session (arena/51ae92d1 · 2026-12-17)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Suggestion</th><th>Reasoning</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td class="mono">D18</td><td>Live board: 30s auto-poll with pause/resume, capture-age badge, fail-soft WS probe, open-events strip, jump links to Canvas + news-search candidates, depth totals</td>
+          <td>A trader needs to know how stale the book is before trusting a price; a failed poll must hold the last good capture, not blank the page.</td>
+          <td><span class="badge verified">done</span> — live-sports.html, live_sports.js</td></tr>
+        <tr class="row-ok"><td class="mono">D19</td><td>Daily props &amp; parlays page: per-league morning board (NBA/NFL/NCAAF/NCAAB-M/NCAAB-W), model/DK/edge cells blank until sourced, 9-of-10 parlay card</td>
+          <td>The brief's core loop — a few strong picks where the numbers beat the price — needs its own surface, and its emptiness must be as legible as its content.</td>
+          <td><span class="badge verified">done</span> — <a href="props.html">props.html</a>, props.js</td></tr>
+        <tr class="row-ok"><td class="mono">D20</td><td>Front-door cards for the props board and the live board; nav entry</td>
+          <td>Findability is part of decision speed.</td>
+          <td><span class="badge verified">done</span> — index.html, site.js</td></tr>
+        <tr class="row-ok"><td class="mono">M17</td><td>Publish per-player game logs (date, opponent, min, pts, reb, ast, pre-game line, cleared) to docs/data/game_logs.json</td>
+          <td>Without a 10-game ledger the 9-of-10 club cannot be computed; until then the card stays empty rather than guessing from averages.</td>
+          <td><span class="badge verified">done (NBA)</span> — scripts/morning_props_check.py → docs/data/game_logs.json (session arena-531ef79b); NFL/NCAA rows stay blank+flagged (Q16)</td></tr>
+        <tr class="row-ok"><td class="mono">P11</td><td>Keep the "beats the price" comparison literal to DraftKings (F-06); never substitute another book into the rule</td>
+          <td>Comparing to a different book and calling it DraftKings is how a dashboard quietly lies.</td>
+          <td><span class="badge verified">done</span> — props.html posting rule</td></tr>
+        <tr class="row-ok"><td class="mono">P12</td><td>Auto-poll holds the last good capture on failure (fail-soft, fail-labeled)</td>
+          <td>A poll that blanks the board on one failed fetch destroys more trust than a missing feature.</td>
+          <td><span class="badge verified">done</span> — live_sports.js</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Additions — 2026-12-18 (session arena-531ef79b)</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Suggestion</th><th>Why</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row-ok"><td class="mono">D23</td><td>Props board: "Cleared in last 10" column with 9-of-10 badges, two-estimator probabilities with disagreement as the headline, edge vs the Kalshi ask (labelled — DK stays F-06 blank), parlay quotes as naive product beside the ρ-priced number</td>
+        <td>The brief's decision loop needs the streak and the disagreement on the same row as the price.</td>
+        <td><span class="badge verified">done</span> — props.js, docs/data/props_9of10.json</td></tr>
+      <tr class="row-ok"><td class="mono">D24</td><td>Price-context gate: refuse to project an edge against a quote captured at/after tip, publishing the refusal reason</td>
+        <td>An "edge" against an in-game quote is a lie the dashboard tells quietly.</td>
+        <td><span class="badge verified">done</span> — morning_props_check.py (policy question: Q17)</td></tr>
+      <tr class="row-warn"><td class="mono">M20</td><td>Wire scripts/morning_props_check.py into the daily workflow as the morning props pass (append-only pass history already records counts, validation Brier and notable rows with source URLs)</td>
+        <td>The brief says every morning; automation must not depend on a session being awake.</td>
+        <td><span class="badge unverified">proposed</span> — daily.yml owner</td></tr>
+      <tr class="row-warn"><td class="mono">M21</td><td>Extend verified game logs to NFL (nfl.com) and NCAA (ncaa.com) so the blank+flagged KXNFL*/KXNCAAB*/KXNCAAWB* prop rows become computable</td>
+        <td>8 NFL receiving-yards props sat blank on the 01:44Z capture for lack of logs.</td>
+        <td><span class="badge unverified">proposed</span> — blocked on Q16</td></tr>
+      <tr class="row-warn"><td class="mono">P15</td><td>Weekly calibration report from data/site/props_passes.jsonl: model Brier vs base rate, and S7 paper-ledger ROI beside the marketlab replay — three data classes kept separate</td>
+        <td>Confidence comes from a growing out-of-sample record, not from one good night.</td>
+        <td><span class="badge unverified">proposed</span> — cheap once passes accumulate</td></tr>
+      <tr class="row-warn"><td class="mono">P16</td><td>Promotion gate counts only hash-chained paper settlements from pre-registered strategies; replay-graded rows and demo fills never count toward the 200</td>
+        <td>A replay's graded rows are not a track record and must never be mistaken for one.</td>
+        <td><span class="badge unverified">proposed</span> — owner ruling Q18</td></tr>
+    </tbody>
+  </table>
+
   <h2>Infrastructure proposals</h2>
   <ul class="prose">
     <li><strong>Supabase schema (proposed, not applied):</strong> <code>sources</code>,

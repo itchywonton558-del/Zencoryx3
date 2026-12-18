@@ -558,9 +558,11 @@ def reconcile_account(client: KalshiClient) -> int:
     known.discard(None)
     adopted = 0
 
-    # 1) executed fills
+    # 1) executed fills — signed=True: portfolio endpoints require the Ed25519
+    # signature (unsigned fetches 401 with token_authentication_failure; the
+    # signing rule is path-without-query, same as the node relay client).
     ok, data, err = get_with_retry(client, "GET", "/portfolio/fills",
-                                   params={"limit": 200})
+                                   params={"limit": 200}, signed=True)
     fills = []
     if ok and isinstance(data, dict):
         fills = data.get("trades") or data.get("fills") or []
@@ -614,7 +616,8 @@ def reconcile_account(client: KalshiClient) -> int:
 
     # 2) resting (unfilled) orders
     fills_adopted = adopted
-    ok, data, err = get_with_retry(client, "GET", "/portfolio/orders")
+    ok, data, err = get_with_retry(client, "GET", "/portfolio/orders",
+                                   signed=True)
     orders = []
     if ok and isinstance(data, dict):
         orders = (data.get("orders") or data.get("market_orders")
@@ -669,11 +672,14 @@ def reconcile_account(client: KalshiClient) -> int:
 
 
 def portfolio_snapshot(client: KalshiClient) -> Optional[dict]:
-    ok_b, bal, err_b = get_with_retry(client, "GET", "/portfolio/balance")
+    # signed=True — portfolio endpoints require the Ed25519 signature; the
+    # unsigned form 401s (token_authentication_failure, observed 17:09Z run).
+    ok_b, bal, err_b = get_with_retry(client, "GET", "/portfolio/balance",
+                                      signed=True)
     if not ok_b:
         return {"ts": now_iso(), "error": err_b}
     ok_p, pos, err_p = get_with_retry(client, "GET", "/portfolio/positions",
-                                      params={"limit": 500})
+                                      params={"limit": 500}, signed=True)
     snap = {
         "ts": now_iso(),
         "balance_cents": (bal or {}).get("balance"),

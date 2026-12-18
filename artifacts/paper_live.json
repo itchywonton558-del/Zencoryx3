@@ -1,0 +1,26 @@
+{
+  "by_topic": {},
+  "data_class": "LIVE",
+  "disclaimer": "Simulated fills at displayed ask on live demo quotes. No market impact modeled. Not evidence of profitability. Demo orders are OFF unless KALSHI_DEMO_TRADING=1.",
+  "entries_total": 0,
+  "equity": 1000.0,
+  "generated_at": "2026-12-17T23:59:53Z",
+  "ledger": {
+    "entries": 25,
+    "head": "0c265d1487e6d80fba176160a0f36293c89c981fc92941c50a0b4eb6599d5013",
+    "ok": true
+  },
+  "markets_seen": 569,
+  "net_pnl_settled": 0.0,
+  "new_entries": 0,
+  "open_total": 0,
+  "roi": null,
+  "settled_this_run": 0,
+  "settled_total": 0,
+  "source": {
+    "count": 569,
+    "source": "artifacts/kalshi_state.json"
+  },
+  "strategy_id": "kalshi_jump_reversion_v2",
+  "trades": []
+}

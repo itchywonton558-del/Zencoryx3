@@ -11,6 +11,8 @@
     { label: "Surfaces", links: [
       ["projections.html", "Projections (safe)"],
       ["picks.html", "Picks (gated)"],
+      ["props.html", "Daily props & parlays"],
+      ["props-board.html", "9-of-10 board (evidence)"],
       ["morning-props.html", "Morning props (9-of-10)"],
       ["flagged.html", "Flagged for review"],
     ]},
@@ -22,6 +24,8 @@
     ]},
     { label: "Markets", links: [
       ["live-sports.html", "Live sports board"],
+      ["cross-venue.html", "Cross-venue check (DK vs Kalshi)"],
+      ["edge-board.html", "Daily edge board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
       ["paper.html", "Paper portfolio"],
@@ -36,6 +40,7 @@
       ["verification.html", "Verification audit"],
     ]},
     { label: "Project", links: [
+      ["sources.html", "Source registry & reachability"],
       ["questions.html", "Open questions"],
       ["suggestions.html", "Suggestions"],
       ["limitations.html", "Limitations"],

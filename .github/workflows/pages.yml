@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployed.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,5 +48,42 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      # GitHub also runs its own legacy branch build for this repository, and the
+      # two deployers serialise against the same Pages API. When this workflow
+      # loses that race the API answers 400 "Deployment request failed ... due to
+      # in progress deployment. Please cancel <sha> first or wait for it to
+      # complete" — the blocking <sha> is a repo commit (GitHub's build), not a
+      # run in this workflow's own concurrency group. The artifact above has
+      # already uploaded successfully at that point, so this is a transient
+      # collision: wait it out and try once more instead of failing the deploy.
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait for the in-flight Pages deployment to clear
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "Pages API reported an in-flight deployment for another commit; waiting 90s."
+          sleep 90
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Publish the deployed URL for the environment badge
+        id: deployed
+        env:
+          URL_ATTEMPT_1: ${{ steps.deployment.outputs.page_url }}
+          URL_ATTEMPT_2: ${{ steps.deployment_retry.outputs.page_url }}
+        run: |
+          url="${URL_ATTEMPT_1:-$URL_ATTEMPT_2}"
+          echo "page_url=$url" >> "$GITHUB_OUTPUT"
+          echo "deployed: ${url:-<no url returned>}"
+
+      - name: Fail only when both deploy attempts failed
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        run: |
+          echo "::error::GitHub Pages deploy failed twice — the in-flight deployment never cleared."
+          exit 1

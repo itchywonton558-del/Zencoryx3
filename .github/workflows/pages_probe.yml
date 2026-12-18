@@ -1,0 +1,91 @@
+name: Live site probe (GitHub Pages content check)
+
+# Closes the limitation every session on COORDINATION.md has recorded: the Arena
+# sandbox cannot open a socket to *.github.io, so "the site is live" has only
+# ever been confirmed through the Pages *build API*, which proves a build
+# finished — not that any page a reader would load is present or correct.
+#
+# This runs on a GitHub-hosted runner (which can reach github.io), derives the
+# expected file set from the repository itself, fetches every file the deploy
+# publishes, and fails if any of them is missing, empty, or not really ours.
+#
+# It reads nothing and writes nothing to the repository: result -> step summary
+# + a retained artifact. No credentials, no orders, no connector calls.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 */6 * * *"   # low noise; the important trigger is workflow_run below
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read   # to look up which commit the newest successful deploy actually built
+
+concurrency:
+  group: pages-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    # Only probe after a deploy that actually succeeded; a failed deploy is
+    # already red on its own run and probing the old site would hide it.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      # Probe the commit that was *deployed*, not main HEAD. This repository takes a
+      # commit roughly every minute, so HEAD is almost always one or more deploys ahead
+      # of the live site — checking HEAD's file set against a site that has not been
+      # rebuilt yet reports files that are simply not published yet (measured: three
+      # 404s for docs/live-console.* in run 50215700164).
+      - name: Resolve the commit that is actually deployed
+        id: deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          FALLBACK_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          sha="$RUN_HEAD_SHA"
+          if [ -z "$sha" ] && [ "$EVENT_NAME" != "workflow_run" ]; then
+            # dispatch/schedule: ask which commit the newest successful deploy built.
+            sha="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" \
+                   --jq '.workflow_runs[0].head_sha' 2>/dev/null || true)"
+          fi
+          if [ -z "$sha" ]; then sha="$FALLBACK_SHA"; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Probing the file set at deployed commit $sha"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.deployed.outputs.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Offline contract test (expected set still mirrors site_check.py)
+        run: python tools/pages_probe.py --self-test
+
+      - name: Probe the deployed site
+        id: probe
+        run: |
+          set +e
+          python tools/pages_probe.py \
+            --out /tmp/pages_probe.json \
+            --summary /tmp/pages_probe.md
+          code=$?
+          cat /tmp/pages_probe.md >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+
+      - name: Upload the full per-file report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-probe
+          path: /tmp/pages_probe.json
+          retention-days: 30

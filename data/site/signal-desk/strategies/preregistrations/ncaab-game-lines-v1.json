@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "strategy_id": "ncaab-game-lines-v1",
+  "version": 1,
+  "registered_at_utc": "2026-12-17T00:03:42Z",
+  "registration_status": "locked_pre_bet",
+  "first_bet_at_utc": null,
+  "eligible_for_trading": false,
+  "universe": {
+    "competitions": ["NCAA Division I men's basketball", "NCAA Division I women's basketball"],
+    "markets": ["pregame moneyline", "pregame spread", "pregame game total"],
+    "exclusions": ["in-play markets", "games without official game IDs", "markets without timestamped DraftKings two-sided prices and exact rules", "games without verified schedule, team statistics, and final-score source"],
+    "time_rule": "Only information timestamped before the scheduled start time may enter a forecast."
+  },
+  "hypothesis": "A pace-and-efficiency model for NCAA Division I games can add selective out-of-sample value after vig when its probability estimates exceed a closing-market-anchored estimator by a pre-registered margin, the two estimators agree on direction, and the edge survives time-ordered validation, team-luck controls, and transaction-price checks. This is a testable hypothesis, not an established profitable strategy.",
+  "signal": {
+    "estimator_1": "Possession × points-per-possession model, using separate offense/defense inputs, opponent adjustment, home effect fixed to the measured training-window home-win rate, schedule-derived rest, sourced venue travel, and explicit rotation-minute redistribution.",
+    "estimator_2": "Independent market-anchored probability model. Blend its independently trained pregame probability with the timestamped closing-market probability; determine the model/market weight only from rolling-origin out-of-sample log loss on earlier seasons.",
+    "headline": "Publish signed and absolute disagreement between estimator 1 and estimator 2 as the primary confidence signal; show any log-loss-weighted blend underneath, never as a standalone rating.",
+    "edge_definition": "Calibrated model probability minus de-vigged two-sided DraftKings implied probability for the same exact market/line/side.",
+    "minimum_absolute_edge_probability": 0.05,
+    "maximum_estimator_line_disagreement_points": 1.25,
+    "required_direction_agreement": true,
+    "home_advantage_rule": "Estimate from the training window's measured home-win rate; do not fit a free home-court parameter. Freeze the value for each time split.",
+    "team_luck_rule": "Compute each team's schedule-adjusted residual luck z-score using prior-only out-of-sample residuals. Block a pick relying on any team with |z| > 2.0; also publish the z-score and its uncertainty.",
+    "team_luck_noise_band_z": 2.0,
+    "rotation_rule": "Require official availability and top-eight minutes shares plus replacement shares for each unavailable player; if unavailable, do not publish that player/team-dependent pick."
+  },
+  "validation_gates": {
+    "minimum_time_ordered_oos_settled_bets": 500,
+    "minimum_distinct_seasons": 3,
+    "minimum_bootstrap_roi_95pct_lower_bound_after_vig_and_fees": 0.0,
+    "must_beat_closing_market_log_loss": true,
+    "must_pass_calibration_and_leakage_tests": true,
+    "must_pass_provenance_and_freshness_gates": true,
+    "must_keep_all_team_luck_z_scores_within_noise_band": true,
+    "block_if_multiple_testing_adjustment_fails": true,
+    "selection_policy": "If any gate is missing or fails, publish no bet. Use a locked chronological holdout; do not tune thresholds on the holdout."
+  },
+  "risk": {
+    "stake": "Quarter-Kelly at most, capped at 1.0% of the current paper bankroll per single wager; no bet if Kelly is non-positive.",
+    "daily_loss_stop_fraction": 0.02,
+    "portfolio_limits": "Correlated positions share a pre-registered exposure cap; no exposure may be increased after the slate begins."
+  },
+  "settlement_rule": {
+    "scope": "Internal paper test only; this is not a representation of DraftKings settlement terms.",
+    "source": "Final score in the official NCAA game box score/scoreboard recorded for the exact official game ID, including extra periods displayed in that final result.",
+    "moneyline": "The selected team wins if its official final score is greater than its opponent's; a tie is a push.",
+    "spread": "For a home handicap h, adjusted margin = home final score - away final score + h; positive is a win, negative is a loss, zero is a push.",
+    "total": "Compare the sum of both official final scores with the exact pregame total; greater is over win, lower is under win, equality is a push.",
+    "postponed_cancelled_or_unverified": "Void and refund paper stake; do not settle until the official record is final and source-hashed. Append any official correction as a new settlement revision; never overwrite the original.",
+    "timestamp_rule": "The pick and exact line/price must be sealed before scheduled start; settlement timestamp must follow the official final record retrieval."
+  },
+  "known_blockers_at_registration": ["No verified schedules, results, NCAA team-stat snapshots, DraftKings prices, injury reports, arena coordinates, or player rotation data are loaded."],
+  "change_policy": "Any change to universe, signal, threshold, estimator, settlement, or risk rule requires a new version and a new immutable registration before its first wager."
+}

@@ -12,10 +12,10 @@ with that page.
 | **GitHub** | Used | Repository, branch, pull request, merge, Pages deploy. All code and evidence live here. |
 | **Linear** | Used | Team `X24`; issues X24-37 (key rotation, P1), X24-38 (source URL validation), X24-39 (Kalshi signing acceptance), X24-40 (DraftKings price feed decision), X24-41 (fee coefficient) — all in Backlog. |
 | **Notion** | Used | Review hub page created under *Zencoryx — Kalshi Demo*; it links back to this repo rather than duplicating content, so it cannot drift. |
-| **Vercel** | Not used | The site is GitHub Pages; a Vercel project was never created and no Vercel deploy is claimed. |
-| **Supabase** | Not used | No database was created. State lives in JSON + a hash-chained JSONL ledger inside the repo, which is auditable and needs no credentials. A Supabase table would break the "everything is in git" audit trail. |
+| **Vercel** | **Present, not verified** | `relay/` (Vercel Functions project, `zencoryx3-demo-relay`) and `relay/vercel.json` are in the repo from session `arena-561458a0`. No deployment is claimed from this session: the Vercel GitHub check on PR #84 failed with `build-rate-limit` (a Vercel account free-plan limit, `vercel.com/vercx?upgradeToPro=build-rate-limit`), and `https://zencoryx3-demo-relay.vercel.app/api/health` could not be fetched from the sandbox. **Manual review:** confirm the relay deployment and its env vars. |
+| **Supabase** | **Present, not verified** | `supabase/functions/zencoryx3-demo/` (Edge Function + `noble_ed25519.ts` signer) is in the repo from another session; no database, no deployment, and no credential is claimed. State for this session still lives in JSON + a hash-chained JSONL ledger inside the repo, which is auditable and needs no credentials. |
 | **Google Docs / Sheets / Slides** | Not used | Every published table is generated from `docs/data/*.json` by `pipeline/build/build_site.py`. A spreadsheet copy would be a second, unaudited source of truth. |
-| **Kalshi demo API** | **Unreachable** | Signed requests are implemented and the signature verifies locally against the derived public key, but every demo host connection is reset by the sandbox egress proxy. **No demo order was placed.** |
+| **Kalshi demo API** | **Unreachable** | Signed requests are implemented and the signature verifies locally against the derived public key, but every demo host connection is reset by the sandbox egress proxy. **No demo order was placed.** The only orders this session produced were against the local signed emulator. |
 
 Nothing above is marked "verified" without an executed check; where a check could not run, the row
 says so.
@@ -139,9 +139,13 @@ executed in *this* session and says so.
 | Orders refused on a non-demo host | **added** | `src/kalshi/client.py::_check_demo`; test `test_client_refuses_a_non_demo_host` |
 | Emulator accepts the same v2 routes | **added** | `POST /portfolio/events/orders`, `DELETE /portfolio/events/orders/{id}`, `GET /markets/{ticker}/orderbook` |
 | `LIVE_DEMO` on synthetic fixture signals | **fail-closed** | refused unless `--allow-synthetic-signals`; every pick/trade stamped `signal_source=SIMULATED_FIXTURE` |
-| Scheduled demo-live workflow | **added** | `.github/workflows/demo_live.yml`; writes `blocked` evidence when secrets are absent, never prints key material |
+| `LIVE_DEMO` without a real-market intent file | **fail-closed** | fixture rows carry `SIG-…` tickers that exist nowhere on the exchange; the pass is refused rather than reporting a clean no-op. Intents are remapped onto real tickers only when `player` / `stat` / `side` / `line` match exactly (`attach_intent_tickers`), or carried as explicit signals (`intent_signals`) when the capture knows the contract but not the fixture identity. `intent_loaded` / `intent_remap` rows record both counts in the ledger. |
+| Intent signals must reference a gated strategy | **enforced** | `intent_signals` drops any row whose `strategy_id` is not in the strategies that already passed the gates, and any row without `model_p` / `price`; an intent file cannot smuggle in an unvalidated strategy or a data gap. |
+| No intent file is committed | **blocked** | `data/demo_intents.jsonl` is deliberately absent: the real capture (`docs/data/kalshi_sports.json`) has exchange tickers and contract terms but no verified model probability for them, and inventing one would violate the no-inference rule. The workflow records `blocked` until a verified model supplies real signals. |
+| `--fast-forward` / `--settle` on the real exchange | **refused** | the real exchange has no time control; settling early would assert an outcome that is not yet known. The trader records a `settle_skipped` ledger row instead. |
+| Scheduled demo-live workflow | **added** | `.github/workflows/demo_live.yml`; writes `blocked` evidence when secrets **or** the intent file are absent, never prints key material |
 | **Still open:** repo secrets cannot be set from this session | **blocked** | `gh secret set` → `403 Resource not accessible by integration` (token lacks `actions: write`). Until the owner adds `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, the workflow records `blocked` and no demo order is placed. |
-| **Still open:** Kalshi acceptance of a signed request | **unproven** | the demo hosts are unreachable from the sandbox (curl `35`); the v2 schema is confirmed by a third-party reference, not by Kalshi's own docs or the demo host (F-10). |
+| **Still open:** Kalshi acceptance of a signed request | **unproven** | the demo hosts are unreachable from the sandbox (curl `35`). The v2 schema itself is now confirmed by Kalshi's own docs — `verified_inputs/kalshi_v2_verification_2026_12_17.json` KV-02 cites `https://docs.kalshi.com/api-reference/orders/create-order-v2` — so F-10's documentation half is closed; only authenticated order acceptance remains unproven. |
 
 **Manual review needed:** add the two repository secrets (one time, by a token with
 `actions: write`), then trigger `Live demo trading (v2, fail-closed)` manually. The first run's
@@ -175,6 +179,97 @@ Numbering continues past `docs/LIMITATIONS.md` (L-11…L-18, session `arena-745a
   published picks surface stays empty (F-22). The 9-of-10 / rho-parlay maths is unit-tested
   against synthetic fixtures only.
 
+## 11. Session `arena-ec1f7a32` — connector re-inventory + flagged-generator fix (2026-12-17)
+
+- **REQ-M3 fixed (executed, not asserted).** `docs/data/flagged.json` carried F-XV3-1..4
+  hand-added by session `arena-561458a0`, but `build_flagged()` in
+  `pipeline/build/build_site.py` did not contain them: a clean
+  `python -m pipeline.cli build` dropped the flagged count 34 → 30 (reproduced this session).
+  The four rows now live in the generator and `tests/test_flagged_links.py::test_xv3_rows_survive_a_rebuild`
+  pins them. Lesson recorded for the integration session: **hand-editing generated
+  `docs/data/*.json` files does not survive CI's rebuild** — edit the generator.
+- **Connector inventory re-verified by executed reads** (full detail in `data/connections.json`):
+  Supabase `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel projects exist
+  (`zencoryx2-demo-relay` READY, linked to the *Zencoryx2* repo — not this one;
+  `zencoryx-kalshi-demo`); Linear team X24 with X24-37…X24-42 still Backlog; Notion
+  "Zencoryx — Kalshi Demo" hub present; Google Drive holds 10 Zencoryx files all modified
+  2026-12-15 (Zencoryx1-era snapshots, **not** current Zencoryx3 state).
+- **L-23 — Google mirrors are stale by construction.** This session ran GitHub-only (per the
+  brief's "Use only github for these sessions"), so no Docs/Sheets/Slides copy was refreshed.
+  Anyone opening the Dec-15 Google files will see superseded numbers. They are labelled as
+  snapshots in `data/connections.json`; a future mirror must be generated from `docs/data/*.json`.
+- **L-24 — Scheduler partially alive.** GitHub Actions API `event=schedule` total_count is now
+  7 (2026-12-17, all success on `main`), superseding the "0 schedule events" evidence in L-19.
+  `data_refresh.yml` and `kalshi_sports.yml` still lack the `workflow_run` fallback that
+  `marketlab.yml` has (REQ-M1/M2 open, owned by prior sessions — logged, not edited here).
+- **L-25 — Strategy evidence is negative, not merely insufficient.** Market-lab replay on real
+  recorded demo prices (`data/marketlab/report.json`, 2026-12-17T11:15Z): 200 graded trades,
+  net **−1,317.51¢**, ROI −9.94%; jump_fade −385.85¢, momentum −869.75¢, longshot_fade +46.13¢
+  (n small, not promoted). Live demo fills settled: 2 trades, net −$0.44. No strategy passes
+  its gates; the correct output of the system today is *no promotion*, and jump-fade demo
+  orders must not be described as a profit-seeking edge until a pre-registered variant earns it.
+
+--- union-merge (integration pass R531-7, block 1): incoming tail kept verbatim ---
+
+## 8. Session `arena-01bf323f` — live source validation + connector inventory (2026-12-17)
+
+- **Live fetches (fetch path, not sandbox bash egress).** Kalshi docs
+  (https://docs.kalshi.com/getting_started/api_keys) confirm the signing convention:
+  `base64(Ed25519(timestamp_ms + METHOD + path))`, path without query parameters,
+  headers `KALSHI-ACCESS-KEY/TIMESTAMP/SIGNATURE`, 30 s timestamp tolerance.
+  This closes the *convention* half of F-04; API *acceptance* (X24-39) still needs a
+  signed call with the rotated key. Evidence: `docs/data/source_validation.json`.
+- **Kalshi demo exchange is live and trading.** `GET /trade-api/v2/exchange/status`
+  returns `exchange_active: true, trading_active: true`; `GET /markets?status=open`
+  lists KXNBAGAME / KXNCAAMBGAME / KXNCAAWBGAME / KXNFLGAME markets. F-02 is
+  therefore "reachable via fetch path" — sandbox bash egress is still blocked, and
+  no authenticated call was made.
+- **Official sports hubs validated.** NBA schedule (Week 9, Dec 14–20; Dec 16 finals +
+  Dec 17 slate), NFL schedules (Dec 17 TNF 49ers at Chargers; Week 15), NCAA MBB
+  scoreboard (live + FINAL games), NBA injury-report hub (2026-27, Dec 16 PDFs at
+  ak-static.cms.nba.com). URL validation only — datasets stay unpublished until
+  collectors fetch, hash, and pass freshness + provenance gates. F-01 narrows to
+  "collector run pending", not "source unknown".
+- **Connector inventory (observed via list/search tools).** Supabase
+  `zencoryx-kalshi-demo` ACTIVE_HEALTHY; Vercel `zencoryx2-demo-relay` READY with
+  Kalshi env set (bound to the Zencoryx2 repo — L-CONN-01); Linear team X24;
+  Notion "Zencoryx — Kalshi Demo" hub; Google Drive 20 files / Sheets 8
+  spreadsheets / Docs + Slides present. Full record: `data/connections.json`.
+- **Secret scan.** The chat-pasted Ed25519 key fragment is NOT in tracked files
+  (grep exit 1); PEM header strings are code + test fixtures only. The key was
+  pasted in chat again this session, so rotation (X24-37) is still required before
+  any authenticated use. This session deliberately did NOT place demo orders with
+  the chat-pasted key. No order execution was configured by this session.
+- **Workflow reconciliation after merge with main.** The initial branch edit tried
+  to make `daily.yml` commit refreshed data. The main-branch safety follow-up
+  replaced that design with read-only scheduled checks, backed by
+  `tests/test_workflow_safety.py`; this safer version was retained during PR #34
+  conflict resolution. `daily.yml` rebuilds locally and uploads evidence only.
+  The existing `refresh.yml` is the publishing path: it rebuilds and commits
+  `docs/data/` only if one or more datasets pass freshness/provenance gates. No
+  direct push or order runner is in `daily.yml`.
+
+## 8. Session `arena-fa067b5e-zencoryx3` addendum (2026-12-18)
+
+- **Vercel relay — present and READY (verified read-only this session).** The Vercel
+  connector lists project `zencoryx3-demo-relay` with a production deployment in
+  READY/PROMOTED state from `main` (alias `zencoryx3-demo-relay.vercel.app`). This
+  upgrades the §1 "Present, not verified" row for deployment existence only: env-var
+  *values* were not read, no deploy was triggered, and relay signer health still
+  depends on rotating the chat-exposed key (L-02) — if the relay holds that key, it
+  must receive the rotated one too (operator action). A second project,
+  `zencoryx-demo-exec`, has no deployments.
+- **GitHub Actions demo signer — secrets unset (new flag F-FA1).** Two `cycle`
+  dispatches on 2026-12-18 (runs 50213859879 dry, 50213971074 live) both downgraded
+  to keyless settle passes because repo secret `KALSHI_PRIVATE_KEY` is unset
+  (workflow guard, verbatim in `.github/workflows/demo_trades.yml`); the demo probe
+  reported reachable/HTTP 200 with `auth_ok: false`. No orders were placed by these
+  runs. Evidence: `data/demo_exec/fa067b5e_dispatch_*.json`, summary in
+  `reports/session-fa067b5e-2026-12-18.md`. The chat-pasted key was not used.
+- **Live console data limits.** `docs/live-console.html` charts the committed LIVE
+  capture only (20 markets, hourly-ish points): the seconds/minutes windows are
+  honestly sparse for most markets, jump causes are unverified by construction, and
+  the morning props gate still publishes 0 picks (no verified DraftKings feed, F-02).
 ## 2026-12-17 — Morning props run (arena-4a4ab24f)
 
 - **DraftKings odds values are unrecoverable** through available tooling (SPAs render names but not

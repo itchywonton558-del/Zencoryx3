@@ -1,0 +1,21 @@
+{
+  "error": "",
+  "fetch": {
+    "error": "",
+    "error_kind": "",
+    "http_status": 200,
+    "ok": true,
+    "pages_fetched": 20,
+    "retrieved_at": "2026-12-17T23:59:51Z",
+    "sha256": "50a4c641074b39410c56aeda8635e15efd90ab336d2038af2bdb9d9ac20c8b69",
+    "url": "https://demo-api.kalshi.co/trade-api/v2/markets?status=open"
+  },
+  "generated_at": "2026-12-17T23:59:27Z",
+  "jumps_detected": 0,
+  "live_markets_written": 200,
+  "live_total_quoted": 569,
+  "markets_quoted": 569,
+  "markets_seen": 20000,
+  "new_ticks": 569,
+  "source": "https://demo-api.kalshi.co/trade-api/v2/markets?status=open"
+}

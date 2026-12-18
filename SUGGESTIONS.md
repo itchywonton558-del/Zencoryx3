@@ -66,6 +66,38 @@
 | P9 | Results feed keeps exactly one row per game (upsert, later verified retrieval wins) | done | `python/data_pipeline.py` (`record_result`) |
 | P10 | Daily props runner publishes its blocked status every refresh cycle instead of going stale | done | `python/run_daily.py` step in `.github/workflows/data_refresh.yml` |
 
+### Additions — session `arena/51ae92d1` (2026-12-17)
+
+| # | Suggestion | Status | Implemented in |
+|---|------------|--------|----------------|
+| D18 | Live board: capture-age badge, 30s auto-poll with pause/resume, fail-soft WebSocket probe badge, open-events strip with countdowns, jump rows linked to Canvas + news-search candidates, order-book depth totals | done | docs/live-sports.html, docs/assets/js/live_sports.js, docs/assets/css/site.css |
+| D19 | Daily props & parlays page: per-league morning board (NBA/NFL/NCAAF/NCAAB-M/NCAAB-W), model-prob / DK-price / edge cells left blank and flagged until each is sourced, bet-table gate status, 9-of-10 parlay card with ρ-vs-product pricing rule | done | docs/props.html, docs/assets/js/props.js |
+| D20 | Front-door cards for the props board and the live board; nav entry "Daily props & parlays" | done | docs/index.html, docs/assets/js/site.js |
+| M17 | Publish per-player game logs (date, opponent, minutes, points, rebounds, assists, pre-game line, cleared flag) to docs/data/game_logs.json so the 9-of-10 club becomes computable instead of a rule | done (NBA; NFL/NCAA still blank+flagged — see Q15) | `scripts/morning_props_check.py` → `docs/data/game_logs.json` (session arena-531ef79b); logs from `data/game_logs/nba/*.jsonl` (official box scores, per-row URL + SHA-256) |
+| P11 | Keep the "beats the price" comparison against DraftKings literal: never substitute another book's price into it; hold the bet table empty (F-06) until a licensed feed is connected | done | docs/props.html (posting rule), docs/picks.html §F-06 |
+| P12 | Auto-poll never overwrites a fresher capture and holds the last good document on failure (fail-soft, not fail-silent) | done | docs/assets/js/live_sports.js (`pollOnce`) |
+
+### Additions — session `arena-06b99bf5` (2026-12-17)
+
+| # | Suggestion | Status | Implemented in |
+|---|------------|--------|----------------|
+| D21 | Dashboard: sub-minute chart windows (30s/1m/5m), a board of recent ≥10¢ moves across ALL markets (not just the selected one), and a live demo-account portfolio read-out from `data/demo/summary.json` | done | `dashboard.html`, `assets/kalshi.js` |
+| D22 | Evidence capture on a schedule that survives GitHub cron starvation: hourly cron + re-arm on completed `ci` runs with a 45-minute minimum interval (prevents jina flood) | done | `.github/workflows/relay_capture.yml` |
+| M18 | Every XVENUE cycle report labels which DK channel produced the price (`full_table_v1` / `compact_row_v1` / `week_page_v1`) so a future de-vig bias audit can be per-channel | done | `relay/api/dk.js`, `supabase/functions/zencoryx3-demo/index.ts` (attempt records) |
+| M19 | A DraftKings **player-props** odds channel — the flagship 9-of-10 parlay hypothesis stays untestable until one exists (game moneylines only today; direct fetch 403, reader works) | proposed | — (blocked: F-06 / M19) |
+| P13 | Map-row pipeline: pair Kalshi event tickers with DK event URLs from committed captures only, fail-closed on 0 or >1 matches, propose to a review file — never infer an id | done | `scripts/dk_map_pair.py` → `data/demo_exec/map_proposal_*.json` (2 rows proposed & applied this session) |
+| P14 | Owner sets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` as repo Actions secrets (one `gh secret set` command; integrations get 403) so signed demo cycles keep running after this session without dispatch inputs | proposed | — (see COORDINATION session-06b99bf5 credential note) |
+
+### Additions — session `arena/531ef79b` (2026-12-18)
+
+| # | Suggestion | Status | Implemented in |
+|---|------------|--------|----------------|
+| D23 | Props board: "Cleared in last 10" column with 9-of-10 badges, two-estimator model probabilities with disagreement as the headline, edge vs the Kalshi ask (labelled — DK stays F-06 blank), and every parlay quote printed as naive product beside the ρ-priced number | done | `docs/assets/js/props.js`, `docs/data/props_9of10.json` |
+| D24 | Price-context gate: refuse to project an edge against a quote captured at/after tip (`occurrence_datetime`), publishing the refusal reason instead of a stale "edge" | done | `scripts/morning_props_check.py` (Q16 asks for policy confirmation) |
+| M20 | Wire `scripts/morning_props_check.py` into the daily workflow as the morning props pass (append-only pass history `data/site/props_passes.jsonl` already records every run's counts, validation Brier and notable rows with source URLs) | proposed | — (daily.yml owner) |
+| M21 | Extend verified game logs to NFL (official nfl.com box scores) and NCAA (ncaa.com) so the engine's blank+flagged KXNFL*/KXNCAAB*/KXNCAAWB* prop rows become computable with no code change | proposed | — (blocked on Q15 source decision) |
+| P15 | Weekly calibration report generated from `data/site/props_passes.jsonl`: model Brier vs base rate over the growing settled-market sample, and the S7 paper ledger ROI beside the marketlab replay — three data classes kept separate (Q17) | proposed | — (cheap script once passes accumulate) |
+| P16 | Keep the promotion gate counting only hash-chained paper settlements from pre-registered strategies; never let RECORDED-REPLAY graded rows or demo fills count toward the 200 | proposed | — (rule stated in `reports/strategy_lab_531ef79b.md` §6, needs owner ruling Q17) |
 ## 2026-12-17 — Morning props run (arena-4a4ab24f)
 
 - **S-91: Two-sided quotes or no bet.** Every tonight market was one-sided (ask-only, no resting

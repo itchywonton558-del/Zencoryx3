@@ -116,6 +116,30 @@
     </table>
   </div>
 
+  <h2>Update — 2026-12-17 15:35–15:50Z (session arena/51ae92d1)</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>The demo exchange is no longer dark.</strong> The scheduled capture now publishes a
+        LIVE document from GitHub runners (15:35Z: 12 game markets, 8 player props, 14 jumps, 50
+        resolutions, 2,949 history points, 100/105 API requests ok). Card 2 above described the
+        build sandbox, which still cannot reach demo hosts — the runners can. Orders remain
+        keyless-only, so “zero orders placed” still holds.</li>
+      <li><strong>Daily props &amp; parlays board published</strong> (<a href="props.html">props.html</a>):
+        the morning board across NBA, NFL, NCAAF, NCAAB-M and NCAAB-W. The posting rule stays
+        literal — post only where the numbers beat the price DraftKings is offering — so model,
+        DK-price and edge cells are blank and flagged until each is sourced, and the bet table is
+        empty (F-06). The 9-of-10 parlay card is stated as an evidence rule and stays empty until
+        per-player game logs are published; candidates are never inferred.</li>
+      <li><strong>Live sports board upgraded</strong>: 30s auto-poll with pause/resume, capture-age
+        badge, fail-soft WebSocket probe, open-events strip with close countdowns, jump rows linked
+        to Canvas + news-search candidates (never asserted causes), order-book depth totals.</li>
+      <li><strong>Verified before publishing</strong>: 421/421 tests in <code>tests/</code>;
+        <code>check-site</code> ok (26 pages, 101 internal links, 0 secret hits, ledger 23 entries
+        ok, 7 pre-registrations verified); jsdom smoke: all 26 pages render cleanly. Test counts in
+        older sections of this page refer to earlier baselines.</li>
+    </ul>
+  </div>
+
   <h2>The three things to do next</h2>
   <ol class="prose">
     <li><strong>Rotate the exposed Kalshi key</strong> and store the new one as a secret (X24-37).</li>
@@ -124,6 +148,41 @@
     <li><strong>Decide the DraftKings question</strong> — supply a feed or declare the product
       Kalshi-relative (X24-40).</li>
   </ol>
+
+  <h2>Update — 2026-12-18 01:15–02:00Z (session arena-531ef79b)</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>The 9-of-10 club is computable now.</strong> The official NBA game logs (10,109
+        rows, each with its box-score URL + payload SHA-256) are published to
+        <a href="props.html">props.html</a> via <code>docs/data/game_logs.json</code>. Line
+        definition, stated on every row: the market's own strike applied to recent games
+        ("cleared tonight's line in 9 of his last 10") — no historical book line feed exists
+        (F-06) and none is invented.</li>
+      <li><strong>First real club, first real abstention.</strong> Caleb Martin 2+ REB (10/10),
+        Kingston Flemings 2+ REB (9/10), Cameron Johnson 2+ REB (9/10) — and zero bets, because
+        the conservative two-estimator probability did not beat the ask by the frozen 5¢ bar and
+        the quotes were already in-game (the new price-context gate refuses those and says why).
+        The posting rule held: a hot streak is not a bet when the market prices it higher.</li>
+      <li><strong>Out-of-sample validation on real settled Kalshi props:</strong> model Brier
+        0.174 vs 0.212 base-rate (46 markets) and 0.186 vs 0.234 (32 markets, later capture),
+        fitted only on games strictly before each market's game date. Small samples —
+        <code>data/site/props_model_validation.json</code>, per-row market URLs.</li>
+      <li><strong>Strategy frozen before any bet:</strong> <code>prereg/S7_props_two_estimator</code>
+        (hash 30880318…, 2026-12-18T01:37:44Z). The forward paper loop seals qualifying picks into
+        a hash-chained ledger and settles only from official box scores. Honest state: no strategy
+        has made money yet (marketlab RECORDED-REPLAY: 1,169 trades, −10.96% ROI after fees) —
+        full robustness critique in <code>reports/strategy_lab_531ef79b.md</code>.</li>
+      <li><strong>CI defect found and fixed:</strong> the tracker tier guard rejected any tree
+        holding a LIVE workflow snapshot when a synthetic fixture replaced the capture — it was
+        failing the Kalshi capture workflow. Fixed to accept a labelled lower tier while keeping
+        the strict half (a fixture is never labelled REAL); capture green afterwards.</li>
+      <li><strong>Verification:</strong> 510/510 tests (9 new, incl. a seal→settle→PnL round trip);
+        check-site ok (28 pages, 8 pre-registrations verified, ledger 23 entries); props.html
+        renders the model columns, 9-of-10 badges and ρ-vs-naive parlay quotes. Zero picks
+        published, by design. The chat-exposed Kalshi key is still in no file and still must be
+        rotated by the owner (Q14).</li>
+    </ul>
+  </div>
 </main>
 
 <footer id="page-footer"></footer>

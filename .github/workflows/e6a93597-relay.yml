@@ -1,0 +1,318 @@
+# E6-3 (arena/e6a93597): credential-free demo-execution cycles + settlement polls.
+#
+# Why this file exists instead of editing bd3765a1-relay.yml: that workflow's
+# commit step pushes to arena/bd3765a1-zencoryx3 (a dead session's branch);
+# this session's evidence must land on arena/e6a93597-zencoryx3. No credentials
+# here of any kind — the Supabase edge function holds the Kalshi key in XV3_*
+# secrets, and this workflow only hits the public function URL.
+#
+# Contract note: the DEPLOYED function (v16) is GET-only for execute
+# (bd3765a1-era code). The hardened source in supabase/functions/.../index.ts
+# requires POST — when REQ-E6-02 (redeploy of the rebuilt bundle.ts) lands,
+# switch the curl below to: -X POST -H 'content-type: application/json'
+# -d '{"dry_run":true}' (or {"dry_run":false} for live). The mode logic stays.
+name: e6a93597 relay execute
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = report only; live = place order if signal; settle = poll public results only; probe_dk = dump raw DK reader renders + parser diagnostics; probe_vercel = health + dry execute against the Vercel relay (current engine code)"
+        required: true
+        default: dry
+        type: choice
+        options: [dry, live, settle, probe_dk, probe_vercel]
+      max:
+        description: "max DK fetches for this cycle (1-3)"
+        required: false
+        default: "1"
+  schedule:
+    # GitHub runs schedules on the default branch, so both crons fire only
+    # after the integration PRs merge to main.
+    #  :23 hourly  -> settlement poll (read-only, never places orders).
+    #  :47 every 2h -> autonomous XVENUE_ML_v1 cycle (user mandate: fully
+    #    automated demo trading with no manual input). The deployed engine's
+    #    frozen gates decide: it places at most one sized order per cycle
+    #    only when the DK-vs-Kalshi edge clears the preregistered threshold
+    #    after devig+fees, and fail-closes (ordered:null) on any missing
+    #    signal, render failure, cap breach or balance error. Evidence is
+    #    committed verbatim every cycle either way.
+    - cron: "23 * * * *"
+    - cron: "47 */2 * * *"
+
+concurrency:
+  group: e6a93597-relay-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # github.event.schedule carries the cron that fired; only the
+            # :47 every-2h cron contains "47" -> live XVENUE cycle, the
+            # :23 hourly cron -> settlement poll.
+            case "${{ github.event.schedule }}" in
+              *47*) echo "mode=live" >> "$GITHUB_OUTPUT" ;;
+              *)    echo "mode=settle" >> "$GITHUB_OUTPUT" ;;
+            esac
+          else
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: DK reader probe (raw renders + parser diagnostics, no orders)
+        if: steps.mode.outputs.mode == 'probe_dk'
+        run: |
+          set -uo pipefail
+          node << 'JS'
+          const dk = require('./relay/api/dk.js');
+          const map = require('./relay/api/dk_event_map.json');
+          const fs = require('fs');
+          const rows = map.rows.filter((r) => r.league === 'NCAAF' && r.date === '2026-12-18');
+          const out = { session: 'arena/e6a93597', mode: 'probe_dk',
+            ts: new Date().toISOString(), rows: [], note: 'raw first 60KB of each reader render saved under data/demo_exec/dk_probe/' };
+          fs.mkdirSync('data/demo_exec/dk_probe', { recursive: true });
+          (async () => {
+            for (const row of rows) {
+              const rec = { kalshi_event: row.kalshi_event, slug: row.dk_slug, event_id: row.dk_event_id };
+              const target = `https://sportsbook.draftkings.com/event/${row.dk_slug}/${row.dk_event_id}?category=odds&subcategory=game-lines`;
+              const readerUrl = `https://r.jina.ai/${target}&cb=${Date.now()}`;
+              try {
+                const r = await fetch(readerUrl, { signal: AbortSignal.timeout(45000) });
+                rec.event_page_http = r.status;
+                const text = await r.text();
+                rec.event_page_bytes = text.length;
+                rec.event_page_has_moneyline_header = text.includes('Moneyline');
+                rec.event_page_anchor_away = text.indexOf(row.dk_away_anchor);
+                rec.event_page_anchor_home = text.indexOf(row.dk_home_anchor);
+                const needle = `/event/${row.dk_slug}/${row.dk_event_id}`;
+                let n = 0, i = text.indexOf(needle);
+                while (i >= 0) { n++; i = text.indexOf(needle, i + 1); }
+                rec.event_page_needle_count = n;
+                rec.parsed_event_page = dk.parseGameLines(text, row.dk_away_anchor, row.dk_home_anchor)
+                  || dk.parseCompactRow(text, row.dk_slug, row.dk_event_id);
+                fs.writeFileSync(`data/demo_exec/dk_probe/event_${row.kalshi_event}.md`,
+                  `<!-- source: ${readerUrl} fetched ${new Date().toISOString()} -->\n` + text.slice(0, 60000));
+              } catch (e) { rec.event_page_error = String(e && e.message ? e.message : e); }
+              const path = row.dk_source;
+              if (path) {
+                const sep = '?';
+                const pageUrl = `https://sportsbook.draftkings.com/${path}`;
+                const readerUrl2 = `https://r.jina.ai/${pageUrl}${sep}cb=${Date.now()}`;
+                try {
+                  const r = await fetch(readerUrl2, { signal: AbortSignal.timeout(45000) });
+                  rec.league_page_http = r.status;
+                  const text = await r.text();
+                  rec.league_page_bytes = text.length;
+                  const needle = `/event/${row.dk_slug}/${row.dk_event_id}`;
+                  let n = 0, i = text.indexOf(needle);
+                  while (i >= 0) { n++; i = text.indexOf(needle, i + 1); }
+                  rec.league_page_needle_count = n;
+                  rec.parsed_league_page = dk.parseWeekPage(text, row.dk_slug, row.dk_event_id);
+                  fs.writeFileSync(`data/demo_exec/dk_probe/league_${row.kalshi_event}.md`,
+                    `<!-- source: ${readerUrl2} fetched ${new Date().toISOString()} -->\n` + text.slice(0, 60000));
+                } catch (e) { rec.league_page_error = String(e && e.message ? e.message : e); }
+              }
+              out.rows.push(rec);
+              console.log(JSON.stringify(rec));
+            }
+            fs.writeFileSync('data/demo_exec/e6a93597_dk_probe_' + process.env.GITHUB_RUN_ID + '.json',
+              JSON.stringify(out, null, 1) + '\n');
+          })().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+          JS
+
+      - name: Vercel relay probe (health + dry execute via POST, token from secrets)
+        if: steps.mode.outputs.mode == 'probe_vercel'
+        env:
+          MAXF: ${{ inputs.max }}
+          # Same repo-secret pattern demo_trades.yml uses for Kalshi material;
+          # the value is never echoed, only forwarded as the auth header the
+          # hardened relay requires when RELAY_TOKEN is configured server-side.
+          RELAY_TOKEN: ${{ secrets.RELAY_TOKEN || secrets.DEMO_RELAY_TOKEN }}
+        run: |
+          set -uo pipefail
+          BASE="https://zencoryx3-demo-relay-vercx.vercel.app/api/demo"
+          echo "== health (GET, public) =="
+          HCODE=$(curl -sS --max-time 60 -o health.json -w '%{http_code}' "$BASE?action=health" || echo 000)
+          echo "http=$HCODE"; cat health.json 2>/dev/null || true; echo
+          echo "== dry execute (POST dry_run=true; engine runs current main code) =="
+          ECODE=$(curl -sS --max-time 300 -o execute.json -w '%{http_code}' \
+            -X POST -H 'content-type: application/json' \
+            -H "x-relay-token: ${RELAY_TOKEN}" \
+            -d "{\"dry_run\":true,\"max\":${MAXF:-1}}" \
+            "$BASE?action=execute" || echo 000)
+          echo "http=$ECODE"; head -c 4000 execute.json 2>/dev/null || true; echo
+          python3 - "$HCODE" "$ECODE" << 'PY'
+          import json, os, sys, time
+          hcode, ecode = sys.argv[1], sys.argv[2]
+          def load(p):
+              try:
+                  with open(p) as fh:
+                      return json.load(fh)
+              except Exception as exc:
+                  try:
+                      with open(p) as fh:
+                          return {"_raw": fh.read()[:2000], "_error": str(exc)}
+                  except Exception:
+                      return {"_error": str(exc)}
+          out = {
+              "session": "arena/e6a93597", "mode": "probe_vercel",
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "channel": "e6a93597-relay.yml",
+              "vercel_base": "https://zencoryx3-demo-relay-vercx.vercel.app/api/demo",
+              "note": "Vercel runs relay/ from main (current engine: NCAAF skip + hardened execute); dry_run=true so no order can be placed",
+              "health_http": hcode, "health": load("health.json"),
+              "execute_http": ecode, "execute": load("execute.json"),
+          }
+          path = "data/demo_exec/e6a93597_vercel_probe_%s.json" % os.environ["GITHUB_RUN_ID"]
+          os.makedirs("data/demo_exec", exist_ok=True)
+          with open(path, "w") as fh:
+              json.dump(out, fh, indent=1)
+              fh.write("\n")
+          print("wrote", path)
+          PY
+
+      - name: Call relay execute (GET = deployed v16 contract; no credentials)
+        if: steps.mode.outputs.mode != 'settle' && steps.mode.outputs.mode != 'probe_dk' && steps.mode.outputs.mode != 'probe_vercel'
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+          MAXF: ${{ inputs.max }}
+        run: |
+          set -uo pipefail
+          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          if [ "$MODE" = "dry" ]; then
+            URL="${BASE}?action=execute&max=${MAXF}&dry_run=1"
+          else
+            # live: deployed contract places an order when every frozen gate passes
+            URL="${BASE}?action=execute&max=${MAXF}"
+          fi
+          echo "GET $URL"
+          CODE=$(curl -sS --max-time 240 -o relay_result.json -w '%{http_code}' "$URL" || echo 000)
+          echo "$CODE" > relay_http.txt
+          echo "http_code=$CODE"
+          head -c 4000 relay_result.json || true
+          echo ""
+
+      - name: Poll public market results + write evidence (verbatim, no inference)
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import glob, json, os, time, urllib.request
+
+          MODE = os.environ["MODE"]
+          BASE = "https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          RUN = os.environ["GITHUB_RUN_ID"]
+          REF = os.environ["GITHUB_REF_NAME"]
+          out = {
+              "session": "arena/e6a93597",
+              "branch": REF,
+              "mode": MODE,
+              "run_id": RUN,
+              "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "channel": "e6a93597-relay.yml",
+          }
+
+          relay = None
+          if MODE in ("dry", "live"):
+              try:
+                  with open("relay_http.txt") as fh:
+                      out["relay_http"] = fh.read().strip()
+              except FileNotFoundError:
+                  out["relay_http"] = "000"
+              try:
+                  with open("relay_result.json") as fh:
+                      relay = json.load(fh)
+                  out["relay_result"] = relay
+              except Exception as exc:  # transport failure: record, never invent
+                  out["relay_result_error"] = str(exc)
+
+          # Every xv1 order this session has ever seen (this run + prior files).
+          orders = {}
+          for path in sorted(glob.glob("data/demo_exec/e6a93597_dispatch_*.json")):
+              try:
+                  doc = json.load(open(path))
+              except Exception:
+                  continue
+              rr = doc.get("relay_result") or {}
+              o = rr.get("ordered")
+              if isinstance(o, dict) and o.get("ticker"):
+                  orders[o["ticker"]] = {
+                      "price": o.get("price"), "size": o.get("size"), "kind": o.get("kind"),
+                      "client_order_id": o.get("client_order_id"), "first_seen": path,
+                  }
+          if isinstance(relay, dict):
+              o = relay.get("ordered")
+              if isinstance(o, dict) and o.get("ticker"):
+                  orders.setdefault(o["ticker"], {
+                      "price": o.get("price"), "size": o.get("size"), "kind": o.get("kind"),
+                      "client_order_id": o.get("client_order_id"), "first_seen": "this_run",
+                  })
+
+          polls = []
+          for ticker, entry in orders.items():
+              from urllib.parse import quote
+              url = f"{BASE}?action=market&ticker={quote(ticker)}"
+              rec = {"ticker": ticker, "entry": entry}
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as resp:
+                      rec["http"] = resp.status
+                      rec["market"] = json.loads(resp.read().decode())
+              except Exception as exc:
+                  rec["error"] = str(exc)
+              m = rec.get("market") or {}
+              result = str(m.get("result") or "").lower()
+              rec["settled"] = result in ("yes", "no")
+              if rec["settled"]:
+                  try:
+                      price = float(entry["price"])
+                      size = float(entry["size"])
+                      win = (str(entry.get("kind")) == "YES" and result == "yes") or \
+                            (str(entry.get("kind")) == "NO" and result == "no")
+                      # gross of fees; derived from verbatim entry + result only
+                      rec["pnl_usd_gross_derived"] = round(size * ((1 - price) if win else -price), 4)
+                      rec["pnl_basis"] = "gross of fees; size*(1-price) on win else -size*price"
+                  except Exception as exc:
+                      rec["pnl_error"] = str(exc)
+              polls.append(rec)
+          out["settlement_poll"] = polls
+          out["orders_tracked"] = len(orders)
+
+          write = MODE in ("dry", "live") or polls
+          if not write:
+              print("no orders tracked and execute mode absent — nothing to commit")
+              raise SystemExit(0)
+          os.makedirs("data/demo_exec", exist_ok=True)
+          suffix = "dispatch" if MODE in ("dry", "live") else "settle"
+          path = f"data/demo_exec/e6a93597_{suffix}_{RUN}.json"
+          with open(path, "w") as fh:
+              json.dump(out, fh, indent=1)
+              fh.write("\n")
+          print("wrote", path, "orders_tracked=", len(orders),
+                "settled=", sum(1 for p in polls if p.get("settled")))
+          PY
+
+      - name: Commit evidence [skip ci]
+        run: |
+          set -euo pipefail
+          git config user.name "e6a93597-relay-bot"
+          git config user.email "e6a93597@users.noreply.github.com"
+          git add data/demo_exec/ || true
+          if git diff --cached --quiet; then
+            echo "no evidence changes to commit"
+            exit 0
+          fi
+          git commit -m "data: e6a93597 relay cycle ${{ github.run_id }} (${{ steps.mode.outputs.mode }}) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"

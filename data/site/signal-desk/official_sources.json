@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": null,
+  "verification_note": "These are official-site entry points or URLs supplied by the user, not evidence that a feed was fetched, current, complete, or accessible. External source sites were not independently fetched in this session. All feed and record values remain unverified until the exact source payload, retrieval time, and content hash are archived.",
+  "sources": [
+    {
+      "id": "kalshi-demo-api-external",
+      "label": "Kalshi Demo REST API (user-provided endpoint)",
+      "category": "prediction-market",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "verification": "user_provided_url_not_fetched",
+      "access": "not_connected",
+      "supports": ["demo market discovery", "demo order books"],
+      "notes": "Only a source endpoint supplied by the user; request paths, schema, CORS, and authentication requirements have not been independently verified."
+    },
+    {
+      "id": "kalshi-demo-api",
+      "label": "Kalshi Demo REST API (user-provided endpoint)",
+      "category": "prediction-market",
+      "url": "https://demo-api.kalshi.co/trade-api/v2",
+      "verification": "user_provided_url_not_fetched",
+      "access": "not_connected",
+      "supports": ["demo market discovery", "demo order books"],
+      "notes": "Demo-only host. No credentials, requests, or orders were sent."
+    },
+    {
+      "id": "kalshi-canvas",
+      "label": "Kalshi Pro Canvas (user-provided link)",
+      "category": "prediction-market",
+      "url": "https://pro.kalshi.com/canvas",
+      "verification": "user_provided_url_not_fetched",
+      "access": "manual_review",
+      "supports": ["manual market-trend review"],
+      "notes": "No integration or data extraction was performed."
+    },
+    {
+      "id": "nba-schedule",
+      "label": "NBA schedule",
+      "category": "NBA",
+      "url": "https://www.nba.com/schedule",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["schedule candidate"],
+      "notes": "Verify the exact season, time zone, game status, and official game identifier before ingestion."
+    },
+    {
+      "id": "nba-standings",
+      "label": "NBA standings",
+      "category": "NBA",
+      "url": "https://www.nba.com/standings",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["standings candidate"],
+      "notes": "No standings values were retrieved."
+    },
+    {
+      "id": "nba-team-stats",
+      "label": "NBA team statistics",
+      "category": "NBA",
+      "url": "https://www.nba.com/stats/teams",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["traditional, opponent, and advanced team-stat discovery"],
+      "notes": "Exact tables, filters, and retrieval method remain to be confirmed."
+    },
+    {
+      "id": "nba-injuries",
+      "label": "NBA official site (injury-report discovery link)",
+      "category": "NBA",
+      "url": "https://official.nba.com/",
+      "verification": "official_site_root_not_fetched",
+      "access": "not_connected",
+      "supports": ["manual discovery of current official injury report"],
+      "notes": "This root link is not a verified injury-report document. Archive the exact report URL, revision time, retrieval time, and PDF before use."
+    },
+    {
+      "id": "nfl-schedule",
+      "label": "NFL schedule",
+      "category": "NFL",
+      "url": "https://www.nfl.com/schedules/",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["schedule candidate"],
+      "notes": "Verify the exact season, time zone, game status, and official game identifier before ingestion."
+    },
+    {
+      "id": "nfl-standings",
+      "label": "NFL standings",
+      "category": "NFL",
+      "url": "https://www.nfl.com/standings/",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["standings candidate"],
+      "notes": "No standings values were retrieved."
+    },
+    {
+      "id": "nfl-team-stats",
+      "label": "NFL team statistics",
+      "category": "NFL",
+      "url": "https://www.nfl.com/stats/team-stats/",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["team-stat discovery"],
+      "notes": "Exact team, opponent, and advanced tables and retrieval method remain to be confirmed."
+    },
+    {
+      "id": "nfl-injuries",
+      "label": "NFL injury reports",
+      "category": "NFL",
+      "url": "https://www.nfl.com/playerhealthandsafety/health-and-wellness/injury-reports/",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["injury-report discovery"],
+      "notes": "Confirm report authority, team coverage, revision time, and archival/PDF availability before use."
+    },
+    {
+      "id": "ncaa-football-scoreboard",
+      "label": "NCAA football scoreboard",
+      "category": "NCAA football",
+      "url": "https://www.ncaa.com/scoreboard/football/fbs",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["Division I FBS schedule and results discovery"],
+      "notes": "FBS link only; coverage of FCS and other NCAA divisions is not established."
+    },
+    {
+      "id": "ncaa-mens-basketball-scoreboard",
+      "label": "NCAA men's basketball scoreboard",
+      "category": "NCAA men's basketball",
+      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["Division I schedule and results discovery"],
+      "notes": "Verify game, box score, overtime, and quarter/period score fields at the source."
+    },
+    {
+      "id": "ncaa-womens-basketball-scoreboard",
+      "label": "NCAA women's basketball scoreboard",
+      "category": "NCAA women's basketball",
+      "url": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["Division I schedule and results discovery"],
+      "notes": "Verify game, box score, overtime, and quarter/period score fields at the source."
+    },
+    {
+      "id": "ncaa-statistics",
+      "label": "NCAA statistics portal",
+      "category": "NCAA",
+      "url": "https://stats.ncaa.org/",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["team and player statistics discovery"],
+      "notes": "Traditional, opponent, and advanced tables, season filters, and player game-log completeness must be verified separately."
+    },
+    {
+      "id": "ncaa-schools",
+      "label": "NCAA schools directory (injury-source discovery only)",
+      "category": "NCAA",
+      "url": "https://www.ncaa.com/schools",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "manual_review",
+      "supports": ["discovery of individual institution sources"],
+      "notes": "This is not a central NCAA injury feed. Each team report must be sourced and archived separately."
+    },
+    {
+      "id": "draftkings-sportsbook",
+      "label": "DraftKings Sportsbook (user-requested price source)",
+      "category": "sportsbook",
+      "url": "https://sportsbook.draftkings.com/",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "not_connected",
+      "supports": ["manual line/price verification"],
+      "notes": "No DraftKings feed or line data is connected. Confirm permitted access, jurisdiction, exact market rules, and timestamped prices."
+    },
+    {
+      "id": "nba-teams-directory",
+      "label": "NBA teams directory (venue-source discovery only)",
+      "category": "NBA",
+      "url": "https://www.nba.com/teams",
+      "verification": "candidate_official_entry_point_not_fetched",
+      "access": "manual_review",
+      "supports": ["team/venue source discovery"],
+      "notes": "No arena coordinates or travel distances have been populated."
+    }
+  ]
+}

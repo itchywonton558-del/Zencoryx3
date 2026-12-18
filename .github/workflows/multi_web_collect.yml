@@ -1,0 +1,200 @@
+name: Multi-league official collectors (NCAA + NFL)
+
+# Runs pipeline/collectors/{ncaa_web,nfl_web}.py on a GitHub runner, which is
+# where www.ncaa.com and www.nfl.com are reachable (measured HTTP 200 in
+# reports/runner_sources_probe.md, run 50091832944).
+#
+# Two modes:
+#   shapes  — capture observed page structure (bounded excerpts + size-capped
+#             verbatim HTML under data/verification/{ncaa,nfl}_raw/) so parsers
+#             are written from real markup, never guessed selectors.
+#   collect — fetch scoreboards for a date window, verify finals across two or
+#             more independent official sources, write the results feed and
+#             per-player game logs with URL/retrieved_at/sha256.
+#
+# Triggers:
+#   workflow_dispatch — explicit mode/collector/window
+#   push (collector paths) — automatic shapes probe of the changed parser
+#   schedule 37 */4 — daily collect sweep of BOTH collectors (NBA's own
+#                     workflow runs at 23 */4, so the sweeps never contend)
+#
+# Public GETs only. No credentials, no orders. Commits use [skip ci] so a data
+# write cannot loop.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "shapes (structure capture) or collect (results + logs)"
+        type: choice
+        options: [shapes, collect]
+        default: shapes
+      collector:
+        description: "which collector(s) to run"
+        type: choice
+        options: [ncaa, nfl, both]
+        default: ncaa
+      start:
+        description: "collect window start YYYY-MM-DD (default: yesterday UTC)"
+        required: false
+        default: ""
+      end:
+        description: "collect window end YYYY-MM-DD (default: today UTC)"
+        required: false
+        default: ""
+      leagues:
+        description: "NCAA comma list subset of ncaab_m,ncaab_w,ncaaf (default: all)"
+        required: false
+        default: ""
+  push:
+    branches: [arena/24596e76-zencoryx3]
+    paths:
+      - pipeline/collectors/ncaa_web.py
+      - pipeline/collectors/nfl_web.py
+      - .github/workflows/multi_web_collect.yml
+  schedule:
+    # daily sweep: NBA's collector runs at 23 */4; this one is offset to 37 */4
+    # so the two official-page sweeps never contend for the same minute.
+    - cron: "37 */4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: multi-web-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Run collector
+        env:
+          # dispatch: explicit input | schedule: collect both | push: shapes probe
+          MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'collect' || 'shapes') }}
+          # dispatch: explicit input | schedule + push: both (push probes any
+          # changed parser; schedule sweeps every league)
+          COLLECTOR: ${{ github.event.inputs.collector || 'both' }}
+          START: ${{ github.event.inputs.start || '' }}
+          END: ${{ github.event.inputs.end || '' }}
+          LEAGUES: ${{ github.event.inputs.leagues || '' }}
+        run: |
+          set -e
+          # tee output so a failing run can publish its tail as a check-run
+          # annotation (Actions logs are unreachable from the sandbox)
+          run_mod() {  # $1 = module, $2 = extra args
+            set +e
+            python -m "$1" $2 2>&1 | tee -a collect_out.log
+            local rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -ne 0 ]; then
+              echo "::error title=$1 exited $rc::$(tail -c 3000 collect_out.log | tr '\n' ' ')"
+              exit "$rc"
+            fi
+          }
+          EXTRA=""
+          [ -n "$START" ] && EXTRA="$EXTRA --start $START"
+          [ -n "$END" ] && EXTRA="$EXTRA --end $END"
+          if [ "$MODE" = "shapes" ]; then
+            case "$COLLECTOR" in
+              ncaa) run_mod pipeline.collectors.ncaa_web --shapes ;;
+              nfl)  run_mod pipeline.collectors.nfl_web --shapes ;;
+              both) run_mod pipeline.collectors.ncaa_web --shapes
+                    run_mod pipeline.collectors.nfl_web --shapes ;;
+            esac
+          else
+            case "$COLLECTOR" in
+              ncaa) EXTRA="$EXTRA ${LEAGUES:+--leagues $LEAGUES}"
+                    run_mod pipeline.collectors.ncaa_web "$EXTRA" ;;
+              nfl)  run_mod pipeline.collectors.nfl_web "$EXTRA" ;;
+              both) EXTRA="$EXTRA ${LEAGUES:+--leagues $LEAGUES}"
+                    run_mod pipeline.collectors.ncaa_web "$EXTRA"
+                    run_mod pipeline.collectors.nfl_web "$EXTRA" ;;
+            esac
+            # publish docs/data/collected_feeds.html's data (24596-5); fails
+            # loudly under set -e if a feed is unreadable
+            python pipeline/build/build_feeds.py
+            # fail loudly if a requested results feed is missing
+            check() {
+              if [ -f "$1" ]; then
+                echo "::notice title=$2 wrote results::$(python -c "import json,sys;d=json.load(open('$1'));print(d.get('counts'))" 2>/dev/null || echo counts-unreadable)"
+              else
+                echo "::error title=$2 wrote nothing::$1 missing after collect"
+                exit 1
+              fi
+            }
+            { [ "$COLLECTOR" = "ncaa" ] || [ "$COLLECTOR" = "both" ]; } && \
+              check data/results/ncaa_results_web.json "NCAA collect"
+            { [ "$COLLECTOR" = "nfl" ] || [ "$COLLECTOR" = "both" ]; } && \
+              check data/results/nfl_results_web.json "NFL collect"
+          fi
+          # explicit success: the trailing `{ test; } && check` above leaves
+          # status 1 when the test fails (e.g. collector=ncaa skips the nfl
+          # check), which `fi` would otherwise propagate as the step exit code
+          # — observed as five consecutive exit-1 collect failures after a
+          # successful collector run (checks + notice all green).
+          exit 0
+      # Shapes mode: commit the probe captures BEFORE the test gate so a parser
+      # test failure never destroys the observed structure we are iterating on.
+      # Collect mode: the test gate runs first (fail-closed for data).
+      - name: Commit shapes capture [skip ci]
+        if: ${{ (github.event.inputs.mode || (github.event_name == 'schedule' && 'collect' || 'shapes')) == 'shapes' }}
+        run: |
+          git config user.name "zencoryx-collect"
+          git config user.email "collect@users.noreply.github.com"
+          for p in data/verification/ncaa_shapes.json data/verification/ncaa_raw \
+                   data/verification/nfl_shapes.json data/verification/nfl_raw; do
+            git add "$p" 2>/dev/null || true
+          done
+          if git diff --cached --quiet; then
+            echo "no shapes output"
+          else
+            git commit -m "probe: official page shapes $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          fi
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          python -m pytest tests/test_ncaa_web.py tests/test_nfl_web.py -q 2>&1 | tee /tmp/pytest.out || {
+            echo "::error title=official collector tests::$(tail -c 1800 /tmp/pytest.out | tr '\n' ' ')"
+            exit 1
+          }
+      - name: Commit output [skip ci]
+        if: ${{ (github.event.inputs.mode || (github.event_name == 'schedule' && 'collect' || 'shapes')) != 'shapes' }}
+        run: |
+          git config user.name "zencoryx-collect"
+          git config user.email "collect@users.noreply.github.com"
+          # NOTE: `git add` aborts atomically when ANY pathspec is missing,
+          # which once silently swallowed an entire collect run — add each
+          # path alone.
+          for p in data/results/ncaa_results_web.json \
+                   data/results/ncaa_web_flags.jsonl \
+                   data/results/nfl_results_web.json \
+                   data/results/nfl_web_flags.jsonl \
+                   docs/data/collected_feeds.json \
+                   data/game_logs/ncaab_m data/game_logs/ncaab_w data/game_logs/ncaaf \
+                   data/game_logs/nfl \
+                   data/verification/ncaa_web_collect.json \
+                   data/verification/nfl_web_collect.json \
+                   data/verification/ncaa_shapes.json \
+                   data/verification/ncaa_raw \
+                   data/verification/nfl_shapes.json \
+                   data/verification/nfl_raw; do
+            git add "$p" 2>/dev/null || true
+          done
+          if git diff --cached --quiet; then
+            echo "::warning title=official collector commit empty::no collector output staged (git status follows)"
+            git status --porcelain | head -20 || true
+          else
+            git commit -m "data: official collectors ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'collect' || 'shapes') }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "::notice title=official data committed::$(git rev-parse --short HEAD)"
+          fi

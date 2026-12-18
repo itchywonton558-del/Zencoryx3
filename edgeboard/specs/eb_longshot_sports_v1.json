@@ -1,0 +1,42 @@
+{
+  "id": "eb_longshot_sports_v1",
+  "title": "Sports-only longshot fade (<=15c longshot ask)",
+  "frozen_at": "2026-12-17T16:05:00Z",
+  "hypothesis": "Longshot bias is a recreational-behaviour effect: in sports markets the longshot side is systematically overpriced, so buying the favorite against a <=15c longshot ask shows a positive edge after fees. Restricting the universe to sports series (both 'KX'-prefixed and stripped topic forms) removes demo futures, index and FX markets where the mechanism does not apply and machine flow may invert it. Claimed edge vs the recorded longshot_fade_v1 baseline (+60.14c, CI crossing zero): the sports subset carries the positive topics.",
+  "signal": {
+    "rule": "longshot_fade",
+    "text": "Level rule (prev unused): if the NO ask <= longshot_ask_cents buy YES at the YES ask; if the YES ask <= longshot_ask_cents buy NO at the NO ask. Applied per recorded point; first qualifying point per (strategy, ticker) wins."
+  },
+  "thresholds": {
+    "longshot_ask_cents": 15.0
+  },
+  "universe": {
+    "topics": null,
+    "topic_prefixes": [
+      "NBA", "NFL", "NCAAF", "NCAAMB", "NCAAWB", "NCAAB", "NHL",
+      "EPL", "ESOCCER", "BUNDESLIGA", "SERIEA", "LALIGA",
+      "ITF", "ATP", "WTA", "MLB", "UFC", "PGA"
+    ],
+    "note": "Sports series only. 'topics' stays null in the frozen file; the build expands topic_prefixes to the exact observed topic strings (both 'KX'-prefixed and stripped forms) and records the expansion in docs/data/edge_board.json. Prefix matching is on the series ticker, e.g. NBAPTS/KXNBAPTS match, KXUSDTWD15M does not."
+  },
+  "settlement_rule": "Hold to official settlement. Graded only when the exchange records result in {'yes','no'}. Winning side pays 100c; entry price and taker fee are sunk. Open trades are never counted as P&L.",
+  "entry_model": {
+    "side": "taker",
+    "contracts": 1,
+    "price": "recorded ask of the chosen side at the signal point",
+    "liquidity": "recorded ask size must be >= 1 when present; size 0 = no fill; missing size fills as liquidity_unverified",
+    "fee": "taker fee = ceil_up_to_centicent(0.07 * C * P * (1-P)), source https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "look_ahead": "signal at point i uses only points <= i"
+  },
+  "gates": {
+    "min_graded_trades": 30,
+    "min_bootstrap_n": 10,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261217,
+    "max_topic_share": 0.8,
+    "promotion": "G1-G5 all pass; 'robust' additionally requires the Bonferroni (alpha=0.05/k) one-sided bootstrap lower bound > 0 over the whole tested family (marketlab 4 + edgeboard 3 = 7)"
+  },
+  "family": "edgeboard-1",
+  "post_hoc_variant_note": "Variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results (+60.14c raw, G3/G4 fail). Selection risk is real: this family's Bonferroni k counts all 7 strategies, and any positive result must still clear G3-G5 and accumulate out-of-sample data before promotion.",
+  "created_before_first_replay": true
+}

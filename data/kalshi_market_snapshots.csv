@@ -1,0 +1,1 @@
+event_ticker,market_ticker,topic,status,result,yes_bid_price_dollars,yes_bid_contracts,yes_ask_price_dollars,yes_ask_contracts,no_bid_price_dollars,no_bid_contracts,no_ask_price_dollars,no_ask_contracts,official_source_url,retrieved_at_utc,source_sha256,verification_status

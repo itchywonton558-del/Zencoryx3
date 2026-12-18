@@ -19,6 +19,9 @@
       X axis is time — choose seconds, minutes or hours. Y axis is the contract price in dollars.
       The ladder shows how many contracts rest at each price. Any move of $0.10 or more is flagged
       with its timestamp, and its cause is labelled <em>unverified</em> until a human attaches a source.
+      The primary feed is the <strong>real Kalshi demo-exchange capture</strong>
+      (<code>data/kalshi_sports.json</code>, provenance-stamped per request); the badge above always
+      states which feed class is on screen — REAL, LIVE or SIMULATED — and when it was captured.
     </p>
   </section>
 
@@ -36,15 +39,16 @@
     </div>
     <div id="market-title" style="font-weight:600;margin-bottom:2px"></div>
     <div id="market-meta" class="small muted" style="margin-bottom:8px"></div>
-    <div class="chart-shell">
-      <canvas id="price-chart" data-height="300" aria-label="Contract price over time"></canvas>
-      <div class="chart-legend">
-        <span><i style="background:#38bdf8"></i>YES price</span>
-        <span><i style="background:#4ade80"></i>last</span>
-        <span><i style="background:#fbbf24"></i>jump up ≥ $0.10</span>
-        <span><i style="background:#f87171"></i>jump down ≥ $0.10</span>
+      <div class="chart-shell">
+        <canvas id="price-chart" data-height="300" aria-label="Contract price over time"></canvas>
+        <div class="chart-legend">
+          <span><i style="background:#38bdf8"></i>YES price</span>
+          <span><i style="background:#4ade80"></i>last</span>
+          <span><i style="background:#fbbf24"></i>jump up ≥ $0.10</span>
+          <span><i style="background:#f87171"></i>jump down ≥ $0.10</span>
+        </div>
       </div>
-    </div>
+      <p class="small muted" id="chart-note" style="margin:8px 0 0"></p>
   </div>
 
   <div class="grid cols-3" id="chart-stats" style="margin-bottom:14px"></div>
@@ -57,7 +61,9 @@
     </div>
     <div class="card">
       <h3>Jumps ≥ $0.10 <span class="badge unverified">cause unverified</span></h3>
-      <p class="card-sub">Each row is a real detected move in the feed. We do not invent a news headline for it; the link goes to the source registry instead.</p>
+      <p class="card-sub">Each row is a detected move recorded by the feed — in REAL mode every row
+        links to the exchange's own market record for the ticker that moved. We do not invent a news
+        headline for it; attaching a cause needs its own source.</p>
       <div class="feed" id="jump-feed"></div>
     </div>
   </div>
@@ -72,17 +78,33 @@
   <h2>How this page stays honest</h2>
   <div class="prose">
     <ul>
-      <li><strong>Feed label.</strong> The badge above says SIMULATED or LIVE. It reads
-        <code>data/live/markets.json</code> when the refresh workflow has written it, and falls back
-        to synthetic paths in <code>data/markets.json</code> when it has not.</li>
+      <li><strong>Feed label — three tiers, always stated.</strong> The badge says
+        <strong>REAL · Kalshi demo capture</strong> when
+        <code>data/kalshi_sports.json</code> is present with <code>data_class: LIVE</code> — the
+        provenance-stamped document written only by <code>scripts/kalshi_sports.py</code> from
+        Kalshi demo-exchange HTTP responses (markets, per-ticker price history, order books,
+        ≥&nbsp;$0.10 jumps, resolutions, and one hashed URL per request). It says
+        <strong>LIVE</strong> for <code>data/live/markets.json</code> from the refresh workflow, and
+        <strong>SIMULATED</strong> only when neither exists, in which case the synthetic paths from
+        <code>pipeline/sim/market_sim.py</code> are charted and labelled as synthetic. A SYNTHETIC
+        test fixture is never accepted as the REAL feed.</li>
+      <li><strong>Nothing is interpolated.</strong> In REAL and LIVE modes the chart only appends
+        points read from the file; between polls it holds. The badge line shows the capture time, so
+        a stale capture looks stale.</li>
       <li><strong>No demo order is sent from here.</strong> Orders go through
         <code>pipeline/kalshi/client.py</code> on a host with internet egress; this environment's
         sandbox cannot reach <code>demo-api.kalshi.co</code> (curl returns 000).</li>
       <li><strong>Causes are not guessed.</strong> A $0.10 jump is a fact about the feed; what caused
-        it is a separate claim that needs its own evidence.</li>
-      <li><strong>Liquidity is shown, not assumed.</strong> Contract counts come from the book; fills
-        in the paper engine are capped at the quoted size, so a price that never traded in size
-        cannot silently become a fill.</li>
+        it is a separate claim that needs its own evidence. Each jump links to the exchange's market
+        record and the source registry, never to an invented headline.</li>
+      <li><strong>Liquidity is shown, not assumed.</strong> The ladder is the capture's order book:
+        resting YES bids, with the YES-ask side mirrored from resting NO bids at 1&nbsp;−&nbsp;p (the
+        same identity <code>scripts/kalshi_sports.py</code> uses for <code>best_ask</code>). Fills in
+        the paper engine are capped at the quoted size, so a price that never traded in size cannot
+        silently become a fill.</li>
+      <li><strong>Resolution comes from the exchange record.</strong> In REAL mode the lifecycle line
+        shows the capture's <code>result</code> and <code>settlement_ts</code> (or "open · not
+        resolved") and links the market record — it never derives an outcome locally.</li>
     </ul>
   </div>
   <div id="feed-note-wrap"><p class="small muted" id="feed-note"></p></div>

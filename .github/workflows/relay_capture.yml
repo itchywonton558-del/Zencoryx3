@@ -1,0 +1,97 @@
+name: Relay capture (Kalshi public + DK renders)
+
+# Read-only evidence capture, runnable without any credential:
+#   * Kalshi demo public events (direct from the runner — the runner can reach
+#     external-api.demo.kalshi.co; the sandbox cannot).
+#   * DraftKings league/week pages through r.jina.ai (same reader channel the
+#     XVENUE engine uses).
+# Raw captures land under data/demo_exec/ with per-row provenance; map rows are
+# only ever added from a capture where BOTH sides were observed.
+#
+# Schedule starvation note (COORDINATION.md, arena-f55dd550): repo cron runs
+# can be delayed for hours under push volume, so this workflow also re-arms on
+# completed `ci` runs, with a 45-minute minimum interval between captures so
+# the frequent ci runs cannot turn into a jina-flood.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "capture = observe Kalshi events + DK renders"
+        type: choice
+        options: [capture]
+        default: capture
+
+permissions:
+  contents: write
+
+concurrency:
+  group: relay-capture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Interval guard (skip if a capture is younger than 45 minutes)
+        id: guard
+        run: |
+          set -uo pipefail
+          newest="$(ls -t data/demo_exec/capture_kxnbagame_*.json 2>/dev/null | head -1 || true)"
+          if [ -n "$newest" ]; then
+            age=$(( $(date -u +%s) - $(stat -c %Y "$newest") ))
+            echo "newest=$newest age=${age}s"
+            if [ "$age" -lt 2700 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Capture Kalshi events (public API, no credentials)
+        id: capture
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y-%m-%dT%H%MZ)"
+          mkdir -p data/demo_exec
+          base="https://external-api.demo.kalshi.co/trade-api/v2"
+          for s in KXNBAGAME KXNFLGAME KXNCAAFGAME; do
+            curl -sS -m 60 "$base/events?series_ticker=$s&status=open&with_nested_markets=true&limit=100" \
+              -o "data/demo_exec/capture_${s,,}_${stamp}.json"
+          done
+          echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
+
+      - name: Capture DraftKings renders (reader channel)
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          STAMP: ${{ steps.capture.outputs.stamp }}
+        run: |
+          set -uo pipefail
+          curl -sS -m 90 "https://r.jina.ai/https://sportsbook.draftkings.com/leagues/basketball/nba?category=games&subcategory=game-lines&cb=$STAMP" \
+            -o "data/demo_exec/capture_dk_nba_${STAMP}.md" || echo "dk nba render failed" > "data/demo_exec/capture_dk_nba_${STAMP}.md"
+          curl -sS -m 90 "https://r.jina.ai/https://sportsbook.draftkings.com/page/nfl-odds-week-15&cb=$STAMP" \
+            -o "data/demo_exec/capture_dk_nfl_${STAMP}.md" || echo "dk nfl render failed" > "data/demo_exec/capture_dk_nfl_${STAMP}.md"
+          ls -la data/demo_exec/ | tail -8
+
+      - name: Commit outputs
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          set -uo pipefail
+          git config user.name "zencoryx-demo-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/demo_exec/ || true
+          if git diff --cached --quiet; then echo "no-changes"; exit 0; fi
+          git commit -m "relay: capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" >/dev/null 2>&1 && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "pushed try=$i"; break
+            fi
+            sleep 5
+          done

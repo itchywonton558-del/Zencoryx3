@@ -1,0 +1,482 @@
+/* Daily props & parlays board.
+ *
+ * Reads ONLY published documents — data/kalshi_sports.json (the capture), data/picks.json
+ * (the gated bet surface), data/status.json, and data/props_board.json (the 9-of-10
+ * evidence board built from official box-score game logs). Nothing on this page is
+ * inferred: a prop with no model number or no DraftKings price keeps those cells blank
+ * and renders an "unverified" badge instead of a guessed edge. The bet table fills only
+ * when the posting rule — the numbers beat the price — has actually been checked against
+ * a sourced price. Most days that table is empty, and that is the design, not a defect.
+ */
+(function () {
+  "use strict";
+
+  const LEAGUES = [
+    { key: "all", label: "All leagues" },
+    { key: "nba", label: "NBA" },
+    { key: "nfl", label: "NFL" },
+    { key: "ncaaf", label: "NCAAF (men's football)" },
+    { key: "ncaab", label: "NCAAB-M" },
+    { key: "ncaawb", label: "NCAAB-W" },
+  ];
+  const LEAGUE_NAME = {
+    nba: "NBA", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAB-M", ncaawb: "NCAAB-W", wnba: "WNBA",
+  };
+
+  const state = { filter: "all", doc: null, picks: null, board: null, boardMissing: false, analysis: null };
+
+  const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : "$" + Number(v).toFixed(2));
+  const cents = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : (Number(v) * 100).toFixed(0) + "¢");
+  const size = (v) => (v === null || v === undefined ? "—" : Number(v).toLocaleString());
+  const clock = (iso) => {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "—" : d.toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC").replace("Z", " UTC");
+  };
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined) continue;
+        if (k === "text") node.textContent = v;
+        else if (k === "html") node.innerHTML = v;
+        else if (k === "class") node.className = v;
+        else node.setAttribute(k, v);
+      }
+    }
+    (children || []).forEach((c) => c && node.appendChild(c));
+    return node;
+  }
+  const q = (id) => document.getElementById(id);
+
+  function unverified(text) {
+    return el("span", { class: "badge unverified", text: text || "unverified" });
+  }
+  function extLink(url, label) {
+    return el("a", { href: url, target: "_blank", rel: "noopener", text: label || url });
+  }
+
+  function table(container, columns, rows, emptyMsg) {
+    if (!container) return;
+    container.textContent = "";
+    if (!rows.length) {
+      const card = el("div", { class: "card" });
+      card.appendChild(el("p", { class: "prose", text: emptyMsg }));
+      container.appendChild(card);
+      return;
+    }
+    const wrap = el("div", { class: "table-wrap" });
+    const t = el("table");
+    const thead = el("thead");
+    const trh = el("tr");
+    columns.forEach((c) => trh.appendChild(el("th", { class: c.num ? "num" : null, text: c.label })));
+    thead.appendChild(trh);
+    t.appendChild(thead);
+    const tbody = el("tbody");
+    rows.forEach((row) => {
+      const tr = el("tr");
+      columns.forEach((c) => {
+        const td = el("td", { class: c.num ? "num" : c.mono ? "mono" : null });
+        const v = c.render(row);
+        td.appendChild(typeof v === "string" ? document.createTextNode(v) : v);
+        if (c.sub) {
+          const s = c.sub(row);
+          if (s) {
+            td.appendChild(el("div", { class: "small muted", text: s }));
+          }
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    t.appendChild(tbody);
+    wrap.appendChild(t);
+    container.appendChild(wrap);
+  }
+
+  /* A prop row's player is the text before ": " in the market title ("Caleb Martin: 2+ rebounds").
+     Printed verbatim; the prop type is everything after it. */
+  function playerOf(row) {
+    const title = row.title || "";
+    const i = title.indexOf(": ");
+    return i > 0 ? title.slice(0, i) : title;
+  }
+  function propOf(row) {
+    const title = row.title || "";
+    const i = title.indexOf(": ");
+    return i > 0 ? title.slice(i + 2) : "—";
+  }
+  function lineOf(row) {
+    const f = row.floor_strike;
+    const c = row.cap_strike;
+    if (f !== null && f !== undefined && row.strike_type === "greater") return f + " " + (row.strike_type || "");
+    if (f !== null && f !== undefined && c !== null && c !== undefined) return f + "–" + c;
+    if (f !== null && f !== undefined) return String(f);
+    return "—";
+  }
+
+  function propsOf(doc) {
+    return ((doc && doc.markets) || []).filter((m) => m.kind === "prop" || m.floor_strike !== null);
+  }
+  function visible(rows) {
+    return state.filter === "all" ? rows : rows.filter((r) => r.league === state.filter);
+  }
+
+  /* ---------------------------------------------------------------- board header */
+
+  function renderBoardBadge() {
+    const host = q("board-badge");
+    const statsHost = q("board-stats");
+    if (!host) return;
+    const doc = state.doc;
+    const rows = propsOf(doc);
+    host.textContent = "";
+    if (statsHost) statsHost.textContent = "";
+
+    if (!doc || !rows.length) {
+      host.appendChild(el("div", { class: "banner" }, [
+        el("h3", { text: "No player props in the current capture" }),
+        el("p", {
+          text:
+            "The capture document (data/kalshi_sports.json) is written by the scheduled " +
+            "“Kalshi sports capture” workflow. When it carries no prop rows, this board is " +
+            "empty on purpose — nothing is filled in from memory.",
+        }),
+      ]));
+      return;
+    }
+
+    const live = doc.data_class === "LIVE";
+    const badge = el("div", { class: "banner " + (live ? "" : "warn") }, [
+      el("h3", {
+        text: live
+          ? "LIVE capture · " + (doc.environment || "?") + " · " + clock(doc.generated_at)
+          : (doc.data_class || "?") + " fixture — not exchange data",
+      }),
+      el("p", {
+        text:
+          rows.length + " player props captured across " +
+          new Set(rows.map((r) => r.league)).size + " leagues · " +
+          (doc.counts ? (doc.counts.requests_ok || 0) + "/" + (doc.counts.requests || 0) + " API requests ok" : "") +
+          " · every row carries a retrieval URL and SHA-256 in the provenance table below.",
+      }),
+    ]);
+    host.appendChild(badge);
+
+    if (statsHost) {
+      LEAGUES.filter((l) => l.key !== "all").forEach((l) => {
+        const n = rows.filter((r) => r.league === l.key).length;
+        if (!n) return;
+        const card = el("div", { class: "card stat" }, [
+          el("span", { class: "label", text: l.label }),
+          el("span", { class: "value", text: String(n) }),
+          el("span", { class: "sub", text: "props captured today" }),
+        ]);
+        statsHost.appendChild(card);
+      });
+      const betsPosted = ((state.picks && state.picks.picks) || []).length;
+      statsHost.appendChild(el("div", { class: "card stat " + (betsPosted ? "" : "blocked") }, [
+        el("span", { class: "label", text: "Bets posted" }),
+        el("span", { class: "value", text: String(betsPosted) }),
+        el("span", { class: "sub", text: "cleared the posting rule" }),
+      ]));
+    }
+  }
+
+  function renderFilter() {
+    const host = q("league-filter");
+    if (!host) return;
+    host.textContent = "";
+    LEAGUES.forEach((l) => {
+      const b = el("button", {
+        type: "button",
+        class: "chip" + (state.filter === l.key ? " active" : ""),
+        text: l.label,
+      });
+      b.addEventListener("click", () => {
+        state.filter = l.key;
+        renderFilter();
+        renderPropBoard();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function analysisOf(r) {
+    const rows = (state.analysis && state.analysis.rows) || [];
+    return rows.find((a) => a.ticker === r.ticker) || null;
+  }
+
+  function renderPropBoard() {
+    const rows = visible(propsOf(state.doc));
+    table(
+      q("prop-board"),
+      [
+        { label: "League", render: (r) => LEAGUE_NAME[r.league] || r.league || "—" },
+        { label: "Player", render: (r) => playerOf(r), sub: (r) => (r.close_time ? "closes " + clock(r.close_time) : "") },
+        { label: "Prop", render: (r) => propOf(r), sub: (r) => r.rules_primary || "" },
+        { label: "Line", mono: true, render: (r) => lineOf(r) },
+        { label: "Cleared in last 10", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || !a.games_logged) return unverified("no logs");
+            const txt = a.clears_last_n + " / " + a.games_logged;
+            return a.nine_of_ten
+              ? el("span", { class: "badge verified", text: txt + " · 9-of-10" })
+              : el("span", { text: txt });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.line_definition ? a.line_definition : "";
+          } },
+        { label: "Kalshi demo bid/ask", num: true, render: (r) => money(r.yes_bid) + " / " + money(r.yes_ask), sub: (r) => "spread " + cents(r.spread) },
+        { label: "Vol / OI", num: true, render: (r) => size(r.volume) + " / " + size(r.open_interest) },
+        { label: "Model prob (est. A / B)", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.model_e1 === null) return unverified("not estimated");
+            return el("span", { class: "mono", text: a.model_e1.toFixed(2) + " / " + (a.model_e2 === null ? "—" : a.model_e2.toFixed(2)) });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.estimator_disagreement === null) return "";
+            return "disagreement " + a.estimator_disagreement.toFixed(3) + " (headline confidence signal)";
+          } },
+        { label: "DK price", num: true, render: () => unverified("F-06") },
+        { label: "Edge vs price", num: true, render: (r) => {
+            const a = analysisOf(r);
+            if (!a || a.edge_vs_ask === null) return "—";
+            return el("span", { class: "mono", text: (a.edge_vs_ask >= 0 ? "+" : "") + cents(a.edge_vs_ask) });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.edge_vs_ask !== null ? "vs Kalshi ask (DK price unverified — F-06)" : "";
+          } },
+        { label: "Verdict", render: (r) => {
+            const a = analysisOf(r);
+            const hasBook = r.yes_bid !== null && r.yes_ask !== null && (r.yes_ask - r.yes_bid) < 0.5;
+            if (a && a.verdict === "projection-publishable") {
+              return el("span", { class: "badge verified", text: "projection — numbers beat the ask" });
+            }
+            return el("span", {
+              class: "badge unverified",
+              text: hasBook ? "gated — awaiting model + DK price" : "gated — no usable book (spread " + cents(r.spread) + ")",
+            });
+          }, sub: (r) => {
+            const a = analysisOf(r);
+            return a && a.reasons && a.reasons.length ? a.reasons.join("; ") : "";
+          } },
+        { label: "Source", render: (r) => (r.api_market_url ? extLink(r.api_market_url, "API") : "—") },
+      ],
+      rows,
+      "No player props for this filter in the current capture. Blank means unverified, not zero."
+    );
+  }
+
+  /* ---------------------------------------------------------------- bet surface */
+
+  function renderBetBoards() {
+    const picks = state.picks || {};
+    const rows = picks.picks || [];
+    table(
+      q("bet-board"),
+      (picks.columns || []).map((c) => ({
+        label: typeof c === "string" ? c : c.label || String(c),
+        render: (r) => (typeof r === "object" ? JSON.stringify(r) : String(r)),
+      })).length
+        ? (picks.columns || []).map((c) => ({
+            label: typeof c === "string" ? c : c.label || String(c),
+            render: (r) => {
+              const key = typeof c === "string" ? c : c.key || c.label;
+              const v = r[key];
+              return v === null || v === undefined ? unverified("—") : String(v);
+            },
+          }))
+        : [{ label: "Pick", render: (r) => JSON.stringify(r) }],
+      rows,
+      "No bet cleared the gates today — the normal result, not a failure. " +
+        "A row appears here only when the model numbers beat the price on offer and every input is sourced."
+    );
+
+    const gate = q("bet-gate");
+    if (gate) {
+      gate.textContent = "";
+      const blockers = picks.blockers || [];
+      const banner = el("div", { class: "banner" + (rows.length ? "" : " blocked") });
+      banner.appendChild(el("h3", { text: rows.length ? "Gate status" : "Why the bet table is empty" }));
+      if (picks.refusal_reason) {
+        banner.appendChild(el("p", { text: picks.refusal_reason }));
+      }
+      if (blockers.length) {
+        const ul = el("ul", { class: "items" });
+        blockers.forEach((b) => {
+          ul.appendChild(el("li", {
+            text:
+              (b.strategy_id || "?") + " · " + (b.gates_passed || "?") + " gates passed · blocking: " +
+              ((b.blocking || []).join(", ") || "none") +
+              (b.reasons && b.reasons.length ? " — " + b.reasons.map((r) => (Array.isArray(r) ? r.join(" ") : r)).join("; ") : ""),
+          }));
+        });
+        banner.appendChild(ul);
+      }
+      gate.appendChild(banner);
+    }
+  }
+
+  /* ---------------------------------------------------------------- parlay card */
+
+  function renderParlayCard() {
+    const host = q("parlay-card");
+    if (!host) return;
+    host.textContent = "";
+
+    const board = state.board;
+
+    if (state.boardMissing || !board) {
+      host.appendChild(el("div", { class: "banner warn" }, [
+        el("h3", { text: "9-of-10 club — evidence not published yet" }),
+        el("p", {
+          text:
+            "A player enters the daily parlay card only with a 10-game window showing the line cleared " +
+            "in 9 or more appeared games. The evidence document (data/props_board.json) has not been " +
+            "published yet, so the card is empty: candidates are never inferred from reputation, a stat " +
+            "average, or a single hot week.",
+        }),
+        el("ul", { class: "items" }, [
+          el("li", { text: "Source: official box-score game logs (data/game_logs/) joined to the live prop strikes in the market capture." }),
+          el("li", { text: "Until the evidence document exists this section stays empty and the parlay pricing below is a rule, not a number." }),
+        ]),
+      ]));
+    } else {
+      const club = (board.rows || []).filter((r) => r.status === "candidate_9of10");
+      table(
+        host,
+        [
+          { label: "Player", render: (r) => r.player },
+          { label: "League", render: (r) => LEAGUE_NAME[r.league] || r.league || "—" },
+          { label: "Line", render: (r) => r.line || "—" },
+          { label: "Window", num: true, render: (r) => String((r.evidence && r.evidence.games_in_window) || 0) },
+          { label: "Cleared", num: true, render: (r) => String((r.evidence && r.evidence.clears) || 0) },
+          { label: "Clear rate", num: true, render: (r) => (r.evidence && r.evidence.hit_rate !== null && r.evidence.hit_rate !== undefined ? (r.evidence.hit_rate * 100).toFixed(0) + "%" : "—") },
+          { label: "sel p", num: true, render: (r) => (r.evidence && r.evidence.selection_noise_p !== null && r.evidence.selection_noise_p !== undefined ? Number(r.evidence.selection_noise_p).toFixed(3) : "—") },
+          { label: "DK price", render: () => unverified("F-02 — no verified DK feed") },
+          { label: "Evidence", render: (r) => el("a", { href: "props-board.html", text: "last-10 window" }) },
+        ],
+        club,
+        "No player cleared their line in 9 of their last 10 appeared games on the current slate — an empty card is the honest result."
+      );
+
+      const card = board.parlay_card || {};
+      if (card.cards && card.cards.length) {
+        const h = el("h3", { text: "Today's cards — priced both ways" });
+        host.appendChild(h);
+        table(
+          host,
+          [
+            { label: "Legs", render: (c) => c.legs.map((l) => l.player + " " + l.line).join(" + ") },
+            { label: "Naive product", num: true, render: (c) => (c.naive_prob * 100).toFixed(1) + "%" },
+            { label: "ρ", num: true, render: (c) => Number(c.rho).toFixed(3), sub: (c) => "n=" + c.rho_n },
+            { label: "ρ-priced", num: true, render: (c) => (c.rho_prob * 100).toFixed(1) + "%" },
+            { label: "Surface", render: () => unverified("projection — not a bet") },
+          ],
+          card.cards,
+          "no cards"
+        );
+      } else if (card.no_card_reason) {
+        host.appendChild(el("p", { class: "small muted", text: card.no_card_reason }));
+      }
+    }
+
+    // The pricing rule is printed whether or not there are legs: it is what every
+    // parlay on this site must carry — the naive product next to the ρ-priced number.
+    const rules = el("div", { class: "card" });
+    rules.appendChild(el("h3", { text: "How a card is priced (once there are legs)" }));
+    const ul = el("ul", { class: "prose" });
+    [
+      "Naive product: P_naive = p₁ × p₂ × … × pₙ — printed, never used alone.",
+      "Measured-correlation price: P_ρ from the legs' pairwise ρ (pipeline/core/parlay.py), printed beside the product. A parlay quote that carries only the product is refused (G6_rho_priced).",
+      "Fee-inclusive break-even: the card is posted only when P_ρ beats the combined price after fees at the intended size.",
+      "Every leg is sealed in the ledger before tip, and the card settles only from verified final results.",
+    ].forEach((t) => ul.appendChild(el("li", { text: t })));
+    rules.appendChild(ul);
+    rules.appendChild(el("p", {
+      class: "small muted",
+      text: "Correlation is measured, not assumed: same-game legs share pace, blowout risk and the same quarterback, which is exactly why the product alone overstates value.",
+    }));
+    host.appendChild(rules);
+  }
+
+  /* ---------------------------------------------------------------- provenance */
+
+  function renderProvenance() {
+    const host = q("provenance");
+    if (!host) return;
+    host.textContent = "";
+    const doc = state.doc || {};
+    const prov = (doc.provenance || []).slice(0, 8);
+    table(
+      host,
+      [
+        { label: "URL", render: (p) => extLink(p.url, p.url.length > 70 ? p.url.slice(0, 70) + "…" : p.url) },
+        { label: "Status", num: true, render: (p) => String(p.status) },
+        { label: "Retrieved", mono: true, render: (p) => clock(p.retrieved_at) },
+        { label: "SHA-256", mono: true, render: (p) => (p.sha256 ? p.sha256.slice(0, 16) + "…" : "—") },
+      ],
+      prov,
+      "No provenance rows in the current capture document."
+    );
+    if ((doc.provenance || []).length > prov.length) {
+      host.appendChild(el("p", {
+        class: "small muted",
+        text: "Showing " + prov.length + " of " + doc.provenance.length + " retrieval records; the full list is in data/kalshi_sports.json.",
+      }));
+    }
+    if (doc.readme) {
+      host.appendChild(el("p", { class: "small muted", text: doc.readme }));
+    }
+  }
+
+  /* ---------------------------------------------------------------- init */
+
+  async function fetchJson(url) {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) {
+      const e = new Error(url + ": HTTP " + r.status);
+      e.status = r.status;
+      throw e;
+    }
+    return r.json();
+  }
+
+  async function start() {
+    try {
+      state.doc = await fetchJson("data/kalshi_sports.json");
+    } catch (e) {
+      state.doc = null;
+    }
+    try {
+      state.picks = await fetchJson("data/picks.json");
+    } catch (e) {
+      state.picks = null;
+    }
+    try {
+      state.board = await fetchJson("data/props_board.json");
+      state.boardMissing = false;
+    } catch (e) {
+      state.board = null;
+      state.boardMissing = true; // a 404 is a state: the evidence board has not been published
+    }
+    try {
+      // Projection surface: two-estimator model output over sourced inputs (session
+      // arena-531ef79b). Optional — an absent file means the model pass has not run
+      // and every model cell stays unverified.
+      state.analysis = await fetchJson("data/props_9of10.json");
+    } catch (e) {
+      state.analysis = null;
+    }
+    renderBoardBadge();
+    renderFilter();
+    renderPropBoard();
+    renderBetBoards();
+    renderParlayCard();
+    renderProvenance();
+  }
+
+  document.addEventListener("DOMContentLoaded", start);
+})();

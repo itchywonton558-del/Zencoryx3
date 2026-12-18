@@ -1,8 +1,9 @@
 /* Zencoryx3 XVENUE_ML_v1 demo relay — Supabase Edge Function (Deno).
  *
  * Same contract as relay/api/demo.js (Vercel port):
- *   GET ?action=health | execute[&dry_run=1] | markets | events | market | orderbook
- *   GET ?action=balance|positions|orders|fills|settlements  (auth: x-relay-token or ?token=)
+ *   GET  ?action=health | markets | events | market | orderbook
+ *   POST ?action=execute  body {dry_run, max}   (auth: x-relay-token/Bearer iff XV3_RELAY_TOKEN set)
+ *   GET  ?action=balance|positions|orders|fills|settlements  (auth: x-relay-token/Bearer)
  *
  * Pre-registration: strategies/demo_lab/xvenue_ml_v1.json
  *   sha256 5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1 (FROZEN)
@@ -16,39 +17,718 @@
  */
 const DK_EVENT_MAP = {
   "_comment": "Curated mapping between Kalshi demo game-winner events and DraftKings event pages. Every row requires BOTH sides observed in a capture this session: the Kalshi event ticker from GET /trade-api/v2/events and the DK event URL from a DraftKings league or week page. Rows missing either side are omitted rather than inferred.",
-  "built_at": "2026-12-17T04:10:00Z",
-  "built_by": "arena-561458a0",
+  "built_at": "2026-12-17T17:50:00Z",
+  "built_by": "arena-561458a0 + arena-06b99bf5 (dk_map_pair.py) + arena-bd3765a1 (35 NCAAF rows, both sides observed 2026-12-17)",
   "sources": [
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNFLGAME&status=open&limit=50",
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=50",
     "https://sportsbook.draftkings.com/leagues/football/nfl",
     "https://sportsbook.draftkings.com/leagues/basketball/nba",
-    "https://sportsbook.draftkings.com/page/nfl-odds-week-15"
+    "https://sportsbook.draftkings.com/page/nfl-odds-week-15",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNCAAFGAME&status=open&limit=50",
+    "https://sportsbook.draftkings.com/leagues/football/ncaaf",
+    "https://sportsbook.draftkings.com/leagues/football/ncaaf?nav_1=fcs"
   ],
   "rows": [
-    {"league": "NFL", "date": "2026-12-19", "kalshi_event": "KXNFLGAME-26DEC19SEAPHI", "dk_event_id": "34118079", "dk_slug": "sea-seahawks-%40-phi-eagles", "away": "SEA", "home": "PHI", "dk_away_anchor": "SEA Seahawks", "dk_home_anchor": "PHI Eagles", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-19", "kalshi_event": "KXNFLGAME-26DEC19CHIBUF", "dk_event_id": "34118217", "dk_slug": "chi-bears-%40-buf-bills", "away": "CHI", "home": "BUF", "dk_away_anchor": "CHI Bears", "dk_home_anchor": "BUF Bills", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20CLENYG", "dk_event_id": "34118113", "dk_slug": "cle-browns-%40-ny-giants", "away": "CLE", "home": "NYG", "dk_away_anchor": "CLE Browns", "dk_home_anchor": "NY Giants", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20CINCAR", "dk_event_id": "34118044", "dk_slug": "cin-bengals-%40-car-panthers", "away": "CIN", "home": "CAR", "dk_away_anchor": "CIN Bengals", "dk_home_anchor": "CAR Panthers", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20MIAGB", "dk_event_id": "34118190", "dk_slug": "mia-dolphins-%40-gb-packers", "away": "MIA", "home": "GB", "dk_away_anchor": "MIA Dolphins", "dk_home_anchor": "GB Packers", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20ATLWAS", "dk_event_id": "34118056", "dk_slug": "atl-falcons-%40-was-commanders", "away": "ATL", "home": "WAS", "dk_away_anchor": "ATL Falcons", "dk_home_anchor": "WAS Commanders", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20NOTB", "dk_event_id": "34118138", "dk_slug": "no-saints-%40-tb-buccaneers", "away": "NO", "home": "TB", "dk_away_anchor": "NO Saints", "dk_home_anchor": "TB Buccaneers", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20JACHOU", "dk_event_id": "34118015", "dk_slug": "jax-jaguars-%40-hou-texans", "away": "JAX", "home": "HOU", "dk_away_anchor": "JAX Jaguars", "dk_home_anchor": "HOU Texans", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "leagues/football/nfl"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20BALPIT", "dk_event_id": "34118049", "dk_slug": "bal-ravens-%40-pit-steelers", "away": "BAL", "home": "PIT", "dk_away_anchor": "BAL Ravens", "dk_home_anchor": "PIT Steelers", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "page/nfl-odds-week-15"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20NYJARI", "dk_event_id": "34118127", "dk_slug": "ny-jets-%40-ari-cardinals", "away": "NYJ", "home": "ARI", "dk_away_anchor": "NY Jets", "dk_home_anchor": "ARI Cardinals", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "page/nfl-odds-week-15"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20DALLAR", "dk_event_id": "34118085", "dk_slug": "dal-cowboys-%40-la-rams", "away": "DAL", "home": "LAR", "dk_away_anchor": "DAL Cowboys", "dk_home_anchor": "LA Rams", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "page/nfl-odds-week-15"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20DENLV", "dk_event_id": "34118240", "dk_slug": "den-broncos-%40-lv-raiders", "away": "DEN", "home": "LV", "dk_away_anchor": "DEN Broncos", "dk_home_anchor": "LV Raiders", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "page/nfl-odds-week-15"},
-    {"league": "NFL", "date": "2026-12-20", "kalshi_event": "KXNFLGAME-26DEC20DETMIN", "dk_event_id": "34118146", "dk_slug": "det-lions-%40-min-vikings", "away": "DET", "home": "MIN", "dk_away_anchor": "DET Lions", "dk_home_anchor": "MIN Vikings", "kalshi_source": "events?series_ticker=KXNFLGAME", "dk_source": "page/nfl-odds-week-15"},
-    {"league": "NBA", "date": "2026-12-16", "kalshi_event": "KXNBAGAME-26DEC16NYKNOP", "dk_event_id": "35194791", "dk_slug": "ny-knicks-%40-no-pelicans", "away": "NYK", "home": "NOP", "dk_away_anchor": "NY Knicks", "dk_home_anchor": "NO Pelicans", "kalshi_source": "events?series_ticker=KXNBAGAME", "dk_source": "leagues/basketball/nba"},
-    {"league": "NBA", "date": "2026-12-16", "kalshi_event": "KXNBAGAME-26DEC16MILHOU", "dk_event_id": "35194793", "dk_slug": "mil-bucks-%40-hou-rockets", "away": "MIL", "home": "HOU", "dk_away_anchor": "MIL Bucks", "dk_home_anchor": "HOU Rockets", "kalshi_source": "events?series_ticker=KXNBAGAME", "dk_source": "leagues/basketball/nba"},
-    {"league": "NBA", "date": "2026-12-16", "kalshi_event": "KXNBAGAME-26DEC16LALMIN", "dk_event_id": "35194794", "dk_slug": "la-lakers-%40-min-timberwolves", "away": "LAL", "home": "MIN", "dk_away_anchor": "LA Lakers", "dk_home_anchor": "MIN Timberwolves", "kalshi_source": "events?series_ticker=KXNBAGAME", "dk_source": "leagues/basketball/nba"}
+    {
+      "league": "NFL",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNFLGAME-26DEC19SEAPHI",
+      "dk_event_id": "34118079",
+      "dk_slug": "sea-seahawks-%40-phi-eagles",
+      "away": "SEA",
+      "home": "PHI",
+      "dk_away_anchor": "SEA Seahawks",
+      "dk_home_anchor": "PHI Eagles",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNFLGAME-26DEC19CHIBUF",
+      "dk_event_id": "34118217",
+      "dk_slug": "chi-bears-%40-buf-bills",
+      "away": "CHI",
+      "home": "BUF",
+      "dk_away_anchor": "CHI Bears",
+      "dk_home_anchor": "BUF Bills",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20CLENYG",
+      "dk_event_id": "34118113",
+      "dk_slug": "cle-browns-%40-ny-giants",
+      "away": "CLE",
+      "home": "NYG",
+      "dk_away_anchor": "CLE Browns",
+      "dk_home_anchor": "NY Giants",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20CINCAR",
+      "dk_event_id": "34118044",
+      "dk_slug": "cin-bengals-%40-car-panthers",
+      "away": "CIN",
+      "home": "CAR",
+      "dk_away_anchor": "CIN Bengals",
+      "dk_home_anchor": "CAR Panthers",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20MIAGB",
+      "dk_event_id": "34118190",
+      "dk_slug": "mia-dolphins-%40-gb-packers",
+      "away": "MIA",
+      "home": "GB",
+      "dk_away_anchor": "MIA Dolphins",
+      "dk_home_anchor": "GB Packers",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20ATLWAS",
+      "dk_event_id": "34118056",
+      "dk_slug": "atl-falcons-%40-was-commanders",
+      "away": "ATL",
+      "home": "WAS",
+      "dk_away_anchor": "ATL Falcons",
+      "dk_home_anchor": "WAS Commanders",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20NOTB",
+      "dk_event_id": "34118138",
+      "dk_slug": "no-saints-%40-tb-buccaneers",
+      "away": "NO",
+      "home": "TB",
+      "dk_away_anchor": "NO Saints",
+      "dk_home_anchor": "TB Buccaneers",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20JACHOU",
+      "dk_event_id": "34118015",
+      "dk_slug": "jax-jaguars-%40-hou-texans",
+      "away": "JAX",
+      "home": "HOU",
+      "dk_away_anchor": "JAX Jaguars",
+      "dk_home_anchor": "HOU Texans",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "leagues/football/nfl"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20BALPIT",
+      "dk_event_id": "34118049",
+      "dk_slug": "bal-ravens-%40-pit-steelers",
+      "away": "BAL",
+      "home": "PIT",
+      "dk_away_anchor": "BAL Ravens",
+      "dk_home_anchor": "PIT Steelers",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20NYJARI",
+      "dk_event_id": "34118127",
+      "dk_slug": "ny-jets-%40-ari-cardinals",
+      "away": "NYJ",
+      "home": "ARI",
+      "dk_away_anchor": "NY Jets",
+      "dk_home_anchor": "ARI Cardinals",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20DALLAR",
+      "dk_event_id": "34118085",
+      "dk_slug": "dal-cowboys-%40-la-rams",
+      "away": "DAL",
+      "home": "LAR",
+      "dk_away_anchor": "DAL Cowboys",
+      "dk_home_anchor": "LA Rams",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20DENLV",
+      "dk_event_id": "34118240",
+      "dk_slug": "den-broncos-%40-lv-raiders",
+      "away": "DEN",
+      "home": "LV",
+      "dk_away_anchor": "DEN Broncos",
+      "dk_home_anchor": "LV Raiders",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20DETMIN",
+      "dk_event_id": "34118146",
+      "dk_slug": "det-lions-%40-min-vikings",
+      "away": "DET",
+      "home": "MIN",
+      "dk_away_anchor": "DET Lions",
+      "dk_home_anchor": "MIN Vikings",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NBA",
+      "date": "2026-12-16",
+      "kalshi_event": "KXNBAGAME-26DEC16NYKNOP",
+      "dk_event_id": "35194791",
+      "dk_slug": "ny-knicks-%40-no-pelicans",
+      "away": "NYK",
+      "home": "NOP",
+      "dk_away_anchor": "NY Knicks",
+      "dk_home_anchor": "NO Pelicans",
+      "kalshi_source": "events?series_ticker=KXNBAGAME",
+      "dk_source": "leagues/basketball/nba"
+    },
+    {
+      "league": "NBA",
+      "date": "2026-12-16",
+      "kalshi_event": "KXNBAGAME-26DEC16MILHOU",
+      "dk_event_id": "35194793",
+      "dk_slug": "mil-bucks-%40-hou-rockets",
+      "away": "MIL",
+      "home": "HOU",
+      "dk_away_anchor": "MIL Bucks",
+      "dk_home_anchor": "HOU Rockets",
+      "kalshi_source": "events?series_ticker=KXNBAGAME",
+      "dk_source": "leagues/basketball/nba"
+    },
+    {
+      "league": "NBA",
+      "date": "2026-12-16",
+      "kalshi_event": "KXNBAGAME-26DEC16LALMIN",
+      "dk_event_id": "35194794",
+      "dk_slug": "la-lakers-%40-min-timberwolves",
+      "away": "LAL",
+      "home": "MIN",
+      "dk_away_anchor": "LA Lakers",
+      "dk_home_anchor": "MIN Timberwolves",
+      "kalshi_source": "events?series_ticker=KXNBAGAME",
+      "dk_source": "leagues/basketball/nba"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-20",
+      "kalshi_event": "KXNFLGAME-26DEC20INDTEN",
+      "dk_event_id": "34118230",
+      "dk_slug": "ind-colts-%40-ten-titans",
+      "away": "IND",
+      "home": "TEN",
+      "dk_away_anchor": "IND Colts",
+      "dk_home_anchor": "TEN Titans",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NFL",
+      "date": "2026-12-21",
+      "kalshi_event": "KXNFLGAME-26DEC21NEKC",
+      "dk_event_id": "34118257",
+      "dk_slug": "ne-patriots-%40-kc-chiefs",
+      "away": "NE",
+      "home": "KC",
+      "dk_away_anchor": "NE Patriots",
+      "dk_home_anchor": "KC Chiefs",
+      "kalshi_source": "events?series_ticker=KXNFLGAME",
+      "dk_source": "page/nfl-odds-week-15"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-18",
+      "kalshi_event": "KXNCAAFGAME-26DEC18CONNFAU",
+      "dk_event_id": "35157460",
+      "dk_slug": "uconn-%40-florida-atlantic",
+      "away": "CONN",
+      "home": "FAU",
+      "dk_away_anchor": "UConn",
+      "dk_home_anchor": "Florida Atlantic",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-18",
+      "kalshi_event": "KXNCAAFGAME-26DEC18CINALA",
+      "dk_event_id": "35159059",
+      "dk_slug": "cincinnati-%40-alabama",
+      "away": "CIN",
+      "home": "ALA",
+      "dk_away_anchor": "Cincinnati",
+      "dk_home_anchor": "Alabama",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-18",
+      "kalshi_event": "KXNCAAFGAME-26DEC18INDBYU",
+      "dk_event_id": "35153368",
+      "dk_slug": "indiana-%40-byu",
+      "away": "IND",
+      "home": "BYU",
+      "dk_away_anchor": "Indiana",
+      "dk_home_anchor": "BYU",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNCAAFGAME-26DEC19IOWATENN",
+      "dk_event_id": "35153350",
+      "dk_slug": "iowa-%40-tennessee",
+      "away": "IOWA",
+      "home": "TENN",
+      "dk_away_anchor": "Iowa",
+      "dk_home_anchor": "Tennessee",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNCAAFGAME-26DEC19BSUTEX",
+      "dk_event_id": "35153351",
+      "dk_slug": "boise-state-%40-texas",
+      "away": "BSU",
+      "home": "TEX",
+      "dk_away_anchor": "Boise State",
+      "dk_home_anchor": "Texas",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNCAAFGAME-26DEC19TTUMIA",
+      "dk_event_id": "35153369",
+      "dk_slug": "texas-tech-%40-miami-fl",
+      "away": "TTU",
+      "home": "MIA",
+      "dk_away_anchor": "Texas Tech",
+      "dk_home_anchor": "Miami FL",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNCAAFGAME-26DEC19SDAKSDST",
+      "dk_event_id": "35204548",
+      "dk_slug": "south-dakota-%40-south-dakota-state",
+      "away": "SDAK",
+      "home": "SDST",
+      "dk_away_anchor": "South Dakota",
+      "dk_home_anchor": "South Dakota State",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf?nav_1=fcs"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-19",
+      "kalshi_event": "KXNCAAFGAME-26DEC19SFAMTST",
+      "dk_event_id": "35204551",
+      "dk_slug": "stephen-f.-austin-%40-montana-state",
+      "away": "SFA",
+      "home": "MTST",
+      "dk_away_anchor": "Stephen F. Austin",
+      "dk_home_anchor": "Montana State",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf?nav_1=fcs"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-21",
+      "kalshi_event": "KXNCAAFGAME-26DEC21APPMTU",
+      "dk_event_id": "35157459",
+      "dk_slug": "appalachian-state-%40-middle-tennessee",
+      "away": "APP",
+      "home": "MTU",
+      "dk_away_anchor": "Appalachian State",
+      "dk_home_anchor": "Middle Tennessee",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-21",
+      "kalshi_event": "KXNCAAFGAME-26DEC21WMUTXST",
+      "dk_event_id": "35157458",
+      "dk_slug": "western-michigan-%40-texas-state",
+      "away": "WMU",
+      "home": "TXST",
+      "dk_away_anchor": "Western Michigan",
+      "dk_home_anchor": "Texas State",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-22",
+      "kalshi_event": "KXNCAAFGAME-26DEC22DELMOH",
+      "dk_event_id": "35159058",
+      "dk_slug": "delaware-%40-miami-oh",
+      "away": "DEL",
+      "home": "MOH",
+      "dk_away_anchor": "Delaware",
+      "dk_home_anchor": "Miami OH",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-22",
+      "kalshi_event": "KXNCAAFGAME-26DEC22TOLGASO",
+      "dk_event_id": "35157457",
+      "dk_slug": "toledo-%40-georgia-southern",
+      "away": "TOL",
+      "home": "GASO",
+      "dk_away_anchor": "Toledo",
+      "dk_home_anchor": "Georgia Southern",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-22",
+      "kalshi_event": "KXNCAAFGAME-26DEC22ASUWASH",
+      "dk_event_id": "35157456",
+      "dk_slug": "arizona-state-%40-washington",
+      "away": "ASU",
+      "home": "WASH",
+      "dk_away_anchor": "Arizona State",
+      "dk_home_anchor": "Washington",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-23",
+      "kalshi_event": "KXNCAAFGAME-26DEC23ULLJVST",
+      "dk_event_id": "35159064",
+      "dk_slug": "louisiana-%40-jacksonville-state",
+      "away": "ULL",
+      "home": "JVST",
+      "dk_away_anchor": "Louisiana",
+      "dk_home_anchor": "Jacksonville State",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-23",
+      "kalshi_event": "KXNCAAFGAME-26DEC23UTSAAFA",
+      "dk_event_id": "35157455",
+      "dk_slug": "utsa-%40-air-force",
+      "away": "UTSA",
+      "home": "AFA",
+      "dk_away_anchor": "UTSA",
+      "dk_home_anchor": "Air Force",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-23",
+      "kalshi_event": "KXNCAAFGAME-26DEC23STANORST",
+      "dk_event_id": "35157454",
+      "dk_slug": "stanford-%40-oregon-state",
+      "away": "STAN",
+      "home": "ORST",
+      "dk_away_anchor": "Stanford",
+      "dk_home_anchor": "Oregon State",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-23",
+      "kalshi_event": "KXNCAAFGAME-26DEC23LIBUNM",
+      "dk_event_id": "35157452",
+      "dk_slug": "liberty-%40-new-mexico",
+      "away": "LIB",
+      "home": "UNM",
+      "dk_away_anchor": "Liberty",
+      "dk_home_anchor": "New Mexico",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-24",
+      "kalshi_event": "KXNCAAFGAME-26DEC24WYOTULN",
+      "dk_event_id": "35159065",
+      "dk_slug": "wyoming-%40-tulane",
+      "away": "WYO",
+      "home": "TULN",
+      "dk_away_anchor": "Wyoming",
+      "dk_home_anchor": "Tulane",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-24",
+      "kalshi_event": "KXNCAAFGAME-26DEC24SDSUUNLV",
+      "dk_event_id": "35159066",
+      "dk_slug": "san-diego-state-%40-unlv",
+      "away": "SDSU",
+      "home": "UNLV",
+      "dk_away_anchor": "San Diego State",
+      "dk_home_anchor": "UNLV",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-26",
+      "kalshi_event": "KXNCAAFGAME-26DEC26UVANW",
+      "dk_event_id": "35159069",
+      "dk_slug": "virginia-%40-northwestern",
+      "away": "UVA",
+      "home": "NW",
+      "dk_away_anchor": "Virginia",
+      "dk_home_anchor": "Northwestern",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-26",
+      "kalshi_event": "KXNCAAFGAME-26DEC26JMUPITT",
+      "dk_event_id": "35159067",
+      "dk_slug": "james-madison-%40-pittsburgh",
+      "away": "JMU",
+      "home": "PITT",
+      "dk_away_anchor": "James Madison",
+      "dk_home_anchor": "Pittsburgh",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-26",
+      "kalshi_event": "KXNCAAFGAME-26DEC26ILLUNC",
+      "dk_event_id": "35159068",
+      "dk_slug": "illinois-%40-north-carolina",
+      "away": "ILL",
+      "home": "UNC",
+      "dk_away_anchor": "Illinois",
+      "dk_home_anchor": "North Carolina",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-26",
+      "kalshi_event": "KXNCAAFGAME-26DEC26MRSHCMU",
+      "dk_event_id": "35159070",
+      "dk_slug": "marshall-%40-central-michigan",
+      "away": "MRSH",
+      "home": "CMU",
+      "dk_away_anchor": "Marshall",
+      "dk_home_anchor": "Central Michigan",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-26",
+      "kalshi_event": "KXNCAAFGAME-26DEC26MINNUCF",
+      "dk_event_id": "35159071",
+      "dk_slug": "minnesota-%40-ucf",
+      "away": "MINN",
+      "home": "UCF",
+      "dk_away_anchor": "Minnesota",
+      "dk_home_anchor": "UCF",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-28",
+      "kalshi_event": "KXNCAAFGAME-26DEC28ARMYVT",
+      "dk_event_id": "35159072",
+      "dk_slug": "army-%40-virginia-tech",
+      "away": "ARMY",
+      "home": "VT",
+      "dk_away_anchor": "Army",
+      "dk_home_anchor": "Virginia Tech",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-28",
+      "kalshi_event": "KXNCAAFGAME-26DEC28DUKEARIZ",
+      "dk_event_id": "35159073",
+      "dk_slug": "duke-%40-arizona",
+      "away": "DUKE",
+      "home": "ARIZ",
+      "dk_away_anchor": "Duke",
+      "dk_home_anchor": "Arizona",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-29",
+      "kalshi_event": "KXNCAAFGAME-26DEC29ECUSCAR",
+      "dk_event_id": "35159074",
+      "dk_slug": "east-carolina-%40-south-carolina",
+      "away": "ECU",
+      "home": "SCAR",
+      "dk_away_anchor": "East Carolina",
+      "dk_home_anchor": "South Carolina",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-29",
+      "kalshi_event": "KXNCAAFGAME-26DEC29OKSTCLEM",
+      "dk_event_id": "35159081",
+      "dk_slug": "oklahoma-state-%40-clemson",
+      "away": "OKST",
+      "home": "CLEM",
+      "dk_away_anchor": "Oklahoma State",
+      "dk_home_anchor": "Clemson",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-29",
+      "kalshi_event": "KXNCAAFGAME-26DEC29HOUORE",
+      "dk_event_id": "35159075",
+      "dk_slug": "houston-%40-oregon",
+      "away": "HOU",
+      "home": "ORE",
+      "dk_away_anchor": "Houston",
+      "dk_home_anchor": "Oregon",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-30",
+      "kalshi_event": "KXNCAAFGAME-26DEC30LOUAUB",
+      "dk_event_id": "35159077",
+      "dk_slug": "louisville-%40-auburn",
+      "away": "LOU",
+      "home": "AUB",
+      "dk_away_anchor": "Louisville",
+      "dk_home_anchor": "Auburn",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2026-12-30",
+      "kalshi_event": "KXNCAAFGAME-26DEC30PSUUK",
+      "dk_event_id": "35159076",
+      "dk_slug": "penn-state-%40-kentucky",
+      "away": "PSU",
+      "home": "UK",
+      "dk_away_anchor": "Penn State",
+      "dk_home_anchor": "Kentucky",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2027-01-02",
+      "kalshi_event": "KXNCAAFGAME-27JAN02OKLAWIS",
+      "dk_event_id": "35159078",
+      "dk_slug": "oklahoma-%40-wisconsin",
+      "away": "OKLA",
+      "home": "WIS",
+      "dk_away_anchor": "Oklahoma",
+      "dk_home_anchor": "Wisconsin",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2027-01-02",
+      "kalshi_event": "KXNCAAFGAME-27JAN02MEMLT",
+      "dk_event_id": "35159082",
+      "dk_slug": "memphis-%40-louisiana-tech",
+      "away": "MEM",
+      "home": "LT",
+      "dk_away_anchor": "Memphis",
+      "dk_home_anchor": "Louisiana Tech",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2027-01-02",
+      "kalshi_event": "KXNCAAFGAME-27JAN02OHIONDSU",
+      "dk_event_id": "35159079",
+      "dk_slug": "ohio-%40-north-dakota-state",
+      "away": "OHIO",
+      "home": "NDSU",
+      "dk_away_anchor": "Ohio",
+      "dk_home_anchor": "North Dakota State",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    },
+    {
+      "league": "NCAAF",
+      "date": "2027-01-02",
+      "kalshi_event": "KXNCAAFGAME-27JAN02ISULSU",
+      "dk_event_id": "35159080",
+      "dk_slug": "iowa-state-%40-lsu",
+      "away": "ISU",
+      "home": "LSU",
+      "dk_away_anchor": "Iowa State",
+      "dk_home_anchor": "LSU",
+      "kalshi_source": "events?series_ticker=KXNCAAFGAME",
+      "dk_source": "leagues/football/ncaaf"
+    }
   ],
   "gaps_logged": [
     "Kalshi has Dec 16 games (DAL-BKN, SAS-TOR, MIA-MEM, SAC-OKC, UTA-CHI) whose DK event ids were not observed this session; omitted.",
     "DK lists Dec 17 games (DAL-PHI 35200572, ATL-DEN 35200573) but Kalshi had no Dec 17 KXNBAGAME events observed; omitted.",
     "Kalshi IND-TEN (Dec 20) was observed but its DK event id was not in the captured league page chunk; omitted.",
     "Kalshi NE-KC (Dec 21) DK page 34118257 was observed but the Kalshi event ticker was not observed; omitted.",
-    "NBA Dec 18+ games exist on Kalshi but DK had not listed them at capture time."
+    "NBA Dec 18+ games exist on Kalshi but DK had not listed them at capture time.",
+    "NBA Dec 18+ still unlisted by DraftKings as of 2026-12-17T16:30Z (league page shows only Dec 17 games); Kalshi Dec 18+ KXNBAGAME events remain unpaired (arena-bd3765a1).",
+    "Kalshi KXNCAAFGAME events KXNCAAFGAME-26DEC31FLANEB, -26DEC31SMUUCLA, -26DEC31USCMISS, -26DEC31BAYMIZZ: DK event URLs not observed within the fetched league-page chunks; omitted rather than inferred (arena-bd3765a1).",
+    "NFL event-page moneyline renders through the reader remained empty or HTTP 429 on 2026-12-17T16:0xZ; fail-closed no_signal (arena-bd3765a1)."
   ]
 };
 // Supabase Edge Runtime's WebCrypto does not support Ed25519 ("unsupported
@@ -1055,6 +1735,32 @@ async function call(
   return { status: r.status, json, text };
 }
 
+/** Fetch every page of a list endpoint; fail closed on any non-200 or truncation.
+ *  Cursor contract verified in-repo: responses carry `cursor`, requests take
+ *  `cursor=` (tests/test_kalshi_client.py, tests/test_kalshi_live.py). */
+async function fetchAllPages(
+  basePath: string,
+  key: string,
+  opts: { maxPages?: number } = {},
+): Promise<{ ok: boolean; status: number; items: Array<Record<string, unknown>>; pages: number; truncated?: boolean }> {
+  const maxPages = opts.maxPages ?? 5;
+  const items: Array<Record<string, unknown>> = [];
+  let cursor = "";
+  let status = 0;
+  for (let page = 0; page < maxPages; page++) {
+    const q = `${basePath}${basePath.includes("?") ? "&" : "?"}limit=200` +
+      (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
+    const r = await call("GET", q);
+    status = r.status;
+    if (r.status !== 200) return { ok: false, status, items, pages: page + 1 };
+    const batch = ((r.json as Record<string, unknown>)?.[key] as Array<Record<string, unknown>>) || [];
+    items.push(...batch);
+    cursor = String((r.json as Record<string, unknown>)?.cursor || "");
+    if (!cursor) return { ok: true, status, items, pages: page + 1 };
+  }
+  return { ok: false, status, items, pages: maxPages, truncated: true };
+}
+
 function timingSafeEqualStr(aStr: string, bStr: string): boolean {
   const a = new TextEncoder().encode(aStr);
   const b = new TextEncoder().encode(bStr);
@@ -1063,11 +1769,16 @@ function timingSafeEqualStr(aStr: string, bStr: string): boolean {
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
 }
-function tokenOk(req: Request, url: URL): boolean {
+function tokenOk(req: Request): boolean {
   if (!TOKEN) return false;
   const h = req.headers.get("x-relay-token") || "";
-  const q = url.searchParams.get("token") || "";
-  return timingSafeEqualStr(h || q, TOKEN);
+  const b = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  // Header/Bearer only: query-string tokens leak via logs, referrers and run
+  // metadata (audit 2026-12-18 arena-416b549b, "do not expose a token in URLs").
+  return timingSafeEqualStr(h || b, TOKEN);
+}
+function tokenConfigured(): boolean {
+  return Boolean(TOKEN);
 }
 
 // ---------- DraftKings adapter (ported from relay/api/dk.js; fixture-tested) ----------
@@ -1143,8 +1854,75 @@ interface DkResult extends Partial<DkParsed> {
   attempts?: Array<Record<string, unknown>>;
 }
 
+/**
+ * Parse the odds block for one game inside a league/week-page render.
+ *
+ * Observed layout (data/demo_exec/capture_dk_nfl_2026-12-17T1553Z.md):
+ *   [away team link](.../event/<slug>/<id>) at [home team link](.../event/...)
+ *   <spread> <juice> "O <line>" <glued: over juice + away ML>
+ *   <spread> <juice> "U <line>" <glued: under juice + home ML>
+ *   [SGP](.../event/...) ... [More Bets](.../event/...)
+ * Anchored between the 2nd and LAST occurrence of the event URL so we never
+ * read another game's row. Fails closed on any layout deviation.
+ */
+function parseWeekPage(rendered: string, slug: string, eventId: string): DkParsed | null {
+  if (typeof rendered !== "string" || !slug || !eventId) return null;
+  const needle = `/event/${slug}/${eventId}`;
+  const idxs: number[] = [];
+  let i = rendered.indexOf(needle);
+  while (i >= 0) { idxs.push(i); i = rendered.indexOf(needle, i + 1); }
+  if (idxs.length < 3) return null; // team links + at least one trailing link
+  const from = idxs[1];
+  const to = idxs[idxs.length - 1];
+  if (to <= from) return null;
+  const tokens = tokenize(rendered.slice(from, to));
+  let iO = -1;
+  let iU = -1;
+  tokens.forEach((t, idx) => {
+    if (/^[Oo]\s*\d/.test(t)) iO = idx;
+    if (/^[Uu]\s*\d/.test(t)) iU = idx;
+  });
+  if (iO < 0 || iU < 0 || iU < iO) return null;
+  if (tokens.length < iU + 3) return null;
+  const overJuice = americanFromToken(tokens[iO + 1]);
+  const mlAway = americanFromToken(tokens[iO + 2]);
+  const underJuice = americanFromToken(tokens[iU + 1]);
+  const mlHome = americanFromToken(tokens[iU + 2]);
+  if (!overJuice || !mlAway || !underJuice || !mlHome) return null;
+  if (mlAway === mlHome) return null;
+  return { away_ml: mlAway, home_ml: mlHome, layout: "week_page_v1" };
+}
+
+/**
+ * Fallback page paths for a map row, observed-only:
+ *  - NFL: the week-15 odds page was observed carrying moneylines for every
+ *    mapped Dec 19/20 game while EVENT pages rendered empty values (fixture
+ *    dk_nfl_render_failure + execute-dry 2026-12-17T1554Z parsed:false x3).
+ *    The "page/nfl-odds-week-15" path is date-specific and fails closed
+ *    (404 -> parse null) once the season rolls to week 16.
+ *  - Otherwise: the row's own dk_source (observed on the map row).
+ */
+function dkFallbackPaths({ league, source }: { league?: string; source?: string }): string[] {
+  const paths: string[] = [];
+  if (league === "NFL") paths.push("page/nfl-odds-week-15");
+  if (source && /^((page|leagues)\/[A-Za-z0-9._/-]+)$/.test(source)) paths.push(source);
+  return [...new Set(paths)];
+}
+
+// Per-invocation cache so one rendered page serves every row in a cycle.
+const WEEK_CACHE = new Map<string, { text: string; at: number }>();
+const WEEK_CACHE_TTL_MS = 120_000;
+
+function weekCacheGet(path: string): string | null {
+  const hit = WEEK_CACHE.get(path);
+  if (!hit) return null;
+  if (Date.now() - hit.at > WEEK_CACHE_TTL_MS) { WEEK_CACHE.delete(path); return null; }
+  return hit.text;
+}
+
 async function fetchDkMoneyline(
-  spec: { slug: string; eventId: string; awayAnchor: string; homeAnchor: string },
+  spec: { slug: string; eventId: string; awayAnchor: string; homeAnchor: string;
+    league?: string; source?: string; skipEventPage?: boolean },
   opts: { attempts?: number; timeoutMs?: number; deadline?: number } = {},
 ): Promise<DkResult> {
   const attempts = opts.attempts ?? 2;
@@ -1152,24 +1930,57 @@ async function fetchDkMoneyline(
   const deadline = opts.deadline ?? Date.now() + DK_CYCLE_BUDGET_MS;
   const target = `https://sportsbook.draftkings.com/event/${spec.slug}/${spec.eventId}?category=odds&subcategory=game-lines`;
   const attemptsMade: Array<Record<string, unknown>> = [];
-  for (let i = 0; i < attempts; i++) {
-    if (Date.now() > deadline && i > 0) break;
-    const cb = `${Date.now()}${i}`;
-    const readerUrl = `https://r.jina.ai/${target}&cb=${cb}`;
-    try {
-      const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
-      const text = await r.text();
-      if (!r.ok) { attemptsMade.push({ attempt: i + 1, http: r.status }); continue; }
-      const parsed = parseGameLines(text, spec.awayAnchor, spec.homeAnchor) ||
-        parseCompactRow(text, spec.slug, spec.eventId);
-      if (parsed) {
-        return { ...parsed, source_url: target, reader_url: readerUrl, attempts: attemptsMade.concat([{ attempt: i + 1, ok: true }]) };
+  if (!spec.skipEventPage) {
+    for (let i = 0; i < attempts; i++) {
+      if (Date.now() > deadline && i > 0) break;
+      const cb = `${Date.now()}${i}`;
+      const readerUrl = `https://r.jina.ai/${target}&cb=${cb}`;
+      try {
+        const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
+        const text = await r.text();
+        if (!r.ok) { attemptsMade.push({ attempt: i + 1, http: r.status }); continue; }
+        const parsed = parseGameLines(text, spec.awayAnchor, spec.homeAnchor) ||
+          parseCompactRow(text, spec.slug, spec.eventId);
+        if (parsed) {
+          return { ...parsed, source_url: target, reader_url: readerUrl, attempts: attemptsMade.concat([{ attempt: i + 1, ok: true }]) };
+        }
+        attemptsMade.push({ attempt: i + 1, ok: true, parsed: false });
+      } catch (e) {
+        attemptsMade.push({ attempt: i + 1, error: String((e as Error)?.message ?? e).slice(0, 120) });
       }
-      attemptsMade.push({ attempt: i + 1, ok: true, parsed: false });
-    } catch (e) {
-      attemptsMade.push({ attempt: i + 1, error: String((e as Error)?.message ?? e).slice(0, 120) });
+      await new Promise((res) => setTimeout(res, 1000 * (i + 1)));
     }
-    await new Promise((res) => setTimeout(res, 1000 * (i + 1)));
+  }
+
+  // League/week-page fallback (observed to carry moneylines when the event
+  // page does not). Cached across rows for the same page.
+  for (const path of dkFallbackPaths({ league: spec.league, source: spec.source })) {
+    if (Date.now() > deadline) { attemptsMade.push({ fallback: path, skipped: "deadline" }); break; }
+    const pageUrl = `https://sportsbook.draftkings.com/${path}`;
+    let text = weekCacheGet(path);
+    let readerUrl = `cached:${path}`;
+    if (!text) {
+      // Query-less targets need '?' before the cache-buster: appending '&cb='
+      // would become part of the PATH and DK would serve a 404 page (observed
+      // live 2026-12-17T16:40Z: both fallbacks fetched ok, parsed:false).
+      const sep = pageUrl.includes('?') ? '&' : '?';
+      readerUrl = `https://r.jina.ai/${pageUrl}${sep}cb=${Date.now()}`;
+      try {
+        const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
+        if (!r.ok) { attemptsMade.push({ fallback: path, http: r.status }); continue; }
+        text = await r.text();
+        WEEK_CACHE.set(path, { text, at: Date.now() });
+      } catch (e) {
+        attemptsMade.push({ fallback: path, error: String((e as Error)?.message ?? e).slice(0, 120) });
+        continue;
+      }
+    }
+    const parsed = parseWeekPage(text, spec.slug, spec.eventId);
+    if (parsed) {
+      return { ...parsed, source_url: pageUrl, reader_url: readerUrl,
+        attempts: attemptsMade.concat([{ fallback: path, ok: true, layout: parsed.layout }]) };
+    }
+    attemptsMade.push({ fallback: path, ok: true, parsed: false });
   }
   return { null: true, source_url: target, attempts: attemptsMade };
 }
@@ -1220,6 +2031,12 @@ function evaluateCandidates(
     const yesAsk = Number(m.yes_ask_dollars);
     const noAsk = Number(m.no_ask_dollars);
     const yesSize = Number(m.yes_ask_size_fp || 0);
+    // NO-side depth: a NO buy at no_ask matches resting YES bids, so the
+    // available size is yes_bid_size_fp (no_ask = 1 - yes_bid, verified on a
+    // verbatim capture: data/demo_exec/capture_kxnbagame_2026-12-17T1553Z.json).
+    // Audit 2026-12-18 (arena-416b549b): sizing NO off yes_ask_size_fp was
+    // reading the wrong side of the book.
+    const yesBidSize = Number(m.yes_bid_size_fp || 0);
     if (!(yesAsk >= PRICE_BAND[0] && yesAsk <= PRICE_BAND[1])) { out.notes.push(`band:${team}`); continue; }
     const p = pm[side];
 
@@ -1233,8 +2050,8 @@ function evaluateCandidates(
     }
     const edgeNo = (1 - p) - noAsk - takerFeePerContract(noAsk);
     if (edgeNo >= NET_THRESHOLD) {
-      const c = sizeFor(noAsk, yesSize);
-      if (c >= 1 && yesSize >= MIN_BOOK) {
+      const c = sizeFor(noAsk, yesBidSize);
+      if (c >= 1 && yesBidSize >= MIN_BOOK) {
         out.candidates.push({ kind: "NO", team, ticker: m.ticker as string, price: noAsk, size: c,
           p_dk: p, edge_net: Number(edgeNo.toFixed(4)), side: "ask", limit: Number((1 - noAsk).toFixed(4)) });
       } else out.notes.push(`size_no:${team}:${c}`);
@@ -1271,21 +2088,26 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
   report.gates.balance_ok = bal.status === 200 && Number.isFinite(balance) && balance >= MAX_ORDER_USD;
   if (!report.gates.balance_ok) report.refusals.push(`balance:${bal.status}:${Number.isFinite(balance) ? balance : "na"}`);
 
-  const pos = await call("GET", "/portfolio/positions?limit=200");
-  const positions = ((pos.json as Record<string, unknown>)?.positions as Array<Record<string, unknown>>) || [];
-  const openContracts = positions.reduce((s, p) =>
+  const posRes = await fetchAllPages("/portfolio/positions", "positions");
+  report.gates.positions_http = posRes.status;
+  report.gates.positions_pages = posRes.pages;
+  const openContracts = posRes.items.reduce((s, p) =>
     s + Number((p.position as Record<string, unknown>)?.open_count ?? p.open_count ?? 0), 0);
-  report.gates.positions_http = pos.status;
   report.gates.open_contracts = openContracts;
-  report.gates.positions_cap_ok = pos.status === 200 && openContracts < MAX_OPEN_CONTRACTS;
-  if (!report.gates.positions_cap_ok) report.refusals.push(`positions_cap:${openContracts}`);
+  report.gates.positions_cap_ok = posRes.ok && openContracts < MAX_OPEN_CONTRACTS;
+  if (!report.gates.positions_cap_ok) report.refusals.push(`positions_cap:${posRes.ok ? openContracts : `http:${posRes.status}`}`);
 
-  const ord = await call("GET", "/portfolio/orders?limit=200");
-  const existingIds = new Set(
-    (((ord.json as Record<string, unknown>)?.orders as Array<Record<string, unknown>>) || [])
-      .map((o) => String(o.client_order_id ?? "")),
-  );
-  report.gates.orders_http = ord.status;
+  const ordRes = await fetchAllPages("/portfolio/orders", "orders");
+  report.gates.orders_http = ordRes.status;
+  report.gates.orders_pages = ordRes.pages;
+  if (!ordRes.ok) {
+    // Fail closed: without the full order history the one-order-per-market
+    // dedup set is incomplete, so no candidate may be evaluated for submission.
+    report.refusals.push(`orders_http:${ordRes.status}${ordRes.truncated ? ":truncated" : ""}`);
+    report.ok = true;
+    return report;
+  }
+  const existingIds = new Set(ordRes.items.map((o) => String(o.client_order_id ?? "")));
 
   const series = ["KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME"];
   const eventsByTicker: Record<string, EventRec> = {};
@@ -1303,7 +2125,8 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
       return occ > now + PREGAME_BUFFER_S * 1000;
     })
     .sort((a: { event: EventRec }, b: { event: EventRec }) =>
-      Date.parse(a.event.occurrence_datetime || "0") - Date.parse(b.event.occurrence_datetime || "0"));
+      Date.parse(a.event.occurrence_datetime || (a.event.markets?.[0]?.occurrence_datetime as string) || "0") -
+      Date.parse(b.event.occurrence_datetime || (b.event.markets?.[0]?.occurrence_datetime as string) || "0"));
 
   let dkFetches = 0;
   const day = new Date(now).toISOString().slice(0, 10);
@@ -1314,9 +2137,19 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
     const alreadyOrdered = [...existingIds].some((id) => id.startsWith(`xv1:${event.event_ticker}:`));
     if (alreadyOrdered) { report.refusals.push(`already_ordered_today:${event.event_ticker}`); continue; }
     dkFetches++;
+    // NFL event pages systematically render without odds values (fixture
+    // dk_nfl_render_failure; execute-dry 2026-12-17T1554Z parsed:false x3), so
+    // skip straight to the observed league/week-page channel for NFL rows.
     const dk = await fetchDkMoneyline(
       { slug: row.dk_slug as string, eventId: row.dk_event_id as string,
-        awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string },
+        awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string,
+        league: row.league as string, source: row.dk_source as string,
+        // NCAAF event pages have systematically rendered without parseable
+        // odds since 2026-12-17T1554Z (execute-dry attempts parsed:false x2-x3
+        // every cycle) while the league/week page parses (week_page_v1 observed
+        // 2026-12-18T02:22Z and 02:24Z). Same channel fix class as the NFL
+        // skip above — signal, thresholds, universe and sizing are untouched.
+        skipEventPage: row.league === "NFL" || row.league === "NCAAF" },
       { deadline },
     );
     report.dk.push({ event: event.event_ticker, dk_event: row.dk_event_id,
@@ -1334,6 +2167,13 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
   report.gates.signal_present = Boolean(pick);
   if (!pick) { report.refusals.push("no_qualifying_signal"); report.ok = true; return report; }
   if (!report.gates.balance_ok || !report.gates.positions_cap_ok) { report.ok = true; return report; }
+  // Cap must hold for current PLUS proposed exposure (audit 2026-12-18:
+  // testing only the current count let open=29 + size=10 reach 39 > 30).
+  if (openContracts + pick.size > MAX_OPEN_CONTRACTS) {
+    report.refusals.push(`positions_cap_proposed:${openContracts}+${pick.size}`);
+    report.ok = true;
+    return report;
+  }
 
   const cid = orderId(pick.event_ticker, pick.team, pick.kind, day);
   const body = {
@@ -1342,7 +2182,11 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
     side: pick.side,
     count: pick.size.toFixed(2),
     price: pick.limit.toFixed(4),
-    time_in_force: "good_till_canceled",
+    // Marketable limit that must cross now: IOC fills what the book can take
+    // and cancels the rest, so no order can rest into game time (audit
+    // 2026-12-18 GTC finding). Enum verified in-repo against the v2 schema
+    // tests (tests/test_kalshi_v2_schema.py, tests/test_kalshi_order_schema.py).
+    time_in_force: "immediate_or_cancel",
     self_trade_prevention_type: "taker_at_cross",
     post_only: false,
     cancel_order_on_pause: false,
@@ -1366,8 +2210,8 @@ function corsHeaders(origin: string | null): Record<string, string> {
   const allow = origin && (ALLOWED_ORIGINS.includes("*") || ALLOWED_ORIGINS.includes(origin))
     ? origin : ALLOWED_ORIGINS.includes("*") ? "*" : "";
   const h: Record<string, string> = {
-    "access-control-allow-headers": "x-relay-token, content-type",
-    "access-control-allow-methods": "GET, OPTIONS",
+    "access-control-allow-headers": "x-relay-token, authorization, content-type",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     vary: "Origin",
   };
   if (allow) h["access-control-allow-origin"] = allow;
@@ -1383,8 +2227,16 @@ function json(req: Request, status: number, body: unknown): Response {
 Deno.serve(async (req: Request): Promise<Response> => {
   const url = new URL(req.url);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req.headers.get("origin")) });
-  if (req.method !== "GET") return json(req, 405, { error: "GET only" });
   const action = url.searchParams.get("action") || "health";
+  // execute is the only state-changing action: POST only (audit 2026-12-18:
+  // a GET route is reachable by links, crawlers and prefetchers).
+  if (action === "execute" && req.method !== "POST") {
+    return json(req, 405, {
+      error: "execute requires POST",
+      hint: 'POST JSON {"dry_run":true} or {"dry_run":false,"max":1}; GET is read-only',
+    });
+  }
+  if (action !== "execute" && req.method !== "GET") return json(req, 405, { error: "GET only (execute uses POST)" });
 
   if (action === "health") {
     return json(req, 200, {
@@ -1437,18 +2289,32 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     if (action === "execute") {
-      const dryRun = url.searchParams.get("dry_run") === "1" || url.searchParams.get("mode") === "dry";
+      // POST only; token enforced when configured (fail-open only while no
+      // XV3_RELAY_TOKEN exists, and every report then says so via auth_mode).
+      if (tokenConfigured() && !tokenOk(req)) {
+        return json(req, 401, { error: "relay_token_required", hint: "x-relay-token header or Authorization: Bearer" });
+      }
+      let body: Record<string, unknown> = {};
+      if (req.method === "POST") {
+        try { body = (await req.json()) as Record<string, unknown>; } catch { body = {}; }
+      }
+      // Fail closed to DRY: live placement requires an explicit body
+      // {"dry_run": false} (prereg risk control dry_run_default_until_
+      // first_verified_cycle; audit 2026-12-18 "default can reach the order POST").
+      const explicitLive = body.dry_run === false || body.dry_run === "0";
+      const dryRun = !explicitLive;
       // max=N caps DraftKings renders this run (1..3) so a cycle fits within
       // caller timeouts; the daily dedupe gate still applies afterwards.
-      const maxFetches = Math.min(Math.max(Number(url.searchParams.get("max")) || MAX_DK_FETCHES_PER_CYCLE, 1), MAX_DK_FETCHES_PER_CYCLE);
+      const maxFetches = Math.min(Math.max(Number(body.max || url.searchParams.get("max")) || MAX_DK_FETCHES_PER_CYCLE, 1), MAX_DK_FETCHES_PER_CYCLE);
       const result = await runExecute({ dryRun, maxFetches });
+      result.auth_mode = tokenConfigured() ? "token" : "unauthenticated_token_unset";
       return json(req, 200, result);
     }
 
     const PRIVATE = ["balance", "positions", "orders", "fills", "settlements"];
     if (PRIVATE.includes(action)) {
       if (!configured()) return json(req, 503, { error: "relay_not_configured" });
-      if (!tokenOk(req, url)) return json(req, 401, { error: "relay_token_required", hint: "x-relay-token header or ?token=" });
+      if (!tokenOk(req)) return json(req, 401, { error: "relay_token_required", hint: "x-relay-token header or Authorization: Bearer" });
       const limit = Math.min(Number(url.searchParams.get("limit") || 50) || 50, 200);
       const path = action === "balance" ? "/portfolio/balance"
         : action === "positions" ? "/portfolio/positions"

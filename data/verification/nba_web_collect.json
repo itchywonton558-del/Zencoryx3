@@ -1,0 +1,49 @@
+{
+ "generated_at": "2026-12-18T20:38:39Z",
+ "injuries": {
+  "changes_vs_prev": 0,
+  "errors": [],
+  "generated_at": "2026-12-18T20:38:37Z",
+  "hub_ok": true,
+  "hub_sha256": "e6242ab500693d1da00e854ee0b116e87c3f959f2c26bb75f827953633403c93",
+  "latest_revision": "2026-12-18 03:30 PM ET",
+  "pdfs_seen": 63,
+  "previous_revision": "2026-12-18 03:15 PM ET",
+  "rows_latest": 142,
+  "stored_this_run": 4
+ },
+ "results": {
+  "finals_checked_this_run": 0,
+  "flags_this_run": 0,
+  "generated_at": "2026-12-18T20:38:36Z",
+  "new_verified_this_run": 0,
+  "pages": {
+   "https://www.nba.com/games": {
+    "bytes": 530984,
+    "error": "",
+    "ok": true,
+    "retrieved_at": "2026-12-18T20:38:36Z",
+    "sha256": "090a970a53e490f2cc02262831c4e0c8915bc5bf47820b67c4f7d176b4c800a3",
+    "status": 200
+   },
+   "https://www.nba.com/games?date=2026-12-17": {
+    "bytes": 358421,
+    "error": "",
+    "ok": true,
+    "retrieved_at": "2026-12-18T20:38:37Z",
+    "sha256": "238cff2fb9c48227bd99cee1335d9397e2d9bb81a8ad3da247de60b6f763b8d8",
+    "status": 200
+   },
+   "https://www.nba.com/games?date=2026-12-18": {
+    "bytes": 531277,
+    "error": "",
+    "ok": true,
+    "retrieved_at": "2026-12-18T20:38:37Z",
+    "sha256": "eafe0c94d9f0d627e4bcea33bc888cfef6d1ce5009fecdfd5d4654d6a7096289",
+    "status": 200
+   }
+  },
+  "rows_total": 393,
+  "upcoming": 12
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "strategy_id": "player-props-minutes-v1",
+  "version": 1,
+  "registered_at_utc": "2026-12-17T00:03:42Z",
+  "registration_status": "locked_pre_bet",
+  "first_bet_at_utc": null,
+  "eligible_for_trading": false,
+  "universe": {
+    "competitions": ["NBA", "NFL", "NCAA men's college football", "NCAA women's basketball", "NCAA men's basketball"],
+    "markets": ["pregame player points/rebounds/assists where the official box score supports the exact statistic; other player-stat markets only after their official definition is versioned"],
+    "exclusions": ["in-play props", "missing or stale two-sided DraftKings price", "players without an official game log", "uncertain availability", "props without exact market-specific settlement terms", "competition/season not covered by an official source"],
+    "time_rule": "Only reports and game logs retrieved before scheduled start may enter the forecast; do not backfill post-start injury information."
+  },
+  "hypothesis": "A minutes/opportunity-first player distribution with explicit rotation redistribution can improve on a price-only baseline out of sample, but only when availability, recent logs, opponent, and the exact sportsbook line are independently sourced and the edge persists after multiple-testing and correlation controls. A 9-of-last-10 trend is a descriptive filter, not evidence of predictive value or profitability.",
+  "signal": {
+    "availability": "Use official injury status and revision time. Treat unknown status as unknown, not active. For each team, estimate top-eight minutes/shares and redistribute the absent player's expected share across named replacements using only prior games and official availability.",
+    "estimators": [
+      "Estimator 1: player opportunity/production distribution conditional on official expected minutes or snaps, opponent, and role; fitted on earlier games only.",
+      "Estimator 2: independently calibrated market-anchored player outcome probability using the exact timestamped line and closing price, with weights learned by earlier rolling-origin out-of-sample log loss."
+    ],
+    "headline": "Show both estimator probabilities, their signed/absolute disagreement, and rotation availability as a separate column. Any blend is secondary and only uses locked out-of-sample loss weights.",
+    "edge_definition": "Calibrated over/under probability minus de-vigged two-sided DraftKings implied probability at the exact same player, statistic, line, and timestamp.",
+    "minimum_absolute_edge_probability": 0.05,
+    "maximum_estimator_probability_disagreement": 0.10,
+    "team_luck_noise_band_z": 2.0,
+    "required_direction_agreement": true,
+    "recent_form_display": "Show last-10 hit count only with the official game-log rows, sample size, and opponent; never use 9/10 alone as a pick rule.",
+    "team_luck_rule": "Publish schedule-adjusted team residual luck z-scores; block any strategy/pick dependent on a team outside |z| <= 2.0."
+  },
+  "validation_gates": {
+    "minimum_time_ordered_oos_settled_bets": 500,
+    "minimum_distinct_seasons": 3,
+    "minimum_bootstrap_roi_95pct_lower_bound_after_vig_and_fees": 0.0,
+    "must_beat_closing_market_log_loss": true,
+    "must_pass_calibration_and_leakage_tests": true,
+    "must_pass_injury_revision_and_rotation_coverage": true,
+    "must_pass_provenance_and_freshness_gates": true,
+    "must_adjust_for_multiple_testing": true,
+    "selection_policy": "Any missing official player log, opponent, price, market rule, or availability report blocks the pick; no interpolation or inferred status."
+  },
+  "risk": {
+    "stake": "Quarter-Kelly at most, capped at 1.0% of paper bankroll per position.",
+    "daily_loss_stop_fraction": 0.02,
+    "exposure": "Group same-game and same-player exposures; cap aggregate risk before slate start using prior-only measured correlations."
+  },
+  "settlement_rule": {
+    "scope": "Internal paper test only; use the exact official statistic and do not claim equivalence to DraftKings rules.",
+    "source": "Official final box score for the exact game ID, plus the pre-registered market-stat definition saved with the pick.",
+    "over_under": "The selected side wins when the official statistic is respectively greater than or less than the exact line; equality is a push.",
+    "no_appearance": "If the official box score establishes the player did not participate, void and refund the paper stake. If participation or statistic is not verifiable, leave unsettled.",
+    "postponed_cancelled_or_corrected": "Void postponed/cancelled games; record official corrections as append-only settlement revisions.",
+    "timestamp_rule": "Seal exact player, opponent, event, statistic, line, price, injury-report revision, source hashes, and pick hash before start."
+  },
+  "known_blockers_at_registration": ["No official injury PDFs/diffs, player logs, rotation shares, DraftKings prices, opponent records, or settlement-rule pages are loaded."],
+  "change_policy": "Any material change requires a separately hashed strategy version registered before its first wager."
+}

@@ -20,11 +20,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: "Install (union requirements: flask/numpy/pandas/pynacl + cryptography)"
         run: python -m pip install --quiet -r requirements.txt
 
       - name: Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)
         run: python -m pytest tests/ python/tests -q
+
+      - name: "Relay engine tests (XVENUE_ML_v1 parsers, fees, gates, fallback)"
+        run: node --test relay/tests/engine.test.js
 
       - name: Preregistrations still verify
         run: python -m pipeline.cli prereg
@@ -38,14 +45,35 @@ jobs:
       - name: Falsification harness (quick) — the gates must be able to say no
         run: python3 tools/falsify.py --quick --out /tmp/falsification_ci.json
 
+      - name: Signal Desk JavaScript syntax
+        run: node --check assets/site.js
+
+      - name: Signal Desk implementation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Signal Desk compilation, ledger, and source checks
+        run: |
+          python -m py_compile src/strategy_engine.py src/evidence_engine.py src/paper_simulator.py tools/ledger.py tools/archive_injury_report.py tools/refresh_preflight.py tools/build_site.py tools/check_site.py
+          python tools/ledger.py verify
+          python tools/check_site.py
+
+      - name: Signal Desk local artifact build
+        run: python tools/build_site.py --output _site
+
       - name: Earlier sessions' link check + public-artifact staging still passes
         run: python python/site_check.py
 
       - name: Install the headless browser harness
         run: npm install --no-save --no-audit --no-fund jsdom
 
+      - name: Signal Desk pages render headlessly without external network requests
+        run: node tools/smoke_signal_desk.mjs
+
       - name: Every page renders headlessly (catches a table that throws on the first row)
         run: node tools/smoke_pages.mjs
+
+      - name: Tracker page charts the real capture and refuses the fixture
+        run: node tools/assert_kalshi_tracker.mjs
 
       - name: The ledger re-verifies in a browser, not just in Python
         run: node tools/verify_ledger_browser.mjs

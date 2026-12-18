@@ -1,16 +1,19 @@
 /* Zencoryx3 Kalshi DEMO relay router.
  *
- * GET /api/demo?action=health
- * GET /api/demo?action=execute[&dry_run=1]          gated XVENUE_ML_v1 engine (not steerable)
- * GET /api/demo?action=balance|positions|orders|fills|settlements   (auth: x-relay-token or ?token=)
- * GET /api/demo?action=markets&series=KXNBAGAME&status=open         (public)
- * GET /api/demo?action=events&series=KXNFLGAME&limit=20             (public)
- * GET /api/demo?action=market|orderbook&ticker=...                  (public)
+ * GET  /api/demo?action=health
+ * POST /api/demo?action=execute[&dry_run=1]       gated XVENUE_ML_v1 engine (not steerable);
+ *                                                 body JSON {dry_run, max}. State-changing, so
+ *                                                 POST only. If RELAY_TOKEN is configured the
+ *                                                 x-relay-token / Bearer header is required.
+ * GET  /api/demo?action=balance|positions|orders|fills|settlements   (auth: x-relay-token header)
+ * GET  /api/demo?action=markets&series=KXNBAGAME&status=open         (public)
+ * GET  /api/demo?action=events&series=KXNFLGAME&limit=20             (public)
+ * GET  /api/demo?action=market|orderbook&ticker=...                  (public)
  *
  * Demo environment only. Official docs: https://docs.kalshi.com/getting_started/api_environments
  */
 'use strict';
-const { call, cors, tokenOk, configured, tradesEnabled, DEMO_BASE } = require('./_lib');
+const { call, cors, tokenOk, tokenConfigured, configured, tradesEnabled, DEMO_BASE } = require('./_lib');
 const { runExecute } = require('../execute');
 
 const PUBLIC_ACTIONS = new Set(['markets', 'market', 'events', 'orderbook']);
@@ -19,8 +22,21 @@ const PRIVATE_ACTIONS = new Set(['balance', 'positions', 'orders', 'fills', 'set
 module.exports = async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
-  if (req.method !== 'GET') { res.status(405).json({ error: 'GET only' }); return; }
   const action = String((req.query && req.query.action) || 'health');
+
+  // execute is the only state-changing action: POST only (audit 2026-12-18:
+  // a GET route is reachable by links, crawlers and prefetchers).
+  if (action === 'execute' && req.method !== 'POST') {
+    res.status(405).json({
+      error: 'execute requires POST',
+      hint: 'POST JSON {"dry_run":true} or {"dry_run":false,"max":1}; GET is read-only',
+    });
+    return;
+  }
+  if (action !== 'execute' && req.method !== 'GET') {
+    res.status(405).json({ error: 'GET only (execute uses POST)' });
+    return;
+  }
 
   if (action === 'health') {
     res.status(200).json({
@@ -66,16 +82,29 @@ module.exports = async (req, res) => {
 
     if (action === 'execute') {
       // Capped, pre-registered demo execution. Caller cannot steer ticker/side/size.
-      const dryRun = String((req.query && req.query.dry_run) || '') === '1'
-        || String((req.query && req.query.mode) || '') === 'dry';
-      const result = await runExecute({ dryRun });
+      // POST only; token enforced when configured (fail-open only while no
+      // RELAY_TOKEN exists, and every report then says so via auth_mode).
+      const body = (req.body && typeof req.body === 'object') ? req.body : {};
+      // Fail closed to DRY: live placement requires an explicit body
+      // {"dry_run": false} (prereg risk control dry_run_default_until_
+      // first_verified_cycle; audit 2026-12-18 "default can reach the order POST").
+      const explicitLive = body.dry_run === false || body.dry_run === '0';
+      const dryRun = !explicitLive;
+      const tokenOn = tokenConfigured();
+      if (tokenOn && !tokenOk(req)) {
+        res.status(401).json({ error: 'relay_token_required', hint: 'x-relay-token header or Authorization: Bearer' });
+        return;
+      }
+      const max = Math.min(Math.max(Number(body.max || (req.query && req.query.max)) || 4, 1), 4);
+      const result = await runExecute({ dryRun, maxDkFetches: max });
+      result.auth_mode = tokenOn ? 'token' : 'unauthenticated_token_unset';
       res.status(200).json(result);
       return;
     }
 
     if (PRIVATE_ACTIONS.has(action)) {
       if (!configured()) { res.status(503).json({ error: 'relay_not_configured', detail: 'Set KALSHI_KEY_ID and KALSHI_PRIVATE_KEY in Vercel env vars' }); return; }
-      if (!tokenOk(req)) { res.status(401).json({ error: 'relay_token_required', hint: 'x-relay-token header or ?token=' }); return; }
+      if (!tokenOk(req)) { res.status(401).json({ error: 'relay_token_required', hint: 'x-relay-token header or Authorization: Bearer' }); return; }
       const limit = Math.min(Number((req.query && req.query.limit) || 50) || 50, 200);
       const path = action === 'balance' ? '/portfolio/balance'
         : action === 'positions' ? '/portfolio/positions'

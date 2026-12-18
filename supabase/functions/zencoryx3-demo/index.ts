@@ -1,8 +1,9 @@
 /* Zencoryx3 XVENUE_ML_v1 demo relay — Supabase Edge Function (Deno).
  *
  * Same contract as relay/api/demo.js (Vercel port):
- *   GET ?action=health | execute[&dry_run=1] | markets | events | market | orderbook
- *   GET ?action=balance|positions|orders|fills|settlements  (auth: x-relay-token or ?token=)
+ *   GET  ?action=health | markets | events | market | orderbook
+ *   POST ?action=execute  body {dry_run, max}   (auth: x-relay-token/Bearer iff XV3_RELAY_TOKEN set)
+ *   GET  ?action=balance|positions|orders|fills|settlements  (auth: x-relay-token/Bearer)
  *
  * Pre-registration: strategies/demo_lab/xvenue_ml_v1.json
  *   sha256 5c65dcd5bd8892eb7b25776188a81bf3bb98308af3e0862aed9a257d6ea345e1 (FROZEN)
@@ -123,6 +124,32 @@ async function call(
   return { status: r.status, json, text };
 }
 
+/** Fetch every page of a list endpoint; fail closed on any non-200 or truncation.
+ *  Cursor contract verified in-repo: responses carry `cursor`, requests take
+ *  `cursor=` (tests/test_kalshi_client.py, tests/test_kalshi_live.py). */
+async function fetchAllPages(
+  basePath: string,
+  key: string,
+  opts: { maxPages?: number } = {},
+): Promise<{ ok: boolean; status: number; items: Array<Record<string, unknown>>; pages: number; truncated?: boolean }> {
+  const maxPages = opts.maxPages ?? 5;
+  const items: Array<Record<string, unknown>> = [];
+  let cursor = "";
+  let status = 0;
+  for (let page = 0; page < maxPages; page++) {
+    const q = `${basePath}${basePath.includes("?") ? "&" : "?"}limit=200` +
+      (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
+    const r = await call("GET", q);
+    status = r.status;
+    if (r.status !== 200) return { ok: false, status, items, pages: page + 1 };
+    const batch = ((r.json as Record<string, unknown>)?.[key] as Array<Record<string, unknown>>) || [];
+    items.push(...batch);
+    cursor = String((r.json as Record<string, unknown>)?.cursor || "");
+    if (!cursor) return { ok: true, status, items, pages: page + 1 };
+  }
+  return { ok: false, status, items, pages: maxPages, truncated: true };
+}
+
 function timingSafeEqualStr(aStr: string, bStr: string): boolean {
   const a = new TextEncoder().encode(aStr);
   const b = new TextEncoder().encode(bStr);
@@ -131,11 +158,16 @@ function timingSafeEqualStr(aStr: string, bStr: string): boolean {
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
 }
-function tokenOk(req: Request, url: URL): boolean {
+function tokenOk(req: Request): boolean {
   if (!TOKEN) return false;
   const h = req.headers.get("x-relay-token") || "";
-  const q = url.searchParams.get("token") || "";
-  return timingSafeEqualStr(h || q, TOKEN);
+  const b = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  // Header/Bearer only: query-string tokens leak via logs, referrers and run
+  // metadata (audit 2026-12-18 arena-416b549b, "do not expose a token in URLs").
+  return timingSafeEqualStr(h || b, TOKEN);
+}
+function tokenConfigured(): boolean {
+  return Boolean(TOKEN);
 }
 
 // ---------- DraftKings adapter (ported from relay/api/dk.js; fixture-tested) ----------
@@ -211,8 +243,75 @@ interface DkResult extends Partial<DkParsed> {
   attempts?: Array<Record<string, unknown>>;
 }
 
+/**
+ * Parse the odds block for one game inside a league/week-page render.
+ *
+ * Observed layout (data/demo_exec/capture_dk_nfl_2026-12-17T1553Z.md):
+ *   [away team link](.../event/<slug>/<id>) at [home team link](.../event/...)
+ *   <spread> <juice> "O <line>" <glued: over juice + away ML>
+ *   <spread> <juice> "U <line>" <glued: under juice + home ML>
+ *   [SGP](.../event/...) ... [More Bets](.../event/...)
+ * Anchored between the 2nd and LAST occurrence of the event URL so we never
+ * read another game's row. Fails closed on any layout deviation.
+ */
+function parseWeekPage(rendered: string, slug: string, eventId: string): DkParsed | null {
+  if (typeof rendered !== "string" || !slug || !eventId) return null;
+  const needle = `/event/${slug}/${eventId}`;
+  const idxs: number[] = [];
+  let i = rendered.indexOf(needle);
+  while (i >= 0) { idxs.push(i); i = rendered.indexOf(needle, i + 1); }
+  if (idxs.length < 3) return null; // team links + at least one trailing link
+  const from = idxs[1];
+  const to = idxs[idxs.length - 1];
+  if (to <= from) return null;
+  const tokens = tokenize(rendered.slice(from, to));
+  let iO = -1;
+  let iU = -1;
+  tokens.forEach((t, idx) => {
+    if (/^[Oo]\s*\d/.test(t)) iO = idx;
+    if (/^[Uu]\s*\d/.test(t)) iU = idx;
+  });
+  if (iO < 0 || iU < 0 || iU < iO) return null;
+  if (tokens.length < iU + 3) return null;
+  const overJuice = americanFromToken(tokens[iO + 1]);
+  const mlAway = americanFromToken(tokens[iO + 2]);
+  const underJuice = americanFromToken(tokens[iU + 1]);
+  const mlHome = americanFromToken(tokens[iU + 2]);
+  if (!overJuice || !mlAway || !underJuice || !mlHome) return null;
+  if (mlAway === mlHome) return null;
+  return { away_ml: mlAway, home_ml: mlHome, layout: "week_page_v1" };
+}
+
+/**
+ * Fallback page paths for a map row, observed-only:
+ *  - NFL: the week-15 odds page was observed carrying moneylines for every
+ *    mapped Dec 19/20 game while EVENT pages rendered empty values (fixture
+ *    dk_nfl_render_failure + execute-dry 2026-12-17T1554Z parsed:false x3).
+ *    The "page/nfl-odds-week-15" path is date-specific and fails closed
+ *    (404 -> parse null) once the season rolls to week 16.
+ *  - Otherwise: the row's own dk_source (observed on the map row).
+ */
+function dkFallbackPaths({ league, source }: { league?: string; source?: string }): string[] {
+  const paths: string[] = [];
+  if (league === "NFL") paths.push("page/nfl-odds-week-15");
+  if (source && /^((page|leagues)\/[A-Za-z0-9._/-]+)$/.test(source)) paths.push(source);
+  return [...new Set(paths)];
+}
+
+// Per-invocation cache so one rendered page serves every row in a cycle.
+const WEEK_CACHE = new Map<string, { text: string; at: number }>();
+const WEEK_CACHE_TTL_MS = 120_000;
+
+function weekCacheGet(path: string): string | null {
+  const hit = WEEK_CACHE.get(path);
+  if (!hit) return null;
+  if (Date.now() - hit.at > WEEK_CACHE_TTL_MS) { WEEK_CACHE.delete(path); return null; }
+  return hit.text;
+}
+
 async function fetchDkMoneyline(
-  spec: { slug: string; eventId: string; awayAnchor: string; homeAnchor: string },
+  spec: { slug: string; eventId: string; awayAnchor: string; homeAnchor: string;
+    league?: string; source?: string; skipEventPage?: boolean },
   opts: { attempts?: number; timeoutMs?: number; deadline?: number } = {},
 ): Promise<DkResult> {
   const attempts = opts.attempts ?? 2;
@@ -220,24 +319,57 @@ async function fetchDkMoneyline(
   const deadline = opts.deadline ?? Date.now() + DK_CYCLE_BUDGET_MS;
   const target = `https://sportsbook.draftkings.com/event/${spec.slug}/${spec.eventId}?category=odds&subcategory=game-lines`;
   const attemptsMade: Array<Record<string, unknown>> = [];
-  for (let i = 0; i < attempts; i++) {
-    if (Date.now() > deadline && i > 0) break;
-    const cb = `${Date.now()}${i}`;
-    const readerUrl = `https://r.jina.ai/${target}&cb=${cb}`;
-    try {
-      const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
-      const text = await r.text();
-      if (!r.ok) { attemptsMade.push({ attempt: i + 1, http: r.status }); continue; }
-      const parsed = parseGameLines(text, spec.awayAnchor, spec.homeAnchor) ||
-        parseCompactRow(text, spec.slug, spec.eventId);
-      if (parsed) {
-        return { ...parsed, source_url: target, reader_url: readerUrl, attempts: attemptsMade.concat([{ attempt: i + 1, ok: true }]) };
+  if (!spec.skipEventPage) {
+    for (let i = 0; i < attempts; i++) {
+      if (Date.now() > deadline && i > 0) break;
+      const cb = `${Date.now()}${i}`;
+      const readerUrl = `https://r.jina.ai/${target}&cb=${cb}`;
+      try {
+        const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
+        const text = await r.text();
+        if (!r.ok) { attemptsMade.push({ attempt: i + 1, http: r.status }); continue; }
+        const parsed = parseGameLines(text, spec.awayAnchor, spec.homeAnchor) ||
+          parseCompactRow(text, spec.slug, spec.eventId);
+        if (parsed) {
+          return { ...parsed, source_url: target, reader_url: readerUrl, attempts: attemptsMade.concat([{ attempt: i + 1, ok: true }]) };
+        }
+        attemptsMade.push({ attempt: i + 1, ok: true, parsed: false });
+      } catch (e) {
+        attemptsMade.push({ attempt: i + 1, error: String((e as Error)?.message ?? e).slice(0, 120) });
       }
-      attemptsMade.push({ attempt: i + 1, ok: true, parsed: false });
-    } catch (e) {
-      attemptsMade.push({ attempt: i + 1, error: String((e as Error)?.message ?? e).slice(0, 120) });
+      await new Promise((res) => setTimeout(res, 1000 * (i + 1)));
     }
-    await new Promise((res) => setTimeout(res, 1000 * (i + 1)));
+  }
+
+  // League/week-page fallback (observed to carry moneylines when the event
+  // page does not). Cached across rows for the same page.
+  for (const path of dkFallbackPaths({ league: spec.league, source: spec.source })) {
+    if (Date.now() > deadline) { attemptsMade.push({ fallback: path, skipped: "deadline" }); break; }
+    const pageUrl = `https://sportsbook.draftkings.com/${path}`;
+    let text = weekCacheGet(path);
+    let readerUrl = `cached:${path}`;
+    if (!text) {
+      // Query-less targets need '?' before the cache-buster: appending '&cb='
+      // would become part of the PATH and DK would serve a 404 page (observed
+      // live 2026-12-17T16:40Z: both fallbacks fetched ok, parsed:false).
+      const sep = pageUrl.includes('?') ? '&' : '?';
+      readerUrl = `https://r.jina.ai/${pageUrl}${sep}cb=${Date.now()}`;
+      try {
+        const r = await fetch(readerUrl, { signal: AbortSignal.timeout(timeoutMs) });
+        if (!r.ok) { attemptsMade.push({ fallback: path, http: r.status }); continue; }
+        text = await r.text();
+        WEEK_CACHE.set(path, { text, at: Date.now() });
+      } catch (e) {
+        attemptsMade.push({ fallback: path, error: String((e as Error)?.message ?? e).slice(0, 120) });
+        continue;
+      }
+    }
+    const parsed = parseWeekPage(text, spec.slug, spec.eventId);
+    if (parsed) {
+      return { ...parsed, source_url: pageUrl, reader_url: readerUrl,
+        attempts: attemptsMade.concat([{ fallback: path, ok: true, layout: parsed.layout }]) };
+    }
+    attemptsMade.push({ fallback: path, ok: true, parsed: false });
   }
   return { null: true, source_url: target, attempts: attemptsMade };
 }
@@ -288,6 +420,12 @@ function evaluateCandidates(
     const yesAsk = Number(m.yes_ask_dollars);
     const noAsk = Number(m.no_ask_dollars);
     const yesSize = Number(m.yes_ask_size_fp || 0);
+    // NO-side depth: a NO buy at no_ask matches resting YES bids, so the
+    // available size is yes_bid_size_fp (no_ask = 1 - yes_bid, verified on a
+    // verbatim capture: data/demo_exec/capture_kxnbagame_2026-12-17T1553Z.json).
+    // Audit 2026-12-18 (arena-416b549b): sizing NO off yes_ask_size_fp was
+    // reading the wrong side of the book.
+    const yesBidSize = Number(m.yes_bid_size_fp || 0);
     if (!(yesAsk >= PRICE_BAND[0] && yesAsk <= PRICE_BAND[1])) { out.notes.push(`band:${team}`); continue; }
     const p = pm[side];
 
@@ -301,8 +439,8 @@ function evaluateCandidates(
     }
     const edgeNo = (1 - p) - noAsk - takerFeePerContract(noAsk);
     if (edgeNo >= NET_THRESHOLD) {
-      const c = sizeFor(noAsk, yesSize);
-      if (c >= 1 && yesSize >= MIN_BOOK) {
+      const c = sizeFor(noAsk, yesBidSize);
+      if (c >= 1 && yesBidSize >= MIN_BOOK) {
         out.candidates.push({ kind: "NO", team, ticker: m.ticker as string, price: noAsk, size: c,
           p_dk: p, edge_net: Number(edgeNo.toFixed(4)), side: "ask", limit: Number((1 - noAsk).toFixed(4)) });
       } else out.notes.push(`size_no:${team}:${c}`);
@@ -339,21 +477,26 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
   report.gates.balance_ok = bal.status === 200 && Number.isFinite(balance) && balance >= MAX_ORDER_USD;
   if (!report.gates.balance_ok) report.refusals.push(`balance:${bal.status}:${Number.isFinite(balance) ? balance : "na"}`);
 
-  const pos = await call("GET", "/portfolio/positions?limit=200");
-  const positions = ((pos.json as Record<string, unknown>)?.positions as Array<Record<string, unknown>>) || [];
-  const openContracts = positions.reduce((s, p) =>
+  const posRes = await fetchAllPages("/portfolio/positions", "positions");
+  report.gates.positions_http = posRes.status;
+  report.gates.positions_pages = posRes.pages;
+  const openContracts = posRes.items.reduce((s, p) =>
     s + Number((p.position as Record<string, unknown>)?.open_count ?? p.open_count ?? 0), 0);
-  report.gates.positions_http = pos.status;
   report.gates.open_contracts = openContracts;
-  report.gates.positions_cap_ok = pos.status === 200 && openContracts < MAX_OPEN_CONTRACTS;
-  if (!report.gates.positions_cap_ok) report.refusals.push(`positions_cap:${openContracts}`);
+  report.gates.positions_cap_ok = posRes.ok && openContracts < MAX_OPEN_CONTRACTS;
+  if (!report.gates.positions_cap_ok) report.refusals.push(`positions_cap:${posRes.ok ? openContracts : `http:${posRes.status}`}`);
 
-  const ord = await call("GET", "/portfolio/orders?limit=200");
-  const existingIds = new Set(
-    (((ord.json as Record<string, unknown>)?.orders as Array<Record<string, unknown>>) || [])
-      .map((o) => String(o.client_order_id ?? "")),
-  );
-  report.gates.orders_http = ord.status;
+  const ordRes = await fetchAllPages("/portfolio/orders", "orders");
+  report.gates.orders_http = ordRes.status;
+  report.gates.orders_pages = ordRes.pages;
+  if (!ordRes.ok) {
+    // Fail closed: without the full order history the one-order-per-market
+    // dedup set is incomplete, so no candidate may be evaluated for submission.
+    report.refusals.push(`orders_http:${ordRes.status}${ordRes.truncated ? ":truncated" : ""}`);
+    report.ok = true;
+    return report;
+  }
+  const existingIds = new Set(ordRes.items.map((o) => String(o.client_order_id ?? "")));
 
   const series = ["KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME"];
   const eventsByTicker: Record<string, EventRec> = {};
@@ -371,7 +514,8 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
       return occ > now + PREGAME_BUFFER_S * 1000;
     })
     .sort((a: { event: EventRec }, b: { event: EventRec }) =>
-      Date.parse(a.event.occurrence_datetime || "0") - Date.parse(b.event.occurrence_datetime || "0"));
+      Date.parse(a.event.occurrence_datetime || (a.event.markets?.[0]?.occurrence_datetime as string) || "0") -
+      Date.parse(b.event.occurrence_datetime || (b.event.markets?.[0]?.occurrence_datetime as string) || "0"));
 
   let dkFetches = 0;
   const day = new Date(now).toISOString().slice(0, 10);
@@ -382,9 +526,19 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
     const alreadyOrdered = [...existingIds].some((id) => id.startsWith(`xv1:${event.event_ticker}:`));
     if (alreadyOrdered) { report.refusals.push(`already_ordered_today:${event.event_ticker}`); continue; }
     dkFetches++;
+    // NFL event pages systematically render without odds values (fixture
+    // dk_nfl_render_failure; execute-dry 2026-12-17T1554Z parsed:false x3), so
+    // skip straight to the observed league/week-page channel for NFL rows.
     const dk = await fetchDkMoneyline(
       { slug: row.dk_slug as string, eventId: row.dk_event_id as string,
-        awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string },
+        awayAnchor: row.dk_away_anchor as string, homeAnchor: row.dk_home_anchor as string,
+        league: row.league as string, source: row.dk_source as string,
+        // NCAAF event pages have systematically rendered without parseable
+        // odds since 2026-12-17T1554Z (execute-dry attempts parsed:false x2-x3
+        // every cycle) while the league/week page parses (week_page_v1 observed
+        // 2026-12-18T02:22Z and 02:24Z). Same channel fix class as the NFL
+        // skip above — signal, thresholds, universe and sizing are untouched.
+        skipEventPage: row.league === "NFL" || row.league === "NCAAF" },
       { deadline },
     );
     report.dk.push({ event: event.event_ticker, dk_event: row.dk_event_id,
@@ -402,6 +556,13 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
   report.gates.signal_present = Boolean(pick);
   if (!pick) { report.refusals.push("no_qualifying_signal"); report.ok = true; return report; }
   if (!report.gates.balance_ok || !report.gates.positions_cap_ok) { report.ok = true; return report; }
+  // Cap must hold for current PLUS proposed exposure (audit 2026-12-18:
+  // testing only the current count let open=29 + size=10 reach 39 > 30).
+  if (openContracts + pick.size > MAX_OPEN_CONTRACTS) {
+    report.refusals.push(`positions_cap_proposed:${openContracts}+${pick.size}`);
+    report.ok = true;
+    return report;
+  }
 
   const cid = orderId(pick.event_ticker, pick.team, pick.kind, day);
   const body = {
@@ -410,7 +571,11 @@ async function runExecute(opts: { dryRun?: boolean; maxFetches?: number } = {}):
     side: pick.side,
     count: pick.size.toFixed(2),
     price: pick.limit.toFixed(4),
-    time_in_force: "good_till_canceled",
+    // Marketable limit that must cross now: IOC fills what the book can take
+    // and cancels the rest, so no order can rest into game time (audit
+    // 2026-12-18 GTC finding). Enum verified in-repo against the v2 schema
+    // tests (tests/test_kalshi_v2_schema.py, tests/test_kalshi_order_schema.py).
+    time_in_force: "immediate_or_cancel",
     self_trade_prevention_type: "taker_at_cross",
     post_only: false,
     cancel_order_on_pause: false,
@@ -434,8 +599,8 @@ function corsHeaders(origin: string | null): Record<string, string> {
   const allow = origin && (ALLOWED_ORIGINS.includes("*") || ALLOWED_ORIGINS.includes(origin))
     ? origin : ALLOWED_ORIGINS.includes("*") ? "*" : "";
   const h: Record<string, string> = {
-    "access-control-allow-headers": "x-relay-token, content-type",
-    "access-control-allow-methods": "GET, OPTIONS",
+    "access-control-allow-headers": "x-relay-token, authorization, content-type",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     vary: "Origin",
   };
   if (allow) h["access-control-allow-origin"] = allow;
@@ -451,8 +616,16 @@ function json(req: Request, status: number, body: unknown): Response {
 Deno.serve(async (req: Request): Promise<Response> => {
   const url = new URL(req.url);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req.headers.get("origin")) });
-  if (req.method !== "GET") return json(req, 405, { error: "GET only" });
   const action = url.searchParams.get("action") || "health";
+  // execute is the only state-changing action: POST only (audit 2026-12-18:
+  // a GET route is reachable by links, crawlers and prefetchers).
+  if (action === "execute" && req.method !== "POST") {
+    return json(req, 405, {
+      error: "execute requires POST",
+      hint: 'POST JSON {"dry_run":true} or {"dry_run":false,"max":1}; GET is read-only',
+    });
+  }
+  if (action !== "execute" && req.method !== "GET") return json(req, 405, { error: "GET only (execute uses POST)" });
 
   if (action === "health") {
     return json(req, 200, {
@@ -505,18 +678,32 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     if (action === "execute") {
-      const dryRun = url.searchParams.get("dry_run") === "1" || url.searchParams.get("mode") === "dry";
+      // POST only; token enforced when configured (fail-open only while no
+      // XV3_RELAY_TOKEN exists, and every report then says so via auth_mode).
+      if (tokenConfigured() && !tokenOk(req)) {
+        return json(req, 401, { error: "relay_token_required", hint: "x-relay-token header or Authorization: Bearer" });
+      }
+      let body: Record<string, unknown> = {};
+      if (req.method === "POST") {
+        try { body = (await req.json()) as Record<string, unknown>; } catch { body = {}; }
+      }
+      // Fail closed to DRY: live placement requires an explicit body
+      // {"dry_run": false} (prereg risk control dry_run_default_until_
+      // first_verified_cycle; audit 2026-12-18 "default can reach the order POST").
+      const explicitLive = body.dry_run === false || body.dry_run === "0";
+      const dryRun = !explicitLive;
       // max=N caps DraftKings renders this run (1..3) so a cycle fits within
       // caller timeouts; the daily dedupe gate still applies afterwards.
-      const maxFetches = Math.min(Math.max(Number(url.searchParams.get("max")) || MAX_DK_FETCHES_PER_CYCLE, 1), MAX_DK_FETCHES_PER_CYCLE);
+      const maxFetches = Math.min(Math.max(Number(body.max || url.searchParams.get("max")) || MAX_DK_FETCHES_PER_CYCLE, 1), MAX_DK_FETCHES_PER_CYCLE);
       const result = await runExecute({ dryRun, maxFetches });
+      result.auth_mode = tokenConfigured() ? "token" : "unauthenticated_token_unset";
       return json(req, 200, result);
     }
 
     const PRIVATE = ["balance", "positions", "orders", "fills", "settlements"];
     if (PRIVATE.includes(action)) {
       if (!configured()) return json(req, 503, { error: "relay_not_configured" });
-      if (!tokenOk(req, url)) return json(req, 401, { error: "relay_token_required", hint: "x-relay-token header or ?token=" });
+      if (!tokenOk(req)) return json(req, 401, { error: "relay_token_required", hint: "x-relay-token header or Authorization: Bearer" });
       const limit = Math.min(Number(url.searchParams.get("limit") || 50) || 50, 200);
       const path = action === "balance" ? "/portfolio/balance"
         : action === "positions" ? "/portfolio/positions"

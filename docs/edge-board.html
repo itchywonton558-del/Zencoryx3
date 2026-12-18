@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily edge board · Zencoryx3</title>
+<meta name="description" content="Observed Kalshi sports quotes scored against frozen strategy specs: which signals fire today, whether the measured edge beats the current ask, and why every row is published, a candidate, or blocked. DraftKings price column blank until a verified feed exists.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Daily sweep · observed prices</p>
+    <h1>Daily edge board: does the number beat the price?</h1>
+    <p class="lede">
+      Every market in the observed Kalshi capture is scored against the whole
+      frozen strategy family — marketlab's four specs plus this board's three
+      <code>eb_*</code> variants, all pre-registered with SHA-256 sidecars before
+      their first replay. A row is <strong>published</strong> only when the
+      capture is fresh, the row passes its quote checks, the measured expected
+      value at <em>today's ask</em> clears the frozen threshold, and the
+      strategy passes every gate <em>including</em> the Bonferroni robustness
+      bound. Anything else is a <strong>candidate</strong> (watchlist, not a bet)
+      or <strong>blocked</strong> with its blockers spelled out. Player props
+      additionally require an exact DraftKings player/stat/line/side match;
+      without it they are blocked, not published from the Kalshi price alone.
+    </p>
+    <p class="small muted">
+      Projection surface — measurements, not orders. The DraftKings price column
+      is <strong>blank by design</strong> until a verified DK feed exists
+      (F-2); exchange research compares against the Kalshi ask, not a number we
+      would have to invent, and is never labelled a DK-qualified prop bet.
+      No credentials are read; no order is placed. See
+      <a href="live-sports.html">Live sports board</a>,
+      <a href="picks.html">Picks (gated)</a> and
+      <a href="flagged.html">Flagged for review</a>.
+    </p>
+  </section>
+
+  <div class="pill-row" style="margin-bottom:12px">
+    <span id="board-badge" class="badge neutral">loading</span>
+    <span id="capture-badge" class="badge neutral">capture</span>
+    <span class="small muted" id="board-note">reading data/edge_board.json…</span>
+    <button id="reload-btn" type="button" class="badge neutral" style="cursor:pointer">Rebuild check</button>
+  </div>
+
+  <div class="grid cols-4" id="board-stats" style="margin-bottom:16px"></div>
+
+  <div id="verdict-banner"></div>
+
+  <h2>Published exchange-research picks</h2>
+  <p class="small muted">
+    Rows that cleared the frozen exchange gates. Every cell traces to the observed
+    capture (source link per row) and the frozen spec hash shown below. This is
+    not a DraftKings player-prop bet surface; prop signals stay blocked while
+    their exact DK comparison is unavailable.
+  </p>
+  <div id="published-table"></div>
+
+  <h2>Candidates — watchlist, not bets</h2>
+  <p class="small muted">
+    Rows where the price test passes but the strategy is not yet robust
+    (Bonferroni lower bound ≤ 0). They stay visible because hiding them would
+    overstate how much we know.
+  </p>
+  <div id="candidate-table"></div>
+
+  <h2>Every signal that fired</h2>
+  <p class="small muted">
+    Full audit: the signal's reason, the entry side and ask, the measured
+    expected value at that ask, the pooled win rate it comes from, and every
+    blocker that kept the row from publication.
+  </p>
+  <div id="signal-table"></div>
+
+  <h2>Requested five-league coverage</h2>
+  <p class="small muted">
+    NBA, NFL, NCAA football, NCAA men's basketball and NCAA women's basketball
+    are reported separately. Observed-open and selected counts are distinct:
+    zero selected rows is an explicit coverage gap, not evidence that no games
+    exist. OBSERVED requires sourced games and props; PARTIAL names the missing
+    kind; UNVERIFIED has no sourced selected row. Series 404s remain visible.
+  </p>
+  <div id="league-coverage-table"></div>
+
+  <h2>All evaluated markets</h2>
+  <p class="small muted">
+    The observed capture, row by row: quote, depth, open interest, how many
+    frozen signals fired, and the row verdict. A row with no signal means no
+    frozen rule fired at this quote — not that the market is uninteresting.
+  </p>
+  <div id="market-table"></div>
+
+  <h2>Frozen strategy family</h2>
+  <p class="small muted">
+    All seven specs, their gate verdicts (G1 sample · G2 positive P&amp;L after
+    fees · G3 bootstrap CI · G4 chronological split · G5 topic concentration),
+    and the Bonferroni bound over k = 7. <code>eb_*</code> specs are post-hoc
+    variants and say so in their spec files.
+  </p>
+  <div id="strategy-table"></div>
+
+  <h2>Robustness critique (read before believing any row)</h2>
+  <ul class="prose">
+    <li><strong>Power.</strong> Current graded sample sizes and every gate
+      verdict are read from the generated strategy table above; no sample count
+      or pass/fail claim is hard-coded here. Small samples limit power, and an
+      empty publish list is reported as the gate output rather than hidden.</li>
+    <li><strong>Multiple testing.</strong> Seven strategies are tested, three
+      of them variants chosen after seeing v1 results (their spec files carry
+      a <code>post_hoc_variant_note</code>). The Bonferroni bound at k = 7
+      counts all seven. Even a future positive raw PnL must clear that bound
+      and then accumulate out-of-sample data before promotion.</li>
+    <li><strong>Replay vs live.</strong> Measured win rates come from
+      RECORDED-REPLAY fills at recorded asks (taker, 1 contract, size ≥ 1).
+      Recorded asks are not guaranteed fills: adverse selection means a
+      resting order is filled preferentially against you. The board assumes
+      taker fills and says so — live demo fills are tracked separately in
+      <a href="../demo-trades.html">Demo trades</a>.</li>
+    <li><strong>Pooled win rate.</strong> <code>p_win</code> is the
+      strategy's pooled rate over graded trades, not a per-market
+      probability. A row can only answer "does the strategy's history beat
+      this ask", never "will this game go over". Per-market projection lives
+      on the projections surface; the two are never mixed in one table.</li>
+    <li><strong>No DraftKings comparison.</strong> The DK price column is
+      blank (F-2). Exchange research means beats the Kalshi ask of the entry
+      side. Every player-prop signal is blocked with
+      <code>draftkings_price_unverified</code>; no prop claims to beat a
+      sportsbook number without an exact verified match.</li>
+    <li><strong>Fees.</strong> Every EV subtracts the official taker fee
+      (<a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf">fee
+      schedule</a>). A 1-cent edge that fees can eat is not an edge; the
+      frozen <code>min_ev_cents</code> threshold sits above the fee floor.</li>
+    <li><strong>Freshness fails closed.</strong> A capture older than
+      90 minutes blocks every row (<code>capture_stale</code>). The board
+      would rather publish nothing than yesterday's price.</li>
+  </ul>
+
+  <h2>Flagged and open</h2>
+  <div id="flag-table"></div>
+
+  <h2>How this page is produced</h2>
+  <ul class="prose">
+    <li><code>python -m edgeboard build</code> replays the frozen family over
+      the recorded inputs (<code>data/site/kalshi/ticks.jsonl</code>,
+      <code>data/marketlab/candles/</code>, resolutions) and scores every row
+      of <code>docs/data/kalshi_sports.json</code>, writing
+      <code>docs/data/edge_board.json</code>.</li>
+    <li><code>.github/workflows/edgeboard.yml</code> runs it every morning
+      (UTC), commits the document only when it changed, and asks for a Pages
+      deploy — same pattern as the capture job. The build reads the network
+      never: no credentials, no orders, no egress.</li>
+    <li>Specs are frozen in <code>marketlab/specs/</code> and
+      <code>edgeboard/specs/</code> with <code>.sha256</code> sidecars;
+      <code>python -m edgeboard verify-specs</code> re-checks every hash.</li>
+    <li>A field the capture did not return renders as “—”. Nothing is
+      back-filled, imputed, or rounded into a claim.</li>
+  </ul>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/edge_board.js"></script>
+</body>
+</html>
