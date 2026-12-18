@@ -10,7 +10,7 @@
     ]
   },
   "base_url": "https://demo-api.kalshi.co",
-  "checked_at": "2026-12-18T22:35:25Z",
+  "checked_at": "2026-12-18T23:20:10Z",
   "checks": [
     {
       "detail": "env=demo",
