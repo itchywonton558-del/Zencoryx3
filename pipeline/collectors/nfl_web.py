@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html as html_mod
 import json
 import os
 import re
@@ -332,9 +333,16 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                 shtml = _decode(sf["body"])
                 srec["flight"] = find_next_flight(shtml)
                 srec["game_hrefs_total"] = len(extract_game_hrefs(shtml))
-                # observed title shape: "<Away> <n>, <Home> <n>, FINAL, <day>"
-                finals = re.findall(
-                    r'href="/games/([^"]+)"[^>]*>([^<]*FINAL[^<]*)<', shtml)
+                # Observed raw shape (nfl_schedule_week_14.html @257282):
+                #   href="/games/<slug>"><span class="sr-only">Vikings 10,
+                #   Patriots 9, FINAL, Thursday, December 10th</span>
+                # (the analytics props beside it are HTML-entity encoded and
+                # carry gameState:"FINAL" — same data, don't parse entities).
+                finals = [
+                    (s, html_mod.unescape(t))
+                    for s, t in re.findall(
+                        r'href="/games/([^"]+)"[^>]*>\s*<span class="sr-only">'
+                        r'([^<]*FINAL[^<]*)</span>', shtml)]
                 srec["final_titles_sample"] = [
                     {"slug": s, "title": t.strip()} for s, t in finals[:4]]
                 srec["final_titles_total"] = len(finals)
