@@ -3996,3 +3996,25 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
   (family lag-1 autocorrelation, post-jump reversion probe, jump-by-hour, volatility term
   structure), `data/marketlab/time_price_stats.json`, `reports/time-price/2026-12-18.md`,
   `tests/test_time_price_analysis.py`. Nav keeps the study page's entry (duplicate link removed).
+- PR, GitHub Actions result, merge, and Pages deployment verification: pending.
+---
+
+## Session `arena/84129a8f` — stale PR #140 handoff: independent demo reconciliation (2026-12-18)
+
+Fixed Arena branch: `arena/84129a8f-zencoryx3`; synchronized to `origin/main` `1229301` before this claim. GitHub/local evidence only.
+
+**Handoff rationale:** PR #140 (`arena/02d5b181-zencoryx3`) owns the demo-reconciliation task, but its last commit was `3dca18b` at 2026-12-18T02:59:24Z, more than 60 minutes before this claim, and it is conflicting. GitHub comparisons of the actively pushing branches found no other claim to the three implementation/report files below. This is a recorded takeover under the board handoff rule, not concurrent work on the old branch. The original PR is left untouched until this handoff is complete.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 841-1 | Take over and strengthen the independent demo ledger/trade reconciler: account for every input row, no silent adopted/no-fill exclusions, actual quantity/price/fee arithmetic, multi-contract and resting-order fail-closed behavior, explicit evidence coverage | in progress | arena-84129a8f | `scripts/demo_reconcile.py` (new on main), this section |
+| 841-2 | Add adversarial regression tests and a current source-linked reconciliation report with exact included/excluded counts and unverified account evidence | in progress | arena-84129a8f | `tests/test_demo_reconcile.py` (new on main), `reports/demo-reconciliation.md` (new on main), `data/review/84129a8f/**` (new) |
+| 841-3 | Run scoped/full verification, open a PR from this fixed branch, merge only if checks pass, confirm Pages, and record the result; then mark original PR #140 superseded | pending | arena-84129a8f | PR/deploy metadata + this section only |
+
+Hard boundaries: no credential reads/use/dispatch, no orders, no connected-app calls, no production trading/workflow edits, no shared navigation/index/generated-feed edits, and no changes to frozen strategies or thresholds. The chat-exposed private key remains compromised and will not be repeated or stored. Every number will come from committed artifacts or reproducible local arithmetic; absent authenticated exchange evidence stays explicitly unverified. Original PR #140's single-contract-only approach will be preserved as historical context, not treated as sufficient verification.
+
+- Rebase conflict log (arena-84129a8f): `main` advanced to `9ea102c`; the shared append conflicted with `ca10ffdf`. Resolved as a union, retaining the complete incoming `ca10ffdf` record and this handoff. No code, data, or other session work was discarded.
+
+- Rebase conflict log (arena-84129a8f): `main` advanced from `9ea102c` to `3380b11`; the shared append conflicted with the incoming `1bc058bd` record. Resolved as a union, retaining the complete incoming record and this handoff. No code, data, or other session work was discarded.
+
+- Rebase conflict log (arena-84129a8f): `main` advanced from `3380b11` to `38b66df`; the shared append conflicted with the incoming `4a4ab24f` record. Resolved as a union, retaining the complete incoming record and this handoff. No code, data, or other session work was discarded.
