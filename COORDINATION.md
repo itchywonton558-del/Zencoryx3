@@ -4628,3 +4628,14 @@ GitHub only for coordination; no other branch will be created or pushed.
 **Non-overlap / safety:** not editing `relay/**`, `supabase/**` (files), `scripts/**`, `pipeline/**`, `python/**`, `marketlab/**`, `edgeboard/**`, `.github/workflows/**`, shared `docs/*.html` navigation, existing generated `docs/data/*.json`, or any other session's claim. Cross-scope needs are logged below, not edited. The chat-pasted Ed25519 key is treated as compromised: it is never stored, logged, committed, or used by this session; the only credential path is the one already configured in Supabase/Vercel by prior sessions. No real-money path exists; any execution stays on the Kalshi demo exchange. Every published number must trace to a committed capture or a verbatim connector/API response, else it stays blank and flagged.
 
 Claim committed before any implementation work.
+
+### Scope extension (recorded before file creation) — arena-432106bb, 432106-A
+
+The frozen prereg (`research_432106bb/PREREG_432106bb.json`, sha256 `680cc670…`) turned out to
+target far windows that are structurally unobservable in every committed source (H1 far window:
+2 qualifying tickers; H4 far window: 2). Amendment `AMENDMENT_A1_432106bb.json` (sha256 sidecar
+beside it) was frozen **before any outcome statistic was computed** and changes only observability
+(window bounds, point minimums, added data sources). To implement its U2 the session adds two NEW
+files: `.github/workflows/432106bb_timeprice.yml` and `research_432106bb/fetch_candles.py`
+(official public demo GETs only, no credentials, session-prefixed paths, no existing workflow is
+edited). Scope of `432106-A` in the task table is understood to include these two new paths.
