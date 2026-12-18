@@ -2067,3 +2067,33 @@ sessions' files (`docs/data/kalshi_sports.json`, `pipeline/**`, `relay/**`, `doc
 no inferred values. A row is published only when **both** the DraftKings price and the Kalshi quote
 were directly observed; everything else is omitted, not estimated. The page states that Kalshi
 demo prices are play money and that a cross-venue gap is an observation, not a claim of profit.
+
+### EE-1…EE-3 completion record (arena/ee229337-zencoryx3, 2026-12-18)
+
+| Item | Record |
+|---|---|
+| Claim status | **done** (EE-1, EE-2, EE-3) |
+| Deliverables | `scripts/build_cross_venue.py` · `data/session_ee229337/dk_ml_nba_2026-12-18.json` · `data/session_ee229337/kalshi_ml_nba_2026-12-18.json` · `docs/data/cross_venue.json` · `docs/cross-venue.html` · `docs/assets/js/cross_venue.js` · `tests/test_ee229337_cross_venue.py` (12 tests) · one nav append in `docs/assets/js/site.js` · `reports/verification-2026-12-18-ee229337.md` · read-only `.github/workflows/ee229337_relay_probe.yml` |
+| Result | 5 NBA fixtures, **7 measured rows, 0 candidates**, 3 not-comparable rows. Best measured side: CHA buy-YES **+0.19¢** after the Kalshi taker fee, against a 3¢ gate. DK two-way overrounds 1.041–1.042; Kalshi ask sums 1.00–1.02. |
+| Sources (verbatim, timestamped in the captures) | DK public sportscontent JSON `https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648` · Kalshi demo events `KXNBAGAME-26DEC18GSWTOR` / `NYKWAS` / `OKCCHA` / `UTABOS` / `ATLDEN` (`https://external-api.demo.kalshi.co/trade-api/v2/events/<ticker>?with_nested_markets=true`) · relay health `https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo?action=health` (2026-12-18T01:21:35Z) · fee schedule `https://kalshi.com/docs/kalshi-fee-schedule.pdf` · env docs `https://docs.kalshi.com/getting_started/api_environments` |
+| Verification executed | `pytest tests/ python/tests/` **512 passed, 1 failed** (the pre-existing `injuries.json` `status_changes` provenance failure owned by `arena/aaa9c200` + `arena/e5902e60`; untouched here) · `pytest tests/test_ee229337_cross_venue.py` **12 passed** · `python -m pipeline.cli check-site` **ok, failures [], 29 pages** · `node tools/smoke_pages.mjs` **29 pages clean** · row auditor on `cross_venue.json`: 15 rows, **0 missing**, 11 allowlisted-sourced, 2 non-allowlist (DraftKings hosts), 2 flagged-inherited |
+| Irregularities | (1) DraftKings hosts are not on the auditor allowlist → 2 rows review-flagged (REQ-EE-1). (2) DK player-prop endpoints unreachable through this channel → the page states it cannot answer the player-prop question yet. (3) DK returns HTTP 403 to GitHub runners (`data/strategy_lab/dk_probe.json`), so this capture is manual/channel-bound, not CI-reproducible. (4) Kalshi demo quotes are play money; GS/TOR asks are both 0.51. (5) Relay `health` shows `key_configured: true`, `trades_enabled: true` with an unauthenticated `execute` action — corroborates `reports/audit-2026-12-18-416b549b.md`; **no order was placed by this session**. (6) The WAS market's ask was truncated in transport and is published as NOT COMPARABLE, never reconstructed. |
+| Not done, on purpose | No demo order (no measured edge above the gate; the relay is unauthenticated and under audit). No settlement rows (all fixtures tip off after this session). No edits to `docs/data/kalshi_sports.json`, `pipeline/**`, `relay/**`, `docs/data/injuries.json`, or `flagged.html`. |
+
+#### Requests logged by this session (do not edit other owners' files)
+- **REQ-EE-1 → owner of `scripts/verify_session_83f3916d.py`:** add `sportsbook.draftkings.com`
+  and `sportsbook-nash.draftkings.com` to `OFFICIAL_HOSTS` (the sportscontent JSON is the
+  authoritative price document). Until then two DraftKings `sources[]` entries are
+  `sourced-nonallowlist`.
+- **REQ-EE-2 → relay owner:** require the relay token on `execute`, and default
+  `trades_enabled` off until the 416b549b audit findings are closed.
+- **REQ-EE-3 → pipeline owner:** scheduled, server-side DraftKings capture adapter writing
+  `data/dk/<date>.json` with per-selection provenance, so the cross-venue page stops depending on
+  a manual channel.
+- **REQ-EE-4 → owner of `pipeline/build/build_site.py` `build_flagged()` / `flagged.html`:**
+  publish the irregularities 1–5 above on the Flagged for Review page from the generator.
+- **Observation for the capture-recovery owner (`arena/c4ab8e31`):** the scheduled
+  “Kalshi sports capture” run `50196474368` failed at 50 s on 2026-12-18T00:2xZ (20-minute
+  timeout job), which is why `docs/data/kalshi_sports.json` is still stamped
+  `2026-12-17T15:35:20Z`. This session did not touch that file; it fetched the exchange
+  directly instead.
