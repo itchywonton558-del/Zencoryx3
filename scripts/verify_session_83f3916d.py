@@ -27,6 +27,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "docs" / "data"
@@ -37,13 +38,33 @@ OUT_PAGE = ROOT / "docs" / "session-83f3916d.html"
 # Hosts we accept as "official source" links for row-level provenance.
 OFFICIAL_HOSTS = (
     "nba.com", "official.nba.com", "cdn.nba.com",
-    "nfl.com", "ncaa.com", "espn.com",
+    "nfl.com", "ncaa.com", "espn.com", "wnba.com",
     "kalshi.com", "demo-api.kalshi.co", "external-api.demo.kalshi.co",
     "docs.kalshi.com", "pro.kalshi.com",
     "github.com", "github.io",
     "oddshero.com", "api-web.nhle.com", "site.api.espn.com",
     "site.web.api.espn.com",
 )
+
+
+def is_official_source_url(raw: str) -> bool:
+    """Return true only for an HTTPS URL on an allowed official host.
+
+    A hostname suffix check is intentional: NBA's PDF host is
+    ``ak-static.cms.nba.com``, which is an official subdomain. A substring
+    check is not safe because ``nba.com.attacker.example`` and a URL whose
+    query merely mentions ``nba.com`` would otherwise pass.
+    """
+    try:
+        parsed = urlparse(raw)
+        host = (parsed.hostname or "").rstrip(".").lower()
+    except (TypeError, ValueError):
+        return False
+    if parsed.scheme.lower() != "https" or not host:
+        return False
+    return any(host == allowed or host.endswith("." + allowed)
+               for allowed in OFFICIAL_HOSTS)
+
 
 SECRET_PATTERNS = [
     ("pem_header", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
@@ -133,8 +154,11 @@ def classify_row(row: dict, jpath: str, inherited: bool) -> str:
     # Some published rows use the compact ``source`` key for their official URL
     # (for example injury status changes). It is a source link, not merely a
     # flag marker; recognize it before applying the flag classification.
-    if not raw and isinstance(row.get("source"), str):
-        raw = row.get("source")
+    source_field = row.get("source")
+    if not raw and isinstance(source_field, dict):
+        raw = source_field.get("url", "")
+    elif not raw and isinstance(source_field, str):
+        raw = source_field
     if isinstance(raw, dict):
         raw = raw.get("url", "")
     raw = str(raw).strip()
@@ -148,8 +172,7 @@ def classify_row(row: dict, jpath: str, inherited: bool) -> str:
         ss = row.get("settlement_source")
         if isinstance(ss, str) and ss.startswith("http"):
             raw = ss.strip()
-    src_field = row.get("source")
-    src_val = str(src_field).strip() if isinstance(src_field, str) else ""
+    src_val = str(source_field).strip() if isinstance(source_field, str) else ""
     verified = row.get("verified")
     mode = str(row.get("mode", "")).upper()
     gate = str(row.get("gate", "")).upper()
@@ -168,8 +191,7 @@ def classify_row(row: dict, jpath: str, inherited: bool) -> str:
     if is_series_point and not raw.startswith("http"):
         return "derived"
     if raw.startswith("http"):
-        host_ok = any(h in raw for h in OFFICIAL_HOSTS)
-        return "sourced" if host_ok else "sourced-nonallowlist"
+        return "sourced" if is_official_source_url(raw) else "sourced-nonallowlist"
     if own_marker:
         return "flagged"
     if inherited:

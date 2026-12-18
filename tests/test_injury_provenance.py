@@ -42,3 +42,16 @@ def test_committed_injury_status_changes_have_classifiable_sources():
     for index, row in enumerate(rows):
         assert isinstance(row.get("source"), str) and row["source"].startswith("https://")
         assert V.classify_row(row, f"$.status_changes[{index}]", False) == "sourced"
+
+
+def test_official_subdomains_are_allowed_without_substring_loopholes():
+    official = {"source": "https://ak-static.cms.nba.com/referee/injury/report.pdf"}
+    assert V.classify_row(official, "$.status_changes[0]", False) == "sourced"
+    lookalikes = (
+        "https://nba.com.attacker.invalid/report.pdf",
+        "https://attacker.invalid/report.pdf?next=https://www.nba.com/",
+        "https://www.nba.com@attacker.invalid/report.pdf",
+        "http://www.nba.com/players/injury-report",
+    )
+    for source in lookalikes:
+        assert V.classify_row({"source": source}, "$.status_changes[0]", False) == "sourced-nonallowlist"
