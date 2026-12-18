@@ -10,10 +10,10 @@
   },
   "totals": {
     "strategies": 4,
-    "trades": 2227,
+    "trades": 2241,
     "graded": 278,
-    "open": 1949,
-    "settlement_coverage": 0.124832,
+    "open": 1963,
+    "settlement_coverage": 0.124052,
     "all_diagnostic_gates_pass": 0
   },
   "aggregate_warning": "Strategy results overlap. Do not sum them as independent portfolio PnL or treat the count of diagnostic passes as promotion.",
@@ -22,10 +22,10 @@
       "strategy_id": "jump_fade_v1",
       "frozen_at": "2026-12-17T03:55:01Z",
       "data_class": "RECORDED-REPLAY",
-      "n_trades": 272,
+      "n_trades": 274,
       "n_graded": 65,
-      "n_open": 207,
-      "settlement_coverage": 0.238971,
+      "n_open": 209,
+      "settlement_coverage": 0.237226,
       "source_stamped_graded": 65,
       "settlement_timestamped_graded": 65,
       "observed_net_pnl_cents": -572.16,
@@ -38,8 +38,8 @@
       "max_drawdown_cents": 808.13,
       "max_drawdown_basis": "settlement_observed_at",
       "open_position_bounds": {
-        "observed_plus_all_open_best_cents": 8330.67,
-        "observed_plus_all_open_worst_cents": -12369.33,
+        "observed_plus_all_open_best_cents": 8426.13,
+        "observed_plus_all_open_worst_cents": -12473.87,
         "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
       },
       "clusters": {
@@ -287,7 +287,7 @@
         },
         "G2_settlement_coverage": {
           "status": "fail",
-          "detail": "coverage=0.2390, source-stamped=65/65; required>=0.8 and every graded row sourced"
+          "detail": "coverage=0.2372, source-stamped=65/65; required>=0.8 and every graded row sourced"
         },
         "G3_independent_clusters": {
           "status": "fail",
@@ -316,10 +316,10 @@
       "strategy_id": "longshot_fade_v1",
       "frozen_at": "2026-12-17T03:55:01Z",
       "data_class": "RECORDED-REPLAY",
-      "n_trades": 1382,
+      "n_trades": 1392,
       "n_graded": 87,
-      "n_open": 1295,
-      "settlement_coverage": 0.062952,
+      "n_open": 1305,
+      "settlement_coverage": 0.0625,
       "source_stamped_graded": 87,
       "settlement_timestamped_graded": 87,
       "observed_net_pnl_cents": -587.32,
@@ -332,8 +332,8 @@
       "max_drawdown_cents": 685.45,
       "max_drawdown_basis": "settlement_observed_at",
       "open_position_bounds": {
-        "observed_plus_all_open_best_cents": 5383.74,
-        "observed_plus_all_open_worst_cents": -124116.26,
+        "observed_plus_all_open_best_cents": 5431.42,
+        "observed_plus_all_open_worst_cents": -125068.58,
         "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
       },
       "clusters": {
@@ -680,7 +680,7 @@
         },
         "G2_settlement_coverage": {
           "status": "fail",
-          "detail": "coverage=0.0630, source-stamped=87/87; required>=0.8 and every graded row sourced"
+          "detail": "coverage=0.0625, source-stamped=87/87; required>=0.8 and every graded row sourced"
         },
         "G3_independent_clusters": {
           "status": "fail",
@@ -709,10 +709,10 @@
       "strategy_id": "mean_reversion_v1",
       "frozen_at": "2026-12-17T03:55:01Z",
       "data_class": "RECORDED-REPLAY",
-      "n_trades": 227,
+      "n_trades": 228,
       "n_graded": 49,
-      "n_open": 178,
-      "settlement_coverage": 0.215859,
+      "n_open": 179,
+      "settlement_coverage": 0.214912,
       "source_stamped_graded": 49,
       "settlement_timestamped_graded": 49,
       "observed_net_pnl_cents": -372.12,
@@ -725,8 +725,8 @@
       "max_drawdown_cents": 835.47,
       "max_drawdown_basis": "settlement_observed_at",
       "open_position_bounds": {
-        "observed_plus_all_open_best_cents": 7129.77,
-        "observed_plus_all_open_worst_cents": -10670.23,
+        "observed_plus_all_open_best_cents": 7223.37,
+        "observed_plus_all_open_worst_cents": -10676.63,
         "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
       },
       "clusters": {
@@ -974,7 +974,7 @@
         },
         "G2_settlement_coverage": {
           "status": "fail",
-          "detail": "coverage=0.2159, source-stamped=49/49; required>=0.8 and every graded row sourced"
+          "detail": "coverage=0.2149, source-stamped=49/49; required>=0.8 and every graded row sourced"
         },
         "G3_independent_clusters": {
           "status": "fail",
@@ -1003,10 +1003,10 @@
       "strategy_id": "momentum_v1",
       "frozen_at": "2026-12-17T03:55:01Z",
       "data_class": "RECORDED-REPLAY",
-      "n_trades": 346,
+      "n_trades": 347,
       "n_graded": 77,
-      "n_open": 269,
-      "settlement_coverage": 0.222543,
+      "n_open": 270,
+      "settlement_coverage": 0.221902,
       "source_stamped_graded": 77,
       "settlement_timestamped_graded": 77,
       "observed_net_pnl_cents": -734.25,
@@ -1019,8 +1019,8 @@
       "max_drawdown_cents": 746.0,
       "max_drawdown_basis": "settlement_observed_at",
       "open_position_bounds": {
-        "observed_plus_all_open_best_cents": 4902.14,
-        "observed_plus_all_open_worst_cents": -21997.86,
+        "observed_plus_all_open_best_cents": 4906.8,
+        "observed_plus_all_open_worst_cents": -22093.2,
         "meaning": "Arithmetic settlement scenarios only, not a confidence interval or forecast; open rows may be censored rather than merely pending."
       },
       "clusters": {
@@ -1304,7 +1304,7 @@
         },
         "G2_settlement_coverage": {
           "status": "fail",
-          "detail": "coverage=0.2225, source-stamped=77/77; required>=0.8 and every graded row sourced"
+          "detail": "coverage=0.2219, source-stamped=77/77; required>=0.8 and every graded row sourced"
         },
         "G3_independent_clusters": {
           "status": "fail",
@@ -1337,8 +1337,8 @@
       "shared_utc_entry_days": 3,
       "shared_day_pearson": null,
       "correlation_reason": "only 3 shared UTC entry days; need >= 5",
-      "shared_tickers": 111,
-      "ticker_overlap_jaccard": 0.071938,
+      "shared_tickers": 112,
+      "ticker_overlap_jaccard": 0.072072,
       "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
     },
     {
@@ -1347,8 +1347,8 @@
       "shared_utc_entry_days": 2,
       "shared_day_pearson": null,
       "correlation_reason": "only 2 shared UTC entry days; need >= 5",
-      "shared_tickers": 227,
-      "ticker_overlap_jaccard": 0.834559,
+      "shared_tickers": 228,
+      "ticker_overlap_jaccard": 0.832117,
       "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
     },
     {
@@ -1357,8 +1357,8 @@
       "shared_utc_entry_days": 3,
       "shared_day_pearson": null,
       "correlation_reason": "only 3 shared UTC entry days; need >= 5",
-      "shared_tickers": 260,
-      "ticker_overlap_jaccard": 0.726257,
+      "shared_tickers": 261,
+      "ticker_overlap_jaccard": 0.725,
       "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
     },
     {
@@ -1367,8 +1367,8 @@
       "shared_utc_entry_days": 2,
       "shared_day_pearson": null,
       "correlation_reason": "only 2 shared UTC entry days; need >= 5",
-      "shared_tickers": 88,
-      "ticker_overlap_jaccard": 0.057857,
+      "shared_tickers": 89,
+      "ticker_overlap_jaccard": 0.058132,
       "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
     },
     {
@@ -1377,8 +1377,8 @@
       "shared_utc_entry_days": 3,
       "shared_day_pearson": null,
       "correlation_reason": "only 3 shared UTC entry days; need >= 5",
-      "shared_tickers": 154,
-      "ticker_overlap_jaccard": 0.09784,
+      "shared_tickers": 155,
+      "ticker_overlap_jaccard": 0.097854,
       "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
     },
     {
@@ -1387,8 +1387,8 @@
       "shared_utc_entry_days": 2,
       "shared_day_pearson": null,
       "correlation_reason": "only 2 shared UTC entry days; need >= 5",
-      "shared_tickers": 218,
-      "ticker_overlap_jaccard": 0.614085,
+      "shared_tickers": 219,
+      "ticker_overlap_jaccard": 0.615169,
       "interpretation_limit": "Conditional on both strategies trading that day; zero-fill portfolio correlation and causal dependence are not estimated."
     }
   ],
@@ -1409,7 +1409,7 @@
     "Chronological folds are diagnostics, not proof of an untouched holdout or walk-forward training process.",
     "No team-level luck z-score is computed without verified team mappings and ex-ante expected probabilities."
   ],
-  "generated_at": "2026-12-18T22:47:29Z",
+  "generated_at": "2026-12-18T23:02:05Z",
   "input_provenance": {
     "mode": "fresh offline replay from committed local marketlab inputs",
     "network": false,
@@ -1418,7 +1418,7 @@
     "display_trades_table_used": false,
     "fingerprint": {
       "algorithm": "sha256",
-      "combined_sha256": "f393e529629dcf804c6c25098d17b6e2a97e5697bc8712c55ed553b001682aa8",
+      "combined_sha256": "991deb44a0c652c3cd614fa92d4585cbd75a11994c911fe8629c123dee2b5727",
       "file_count": 389,
       "missing": [],
       "files": [
@@ -3314,8 +3314,8 @@
         },
         {
           "path": "data/site/kalshi/ticks.jsonl",
-          "sha256": "624fbd2afbc2f0e964448e567a567ed69801e9bc384ce7b2e7a78c50bd65d4db",
-          "bytes": 8325836
+          "sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+          "bytes": 8603662
         },
         {
           "path": "marketlab/specs/jump_fade_v1.json",
