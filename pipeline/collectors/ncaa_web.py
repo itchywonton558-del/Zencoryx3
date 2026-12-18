@@ -380,11 +380,13 @@ def parse_boxscore(payload: Any) -> Optional[dict[str, Any]]:
     box = (payload.get("data") or {}).get("boxscore")
     if not isinstance(box, dict):
         return None
-    teams = {t.get("teamId"): t for t in (box.get("teams") or [])}
+    # Observed: teams[].teamId is a string while teamBoxscore[].teamId is an
+    # int in the same payload — normalize both sides before the lookup.
+    teams = {str(t.get("teamId")): t for t in (box.get("teams") or [])}
     team_boxes = []
     for tb in box.get("teamBoxscore") or []:
         team_id = tb.get("teamId")
-        team = teams.get(team_id) or {}
+        team = teams.get(str(team_id)) or {}
         team_boxes.append({
             "team_id": team_id,
             "team": team.get("nameShort"),
