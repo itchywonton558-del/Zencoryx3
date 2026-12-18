@@ -19,7 +19,7 @@ The collector change preserves already-observed points for an open-market ticker
 ## Validation performed
 
 - Focused research/capture/site tests: **40 passed** (`tests/test_temporal_research.py`, `tests/test_kalshi_sports.py`, `tests/test_site_contract.py`, `tests/test_site_secret_scan.py`). The preregistration SHA-256 sidecar is asserted by test.
-- Full test attempt: 340 passed, 3 skipped, then failed because the pre-existing `docs/data/live_console.json` timestamp (`2026-12-18T06:13:04Z`) does not match the newer capture timestamp (`2026-12-18T22:17:37Z`). Its own builder `scripts/build_live_console.py` is owned by another coordination task; this session did not modify it. A second full-suite run excluding that file encountered `tests/test_nba_cdn.py::test_run_writes_verified_row` (expected one verified row, got zero). These failures are not concealed as green.
+- Full test attempt after rebasing to current main: 343 passed, 3 skipped, then failed because the pre-existing `docs/data/live_console.json` timestamp (`2026-12-18T06:13:04Z`) does not match the newer capture timestamp (`2026-12-18T22:17:37Z`). Its own builder `scripts/build_live_console.py` is owned by another coordination task; this session did not modify it. A second full-suite run excluding that file encountered `tests/test_nba_cdn.py::test_run_writes_verified_row` (expected one verified row, got zero). These failures are not concealed as green.
 - `python3 -m pipeline.cli check-site`: OK; 33 pages, 29 JSON files parsed, 141 internal links checked, 0 secret-scan hits, preregistration verification OK.
 - `python3 python/site_check.py`: validated 33 pages; public-only artifact staged.
 - `node --check docs/assets/js/temporal_research.js`: passed.
