@@ -1,0 +1,175 @@
+name: DK sportscontent capture
+
+# DraftKings' own public sportscontent JSON — the document the logged-out web app
+# reads — captured from a GitHub runner for NBA, NFL, NCAAF and NCAAB men's + women's
+# (REQ-EE-3, session arena-1242aca9). Public GETs only: no credentials, no cookies,
+# no orders. Every published row carries source_url + retrieved_at + sha256 of the
+# exact bytes parsed, and the collector fails closed: a 403, an unreadable body, or a
+# league-name mismatch raises instead of writing a price under a label it did not
+# observe.
+#
+# Modes:
+#   probe   — reachability only: status/bytes/sha recorded as evidence, always exits 0
+#             so a blocked host still commits its own evidence file.
+#   capture — parse into rows, append the change-only price/time history, rebuild the
+#             published feed, run the row audit, then commit. Exits 1 on any failure
+#             AFTER the failure evidence is committed (step `if: always()`).
+#
+# Triggers: workflow_dispatch (mode/leagues), push to this branch when the collector
+# or workflow changes (probe), hourly cron at :07 (capture; offset from the other
+# data jobs so no two data writers contend for the same minute).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe (reachability evidence) or capture (rows + feed)"
+        type: choice
+        options: [probe, capture]
+        default: probe
+      leagues:
+        description: "comma list of league keys (nba,nfl,ncaaf,ncaab_m,ncaab_w); default all"
+        required: false
+        default: ""
+  push:
+    branches: [arena/1242aca9-zencoryx3]
+    paths:
+      - pipeline/collectors/dk_sportscontent.py
+      - scripts/build_dk_feed.py
+      - .github/workflows/dk_capture.yml
+  schedule:
+    - cron: "7 * * * *"
+
+permissions:
+  contents: write
+  actions: write   # to dispatch the Pages deploy after a data commit on main
+
+concurrency:
+  group: dk-capture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test deps
+        run: python -m pip install --quiet "pytest>=8.0"
+
+      - name: Offline unit tests (fixtures only, no network)
+        run: |
+          set -o pipefail
+          python -m pytest tests/test_dk_sportscontent.py -q 2>&1 | tee /tmp/pytest.out || {
+            echo "::error title=dk collector tests::$(tail -c 1800 /tmp/pytest.out | tr '\n' ' ')"
+            exit 1
+          }
+
+      - name: Run probe/capture
+        id: run
+        env:
+          MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'capture' || 'probe') }}
+          LEAGUES: ${{ github.event.inputs.leagues || '' }}
+        run: |
+          set -e
+          mkdir -p data/dk data/verification
+          set +e
+          python -m pipeline.collectors.dk_sportscontent \
+            --mode "$MODE" \
+            ${LEAGUES:+--leagues "$LEAGUES"} \
+            2>&1 | tee -a dk_out.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            echo "::error title=DK capture exited $rc (fail-closed)::$(tail -c 3000 dk_out.log | tr '\n' ' ')"
+          fi
+          # newest verification record written by this run (probe or capture or failure)
+          latest=$(ls -t data/verification/dk_*.json 2>/dev/null | head -1 || true)
+          echo "latest_verification=$latest" >> "$GITHUB_OUTPUT"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          # probe mode always succeeds (evidence is the output); capture failures stay red
+          if [ "$MODE" = "probe" ]; then exit 0; fi
+          exit "$rc"
+
+      - name: Rebuild the published feed from the committed capture
+        if: ${{ steps.run.outputs.rc == '0' }}
+        run: python scripts/build_dk_feed.py
+
+      - name: Independent row audit — every published row sourced or flagged
+        if: ${{ steps.run.outputs.rc == '0' }}
+        run: |
+          python - <<'PY'
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location("V", "scripts/verify_session_83f3916d.py")
+          V = importlib.util.module_from_spec(spec); sys.modules["V"] = V
+          spec.loader.exec_module(V)
+          res = V.audit_rows()
+          print(f"row audit: {res['totals']}")
+          assert res["totals"]["missing"] == 0, res["missing_samples"][:10]
+          print("row audit OK")
+          PY
+
+      - name: Install the headless browser harness
+        if: ${{ steps.run.outputs.rc == '0' && hashFiles('docs/dk-feed.html') != '' }}
+        run: npm install --no-save --no-audit --no-fund jsdom
+
+      - name: Page renders cleanly
+        if: ${{ steps.run.outputs.rc == '0' && hashFiles('docs/dk-feed.html') != '' }}
+        run: node tools/smoke_pages.mjs dk-feed.html
+
+      - name: Summarise (job log + step summary)
+        if: always()
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib, datetime
+          paths = sorted(pathlib.Path("data/verification").glob("dk_*.json"),
+                         key=lambda p: p.stat().st_mtime, reverse=True)
+          if not paths:
+              print("no verification record written"); raise SystemExit(0)
+          d = json.loads(paths[0].read_text())
+          print(f"### DK sportscontent — {d.get('kind')} @ {d.get('probed_at') or d.get('captured_at') or d.get('failed_at')}")
+          print(f"- record: `{paths[0]}`")
+          if d.get("kind") == "reachability_probe":
+              for r in d.get("results", []):
+                  mark = "OK " if r.get("ok") else "FAIL"
+                  print(f"- [{mark}] {r.get('league')} status={r.get('http_status')} bytes={r.get('bytes')} {r.get('error') or ''}")
+          elif d.get("kind") == "capture_record":
+              for k, v in (d.get("leagues") or {}).items():
+                  print(f"- {k}: rows={v.get('counts', {}).get('rows')} events={v.get('counts', {}).get('events')} sha={str(v.get('doc_sha256'))[:12]}")
+          else:
+              print(f"- error: {d.get('error')}")
+          PY
+
+      # Failure evidence must land even when the capture step failed (exit 1).
+      - name: Commit capture evidence and feed [skip ci]
+        if: always()
+        run: |
+          git config user.name "zencoryx-dk-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for p in data/dk data/verification/dk_capture.json \
+                   data/verification/dk_probe.json data/verification/dk_capture_failure.json \
+                   docs/data/dk_feed.json; do
+            git add "$p" 2>/dev/null || true
+          done
+          # verification records are timestamped files: add the whole directory
+          git add data/verification 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "data: dk sportscontent ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'capture' || 'probe') }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+            echo "::notice title=dk capture committed::$(git rev-parse --short HEAD)"
+          fi
+
+      - name: Redeploy the site so the fresh feed is what visitors see
+        if: ${{ github.ref == 'refs/heads/main' && steps.run.outputs.rc == '0' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME}" && echo "dispatched pages.yml on ${GITHUB_REF_NAME}"
