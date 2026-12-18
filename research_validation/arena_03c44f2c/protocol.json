@@ -1,0 +1,65 @@
+{
+  "protocol_id": "arena-03c44f2c-replay-robustness-v1",
+  "frozen_at": "2026-12-18T22:31:36Z",
+  "scope": "marketlab recorded replay only; not live-demo account reconciliation",
+  "data_class": "RECORDED-REPLAY",
+  "purpose": "Independent robustness diagnostics; never authorizes trading, publication, or strategy promotion.",
+  "prior_results_disclosed": true,
+  "preregistration_limit": "Frozen before this harness's first evaluation, after existing published replay summaries had been inspected. This is not prospective pre-registration and must not be represented as such.",
+  "input_contract": {
+    "source": "A fresh offline marketlab.replay_all over committed frozen specs, snapshots, candles, and resolutions",
+    "network": false,
+    "credentials": false,
+    "published_display_trades_table_allowed": false,
+    "reason": "The published display table is truncated; all replay trades are required for coverage and uncertainty calculations."
+  },
+  "diagnostic_thresholds": {
+    "min_graded_trades": 30,
+    "min_event_clusters": 10,
+    "min_day_clusters": 5,
+    "min_settlement_coverage": 0.8,
+    "chronological_folds": 3,
+    "min_trades_per_fold": 5,
+    "shared_day_correlation_min_days": 5,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261218,
+    "confidence_level": 0.95,
+    "familywise_alpha": 0.05,
+    "moving_block_days": 3,
+    "adverse_slippage_cents_per_contract": [0, 1, 2],
+    "fee_multipliers": [1.0, 2.0],
+    "combined_stress": {
+      "adverse_slippage_cents_per_contract": 2,
+      "fee_multiplier": 2.0
+    }
+  },
+  "diagnostic_gates": [
+    "G1_graded_sample",
+    "G2_settlement_coverage",
+    "G3_independent_clusters",
+    "G4_event_and_day_cluster_lower_bounds_positive_with_familywise_correction",
+    "G5_all_chronological_folds_positive_and populated",
+    "G6_combined_execution_stress_net_positive"
+  ],
+  "gate_semantics": "Diagnostic only. pass/fail/not_evaluable describes this frozen checklist; no gate or combination promotes a strategy. Missing inputs produce not_evaluable, never pass.",
+  "uncertainty_methods": {
+    "event_cluster": "Resample whole event_ticker clusters with replacement; unknown event identifiers form one explicit UNKNOWN cluster and fail the independence gate.",
+    "day_cluster": "Resample whole UTC entry-day clusters with replacement.",
+    "moving_block_day": "Circular moving-block resample of chronological UTC day totals with frozen block length; descriptive sensitivity to short-range serial dependence.",
+    "familywise_bound": "One-sided lower percentile at familywise_alpha / number_of_strategies; descriptive bootstrap bound, not an exact hypothesis test.",
+    "open_positions": "Excluded from observed net PnL; best/worst settlement bounds are shown separately and coverage is gated. Open positions are never treated as wins or losses."
+  },
+  "execution_stress": "Subtract frozen adverse slippage per contract and scale each recorded fee by the frozen multiplier. These are sensitivity scenarios, not fitted parameters or predicted fills.",
+  "correlation": "Pairwise Pearson correlation of strategy PnL aggregated on shared UTC entry days, plus ticker-overlap Jaccard. Null when fewer than the frozen minimum shared days or when variance is zero.",
+  "luck_adjustment": {
+    "team_z_score": "not_computed",
+    "reason": "Requires verified team mapping and ex-ante expected probabilities. Parsing teams from tickers or treating realized outcomes as expectations would be inference."
+  },
+  "output_contract": {
+    "trading_authorized": false,
+    "strategy_promotion": "not_implemented",
+    "publishable_as_bet": false,
+    "include_full_trades": false,
+    "allow_nan": false
+  }
+}
