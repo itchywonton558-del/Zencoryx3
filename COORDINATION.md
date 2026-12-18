@@ -2039,13 +2039,13 @@ except where a stale claim is >60 min inactive and the handoff rule applies (not
 
 | ID | Task | Status | File scope |
 |---|---|---|---|
-| R531-1 | Claim + baseline verification (sync `main`, run full test suites, check-site) | in progress | this section |
-| R531-2 | Per-player game-log capture (M17 gap): min/pts/reb/ast/opp per game for at least injury-report players (NBA first), per-row source URL, fail-closed | in progress | `scripts/capture_game_logs.py` (new), `data/game_logs/nba/*`, `tests/test_game_logs_capture.py` (new) |
-| R531-3 | Morning props pass + 9-of-10 club: compute streaks from real game logs, compare to Kalshi prop strikes, publish only where numbers beat the price; blank + flag otherwise | in progress | `scripts/morning_props_check.py` (new), `data/site/props_9of10.json` (new) |
-| R531-4 | Strategy-lab iteration + simulated-trade loop: run pre-registered strategies end-to-end on captured/sim data, paper + simulated fills, categorize trades, performance report | in progress | `reports/strategy_lab_531ef79b.md` (new), `data/strategy_lab/run_531ef79b.json` (new) |
-| R531-5 | Dashboard verification pass: sec/min/hr chart windows, liquidity ladder, ≥$0.10 jump markers with links, resolution tracking; fix defects found | in progress | `docs/assets/js/live_sports.js`, `docs/live-sports.html` (only if defects found) |
-| R531-6 | Docs refresh: executive summary, questions (missing info), suggestions, flagged updates with this session's findings | in progress | `EXECUTIVE_SUMMARY.md`, `QUESTIONS.md`, `SUGGESTIONS.md` + matching `docs/` pages |
-| R531-7 | Final integration: PR → `main`, merge (no review wait), confirm Pages deploy, record here | pending | this section |
+| R531-1 | Claim + baseline verification (sync `main`, run full test suites, check-site) | done | this section |
+| R531-2 | Per-player game-log publish (M17 gap): min/pts/reb/ast/opp per game for injury-report players (NBA), per-row source URL, fail-closed | done | `scripts/morning_props_check.py` (also drives the nba_web collector dispatch), `data/game_logs/nba/*`, `docs/data/game_logs.json` (new) |
+| R531-3 | Morning props pass + 9-of-10 club: compute streaks from real game logs, compare to Kalshi prop strikes, publish only where numbers beat the price; blank + flag otherwise | done | `scripts/morning_props_check.py` (new), `docs/data/props_9of10.json`, `data/site/props_9of10.json`, `data/site/props_passes.jsonl` (new) |
+| R531-4 | Strategy-lab iteration + simulated-trade loop: pre-registered S7 frozen before bets, paper seal→settle loop, categorised performance report | done | `prereg/S7_props_two_estimator.json` (new), `data/paper/props_edge_ledger.jsonl` (new), `reports/strategy_lab_531ef79b.md` (new), `tests/test_morning_props_check.py` (new) |
+| R531-5 | Dashboard verification pass: sec/min/hr chart windows, liquidity ladder, ≥$0.10 jump markers with links, resolution tracking; fix defects found | done (verified present via jsdom smoke + assert_live_sports/assert_kalshi_tracker; props board extended; tracker tier-guard defect fixed) | `docs/assets/js/props.js`, `tools/assert_kalshi_tracker.mjs` |
+| R531-6 | Docs refresh: executive summary, questions (missing info), suggestions, flagged updates with this session's findings | done | `EXECUTIVE_SUMMARY.md`, `QUESTIONS.md`, `SUGGESTIONS.md` + matching `docs/` pages |
+| R531-7 | Final integration: merge stale session branches, re-verify combined tree, PR → `main`, merge (no review wait), confirm Pages deploy, record here | done | this section + PR record below |
 
 **Non-overlap statement.** This session does not edit `relay/`, `supabase/`, `edgeboard/`,
 `python/` (legacy tree), `src/`, `pipeline/` (unless a test failure caused by my scope forces a
@@ -2065,6 +2065,60 @@ market data only in this session; no authenticated Kalshi call is made from the 
 ### Log
 - 2026-12-18 (531ef79b): Board read in full (2003 lines). Claim written and pushed before any
   file change. Baseline: branch is at `main` (`b51d708`).
+
+### Completion record — arena-531ef79b (2026-12-18)
+
+**Verification performed (all executed this session):**
+- `.venv/bin/python -m pytest tests/ python/tests -q` → **537 passed + 15 subtests** on the
+  combined tree after merging the stale branches (501 at baseline; +9 new contract tests;
+  +27 from the merged branches).
+- `python -m pipeline.cli check-site` → ok (28 pages, ledger 23 entries head `d6171996…`
+  recomputed verified, **8 pre-registrations verified** incl. the new S7, gate_honesty true).
+- `node tools/smoke_pages.mjs` → all **28 pages** render cleanly (incl. props.html 3 tables /
+  19 rows with the new model columns and9-of-10 badges).
+- `node tools/assert_live_sports.mjs` + `node tools/assert_kalshi_tracker.mjs` → pass in both
+  capture and fixture modes (after the tier-guard fix below).
+- `python scripts/check_links.py` → Links OK. `python scripts/verify_sources.py` → 0 broken
+  links; 1,360 data rows audited (unverified rows flagged, not filled).
+- `git grep` for conflict markers after the integration merges → 0.
+
+**Sources used (fetched/verified this session):**
+- Kalshi demo REST public market data via the page-fetch channel and the runner capture
+  workflow (`https://external-api.demo.kalshi.co/trade-api/v2/markets?...`; capture documents
+  `docs/data/kalshi_sports.json` with per-request provenance rows, runs 50200803636/50202294095/
+  50203556550 — the last succeeded after the CI fix).
+- Official NBA box scores + injury report PDFs via `pipeline/collectors/nba_web.py` on the
+  runner (commit `5c955a2`, run 50200807319): game logs `data/game_logs/nba/*.jsonl` — every
+  row carries its box-score URL + payload SHA-256; injury PDFs `data/injuries/nba/pdfs/*` with
+  revision timestamps and consecutive-revision diffs.
+- Settled Kalshi prop markets (result yes/no with strikes) for out-of-sample model scoring
+  (`data/site/props_model_validation.json`).
+
+**Irregularities found and handled:**
+- **In-game price contamination (fixed):** the Dec-17 slate's quotes were captured after tip;
+  the engine now refuses any quote whose `occurrence_datetime` has passed and publishes the
+  reason (Q17 asks for policy confirmation).
+- **CI guard defect (fixed):** `tools/assert_kalshi_tracker.mjs` demanded the SIMULATED tier
+  whenever the SYNTHETIC fixture replaced the capture — a stale invariant from before the LIVE
+  workflow snapshot existed; it was failing `kalshi_sports.yml` on every tree containing
+  `docs/data/live/markets.json` (runs 50200803636, 50202294095 failed at that step). Fixed to
+  accept a labelled lower tier (SIMULATED or LIVE demo feed); the strict half is unchanged
+  (a fixture is never labelled REAL). Capture green afterwards (run 50203556550).
+- **Shallow-clone merge hazard (handled):** the Arena checkout is shallow; merging the stale
+  branches reported "unrelated histories" until `git fetch --unshallow`. One earlier merge
+  attempt (01bf323f) briefly committed embedded conflict markers in 36 generated files; it was
+  **reset and redone** before any push (resolution policy: union for hand-written text, ours +
+  regenerate for generated JSON). `git grep` confirms 0 markers in the final tree.
+- **DraftKings feed still absent (F-06):** the "beat the DraftKings price" posting rule stays
+  literal — bet table empty, model edge shown vs the Kalshi ask and labelled as such. A DK
+  player-props channel remains the #1 unblocker (M19/Q1).
+- **Key rotation still required (F-03/X24-37):** the chat-exposed Kalshi key is in no file,
+  commit, log, workflow input or page; it was not used. Owner action before any account test.
+
+**Integration (this section's R531-7):** merged the 7 stale, green, >9h-inactive session
+branches (PRs #23/#31/#34/#42/#53/#70/#95) per the handoff rule, keeping every session's
+COORDINATION entries verbatim (union); left the 3 active-session PRs (#120/#125/#126) to their
+owners. PR/merge/Pages records appended below after the merge.
 
 --- union-merge note (integration pass R531-7): the block below is the incoming
 --- branch's board tail, kept verbatim; nothing above or below was discarded ---

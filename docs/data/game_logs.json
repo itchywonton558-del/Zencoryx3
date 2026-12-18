@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:46:41Z",
+ "generated_at": "2026-12-18T01:59:43Z",
  "data_class": "OBSERVED",
  "line_definition": "per-game 'cleared' is measured against the market's own threshold shown in line_source_url (tonight's line applied to recent games); no bookmaker line feed exists in this repo (F-06), and none is invented",
  "players": [],

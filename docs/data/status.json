@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:46:52Z",
+ "generated_at": "2026-12-18T01:59:43Z",
  "site": "Zencoryx3 research dashboard",
  "data_classes_present": [
   "VERIFIED",
@@ -62,13 +62,14 @@
   "props_9of10.json": 10641,
   "rotations.json": 7223,
   "slate.json": 295165,
+  "source_validation.json": 3912,
   "sources.json": 47036,
-  "status.json": 1754,
+  "status.json": 1805,
   "strategies.json": 39917,
   "validation.json": 10822,
   "verification.json": 10316,
   "verified_addendum_2026_12_17.json": 32142,
   "verified_slate.json": 69076
  },
- "build_hash": "0785f1a109bdd6769e21c1f8a725852566fa0359278b3d2c68f8007c3018bd7c"
+ "build_hash": "a8fe7d094d24e0b0af3752783adfa95ebafd8baca31cf666c61b241ef3f6575d"
 }
