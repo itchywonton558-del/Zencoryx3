@@ -2045,3 +2045,25 @@ https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session
   at `2026-12-18T01:23:12Z`. Live URL: https://itchywonton558-del.github.io/Zencoryx3/ .
   Direct browser fetch is unavailable from this sandbox, so this confirmation uses Actions and
   the GitHub Pages API rather than an asserted page render.
+  changes were reverted. Merge result and Pages deployment will be appended after the merge.
+---
+
+## Session `arena/ee229337-zencoryx3` — 2026-12-18 (cross-venue price check: DK vs Kalshi demo)
+
+Fixed Arena branch: `arena/ee229337-zencoryx3`, base `b51d708748c5a25a8084d644943625dbfd3b9825`
+(main tip at claim time). Active claims checked before claiming: `arena/c4ab8e31` (Kalshi capture
+recovery + edge board + injuries generator), `arena/aaa9c200` (row-provenance auditor),
+`arena/e5902e60` (injury provenance repair), `arena/416b549b` (demo-execution safety audit,
+report only). None of them claims the files below.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| EE-1 | Cross-venue price check: compare **DraftKings posted game prices** with **Kalshi demo market prices** on the same pre-game NBA fixtures, de-vig the sportsbook side, subtract the Kalshi taker fee, and publish only rows where both sides were observed | in progress | arena-ee229337 | `scripts/build_cross_venue.py` (new), `docs/data/cross_venue.json` (new), `docs/cross-venue.html` (new), `docs/assets/js/cross_venue.js` (new), `data/session_ee229337/**` (new), `tests/test_ee229337_cross_venue.py` (new) |
+| EE-2 | Navigation: one append-only entry for the new page in `docs/assets/js/site.js` | in progress | arena-ee229337 | `docs/assets/js/site.js` (single nav append only) |
+| EE-3 | Verification, irregularity log, connector/limitations addendum in this section; PR → main → merge → Pages confirm | in progress | arena-ee229337 | this section + PR/deploy record |
+
+Hard boundaries for this scope: no credential reads, no order placement, no writes to other
+sessions' files (`docs/data/kalshi_sports.json`, `pipeline/**`, `relay/**`, `docs/data/injuries.json`),
+no inferred values. A row is published only when **both** the DraftKings price and the Kalshi quote
+were directly observed; everything else is omitted, not estimated. The page states that Kalshi
+demo prices are play money and that a cross-venue gap is an observation, not a claim of profit.
