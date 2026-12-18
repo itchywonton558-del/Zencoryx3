@@ -2070,3 +2070,90 @@ committed capture. Every published value must retain its direct source URL or re
   (`arena/e5902e60-zencoryx3`) concerns consecutive injury-report provenance and overlaps the
   completed C4-4 topic. No further injury files will be edited here; integration must preserve
   main/other sessions' work and log any conflict rather than taking over PR #116.
+- Integration merge of `origin/main` `47c848c`: `COORDINATION.md` resolved as a union of both
+  session sections. `tools/assert_kalshi_tracker.mjs` retains main's honest-fallback labels plus
+  this branch's exact expected-tier and provenance/watermark assertions. Main's parsed-host
+  auditor, new injury regression tests, market-lab replay and demo outputs are preserved. No new
+  injury edit was made during integration. Merged-tree result: **523 passed**, all 28 pages and
+  the live/tracker/edge-board behavioral assertions pass; two test timestamp drifts were reverted.
+
+## Session `arena/6b9b4e7e-zencoryx3` — 2026-12-18 (CI repair + verification)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/6b9b4e7e-zencoryx3` (fixed Arena branch; no alternate branch/worktree) |
+| Base commit | `b51d708748c5a25a8084d644943625dbfd3b9825` (`main`) |
+| Session ID | `arena-6b9b4e7e` |
+| Rules | GitHub only; no connector writes; no credential material written, echoed, or used |
+
+### Claim (pushed before any file change)
+
+| # | Task | Status | File scope |
+|---|---|---|---|
+| X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
+| X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
+| X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+| X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
+
+### Why X1 is free of other claims
+`tools/assert_kalshi_tracker.mjs` and `.github/workflows/kalshi_sports.yml` are not in any open
+claim in this board (checked open PRs #23, #31, #34, #42, #53, #70, #95 file lists at claim time).
+No other session's scope is edited.
+
+### Log
+- 2026-12-18 (6b9b4e7e): Read the board. Baseline: `origin/main` = `b51d708` (single squashed
+  commit), my branch at the same commit, Pages `built`. Reproduced the failure locally end to end:
+  `python tools/fixture_kalshi_sports.py && node tools/smoke_pages.mjs live-sports.html &&
+  node tools/assert_live_sports.mjs && node tools/assert_kalshi_tracker.mjs` → first three pass,
+  `assert_kalshi_tracker` fails with `FAIL fixture/placeholder capture must fall back to the
+  SIMULATED tier (got: "LIVE demo feed")`.
+- 2026-12-18 (6b9b4e7e): X4 was claimed, reproduced (2 missing rows), and fixed here — then
+  `origin/main` advanced with **PR #111 (`arena/aaa9c200`)** fixing the identical defect better
+  (compact `source` URL + `urlparse` hostname-suffix validation, `wnba.com` added). Merge
+  conflict in `scripts/verify_session_83f3916d.py` resolved **in favour of main's version**;
+  this session's redundant hunk was discarded, not theirs. `COORDINATION.md` conflict resolved
+  as a union (both sections kept).
+
+## Current session — `arena/aaa9c200-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | File scope |
+|---|---|---|---|---|
+| AAA9-01 | Repair the published-row provenance auditor's `source`-URL schema mismatch and add a regression test for injury status-change rows | done | `arena/aaa9c200` | `scripts/verify_session_83f3916d.py`, new `tests/test_injury_provenance.py`, this board |
+
+Scope is limited to the auditor and its new test. The two failing rows already contain official
+NBA PDF URLs in `source`; this session does not infer, replace, or refresh any sports value.
+The baseline suite result was 500 passed / 1 failed (`test_every_row_sourced_or_flagged`).
+No Kalshi credential was read, stored, or used. Vercel was inspected read-only; no deployment or
+connector write is claimed. Manual code-review link:
+https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session_83f3916d.py
+
+### AAA9-01 verification and integration record
+
+- Pull request: **#111** — https://github.com/itchywonton558-del/Zencoryx3/pull/111
+- Final local verification on the rebased tree: `pytest tests/ python/tests` — **505 passed**;
+  relay tests — **15 passed**; `pipeline.cli check-site` — **28 pages**, 21 JSON files, 115
+  internal links, 0 secret-scan hits, ledger (25 entries) and 7 pre-registrations verified;
+  headless render — **28/28 pages**; Kalshi tracker assertions and browser ledger recomputation
+  passed.
+- The auditor now accepts compact `source` URLs and validates parsed HTTPS hostnames with
+  official-domain suffix rules. Look-alike domains, userinfo-host tricks, query-string mentions,
+  and non-HTTPS links are rejected. WNBA is recognized as an official host; DraftKings remains
+  explicitly non-allowlisted for review.
+- Existing committed NBA PDF URL for manual review (not re-fetched here):
+  https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf
+- No external sports/DraftKings/Kalshi payload was re-fetched; no picks, demo orders, or profit
+  claims were made. The exposed Kalshi credential was not used or stored and still requires
+  rotation. Vercel was read-only; existing projects linked to other repositories, so no Vercel
+  deployment for this repo is claimed.
+- Integration was rebased onto `origin/main` `126103b` without conflicts. Generated timestamp-only
+  changes were reverted.
+- **Merge result:** PR #111 was merged at `2026-12-18T01:22:04Z` as merge commit
+  `a6becb4c3e96f8be0bb4498df77a22a4f041097e`; it is an ancestor of current `main`.
+- **Merged-tree CI:** run `50200511917` completed successfully, including both Python suites,
+  relay tests, site checks, headless rendering, tracker checks, and browser ledger verification.
+- **Pages:** custom deploy run `50200511943` succeeded for the merge. A later scheduled commit's
+  artifact-upload attempt (`50200580950`) was cancelled when superseded; the subsequent built-in
+  deploy run `50200609018` succeeded and the Pages API reports `status=built` for `f1c0c71`
+  at `2026-12-18T01:23:12Z`. Live URL: https://itchywonton558-del.github.io/Zencoryx3/ .
+  Direct browser fetch is unavailable from this sandbox, so this confirmation uses Actions and
+  the GitHub Pages API rather than an asserted page render.

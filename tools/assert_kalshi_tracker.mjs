@@ -14,9 +14,10 @@
  *   - the event lifecycle says open/resolved, the chart note is filled
  *
  * Against the synthetic fixture written by tools/fixture_kalshi_sports.py
- * (data_class: SYNTHETIC) it asserts that the tracker refuses the fixture as REAL.
- * The badge must instead match the next eligible tier: a data_class LIVE workflow
- * feed when present, otherwise the visibly labelled simulator.
+ * (data_class: SYNTHETIC) it asserts that the tracker refuses the fixture as REAL
+ * and selects the next eligible tier: a data_class LIVE workflow feed when present,
+ * otherwise the visibly labelled simulator. Either honest fallback must retain its
+ * own label and provenance; the fixture must never be charted as exchange data.
  *
  *   node tools/assert_kalshi_tracker.mjs
  *   python tools/fixture_kalshi_sports.py --out /tmp/kalshi-fixture.json
@@ -135,11 +136,17 @@ if (!badge) {
   check(badge.textContent.includes("REAL"), `badge names the REAL tier (got: "${badge.textContent}")`);
   check(badge.classList.contains("verified"), "REAL badge is classed verified");
 } else {
-  check(badge.textContent.includes(expectedMode),
-    `fixture/placeholder capture selects the expected ${expectedMode} fallback (got: "${badge.textContent}")`);
-  check(!badge.textContent.includes("REAL"), "fixture is never labelled REAL");
+  const label = badge.textContent;
+  check(label.includes(expectedMode),
+    `fixture/placeholder capture selects the expected ${expectedMode} fallback (got: "${label}")`);
+  check(!label.includes("REAL") && !label.includes("Kalshi demo capture"),
+    `fixture/placeholder capture must never be charted as the REAL capture tier (got: "${label}")`);
+  check(label.includes("LIVE demo feed") || label.includes("SIMULATED feed"),
+    `fixture must fall back to a labelled non-capture tier (got: "${label}")`);
   const session = textOf("session-note") || "";
   const feedNote = textOf("feed-note") || "";
+  check(!session.includes("provenance URLs"),
+    `fallback session note must not carry the REAL capture's provenance line (got: "${session.slice(0, 80)}")`);
   if (expectedMode === "LIVE") {
     check(badge.classList.contains("verified"), "LIVE fallback is classed verified");
     check(session.includes("data/live/markets.json") && feedNote.includes("data/live/markets.json"),
