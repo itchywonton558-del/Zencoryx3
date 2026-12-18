@@ -3777,6 +3777,18 @@ Base: `main` @ `1229301` (relay cycle 50401628163). Scope of this session: **ver
 - The required `git pull --rebase origin arena/5978f553-zencoryx3` was attempted after creating the merge commit but Git tried to flatten already-merged `origin/main` commits and conflicted in `COORDINATION.md` (`33eb294`). Rebase was aborted, preserving the local merge commit; remote feature ref `3d3c02a` is an ancestor of local HEAD, so no remote commit is omitted. Conflict and recovery are recorded; push follows after this resolution.
 - **5978-A5 claim:** A8-01's `tests/test_a8bcc84c_demo_safety.py` froze a mutable probe snapshot at `auth_ok=false`. The latest committed `data/demo/summary.json` now has `auth_ok=true` (HTTP 200), while `settled_total=4 < gate_min_settled=200` and gate remains `insufficient sample (4/200)`. The boolean assertion is stale and unrelated to the sample guard; replace it with a type/safety-invariant assertion so CI checks the gate rather than snapshot auth state. This is a test-only handoff after the A8-01 owner completed hours ago; no credential or API was accessed by this session.
 - **5978-A5 done:** identified that `auth_ok=false` was a stale snapshot assertion while the sample gate stayed insufficient at 4/200. The subsequent latest-main update from session `1bc058bd` adds a stronger conditional check: if auth succeeds, reconciliation fetches must succeed; if auth fails, the run must say `no signer`. This branch adopts that stronger upstream test rather than retaining a duplicate local assertion change. No external API or credential access. Targeted suite (audit + NBA + live console + demo safety) **24 passed**; final full suite **703 passed, 3 skipped, 15 subtests passed**. Site check passed as recorded above.
+## Session `arena/ba55a393-zencoryx3` — read-only drift audit (BA-4, 2026-12-18)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| BA-4 | Add a standalone read-only provenance drift audit for the capture, props board, live console, and every present console input; do not modify the already-merged atomic writer workflows or generated data | in progress | arena-ba55a393 | `scripts/verify_capture_dependents.py` (new), `tests/test_capture_dependents.py` (new), `.github/workflows/capture_dependents_audit.yml` (new), `reports/verification-2026-12-18-ba55a393.md` (new), this section |
+
+**Non-overlap / handoff:** PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) has
+already merged the atomic capture + props + console writer transaction. Earlier duplicate writer
+ drafts were abandoned. This BA-4 is deliberately read-only: it audits exact commit provenance and
+never commits, pushes, deploys, trades, or edits `kalshi_sports.yml`, `props_board.yml`, or generated
+JSON. Request to the owner of open PR #166: consider calling the same validator from that writer
+workflow after its integration; no writer file is edited here.
 
 ---
 
