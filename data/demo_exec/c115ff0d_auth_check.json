@@ -23,6 +23,23 @@
     "failure_cause_status": "not_determined",
     "detail": "The signed balance step exited 1. Artifact and raw-log downloads ended with transport EOF, so missing secrets, key validity, and network cause cannot be distinguished from the retrieved evidence."
   },
+  "related_observation": {
+    "run_id": 50410219610,
+    "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410219610",
+    "job_id": 155534483533,
+    "head_branch": "main",
+    "head_sha": "816c369dd8ddfadb6f64bb5d25226c0ceeacd3f8",
+    "created_at": "2026-12-18T23:26:16Z",
+    "completed_at": "2026-12-18T23:26:34Z",
+    "status": "completed",
+    "conclusion": "success",
+    "authentication_succeeded": true,
+    "adopted_as_c115_result": false,
+    "workflow_sha256": "6f49021fe1a7b0f6f13054952ca56caeaba35e95aba57ccc0ef1d2b3ceea9c37",
+    "script_sha256": "78ef359163ee3a0f09eb0098a7014a687c32ee7281f74349893b49be3d361531",
+    "same_workflow_and_script_as_c115_run": true,
+    "note": "An independent later read-only run on main succeeded with byte-identical workflow/script content. This verifies that run only; it does not explain or erase the earlier c115 branch failure, and no duplicate retry was dispatched by c115."
+  },
   "request_contract": {
     "method": "GET",
     "path": "/trade-api/v2/portfolio/balance",
@@ -78,12 +95,53 @@
     "The remote artifact and raw log could not be downloaded because the storage redirects ended with EOF; no failure cause is inferred.",
     "No credential value was read, printed, saved, committed, logged, placed in a URL, or supplied as a dispatch input.",
     "Historical auth_ok artifacts and other sessions' orders are not evidence for this run and were not adopted as c115 results.",
-    "Recorded-replay fills are simulated and are not an executable track record."
+    "The later successful main run 50410219610 is recorded as an independent observation, not adopted as the c115 branch result; the discrepancy remains unexplained.",
+    "Recorded-replay fills are simulated and are not an executable track record.",
+    "PR 188 is not mergeable under the repository's green-check requirement while the out-of-scope time-price fingerprint failure remains."
   ],
+  "ci_verification": {
+    "head_sha": "435b309938059ba52348791e7fc77d13890db77b",
+    "head_status": "exact_tested_head_before_later_evidence_only_rebase",
+    "local_pytest": {
+      "passed": 878,
+      "skipped": 5,
+      "failed": 1,
+      "subtests_passed": 15,
+      "failure": "tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs"
+    },
+    "remote_runs": [
+      {
+        "run_id": 50410540785,
+        "event": "push",
+        "conclusion": "failure",
+        "failed_step": "Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)"
+      },
+      {
+        "run_id": 50410543401,
+        "event": "pull_request",
+        "conclusion": "failure",
+        "failed_step": "Unit tests — both suites (src/ emulator+dashboard+gates, pipeline/)"
+      }
+    ],
+    "blocker": {
+      "scope": "out_of_scope_time_price_input_drift",
+      "document": "docs/data/time_price_robustness.json",
+      "input": "data/marketlab/resolutions.json",
+      "expected_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
+      "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
+      "action_taken_by_c115": "none; owning session/integrator request logged in COORDINATION.md"
+    },
+    "merge_allowed": false
+  },
   "sources": [
     {
       "name": "GitHub Actions run metadata",
       "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409955332",
+      "retrieved_by_c115": true
+    },
+    {
+      "name": "Independent later read-only run on main",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410219610",
       "retrieved_by_c115": true
     },
     {
