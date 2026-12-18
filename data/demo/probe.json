@@ -4,9 +4,9 @@
  "auth_status": 200,
  "balance_cents": 498615,
  "base": "https://external-api.demo.kalshi.co",
- "error": "HTTP 503: {\"exchange_active\":false,\"trading_active\":false}",
- "http_status": 503,
+ "error": null,
+ "http_status": 200,
  "note": "ok",
- "reachable": false,
- "ts": "2026-12-18T22:43:16Z"
+ "reachable": true,
+ "ts": "2026-12-18T22:45:01Z"
 }
