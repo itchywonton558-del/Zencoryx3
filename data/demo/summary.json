@@ -14,27 +14,87 @@
    "n": 2,
    "pnl_usd": -0.44,
    "won": 1
+  },
+  "KXQUICKSETTLE": {
+   "n": 1,
+   "pnl_usd": 0.28,
+   "won": 1
   }
  },
  "data_class": "OBSERVED",
  "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample \u2014 not evidence of profitability.",
- "fees_usd": 0.1,
- "filled_or_open": 6,
+ "fees_usd": 0.16,
+ "filled_or_open": 10,
  "gate_min_settled": 200,
- "gate_status": "insufficient sample (4/200)",
- "generated_at": "2026-12-18T23:42:32Z",
+ "gate_status": "insufficient sample (5/200)",
+ "generated_at": "2026-12-18T23:54:38Z",
  "ledger": {
-  "entries": 159,
-  "head": "d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc",
+  "entries": 168,
+  "head": "9ec2220661de36d0c75a543b2c1c357f6ccb0de062b15bbe04de08851e2520fa",
   "verifies": true
  },
- "net_pnl_usd_settled": 0.14,
- "open_total": 2,
+ "net_pnl_usd_settled": 0.42,
+ "open_total": 5,
  "portfolio": {
-  "balance_cents": 498222,
-  "balance_dollars": "4982.2201",
-  "portfolio_value_cents": 1187,
+  "balance_cents": 497996,
+  "balance_dollars": "4979.9658",
+  "portfolio_value_cents": 1412,
   "positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.000700",
+    "last_updated_ts": "2026-12-18T23:51:00.144604Z",
+    "market_exposure_dollars": "0.990000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNFLTOTAL-26DEC25GBCHI-29",
+    "total_traded_dollars": "0.990000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.017500",
+    "last_updated_ts": "2026-12-18T23:50:59.953935Z",
+    "market_exposure_dollars": "0.510000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
+    "total_traded_dollars": "0.510000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.014700",
+    "last_updated_ts": "2026-12-18T23:47:26.342877Z",
+    "market_exposure_dollars": "0.700000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
+    "total_traded_dollars": "0.700000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.013800",
+    "last_updated_ts": "2026-12-18T22:54:35.688191Z",
+    "market_exposure_dollars": "0.270000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
+    "total_traded_dollars": "0.270000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.001400",
+    "last_updated_ts": "2026-12-18T23:43:52.880414Z",
+    "market_exposure_dollars": "0.020000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+    "total_traded_dollars": "0.020000"
+   },
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.012100",
@@ -89,17 +149,6 @@
     "realized_pnl_dollars": "0.000000",
     "ticker": "KXHIGHTPHX-26DEC19-B74.5",
     "total_traded_dollars": "0.690000"
-   },
-   {
-    "exchange_index": 0,
-    "fees_paid_dollars": "0.013800",
-    "last_updated_ts": "2026-12-18T22:54:35.688191Z",
-    "market_exposure_dollars": "0.270000",
-    "netting_enabled": false,
-    "position_fp": "1.00",
-    "realized_pnl_dollars": "0.000000",
-    "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
-    "total_traded_dollars": "0.270000"
    },
    {
     "exchange_index": 0,
@@ -192,8 +241,8 @@
   ],
   "positions_error": null,
   "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
-  "ts": "2026-12-18T23:42:32Z",
-  "updated_ts": 1797637351
+  "ts": "2026-12-18T23:54:38Z",
+  "updated_ts": 1797638077
  },
  "probe": {
   "auth_error": null,
@@ -205,29 +254,34 @@
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-18T23:42:26Z"
+  "ts": "2026-12-18T23:43:19Z"
  },
  "rejected": 12,
  "run": {
   "adopted_from_account": 0,
+  "dry_run": false,
+  "errors": [],
+  "observations": 4,
+  "orders_placed": 4,
   "reconcile": {
    "fills_adopted": 0,
    "fills_fetch": {
     "error": null,
-    "fetched": 86,
+    "fetched": 90,
     "ok": true
    },
    "orders_adopted": 0,
    "orders_fetch": {
     "error": null,
-    "fetched": 73,
+    "fetched": 77,
     "ok": true
    },
    "total_adopted": 0
   },
-  "settled_this_run": 0
+  "settled_this_run": 1,
+  "signals": 4
  },
- "settled_total": 4,
+ "settled_total": 5,
  "sources": {
   "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",
   "canvas": "https://pro.kalshi.com/canvas",
@@ -237,6 +291,6 @@
   "strategy": "data/strategies/kalshi_jump_reversion_v2.json"
  },
  "strategy_id": "kalshi_jump_reversion_v2",
- "trades_total": 84,
- "won": 3
+ "trades_total": 88,
+ "won": 4
 }
