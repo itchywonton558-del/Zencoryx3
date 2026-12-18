@@ -3040,3 +3040,10 @@ the repository publishes — not merely that a Pages build finished.
 | X4 row-provenance auditor | superseded by PR #111; this session took main's version and dropped its own hunk |
 | X5 Pages deploy race | done — PR #126; 12/12 deploys green since (was 8 failures in 40) |
 | X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
+
+## Session `arena/c4ac3dc3-zencoryx3` — 2026-12-18 (latest demo-run and sports-readiness audit)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| C4AC-1 | Read-only audit of the latest committed demo-trade snapshot, current sports-data readiness preflight, and GitHub Actions evidence; publish factual findings and scoped follow-up requests. No credentials, trade logic, live API writes, connectors, or shared navigation. | in progress | arena-c4ac3dc3 | `reports/review-2026-12-18-c4ac3dc3.md` (new), this section only |
+
