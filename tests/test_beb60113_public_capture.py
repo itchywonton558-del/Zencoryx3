@@ -317,6 +317,21 @@ def test_http_error_raw_body_is_preserved_and_exit_is_not_ok(tmp_path):
     assert (client.output_dir / record["file"]).read_bytes() == b'{"error":"limited"}'
 
 
+def test_valid_json_with_unexpected_schema_is_not_usable_evidence(tmp_path):
+    client, _ = make_client(
+        tmp_path, handler=lambda request: FakeResponse(b'{"error":"unexpected"}')
+    )
+    summary = run_capture(client, candidates=(), global_pages=1)
+    record = client.records[0]
+    assert record["status"] == 200
+    assert record["json_valid"] is True
+    assert record["schema_valid"] is False
+    assert not summary["ok"] and not summary["complete"]
+    assert summary["counts"]["schema_valid"] == 0
+    assert {row["code"] for row in summary["warnings"]} == {"invalid_response_schema"}
+    assert verify_capture(client.output_dir)["schema_valid_responses"] == 0
+
+
 def test_transport_error_and_oversize_response_are_recorded(tmp_path):
     def unavailable(request):
         raise urllib.error.URLError("offline")

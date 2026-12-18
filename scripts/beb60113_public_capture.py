@@ -104,6 +104,21 @@ def _quoted_component(value: str | None, name: str) -> str:
     return urllib.parse.quote(value, safe="")
 
 
+def _payload_schema_valid(kind: str, payload: Any) -> bool:
+    """Recognize only the raw public schemas this capture claims to understand."""
+    if not isinstance(payload, dict):
+        return False
+    if kind in MARKET_KINDS:
+        return isinstance(payload.get("markets"), list)
+    if kind == "series_metadata":
+        return isinstance(payload.get("series"), dict)
+    if kind == "orderbook":
+        return isinstance(payload.get("orderbook"), dict) or isinstance(
+            payload.get("orderbook_fp"), dict
+        )
+    return isinstance(payload.get("candlesticks"), list)
+
+
 def _validate_request_path(
     path: str,
     kind: str,
@@ -214,6 +229,7 @@ class CaptureClient:
             "sha256": None,
             "file": None,
             "json_valid": False,
+            "schema_valid": False,
             "error_type": None,
         }
         try:
@@ -253,6 +269,9 @@ class CaptureClient:
             self._append_record(record)
             return status, None, record
         record["json_valid"] = True
+        record["schema_valid"] = _payload_schema_valid(kind, payload)
+        if status == 200 and not record["schema_valid"]:
+            self.warn("invalid_response_schema", kind)
         self._append_record(record)
         return status, payload, record
 
@@ -280,7 +299,6 @@ def _market_pages(
             return
         markets = payload.get("markets")
         if not isinstance(markets, list):
-            client.warn("invalid_markets_schema", f"{kind} response has no markets list")
             return
         yield payload
         next_cursor = payload.get("cursor")
@@ -403,9 +421,13 @@ def run_capture(
         raise RuntimeError("internal request bound exceeded")
     status_counts = Counter(str(record["status"]) for record in client.records)
     kind_counts = Counter(record["kind"] for record in client.records)
-    ok = any(record["status"] == 200 and record["json_valid"] for record in client.records)
+    ok = any(
+        record["status"] == 200 and record["json_valid"] and record["schema_valid"]
+        for record in client.records
+    )
     complete = bool(client.records) and all(
-        record["status"] == 200 and record["json_valid"] for record in client.records
+        record["status"] == 200 and record["json_valid"] and record["schema_valid"]
+        for record in client.records
     )
     summary = {
         "schema": "beb60113-public-capture/1",
@@ -416,8 +438,9 @@ def run_capture(
         "complete": complete,
         "exhaustive": False,
         "coverage_limit": (
-            "Bounded raw sample, not the full market universe; complete only describes "
-            "attempted HTTP requests, while detail_truncated records unselected eligible markets."
+            "Bounded raw sample, not the full market universe; complete only describes attempted "
+            "requests with HTTP 200, valid JSON, and a recognized raw schema. detail_truncated "
+            "records unselected eligible markets."
         ),
         "request_bound": request_bound,
         "request_interval_seconds": client.request_interval_seconds,
@@ -432,6 +455,10 @@ def run_capture(
             "requests": len(client.records),
             "raw_files": sum(record["file"] is not None for record in client.records),
             "raw_bytes": sum(record["bytes"] for record in client.records),
+            "schema_valid": sum(
+                record["status"] == 200 and record["json_valid"] and record["schema_valid"]
+                for record in client.records
+            ),
             "http_status": dict(sorted(status_counts.items())),
             "kinds": dict(sorted(kind_counts.items())),
             "detail_candidates": detail_candidates,
@@ -481,6 +508,7 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         raise ValueError("manifest exceeds the declared request bound")
     raw_files = 0
     raw_bytes = 0
+    valid_schema_responses = 0
     manifested_paths: set[str] = set()
     for index, record in enumerate(records, start=1):
         if not isinstance(record, dict) or record.get("sequence") != index:
@@ -512,6 +540,8 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         if relative is None:
             if record.get("sha256") is not None or record.get("bytes") != 0:
                 raise ValueError("missing raw file has inconsistent byte metadata")
+            if record.get("schema_valid"):
+                raise ValueError("missing raw file cannot have a valid schema")
             if not record.get("error_type"):
                 raise ValueError("missing raw file has no recorded error")
             continue
@@ -537,13 +567,19 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         digest = hashlib.sha256(body).hexdigest()
         if digest != record.get("sha256"):
             raise ValueError(f"SHA-256 mismatch for {relative}")
+        payload = None
         try:
-            json.loads(body)
+            payload = json.loads(body)
             json_valid = True
         except (json.JSONDecodeError, UnicodeDecodeError):
             json_valid = False
         if json_valid != record.get("json_valid"):
             raise ValueError(f"JSON-validity mismatch for {relative}")
+        schema_valid = json_valid and _payload_schema_valid(record["kind"], payload)
+        if schema_valid != record.get("schema_valid"):
+            raise ValueError(f"schema-validity mismatch for {relative}")
+        if record.get("status") == 200 and json_valid and schema_valid:
+            valid_schema_responses += 1
         raw_files += 1
         raw_bytes += len(body)
     actual_paths = {
@@ -555,6 +591,8 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         raise ValueError("unmanifested or missing raw response files")
     if raw_files != counts.get("raw_files") or raw_bytes != counts.get("raw_bytes"):
         raise ValueError("summary raw-file totals do not match manifest")
+    if valid_schema_responses != counts.get("schema_valid"):
+        raise ValueError("summary schema-valid totals do not match manifest")
     status_counts = Counter(str(record["status"]) for record in records)
     kind_counts = Counter(record["kind"] for record in records)
     if dict(sorted(status_counts.items())) != counts.get("http_status"):
@@ -567,6 +605,7 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         "records": len(records),
         "raw_files": raw_files,
         "raw_bytes": raw_bytes,
+        "schema_valid_responses": valid_schema_responses,
         "external_truth_verified": False,
         "exhaustive": False,
     }
