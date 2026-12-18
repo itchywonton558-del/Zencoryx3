@@ -3645,6 +3645,8 @@ Claim recorded before work. Scope limited to this report and this coordination s
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| F27-E1 | Audit committed demo execution artifacts; distinguish live-mode success from order/fill evidence and record limitations | in progress | arena/f27e5815 | `reports/verification-2026-12-18-f27e5815.md`, this section |
+| F27-E1 | Audit committed demo execution artifacts; distinguish live-mode success from order/fill evidence and record limitations | done | arena/f27e5815 | `reports/verification-2026-12-18-f27e5815.md`, this section |
 
 No other session claim was found for these files. The report is based on existing JSON artifacts; no API calls or orders were made. Official source links are included for manual review, with explicit caveat that current page content was not independently fetched. The exposed Kalshi key was not used or reproduced.
+
+Verification: `python3 -m pipeline.cli check-site` passed (32 pages, 28/28 JSON parsed, 134 internal links, 18 data links, 0 secret-scan hits, ledger 23 entries, 8 preregistrations verified, gate honesty true). Full pytest was not run because system Python has no pytest and no `.venv` exists in this checkout; no dependencies installed.
