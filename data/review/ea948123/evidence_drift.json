@@ -160,7 +160,7 @@
   ],
   "credential_values_read": false,
   "external_sources_fetched": false,
-  "generated_at": "2026-12-18T23:44:48Z",
+  "generated_at": "2026-12-18T23:46:46Z",
   "network_calls": 0,
   "official_references_not_fetched": [
     "https://external-api.demo.kalshi.co/trade-api/v2/markets",
