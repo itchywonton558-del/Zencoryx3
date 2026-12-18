@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -9,9 +10,17 @@ from pipeline.collectors.base import Fetch
 from pipeline.collectors.nba_cdn import parse_final_games, verify_box, run as nba_run
 
 
+def _now_z():
+    # The collector rejects schedules whose meta.time is stale (>24h). A fixed
+    # fixture timestamp therefore time-bombs this test (it began failing
+    # 2026-12-18 evening UTC, 46h after the fixture date). Stamp fixtures
+    # with the current time instead; production freshness logic is unchanged.
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _schedule_body():
     return json.dumps({
-        "meta": {"time": "2026-12-17T00:00:00Z"},
+        "meta": {"time": _now_z()},
         "leagueSchedule": {
             "seasonYear": "2026-27",
             "gameDates": [
@@ -112,10 +121,10 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
     def fake_fetch(url):
         if "scheduleLeagueV2" in url:
             return Fetch(url=url, ok=True, status=200,
-                         retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
+                         retrieved_at=_now_z(), sha256="abc123",
                          body=_schedule_body())
         return Fetch(url=url, ok=True, status=200,
-                     retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
+                     retrieved_at=_now_z(), sha256="def456",
                      body=_box_body())
 
     summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
