@@ -3638,3 +3638,9 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+## Session arena/872e5e1f-zencoryx3
+
+**Claim | Read-only demo trading readiness and verification audit | done | arena/872e5e1f | `reports/verification-2026-12-18-872e5e1f.md`, this section**
+
+Exclusive scope: this report and this coordination section only. The checkout was clean on the assigned branch before work. No other agent scope, pipeline, generated data, strategy, credential, or site source was modified. Report documents the exact pytest invocation failure, limited secret scan, non-use of live APIs/connectors, and safe follow-up steps. Sources for manual review: [Kalshi demo API](https://external-api.demo.kalshi.co/trade-api/v2), [Kalshi Create Order API](https://docs.kalshi.com/api-reference/orders/create-order-v2), [Kalshi API key docs](https://docs.kalshi.com/getting_started/api_keys). These links were not independently fetched in this sandbox; no live-data claims are made. No orders placed.
