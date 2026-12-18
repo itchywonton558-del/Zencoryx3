@@ -3691,6 +3691,8 @@ Prior D1 live-trading task was reported done on main. This is a separate bounded
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Strengthen own public price/depth collector to follow a fixed set of markets across each capture and preserve explicit gaps; add adversarial tests | in progress | arena-92c2b998 | `scripts/capture_price_time_92c2b998.py`, `tests/test_capture_price_time_92c2b998.py`, `reports/price-capture-92c2b998.md`, this section |
+| Strengthen own public price/depth collector to follow a fixed set of markets across each capture and preserve explicit gaps; add adversarial tests | done | arena-92c2b998 | `scripts/capture_price_time_92c2b998.py`, `tests/test_capture_price_time_92c2b998.py`, `reports/price-capture-92c2b998.md`, this section |
 
 Exclusive scope is limited to files created by this session; no shared or other-session files are edited. This does not place demo orders or establish live/schema verification.
+- **Outcome:** initial market selection is frozen per run; subsequent passes re-request each initially selected ticker and orderbook, including when it leaves the open listing, with failures recorded rather than reused or inferred. Following ends with the workflow run; cross-run tracking to resolution is not implemented. Hardened invalid UTF-8 handling without hiding response hashes. Focused tests: 8 passed (`tests/test_capture_price_time_92c2b998.py` and `tests/test_price_time_92c2b998.py`); Python compile and `git diff --check` passed. No actual trade or account call.
+- Sources for manual review: official demo market endpoints https://external-api.demo.kalshi.co/trade-api/v2/markets and https://docs.kalshi.com/; only mocked responses checked locally. The workflow still needs integration into default branch, live schema/coverage validation on a GitHub runner, and durable retention before describing it as active.

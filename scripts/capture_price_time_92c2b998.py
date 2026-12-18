@@ -40,16 +40,16 @@ def fetch(path):
         status, error = exc.code, 'http_error'
     except (urllib.error.URLError, TimeoutError, OSError):
         error = 'transport_error'
-    decoded = None
+    decoded, text = None, None
     if raw:
         try:
-            decoded = json.loads(raw)
+            text = raw.decode('utf-8')
+            decoded = json.loads(text)
         except (ValueError, UnicodeDecodeError):
-            error = 'invalid_json'
+            text, error = None, 'invalid_json'
     return {'url': url, 'requested_at': started, 'retrieved_at': now(),
             'http_status': status, 'sha256': hashlib.sha256(raw).hexdigest() if raw else None,
-            'body_utf8': raw.decode('utf-8') if raw and error != 'invalid_json' else None,
-            'error': error}, decoded
+            'body_utf8': text, 'error': error}, decoded
 
 
 def capture(fetcher=fetch, *, limit_per_series=3):
@@ -73,24 +73,41 @@ def capture(fetcher=fetch, *, limit_per_series=3):
     return records
 
 
+def follow(tracked, fetcher=fetch):
+    """Re-read the initially selected tickers, even if they leave the open listing.
+
+    Errors and unavailable/settled orderbooks are recorded, never carried forward.
+    This only follows markets within this run; it does not guarantee resolution.
+    """
+    records = []
+    for series, ticker in tracked:
+        market, _ = fetcher(f'/markets/{ticker}')
+        records.append({'kind': 'market_detail', 'series': series, 'ticker': ticker, **market})
+        book, _ = fetcher(f'/markets/{ticker}/orderbook?depth=10')
+        records.append({'kind': 'orderbook', 'series': series, 'ticker': ticker, **book})
+    return records
+
+
 def run(fetcher=fetch, *, samples=3, interval=30, sleeper=time.sleep):
     if not 1 <= samples <= 10 or not 0 <= interval <= 300:
         raise ValueError('samples/interval outside safe limits')
-    frames = []
-    for i in range(samples):
-        if i:
-            sleeper(interval)
-        frames.append({'sample': i + 1, 'records': capture(fetcher)})
-    # Success requires at least one listing with a valid market list. A 200 with
-    # invalid JSON or a zero-length body must not look like a valid capture.
+    initial = capture(fetcher)
+    tracked = [(r['series'], r['ticker']) for r in initial if r['kind'] == 'orderbook']
+    frames = [{'sample': 1, 'records': initial}]
+    for i in range(1, samples):
+        sleeper(interval)
+        frames.append({'sample': i + 1, 'records': follow(tracked, fetcher)})
+    # Success means at least one valid listing; it does not imply any particular
+    # market, orderbook, pair, trade, or resolution was observed.
     usable = any(r['kind'] == 'market_listing' and r['http_status'] == 200 and
                  r['error'] is None and isinstance(json.loads(r['body_utf8']), dict) and
                  isinstance(json.loads(r['body_utf8']).get('markets'), list)
-                 for f in frames for r in f['records'] if r['body_utf8'])
+                 for r in initial if r['body_utf8'])
     return {'schema': 'demo_quote_capture/1', 'generated_at': now(), 'venue': 'kalshi_demo',
             'data_class': 'PUBLIC_API_CAPTURE', 'samples_requested': samples,
             'interval_seconds': interval, 'series_requested': list(SERIES),
-            'selection': 'first up to 3 open markets returned per requested series per sample; not representative',
+            'selection': 'first up to 3 open markets returned per requested series in the first sample; followed only within this run; not representative',
+            'tracked_markets': [{'series': series, 'ticker': ticker} for series, ticker in tracked],
             'warning': 'Request times are not exchange trade times; response and orderbook retrievals are not atomic. Raw source fields have not been independently verified.',
             'usable': usable, 'frames': frames}
 
