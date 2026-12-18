@@ -5140,3 +5140,29 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 - Full local verification on the rebased tree: `.venv/bin/python -m pytest tests/ python/tests -q` → **907 passed, 4 skipped, 15 subtests passed**; `.venv/bin/python -m unittest discover -s tests -v` → **112 tests OK**; `pipeline.cli check-site` → **ok=true**, 38 pages, 33/33 JSON files, 162 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; `node scripts/check-site.mjs` → **PASS, 33 pages**. Generated side effects were restored, not committed.
 - Regenerated the EA audit on the fixed base: exit **2 expected / NEEDS REVIEW**. Robustness resolutions and candle fingerprints now **pass**. Remaining review findings are raw row-level provenance and the separate legacy time/price rebuild/narrative; no values were inferred and no external sources, credentials, workflows, or orders were used.
 - Final rebase onto `origin/main=0b216ae` preserved the concurrent `arena/432106bb` and EA coordination records. Full final-tree verification: **971 passed, 4 skipped, 15 subtests passed**; unittest **112 tests OK**; pipeline site check **ok=true**, 40 pages, 35/35 JSON files, 171 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; Node site check **PASS, 33 pages**. Generated side effects were restored. Exact-head CI is the remaining merge gate.
+
+## Session `arena-43516614` — handoff; overlapping audit withdrawn before publication (2026-12-18)
+
+- The claim commit `d96120b` was pushed before implementation. During final coordination review,
+  active PR **#192** (`arena/51abf57f-zencoryx3`, execution-correct time×price replay with
+  liquidity/provenance gates) and PR **#195** (`arena/ea948123-zencoryx3`, evidence-drift/provenance
+  audit) were found to overlap this session's proposed audit. PR #187 also explicitly assigns
+  time-vs-price work to the existing owners. To avoid duplicate work, the unpushed audit script,
+  tests, JSON, and report were withdrawn; **no implementation PR was opened and no other session's
+  files were edited**.
+- Findings for those owners to consider incorporating (snapshot at withdrawal): the existing
+  d32410b4 study reported 921 ticks/717 tickers versus a newer 1,444/1,102 input snapshot and had
+  no input hash manifest; 22 of 39 replay entries lacked displayed `no_ask_size` (11 graded);
+  one unresolved 20¢ entry had a 1.13¢ published fee versus 1.12¢ exact-decimal review arithmetic;
+  the legacy bucket function has a latent negative-time `<1h` path; raw tick rows lacked inline
+  class/source provenance; and only 20 graded rows were available against the frozen 200-row gate.
+  These are review findings, not proof of profitability or of a live account state.
+- The focused audit tests passed **5/5** before withdrawal. An earlier combined checkpoint passed
+  **877 tests + 15 subtests**. After a later automated input refresh, the full suite reported
+  **2 failed, 886 passed, 1 skipped, 15 subtests**: `tests/test_time_price.py::test_committed_json_describes_its_recorded_inputs`
+  and `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`.
+  Those generated-data failures are preserved here rather than hidden or repaired outside scope.
+- The requested read-only auth dispatch was attempted but GitHub returned **403 API rate limit
+  exceeded** before creating a run. No authentication success, credentials, orders, demo mutations,
+  PR merge, or Pages deployment is claimed. Owners should continue #192/#195 and the existing
+  integration queue; this session makes no further changes unless a non-overlapping task is claimed.
