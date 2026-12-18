@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:59:43Z",
+ "generated_at": "2026-12-18T02:07:00Z",
  "data_class": "PROJECTION",
  "verified": false,
  "verified_label": "out-of-sample model score over OBSERVED market resolutions; model estimate is not an observed value",

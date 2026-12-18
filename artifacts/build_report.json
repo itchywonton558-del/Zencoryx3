@@ -1,7 +1,8 @@
 {
-  "built_at": "2026-12-18T01:59:43Z",
-  "duration_ms": 198,
+  "built_at": "2026-12-18T02:06:59Z",
+  "duration_ms": 189,
   "files": [
+    "cross_venue.json",
     "edge_board.json",
     "events.json",
     "falsification.json",
@@ -16,6 +17,7 @@
     "picks.json",
     "projections.json",
     "props_9of10.json",
+    "props_board.json",
     "rotations.json",
     "slate.json",
     "source_validation.json",
