@@ -1,0 +1,86 @@
+name: beb60113 public time-price capture (read-only)
+
+# First capture runs on a code push to the assigned branch because a workflow
+# absent from the default branch is not registered for API dispatch. No schedule,
+# credentials, account endpoints, or orders. Data commits use [skip ci] and do
+# not match the trigger paths. Raw evidence is uploaded before commit/push.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/beb60113-zencoryx3
+    paths:
+      - .github/workflows/beb60113_public_capture.yml
+      - scripts/beb60113_public_capture.py
+      - tests/test_beb60113_public_capture.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beb60113-public-capture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install focused test runner
+        run: python -m pip install --quiet "pytest>=8.0"
+
+      - name: Offline capture regressions
+        run: python -m pytest tests/test_beb60113_public_capture.py -q
+
+      - name: Capture and independently verify raw public responses
+        id: capture
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          dir="data/session_beb60113/captures/${stamp}"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
+          python scripts/beb60113_public_capture.py \
+            --output-dir "$dir" \
+            --global-pages 2 \
+            --series-pages 1 \
+            --details-per-series 5
+          python - "$dir" <<'PY'
+          import json
+          import sys
+          from scripts.beb60113_public_capture import verify_capture
+          result = verify_capture(sys.argv[1])
+          print(json.dumps(result, sort_keys=True))
+          PY
+
+      - name: Upload raw evidence before git operations
+        if: always() && steps.capture.outputs.dir != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: beb60113-public-capture-${{ github.run_id }}
+          path: ${{ steps.capture.outputs.dir }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit session-owned raw evidence
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "beb60113-capture-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/session_beb60113/
+          if git diff --cached --quiet; then
+            echo "no capture changes"
+            exit 0
+          fi
+          git commit -m "data: beb60113 public capture ${{ steps.capture.outputs.stamp }} [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

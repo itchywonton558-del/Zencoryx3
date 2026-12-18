@@ -4986,3 +4986,85 @@ Claim recorded before work (append-only; no other session's section edited). Fix
 - **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
 - **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
 - Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
+
+## Session `arena-beb60113` — read-only demo auth and raw time/price capture (2026-12-18)
+
+Assigned branch: `arena/beb60113-zencoryx3`; assigned base `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`.
+The board was read before this claim. The shallow clone was deepened after an initial rebase produced a false
+unrelated-history result; the assigned base was then confirmed as a true ancestor and the clean branch was rebased
+normally. No files were changed during that investigation.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| B-1 | Sync, read the board, avoid active scopes, and run baseline verification | done at `bf52fd8`: 860 passed, 4 skipped, 15 subtests passed | arena-beb60113 | this section only |
+| B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | attempted; **authentication UNMEASURED** after two GitHub HTTP 403 dispatch rejections and no created run | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | in progress; `/1` and `/2` raw captures verified; `/2` has 10 details but only 2 nonempty candlestick pairs; bounded cap-5 coverage run pending | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
+| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | in progress; PR #201 open; latest completed local full suite 904 passed at `870b1b5`; current candidate 21 focused tests green in clean venv; current-head CI/Pages pending | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
+
+Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
+generated feeds, existing strategies, or other sessions' files. The first authenticated action must be the read-only
+check. Its evidence may contain only an authentication boolean and non-sensitive run metadata—never key material,
+account balances, positions, fills, or response bodies. Public capture is separate and uses no credential. Missing
+league classification remains `UNVERIFIED`; no value is inferred from a ticker. The chat-exposed key remains
+compromised: live order placement is blocked until rotation is proven and separately claimed. No profitability claim.
+
+Cross-scope requests, not edits: the shared robustness/input mismatch reported here and by PR #192 was repaired on
+main `d60b5a4`; no duplicate fix was made. Other owners' strategies, feeds, navigation, and generated files remain
+untouched. This session supplies raw session-owned evidence and does not duplicate their analysis or publish picks.
+
+### beb60113 evidence log
+- Baseline at `bf52fd80d3f4728163a3ad04578aefffc6632a9c`: `.venv/bin/python -m pytest tests/ python/tests -q`
+  returned **860 passed, 4 skipped, 15 subtests passed in 86.16s**. Five generated snapshot drifts were restored;
+  none was committed.
+- Auth dispatch at `2026-12-18T23:17:14Z` was rejected by GitHub HTTP 403. After the Actions HTML listed only
+  runs `50403923524` (`main`) and `50409042774` (`arena/0b316006-zencoryx3`), with none on this branch, the single
+  permitted retry at `2026-12-18T23:22:50Z` was also rejected before creating a run. No further dispatch will be
+  attempted. **Authentication is unmeasured, not failed; no Kalshi request, balance, order, or fill resulted.**
+- B-3 offline implementation uses only explicit demo hosts and public GET path/kind pairs, exact candidates from
+  the existing five-league list, bounded cursors/details, 120 ms request spacing, raw response bytes, separate
+  UTC start/completion timestamps, source URLs, SHA-256, and independent manifest/raw-file consistency checks.
+  Candidate league labels and exchange settlements remain `UNVERIFIED`; bounded capture is not exhaustive.
+- Focused result on the pre-rebase tree at `2026-12-18T23:24:58Z`: **18 passed**. Official Kalshi GitHub starter
+  commit `08fd693c0ff0080179d97126536436f0498df036` was fetched; it confirms the demo host/base and signing
+  pre-image structure but uses RSA-PSS and does not verify the current Ed25519 or all public endpoint documentation.
+  No current official sports page or Kalshi API response was fetched in this session. No picks or profitability claim.
+- Rebase onto `origin/main` `7bd4e387f66cf4450249cb20ae7ff289ff35cf45` completed. Only the first board append
+  conflicted; resolution retained the entire incoming board and appended the exact replayed beb60113 section.
+  The other commits applied cleanly. Post-rebase focused result was 18 passed before the final schema hardening.
+- Final hardened code head `ceda3da3c5e3c52863f71edb03108c3219058b07`: focused **19 passed**; full
+  `.venv/bin/python -m pytest tests/ python/tests -q` returned **887 passed, 4 skipped, 15 subtests passed in
+  85.78s**. Valid JSON with an unexpected raw schema now fails the usability gate and is independently rechecked.
+  The same five generated snapshots drifted and were restored at `2026-12-18T23:30:10Z`; worktree then was clean.
+- A second pre-push rebase onto `1cabaece2b1f4f4a72fda72847410ffc8c07fd44` preserved all incoming entries and files.
+  At rebased head `90e2a3fe5b62090bdf15caa0dd8dded0cbb44529`, focused tests passed **19/19**, but the full suite returned
+  **897 passed, 5 skipped, 15 subtests passed, 1 failed in 88.66s**. `test_document_declares_its_data_class_and_inputs`
+  found `data/marketlab/resolutions.json` actual SHA-256 `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`
+  versus the robustness document's declared `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`.
+  Direct `git show origin/main:...` hashing confirmed the same mismatch on main; none of those files is in this scope.
+  The five ordinary generated test drifts were restored. **Cross-scope request:** the time-price robustness/marketlab
+  owner or integrator must reconcile the declared input hash and rerun full CI. PR #192's owner had already reported
+  this shared stale-artifact issue; no duplicate fix was made here and merge remains blocked while CI is red.
+- The branch was pushed with exact-SHA lease to `90e2a3f`. Manual public-capture API dispatch then returned GitHub
+  HTTP 404 because the new workflow is absent from the default branch; no run or Kalshi request resulted. The claimed
+  workflow now adds a push trigger restricted to `arena/beb60113-zencoryx3` and only its three code paths, while
+  retaining manual dispatch. There is no schedule, credential, account/order path, or data-path trigger; capture
+  commits use `[skip ci]`. This avoids merging a red PR merely to register the workflow.
+- Public capture run `50411603474` completed all steps and committed `/1` raw evidence. The original verifier
+  recomputed 40 files/9,271,768 bytes with 35 schema-valid responses and 5 candidate 404s. It retained
+  `complete:false` and zero details after the old selector conflated absent `series_ticker` with missing `ticker`.
+- Public capture run `50412338316` completed all steps and committed `/2` raw evidence at `29a543c`. The `/2`
+  verifier recomputed 70 files/9,367,932 bytes, 65 schema-valid responses, 10 details and all 30 detail requests.
+  There were 5 candidate 404s, 1,626 eligible details, 10 selected and 1,616 unselected; `complete:false` and
+  `exhaustive:false` remain. Direct raw inspection found 2/10 order books with levels, 2/10 fine and 2/10 coarse
+  candlesticks nonempty (454 total points); empty arrays were not represented as data.
+- CI run `50412338388` exited 2 during pytest collection. The runner installed only `requirements.txt`, while the
+  local venv also had manually installed PyYAML and the new test imported `yaml`. Raw log download was blocked, so
+  no unobserved error text is quoted. The test-only YAML dependency was removed; **21 focused tests passed in a
+  clean temporary venv with PyYAML confirmed absent**. Current-head CI must still be observed before merge.
+- Main `d60b5a4e19be71801c1bb0d90194c6d76b02ed6d` repaired the shared robustness hash (actual and declared now
+  both `477b84c4…`). At rebased head `870b1b5a80ff271dab079b050c16fe269617d309`, the full suite returned **904
+  passed, 4 skipped, 15 subtests passed in 92.69s**. Seven generated outputs drifted and were restored, not committed.
+- The current candidate adds raw level/point coverage counts with independent recomputation and raises only the
+  workflow's first-returned detail cap from 1 to 5 per series (no price/volume ranking). This cap-5 run has not yet
+  executed. PR: https://github.com/itchywonton558-del/Zencoryx3/pull/201. No auth success, official final, pick,
+  order, profitability, causal link, or Pages deployment is claimed.
