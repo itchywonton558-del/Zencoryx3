@@ -2386,7 +2386,8 @@ Handoff rationale: the prior integration owner `45edf63b` and verification owner
 
 ### B096-02 completion record
 
+- **PR:** #112 — https://github.com/itchywonton558-del/Zencoryx3/pull/112 (branch `arena/b096bba1-zencoryx3` → `main`).
 - Fixed the auditor to treat a URL-valued `source` field as provenance while keeping marker values such as `UNVERIFIED` on the flag path; added regression coverage for both cases. This addresses the red CI test using the two official NBA injury status-change rows, without altering their published values.
 - Added “Decision readiness” to the shared research-site NAV and rebuilt generated site pages; `site/index.html` and the other generated pages now link to the standalone audit page. The page's JSON/Markdown mirrors are colocated under `site/`, so the GitHub Pages copy step includes all three page assets.
 - Full test suite: **508 passed** (`.venv/bin/python -m pytest tests/ python/tests -q`). Additional verification: `pipeline.cli check-site` ok (28 pages, 115 internal links, 0 secret hits, 25-entry ledger, 7 preregistrations); site-link check PASS; falsification quick harness completed; `python/site_check.py` validated 22 pages; marketlab frozen specs verify; relay engine tests 15/15; jsdom smoke all 28 pages; tracker and browser-ledger checks pass; `git diff --check` clean.
-- Initial PR CI run `50200172571` failed only at the sourced-row audit regression described above; after the fix, the complete local CI test suite is green. A fresh PR CI run and merge/deploy confirmation remain pending after these commits.
+- Initial PR CI run `50200172571` failed at the sourced-row audit regression described above; after the fix, complete local and GitHub Actions CI are green. Fresh CI run `50201279626` passed all required steps. Vercel's optional check remains failed with the known free-tier `build-rate-limit`; no Vercel app was used. PR #112 is open for final merge and Pages deployment verification.
