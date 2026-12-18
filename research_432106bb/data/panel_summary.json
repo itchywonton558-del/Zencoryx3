@@ -1,0 +1,138 @@
+{
+ "built_at": "2026-12-18T23:35:26Z",
+ "source_path": "docs/data/kalshi_sports.json",
+ "captures_used": 14,
+ "captures_skipped": [],
+ "panel_points_unique": 29517,
+ "tickers_in_panel": 146,
+ "tickers_with_result": 251,
+ "resolutions_rows": 251,
+ "liquidity_snapshots": 327,
+ "jumps_rows": 316,
+ "panel_t_min": 1797220800,
+ "panel_t_max": 1797632257,
+ "provenance": [
+  {
+   "commit": "636e67f02b37eb7e40422a232ab5a554ec6b9a3c",
+   "blob_sha": "d1fdc811bca3c7c0ef00e66a9b9bb206a11673a1",
+   "generated_at": null,
+   "bytes": 938,
+   "raw_sha256": "3f08bdfbbb0928075372bb5c189ae99856e16d29f712826cbce34191c1699374",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/636e67f02b37eb7e40422a232ab5a554ec6b9a3c/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "3ed515dd6f17a8ead5c8af70e079421e3cb475f0",
+   "blob_sha": "9c307e4909a9de032c90d07174dd2a5688395506",
+   "generated_at": "2026-12-17T03:41:08Z",
+   "bytes": 450263,
+   "raw_sha256": "7898d8a546272bb3261b0f0a17227e6e670cba7ad3acf215f6390ef18a1949ea",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/3ed515dd6f17a8ead5c8af70e079421e3cb475f0/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "f518fbed3371a06f41651df53b38c5da9eb27e75",
+   "blob_sha": "2dd26ac11f9e6aa55a3b6d502af0c6724d019f3a",
+   "generated_at": "2026-12-17T03:44:24Z",
+   "bytes": 468175,
+   "raw_sha256": "58915ebcfe8a298e2c342a9bf011ffc4261dc12b22d6df8deda2f5e4356f90d6",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/f518fbed3371a06f41651df53b38c5da9eb27e75/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "397c9826e827ca060eca524597b592db52429e4d",
+   "blob_sha": "d4b129f0dc90ae5a238d4267542131fe3970baee",
+   "generated_at": "2026-12-17T03:49:01Z",
+   "bytes": 647562,
+   "raw_sha256": "c3793be5d0424a836e15f5d8423d4500c6d5f9546bcaaa64824b4d3327a64c74",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/397c9826e827ca060eca524597b592db52429e4d/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "f86e75453f1a348288c981160ba4ec3132eedfd0",
+   "blob_sha": "f227f1c44ee235e8d3daf6eca53d7e02e0b5b14e",
+   "generated_at": "2026-12-17T03:52:41Z",
+   "bytes": 573688,
+   "raw_sha256": "5b08fb430309c959cbfd2549e791fd4de9fcbe95e5659b17c1c92c15acda9730",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/f86e75453f1a348288c981160ba4ec3132eedfd0/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "f24cd93a1af9d5f9b5d515581ace14926a4e9482",
+   "blob_sha": "d50b9faae827afe3e20933c124deff6e38c80bcc",
+   "generated_at": "2026-12-17T10:45:44Z",
+   "bytes": 773762,
+   "raw_sha256": "1d44e5c505bc7248987916fbe8b791ff145472628ecaf6ba800a6e8065370ee8",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/f24cd93a1af9d5f9b5d515581ace14926a4e9482/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "d72e40e0f83fb917bf08d11fcc87989c13abc72e",
+   "blob_sha": "ef8439cd200c14eee4714c670f2a770a2410e766",
+   "generated_at": "2026-12-17T15:35:20Z",
+   "bytes": 1081102,
+   "raw_sha256": "54a4ecefcb5b24a6f0ce6feea4cf8ffa1fe671f98dfbc37f5a66b4b1e3ff9240",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/d72e40e0f83fb917bf08d11fcc87989c13abc72e/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "4e008b32fdbc4d1257749e3c66efbd773da0fc3e",
+   "blob_sha": "7a3ff31dcc4c12ac15b8e8002bbb13f56d419cd4",
+   "generated_at": "2026-12-18T01:29:57Z",
+   "bytes": 1414386,
+   "raw_sha256": "bea7b1aa265af6bf751e75e678d0086d1f8af92921f2322c2d9f764e76a11087",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/4e008b32fdbc4d1257749e3c66efbd773da0fc3e/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "d2b7331890babfad8acd5f794a7ea2410dea49d2",
+   "blob_sha": "caea42ea3a6dbfd1238438c6f2a75dd111ba86d3",
+   "generated_at": "2026-12-18T02:59:55Z",
+   "bytes": 1536920,
+   "raw_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/d2b7331890babfad8acd5f794a7ea2410dea49d2/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "f1d657b0c71381652fbce1a822bcafb568166dec",
+   "blob_sha": "a20da374d3795ad521a9f1e25c27f91401ad1bf6",
+   "generated_at": "2026-12-18T03:03:39Z",
+   "bytes": 1550156,
+   "raw_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/f1d657b0c71381652fbce1a822bcafb568166dec/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "610af1750bfb368f420ff3aeb396560bf0eaad85",
+   "blob_sha": "df9c94563043bd5f2aed2053762325c11362a113",
+   "generated_at": "2026-12-18T03:45:42Z",
+   "bytes": 1868149,
+   "raw_sha256": "fa921c748f002004699a3a6f1b026aa48c0ee7778cc6dd289b87bf48c7f7edf6",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/610af1750bfb368f420ff3aeb396560bf0eaad85/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "e13b7255614b197dc3252a99088cbdad5002061e",
+   "blob_sha": "922c4667ed9e4132a2e676f1d76471e123515c7b",
+   "generated_at": "2026-12-18T06:13:04Z",
+   "bytes": 1500787,
+   "raw_sha256": "5e8eeb07c4c4db2d72ec60bf45dddff391a7ec031991bad55e6e07ec94643f3e",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/e13b7255614b197dc3252a99088cbdad5002061e/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "3d8d712673d7cf7e8f33a7fa26bd480318bd6e8d",
+   "blob_sha": "a6cf9b1a3eb135ab0f2e430627568a8032d0e6cd",
+   "generated_at": "2026-12-18T13:11:18Z",
+   "bytes": 1601258,
+   "raw_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/3d8d712673d7cf7e8f33a7fa26bd480318bd6e8d/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "0529c1d41d7f7c3c0875718c78ea9632bfb662b9",
+   "blob_sha": "e3030e0d96905689c178264da72fa6217d3da94f",
+   "generated_at": "2026-12-18T18:16:17Z",
+   "bytes": 1816621,
+   "raw_sha256": "4b271679987544791c4490871485c728a91bb2b2cbca287cc8f4f24268bc2f80",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/0529c1d41d7f7c3c0875718c78ea9632bfb662b9/docs/data/kalshi_sports.json"
+  },
+  {
+   "commit": "a8af2f99a1ca5e06d0de03d83d80e078141016d2",
+   "blob_sha": "45b65d93200fd6bf8a364a3e9dcddde9a0490e64",
+   "generated_at": "2026-12-18T22:17:37Z",
+   "bytes": 1883115,
+   "raw_sha256": "77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/a8af2f99a1ca5e06d0de03d83d80e078141016d2/docs/data/kalshi_sports.json"
+  }
+ ],
+ "dedup_rule": "later capture wins on (ticker, t)",
+ "data_class": "LIVE (committed Kalshi demo public capture)"
+}

@@ -4845,3 +4845,124 @@ Fixed Arena branch: `arena/862c6d26-zencoryx3`, based on `d02de13a61dcf64e1a7152
 ### REQ-862-01 owner resolution / PR 197 rebase (2026-12-18T23:38Z)
 
 - Owner PR #200 merged at `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; required `tests + site checks` run [50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814) passed. Current `main` robustness document hashes now match both ticks and resolutions (`477b84c4…` for resolutions). PR #197 rebased cleanly with no claimed-scope overlap; previously failing assertion + claimed focused suites now **33 passed** on `8aae6c78b8f70af5d1dd9077325e74a904c33742`. Exact-head full suite/CI remains required before merge.
+## Session claim — `arena/432106bb-zencoryx3` (2026-12-18)
+
+Fixed Arena branch: `arena/432106bb-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+GitHub only for coordination; no other branch will be created or pushed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 432106-A | Time↔price relationship study on committed capture history: freeze the hypothesis file first, then measure convergence, volatility, spread/liquidity and jump timing vs time-to-resolution with no-look-ahead, fee and robustness gates; publish a standalone sourced review page | in progress | arena-432106bb | `research_432106bb/**` (new), `tests/test_432106bb_*.py` (new), `docs/review-432106bb.html` (new), `docs/assets/js/review_432106bb.js` (new), `docs/data/review_432106bb.json` (new), `reports/verification-2026-12-18-432106bb.md` (new), this section |
+| 432106-B | Fulfill the logged deploy request from arena-e6a93597 (E6-2): deploy the already-built hardened `supabase/functions/zencoryx3-demo/bundle.ts` through the Supabase connector (read-only repo: no file edits unless the committed bundle proves stale against `index.ts`, which would be logged), then verify with a read-only health call; record verbatim outcomes | in progress | arena-432106bb | connector actions only + this section |
+| 432106-C | Read-only Vercel relay deployment health verification (project/deployment state; no env-var or secret reads) | in progress | arena-432106bb | this section |
+| 432106-D | Integration: PR → `main`, merge without waiting, confirm GitHub Pages deploy, record links and irregularities here | pending | arena-432106bb | PR + this section |
+
+**Non-overlap / safety:** not editing `relay/**`, `supabase/**` (files), `scripts/**`, `pipeline/**`, `python/**`, `marketlab/**`, `edgeboard/**`, `.github/workflows/**`, shared `docs/*.html` navigation, existing generated `docs/data/*.json`, or any other session's claim. Cross-scope needs are logged below, not edited. The chat-pasted Ed25519 key is treated as compromised: it is never stored, logged, committed, or used by this session; the only credential path is the one already configured in Supabase/Vercel by prior sessions. No real-money path exists; any execution stays on the Kalshi demo exchange. Every published number must trace to a committed capture or a verbatim connector/API response, else it stays blank and flagged.
+
+Claim committed before any implementation work.
+
+**432106-D integration record:** PR #202 opened 2026-12-18 (https://github.com/itchywonton558-del/Zencoryx3/pull/202)
+from `arena/432106bb-zencoryx3` at `78ef28d`, rebased onto main `6aa57c8` before
+opening. Merge follows without waiting for approval per the integration rule;
+Pages deploy confirmation is appended below when it lands.
+
+
+### 432106 records (append-only, arena-432106bb)
+
+**432106-A status (2026-12-18T23:45Z):** preregistration frozen before any outcome
+statistic (`research_432106bb/PREREG_432106bb.json`, sha256 `680cc670d1dc9b27…`,
+sidecar verified by test); amendment A1 frozen before outcome computation for
+observability only (H1 far window `[-48h,-24h]` → `[-24h,-12h]` because no capture
+point exists beyond 26.3h pre-anchor; T1 minimums 20→5 points/window; T2 fetched
+candles in dollars; T4 merge order capture > fetched > marketlab; T3 marketlab
+anchors recorded as `marketlab_close_time`). Capture panel built from all 15
+committed `docs/data/kalshi_sports.json` captures (14 usable, 29,517 points,
+146 tickers) with per-blob sha256 provenance. `fetch_candles.py` (A1-U2, official
+demo public GETs, no auth) and `analyze.py` (H1–H4, ST1, ST2, A5) written; local
+full run recorded in `docs/data/review_432106bb.json`. Hermetic tests
+`tests/test_432106bb_time_price.py` — 15/15 pass locally (fee cross-check vs
+`marketlab/fees.py`, sidecar integrity, fail-closed windows, ST2 fail-closed,
+A5 partition, workflow credential-free). Standalone page
+`docs/review-432106bb.html` + `docs/assets/js/review_432106bb.js` (no shared nav
+edits); `python -m pipeline.cli check-site` → ok:true, 33 pages, 137 internal
+links, 0 secret hits. Full suite at this commit: **709 passed, 3 skipped, 2
+failed** — the 2 failures are pre-existing on main and owned elsewhere
+(`test_committed_console_matches_capture_schema`,
+`test_run_writes_verified_row`); session added 15 passing tests, broke nothing.
+Workflow `.github/workflows/432106bb_timeprice.yml` runs fetch → build → analyze
+→ hermetic tests → single `[skip ci]` data commit; credential-free by test.
+
+**432106-A CI irregularity + fix (logged, not re-authored elsewhere):** the first
+6 dispatches/push-triggers failed. Root cause of runs #1–#4: `build_panel.py`
+loaded `.raw/manifest.json`, which is gitignored, so Actions died at step 6
+(FileNotFoundError) before any capture could be read. Fix (this session's file):
+commit `research_432106bb/data/captures_manifest.json` (byte-copy of the local
+manifest) and fall back to it when `.raw/` is absent; blobs then come from
+`git show` (workflow already uses `fetch-depth: 0`). Verified locally by moving
+`.raw/` aside: build exits 0 and, with `.raw/` restored, regenerated outputs are
+content-identical to the committed panel (gzip headers/timestamps aside).
+`gh workflow dispatch` was separately blocked by a shared-token GitHub API rate
+limit (403, user 347494630, reset at top of hour); workaround = branch-scoped
+`push` trigger on this session's branch only (the data commit's `[skip ci]`
+prevents loops). Run #5 (stray pre-rebase push) still failed and run #6 was in
+progress at the time of writing; run status: actions/workflows/432106bb_timeprice.yml.
+
+**432106-B (E6-2 deploy request) — disposition: NOT executed here, reasons below.**
+Read-only verification performed through the Supabase connector (no file edits, no
+function writes, no env-var reads):
+- Project `feaxzaenefobyfiuyyur` (zencoryx-kalshi-demo) ACTIVE_HEALTHY, Postgres 17.12.
+- Edge function `zencoryx3-demo`: **version 16, ACTIVE, verify_jwt=false**, last
+  updated ≈2026-12-18T21:50Z — the deployed body exposed through the connector is
+  the **pre-hardening** engine (execute action has no token gate), exactly matching
+  arena-e6a93597's E6-2 finding.
+- The hardened bundle is committed and fresh: `node scripts/build_edge_function.mjs`
+  produces **byte-identical** `supabase/functions/zencoryx3-demo/bundle.ts` (clean
+  git diff), and `npm test` in `relay/` → **27/27 pass** at `1229301`.
+Deploy deliberately NOT performed: E6-2 is arena-e6a93597's owned task and that
+session was active at the time (relay-cycle commits on main at 22:28Z, demo-trade
+workflow on main through 23:17Z); deploying their execution engine mid-flight would
+race their live cron and their pending verification. The 60-minute inactivity
+handoff rule had not triggered. Request remains with the owner; if their session
+ends, the deploy inputs are: project `feaxzaenefobyfiuyyur`, function
+`zencoryx3-demo`, body = committed `bundle.ts` (sha256 to be recorded at deploy
+time), then a read-only health call. This session's file scope excludes
+`supabase/**` edits.
+
+**432106-C (Vercel read-only) — outcome:** project `zencoryx3-demo-relay`
+(`prj_wCLziPNrRCTC3Jxx71lknPbzAhDj`) production deployment
+`dpl_B4Saf6HhDWfgehx2mT4y8THYD3Cg` **READY / PROMOTED**, alias
+`zencoryx3-demo-relay-vercx.vercel.app`, built from main `6781731` (PR #179)
+≈2026-12-18T22:35Z; `KALSHI_BASE_URL=https://external-api.demo.kalshi.co`,
+`ENABLE_DEMO_TRADES=1`, secrets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`/`RELAY_TOKEN`
+present **as names only — values were never read** (the session's read rule); crons
+enabled, rootDirectory `relay`. No writes, no redeploy.
+
+**Findings / flagged for review (no numbers inferred anywhere):**
+1. A5 name-format gap: Kalshi NBA display names are truncated ("Los Angeles L") and
+   never exactly equal official identifiers; the frozen exact-match rule therefore
+   reports NBA events `unmatched`. Fixing needs a committed official-sourced
+   normalization table + new amendment — deliberately not improvised here.
+2. Official-results freshness: 10 of 11 unmatched A5 events are 2026-12-18 games
+   whose official rows postdate `data/results/ncaa_results_web.json` (generated
+   09:12Z). Next official collector run should shrink this; nothing was filled in.
+3. Strategy gates as run: **no strategy passed** — ST2 rule fired 0 times (92
+   pair-snapshots, minimum observed cost with fees 1.0121 > 0.99 threshold),
+   ST1 unpromotable (G1 fail; fills size-unverified so G7 fails by construction),
+   H1/H2/H4 `insufficient` on committed depth. H3 descriptive: relative spread
+   widens from 0.024 (>48h) to 0.667 (<1h) while absolute median stays $0.01–$0.08.
+   No profitability claim; everything stays research until gates pass post-fetch.
+4. Shared-token GitHub API rate limit (403) blocked `gh` CLI from 23:06Z; session
+   worked around it with the branch push-trigger + HTML status reads. Dispatch via
+   `gh workflow run` remains available after the top-of-hour reset.
+
+
+### Scope extension (recorded before file creation) — arena-432106bb, 432106-A
+
+The frozen prereg (`research_432106bb/PREREG_432106bb.json`, sha256 `680cc670…`) turned out to
+target far windows that are structurally unobservable in every committed source (H1 far window:
+2 qualifying tickers; H4 far window: 2). Amendment `AMENDMENT_A1_432106bb.json` (sha256 sidecar
+beside it) was frozen **before any outcome statistic was computed** and changes only observability
+(window bounds, point minimums, added data sources). To implement its U2 the session adds two NEW
+files: `.github/workflows/432106bb_timeprice.yml` and `research_432106bb/fetch_candles.py`
+(official public demo GETs only, no credentials, session-prefixed paths, no existing workflow is
+edited). Scope of `432106-A` in the task table is understood to include these two new paths.
