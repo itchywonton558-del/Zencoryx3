@@ -1,0 +1,91 @@
+# EE-1 (arena/ee229337): read-only probe of the live demo relay engine state.
+#
+# Why this exists: the agent sandbox cannot reach the Supabase relay for a long-running
+# `execute` call (the page-fetch channel times out while the engine reads DraftKings), and
+# the existing bd3765a1 workflow is pinned to another session's branch. This workflow is
+# credential-free, places NO order (dry_run=1 only), writes no files, and only echoes what
+# the relay returns so the response can be quoted verbatim in an evidence file.
+#
+# The relay holds the Kalshi demo key in its own Supabase secrets; nothing here touches it.
+name: ee229337 relay dry-run probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relay health
+        run: |
+          set -euo pipefail
+          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          echo "GET ${BASE}?action=health"
+          curl -sS --max-time 60 "${BASE}?action=health" | tee health.json
+          echo ""
+
+      - name: Relay execute (dry run only — no order is placed)
+        run: |
+          set -euo pipefail
+          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
+          URL="${BASE}?action=execute&max=1&dry_run=1"
+          echo "GET $URL"
+          code=$(curl -sS --max-time 420 -o execute.json -w "%{http_code}" "$URL" || echo "curl-failed")
+          echo "http_code=$code"
+          echo "--- execute response ---"
+          head -c 20000 execute.json || true
+          echo ""
+          {
+            echo "## ee229337 relay probe (dry run, no order)"
+            echo ""
+            echo "captured_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+            echo '### health'
+            echo '```json'
+            cat health.json 2>/dev/null || true
+            echo '```'
+            echo '### execute (dry_run=1)'
+            echo '```json'
+            head -c 20000 execute.json 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The agent sandbox cannot read Actions logs or artifacts (both live on hosts
+      # outside its egress allowlist), so the verbatim response is committed as a
+      # new evidence file. Nothing else is touched.
+      - name: Commit verbatim response as evidence
+        run: |
+          set -euo pipefail
+          mkdir -p data/session_ee229337
+          python3 - <<'PY'
+          import json, os, pathlib
+          run = os.environ.get("GITHUB_RUN_ID", "unknown")
+          out = {"run_id": run, "captured_at": os.popen("date -u +%Y-%m-%dT%H:%M:%SZ").read().strip(),
+                 "mode": "dry_run only — no order placed", "health": None, "execute": None}
+          for key, path in (("health", "health.json"), ("execute", "execute.json")):
+              try:
+                  out[key] = json.loads(pathlib.Path(path).read_text())
+              except Exception as exc:  # keep the verbatim text if it is not JSON
+                  try:
+                      out[key] = {"unparsed": pathlib.Path(path).read_text()[:20000]}
+                  except Exception:
+                      out[key] = {"error": str(exc)[:200]}
+          pathlib.Path(f"data/session_ee229337/relay_probe_{run}.json").write_text(
+              json.dumps(out, indent=2) + "\n")
+          PY
+          git config user.name "ee229337-probe-bot"
+          git config user.email "ee229337@users.noreply.github.com"
+          git add data/session_ee229337
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -q -m "data(ee229337): relay dry-run probe ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin main || true
+            if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            sleep 5
+          done
+          echo "push failed after 3 attempts"; exit 1

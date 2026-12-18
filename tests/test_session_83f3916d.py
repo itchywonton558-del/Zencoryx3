@@ -52,6 +52,11 @@ def test_no_compromised_key_body_in_repo():
     assert res["critical_count"] == 0, [f for f in res["findings"] if f["severity"] == "critical"]
 
 
+def test_source_field_url_is_recognized_as_provenance():
+    assert V.classify_row({"source": "https://ak-static.cms.nba.com/referee/injury/sample.pdf"}, "$.status_changes[0]", False) == "sourced"
+    assert V.classify_row({"source": "UNVERIFIED"}, "$.rows[0]", False) == "flagged"
+
+
 def test_every_row_sourced_or_flagged():
     res = V.audit_rows()
     totals = res["totals"]

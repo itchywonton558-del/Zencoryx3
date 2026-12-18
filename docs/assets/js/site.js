@@ -12,6 +12,7 @@
       ["projections.html", "Projections (safe)"],
       ["picks.html", "Picks (gated)"],
       ["props.html", "Daily props & parlays"],
+      ["props-board.html", "9-of-10 board (evidence)"],
       ["flagged.html", "Flagged for review"],
     ]},
     { label: "Data", links: [
@@ -22,6 +23,7 @@
     ]},
     { label: "Markets", links: [
       ["live-sports.html", "Live sports board"],
+      ["cross-venue.html", "Cross-venue check (DK vs Kalshi)"],
       ["edge-board.html", "Daily edge board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
