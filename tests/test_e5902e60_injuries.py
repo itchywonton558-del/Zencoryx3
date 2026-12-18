@@ -194,6 +194,7 @@ def test_publisher_adds_row_sources_and_both_consecutive_report_identities(tmp_p
     assert change["report_sha256"] == "b" * 64
     assert change["previous_source_url"] == _url("10_00AM")
     assert change["source_url"] == _url("10_15AM")
+    assert change["source"] == change["source_url"]  # PR #111 legacy-auditor compatibility
 
 
 def test_publisher_withholds_latest_and_diff_for_nonconsecutive_metadata(tmp_path, monkeypatch):

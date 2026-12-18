@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:19:57Z",
+ "generated_at": "2026-12-18T01:24:24Z",
  "data_class": "OBSERVED",
  "banner": {
   "report_revision_time": "2026-12-17 12:45 PM ET",
@@ -656,6 +656,7 @@
    "changed_at": "2026-12-17 12:45 PM ET",
    "retrieval_time": "2026-12-17T20:40:15Z",
    "report_sha256": "34cff91d4d632df50f471fc89d06640f72fc3df1e906dcb372d5ef78c6246b14",
+   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf"
   },
   {
@@ -672,6 +673,7 @@
    "changed_at": "2026-12-17 12:45 PM ET",
    "retrieval_time": "2026-12-17T20:40:15Z",
    "report_sha256": "34cff91d4d632df50f471fc89d06640f72fc3df1e906dcb372d5ef78c6246b14",
+   "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf"
   }
  ],

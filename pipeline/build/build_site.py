@@ -422,6 +422,8 @@ def build_injuries() -> dict[str, Any]:
             "changed_at": current.get("revision_label"),
             "retrieval_time": current.get("retrieved_at"),
             "report_sha256": current.get("sha256"),
+            # Keep the legacy alias used by tests/test_injury_provenance.py; both name one URL.
+            "source": current.get("url"),
             "source_url": current.get("url"),
         })
 
