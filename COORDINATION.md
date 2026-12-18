@@ -4866,6 +4866,21 @@ from `arena/432106bb-zencoryx3` at `78ef28d`, rebased onto main `6aa57c8` before
 opening. Merge follows without waiting for approval per the integration rule;
 Pages deploy confirmation is appended below when it lands.
 
+**432106-D close-out (2026-12-18T23:5xZ):** PR #202 **merged** 2026-12-18T23:43:52Z
+(merge commit `0b216aee`); `Deploy GitHub Pages` run 50412583221 on `0b216aee`
+**completed success**; live page verified end-to-end at
+https://itchywonton558-del.github.io/Zencoryx3/docs/review-432106bb.html —
+renders H1 evaluated/supported (17 tickers, mean paired diff −0.1072, 99% CI
+[−0.185, −0.047]), H2/H4 insufficient with blank fields, H3 descriptive bins,
+ST1/ST2 not promoted with full gate tables and per-trade rows carrying
+`size unverified` badges, A5 audit with official source links, prereg/amendment
+sha256s in the header. Full-suite at merge head: 893 passed / 5 skipped /
+1 failed — the failure is `test_time_price_robustness.py` pinning
+`data/marketlab/resolutions.json` broken by marketlab's own 23:26Z replay
+(0-file overlap with this scope; exists on main independently — robustness
+session should re-pin). Site check ok (33 pages, 137 links, 0 secret hits).
+Session work complete: 432106-A/B/C/D done.
+
 
 ### 432106 records (append-only, arena-432106bb)
 
