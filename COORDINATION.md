@@ -2020,6 +2020,7 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 | X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
 | X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
 | X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+| X4 | `test_every_row_sourced_or_flagged` is red on `main`: `docs/data/injuries.json` `status_changes[]` rows carry their official PDF link in `source`, which `scripts/verify_session_83f3916d.py` reads only as a flag marker, never as a URL — teach the auditor to accept an http `source` (no row is downgraded, none is invented) | claimed | `scripts/verify_session_83f3916d.py`, this section |
 
 ### Why X1 is free of other claims
 `tools/assert_kalshi_tracker.mjs` and `.github/workflows/kalshi_sports.yml` are not in any open
