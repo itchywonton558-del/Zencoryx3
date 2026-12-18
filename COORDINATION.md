@@ -4986,3 +4986,17 @@ Claim recorded before work (append-only; no other session's section edited). Fix
 - **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
 - **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
 - Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
+---
+
+## Session `arena/c115ff0d` — read-only demo auth, then gated execution evidence (2026-12-18)
+
+Assigned branch `arena/c115ff0d-zencoryx3`, base `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`; status active. Board read before this claim. GitHub only; no other connector will be called.
+
+| ID | Task | Status | Owner | Exact file scope |
+|---|---|---|---|---|
+| C115-01 | Dispatch the existing read-only Kalshi demo authentication workflow once; record only whether authentication succeeded, the run link, and no-order evidence | in progress | arena/c115ff0d | new `data/demo_exec/c115ff0d_*`, new `reports/c115ff0d_*`, this section; existing workflow/script read-only, not edited |
+| C115-02 | After C115-01, review frozen strategy/settlement/execution gates for a minimal demo order and collect timestamped price/fill evidence; a separate claim is required before any order dispatch | pending | arena/c115ff0d | new `data/demo_exec/c115ff0d_*` and `reports/c115ff0d_*` only; no shared strategy/workflow/data edits |
+
+**Non-overlap:** open PRs #186/#170 own time-price robustness, #187 owns league-aware morning props, and other open PRs own execution audits/reconciliation. This session will not edit their files, existing workflows, existing strategies, shared site navigation, or generated shared tables. C115-01 reuses `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` unchanged: one signed demo `GET /portfolio/balance`, no order endpoint, no writes.
+
+**Credential boundary:** only repository Actions secrets `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` may be used by the runner. No secret value will be read into chat, printed, saved, committed, logged, placed in a URL, or supplied as a dispatch input. The chat-exposed key is not used and remains flagged for rotation. C115-01 places **no orders**. Any later order requires a separate gate review/claim, a frozen strategy and settlement rule, and explicit fail-closed evidence; authentication alone is not profitability or promotion evidence.
