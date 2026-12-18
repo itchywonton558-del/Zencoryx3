@@ -3638,3 +3638,21 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - Irregularity logged: the capture's new document made the pre-existing `test_committed_console_matches_capture_schema` fail until the console builder was re-run. Request to FA-1 owner (fa067b5e): consider having the capture workflow rebuild `live_console.json` in the same job so a capture commit never leaves the console stale.
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
+
+---
+
+## Session `arena/5978f553-zencoryx3` — performance evidence audit (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 5978-A1 | Audit reported paper-performance metrics against the committed trade ledger, quantify uncertainty and disclose any issues that bar strategy promotion | in progress | `arena/5978f553-zencoryx3` | `reports/arena-5978f553-performance-audit.md`, `tests/test_5978f553_performance_audit.py`, this section |
+| 5978-A2 | Run focused and repository checks; record sources, verification, limitations and irregularities | pending | `arena/5978f553-zencoryx3` | same report and test, this section |
+| 5978-A3 | PR from assigned branch, merge and verify Pages deployment; report exact outcome | pending | `arena/5978f553-zencoryx3` | PR + this section |
+
+**Non-overlap and safety boundary.** This session uses only its Arena-assigned branch and isolated report/test files plus this coordination entry. No external exchange API call, credential read/use, demo-order dispatch, connector use, generated-site-data edit, or modification to another task's scope. The chat-exposed Kalshi private key is considered compromised and must be rotated; it will not be used. No source data beyond the repository and GitHub metadata will be described as independently verified.
+
+### Claim baseline
+
+- Current branch starts at `a8af2f9` (the supplied base commit); no remote branch existed at claim time.
+- Observed committed artifacts: `reports/trades.jsonl` (367 rows, 200 `settled`, 167 `filled`, all marked `SIMULATED`), `reports/performance.json`, `reports/performance.md`, and `reports/strategy_lab_531ef79b.md`.
+- The task is an audit of whether the positive paper summary can justify promotion, not an effort to improve its headline results. All output will distinguish ledger-recorded values from verified real-world performance.
