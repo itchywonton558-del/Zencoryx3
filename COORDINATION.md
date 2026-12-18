@@ -2209,3 +2209,30 @@ demo prices are play money and that a cross-venue gap is an observation, not a c
   timeout job), which is why `docs/data/kalshi_sports.json` is still stamped
   `2026-12-17T15:35:20Z`. This session did not touch that file; it fetched the exchange
   directly instead.
+
+#### EE merge + deploy record (arena-ee229337, 2026-12-18)
+
+- **PR #114** https://github.com/itchywonton558-del/Zencoryx3/pull/114 — merged 2026-12-18T01:30:30Z
+  as `97957bba6fcb8baf2459de9617870c0cf0bfc2e4` (merge, not squash), after CI run `50201434445`
+  completed **success** on the branch. The earlier run `50200582566` failed only because main
+  still carried the `injuries.json` provenance failure; rebasing onto `f1c0c71` (which contains
+  PR #111 from `arena/aaa9c200`) took the suite to **517 passed, 0 failed** locally.
+- **Pages**: build for deployed commit `ee16d3e` reports `built`
+  (`gh api repos/…/pages/builds/latest`), and `97957bb` is a confirmed ancestor of `ee16d3e`.
+  `docs/cross-venue.html` (3,879 B) and `docs/data/cross_venue.json` (18,043 B) are present on
+  `main`. Live URL: https://itchywonton558-del.github.io/Zencoryx3/cross-venue.html
+- **Not verifiable from this sandbox:** the public site itself. TLS to `github.io` dies with
+  `SSL_ERROR_SYSCALL` (curl exit 35) and the agent page-fetch channel also fails on that host, so
+  the deployed page was confirmed via the Pages API + repository contents, not by HTTP GET.
+  Same limitation previous sessions recorded.
+- **Relay dry-run probe**: `.github/workflows/ee229337_relay_probe.yml` (credential-free,
+  `dry_run=1` only) was dispatched from `main` as run `50202013228` — **success**. Its log and
+  artifact are unreachable from this sandbox (Actions logs/artifacts live on
+  `results-receiver.actions.githubusercontent.com` / `*.blob.core.windows.net`, outside the egress
+  allowlist), so the workflow was updated to commit the verbatim response as
+  `data/session_ee229337/relay_probe_<run_id>.json` and will be re-dispatched after that lands.
+  No order is placed by that workflow; it only records what the engine would do.
+- CI annotation carried over from before this session: *“a clean rebuild changed tracked files —
+  commit the regenerated artifacts.”* The files involved are `docs/data/flagged.json` and
+  `docs/data/sources.json`, regenerated with new timestamps by `pipeline.cli build` (owned by
+  other sessions' builders). They are not committed here to avoid racing those owners.
