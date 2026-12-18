@@ -1,8 +1,10 @@
 {
   "authentication": {
-    "check_run_created": false,
-    "outcome": "unknown"
+    "check_run_created": true,
+    "outcome": "succeeded",
+    "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410598299"
   },
+  "authentication_evidence_updated_at": "2026-12-18T23:29:47Z",
   "claimed_file_sha256": {
     "docs/assets/js/live.js": "bb2a8be47bba335340c358617f2379bdc8c8077c7b9d644e1651a079c733e2be",
     "pipeline/collectors/kalshi_live.py": "2cb6c3027da6c1e260279cbf306ad4120a3ebc7509f107e76041eb0d6b75ac3e",

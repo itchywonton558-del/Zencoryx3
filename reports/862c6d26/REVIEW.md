@@ -102,7 +102,7 @@ Under the standing **GitHub-only** instruction, Google Docs, Drive, Sheets, Slid
 
 ## Authentication and trading boundary
 
-- **Authentication outcome: unknown — no authentication check run was created.**
+- **Authentication outcome: succeeded** in protected read-only [run 50410598299](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410598299).
 - **Orders placed by this session: 0.**
 
 ## Flagged for review / remaining gates
