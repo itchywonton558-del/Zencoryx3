@@ -3655,3 +3655,11 @@ No orders or credentials will be used. Shared integration files remain outside s
 - **Status:** audit task done; remediation and site integration **needs review**. No live APIs or secrets used. Key shared in conversation remains exposed and should be revoked/rotated.
 
 - Full local suite: **694 passed, 3 skipped, 1 expected failure, 2 failed**. `test_committed_console_matches_capture_schema` shows stale console capture timestamp (06:13 versus 22:17 UTC); `test_run_writes_verified_row` returns 0 instead of 1 with the fixed 2026-12-17 fixture. Owner review requested; these tests and generated data are outside this claim. No PR merge attempted with a broken suite. Test-run side effects on shared `docs/data/flagged.json` and `docs/data/sources.json` were restored.
+
+## Session arena-919b03c4 — read-only demo authentication check
+
+| Task | Status | Owner | Files |
+|---|---|---|---|
+| Run an isolated, signed, read-only Kalshi demo authentication check using GitHub Actions secrets; never log or persist secret values and never submit orders | in progress | arena-919b03c4 | `.github/workflows/kalshi-auth-919b03c4.yml` (new), this section |
+
+The workflow will use only an authenticated GET to the demo portfolio balance endpoint and will not expose account data or credentials.
