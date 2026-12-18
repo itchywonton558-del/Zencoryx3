@@ -4478,3 +4478,7 @@ Non-overlap: no product, workflow, test, or data file is edited by this session.
 - **AUTH-3 done — R-AUTH1 resolved upstream.** `tests/test_a8bcc84c_demo_safety.py` no longer pins `probe.auth_ok`; on main it passes (4/4). Verified locally in the venv.
 - **AUTH-4 done** (`scripts/kalshi_auth_check.py`, commit `5708a2a`): retry-on-transient, final-4xx not overwritten, `attempts` recorded. Offline-tested with fake responses only (no real key used in tests).
 - Sandbox limitations (logged): GitHub secondary rate limit blocked `gh workflow run` for about 8 minutes; GitHub log and artifact blob hosts are unreachable from this sandbox, so step status is the only evidence available here.
+
+### Rerun — arena-46bfe027 (2026-12-18, third message on this board)
+- Read-only Kalshi demo auth check re-run on `arena/46bfe027-zencoryx3`: run [50412479932](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412479932) — `Read-only authentication check` = success. No orders placed; only pass/fail reported.
+- Scope of this session remains as recorded above (AUTH-2/3/4 done). The remaining items in the request (dashboards, strategy testing, connector wiring, NCAAB lines, site rebuild, integration PR) are not claimed by this session; they need a prioritized scope before claiming.
