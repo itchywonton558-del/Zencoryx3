@@ -4620,7 +4620,7 @@ now carry explicit matching 64-hex fingerprints and code hashes; the publisher r
 or report-mismatched provenance and stale totals. Its close question now derives the current 1,942
 count instead of retaining the historical 1,772 literal.
 
-**Final combined-input reconciliation (`e2e2db3a74972ae092789d22d1e497f2547e866b`):** main added
+**Historical combined-input reconciliation (`e2e2db3a74972ae092789d22d1e497f2547e866b`; superseded):** main added
 `now_fn` for deterministic NBA generation timestamps while retaining worker-clock freshness. The
 resolved collector preserves `now_fn` for `generated_at` only; schedule age uses aware `meta.time` and
 `fetch.retrieved_at`, with the established timezone error retained for existing callers. Focused
@@ -4631,7 +4631,7 @@ matched main's published report overall and per strategy: **2,241 trades / 278 g
 1,956 open rows missing close evidence still flagged. Both complete replays, the byte-copied main
 BEFORE report, both audits, and the AFTER report were regenerated with explicit matching provenance.
 
-**Final local verification checkpoint (2026-12-18T23:25Z):** full combined suite **906 passed,
+**Historical local verification checkpoint (2026-12-18T23:25Z; superseded):** full combined suite **906 passed,
 15 subtests passed; no skips reported**; 37/37 published pages and 11/11 Signal Desk pages rendered
 in jsdom; relay 15/15, unittest 112/112, tracker and 23/23 browser-ledger checks, quick falsification,
 frozen specs, and both non-writing freshness checks passed. Site check: 37 pages, 34/34 JSON, 159
@@ -4640,6 +4640,24 @@ rows (2,557 sourced, 29 flagged, 11 inherited-flagged, 3,368 derived). Exact has
 limitations, and the connector/credential register are in
 `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages evidence remains pending and must be
 appended only after execution.
+
+**Current integration checkpoint (`1cabaece2b1f4f4a72fda72847410ffc8c07fd44` fetched; merge pending):**
+main's scheduled backfill exposed a real provenance bug in `marketlab.cli`: the input fingerprint was
+computed before `--fetch`, then attached to the post-backfill report. The CLI now recomputes after
+backfill and has a two-test CLI regression checkpoint. Actual current fingerprint is
+`e5a01fdc273034575c54e5a6c47388a7ba4303044f719bd84a7a233c8229bfd8`. Main's archived legacy code
+reproduced **2,245 trades / 274 graded / 1,971 open / −2,124.09c**, matching every derived value in
+main's latest published report (only generation/rate-limit timestamps differ). Guarded replay:
+**2,233 / 262 / 1,971 / −1,758.00c**, 12→0 close violations, 1,958 open rows missing close evidence,
+38 fully verified graded rows, zero research passes and zero trading authorizations. Both complete
+replays/reports/audits were regenerated with explicit provenance.
+
+The current full suite is **922 passed, 1 skipped, 2 failed, 15 subtests passed**. Both failures are
+incoming generated time-price documents stale after backfill (`time_price.json` resolution count and
+`time_price_robustness.json` resolutions SHA), not hidden or weakened. Their original sessions are
+merged; final integration will refresh only those generated JSON documents through the existing
+builders, log the handoff, and rerun the suite before any merge claim. Earlier green checkpoints above
+are historical, not a claim about this tree.
 
 **Remote-history preservation merge:** the assigned remote tip still contained pre-rebase commits
 `69d43c7`, `241bae2`, and `24bba22`, so a normal push would be non-fast-forward. They were merged as a

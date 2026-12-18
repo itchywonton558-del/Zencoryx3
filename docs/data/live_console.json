@@ -1,6 +1,6 @@
 {
  "schema": "live_console/1",
- "generated_at": "2026-12-18T23:23:04Z",
+ "generated_at": "2026-12-18T23:28:30Z",
  "capture_generated_at": "2026-12-18T22:17:37Z",
  "capture_data_class": "LIVE",
  "capture_environment": "demo",
@@ -16,7 +16,7 @@
   {
    "label": "demo_summary",
    "file": "data/demo/summary.json",
-   "sha256": "5dbe17248022661dec1b69ae9924d5eec51f0f8a31b39eb94c3c726b5f82af94",
+   "sha256": "da100d4b9209dee4de07a50ece994b2fc3f1ab918fb3e403fc28cca339f98feb",
    "present": true
   },
   {
@@ -98959,7 +98959,7 @@
  ],
  "demo": {
   "data_class": "OBSERVED",
-  "generated_at": "2026-12-18T23:18:20Z",
+  "generated_at": "2026-12-18T23:26:33Z",
   "net_pnl_usd_settled": 0.14,
   "fees_usd": 0.1,
   "settled_total": 4,

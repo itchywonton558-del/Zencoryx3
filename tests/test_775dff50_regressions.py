@@ -250,3 +250,26 @@ def test_marketlab_cli_force_rebuilds_without_fetch(tmp_path, monkeypatch, capsy
     assert len(replay_doc["results"]) == published["totals"]["strategies"]
     assert any(path.endswith("complete-replay.json") for path in forced["wrote"])
     assert cli.main(["run", "--force", "--replay-out"]) == 2
+
+
+def test_marketlab_fetch_labels_report_with_post_backfill_inputs(tmp_path, monkeypatch, capsys):
+    from marketlab import backfill, cli
+
+    report_path = tmp_path / "report.json"
+    monkeypatch.setattr(marketlab_report, "OUT_PATH", str(report_path))
+    monkeypatch.setattr(marketlab_report, "SITE_PATH", str(tmp_path / "site.json"))
+    monkeypatch.setattr(cli, "REPORT_PATH", str(report_path))
+    monkeypatch.setattr(cli, "STATUS_PATH", str(tmp_path / "missing-status.json"))
+    fingerprints = iter(["pre-fetch-fingerprint", "post-backfill-fingerprint"])
+    monkeypatch.setattr(cli, "_inputs_fingerprint", lambda: next(fingerprints))
+    calls = []
+
+    def fake_backfill(max_tickers):
+        calls.append(max_tickers)
+        return {"status": "ok", "fetched_at": "2026-12-18T23:30:00Z"}
+
+    monkeypatch.setattr(backfill, "run", fake_backfill)
+    assert cli.main(["run", "--fetch"]) == 0
+    capsys.readouterr()
+    assert calls == [150]
+    assert json.loads(report_path.read_text())["inputs_fingerprint"] == "post-backfill-fingerprint"

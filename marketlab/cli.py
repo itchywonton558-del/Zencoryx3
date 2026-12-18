@@ -114,6 +114,10 @@ def cmd_run(fetch: bool = False, max_tickers: int = 150,
     if fetch_now:
         from .backfill import run as backfill_run
         backfill_status = backfill_run(max_tickers=max_tickers)
+        # Backfill changes the very inputs being hashed. Label the report with
+        # the bytes actually replayed, not the pre-fetch fingerprint used above
+        # for the no-op decision.
+        inputs_fp = _inputs_fingerprint()
 
     specs = load_specs()
     series, series_stats = build_series()
