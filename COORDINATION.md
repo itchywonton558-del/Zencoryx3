@@ -3291,3 +3291,15 @@ Baseline before edits: Python tests not initially runnable because pytest was ab
 - GitHub Pages deploy after merge: run [50214228473](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214228473) **success**. Pages API latest status: `built`, no error (latest build commit `3a278d6830f810ca9b5834e8b06b979443a8c8d9`). Site URL remains https://itchywonton558-del.github.io/Zencoryx3/.
 - After integration, the newest `demo_trades.yml` run reviewed was [50214228491](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50214228491), `push` on `main`, success. The committed summary was regenerated at 03:04:23Z and still states `auth_ok=false`, 4/200 settled, and `$0.14` net settled P&L. The separate relay dry run [50212894894](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50212894894) recorded no candidates/orders and HTTP 429 from all three DK quote attempts. Both details are reflected in `reviews/arena-a8bcc84c-demo-safety.md`; neither is evidence of a profitable player-prop strategy.
 - Audit report and static tests are in main via PR #142. The request for a link from the existing Review / Flagged for Review site navigation remains pending because that navigation is shared integration scope. The report itself is available at `reviews/arena-a8bcc84c-demo-safety.md` in the repository.
+- FA-6 **done**: PR [#143](https://github.com/itchywonton558-del/Zencoryx3/pull/143) merged
+  2026-12-18T03:13:50Z (merge `d18a3b2`; COORDINATION append-conflict vs main resolved
+  union, nothing discarded from PRs #120/#141/#142/#146). CI `tests + site checks`
+  pass (run 50215199529); Vercel check red only on `build-rate-limit` (pre-existing
+  free-plan limit, not code). Pages deploy run [50215534331](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215534331)
+  success; live-site probe [50215913201](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215913201)
+  success — **185 files, 185 served correctly, 2/2 content markers** (182 before this
+  merge: +live-console.html +live_console.js +live_console.json). Live page:
+  https://itchywonton558-del.github.io/Zencoryx3/live-console.html
+  Blockers carried forward unchanged: F-FA1 (rotate chat-exposed key; set repo
+  secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY so cycle dispatches stop downgrading to
+  keyless settle), F-FA2 (no verified DraftKings feed -> props gate stays 0).
