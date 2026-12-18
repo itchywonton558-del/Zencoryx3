@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live console · Zencoryx3</title>
+<meta name="description" content="Topic-grouped Kalshi demo market console: price chart with seconds/minutes/hours windows, order-book depth, >=$0.10 jump feed with investigation links, resolutions, and demo portfolio by strategy.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Kalshi demo exchange · live console</p>
+    <h1>Contracts, depth, jumps and resolutions — grouped by topic</h1>
+    <p class="lede">
+      Pick a league, then an event, then a contract. X is time — switch between
+      seconds, minutes and hours windows. Y is the YES contract price in dollars.
+      Red markers are moves of <strong>$0.10 or more</strong>; their cause is
+      <em>unverified</em> — each jump row links to the market record, the
+      settlement sources the exchange itself names, and a labelled web search.
+      Every value here is copied verbatim from committed evidence; a blank is a
+      value the source did not carry, never an estimate.
+    </p>
+    <p class="small muted"><span id="lc-capture-meta">loading…</span>
+      · <button type="button" id="lc-refresh" class="seg">Refresh data</button></p>
+  </section>
+
+  <div class="grid cols-4" id="lc-stats" style="margin-bottom:18px"></div>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2 id="lc-market-title">—</h2>
+    <p id="lc-market-meta" class="small"></p>
+    <p id="lc-market-jumps" class="small"></p>
+    <div class="chart-toolbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0">
+      <label>League <select id="lc-league"></select></label>
+      <label>Event <select id="lc-event"></select></label>
+      <label>Contract <select id="lc-market"></select></label>
+      <span id="lc-windows" role="group" aria-label="Chart time window"></span>
+    </div>
+    <div class="chart-shell"><canvas id="lc-chart" aria-label="Contract price chart"></canvas></div>
+    <p id="lc-chart-status" class="small muted"></p>
+    <div class="chart-legend small muted">Blue line: recorded YES price (px, capture source per point). Red diamonds: ≥$0.10 jumps on this contract inside the window.</div>
+    <details style="margin-top:10px"><summary>Market rules (verbatim from capture)</summary>
+      <p id="lc-rules" class="prose"></p></details>
+  </section>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2>Liquidity — contracts resting at each price</h2>
+    <div id="lc-book"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2>Jump feed — moves of $0.10 or more</h2>
+    <p class="card-sub">Newest first. “Investigate” links: market record on the demo API,
+      settlement sources named by the exchange for that series, and a web search for the
+      market around the jump time. A search link is never presented as a cause.</p>
+    <div id="lc-jumps"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2>Resolutions — how events settled (yes / no)</h2>
+    <p class="card-sub">Grouped by league, then event. Tracked here until
+      <span class="mono">finalized</span> with a settlement timestamp in the capture.</p>
+    <div id="lc-resolutions"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2>Demo portfolio — categorized by strategy and topic</h2>
+    <p class="card-sub">Real orders on the Kalshi <strong>demo</strong> exchange only.
+      The settled-sample gate is reproduced verbatim; a small sample is not evidence of edge.</p>
+    <div id="lc-demo"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2>Morning props gate</h2>
+    <div id="lc-props-gate"></div>
+  </section>
+
+  <section class="card">
+    <h2>How to read this page</h2>
+    <ul id="lc-notes"></ul>
+    <div id="lc-sources"></div>
+    <p class="small muted">Companion surfaces:
+      <a href="live-sports.html">Live sports board</a> ·
+      <a href="kalshi.html">Kalshi tracker</a> ·
+      <a href="props.html">Props board</a> ·
+      <a href="paper.html">Paper trading</a> ·
+      <a href="flagged.html">Flagged for review</a></p>
+  </section>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/live_console.js"></script>
+</body>
+</html>

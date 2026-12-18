@@ -3241,6 +3241,46 @@ the repository publishes — not merely that a Pages build finished.
 - CI on the audit commit passed: [run 50213649317](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213649317), all tests and site checks green. Non-blocking annotations: existing Node.js 20 action deprecation and clean rebuild dirties tracked generated artifacts (workflow emits warning); no changes were made to generated shared outputs.
 - Coordination-board recovery note: a first write operation accidentally replaced the board with the appended claim; this was immediately restored from its parent commit and the claim re-appended. The restoration commit preserved all prior board entries, verified by the full-file diff and successful CI.
 - Audit task is complete. Site navigation integration remains a request to the final site integrator; this task did not alter shared navigation.
+### Session `arena-fa067b5e-zencoryx3` — live console + demo cycle (2026-12-18)
+
+| Task | Scope (files) | Status |
+|---|---|---|
+| FA-1 Live console builder: joins LIVE capture (`docs/data/kalshi_sports.json`) + demo evidence (`data/demo/summary.json`, `trades.jsonl`) into `docs/data/live_console.json`; jump>=0.10 enriched with market-API URL + league settlement sources + labelled news-search link (never a claimed cause); resolutions grouped league->event; blanks preserved | `scripts/build_live_console.py` (new), `docs/data/live_console.json` (new, generated) | in progress |
+| FA-2 Console page: topic-grouped market picker, canvas chart (x=time with seconds/minutes/hours window toggle, y=YES price), jump markers+feed, liquidity/depth table, resolutions table, demo portfolio by strategy category | `docs/live-console.html` (new), `docs/assets/js/live_console.js` (new) | in progress |
+| FA-3 Tests for builder + committed JSON schema | `tests/test_live_console.py` (new) | in progress |
+| FA-4 Demo-trade cycles via GitHub Actions (only egress+secret path; sandbox cannot reach kalshi.co): dry cycle, then live cycle if dry qualifies; verbatim evidence recorded | `data/demo_exec/fa067b5e_dispatch_*.json` (new, append-only) | in progress |
+| FA-5 Session report + limitations update (Vercel relay verified READY read-only via connector; env values NOT read; chat-pasted key NOT used — rotation still required) | `reports/session-fa067b5e-2026-12-18.md` (new), `LIMITATIONS.md` (append), this section | in progress |
+| FA-6 Integration: full tests + check-site, PR -> main, merge, confirm Pages serves new page | PR + this section | pending |
+
+**Non-overlap statement.** Not editing anything owned by open PR #120 (`arena/c4ab8e31`):
+`.github/workflows/edgeboard.yml`, `kalshi_sports.yml`, `docs/assets/js/edge_board.js`,
+`docs/assets/js/live.js`, `docs/data/edge_board.json`, `docs/data/injuries.json`,
+`docs/data/kalshi_sports.json`, `docs/edge-board.html`, `edgeboard/**`,
+`pipeline/build/build_site.py`, `scripts/kalshi_sports.py`, `tools/assert_*.mjs`.
+Also not editing: `pipeline/**`, `python/**`, `src/**`, existing `docs/*.html`,
+`docs/assets/js/site.js` and other shared JS, existing `docs/data/*.json` (except the new
+`live_console.json`). Hard rules: no credential material in any file; the chat-exposed
+Kalshi private key is NOT used (rotation required, pre-existing L-02/X24-37); every number
+comes verbatim from a committed capture/evidence file; blanks stay blank.
+
+### Session `arena-fa067b5e-zencoryx3` — results (2026-12-18)
+
+- FA-1..FA-3 **done**: `scripts/build_live_console.py` -> `docs/data/live_console.json`
+  (capture LIVE 2026-12-18T03:03:39Z after merging main incl #120/#141/#142; 20 markets, 4,195 points, 60 jumps: 58 crosscheck `match` + 2 `to_only` flagged, 50 resolutions, 72 demo rows); `docs/live-console.html`
+  + `docs/assets/js/live_console.js` (league->event->contract, sec/min/hr windows,
+  depth tables, jump feed with market/settlement-source/search links, resolutions,
+  demo portfolio by strategy); `tests/test_live_console.py` (8 tests). Full suite
+  **628 passed**; `check-site` ok (31 pages). Cross-check note: strict
+  preceding-point test falsely mismatched 3 jumps — shipped check verifies landing
+  (exact-t) and departure (earlier point) halves separately; see report F-FA3.
+- FA-4 **done (attempted; blocked F-FA1)**: runs 50213859879 (dry) + 50213971074
+  (live) both downgraded cycle->settle: repo secret `KALSHI_PRIVATE_KEY` unset ->
+  no signer -> no orders. Demo probe reachable HTTP 200, `auth_ok:false`. Settled
+  demo PnL unchanged +$0.14 (4/200 gate). Evidence:
+  `data/demo_exec/fa067b5e_dispatch_*.json`. Chat-pasted key NOT used.
+- FA-5 **done**: `reports/session-fa067b5e-2026-12-18.md`; LIMITATIONS §8 (Vercel
+  relay verified READY read-only via connector; env values not read; F-FA1/F-FA2).
+- FA-6 integration: PR from this branch -> main, then Pages verification recorded here.
 
 ---
 
