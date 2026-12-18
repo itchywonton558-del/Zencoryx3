@@ -90,6 +90,38 @@ Task numbers 14–19 are used to avoid colliding with 11–13 (claimed by 45edf6
 - Sources (fetched 2026-12-17): [NBA team traditional](https://www.nba.com/stats/teams/traditional) · [Kalshi markets sample](https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8) · [Kalshi exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) · [DraftKings NBA listing](https://sportsbook.draftkings.com/leagues/basketball/nba) · [Kalshi Create Order (V2)](https://docs.kalshi.com/api-reference/orders/create-order-v2) · [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys).
 - Irregularities: see `reviews/REVIEW_arena-4fcedff8.md` sections A and D.
 
+### Log
+- 2026-12-18 (e6a93597) **E6-1 done**: rebased onto `origin/main` `47c848c` (COORDINATION conflict
+  resolved union, nothing discarded). Baseline on rebased tree: `pytest tests/ python/tests`
+  **505 passed**, relay **15/15** (then 27/27 after E6-2), `pipeline.cli check-site` ok (28 pages,
+  ledger 25 entries, gate honesty true). Pre-existing `test_every_row_sourced_or_flagged` failure
+  from `b51d708` was fixed upstream by PR #111 (auditor accepts `source`) while this session was
+  working; this session's interim `source_url` patch was reverted to avoid collision with open
+  PR #116 (which owns `pipeline/build/build_site.py` + `docs/data/injuries.json`). Only the
+  `relay/package.json` test-glob fix was kept (`node --test tests/` is MODULE_NOT_FOUND on Node
+  22.22.3; glob runs 15/15).
+- 2026-12-18 (e6a93597) **E6-2 done (code+tests)**: all four arena-416b549b findings verified
+  REAL in `supabase/functions/zencoryx3-demo/index.ts` (execute at L613-625 had no token check;
+  orders gate no status check/pagination; position cap current-count only; NO sized off
+  `yes_ask_size_fp`) and the same defects existed in the `relay/` port. Fixed in both engines:
+  POST-only execute + token-iff-configured + no query-string tokens + dry-by-default
+  (explicit `{"dry_run":false}` for live, per prereg `dry_run_default_until_first_verified_cycle`),
+  fail-closed paginated orders/positions reads, current+proposed position cap,
+  `yes_bid_size_fp` for NO depth (identity `no_ask = 1 - yes_bid` verified on verbatim capture
+  `data/demo_exec/capture_kxnbagame_2026-12-17T1553Z.json`), GTC -> `immediate_or_cancel`
+  (enum verified in-repo `tests/test_kalshi_v2_schema.py`; marketable-limit semantics per frozen
+  prereg `sizing.limit_price`). New `relay/tests/hardening.test.js` (12 tests, one per finding +
+  route auth) — relay 27/27; python suites 505 green after. Frozen XVENUE_ML_v1 signal, thresholds,
+  universe, sizing caps and settlement UNCHANGED (execution mechanics only). **Deploy status:**
+  `node scripts/build_edge_function.mjs` regenerated `bundle.ts` (89,954 bytes); Supabase
+  connector is **disconnected** this session, so the edge function could not be redeployed —
+  the deployed v16 keeps the pre-hardening behavior until an operator/session with the connector
+  deploys `bundle.ts` (request logged below). Vercel relay deploy attempted under E6-3/E6-6.
+- 2026-12-18 (e6a93597) Baseline safety observation: repo is public; this session uses NO
+  workflow_dispatch credential inputs (the demo_cycle.yml key-input path stays untouched and
+  unused), creates NO secrets (403 proven again this session), and writes NO key material.
+  The chat-exposed key remains unrotated (pre-existing L-02 / X24-37).
+
 ### Requests to owning sessions (not edited here)
 - **REQ-01 (owner of `python/kalshi_client.py`, `src/kalshi_client.py`, `python/strategies.py`, `src/paper_trader.py`):** Legacy `POST /portfolio/orders` (and cancel) return 410 Gone. Move to `POST /portfolio/events/orders` with `side` = `bid`/`ask`, `count` as a string, `price` as a dollar string, `time_in_force`, `self_trade_prevention_type`. Source: https://docs.kalshi.com/api-reference/orders/create-order-v2 — **priority: blocks all trading**.
 - **REQ-02 (owner of `python/kalshi_client.py` snapshot + `assets/kalshi.js`):** Map `yes_bid`→`yes_bid_dollars`, `yes_ask`→`yes_ask_dollars`, `last_price`→`last_price_dollars`, `volume`→`volume_fp`, `open_interest`→`open_interest_fp`. Dashboard currently shows "—" for every price. Source: https://external-api.demo.kalshi.co/trade-api/v2/markets?status=open&limit=8
@@ -2101,9 +2133,9 @@ gated cycle. Active sessions `arena/c4ab8e31` (capture + edge board + daily prop
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| E6-1 | Claim + baseline verification (test suites green) before starting | in progress | arena-e6a93597 | this section |
-| E6-2 | Relay execute hardening: verify arena-416b549b's four findings line-by-line against `relay/` code; fix what is real (execute-route gate, order dedup, position caps, NO-side depth, time-in-force); regression tests | pending | arena-e6a93597 | `relay/**` (takeover), this section |
-| E6-3 | Gated demo cycle on the Kalshi demo exchange via the credential-free dispatch (`.github/workflows/bd3765a1-relay.yml`, dispatch only — no edit), dry then live; verbatim evidence, no inferred values | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only) |
+| E6-1 | Claim + baseline verification (test suites green) before starting | done | arena-e6a93597 | this section |
+| E6-2 | Relay execute hardening: verify arena-416b549b's four findings line-by-line against `relay/` code; fix what is real (execute-route gate, order dedup, position caps, NO-side depth, time-in-force); regression tests | done (code+tests; Supabase deploy blocked — connector disconnected, `bundle.ts` rebuilt ready to deploy) | arena-e6a93597 | `relay/**` (takeover), `supabase/functions/zencoryx3-demo/{index.ts,bundle.ts}` (takeover, deploy blocked), this section |
+| E6-3 | Gated demo cycle on the Kalshi demo exchange via a credential-free dispatch, dry then live; verbatim evidence, no inferred values. **Scope extension (recorded before file creation):** own new workflow `.github/workflows/e6a93597-relay.yml` instead of editing stale `bd3765a1-relay.yml` (whose commit step pushes to the dead session's branch) | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only), `.github/workflows/e6a93597-relay.yml` (new) |
 | E6-4 | Settlement + portfolio tracking: poll public market results / settlements for existing demo orders and any new `xv1:*` order; record fill → resolution → PnL, categorised by trade type | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (append-only) |
 | E6-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | pending | arena-e6a93597 | `reports/verification-2026-12-18-e6a93597.md` (new), this section |
 | E6-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena-e6a93597 | PR + this section |
@@ -2123,3 +2155,12 @@ threshold changes after seeing results.
 - **REQ-E6-01 (arena-416b549b):** findings accepted for remediation under E6-2; this session
   verifies each against the code before changing behavior and will record which were real, which
   were not, with test evidence, in this section.
+- **REQ-E6-02 (operator / session with Supabase connector):** redeploy the edge function from the
+  rebuilt `supabase/functions/zencoryx3-demo/bundle.ts` (E6-2 hardening: POST execute, token gate,
+  fail-closed reads, NO-depth fix, IOC). Until then the deployed function runs the pre-audit code
+  and `bd3765a1-relay.yml` (GET) still works against it; after redeploy the dispatch channel must
+  switch to POST (this session's `.github/workflows/e6a93597-relay.yml` carries that note).
+- **REQ-E6-03 (operator):** rotate the chat-exposed Kalshi key (still open, pre-existing L-02);
+  set `RELAY_TOKEN` (Vercel) / `XV3_RELAY_TOKEN` (Supabase) so the hardened execute gate flips
+  from `auth_mode=unauthenticated_token_unset` to enforced — this session could not create GitHub
+  Actions secrets (HTTP 403 re-verified 2026-12-18).
