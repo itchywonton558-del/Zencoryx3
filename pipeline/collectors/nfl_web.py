@@ -645,7 +645,14 @@ def parse_gamebook_layout(text: str) -> dict[str, Any]:
                 out[f"{key}_total"] = nums[5]
     out["visitor"] = out.pop("visitor_name", None)
     out["home"] = out.pop("home_name", None)
-    out["player_rows"] = parse_gamebook_player_tables(text)
+    # Player tables appear TWICE in the observed book: the full-game
+    # section (team-header line names) and a halftime/period-stats section
+    # with identical column headers (observed context labels "PERIOD
+    # SCORES" / "TIME OF POSSESSION", halftime values e.g. Purdy 18/15/212
+    # vs full-game 33/24/327). Only pages whose team context matches a
+    # summary team name are parsed — fail-closed to empty otherwise.
+    valid = [t for t in (out["visitor"], out["home"]) if t]
+    out["player_rows"] = parse_gamebook_player_tables(text, valid)
     return out
 
 
@@ -663,19 +670,35 @@ _GAMEBOOK_TABLES = {
 }
 
 
-def parse_gamebook_player_tables(text: str) -> list[dict[str, Any]]:
+def parse_gamebook_player_tables(text: str,
+                                 valid_teams: Optional[list[str]] = None
+                                 ) -> list[dict[str, Any]]:
     """Parse the two-column RUSHING / PASSING / PASS RECEIVING tables.
 
     Observed layout (nfl_gamebook_final_layout.txt): one team-header line
     per stats page ("San Francisco 49ers <gap> Los Angeles Chargers"),
     then repeated table headers with data rows split into left/right
     halves by 2+ space gaps. Team context is resolved per page so later
-    tables inherit it. Fail-closed: only rows whose cells match the
-    observed column count are emitted; 'Total' rows and headers are
-    skipped.
+    tables inherit it.
+
+    Fail-closed rules: only pages whose team context matches a known
+    summary team name (``valid_teams``) are parsed — this excludes the
+    observed halftime section, whose context labels are "PERIOD SCORES"
+    / "TIME OF POSSESSION" and whose values are half-game stats; and only
+    rows whose cells match the observed column count are emitted.
     """
+    if not valid_teams:
+        return []
+    valid = set(valid_teams)
     rows: list[dict[str, Any]] = []
     for page in text.split("\f"):
+        # Observed section markers (nfl_gamebook_final_layout.txt):
+        # full-game tables sit under "Final Individual Statistics"; the
+        # half-game copy sits under "First Half Summary" + "PERIOD SCORES"
+        # with identical column headers (Purdy 18/15/212 half vs 33/24/327
+        # full). Reject the halftime page explicitly.
+        if "First Half Summary" in page or "PERIOD SCORES" in page:
+            continue
         lines = page.splitlines()
         # team context: the observed stats-page header line splits into
         # exactly two names across a WIDE gap (>=15 spaces) — width matters
@@ -686,11 +709,20 @@ def parse_gamebook_player_tables(text: str) -> list[dict[str, Any]]:
         for line in lines:
             m = re.match(r"^\s*(\S[^\n]{2,}?)\s{15,}(\S[^\n]+?)\s*$", line)
             if m and ":" not in m.group(1) and ":" not in m.group(2) \
-                    and not m.group(1).upper().startswith(
-                        ("FINAL ", "TIME", "TOTAL ")) \
                     and not m.group(1)[0].isdigit():
-                ctx_left, ctx_right = m.group(1).strip(), m.group(2).strip()
-                break
+                cand_left, cand_right = (m.group(1).strip(),
+                                         m.group(2).strip())
+                if cand_left in valid and cand_right in valid:
+                    ctx_left, ctx_right = cand_left, cand_right
+                    break
+                # single-team context: only accept a known team name
+                if cand_left in valid and len(cand_right) < 4:
+                    ctx_left, ctx_right = cand_left, None
+                    break
+        if ctx_left is None:
+            # no valid team header on this page (observed: halftime
+            # section) — parse nothing from it
+            continue
         for i, line in enumerate(lines):
             stripped = line.strip()
             for key, (cols, mapping) in _GAMEBOOK_TABLES.items():

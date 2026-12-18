@@ -209,3 +209,23 @@ def test_game_flight_selects_hero_gamebook_link():
     # schedule/PDF score agreement in _verify_nfl_final remains the hard
     # guard: a wrong PDF can never pass A==B.
     assert '"phase":"FINAL"' in text and '"quarter":"END_OF_GAME"' in text
+
+
+@pytest.mark.skipif(not GAMEBOOK_LAYOUT.exists(),
+                    reason="no verbatim game book capture yet")
+def test_gamebook_excludes_halftime_section():
+    # The observed book repeats the player tables under "First Half
+    # Summary" / "PERIOD SCORES" with half-game values (Purdy 18/15/212
+    # vs full-game 33/24/327) and context labels "PERIOD SCORES" /
+    # "TIME OF POSSESSION". Those pages must never be parsed, and no row
+    # may carry a non-team label.
+    text = GAMEBOOK_LAYOUT.read_text(encoding="utf-8", errors="ignore")
+    rows = nfl_web.parse_gamebook_layout(text)["player_rows"]
+    keys = [(r["player"], r["stat_category"]) for r in rows]
+    assert len(rows) == len(set(keys)), "no halftime duplicates"
+    assert all(r["team"] in ("San Francisco 49ers", "Los Angeles Chargers")
+               for r in rows)
+    purdy = next(r for r in rows
+                 if r["player"] == "B.Purdy" and r["stat_category"] == "passing")
+    assert purdy["pass_att"] == 33 and purdy["pass_yds"] == 327, purdy
+    assert "First Half Summary" in text and "PERIOD SCORES" in text
