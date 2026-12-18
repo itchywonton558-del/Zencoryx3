@@ -1,0 +1,170 @@
+{
+  "session": "arena/e5902e60",
+  "generated_at": "2026-12-18T01:33:28Z",
+  "base_commit": "b51d708748c5a25a8084d644943625dbfd3b9825",
+  "scope": "NBA injury-report consecutive-revision provenance and publication gates",
+  "integration": {
+    "rebased_onto": "ee16d3e8cbd5db2c30ba25bf7c0fb39ef9a47926 (latest pre-merge rebase)",
+    "concurrent_prs": [111, 113, 114, 115, 117],
+    "conflict": "Three COORDINATION.md append conflicts resolved without discarding code/evidence; the newer PR #111 merge/Pages record from PR #115 superseded only its outdated pending line",
+    "cross_session_regression": "PR #111 requires the legacy source alias; the first combined run was 512 passed / 1 failed",
+    "resolution": "Publish source and source_url with the identical verified URL; latest combined result 530 passed",
+    "latest_conflict_resolution": "Rebase onto ee16d3e stopped on the shared board after PR #114. Removed only conflict markers, retained the complete incoming cross-venue record, and appended the E59 claim after it. All 530 combined tests and 29 page renders passed; no incoming source or test file was edited.",
+    "incoming_files_edited": false
+  },
+  "official_source_review": {
+    "channel": "Arena fetch_page",
+    "retrieval_date": "2026-12-18",
+    "exact_retrieval_timestamp": null,
+    "timestamp_limit": "The fetch tool did not expose an exact retrieval timestamp; none is inferred.",
+    "reports": [
+      {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf",
+        "fetch_status": "success",
+        "official_header_observed": "Injury Report: 12/17/26 12:30 PM",
+        "targeted_rows_observed": [
+          {
+            "player": "Philon Jr., Labaron",
+            "team": "Philadelphia 76ers",
+            "matchup": "DAL@PHI",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          }
+        ],
+        "walker_jabari_present_in_returned_content": false,
+        "manifest_sha256_preserved_from_prior_capture": "83e4620ddd1bf6777463b25fc96921470d8219a24de0ae2712f9c417e9a9a97c",
+        "binary_sha256_independently_recomputed": false
+      },
+      {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+        "fetch_status": "success",
+        "official_header_observed": "Injury Report: 12/17/26 12:45 PM",
+        "targeted_rows_observed": [
+          {
+            "player": "Philon Jr., Labaron",
+            "team": "Philadelphia 76ers",
+            "matchup": "DAL@PHI",
+            "status": "Probable",
+            "reason": "Injury/Illness - Illness"
+          },
+          {
+            "player": "Walker, Jabari",
+            "team": "Philadelphia 76ers",
+            "matchup": "DAL@PHI",
+            "status": "Questionable",
+            "reason": "Injury/Illness - Illness"
+          }
+        ],
+        "manifest_sha256_preserved_from_prior_capture": "34cff91d4d632df50f471fc89d06640f72fc3df1e906dcb372d5ef78c6246b14",
+        "binary_sha256_independently_recomputed": false
+      }
+    ],
+    "hub": {
+      "url": "https://www.nba.com/players/injury-report",
+      "fetch_status": "success",
+      "additional_official_report_observed": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_01_00PM.pdf",
+      "additional_official_report_present_in_local_manifest": false,
+      "complete_hub_coverage_verified": false
+    }
+  },
+  "local_recompute": {
+    "method": "Offline reparse of stored official text captures; no network and no inferred values",
+    "manifest_rows": 16,
+    "latest_revision": "2026-12-17 12:45 PM ET",
+    "previous_revision_before_fix": "2026-12-17 09:45 AM ET",
+    "actual_previous_stored_manifest_revision": "2026-12-17 12:30 PM ET",
+    "latest_rows_recomputed": 46,
+    "changes_recomputed": 2,
+    "latest_rows_match_cached_rows": true,
+    "changes_match_cached_changes": true,
+    "published_latest_rows": 46,
+    "published_status_changes": 2,
+    "all_published_latest_rows_have_source_url": true,
+    "all_published_changes_have_current_and_previous_source_urls": true,
+    "changes": [
+      {
+        "player": "Philon Jr., Labaron",
+        "previous_status": "Questionable",
+        "current_status": "Probable",
+        "change": "status_change",
+        "previous_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf",
+        "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf"
+      },
+      {
+        "player": "Walker, Jabari",
+        "previous_status": null,
+        "current_status": "Questionable",
+        "change": "added",
+        "previous_source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf",
+        "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf"
+      }
+    ],
+    "adjacency_scope": "Consecutive stored manifest revisions; completeness against the current official hub is not asserted"
+  },
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/ python/tests/ -q",
+      "result": "530 passed in 50.24s on the ee16d3e-based tree including PRs #111, #113, #114, and #117; earlier combined result: 513 passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_e5902e60_injuries.py -q",
+      "result": "8 passed"
+    },
+    {
+      "command": "node tools/smoke_pages.mjs",
+      "result": "All 29 pages rendered cleanly on the latest combined tree; injuries.html rendered 3 tables and 64 rows"
+    },
+    {
+      "command": "node scripts/check-site.mjs",
+      "result": "PASS: 22 pages, local links/assets, JSON fixtures and tracked-file private-key scan"
+    },
+    {
+      "command": "python3 scripts/check_links.py",
+      "result": "Links OK"
+    },
+    {
+      "command": ".venv/bin/python -m pipeline.cli check-site",
+      "result": "ok=true on the latest combined tree; 29 pages; 22/22 data files parsed; 118 internal links; 18 data links; 0 secret-scan hits; 25-entry ledger verified; 7 preregistrations verified; gate_honesty=true"
+    },
+    {
+      "command": "Inline injury-page script extracted to stdout | node --check -",
+      "result": "pass"
+    },
+    {
+      "command": ".venv/bin/python -m compileall -q pipeline tests/test_e5902e60_injuries.py && git diff --check",
+      "result": "pass"
+    }
+  ],
+  "irregularities": [
+    {
+      "id": "E59-F1",
+      "severity": "high",
+      "status": "open",
+      "finding": "The official hub lists reports absent from the local manifest; consecutive-stored-manifest adjacency is not proof of complete official-hub coverage.",
+      "source_url": "https://www.nba.com/players/injury-report",
+      "next_step": "Backfill every official hub revision or publish an explicit hub-coverage gate before calling a pair officially consecutive."
+    },
+    {
+      "id": "E59-F2",
+      "severity": "high",
+      "status": "open",
+      "finding": "No binary PDF files are committed under data/injuries; prior-capture SHA-256 values were preserved but not independently recomputed from binary PDF content in this session.",
+      "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+      "next_step": "Store PDFs in approved external storage or a reviewed binary artifact store and recompute hashes from those bytes."
+    },
+    {
+      "id": "E59-F3",
+      "severity": "medium",
+      "status": "open",
+      "finding": "Direct official fetch verified both report headers and the two changed-player rows, not every one of the 46 latest rows line by line. Local recomputation covers all 46 rows against stored text, which is a different evidence class.",
+      "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+      "next_step": "Perform a full independent PDF-to-table comparison and record exact retrieval timestamps."
+    }
+  ],
+  "credentials": {
+    "used": false,
+    "stored": false,
+    "demo_orders_placed": false,
+    "real_money_activity": false
+  }
+}

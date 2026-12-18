@@ -2266,3 +2266,85 @@ demo prices are play money and that a cross-venue gap is an observation, not a c
   commit the regenerated artifacts.”* The files involved are `docs/data/flagged.json` and
   `docs/data/sources.json`, regenerated with new timestamps by `pipeline.cli build` (owned by
   other sessions' builders). They are not committed here to avoid racing those owners.
+---
+
+## Session `arena/e5902e60` — 2026-12-18 (injury provenance repair)
+
+Fixed Arena branch: `arena/e5902e60-zencoryx3`, based on
+`b51d708748c5a25a8084d644943625dbfd3b9825`. Active-session scopes checked immediately before
+this claim: `arena/c4ab8e31` owns Kalshi capture recovery and the daily edge board;
+`arena-416b549b` owns only its independent demo-safety audit report. Neither owns the injury
+scope below. The earlier injury collector/publisher claims are inactive for more than 60 minutes;
+this is a recorded handoff limited to the failing provenance path, not a takeover of capture or
+edge-board work.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive stored-manifest official injury reports | done | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `data/injuries/nba/latest.json`, generated `data/injuries/nba/reports.jsonl` (only if reparsing changes derived counts), generated `docs/data/injuries.json`, `docs/injuries.html` (source-link columns and consecutive-revision labels only), `tests/test_e5902e60_injuries.py` (new) |
+| E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | done | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
+| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | in progress | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
+
+Hard boundaries: GitHub/local repository evidence and direct official-source fetches only; no
+connected-app writes, credential reads, credential dispatch, demo orders, or real-money activity.
+The chat-exposed private key is not used or stored. No missing value may be inferred. Synthetic
+fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
+files are out of scope; any needed change there will be logged as a request instead.
+
+### E59 completion log (updated 2026-12-18T01:37:04Z)
+
+- **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
+  unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
+  09:45 AM ET while the immediate stored-manifest predecessor was 12:30 PM ET. Collector ordering,
+  late/batched PDF handling, no-op idempotency, dual-report provenance, exact text/diff
+  recomputation, fail-closed publication, and user-facing source links were repaired. Offline
+  reparse preserved all 16 manifest rows and corrected latest.json to 12:45 PM ET vs 12:30 PM ET;
+  46 latest rows and two changes recompute exactly. The manifest itself did not change.
+- **Direct official content check (page-fetch channel, 2026-12-18; exact fetch time not exposed):**
+  [12:30 PM PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf)
+  shows Philon Questionable and no Walker row; [12:45 PM PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf)
+  shows Philon Probable and Walker added Questionable. Both headers and both changed-player rows
+  match the recomputed output. This was a targeted check, not a full external comparison of all 46 rows.
+- **E59-2 done.** Evidence: `reports/verification-2026-12-18-e5902e60.md` and
+  `data/verification/e5902e60_injuries.json`. Executed results on the final combined tree:
+  **530 passed in 50.24s** on the latest `ee16d3e`-based tree across `tests/ python/tests/`; 8 new
+  injury regressions passed; all 29 pages rendered cleanly; root link checker OK; tracked-file
+  credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true (22/22 data files,
+  118 internal links, 18 data links, 0 secret hits, 25-entry ledger, 7 preregs, gate honesty true).
+  Timestamp-only side effects in unrelated generated files were reverted.
+- **Rebase/conflict log:** the required final `git pull --rebase origin main` stopped at
+  `COORDINATION.md` after main advanced to `f1c0c71`, including PR #111 (`arena/aaa9c200`).
+  Resolved as a union and continued; all incoming and E59 records were retained. PR #111 fixed
+  the auditor's compact `source` handling independently; E59 fixes the distinct collector /
+  publisher predecessor and recomputation defects. The first combined run was 512 passed / 1
+  failed because PR #111's new test requires legacy `source`. Without editing their test or files,
+  E59 now emits `source` and `source_url` with the identical verified URL; final combined suite:
+  **513 passed**. Timestamp-only test side effects were again reverted.
+- **Follow-up rebase log:** rebasing onto `94525ae` conflicted again only in the shared board.
+  The incoming PR #115 record now contained PR #111's completed merge/Pages result, while the
+  replayed older text said it was pending. Kept the newer completed record, removed only that
+  contradictory outdated pending line, and appended the E59 section; no code/evidence from either
+  session was discarded. Main's other changes in this window were demo data, not E59 scope.
+- **Third rebase log (2026-12-18T01:33:28Z):** main advanced through PRs #113, #114, and #117 to
+  `ee16d3e`; the only conflict was the shared board append. Removed only the conflict markers,
+  retained the complete incoming cross-venue record, and appended the E59 claim after it. No
+  incoming source/test/evidence file was edited. The rebased tree passed **530 tests in 50.24s**,
+  all 29 page renders, root/site/link checks, inline JS syntax, and compile checks. Pipeline
+  check-site passed with 22/22 JSON files, 118 internal links, 18 data links, zero secret hits,
+  verified 25-entry ledger and seven preregistrations, and gate honesty true. Generated timestamp-
+  only side effects were restored. Earlier 513-test/28-page results remain historical evidence.
+- **Fourth rebase log (2026-12-18T01:37:04Z):** PR #118 added its merge/Pages record while PR #116
+  was mergeable, so GitHub rejected the first merge attempt as newly conflicting. Rebased onto
+  `e66c0f3`; the only conflict was the shared board append. Removed only markers and retained both
+  complete records. No incoming source/test/evidence file was edited. Reverification on this base:
+  **530 passed in 54.45s**, all 29 pages rendered, root/site/link and pipeline checks passed
+  (22/22 JSON files, 118 internal links, zero secret hits). Generated timestamp side effects were
+  restored. The evidence artifacts retain the preceding `ee16d3e`/50.24s run as historical evidence;
+  the final post-merge record will carry the actual final head and deployment result.
+- **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
+  reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
+  git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
+  official check did not compare all 46 rows externally line by line). Sources and next steps are
+  linked in the evidence report. **Request to shared review-surface owner:** surface E59-F1…F3;
+  this session did not edit the shared generator, index, or navigation.
+- **Boundaries kept:** no credentials used/stored, no connected-app writes, no demo orders, no
+  real-money activity, no profitability claim. E59-3 scoped PR/deploy record follows below.
