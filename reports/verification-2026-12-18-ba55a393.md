@@ -43,22 +43,28 @@ is not evidence that the current committed documents are aligned.
 
 Command: `python scripts/verify_capture_dependents.py`
 
-Observed result: exit **1**, with exactly:
+Observed result: exit **1**. At inspected base `ba0923f`, the reported problem was:
 
 ```text
 live console source 'demo_summary' SHA-256 does not match data/demo/summary.json
 ```
 
-At the inspected commits:
+At branch commit `491eb56`, after the later merges of PRs #164 and #179, the validator additionally
+reported:
 
-- `docs/data/live_console.json`: generated `2026-12-18T22:47:43Z`; its `demo_summary` source hash is
-  `8b7a6ba0bea4e96f44771119da44801177031e098ee6d3c724f1d2911efc9d33`.
+```text
+live console source 'demo_trades' SHA-256 does not match data/demo/trades.jsonl
+```
+
+These are point-in-time observations; later automated demo commits can change either source.
+
+- `docs/data/live_console.json` at the inspected snapshots: generated `2026-12-18T22:47:43Z`; its
+  `demo_summary` source hash was `8b7a6ba0bea4e96f44771119da44801177031e098ee6d3c724f1d2911efc9d33`.
 - `data/demo/summary.json` at inspected base `ba0923f`: generated `2026-12-18T22:54:25Z`; SHA-256
-  was `be6abb19f3d642d88095731bec25bd5826fcf09396af071920ee2efea995ba4d`. Later demo-trade commits
-  can change this value; the recorded console hash remained `8b7a6ba0…`.
-- The capture, props-board, and demo-trades source hashes matched; the demo-summary hash did not.
-- The mismatch is caused by an independent demo-trades commit after the console refresh. The audit
-  reports it rather than silently refreshing or weakening the gate.
+  was `be6abb19f3d642d88095731bec25bd5826fcf09396af071920ee2efea995ba4d`.
+- The capture and props-board hashes matched at the inspected snapshots. The demo inputs drifted
+  after the console refresh; the audit reports this rather than silently refreshing or weakening
+  the gate.
 
 **Required owner action:** the live-console and demo-writer owners must regenerate the console from
 the exact committed demo summary/trades and ensure later demo-summary updates trigger the same
