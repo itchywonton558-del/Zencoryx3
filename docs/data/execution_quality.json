@@ -1,7 +1,7 @@
 {
  "schema": "execution_quality/1",
  "data_class": "OBSERVED",
- "generated_at": "2026-12-18T23:28:07Z",
+ "generated_at": "2026-12-18T23:32:23Z",
  "note": "Computed only from the committed demo trade log and the runner's own summary. No network, no credentials, no orders. Amounts are demo money in USD; fill rates are descriptive and the sample is small.",
  "inputs": {
   "trades_path": "data/demo/trades.jsonl",
