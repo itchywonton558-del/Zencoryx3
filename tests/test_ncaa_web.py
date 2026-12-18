@@ -336,6 +336,50 @@ def test_fetch_fail_closed_returns_error_not_raise():
     assert result["error"]
 
 
+def _retry_result(ok: bool, *, kind: str = "network", status=None):
+    return {"url": "u", "final_url": "u", "ok": ok, "status": status,
+            "retrieved_at": "", "sha256": None, "content_length": None,
+            "body": b"", "error": "" if ok else "URLError: TLS EOF",
+            "error_kind": "" if ok else kind, "elapsed_ms": 0}
+
+
+def test_fetch_retry_recovers_after_transient_network_errors():
+    calls = {"n": 0}
+
+    def flaky(url, **kw):
+        calls["n"] += 1
+        return _retry_result(calls["n"] >= 3)
+
+    out = ncaa_web._fetch_retry("https://example.test/", attempts=3,
+                                delay=0.01, fetch_fn=flaky)
+    assert out["ok"] is True
+    assert calls["n"] == 3
+
+
+def test_fetch_retry_respects_budget_and_skips_permanent_http_errors():
+    net_calls = {"n": 0}
+
+    def always_net_fail(url, **kw):
+        net_calls["n"] += 1
+        return _retry_result(False)
+
+    out = ncaa_web._fetch_retry("https://example.test/", attempts=3,
+                                delay=0.01, fetch_fn=always_net_fail)
+    assert out["ok"] is False
+    assert net_calls["n"] == 3  # bounded: no retry storm
+
+    http_calls = {"n": 0}
+
+    def not_found(url, **kw):
+        http_calls["n"] += 1
+        return _retry_result(False, kind="http", status=404)
+
+    out = ncaa_web._fetch_retry("https://example.test/", attempts=3,
+                                delay=0.01, fetch_fn=not_found)
+    assert out["ok"] is False
+    assert http_calls["n"] == 1  # 404 is permanent: fail closed immediately
+
+
 def test_date_range():
     assert ncaa_web._date_range("2026-12-17", "2026-12-19") == [
         "2026-12-17", "2026-12-18", "2026-12-19"]

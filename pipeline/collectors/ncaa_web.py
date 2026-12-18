@@ -178,6 +178,36 @@ def _fetch(
     return out
 
 
+def _fetch_retry(
+    url: str,
+    *,
+    attempts: int = 3,
+    delay: float = 4.0,
+    fetch_fn: Optional[Callable[..., Any]] = None,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """``_fetch`` with bounded backoff for transient failures.
+
+    Observed: bulk scoreboard sweeps (33 pages/run) intermittently hit
+    TLS-EOF/429 from the origin or egress while small probes minutes later
+    succeed — a single attempt turned those windows into collect failures
+    (exit 1, no data committed). Retry only retryable kinds; HTTP 4xx other
+    than 429/503 fails immediately (fail-closed, no retry storm).
+    """
+    last: dict[str, Any] = {}
+    for i in range(attempts):
+        last = _fetch(url, fetch_fn=fetch_fn, **kwargs)
+        if last.get("ok"):
+            return last
+        kind = last.get("error_kind") or ""
+        status = last.get("status")
+        retryable = kind == "network" or status in (429, 500, 502, 503, 504)
+        if not retryable or i == attempts - 1:
+            return last
+        time.sleep(delay * (i + 1))
+    return last
+
+
 def _decode(body: bytes) -> str:
     return body.decode("utf-8", "ignore")
 
@@ -294,7 +324,7 @@ def gql_fetch(
 ) -> dict[str, Any]:
     """Fetch one GraphQL payload fail-closed. Returns provenance + parsed JSON."""
     url = gql_url(host, meta, sha256_hash, variables)
-    f = _fetch(url, fetch_fn=fetch_fn)
+    f = _fetch_retry(url, fetch_fn=fetch_fn)
     out: dict[str, Any] = {
         "url": url, "ok": False, "retrieved_at": f["retrieved_at"],
         "sha256": f["sha256"], "status": f["status"], "error": f["error"],
@@ -324,7 +354,7 @@ def load_gql_config(
     any /game/<id> page (captures ncaab_m_game_6653164.html,
     ncaab_w_game_6650253.html). Fail-closed: missing keys -> not ok.
     """
-    f = _fetch(game_url(game_id), fetch_fn=fetch_fn)
+    f = _fetch_retry(game_url(game_id), fetch_fn=fetch_fn)
     out: dict[str, Any] = {"ok": False, "retrieved_at": f["retrieved_at"],
                            "sha256": f["sha256"], "url": f["url"],
                            "error": f["error"], "host": None, "shas": {}}
@@ -600,7 +630,7 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
 
     for key, (_, _, box_meta) in LEAGUES.items():
         rec: dict[str, Any] = {"league": key, "url": SCOREBOARD_BARE[key]}
-        f = _fetch(SCOREBOARD_BARE[key], fetch_fn=fetch_fn)
+        f = _fetch_retry(SCOREBOARD_BARE[key], fetch_fn=fetch_fn)
         rec.update({"status": f["status"], "ok": f["ok"], "sha256": f["sha256"],
                     "bytes": f["content_length"], "error": f["error"],
                     "final_url": f["final_url"]})
@@ -617,7 +647,7 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
         # dated/week page (basketball: dated; football: current-week only)
         if key != "ncaaf":
             dated_url = f"{SCOREBOARD_BARE[key]}/{past}/all-conf"
-            df = _fetch(dated_url, fetch_fn=fetch_fn)
+            df = _fetch_retry(dated_url, fetch_fn=fetch_fn)
             drec: dict[str, Any] = {"url": dated_url, "status": df["status"],
                                     "ok": df["ok"], "sha256": df["sha256"],
                                     "bytes": df["content_length"],
@@ -730,7 +760,7 @@ def collect(
             # the whole league's allowance (a per-league cap silently skipped
             # later dates — observed on the 2026-12-18 run)
             n_final_page = 0
-            f = _fetch(url, fetch_fn=fetch_fn)
+            f = _fetch_retry(url, fetch_fn=fetch_fn)
             counts["scoreboards_fetched"] += 1
             if not f["ok"]:
                 counts["scoreboard_failures"] += 1
