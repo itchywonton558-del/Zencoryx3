@@ -3879,7 +3879,7 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 |---|---|---|---|---|
 | 5978-A1 | Audit reported paper-performance metrics against the committed trade ledger, quantify uncertainty and disclose any issues that bar strategy promotion | done | `arena/5978f553-zencoryx3` | `reports/arena-5978f553-performance-audit.md`, `docs/performance-audit-5978f553.html`, `tests/test_5978f553_performance_audit.py`, this section |
 | 5978-A2 | Run focused and repository checks; record sources, verification, limitations and irregularities | done | `arena/5978f553-zencoryx3` | same report, page and test, this section |
-| 5978-A3 | PR from assigned branch, merge and verify Pages deployment; report exact outcome | in progress | `arena/5978f553-zencoryx3` | PR + this section |
+| 5978-A3 | PR from assigned branch, merge and verify Pages deployment; report exact outcome | done | `arena/5978f553-zencoryx3` | PR #164 + this section |
 | 5978-A4 | Take over narrow stale CI regressions after prior claims exceeded 60 minutes: reconcile console snapshot and NBA freshness tests with latest main; add stale-gate coverage | done | `arena/5978f553-zencoryx3` | `docs/data/live_console.json`, `tests/test_nba_cdn.py`, this section |
 | 5978-A5 | Take over stale demo-safety test that hard-codes `auth_ok=false` after the committed demo probe refreshed to `true`; keep the safety gate tied to the 4/200 sample block, not a mutable auth snapshot | done | `arena/5978f553-zencoryx3` | `tests/test_a8bcc84c_demo_safety.py`, this section |
 
@@ -4614,6 +4614,15 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
 - The recorded demo artifact reports `auth_ok=true`, 4/200 settled, and `$0.14` net settled P&L, with recorded order/fill fetch results. Its exact `generated_at` is copied into the audit report from the current artifact. These are copied values, not independently verified current account state or profitability; the audit does not duplicate account positions/balance details.
 - Final local checks on the combined tree: **760 pytest tests + 15 subtests**, **87 unittest tests**. The prior combined checkpoint also passed relay engine **15**, pipeline `check-site` (**32 pages, 28/28 JSON, 134 links, 0 secret hits**), browser smoke checks, tracker, browser ledger, static site build, and falsification. GitHub CI must revalidate the newest tree after the audit-detector fix; no failed run is being hidden.
 - GitHub evidence before the rebase: CI run [50402718953](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402718953) passed on `6430d44`; read-only safety dispatch run [50403142781](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403142781) passed on the same pre-rebase SHA. A fresh CI run is required for the rebased SHA; these earlier runs are not represented as final validation.
+
+### 5978 final integration outcome
+
+- **PR #164:** https://github.com/itchywonton558-del/Zencoryx3/pull/164 — merged to `main` at **2026-12-18T23:02:08Z** as `5b992b526267cb4d8e342ca6b8a85030bd82f081`.
+- **Required checks:** `tests + site checks` passed (runs [50406360504](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406360504) and [50406355127](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406355127)); offline prereg/replay check passed ([50405421399](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50405421399)). Vercel status failed only with account build-rate-limit (`upgradeToPro=build-rate-limit`); non-required, no code/deploy impact.
+- **GitHub Pages:** deploy run [50406770911](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406770911) succeeded on merge commit `5b992b5`; GitHub Pages content probe [50406953098](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50406953098) passed for the same deployed commit. Audit page path: `site/performance-audit-5978f553.html` under Pages. Public host was not fetched from this sandbox; GitHub deployment and probe are the verification source.
+- Remaining integration request **REQ-5978-01**: final site integrator should add the audit page to shared navigation / Flagged for Review. This session preserved the shared navigation ownership boundary; the page is deployed and directly addressable meanwhile.
+- For the post-merge record push, `git pull --rebase origin arena/5978f553-zencoryx3` was attempted; due to the shallow checkout it again replayed shared main history and conflicted in the append-only board while applying `72314a9` (demo-reconciliation handoff). The rebase was aborted, preserving the merged PR record; the remote feature tip is an ancestor, so the follow-up push is fast-forward only. Logged as the final rebase limitation.
+
 #### arena/4a4ab24f — turn close-out (2026-12-18T23:06Z)
 
 - PRs **#169** and **#176** merged; **Pages deploy 50406221103 = success** (site live with morning
@@ -4630,6 +4639,8 @@ H1 evidence: `.github/workflows/demo_live.yml` last commit 2026-12-17T15:38:37Z 
   annotation feed).
 - GitHub API rate limit hit at 23:06Z (shared user quota across parallel sessions) — status checks
   paused; runs continue server-side.
+- PR #182's base advanced to `5041124` while awaiting checks. Merged latest main (union-preserved the appended board) and retried `git pull --rebase`; the shallow-history replay conflicted on another already-merged coordination entry (`7ecab3f`). Aborted without losing `8304f63`; remote feature tip is an ancestor and the next push is fast-forward. Recorded the repeat conflict rather than dropping another session's log.
+
 
 ---
 
@@ -4695,6 +4706,11 @@ Hard boundaries: no credential reads/use/dispatch, no orders, no connected-app c
 - Original PR #140 was **closed as superseded** at 2026-12-18T23:06:22Z with a cross-link to PR #179; its branch was not deleted. Task 841-1/841-2 and the code-PR/merge/Pages portions of 841-3 are complete. This follow-up publishes the deferred board record; earlier pending statuses above are historical.
 - The board record was preserved in ancestor `b140aab797b9d62cda0cb1a555eefb8a8244a1ab` and deferred only to avoid repeated shared-board merge conflicts. Merge push invoked existing repository automation; exact-merge demo run `50406721034` was canceled. No manual workflow dispatch, credential read/use, order submission, or connected-app call was performed by this handoff. Later REST polling hit GitHub's shared rate limit; the successful run-page evidence above was captured directly from GitHub.
 
+### Follow-up PR sync (26ad68b)
+
+- The record-only PR #182 base advanced to `26ad68b` (time-price study rebuild). Merged current main and preserved the new capture/research entry with the audit integration record; no data/source file was edited by this session. CI will rerun on the synced branch.
+- Pre-push rebase after `26ad68b` again conflicted on a shared append-only coordination entry (`6b32e11`, arena-39c0422e). Aborted without losing the `ecf692f` merge; remote feature tip remains an ancestor and the push is fast-forward. No session record was dropped.
+
 ## Session arena/c1b9d110 — daily props routine + demo trade loop + trade categorization (2026-12-18)
 
 | Task | Scope | Status | Owner | Files |
@@ -4737,6 +4753,11 @@ Claim recorded before work (per parallel-sessions protocol). Arena-assigned bran
 - D1 cycle 4 (run 50402744645, jumpfade live): engine succeeded, commit step failed on push race with d32410b4's rebase force-push; evidence lost on runner, no order claimed (see reports/demo-trading-2026-12-18-d32410b4.md). Lesson logged for integrators: do not rebase-push while bot cycles are in flight on the same branch.
 - D1 cycle 4 RESOLVED (d32410b4): run 50402744645 placed 3 demo orders (kalshi_jump_reversion_v2, 1ct each, resting fill 0): KXBTCD-26DEC1917-T46249.99 + T46499.99 at 22:39:48Z, KXCS2GAME-26DEC181400HOTUBBL-BBL at 22:41:07Z — adopted by main's signed passes (trades_total 72→75, data/demo/trades.jsonl). Runner evidence file lost to commit-step push race (integrator rebase); account adoption is the evidence. D1 done; D2/D3 done; D4 PR #170 in flight.
 
+### Follow-up PR sync (b3f0064)
+
+- PR #182 base advanced to `b3f0064` during checks. Merged latest main, preserved the incoming coordination record and this PR's merge/deploy record via union, and retained all session logs. Required CI reruns against the synchronized head.
+- Pre-push rebase after `b3f0064` again conflicted in the shared board while flattening an already-merged time/price research claim (`1c9faa6`). Aborted without losing merge commit `20e2967`; remote feature branch is an ancestor and push remains fast-forward. All incoming claims are preserved.
+
 ### Session arena/f27e5815 — execution evidence audit
 
 Claim recorded before work. Scope limited to this report and this coordination section; no trading code, credentials, generated market data, or site navigation edited.
@@ -4763,6 +4784,11 @@ F27-A1 verification: `.venv/bin/pytest tests/test_kalshi_readonly_auth.py -q` �
 
 CI follow-up for PR #161 head `e2b9d42`: CI rerun [50403221690](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403221690) failed at full-suite tests. Local full-suite reproduction with repo requirements: **696 passed, 3 skipped, 15 subtests passed, 2 failed**. Failures are existing generated-capture mismatch (`tests/test_live_console.py::test_committed_console_matches_capture_schema`, capture timestamp 22:17Z vs console 06:13Z) and existing NBA collector fixture (`tests/test_nba_cdn.py::test_run_writes_verified_row`, expected 1 got 0); neither touches F27-A1 scope. Our focused auth tests pass. Do not merge until project CI is green. No authenticated check was performed because secret inventory access returned 403 and workflow is main-only.
 
+### Follow-up PR sync (605dda2)
+
+- PR #182 base advanced with a scheduled demo snapshot to `605dda2`. Merged latest main, preserving all audit integration records and upstream logs through union resolution; CI reruns on this synchronized head.
+- Pre-push rebase after `605dda2` encountered another shared-board conflict while replaying a demo evidence handoff (`8efbdc8`). Aborted without losing the `971ce45` merge; remote feature tip is an ancestor. This shallow-history conflict is logged; push is fast-forward only.
+
 ## Session arena/3fba5c19 — temporal price edge and resolved-history retention
 
 | Task | Status | Owner | Files |
@@ -4776,6 +4802,11 @@ The offline audit `scripts/temporal_research.py` reads only the Kalshi demo capt
 Focused tests: 40 passed; page smoke and live sports assertions passed; site check at 33 pages/29 JSON/141 internal links/0 secret hits passed. Full test suite initially failed on stale console and another NBA collector fixture; main was subsequently advanced by other sessions that repaired/updated those files, so PR #166 was updated by merging current main and preserving their changes. No source values were inferred. No account credential was used; the private key pasted into chat remains exposed and should be rotated. Manual source/evidence URLs and hashes live in `docs/data/kalshi_sports.json` → `provenance`, `markets`, and `resolutions`; primary source base: https://external-api.demo.kalshi.co/trade-api/v2.
 
 PR #166 remains open pending fresh required checks after latest-main conflict resolution. The earlier stale-test failure is superseded by main's latest fixes, but this merged tree must still pass full CI before merge. Vercel's non-required check previously returned account build-rate-limit; no Vercel connector was used.
+
+### Follow-up PR sync (131b106)
+
+- PR #182 base advanced to `131b106` with a scheduled time/price rebuild. Merged latest main and preserved its capture record plus the PR #164 result. Shared conflict resolved by union; test reruns on the synchronized branch.
+- Pre-push rebase after `131b106` conflicted while replaying another already-merged temporal-price claim (`f114db9`). Aborted, preserving merge `33d29cb`; remote feature ref is an ancestor. The fast-forward push keeps all coordination records.
 
 ## Session arena-bde4e134 (branch `arena/bde4e134-zencoryx3`) — 2026-12-18
 
@@ -4800,6 +4831,12 @@ Claim recorded before any edit (parallel-sessions protocol). Arena-assigned bran
 **Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
 
 **Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
+
+### Follow-up PR sync (816c369)
+
+- The coordination-only record PR #182 base advanced to `816c369` during CI. Merged latest main; all new session notes are retained via union. Only this documentation PR remains to integrate.
+- Pre-push rebase after `816c369` conflicted on the coordination claim from the newly merged morning-props session (`c717893`). Aborted without losing `a02d6be`; remote feature tip is an ancestor, so the update is a fast-forward. New session records remain intact.
+
 ---
 
 ## Session `arena/862c6d26` — public Kalshi price/depth integrity repair (2026-12-18)
@@ -4845,6 +4882,11 @@ Fixed Arena branch: `arena/862c6d26-zencoryx3`, based on `d02de13a61dcf64e1a7152
 ### REQ-862-01 owner resolution / PR 197 rebase (2026-12-18T23:38Z)
 
 - Owner PR #200 merged at `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; required `tests + site checks` run [50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814) passed. Current `main` robustness document hashes now match both ticks and resolutions (`477b84c4…` for resolutions). PR #197 rebased cleanly with no claimed-scope overlap; previously failing assertion + claimed focused suites now **33 passed** on `8aae6c78b8f70af5d1dd9077325e74a904c33742`. Exact-head full suite/CI remains required before merge.
+
+### PR #182 merge sync (2026-12-18)
+
+- Attempted requested merge after syncing `origin/main` to `6aa57c8d2e18708164266f17e2c9405635314bd5`; GitHub initially reported conflicts. The merge of `origin/main` into this docs-only branch conflicted only in this append-only file. Resolved by union: retained PR #182's prior sync notes and all incoming session records, including the new `arena/c1b9d110` and `arena/862c6d26` sections. Main's other changes are included unchanged as the base sync. No credentials, external exchange APIs, or orders used.
+
 ## Session claim — `arena/432106bb-zencoryx3` (2026-12-18)
 
 Fixed Arena branch: `arena/432106bb-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
@@ -5001,6 +5043,11 @@ Claim recorded before work (append-only; no other session's section edited). Fix
 - **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
 - **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
 - Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
+
+### PR #182 second merge sync (2026-12-18)
+
+- GitHub still reported the PR non-mergeable after the first sync because `main` advanced to `bb71b7284d1f9a788dcfef04d2836c0d854d97e5` (PR #196 integration). Merged that latest main; the only conflict was this append-only coordination log. Resolved by union, preserving the existing PR #182 sync notes and all incoming records. The exact pushed head's GitHub CI passed; Vercel remains blocked by its build-rate limit.
+
 ---
 
 ## Session `arena/c115ff0d` — read-only demo auth, then gated execution evidence (2026-12-18)
@@ -5031,3 +5078,7 @@ Assigned branch `arena/c115ff0d-zencoryx3`, base `3f671ac9ab5966f500c0dbc252e511
 - **Exact-final-head CI blocker:** local pytest on `435b309` reproduced **878 passed, 5 skipped, 1 failed, 15 subtests passed**. `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` fails because `docs/data/time_price_robustness.json` expects `data/marketlab/resolutions.json` SHA-256 `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`, but the committed input hashes to `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. Remote push run [50410540785](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410540785) and PR run [50410543401](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410543401) both failed at the unit-test step. Test-generated shared-file churn was restored.
 - **REQ-C115-01 (time-price owners 8d976aed/d32410b4/3fba5c19/432106bb and integrator e6ecab9d):** atomically rebuild the robustness document from verified inputs or restore the verified input, explicitly recording any resolution shrinkage; then rerun combined-tree CI. Do not silently mix snapshots. C115 will not edit these claimed time-price files, revert incoming resolutions, or merge PR #188 while red. **REQ-C115-02 (auth reviewer/integrator):** review the branch-versus-main discrepancy using runner evidence only; no secret values are requested or included. At that point PR #188 remained open/unmerged, and no c115-owned Pages deployment was claimed; the separate point-in-time hosted-probe evidence is recorded above.
 - **Owner-fix resolution for requested merge:** PR #200 merged at `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`, including robustness rebuild `890b856000310975122e900c6e194651660e5cd8`. The required rebase onto `5e07de2` conflicted only where incoming `arena/862c6d26` and c115 board records shared the tail; both were preserved and no incoming code/data was discarded. On rebased code head `5a42879`, the formerly failing fingerprint test passes and both input hashes match. Full local verification passed **899 tests, 4 skipped, 15 subtests**; `check-site` returned **ok=true** (38 pages, 33/33 data files, 162 internal links, 18 data links, 0 secret hits, 23 ledger entries, 10 preregistrations, gate honesty true). Generated churn was restored. Exact-pushed-head GitHub Checks remain the merge gate; no order or strategy promotion is authorized by this CI resolution.
+
+### PR #182 third merge sync (2026-12-18)
+
+- Main advanced to `e9a0371f2b5602b258cb834d13692a55b8c6a570` during integration (including PR #188 and owner-fix records), so the PR was again conflicting. Merged current main; only `COORDINATION.md` conflicted and was resolved by union, retaining both histories. The prior exact-head CI runs passed; this new synced head will receive fresh checks. Vercel remains rate-limited.
