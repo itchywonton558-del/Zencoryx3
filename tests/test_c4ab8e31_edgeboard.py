@@ -11,7 +11,7 @@ import sys
 
 import pytest
 
-from edgeboard.build import REQUIRED_LEAGUES, build_document
+from edgeboard.build import REQUIRED_LEAGUES, _league_coverage, build_document
 from edgeboard.family import load_family
 from edgeboard.signals import row_checks, signal_row
 from tests.test_edgeboard import (
@@ -99,7 +99,10 @@ def test_league_coverage_is_five_way_and_sourced_or_flagged(tmp_path) -> None:
         classification = AUDITOR.classify_row(row, f"$.league_coverage[{index}]", False)
         assert classification in {"sourced", "flagged"}, (row, classification)
         if row["league"] == "ncaaf":
-            assert row["verified"] is True
+            # The synthetic capture has a sourced game but no selected prop.
+            assert row["verified"] is False
+            assert row["status"] == "PARTIAL"
+            assert row["coverage_shortfalls"] == ["player_prop"]
             assert row["source_url"].startswith("https://")
             assert classification == "sourced"
         else:
@@ -107,6 +110,41 @@ def test_league_coverage_is_five_way_and_sourced_or_flagged(tmp_path) -> None:
             assert row["status"] == "UNVERIFIED"
             assert row["source_url"] is None
             assert classification == "flagged"
+
+
+def test_league_coverage_distinguishes_observed_selected_and_partial() -> None:
+    rows = [
+        {
+            "league": league,
+            "kind": kind,
+            "verdict": "blocked",
+            "source_url": f"https://external-api.demo.kalshi.co/trade-api/v2/markets/{league}-{kind}",
+        }
+        for league, _label in REQUIRED_LEAGUES
+        for kind in ("game", "prop")
+    ]
+    capture = {
+        "leagues": [
+            {"key": league, "markets": 7, "series": []}
+            for league, _label in REQUIRED_LEAGUES
+        ]
+    }
+    complete = _league_coverage(capture, rows)
+    assert all(row["status"] == "OBSERVED" and row["verified"] is True for row in complete)
+    assert all(row["capture_markets"] == 7 and row["selected_markets"] == 2 for row in complete)
+
+    partial_rows = [
+        row for row in rows
+        if not (row["league"] == "ncaawb" and row["kind"] == "prop")
+    ]
+    partial = _league_coverage(capture, partial_rows)
+    womens = next(row for row in partial if row["league"] == "ncaawb")
+    assert womens["capture_markets"] == 7
+    assert womens["selected_markets"] == 1
+    assert womens["status"] == "PARTIAL"
+    assert womens["verified"] is False
+    assert womens["coverage_shortfalls"] == ["player_prop"]
+    assert womens["source_url"].startswith("https://")
 
 
 def test_regenerated_document_keeps_props_out_of_the_bet_surface() -> None:

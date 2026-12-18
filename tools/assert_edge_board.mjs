@@ -33,6 +33,16 @@ for (const row of coverage) {
   const sourced = typeof row.source_url === "string" && row.source_url.startsWith("https://");
   const flagged = row.verified === false && row.status === "UNVERIFIED";
   check(sourced || flagged, `${row.league}: coverage row is sourced or explicitly UNVERIFIED`);
+  check(Number.isInteger(row.capture_markets) && Number.isInteger(row.selected_markets),
+    `${row.league}: observed-open and selected counts are separate integers`);
+  if (row.status === "OBSERVED") {
+    check(row.verified === true && row.games > 0 && row.player_props > 0,
+      `${row.league}: OBSERVED requires sourced selected games and props`);
+  }
+  if (row.status === "PARTIAL") {
+    check(sourced && row.verified === false && (row.games === 0 || row.player_props === 0),
+      `${row.league}: PARTIAL names a missing selected kind`);
+  }
 }
 check((doc.totals || {}).player_props_published === 0,
   "no player prop is published while the exact DK comparison is unavailable");

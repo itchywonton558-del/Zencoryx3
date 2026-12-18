@@ -145,12 +145,27 @@ def _league_coverage(capture: dict, rows: list[dict]) -> list[dict]:
             str(row.get("source_url") or "").startswith("https://")
             for row in selected
         )
+        games = sum(1 for row in selected if row.get("kind") == "game")
+        props = sum(1 for row in selected if row.get("kind") == "prop")
+        shortfalls = [
+            kind for kind, count in (("game", games), ("player_prop", props))
+            if count == 0
+        ]
+        observed = (metadata.get(key) or {}).get("markets")
+        if not isinstance(observed, int):
+            observed = len(selected)
+        status = (
+            "OBSERVED" if sourced and not shortfalls
+            else "PARTIAL" if sourced
+            else "UNVERIFIED"
+        )
         coverage.append({
             "league": key,
             "label": label,
-            "capture_markets": len(selected),
-            "games": sum(1 for row in selected if row.get("kind") == "game"),
-            "player_props": sum(1 for row in selected if row.get("kind") == "prop"),
+            "capture_markets": observed,
+            "selected_markets": len(selected),
+            "games": games,
+            "player_props": props,
             "published_rows": sum(1 for row in selected if row.get("verdict") == "published"),
             "series": series,
             "source_url": next(
@@ -158,9 +173,15 @@ def _league_coverage(capture: dict, rows: list[dict]) -> list[dict]:
                  if str(row.get("source_url") or "").startswith("https://")),
                 None,
             ),
-            "verified": sourced,
-            "status": "OBSERVED" if sourced else "UNVERIFIED",
-            "flag": None if sourced else "NO_VERIFIED_MARKET_ROWS_IN_LATEST_CAPTURE",
+            "verified": status == "OBSERVED",
+            "status": status,
+            "coverage_shortfalls": shortfalls,
+            "flag": (
+                None if status == "OBSERVED"
+                else "INCOMPLETE_SELECTED_COVERAGE:" + ",".join(shortfalls)
+                if sourced
+                else "NO_VERIFIED_MARKET_ROWS_IN_LATEST_CAPTURE"
+            ),
         })
     return coverage
 
@@ -296,7 +317,13 @@ def build_document(capture_path: str = DEFAULT_CAPTURE,
                 1 for row in prop_rows if row.get("verdict") == "published"),
             "required_leagues": len(REQUIRED_LEAGUES),
             "leagues_with_sourced_markets": sum(
+                1 for row in coverage
+                if str(row.get("source_url") or "").startswith("https://")),
+            "leagues_with_complete_selected_coverage": sum(
                 1 for row in coverage if row.get("verified") is True),
+            "leagues_partial": sum(1 for row in coverage if row.get("status") == "PARTIAL"),
+            "leagues_unverified": sum(
+                1 for row in coverage if row.get("status") == "UNVERIFIED"),
             "signals_fired": counts["signals"],
             "published_rows": len(published_rows),
             "candidate_rows": len(candidate_rows),

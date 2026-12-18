@@ -247,8 +247,10 @@
       empty: "No league-coverage document was generated.",
       columns: [
         { label: "League", key: "label" },
-        { label: "Games", num: true, key: "games" },
-        { label: "Player props", num: true, key: "player_props" },
+        { label: "Observed open", num: true, key: "capture_markets" },
+        { label: "Selected", num: true, key: "selected_markets" },
+        { label: "Selected games", num: true, key: "games" },
+        { label: "Selected props", num: true, key: "player_props" },
         { label: "Published", num: true, key: "published_rows" },
         { label: "Series evidence", render: (r) => {
           const rows = r.series || [];
@@ -257,9 +259,9 @@
             (s.exists === true ? "found" : s.exists === false ? "absent" : "unknown") +
             (s.http_status ? " (HTTP " + s.http_status + ")" : "")).join(", ");
         }},
-        { label: "Status", render: (r) => r.verified === true
-          ? Z.badge("OBSERVED", "sourced")
-          : Z.badge("UNVERIFIED", "no sourced rows") },
+        { label: "Coverage status", render: (r) =>
+          Z.badge(r.status || "UNVERIFIED", r.verified === true ? "sourced" : "unverified") +
+          (r.flag ? " " + r.flag : "") },
         { label: "Source", render: (r) => r.source_url
           ? Z.link(r.source_url, "market", "")
           : Z.badge("UNVERIFIED", "blank") },
