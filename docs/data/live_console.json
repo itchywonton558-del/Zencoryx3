@@ -1,6 +1,6 @@
 {
  "schema": "live_console/1",
- "generated_at": "2026-12-18T23:05:35Z",
+ "generated_at": "2026-12-18T23:23:04Z",
  "capture_generated_at": "2026-12-18T22:17:37Z",
  "capture_data_class": "LIVE",
  "capture_environment": "demo",
@@ -16,13 +16,13 @@
   {
    "label": "demo_summary",
    "file": "data/demo/summary.json",
-   "sha256": "e1e7123eaa90573c575d39ea3e529700812b6e2e3b473f1efcedc640e3154a31",
+   "sha256": "5dbe17248022661dec1b69ae9924d5eec51f0f8a31b39eb94c3c726b5f82af94",
    "present": true
   },
   {
    "label": "demo_trades",
    "file": "data/demo/trades.jsonl",
-   "sha256": "0322d6ac8d5dca1ec2f1769f3b18d4f4699c94b408a3335089205545b35f4635",
+   "sha256": "731b28f0e83284541bfa7341647297307752dcee5ddf9a7283ef80a5193d07da",
    "present": true
   },
   {
@@ -98959,9 +98959,9 @@
  ],
  "demo": {
   "data_class": "OBSERVED",
-  "generated_at": "2026-12-18T22:58:34Z",
+  "generated_at": "2026-12-18T23:18:20Z",
   "net_pnl_usd_settled": 0.14,
-  "fees_usd": 0.06,
+  "fees_usd": 0.1,
   "settled_total": 4,
   "gate_status": "insufficient sample (4/200)",
   "gate_min_settled": 200,
@@ -98984,20 +98984,21 @@
   },
   "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample — not evidence of profitability.",
   "ledger": {
-   "entries": 147,
-   "head": "2b981e01fbe4da32d99897adc6759bdf3bbd246148ae3b86a893666843494091",
+   "entries": 159,
+   "head": "d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc",
    "verifies": true
   },
   "strategies": [
    {
     "strategy_id": "kalshi_jump_reversion_v2",
-    "trade_rows": 76,
+    "trade_rows": 84,
     "settled_rows_with_pnl": 57,
     "pnl_usd_sum_nonnull": 0.14,
     "status_counts": {
+     "filled": 2,
      "no_fill": 53,
-     "rejected": 10,
-     "resting": 9,
+     "rejected": 12,
+     "resting": 13,
      "settled": 4
     },
     "topics": {
@@ -99006,11 +99007,14 @@
      "KXBTCD": 2,
      "KXBTCY": 3,
      "KXCS2GAME": 1,
-     "KXDEMOFUTHOURLY": 3,
+     "KXDEMOFUTHOURLY": 4,
+     "KXHIGHTATL": 2,
+     "KXHIGHTEWR": 1,
+     "KXHIGHTPHX": 2,
      "KXINDSLTOTAL": 2,
      "KXINXU": 1,
      "KXITFMATCH": 2,
-     "KXITFWMATCH": 1,
+     "KXITFWMATCH": 3,
      "KXNBAGAME": 32,
      "KXNBAPTS": 16,
      "KXNBATOTAL": 1,
@@ -99021,7 +99025,7 @@
     }
    }
   ],
-  "trade_rows_total": 76
+  "trade_rows_total": 84
  },
  "props_gate": {
   "generated_at": "2026-12-18T23:05:34Z",

@@ -4597,7 +4597,7 @@ explicit offline rebuild when code changes but input hashes do not; ordinary no-
 PR #163 merged its console refresh first; this branch retains that work and adds only the all-input
 non-writing freshness check/derived metadata refresh, with the overlap logged here.
 
-**Latest main reconciliation (`c2914288cfd6139873b5ed779408c1c2c7d60547`):** main added a stale-NBA
+**Historical main reconciliation (`c2914288cfd6139873b5ed779408c1c2c7d60547`; superseded):** main added a stale-NBA
 test whose `meta.time` and `retrieved_at` were both 2000-01-01; that fixture is fresh at retrieval
 under this session's required contract. The fixture now retrieves at 2000-01-03 (48 hours later),
 retains every fail-closed assertion, and additionally pins `schedule_age_hours == 48`. This is a
@@ -4609,7 +4609,7 @@ and 1,942 missing-close open rows still flagged. The exact legacy replay and rep
 `data/review/marketlab_replay_before_775dff50.json` and
 `data/review/marketlab_report_before_775dff50.json`.
 
-**Latest integration reconciliation (`ba0923f24d4565b3d5ae1193ab0fbdc24089aac5`):** main added a
+**Historical integration reconciliation (`ba0923f24d4565b3d5ae1193ab0fbdc24089aac5`; superseded):** main added a
 fixed-worker-clock NBA test whose retrieval timestamp equaled `meta.time` (zero age at retrieval).
 Its mock fetch now accepts an explicit retrieval time; the stale case retrieves at 2026-12-18T13:00Z,
 so the unchanged 37-hour assertion is true under the required contract. The fresh case retrieves at
@@ -4620,14 +4620,26 @@ now carry explicit matching 64-hex fingerprints and code hashes; the publisher r
 or report-mismatched provenance and stale totals. Its close question now derives the current 1,942
 count instead of retaining the historical 1,772 literal.
 
-**Final local verification checkpoint (2026-12-18T23:17Z):** full combined suite **789 passed,
-15 subtests passed; no skips reported**; 35/35 published pages and 11/11 Signal Desk pages rendered
-in jsdom; relay 15/15, unittest 80/80, tracker and 23/23 browser-ledger checks, frozen specs, and both
-non-writing freshness checks passed. Site check: 35 pages, 33/33 JSON, 150 internal links, zero secret
-hits, 10 preregistrations; independent row audit: zero missing provenance rows (2,551 sourced, 29
-flagged, 11 inherited-flagged, 3,368 derived). Exact hashes, commands, limitations, and the
-connector/credential register are in `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages
-evidence remains pending and must be appended only after execution.
+**Final combined-input reconciliation (`e2e2db3a74972ae092789d22d1e497f2547e866b`):** main added
+`now_fn` for deterministic NBA generation timestamps while retaining worker-clock freshness. The
+resolved collector preserves `now_fn` for `generated_at` only; schedule age uses aware `meta.time` and
+`fetch.retrieved_at`, with the established timezone error retained for existing callers. Focused
+NBA/regression/independent-audit tests: **55 passed**. Main's marketlab inputs then changed to
+fingerprint `4936532a001610391386c1586026b39a9c9d126b3edb108742560e23393bbb04`. A fresh legacy replay
+matched main's published report overall and per strategy: **2,241 trades / 278 graded / 1,963 open /
+−2,265.85c**. The guarded pair is **2,228 / 265 / 1,963 / −1,800.69c**, with 13→0 close violations and
+1,956 open rows missing close evidence still flagged. Both complete replays, the byte-copied main
+BEFORE report, both audits, and the AFTER report were regenerated with explicit matching provenance.
+
+**Final local verification checkpoint (2026-12-18T23:25Z):** full combined suite **906 passed,
+15 subtests passed; no skips reported**; 37/37 published pages and 11/11 Signal Desk pages rendered
+in jsdom; relay 15/15, unittest 112/112, tracker and 23/23 browser-ledger checks, quick falsification,
+frozen specs, and both non-writing freshness checks passed. Site check: 37 pages, 34/34 JSON, 159
+internal links, zero secret hits, 10 preregistrations; independent row audit: zero missing provenance
+rows (2,557 sourced, 29 flagged, 11 inherited-flagged, 3,368 derived). Exact hashes, commands,
+limitations, and the connector/credential register are in
+`reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages evidence remains pending and must be
+appended only after execution.
 
 **Remote-history preservation merge:** the assigned remote tip still contained pre-rebase commits
 `69d43c7`, `241bae2`, and `24bba22`, so a normal push would be non-fast-forward. They were merged as a
