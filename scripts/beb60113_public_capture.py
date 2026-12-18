@@ -9,7 +9,9 @@ variable is read and no order/account endpoint exists in this module.
 
 Candidate series labels come from the repository's existing ``kalshi_sports.py``
 candidate list. They are not official league classification: every candidate is
-labelled UNVERIFIED and its raw exchange metadata is saved separately.
+labelled UNVERIFIED and its raw exchange metadata is saved separately. A present
+mismatched raw series skips detail. An absent raw series remains null; only the
+explicit candidate query may route the detail URL, and that basis is disclosed.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ DEMO_BASES = (
     "https://demo-api.kalshi.co/trade-api/v2",
 )
 SESSION_PARTS = ("data", "session_beb60113")
+CAPTURE_SCHEMA = "beb60113-public-capture/2"
 CANDIDATE_SOURCE = "scripts/kalshi_sports.py LEAGUES (repository candidates, not official verification)"
 USER_AGENT = "zencoryx3-beb60113-public-capture/1.0 (read-only public demo data)"
 REQUEST_INTERVAL_SECONDS = 0.12
@@ -178,11 +181,17 @@ class CaptureClient:
         (self.output_dir / "responses").mkdir()
         self.manifest_path = self.output_dir / "manifest.jsonl"
         self.records: list[dict[str, Any]] = []
-        self.warnings: list[dict[str, str]] = []
+        self.warnings: list[dict[str, Any]] = []
+        self.warning_events = 0
         self.sequence = 0
 
     def warn(self, code: str, detail: str) -> None:
-        self.warnings.append({"code": code, "detail": detail})
+        self.warning_events += 1
+        for row in self.warnings:
+            if row["code"] == code and row["detail"] == detail:
+                row["count"] += 1
+                return
+        self.warnings.append({"code": code, "detail": detail, "count": 1})
 
     def _append_record(self, record: dict[str, Any]) -> None:
         self.records.append(record)
@@ -198,6 +207,7 @@ class CaptureClient:
         kind: str,
         series_ticker: str | None = None,
         ticker: str | None = None,
+        series_basis: str | None = None,
     ) -> tuple[int, Any, dict[str, Any]]:
         _validate_request_path(path, kind, series_ticker, ticker)
         if self.last_request_monotonic is not None:
@@ -219,6 +229,7 @@ class CaptureClient:
             "sequence": self.sequence,
             "kind": kind,
             "series_ticker": series_ticker,
+            "series_ticker_basis": series_basis,
             "ticker": ticker,
             "method": "GET",
             "url": url,
@@ -283,7 +294,7 @@ def _market_pages(
     status: str,
     pages: int,
     global_feed: bool = False,
-) -> Iterator[dict[str, Any]]:
+) -> Iterator[tuple[dict[str, Any], dict[str, Any]]]:
     cursor: str | None = None
     for _ in range(pages):
         params: dict[str, Any] = {"status": status, "limit": 200}
@@ -292,15 +303,19 @@ def _market_pages(
         if cursor is not None:
             params["cursor"] = cursor
         kind = "open_markets_global" if global_feed else ("open_markets" if status == "open" else "settled_markets")
-        http_status, payload, _ = client.get(
-            "/markets", params, kind=kind, series_ticker=series_ticker
+        http_status, payload, record = client.get(
+            "/markets",
+            params,
+            kind=kind,
+            series_ticker=series_ticker,
+            series_basis="explicit_query" if series_ticker else "global_unfiltered",
         )
         if http_status != 200 or not isinstance(payload, dict):
             return
         markets = payload.get("markets")
         if not isinstance(markets, list):
             return
-        yield payload
+        yield payload, record
         next_cursor = payload.get("cursor")
         if not markets or not isinstance(next_cursor, str) or not next_cursor:
             return
@@ -340,10 +355,13 @@ def run_capture(
 
     # Global open contracts (including non-sports/perpetual-like markets) are
     # preserved without inferring a league or selecting by price/volume.
-    for _ in _market_pages(client, series_ticker=None, status="open", pages=global_pages, global_feed=True):
+    for _payload, _record in _market_pages(
+        client, series_ticker=None, status="open", pages=global_pages, global_feed=True
+    ):
         pass
 
     series_rows: list[dict[str, Any]] = []
+    details: list[dict[str, Any]] = []
     seen_detail_tickers: set[str] = set()
     detail_candidates = 0
     detail_selected = 0
@@ -351,7 +369,10 @@ def run_capture(
         series = candidate.series_ticker
         quoted_series = urllib.parse.quote(series, safe="")
         meta_status, meta, _ = client.get(
-            f"/series/{quoted_series}", kind="series_metadata", series_ticker=series
+            f"/series/{quoted_series}",
+            kind="series_metadata",
+            series_ticker=series,
+            series_basis="explicit_candidate",
         )
         series_rows.append(
             {
@@ -365,56 +386,94 @@ def run_capture(
         if meta_status != 200 or not isinstance(meta, dict):
             continue
 
-        open_markets: list[dict[str, Any]] = []
-        for payload in _market_pages(
+        open_markets: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for payload, page_record in _market_pages(
             client, series_ticker=series, status="open", pages=series_pages
         ):
-            open_markets.extend(row for row in payload["markets"] if isinstance(row, dict))
+            for row in payload["markets"]:
+                if isinstance(row, dict):
+                    open_markets.append((row, page_record))
+                else:
+                    client.warn("detail_skipped_invalid_market_row", series)
         # Settled raw rows preserve exchange YES/NO results; this module does not
         # promote them to independently verified official sports finals.
-        for _ in _market_pages(client, series_ticker=series, status="settled", pages=1):
+        for _payload, _record in _market_pages(
+            client, series_ticker=series, status="settled", pages=1
+        ):
             pass
 
-        eligible: list[tuple[str, str]] = []
-        for raw in open_markets:
+        eligible: list[dict[str, Any]] = []
+        for raw, source_record in open_markets:
             ticker = raw.get("ticker")
-            raw_series = raw.get("series_ticker")
-            if not isinstance(ticker, str) or not ticker or not isinstance(raw_series, str) or not raw_series:
+            if not isinstance(ticker, str) or not ticker:
                 client.warn("detail_skipped_missing_ticker", series)
                 continue
-            if raw_series != series:
+            raw_series = raw.get("series_ticker")
+            if raw_series is not None and not isinstance(raw_series, str):
+                client.warn("detail_skipped_invalid_series", f"{series}:{ticker}")
+                continue
+            if not raw_series:
+                raw_series = None
+            if raw_series is not None and raw_series != series:
                 client.warn("detail_skipped_series_mismatch", f"{series}:{ticker}")
                 continue
             if ticker in seen_detail_tickers:
                 client.warn("detail_skipped_duplicate", ticker)
                 continue
+            basis = (
+                "raw_market_row"
+                if raw_series is not None
+                else "explicit_candidate_query_raw_field_missing"
+            )
+            if raw_series is None:
+                client.warn("detail_series_field_missing", series)
             seen_detail_tickers.add(ticker)
-            eligible.append((ticker, raw_series))
+            eligible.append(
+                {
+                    "ticker": ticker,
+                    "series_ticker": raw_series or series,
+                    "raw_series_ticker": raw_series,
+                    "series_ticker_basis": basis,
+                    "repo_candidate_league": candidate.repo_candidate_league,
+                    "classification": "UNVERIFIED",
+                    "source_market_url": source_record["url"],
+                    "source_market_response": source_record["file"],
+                    "source_market_sha256": source_record["sha256"],
+                    "source_market_retrieved_at": source_record["retrieved_at"],
+                }
+            )
         detail_candidates += len(eligible)
-        for ticker, raw_series in eligible[:details_per_series]:
+        for detail in eligible[:details_per_series]:
             detail_selected += 1
+            details.append(detail)
+            ticker = detail["ticker"]
+            route_series = detail["series_ticker"]
+            basis = detail["series_ticker_basis"]
             quoted_ticker = urllib.parse.quote(ticker, safe="")
             client.get(
                 f"/markets/{quoted_ticker}/orderbook",
                 {"depth": 10},
                 kind="orderbook",
-                series_ticker=raw_series,
+                series_ticker=route_series,
                 ticker=ticker,
+                series_basis=basis,
             )
             path = f"/series/{quoted_series}/markets/{quoted_ticker}/candlesticks"
             client.get(
                 path,
                 {"period_interval": 1, "start_ts": end_ts - fine_hours * 3600, "end_ts": end_ts},
                 kind="candlesticks_fine",
-                series_ticker=raw_series,
+                series_ticker=route_series,
                 ticker=ticker,
+                series_basis=basis,
             )
             client.get(
                 path,
                 {"period_interval": 60, "start_ts": end_ts - coarse_hours * 3600, "end_ts": end_ts},
                 kind="candlesticks_coarse",
-                series_ticker=raw_series,
+                series_ticker=route_series,
                 ticker=ticker,
+                series_basis=basis,
             )
 
     if len(client.records) > request_bound:
@@ -430,7 +489,7 @@ def run_capture(
         for record in client.records
     )
     summary = {
-        "schema": "beb60113-public-capture/1",
+        "schema": CAPTURE_SCHEMA,
         "capture_started_at": started_at,
         "generated_at": utc_iso(clock()),
         "base_url": client.base_url,
@@ -451,7 +510,13 @@ def run_capture(
         "candidate_classification": "UNVERIFIED",
         "candidate_source": CANDIDATE_SOURCE,
         "detail_selection": "first eligible returned markets; no price/volume ranking",
+        "detail_routing_disclosure": (
+            "A present mismatched raw series skips detail. If the raw series field is absent, "
+            "the explicit candidate query is used only for detail URL routing; raw_series_ticker "
+            "stays null and series_ticker_basis records that fact. No league is inferred."
+        ),
         "counts": {
+            "candidates": len(candidates),
             "requests": len(client.records),
             "raw_files": sum(record["file"] is not None for record in client.records),
             "raw_bytes": sum(record["bytes"] for record in client.records),
@@ -464,9 +529,11 @@ def run_capture(
             "detail_candidates": detail_candidates,
             "detail_selected": detail_selected,
             "detail_truncated": detail_candidates - detail_selected,
-            "warnings": len(client.warnings),
+            "warnings": client.warning_events,
+            "warning_groups": len(client.warnings),
         },
         "series": series_rows,
+        "details": details,
         "warnings": client.warnings,
         "verification_limit": (
             "Raw public demo responses only. Official documentation, league classification, "
@@ -483,7 +550,7 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
     """Check internal manifest/raw-byte consistency, not external truth or coverage."""
     root = validate_output_dir(output_dir)
     summary = json.loads((root / "capture_summary.json").read_text(encoding="utf-8"))
-    if summary.get("schema") != "beb60113-public-capture/1":
+    if summary.get("schema") != CAPTURE_SCHEMA:
         raise ValueError("unsupported capture summary schema")
     base_url = summary.get("base_url")
     if base_url not in DEMO_BASES:
@@ -599,6 +666,85 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         raise ValueError("summary HTTP-status totals do not match manifest")
     if dict(sorted(kind_counts.items())) != counts.get("kinds"):
         raise ValueError("summary request-kind totals do not match manifest")
+
+    for field in (
+        "candidates",
+        "detail_candidates",
+        "detail_selected",
+        "detail_truncated",
+        "warnings",
+        "warning_groups",
+    ):
+        value = counts.get(field)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"invalid summary count: {field}")
+    if counts["detail_candidates"] - counts["detail_selected"] != counts["detail_truncated"]:
+        raise ValueError("detail truncation total is inconsistent")
+    series_rows = summary.get("series")
+    details = summary.get("details")
+    warnings = summary.get("warnings")
+    if not isinstance(series_rows, list) or len(series_rows) != counts["candidates"]:
+        raise ValueError("series rows do not match the candidate count")
+    if any(row.get("classification") != "UNVERIFIED" for row in series_rows):
+        raise ValueError("a candidate league classification was not left UNVERIFIED")
+    if not isinstance(details, list) or len(details) != counts["detail_selected"]:
+        raise ValueError("selected detail rows do not match the summary count")
+    if not isinstance(warnings, list) or len(warnings) != counts["warning_groups"]:
+        raise ValueError("warning groups do not match the summary count")
+    for row in warnings:
+        count = row.get("count")
+        if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+            raise ValueError("invalid warning aggregation count")
+    if sum(row["count"] for row in warnings) != counts["warnings"]:
+        raise ValueError("warning event total is inconsistent")
+
+    records_by_file = {record["file"]: record for record in records if record.get("file")}
+    known_series = {candidate.series_ticker for candidate in DEFAULT_CANDIDATES}
+    expected_detail_kinds = Counter(
+        {"orderbook": 1, "candlesticks_fine": 1, "candlesticks_coarse": 1}
+    )
+    for detail in details:
+        if detail.get("classification") != "UNVERIFIED":
+            raise ValueError("a detail league classification was not left UNVERIFIED")
+        route_series = detail.get("series_ticker")
+        raw_series = detail.get("raw_series_ticker")
+        basis = detail.get("series_ticker_basis")
+        if route_series not in known_series:
+            raise ValueError("detail route is outside the explicit candidate set")
+        if basis == "raw_market_row":
+            if not isinstance(raw_series, str) or not raw_series or raw_series != route_series:
+                raise ValueError("raw-series detail basis is inconsistent")
+        elif basis == "explicit_candidate_query_raw_field_missing":
+            if raw_series is not None:
+                raise ValueError("missing raw series was silently filled")
+        else:
+            raise ValueError("unknown detail series basis")
+        source = records_by_file.get(detail.get("source_market_response"))
+        if source is None or source.get("kind") != "open_markets":
+            raise ValueError("detail source market response is missing")
+        if source.get("series_ticker") != route_series:
+            raise ValueError("detail source query does not match its route")
+        for detail_field, record_field in (
+            ("source_market_url", "url"),
+            ("source_market_sha256", "sha256"),
+            ("source_market_retrieved_at", "retrieved_at"),
+        ):
+            if detail.get(detail_field) != source.get(record_field):
+                raise ValueError(f"detail provenance mismatch: {detail_field}")
+        ticker = detail.get("ticker")
+        detail_records = [
+            record
+            for record in records
+            if record.get("ticker") == ticker and record.get("kind") in DETAIL_KINDS
+        ]
+        if Counter(record["kind"] for record in detail_records) != expected_detail_kinds:
+            raise ValueError("selected detail does not have exactly three request records")
+        for record in detail_records:
+            if (
+                record.get("series_ticker") != route_series
+                or record.get("series_ticker_basis") != basis
+            ):
+                raise ValueError("detail request routing basis is inconsistent")
     return {
         "ok": True,
         "integrity": "manifest-and-raw-bytes-consistent",
@@ -606,6 +752,8 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         "raw_files": raw_files,
         "raw_bytes": raw_bytes,
         "schema_valid_responses": valid_schema_responses,
+        "detail_rows_verified": len(details),
+        "warning_events": counts["warnings"],
         "external_truth_verified": False,
         "exhaustive": False,
     }

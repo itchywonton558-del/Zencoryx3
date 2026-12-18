@@ -203,8 +203,16 @@ def test_raw_bytes_manifest_and_independent_verification(tmp_path, clock):
     assert summary["counts"]["detail_selected"] == 1
     assert summary["counts"]["detail_truncated"] == 0
     assert {row["classification"] for row in summary["series"]} == {"UNVERIFIED"}
+    detail = summary["details"][0]
+    assert detail["raw_series_ticker"] == "KXNBAGAME"
+    assert detail["series_ticker_basis"] == "raw_market_row"
+    source = next(record for record in client.records if record["kind"] == "open_markets")
+    assert detail["source_market_url"] == source["url"]
+    assert detail["source_market_response"] == source["file"]
+    assert detail["source_market_sha256"] == source["sha256"]
     result = verify_capture(client.output_dir)
     assert result["records"] == len(client.records)
+    assert result["detail_rows_verified"] == 1
     for record in client.records:
         body = (client.output_dir / record["file"]).read_bytes()
         assert hashlib.sha256(body).hexdigest() == record["sha256"]
@@ -301,6 +309,61 @@ def test_detail_skips_missing_mismatched_and_duplicate_tickers(tmp_path):
     assert {"detail_skipped_missing_ticker", "detail_skipped_series_mismatch", "detail_skipped_duplicate"} <= warning_codes
     paths = [request.full_url for request, _ in opener.requests]
     assert sum(path.endswith("/orderbook?depth=10") for path in paths) == 1
+
+
+def test_missing_raw_series_uses_disclosed_query_routing_and_aggregates_warnings(tmp_path):
+    def handler(request):
+        if "series_ticker=KXNBAGAME" in request.full_url and "status=open" in request.full_url:
+            return FakeResponse(
+                json.dumps(
+                    {
+                        "markets": [
+                            {"ticker": "MISSING-A", "event_ticker": "KXNBAGAME-EVENT"},
+                            {"ticker": "MISSING-B", "event_ticker": "KXNBAGAME-EVENT"},
+                        ],
+                        "cursor": "",
+                    }
+                ).encode()
+            )
+        return response_for(request)
+
+    client, opener = make_client(tmp_path, handler=handler)
+    summary = run_capture(
+        client,
+        candidates=(Candidate("KXNBAGAME", "nba_candidate"),),
+        global_pages=1,
+        details_per_series=1,
+    )
+    assert summary["counts"]["detail_candidates"] == 2
+    assert summary["counts"]["detail_selected"] == 1
+    assert summary["counts"]["detail_truncated"] == 1
+    assert summary["counts"]["warnings"] == 2
+    assert summary["counts"]["warning_groups"] == 1
+    assert summary["warnings"] == [
+        {"code": "detail_series_field_missing", "detail": "KXNBAGAME", "count": 2}
+    ]
+    detail = summary["details"][0]
+    assert detail["ticker"] == "MISSING-A"
+    assert detail["series_ticker"] == "KXNBAGAME"
+    assert detail["raw_series_ticker"] is None
+    assert detail["series_ticker_basis"] == "explicit_candidate_query_raw_field_missing"
+    assert detail["classification"] == "UNVERIFIED"
+    detail_records = [record for record in client.records if record["ticker"] == "MISSING-A"]
+    assert len(detail_records) == 3
+    assert {record["series_ticker_basis"] for record in detail_records} == {
+        "explicit_candidate_query_raw_field_missing"
+    }
+    paths = [request.full_url for request, _ in opener.requests]
+    assert sum(path.endswith("/orderbook?depth=10") for path in paths) == 1
+    assert sum("/candlesticks?" in path for path in paths) == 2
+    assert verify_capture(client.output_dir)["detail_rows_verified"] == 1
+
+    summary_path = client.output_dir / "capture_summary.json"
+    tampered = json.loads(summary_path.read_text())
+    tampered["details"][0]["raw_series_ticker"] = "KXNBAGAME"
+    summary_path.write_text(json.dumps(tampered))
+    with pytest.raises(ValueError, match="silently filled"):
+        verify_capture(client.output_dir)
 
 
 def test_http_error_raw_body_is_preserved_and_exit_is_not_ok(tmp_path):
