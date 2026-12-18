@@ -1,0 +1,68 @@
+{
+ "collector": "pipeline/collectors/nfl_web.py",
+ "counts": {
+  "agreement_failures": 15,
+  "final_candidates": 16,
+  "flags_this_run": 0,
+  "games_seen": 16,
+  "new_verified_this_run": 1,
+  "pdf_failures": 0,
+  "player_log_rows": 49,
+  "rows_total": 1,
+  "scoreboard_failures": 0,
+  "scoreboards_fetched": 1,
+  "upcoming": 0,
+  "weeks_fetched": 3
+ },
+ "generated_at": "2026-12-18T05:00:56Z",
+ "league": "NFL",
+ "rows": [
+  {
+   "date": "2026-12-17",
+   "flight_phase": "FINAL",
+   "flight_start_time": "2026-12-18T01:16:14.917Z",
+   "game_gql_sha256": "c34216a18705570d2db92c62ecb654759a5aaddc3cd4625830cae1370a8980fc",
+   "game_id": "49ers-at-chargers-2026-reg-15",
+   "home": "Los Angeles Chargers",
+   "home_final": 21,
+   "home_periods": [
+    7,
+    0,
+    0,
+    14
+   ],
+   "home_short": "Chargers",
+   "league": "nfl",
+   "ot": false,
+   "pdf_retrieved_at": "2026-12-18T05:00:55Z",
+   "pdf_sha256": "787912091f382c25a6bfc24babc3c56a0c00f0ea31950e8312a4a6c364dfa678",
+   "pdf_source_url": "https://static.www.nfl.com/image/upload/v1797568233/gamecenter/ac413e34-4feb-11f1-abca-2c54536568a9.pdf",
+   "retrieved_at": "2026-12-18T05:00:55Z",
+   "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-15",
+   "schedule_title": "49ers 31, Chargers 21, FINAL, Thursday, December 17th",
+   "scoreboard_retrieved_at": "2026-12-18T05:00:55Z",
+   "scoreboard_sha256": "c34216a18705570d2db92c62ecb654759a5aaddc3cd4625830cae1370a8980fc",
+   "status": "FINAL",
+   "verification": "three-source verified (schedule title and Game Book agree on finals + date; flight phase FINAL with the gameBookUrl that produced the PDF; quarter sums equal finals)",
+   "verified_source": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15",
+   "visitor": "San Francisco 49ers",
+   "visitor_final": 31,
+   "visitor_periods": [
+    14,
+    7,
+    7,
+    3
+   ],
+   "visitor_short": "49ers"
+  }
+ ],
+ "rule": "Three-source verified: the week schedule title and the Game Book PDF agree on both finals and the date, and the game page flight reports phase FINAL with the gameBookUrl that produced the PDF.",
+ "schema": "nfl_results_web/v1",
+ "source_urls": [
+  "https://www.nfl.com/scores/",
+  "https://www.nfl.com/schedules/2026/by-week/week-15",
+  "https://www.nfl.com/schedules/2026/by-week/week-14",
+  "https://www.nfl.com/schedules/2026/by-week/week-16"
+ ],
+ "upcoming": []
+}

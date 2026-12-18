@@ -1,0 +1,22 @@
+{
+ "collector": "pipeline/collectors/nfl_web.py",
+ "counts": {
+  "agreement_failures": 15,
+  "final_candidates": 16,
+  "flags_this_run": 0,
+  "games_seen": 16,
+  "new_verified_this_run": 1,
+  "pdf_failures": 0,
+  "player_log_rows": 49,
+  "scoreboard_failures": 0,
+  "scoreboards_fetched": 1,
+  "upcoming": 0,
+  "weeks_fetched": 3
+ },
+ "generated_at": "2026-12-18T05:00:56Z",
+ "mode": "collect",
+ "window": {
+  "end": "2026-12-18",
+  "start": "2026-12-10"
+ }
+}
