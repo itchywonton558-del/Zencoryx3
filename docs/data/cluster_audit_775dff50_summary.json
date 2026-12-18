@@ -1,6 +1,6 @@
 {
  "schema": "cluster-audit-page/1",
- "generated_at": "2026-12-18T22:49:14Z",
+ "generated_at": "2026-12-18T23:15:26Z",
  "data_class": "FLAGGED",
  "title": "Flagged for Review — independent cluster audit 775dff50",
  "policy": "Recorded demo replay evidence only. No order, fill, profit, or betting authorization is claimed. Blank/unverified values are not zero.",
@@ -28,19 +28,19 @@
    "file": "cluster_audit_775dff50_before.json",
    "url": "data/cluster_audit_775dff50_before.json",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "sha256": "a55416c2e5dbc168f0e80558d8690e28cf5bed3a9cb0ca6e543c4022d450a7c2"
+   "sha256": "63ea7b921c797bd00ffad1f45f6ceb5082de57f3957a97f74f9918e428225bf0"
   },
   {
    "file": "cluster_audit_775dff50_after.json",
    "url": "data/cluster_audit_775dff50_after.json",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "sha256": "77b027480421d286fee654f92aa85275f44597a1e183440640f9778eb2ab91fc"
+   "sha256": "b0ac41382e7daa8d67633e907a792adda0573d94c94d8da40a75c23dadfb3007"
   },
   {
    "file": "market_lab.json",
    "url": "data/market_lab.json",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
-   "sha256": "b2430802a1de5f94df2db4b982d7c2b48c64cbc7257174b1866c7e459ddebf57"
+   "sha256": "7a28eaa05fae33b2e18b2122ec50df14766e86b744c6b0bbfec09f3ed61f057a"
   }
  ],
  "comparison": [
@@ -333,7 +333,7 @@
  "questions": [
   {
    "id": "Q-CLOSE",
-   "question": "Can the 1,772 open rows without close evidence be supplemented with timestamped official market records?",
+   "question": "Can the 1,942 open rows without close evidence be supplemented with timestamped official market records?",
    "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets",
    "evidence": "data/cluster_audit_775dff50_after.json"
   },

@@ -22,6 +22,13 @@ def test_published_copies_and_source_links_are_complete():
     assert published_before == before
     assert published_after == after
     assert summary["inputs_fingerprint"] == before["source"]["inputs_fingerprint"] == after["source"]["inputs_fingerprint"]
+    report_path = ROOT / "data/marketlab/report.json"
+    report = json.loads(report_path.read_text())
+    assert after["source"]["report_sha256"] == hashlib.sha256(report_path.read_bytes()).hexdigest()
+    assert after["source"]["replay_code_sha256"] == hashlib.sha256((ROOT / "marketlab/replay.py").read_bytes()).hexdigest()
+    replay = json.loads((ROOT / "data/review/marketlab_replay_after_775dff50.json").read_text())
+    assert replay["replayed_at"] == report["replayed_at"]
+    assert after["source"]["replay_doc_sha256"] == hashlib.sha256((ROOT / "data/review/marketlab_replay_after_775dff50.json").read_bytes()).hexdigest()
     assert summary["trading_authorized"] is False
     assert summary["publishable_as_bet"] is False
     rows = (summary["comparison"] + summary["strategies"] + summary["irregularities"]
@@ -44,6 +51,40 @@ def test_summary_rejects_uncontrolled_before_after_pair():
     report = json.loads((ROOT / "data/marketlab/report.json").read_text())
     with pytest.raises(ValueError, match="same inputs fingerprint|do not share"):
         page.build_summary(before, after, report)
+
+
+def test_summary_rejects_null_or_mismatched_provenance():
+    before = json.loads((ROOT / "data/review/cluster_audit_775dff50_before.json").read_text())
+    after = json.loads((ROOT / "data/review/cluster_audit_775dff50_after.json").read_text())
+    report = json.loads((ROOT / "data/marketlab/report.json").read_text())
+
+    null_before = copy.deepcopy(before)
+    null_after = copy.deepcopy(after)
+    null_before["source"]["inputs_fingerprint"] = None
+    null_after["source"]["inputs_fingerprint"] = None
+    with pytest.raises(ValueError, match="64 lowercase hexadecimal"):
+        page.build_summary(null_before, null_after, report)
+
+    bad_code = copy.deepcopy(after)
+    bad_code["source"]["replay_code_sha256"] = "marketlab/replay.py"
+    with pytest.raises(ValueError, match="replay code SHA-256"):
+        page.build_summary(before, bad_code, report)
+
+    other_report = copy.deepcopy(report)
+    other_report["inputs_fingerprint"] = "0" * 64
+    with pytest.raises(ValueError, match="current report"):
+        page.build_summary(before, after, other_report)
+
+
+def test_close_question_uses_current_audit_count():
+    before = json.loads((ROOT / "data/review/cluster_audit_775dff50_before.json").read_text())
+    after = json.loads((ROOT / "data/review/cluster_audit_775dff50_after.json").read_text())
+    report = json.loads((ROOT / "data/marketlab/report.json").read_text())
+    summary = page.build_summary(before, after, report)
+    question = next(row for row in summary["questions"] if row["id"] == "Q-CLOSE")
+    expected = f"{after['close_time_audit']['missing_close_rows']:,}"
+    assert expected in question["question"]
+    assert "1,772" not in question["question"]
 
 
 def test_check_mode_is_nonwriting(tmp_path, monkeypatch, capsys):

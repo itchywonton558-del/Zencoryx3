@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -103,8 +104,20 @@ def _strategies(after: dict) -> list[dict]:
 
 
 def build_summary(before: dict, after: dict, report: dict) -> dict:
-    if before["source"].get("inputs_fingerprint") != after["source"].get("inputs_fingerprint"):
+    fingerprint = before["source"].get("inputs_fingerprint")
+    if fingerprint != after["source"].get("inputs_fingerprint"):
         raise ValueError("before/after audits do not share an inputs fingerprint")
+    if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+        raise ValueError("inputs fingerprint must be 64 lowercase hexadecimal characters")
+    if fingerprint != report.get("inputs_fingerprint"):
+        raise ValueError("after audit and current report do not share an inputs fingerprint")
+    for label, audit in (("before", before), ("after", after)):
+        code_hash = audit["source"].get("replay_code_sha256")
+        if not isinstance(code_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", code_hash):
+            raise ValueError(f"{label} replay code SHA-256 must be 64 lowercase hexadecimal characters")
+    for key in ("trades", "graded", "open"):
+        if after["coverage"].get(key) != report["totals"].get(key):
+            raise ValueError(f"after audit and current report disagree on {key}")
     if after["trading_authorized"] or after["publishable_as_bet"]:
         raise ValueError("audit must not authorize trading or publishing bets")
     irregularities = [dict(item, evidence=f"data/{NAMES[1]}")
@@ -158,7 +171,7 @@ def build_summary(before: dict, after: dict, report: dict) -> dict:
             "Team luck is blank/UNVERIFIED because no verified team mapping is present; no team or causal attribution is inferred.",
         ],
         "questions": [
-            {"id": "Q-CLOSE", "question": "Can the 1,772 open rows without close evidence be supplemented with timestamped official market records?",
+            {"id": "Q-CLOSE", "question": f"Can the {after['close_time_audit']['missing_close_rows']:,} open rows without close evidence be supplemented with timestamped official market records?",
              "source_url": OFFICIAL_MARKETS, "evidence": f"data/{NAMES[1]}"},
             {"id": "Q-LIQUIDITY", "question": "Can missing ask-depth evidence be recovered before any fill is called executable?",
              "source_url": OFFICIAL_MARKETS, "evidence": f"data/{NAMES[1]}"},

@@ -238,7 +238,15 @@ def test_marketlab_cli_force_rebuilds_without_fetch(tmp_path, monkeypatch, capsy
     capsys.readouterr()
     assert cli.main(["run"]) == 0
     assert "skipped" in json.loads(capsys.readouterr().out)
-    assert cli.main(["run", "--force"]) == 0
+    replay_path = tmp_path / "complete-replay.json"
+    assert cli.main(["run", "--force", "--replay-out", str(replay_path)]) == 0
     forced = json.loads(capsys.readouterr().out)
     assert forced["ok"] is True and "skipped" not in forced
     assert forced["fetch_skipped_reason"] is None
+    replay_doc = json.loads(replay_path.read_text())
+    published = json.loads(report_path.read_text())
+    assert replay_doc["replayed_at"] == published["replayed_at"]
+    assert replay_doc["n_trades"] == published["totals"]["trades"]
+    assert len(replay_doc["results"]) == published["totals"]["strategies"]
+    assert any(path.endswith("complete-replay.json") for path in forced["wrote"])
+    assert cli.main(["run", "--force", "--replay-out"]) == 2

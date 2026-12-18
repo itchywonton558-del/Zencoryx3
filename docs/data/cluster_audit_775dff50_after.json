@@ -1,16 +1,16 @@
 {
  "schema": "cluster-audit/1",
- "generated_at": "2026-12-18T22:49:14Z",
- "label": "AFTER_CLOSE_GUARD",
+ "generated_at": "2026-12-18T23:15:26Z",
+ "label": "AFTER_CLOSE_AND_OBSERVATION_GUARDS",
  "data_class": "RECORDED-REPLAY-AUDIT",
  "trading_authorized": false,
  "publishable_as_bet": false,
  "source": {
-  "replay_ref": "arena/775dff50 close+observation guards on c2914288cfd6139873b5ed779408c1c2c7d60547 inputs",
-  "replay_doc_sha256": "01c91fc5475900624c7350e554403741576b4ef0b1b45ba7f38770dbef7cc99b",
+  "replay_ref": "arena/775dff50-zencoryx3:marketlab/replay.py",
+  "replay_doc_sha256": "1f043be9b12888410efae0f1e1b31962c77856eaf9513425fbfc442eb1dd55bd",
   "replay_code_sha256": "9c5f69c9df6d11f6a914f4c60aa09ecb7d2de96ef4cf6ca727e14be54e3fbb01",
   "report_path": "data/marketlab/report.json",
-  "report_sha256": "1ca227ba4891fc64075352502889ab4ea2e832f30785b9b41c9beb9ded64a796",
+  "report_sha256": "b6096469a732f16d0d44538d0ae3cd151ba5354bfd01ced27a84da18fb3313df",
   "resolutions_path": "data/marketlab/resolutions.json",
   "resolutions_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
   "inputs_fingerprint": "5cb9e622e483909d18357e3f99fc92432ffa128cf4cdebb6944efdefd889a08a"

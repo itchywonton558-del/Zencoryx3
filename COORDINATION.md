@@ -4545,7 +4545,7 @@ credential use, no orders, no frozen-rule changes, and no shared index/navigatio
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | done locally; integration pending | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, `tests/test_nba_cdn.py` (stale-at-retrieval fixture only), new `tests/test_775dff50_*.py` |
-| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | done locally; integration pending | arena-775dff50 | `marketlab/replay.py`, `marketlab/report.py`, `marketlab/cli.py` (offline `--force` only), generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, durable `data/review/marketlab_{replay,report}_before_775dff50.json`, new `reports/verification-2026-12-18-775dff50.md` |
+| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | done locally; integration pending | arena-775dff50 | `marketlab/replay.py`, `marketlab/report.py`, `marketlab/cli.py` (offline `--force` and explicit `--replay-out`; no implicit fetch), generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, durable `data/review/marketlab_replay_{before,after}_775dff50.json` and `data/review/marketlab_report_before_775dff50.json`, new `reports/verification-2026-12-18-775dff50.md` |
 | 775-4 | Publish a standalone source-linked cluster audit + Flagged for Review page and verification report; no shared index/navigation edits | done locally; navigation handoff open | arena-775dff50 | new `scripts/build_cluster_audit_page_775dff50.py`, `docs/cluster-audit-775dff50.html`, `docs/data/cluster_audit_775dff50_{before,after,summary}.json`, new `tests/test_775dff50_cluster_page.py`, report named in 775-2 |
 | 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | in progress | arena-775dff50 | PR/deploy record in this section only |
 
@@ -4609,11 +4609,22 @@ and 1,942 missing-close open rows still flagged. The exact legacy replay and rep
 `data/review/marketlab_replay_before_775dff50.json` and
 `data/review/marketlab_report_before_775dff50.json`.
 
-**Local verification checkpoint (2026-12-18T22:54Z):** full combined suite **743 passed, 3 skipped,
-15 subtests passed** after the stale-at-retrieval fixture correction; 34/34 published pages and
-11/11 Signal Desk pages rendered in jsdom; relay 15/15, unittest 67/67, tracker/browser ledger,
-falsification quick harness, both site builders, frozen specs, and both non-writing freshness checks
-passed. Site check: 34 pages, 32/32 JSON, 143 internal links, zero secret hits, 10 preregistrations;
-independent row audit: zero missing provenance rows. Detailed hashes, commands, limitations, and the
+**Latest integration reconciliation (`ba0923f24d4565b3d5ae1193ab0fbdc24089aac5`):** main added a
+fixed-worker-clock NBA test whose retrieval timestamp equaled `meta.time` (zero age at retrieval).
+Its mock fetch now accepts an explicit retrieval time; the stale case retrieves at 2026-12-18T13:00Z,
+so the unchanged 37-hour assertion is true under the required contract. The fresh case retrieves at
+2026-12-17T12:00Z. Production still uses retrieval time and the same 0–36-hour gate. Main's marketlab
+fingerprint remained `5cb9e622…`; the complete guarded replay and report were regenerated together at
+`2026-12-18T23:15:25Z`, with durable `data/review/marketlab_replay_after_775dff50.json`. Both audits
+now carry explicit matching 64-hex fingerprints and code hashes; the publisher rejects null/malformed
+or report-mismatched provenance and stale totals. Its close question now derives the current 1,942
+count instead of retaining the historical 1,772 literal.
+
+**Final local verification checkpoint (2026-12-18T23:17Z):** full combined suite **789 passed,
+15 subtests passed; no skips reported**; 35/35 published pages and 11/11 Signal Desk pages rendered
+in jsdom; relay 15/15, unittest 80/80, tracker and 23/23 browser-ledger checks, frozen specs, and both
+non-writing freshness checks passed. Site check: 35 pages, 33/33 JSON, 150 internal links, zero secret
+hits, 10 preregistrations; independent row audit: zero missing provenance rows (2,551 sourced, 29
+flagged, 11 inherited-flagged, 3,368 derived). Exact hashes, commands, limitations, and the
 connector/credential register are in `reports/verification-2026-12-18-775dff50.md`. PR/merge/Pages
 evidence remains pending and must be appended only after execution.

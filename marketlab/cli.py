@@ -2,6 +2,8 @@
 
     python -m marketlab.cli run            # offline: replay recorded data -> report
     python -m marketlab.cli run --force    # offline: rebuild even if inputs are unchanged
+    python -m marketlab.cli run --force --replay-out data/review/replay.json
+                                           # also preserve the complete replay
     python -m marketlab.cli run --fetch    # CI: backfill public history first
     python -m marketlab.cli run --fetch --min-interval-min 55
                                            # rate guard: skip the network leg when
@@ -66,7 +68,8 @@ def _inputs_fingerprint() -> str:
 
 
 def cmd_run(fetch: bool = False, max_tickers: int = 150,
-            min_interval_min: int = 0, force: bool = False) -> int:
+            min_interval_min: int = 0, force: bool = False,
+            replay_out: str | None = None) -> int:
     backfill_status = None
     status_path = STATUS_PATH
     if os.path.exists(status_path):
@@ -117,6 +120,15 @@ def cmd_run(fetch: bool = False, max_tickers: int = 150,
     resolutions = load_resolutions()
     replay_doc = replay_all(specs=specs, series=series, resolutions=resolutions)
     replay_doc["series_stats"] = series_stats
+    replay_path = None
+    if replay_out is not None:
+        # Optional complete evidence for independent audits. The published report
+        # remains truncated; this file is written only by an explicit request.
+        replay_path = os.path.abspath(replay_out)
+        os.makedirs(os.path.dirname(replay_path), exist_ok=True)
+        with open(replay_path, "w", encoding="utf-8") as fh:
+            json.dump(replay_doc, fh, indent=1, ensure_ascii=False, allow_nan=False)
+            fh.write("\n")
     report = build_report(replay_doc, series_stats=series_stats,
                           backfill_status=backfill_status)
     report["inputs_fingerprint"] = inputs_fp
@@ -136,7 +148,8 @@ def cmd_run(fetch: bool = False, max_tickers: int = 150,
              "promising": s["promotion"]["promising"],
              "robust": s["promotion"]["robust_to_multiple_testing"]}
             for s in report["strategies"]],
-        "wrote": [os.path.relpath(out_data), os.path.relpath(out_site)],
+        "wrote": [os.path.relpath(out_data), os.path.relpath(out_site)]
+                 + ([os.path.relpath(replay_path)] if replay_path else []),
     }
     print(json.dumps(summary, indent=1))
     return 0
@@ -154,6 +167,16 @@ def main(argv: list[str] | None = None) -> int:
         fetch = "--fetch" in args
         max_tickers = 150
         min_interval = 0
+        replay_out = None
+        if "--replay-out" in args:
+            try:
+                replay_out = args[args.index("--replay-out") + 1]
+            except IndexError:
+                print("bad --replay-out", file=sys.stderr)
+                return 2
+            if not replay_out or replay_out.startswith("--"):
+                print("bad --replay-out", file=sys.stderr)
+                return 2
         for flag, sink in (("--max-tickers", "max_tickers"),
                            ("--min-interval-min", "min_interval")):
             if flag in args:
@@ -167,7 +190,8 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     min_interval = val
         return cmd_run(fetch=fetch, max_tickers=max_tickers,
-                       min_interval_min=min_interval, force="--force" in args)
+                       min_interval_min=min_interval, force="--force" in args,
+                       replay_out=replay_out)
     print(f"unknown command: {cmd}", file=sys.stderr)
     print(__doc__, file=sys.stderr)
     return 2

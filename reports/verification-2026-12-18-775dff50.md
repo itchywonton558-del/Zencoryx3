@@ -4,6 +4,7 @@
 
 - Branch: `arena/775dff50-zencoryx3` (fixed Arena branch).
 - Controlled comparison base: main commit `c2914288cfd6139873b5ed779408c1c2c7d60547`.
+- Final local integration base before the last push reconciliation: main commit `ba0923f24d4565b3d5ae1193ab0fbdc24089aac5`. Its newer marketlab inputs have the same controlled fingerprint; its fixed-clock NBA fixture was also made genuinely stale at retrieval without changing the production gate.
 - This session used local Git/GitHub operations and offline computations only. It made no external sports/Kalshi fetches, no connected-app writes, no credential use, and no orders. Incoming main contains separately generated demo artifacts; their account claims were not independently validated here.
 - No frozen signal, threshold, universe, spec file, settlement formula, or promotion threshold was changed. The report now reads bootstrap settings already present in the frozen specs; their current values are unchanged.
 - The chat-supplied Kalshi private key was not read, reproduced, or persisted. It is exposed and must be rotated before any account use.
@@ -12,12 +13,12 @@
 ## Repairs implemented
 
 1. **NBA freshness:** `pipeline/collectors/nba_cdn.py` measures schedule age at the schedule fetch's own `retrieved_at`, requires timezone-aware timestamps, accepts only ages 0–36 hours, and fails closed on future, naive, missing, malformed, or stale evidence. It does not use a later worker's wall clock as the age reference.
-2. **NBA regression handoff:** main PR #165 added a stale fixture with both timestamps at 2000-01-01. That payload is fresh *at retrieval* under the required contract. The fixture now retrieves at 2000-01-03, asserts a 48-hour age, and retains all fail-closed assertions. This is a fixture correction, not a production wall-clock gate or a weakened test; the semantic handoff is recorded in `COORDINATION.md`.
+2. **NBA regression handoff:** main PR #165 added a stale fixture with both timestamps at 2000-01-01, and a later main fixture asserted 37 hours from a worker clock even though its retrieval timestamp equaled `meta.time` (age zero at retrieval). Both payloads were fresh *at retrieval* under the required contract. The fixtures now use explicit retrieval times that make the asserted 48- and 37-hour ages true and retain every fail-closed assertion. These are fixture corrections, not a production wall-clock gate or weakened tests; the semantic handoff is recorded in `COORDINATION.md`.
 3. **Live console:** `scripts/build_live_console.py --check` rebuilds in memory, compares every derived field except its own generation timestamp, never writes in check mode, and fails on stale source hashes or values. The sports workflow rebuilds on every run because the demo summary, trades, and props board can change without a capture change, then runs the non-writing check before staging.
 4. **Replay close guard:** `marketlab/replay.py` rejects a qualifying entry at or after a recorded close (`entry_ts >= close_time`), including equality. Invalid close evidence fails closed; missing close evidence remains explicitly unverified rather than being assumed valid.
 5. **Settlement observation guard:** an explicit result observation at/before entry, or an unparsable observation timestamp, withholds grading and preserves the raw `observed_result` for review. Missing observation time is marked `UNVERIFIED_MISSING`; the independent audit cannot promote it. A resolution result cannot borrow a different snapshot result's timestamp.
-6. **Frozen report configuration:** `marketlab/report.py` now honors each spec's `min_bootstrap_n`, `bootstrap_resamples`, and `bootstrap_seed`. `marketlab.cli run --force` provides an explicit offline rebuild when code changes but input hashes do not; ordinary unchanged-input runs still skip and `--fetch` is never implied.
-7. **Independent audit and publication:** `research_validation/cluster_audit.py` recomputes arithmetic and validity diagnostics independently. `scripts/build_cluster_audit_page_775dff50.py` publishes a standalone, source-linked **Flagged for Review** page and data copies with a non-writing `--check`. Shared navigation and the existing shared flagged generator were not edited.
+6. **Frozen report configuration:** `marketlab/report.py` now honors each spec's `min_bootstrap_n`, `bootstrap_resamples`, and `bootstrap_seed`. `marketlab.cli run --force` provides an explicit offline rebuild when code changes but input hashes do not; ordinary unchanged-input runs still skip and `--fetch` is never implied. Optional `--replay-out` preserves the complete replay from the same run as the truncated report.
+7. **Independent audit and publication:** `research_validation/cluster_audit.py` recomputes arithmetic and validity diagnostics independently. `scripts/build_cluster_audit_page_775dff50.py` publishes a standalone, source-linked **Flagged for Review** page and data copies with a non-writing `--check`. It rejects null/malformed or report-mismatched provenance, stale coverage totals, and hard-coded historical counts. Shared navigation and the existing shared flagged generator were not edited.
 
 ## Controlled before/after comparison
 
@@ -47,14 +48,15 @@ The PnL change is **not** evidence that a strategy improved or became profitable
 | Legacy `marketlab/replay.py` from main | `8902672fc5940b0839e5a94e1bbe241def758d6cd0aebdf324026c715588407e` |
 | Durable legacy replay `data/review/marketlab_replay_before_775dff50.json` | `1fc878c9940032624fca28b07e1d763a1e38d1d5471cdc8aad832f3c2c986f28` |
 | Durable legacy report `data/review/marketlab_report_before_775dff50.json` | `123e40ec7aed912af8999d7521a378e16cec3c3586483e63423ca64c8823069a` |
-| Before audit `data/review/cluster_audit_775dff50_before.json` | `5a95c0d4ea8dd99e7e0005e02b9b23c6deeda477ab03437b82ac246ac62c38c2` |
-| After audit `data/review/cluster_audit_775dff50_after.json` | `8224774a137e14d3dc637e82503481726dda5853160f15b5092c33da5276d593` |
+| Before audit `data/review/cluster_audit_775dff50_before.json` | `509f3e060583bf058bf855fb1760eb8ea4b1ee379002a91ed60e588a3cce86db` |
+| Durable guarded replay `data/review/marketlab_replay_after_775dff50.json` | `1f043be9b12888410efae0f1e1b31962c77856eaf9513425fbfc442eb1dd55bd` |
+| After audit `data/review/cluster_audit_775dff50_after.json` | `2de9b13197b6f007fb6f428d9b0e9d8eb978624963f03fd0ea8721029d772ddd` |
 | Guarded `marketlab/replay.py` | `9c5f69c9df6d11f6a914f4c60aa09ecb7d2de96ef4cf6ca727e14be54e3fbb01` |
-| Regenerated `data/marketlab/report.json` and `docs/data/market_lab.json` | `1ca227ba4891fc64075352502889ab4ea2e832f30785b9b41c9beb9ded64a796` |
+| Regenerated `data/marketlab/report.json` and `docs/data/market_lab.json` | `b6096469a732f16d0d44538d0ae3cd151ba5354bfd01ced27a84da18fb3313df` |
 | Recorded resolutions input | `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590` |
-| Refreshed `docs/data/live_console.json` | `3bbc39d8a8fb10875bd3424f7c1d2b461a175a2edad18c29ae8c8b6a06ce21ee` |
+| Refreshed `docs/data/live_console.json` | `302528b3c295cd2b564e5feb2d9629b31b16694770bf9548a86a4cbb571c3411` |
 
-The after audit's replay-document hash is computed from the canonical in-memory replay and includes its replay timestamp; the durable before document is byte-preserved. The page summary carries canonical hashes for its published evidence copies.
+Both complete replay documents are byte-preserved. The after replay and report have the same `replayed_at` (`2026-12-18T23:15:25Z`); the after audit's report hash equals the regenerated report bytes, and both audits carry the same explicit 64-hex input fingerprint and validated code hashes. The page summary carries hashes for its published evidence copies.
 
 ## After-guard strategy diagnostics
 
@@ -81,21 +83,21 @@ Positive verified-subset values in three small samples do not establish an edge.
 
 ## Live derived console
 
-The console was rebuilt only from existing committed inputs; no live evidence was fetched to make a test pass. The freshness check passes. The current derived document records capture `2026-12-18T22:17:37Z`, demo summary `2026-12-18T22:45:03Z`, 48 markets, 4,230 history points, 19 recorded jumps, 50 resolutions, and 75 demo-trade rows. Four jump-history crosschecks remain unavailable; no causal attribution is made.
+The console was rebuilt only from existing committed inputs; no live evidence was fetched to make a test pass. The freshness check passes. The current derived document records capture `2026-12-18T22:17:37Z`, incoming demo summary `2026-12-18T22:54:25Z`, 48 markets, 4,230 history points, 19 recorded jumps, 50 resolutions, and 75 demo-trade rows. Four jump-history crosschecks remain unavailable; no causal attribution is made. The incoming demo summary's small-sample account claims are reproduced as sourced data, not independently authenticated or treated as profitability evidence by this session.
 
 ## Verification executed
 
 | Check | Result |
 |---|---|
-| `.venv/bin/python -m pytest tests/ python/tests -q` | **743 passed, 3 skipped, 15 subtests passed** |
-| Focused NBA/regression tests after fixture reconciliation | **27 passed** |
-| `node tools/smoke_pages.mjs` | **34/34 pages rendered cleanly**; new audit page: 8 tables, 46 rows |
+| `.venv/bin/python -m pytest tests/ python/tests -q` | **789 passed, 15 subtests passed; no skips reported** on the final post-`ba0923f` code/evidence tree |
+| Focused NBA/regression tests after both fixture reconciliations | **28 passed** |
+| `node tools/smoke_pages.mjs` | **35/35 pages rendered cleanly**; new audit page: 8 tables, 46 rows |
 | `node tools/smoke_signal_desk.mjs` | **11/11 pages rendered cleanly** |
 | `node --test relay/tests/engine.test.js` | **15/15 passed** |
-| Tracker and browser ledger checks | Passed; 23 ledger entries recomputed and matched |
-| `.venv/bin/python -m unittest discover -s tests -v` | **67 tests passed** |
-| `.venv/bin/python -m pipeline.cli check-site` | **34 pages, 32/32 JSON, 143 internal links, 0 secret hits, 10 preregistrations, gate honesty true** |
-| Independent `verify_session_83f3916d.py` row audit | **0 missing provenance rows**; 2,270 sourced, 23 flagged, 11 inherited-flagged, 3,368 derived |
+| Tracker and browser ledger checks | Passed; 48 capture markets rendered, synthetic data refused, and 23 ledger entries recomputed and matched |
+| `.venv/bin/python -m unittest discover -s tests -v` | **80 tests passed** |
+| `.venv/bin/python -m pipeline.cli check-site` | **35 pages, 33/33 JSON, 150 internal links, 0 secret hits, 10 preregistrations, gate honesty true** |
+| Independent `verify_session_83f3916d.py` row audit | **0 missing provenance rows**; 2,551 sourced, 29 flagged, 11 inherited-flagged, 3,368 derived |
 | `scripts/build_live_console.py --check` | Passed, non-writing |
 | `scripts/build_cluster_audit_page_775dff50.py --check` | Passed, non-writing |
 | `.venv/bin/python -m marketlab.cli verify-specs` | All four frozen specs verified |
@@ -103,7 +105,7 @@ The console was rebuilt only from existing committed inputs; no live evidence wa
 | `.venv/bin/python tools/falsify.py --quick --out /tmp/falsification_775dff50_ci.json` | Completed; calibrated-null arm accepted 0 strategies. Planted/generator arms are synthetic and are not real profitability evidence |
 | Static compilation, ledger, Signal Desk and legacy site checks | Passed |
 
-The full-suite result above was obtained after the NBA fixture reconciliation and before documentation-only finalization. No test was removed or weakened to obtain it.
+The full-suite result above was obtained after both NBA fixture reconciliations and the durable-provenance/publisher corrections. No test was removed or weakened to obtain it. The two CI-style site builders and quick falsification harness also passed at the earlier `c291428` checkpoint; the final `ba0923f` tree was additionally checked with the full suite, non-writing generators, site checker, and browser suites listed above.
 
 ## Flagged for Review / missing-information register
 

@@ -98,7 +98,7 @@ def test_run_fail_closed_on_network_error(tmp_path, monkeypatch):
 
 
 def _set_fixed_nba_clock(monkeypatch, value: str) -> None:
-    """Freeze the collector's wall clock without changing its freshness rule."""
+    """Freeze the collector clock; retrieval evidence remains explicit in fetches."""
     import pipeline.collectors.nba_cdn as mod
 
     fixed = datetime.fromisoformat(value)
@@ -111,13 +111,13 @@ def _set_fixed_nba_clock(monkeypatch, value: str) -> None:
     monkeypatch.setattr(mod, "datetime", FixedDateTime)
 
 
-def _successful_fetch(url):
+def _successful_fetch(url, retrieved_at="2026-12-17T00:00:00Z"):
     if "scheduleLeagueV2" in url:
         return Fetch(url=url, ok=True, status=200,
-                     retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
+                     retrieved_at=retrieved_at, sha256="abc123",
                      body=_schedule_body())
     return Fetch(url=url, ok=True, status=200,
-                 retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
+                 retrieved_at=retrieved_at, sha256="def456",
                  body=_box_body())
 
 
@@ -128,7 +128,10 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
 
-    summary = nba_run(fetch_fn=_successful_fetch, sleep_fn=lambda s: None)
+    summary = nba_run(
+        fetch_fn=lambda url: _successful_fetch(url, "2026-12-17T12:00:00Z"),
+        sleep_fn=lambda s: None,
+    )
     assert summary["new_verified"] == 1
     data = json.load(open(tmp_path / "nba_results.json"))
     assert len(data["rows"]) == 1
@@ -143,7 +146,12 @@ def test_run_rejects_stale_schedule_with_fixed_clock(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
 
-    summary = nba_run(fetch_fn=_successful_fetch, sleep_fn=lambda s: None)
+    # Same payload and age assertion, but retrieval really is 37h after meta.time.
+    # A later worker wall clock must not substitute for fetch provenance.
+    summary = nba_run(
+        fetch_fn=lambda url: _successful_fetch(url, "2026-12-18T13:00:00Z"),
+        sleep_fn=lambda s: None,
+    )
 
     assert summary["new_verified"] == 0
     assert summary["schedule_fresh"] is False
@@ -151,6 +159,8 @@ def test_run_rejects_stale_schedule_with_fixed_clock(tmp_path, monkeypatch):
     assert "stale" in summary["error"]
     data = json.load(open(tmp_path / "nba_results.json"))
     assert data["rows"] == []
+
+
 def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch):
     """A payload stale at retrieval must fail closed even when its game is final."""
     import pipeline.collectors.nba_cdn as mod
