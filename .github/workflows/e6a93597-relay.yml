@@ -17,11 +17,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry = report only; live = place order if signal; settle = poll public results only"
+        description: "dry = report only; live = place order if signal; settle = poll public results only; probe_dk = dump raw DK reader renders + parser diagnostics"
         required: true
         default: dry
         type: choice
-        options: [dry, live, settle]
+        options: [dry, live, settle, probe_dk]
       max:
         description: "max DK fetches for this cycle (1-3)"
         required: false
@@ -55,8 +55,69 @@ jobs:
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: DK reader probe (raw renders + parser diagnostics, no orders)
+        if: steps.mode.outputs.mode == 'probe_dk'
+        run: |
+          set -uo pipefail
+          node << 'JS'
+          const dk = require('./relay/api/dk.js');
+          const map = require('./relay/api/dk_event_map.json');
+          const fs = require('fs');
+          const rows = map.rows.filter((r) => r.league === 'NCAAF' && r.date === '2026-12-18');
+          const out = { session: 'arena/e6a93597', mode: 'probe_dk',
+            ts: new Date().toISOString(), rows: [], note: 'raw first 60KB of each reader render saved under data/demo_exec/dk_probe/' };
+          fs.mkdirSync('data/demo_exec/dk_probe', { recursive: true });
+          (async () => {
+            for (const row of rows) {
+              const rec = { kalshi_event: row.kalshi_event, slug: row.dk_slug, event_id: row.dk_event_id };
+              const target = `https://sportsbook.draftkings.com/event/${row.dk_slug}/${row.dk_event_id}?category=odds&subcategory=game-lines`;
+              const readerUrl = `https://r.jina.ai/${target}&cb=${Date.now()}`;
+              try {
+                const r = await fetch(readerUrl, { signal: AbortSignal.timeout(45000) });
+                rec.event_page_http = r.status;
+                const text = await r.text();
+                rec.event_page_bytes = text.length;
+                rec.event_page_has_moneyline_header = text.includes('Moneyline');
+                rec.event_page_anchor_away = text.indexOf(row.dk_away_anchor);
+                rec.event_page_anchor_home = text.indexOf(row.dk_home_anchor);
+                const needle = `/event/${row.dk_slug}/${row.dk_event_id}`;
+                let n = 0, i = text.indexOf(needle);
+                while (i >= 0) { n++; i = text.indexOf(needle, i + 1); }
+                rec.event_page_needle_count = n;
+                rec.parsed_event_page = dk.parseGameLines(text, row.dk_away_anchor, row.dk_home_anchor)
+                  || dk.parseCompactRow(text, row.dk_slug, row.dk_event_id);
+                fs.writeFileSync(`data/demo_exec/dk_probe/event_${row.kalshi_event}.md`,
+                  `<!-- source: ${readerUrl} fetched ${new Date().toISOString()} -->\n` + text.slice(0, 60000));
+              } catch (e) { rec.event_page_error = String(e && e.message ? e.message : e); }
+              const path = row.dk_source;
+              if (path) {
+                const sep = '?';
+                const pageUrl = `https://sportsbook.draftkings.com/${path}`;
+                const readerUrl2 = `https://r.jina.ai/${pageUrl}${sep}cb=${Date.now()}`;
+                try {
+                  const r = await fetch(readerUrl2, { signal: AbortSignal.timeout(45000) });
+                  rec.league_page_http = r.status;
+                  const text = await r.text();
+                  rec.league_page_bytes = text.length;
+                  const needle = `/event/${row.dk_slug}/${row.dk_event_id}`;
+                  let n = 0, i = text.indexOf(needle);
+                  while (i >= 0) { n++; i = text.indexOf(needle, i + 1); }
+                  rec.league_page_needle_count = n;
+                  rec.parsed_league_page = dk.parseWeekPage(text, row.dk_slug, row.dk_event_id);
+                  fs.writeFileSync(`data/demo_exec/dk_probe/league_${row.kalshi_event}.md`,
+                    `<!-- source: ${readerUrl2} fetched ${new Date().toISOString()} -->\n` + text.slice(0, 60000));
+                } catch (e) { rec.league_page_error = String(e && e.message ? e.message : e); }
+              }
+              out.rows.push(rec);
+              console.log(JSON.stringify(rec));
+            }
+            fs.writeFileSync('data/demo_exec/e6a93597_dk_probe_' + process.env.GITHUB_RUN_ID + '.json',
+              JSON.stringify(out, null, 1) + '\n');
+          })().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+          JS
+
       - name: Call relay execute (GET = deployed v16 contract; no credentials)
-        if: steps.mode.outputs.mode != 'settle'
+        if: steps.mode.outputs.mode != 'settle' && steps.mode.outputs.mode != 'probe_dk'
         env:
           MODE: ${{ steps.mode.outputs.mode }}
           MAXF: ${{ inputs.max }}
