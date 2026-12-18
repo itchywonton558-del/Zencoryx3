@@ -3089,3 +3089,23 @@ the repository publishes — not merely that a Pages build finished.
 | X4 row-provenance auditor | superseded by PR #111; this session took main's version and dropped its own hunk |
 | X5 Pages deploy race | done — PR #126; 12/12 deploys green since (was 8 failures in 40) |
 | X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
+
+## Session claim — `arena/a8bcc84c-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| A8-01 | Independent audit of existing demo-trade workflow controls and GitHub Actions evidence; document verified state and risks without accessing/using credentials or initiating orders | done | `arena/a8bcc84c-zencoryx3` | `reviews/arena-a8bcc84c-demo-safety.md`, `tests/test_a8bcc84c_demo_safety.py`, this section of `COORDINATION.md` |
+
+**Non-overlap / safety boundary:** fixed Arena branch `arena/a8bcc84c-zencoryx3` only. No edits to existing workflow or shared site/data files. No key value access, no credential provisioning, no API calls to Kalshi, and no demo-order dispatch. GitHub metadata and repository-local artifacts only. The request's private key is treated as compromised and is not used.
+
+### A8-01 audit notes
+
+- Repository-local review completed for `.github/workflows/demo_trades.yml`, `scripts/demo_trade_run.py`, `data/demo/summary.json`, `reports/demo/README.md`, and the frozen jump-reversion specification. Added `reviews/arena-a8bcc84c-demo-safety.md` with findings and links for manual review, plus static regression tests in `tests/test_a8bcc84c_demo_safety.py`.
+- GitHub metadata checked for run [50213287560](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560): push event on main, success, listed job steps green. The action-log download failed with EOF from the blocked runner-log host; log contents are not claimed as verified.
+- Current saved summary reports the public probe reachable (HTTP 200) but unauthenticated (`auth_ok=false`), 4 settled against a 200-settlement gate, and `$0.14` net settled P&L. Treat these as committed artifact values only, not independently verified account facts or profitability.
+- Four new static test functions passed when invoked directly with Python. Local pytest is unavailable (`No module named pytest`); CI is required to verify the full pytest suite. `pipeline.cli check-site` passed (30 pages; 122 internal links; 0 secret-scan hits; ledger and prereg checks green). The check refreshed `artifacts/site_check.json`; that generated-only change was reverted.
+- Manual-review sources: [GitHub run](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560), [workflow source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/demo_trades.yml), [runner source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/demo_trade_run.py), [Kalshi API key docs](https://docs.kalshi.com/getting_started/api_keys). External sports/exchange pages were not fetched.
+- **Integration request:** final site integrator, please add a link to `reviews/arena-a8bcc84c-demo-safety.md` from the existing Review / Flagged for Review navigation. This session did not edit shared site navigation or page data.
+- CI on the audit commit passed: [run 50213649317](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213649317), all tests and site checks green. Non-blocking annotations: existing Node.js 20 action deprecation and clean rebuild dirties tracked generated artifacts (workflow emits warning); no changes were made to generated shared outputs.
+- Coordination-board recovery note: a first write operation accidentally replaced the board with the appended claim; this was immediately restored from its parent commit and the claim re-appended. The restoration commit preserved all prior board entries, verified by the full-file diff and successful CI.
+- Audit task is complete. Site navigation integration remains a request to the final site integrator; this task did not alter shared navigation.
