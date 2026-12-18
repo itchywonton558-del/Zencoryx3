@@ -3643,7 +3643,7 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 
 | Task | Status | Owner | Files |
 |---|---|---|---|
-| Independent safety and evidence audit of automated demo execution and published claims; document reproducible findings and sources | in progress | arena-92c2b998 | `reports/audit-2026-12-18-92c2b998.md`, this session's coordination section |
+| Independent safety and evidence audit of automated demo execution and published claims; document reproducible findings and sources | done | arena-92c2b998 | `reports/audit-2026-12-18-92c2b998.md`, this session's coordination section |
 
 Scope excludes files claimed by other sessions and all shared site outputs. Requests for integration will be logged here. No credentials or orders will be used during the audit.
 
