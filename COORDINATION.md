@@ -3996,3 +3996,13 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
   (family lag-1 autocorrelation, post-jump reversion probe, jump-by-hour, volatility term
   structure), `data/marketlab/time_price_stats.json`, `reports/time-price/2026-12-18.md`,
   `tests/test_time_price_analysis.py`. Nav keeps the study page's entry (duplicate link removed).
+
+## Session claim — `arena/e6ecab9d-zencoryx3` (2026-12-18)
+
+**E6C-0 | Final integration sweep: verify the combined tree, merge green PRs, rebuild site data, PR → main, merge, confirm GitHub Pages, record here | in progress | arena-e6ecab9d | this section, regenerated `docs/data/*.json` + `data/morning/report-*.json` (build outputs only), integration PR** |
+
+Claim recorded before work (append-only; no other session's section edited). Fixed Arena branch: `arena/e6ecab9d-zencoryx3`, base `a8af2f9`, rebased onto `origin/main` (`c291428` at claim time).
+
+**Scope boundaries:** no edits to other sessions' claimed source scopes (`pipeline/**` feature code, `relay/**`, `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, workflows owned by open PRs, `docs/*.html` authored pages, `docs/assets/js/*`). Shared nav/index untouched unless a merged PR already changed it. No credentials read or used; the chat-pasted Kalshi key remains compromised and unused. No orders placed.
+
+**Baseline at claim:** `python3 -m pytest tests/ python/tests -q` → **706 passed, 3 skipped, 15 subtests** on the rebased tree (after PRs #163/#165/#168/#169 landed: stale live-console fix, NBA fixture clock pin, demo-safety probe generalization). `pipeline.cli check-site` → ok (33 pages, ledger ok, prereg_verified 10, gate_honesty true). `pipeline.cli build` runs clean; regenerated outputs carry the honest gate results (injury_reports_stored 20→31, strategies_preregistered 8→10 from merged sessions' inputs; datasets_publishable recomputed 1→0 by the freshness gates — recorded, not suppressed).
