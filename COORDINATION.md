@@ -3544,3 +3544,16 @@ Tests at close: **652 passed, 15 subtests passed**. Site verified by reading it:
 | CI | GitHub `tests + site checks` passed on PR head `86b9c58` (run [50215816997](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215816997)); the Vercel context failed with the non-required `upgradeToPro=build-rate-limit` status. No Vercel connector/project was used. |
 | Pages | Post-merge GitHub Pages workflow [50216101776](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50216101776) completed successfully. GitHub-hosted deployed-content probe [50216659274](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50216659274) passed for commit `58fb76c`. At the later API check a newer build `c550958` was still in progress; public `github.io` content was not directly fetchable in this sandbox. |
 | Integration follow-up | This post-merge record for PR #147 is included in a follow-up documentation PR from the same assigned branch; no other branch is created or pushed. |
+
+## Session arena-176d26d3 — second claim: prop coverage (F5)
+
+**F5 | Props-board starvation fix — capture publishes only 8 prop markets, all NFL, so the 9-of-10 board can never reach the leagues that have verified logs | in progress | arena-176d26d3 | `scripts/kalshi_sports.py`, `tests/test_kalshi_sports.py`, `.github/workflows/kalshi_sports.yml` (flags only), `reports/verification-2026-12-18-176d26d3.md` (append), this section**
+
+Evidence for the defect (committed, not inferred):
+- `docs/data/kalshi_sports.json` @ 2026-12-18T03:39Z → `counts.props_published: 8`, `truncation.props_tradable: 211`, `top_props: 8`, `prop_selection_shortfalls: ["ncaaf","ncaab","ncaawb"]`; only league with prop rows is `nfl` (7 KXNFLRECYDS + 1 KXNBAPTS).
+- `docs/data/props_board.json` @ 2026-12-18T02:59:32Z → 8 rows, all NFL, every row `insufficient_evidence` with flag `no verified nfl game-log feed: streak not computable`; 0 candidates, 0 parlay cards.
+- `data/game_logs/` holds `nba` only (10,109 rows). NBA player-prop series exist and answer 200 (`series_status`: KXNBAPTS, KXNBAREB, KXNBAAST, KXNBAPRA) and the capture saw 211 tradable props, yet the 8-slot cap means almost none of the NBA props that *can* be scored are ever published.
+
+Scope of the fix: publish a player-diverse prop set instead of the top 8 by volume (one slot per core league, then round-robin over distinct players, then rank fill), and raise the default caps (`top` 12→16, `top` 20→32 for props). No rule, gate, threshold, preregistration, price or settlement semantics change; no credential use; no orders.
+
+**Non-overlap:** not editing `pipeline/**`, `relay/**`, `scripts/build_props_board.py`, `docs/data/*.json`, `docs/**`, or any other session's workflow. `scripts/kalshi_sports.py` is carried in earlier sections only as a "not editing" statement, never as an active claim.
