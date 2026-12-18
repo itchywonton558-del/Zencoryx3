@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade analytics · Zencoryx3</title>
+<meta name="description" content="Demo trading loop: every recorded trade categorized by type (direction, price band, gap band, market family, writer) with evidence classes and verified outcomes only — no profit claims.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Markets · performance</p>
+    <h1>Trade analytics — categories of trade</h1>
+    <p class="lede">
+      Every record in the demo trading log, categorized by the <em>type</em> of trade using the
+      recorded time-price features (jump direction, price band, observation gap, market family).
+      Outcome numbers appear only over rows with a <strong>verified settlement</strong>; unfilled,
+      resting and rejected rows are picks, not trades, and never enter performance. Local P&amp;L
+      sums are labelled local arithmetic — the account itself is not independently verified
+      (account_verified=false) and nothing here is a profitability claim.
+    </p>
+  </section>
+
+  <div id="ta-banner"></div>
+  <div class="grid cols-4" id="ta-stats" style="margin-bottom:16px"></div>
+
+  <h2>Evidence classes</h2>
+  <div id="ta-evidence"></div>
+
+  <h2>Trade types</h2>
+  <p class="prose">Each dimension is computed from the record itself; null features land in
+    <code>unknown</code>, never inferred.</p>
+  <div id="ta-direction"></div>
+  <div id="ta-price" style="margin-top:12px"></div>
+  <div id="ta-gap" style="margin-top:12px"></div>
+  <div id="ta-family" style="margin-top:12px"></div>
+  <div id="ta-writer" style="margin-top:12px"></div>
+
+  <h2>Verified outcome rows (settlement-source linked)</h2>
+  <div id="ta-verified"></div>
+
+  <h2>Flags for review</h2>
+  <div id="ta-flags"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async () => {
+  try {
+    const d = await Z.data("trade_analytics.json");
+    Z.banner(Z.q("ta-banner"), {
+      tone: "sim",
+      title: `${d.source_rows} recorded rows · ${Object.values(d.evidence_classes).reduce((a,b)=>a+b,0)} classified · verified outcomes: ${(d.verified_outcome_rows||[]).length}`,
+      items: [
+        "Outcome statistics only over settled rows with settlement_source evidence (verified).",
+        d.stamps.note,
+        "Flags below (legacy endpoint usage, missing time-price features) are published for review, not silently patched.",
+      ],
+    });
+    Z.stats(Z.q("ta-stats"), [
+      { label: "Rows", value: d.source_rows },
+      { label: "Settled-verified", value: d.evidence_classes["settled-verified"] || 0, sub: "only these carry outcomes" },
+      { label: "Resting", value: d.evidence_classes["resting"] || 0 },
+      { label: "No-fill / rejected", value: (d.evidence_classes["no-fill"] || 0) + (d.evidence_classes["rejected-observe"] || 0) },
+    ]);
+
+    Z.table(Z.q("ta-evidence"), {
+      rows: Object.entries(d.evidence_classes).map(([k, v]) => ({ cls: k, rows: v })),
+      columns: [{ key: "cls", label: "Evidence class" }, { key: "rows", label: "Rows", num: true }],
+    });
+
+    const typeTable = (id, dim, label) => Z.table(Z.q(id), {
+      rows: Object.entries(d.by_type[dim]).map(([k, v]) => ({ type: k, ...v })),
+      columns: [
+        { key: "type", label: label },
+        { key: "rows", label: "Rows", num: true },
+        { key: "verified_outcomes", label: "Verified n", num: true },
+        { key: "verified_wins", label: "W", num: true },
+        { key: "verified_losses", label: "L", num: true },
+        { key: "verified_win_rate", label: "Win rate", num: true, render: (r) => r.verified_win_rate == null ? Z.badge("unverified", "no verified n") : Z.fmt.pct(r.verified_win_rate) },
+        { key: "local_pnl_usd_sum", label: "Local P&L (USD)", num: true, render: (r) => r.local_pnl_usd_sum == null ? null : Z.fmt.usd(r.local_pnl_usd_sum), sub: (r) => "local arithmetic — not authenticated" },
+      ],
+    });
+    typeTable("ta-direction", "direction", "Direction (jump fade)");
+    typeTable("ta-price", "price_band", "Price band");
+    typeTable("ta-gap", "gap_band", "Observation gap");
+    typeTable("ta-family", "family", "Market family");
+    typeTable("ta-writer", "writer", "Log writer");
+
+    Z.table(Z.q("ta-verified"), {
+      rows: d.verified_outcome_rows || [],
+      empty: "No verified outcomes recorded yet.",
+      columns: [
+        { key: "ts", label: "When", mono: true, render: (r) => Z.fmt.ts(r.ts) },
+        { key: "ticker", label: "Market", render: (r) => Z.link(r.source, r.ticker) },
+        { key: "family", label: "Family" },
+        { key: "direction", label: "Type" },
+        { key: "price_band", label: "Band" },
+        { key: "gap_band", label: "Gap" },
+        { key: "won", label: "Outcome", render: (r) => r.won === 1 ? Z.badge("verified", "won") : Z.badge("FLAGGED", "lost") },
+        { key: "pnl_usd", label: "Local P&L", num: true, render: (r) => r.pnl_usd == null ? null : Z.fmt.usd(r.pnl_usd) },
+        { key: "pick_hash", label: "Ledger hash", mono: true, render: (r) => Z.fmt.short(r.pick_hash, 12) },
+      ],
+    });
+
+    Z.table(Z.q("ta-flags"), {
+      rows: d.flags || [],
+      columns: [
+        { key: "id", label: "Flag", mono: true },
+        { key: "what", label: "What" },
+        { key: "rows", label: "Rows", num: true },
+        { key: "source", label: "Source", mono: true },
+      ],
+    });
+  } catch (e) {
+    Z.fail(Z.q("ta-banner"), e);
+  }
+})();
+</script>
+</body>
+</html>

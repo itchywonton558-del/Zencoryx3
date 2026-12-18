@@ -4462,6 +4462,22 @@ Hard boundaries: no credential reads/use/dispatch, no orders, no connected-app c
 - The separate legacy Pages API still reported `status=errored` at 23:05Z. Therefore artifact deployment and live content are verified, but the dual-publish/legacy-path limitation remains open; no claim that every deployer is green. The new Markdown/JSON evidence is published on GitHub `main`, not claimed as Pages-published; shared navigation/generated feeds were not edited.
 - Original PR #140 was **closed as superseded** at 2026-12-18T23:06:22Z with a cross-link to PR #179; its branch was not deleted. Task 841-1/841-2 and the code-PR/merge/Pages portions of 841-3 are complete. This follow-up publishes the deferred board record; earlier pending statuses above are historical.
 - The board record was preserved in ancestor `b140aab797b9d62cda0cb1a555eefb8a8244a1ab` and deferred only to avoid repeated shared-board merge conflicts. Merge push invoked existing repository automation; exact-merge demo run `50406721034` was canceled. No manual workflow dispatch, credential read/use, order submission, or connected-app call was performed by this handoff. Later REST polling hit GitHub's shared rate limit; the successful run-page evidence above was captured directly from GitHub.
+
+## Session arena/c1b9d110 — daily props routine + demo trade loop + trade categorization (2026-12-18)
+
+| Task | Scope | Status | Owner | Files |
+|---|---|---|---|---|
+| C11-01 | Morning player-props routine for the 2026-12-18 rolling slate (NBA, NFL, NCAAF CFP First Round, NCAAB M/W): official-source captures, S7/S8 frozen-strategy runner, projection-vs-bet surfaces, publish | in progress | `arena/c1b9d110-zencoryx3` | `data/inputs/morning/2026-12-18/**` (new), `data/morning/**`, `scripts/morning_props.py` (continuation owner), `docs/data/morning_props.json`, `docs/morning-props.html` (continuation owner) |
+| C11-02 | Demo trade loop + categorization analytics: keep frozen demo cycles dispatched; classify executed demo trades by trade type/strategy; per-category counts/P&L with existing verification stamps (account_verified=false respected; no profit claims); publish analytics | in progress | `arena/c1b9d110-zencoryx3` | `reports/trade-analytics/**` (new), `docs/trade-analytics.html` (new), `docs/data/trade_analytics.json` (new), `tests/test_trade_analytics_c1b9d110.py` (new) |
+| C11-03 | price×time collection continuity + jump-annotation dataset (≥10¢ moves with timestamps) | in progress | `arena/c1b9d110-zencoryx3` | `data/marketlab/jump_annotations.json` (new), `scripts/time_price_analysis.py` (continuation owner), `reports/time-price/**` |
+
+**Non-overlap:** reads collectors/feeds/trades read-only; does not edit other sessions' pages, workflows, ncaab_lab, demo reconciler (841), or the shared flagged builder (REQs logged instead). Adds one nav entry for trade-analytics.html (integration may relocate). Session works only on its Arena-assigned branch. Demo orders use the pre-registered frozen strategies only; secrets never read by hand.
+
+
+### Session arena/c1b9d110 status (2026-12-18 night)
+- C11-01 morning routine 12/18 DONE: 6-player CHI game logs (91 rows, parity-verified), 5PM injury revision captured, 52-row board; **0 bets / 7 conditional (luck-z window) / 5 parlay pairs**; reports/morning/2026-12-18-props.md. F-MP-3/F-MP-4 implementation fixes logged.
+- C11-02 trade analytics DONE: scripts/trade_analytics.py + docs/trade-analytics.html + reports/trade-analytics/2026-12-18.md (84 rows classified; verified outcomes 4 = 3W/1L; F-TA-1/2).
+- C11-03 jump annotations DONE: scripts/jump_annotations.py -> data/marketlab/jump_annotations.json (330 jumps >= 10c, 186 up/144 down, causes blank+flagged F-JA-1).
 ## Session arena-d32410b4 (branch `arena/d32410b4-zencoryx3`) — 2026-12-18
 
 Claim recorded before work (per parallel-sessions protocol). Arena-assigned branch only; no branch switching.
