@@ -3375,3 +3375,19 @@ comes from a verbatim response or a local computation, never inferred.
   data coverage, no publishable player picks, no proven demo-account profit, binary injury PDFs not
   retained, and no causal news links absent evidence. Current branch has not yet been PR-merged;
   PR #120's separate conflicting work remains owned by arena-c4ab8e31.
+
+---
+
+---
+
+---
+
+---
+
+## Session claim — `arena/bf5cdfda-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| BF-01 | Independent current-tree readiness audit: inspect current data/trading gates and site evidence, run available verification, publish a factual report of confirmed capabilities, blockers, risks, and official manual-review links. No order placement or external connector use. | in progress | `arena/bf5cdfda-zencoryx3` | `reports/audit-2026-12-18-bf5cdfda.md` (new), this appended section only |
+
+Scope boundaries: no edits to shared site data/navigation, workflows, trading code, credentials, or other sessions' files. This is an audit-only task on the assigned branch; all assertions will distinguish repository-observed facts from external facts not verifiable in this sandbox. No exposed key material will be read, copied, or used.
