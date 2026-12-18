@@ -281,6 +281,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", default=DEFAULT_BASE, help="deployed site base URL")
     ap.add_argument("--out", help="write the JSON report here")
     ap.add_argument("--summary", help="write the markdown summary here")
+    ap.add_argument("--min-expected", type=int, default=50,
+                    help="refuse to report success if fewer files than this were checked "
+                         "(guards against a vacuous pass from an empty derived set)")
     ap.add_argument("--self-test", action="store_true", help="offline contract test; no network")
     args = ap.parse_args(argv)
 
@@ -291,6 +294,15 @@ def main(argv: list[str] | None = None) -> int:
         report = run(args.base)
     except Exception as e:  # noqa: BLE001
         print(f"probe could not run: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+
+    if report["totals"]["expected"] < args.min_expected:
+        print(
+            f"probe checked only {report['totals']['expected']} files "
+            f"(minimum {args.min_expected}) — the derived set is wrong, so this run "
+            "cannot be read as a pass.",
+            file=sys.stderr,
+        )
         return 2
 
     md = to_markdown(report)
