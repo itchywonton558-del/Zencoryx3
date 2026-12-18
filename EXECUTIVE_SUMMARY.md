@@ -183,3 +183,47 @@ beyond rotating the Kalshi key and reviewing flagged items.
   jsdom smoke test renders all 26 pages cleanly including the two touched pages.
 - **Still 0 picks published, still by design.** No profitability claim anywhere. The chat-exposed
   Kalshi private key remains outside the repo and must be rotated by the owner (Q14).
+
+## Session update — 2026-12-18 01:15–02:00Z (`arena/531ef79b`) — morning props engine + strategy evidence
+
+- **The 9-of-10 club is now computable, not a rule.** `scripts/morning_props_check.py` reads the
+  official NBA game logs (10,109 rows, each with its box-score URL + payload SHA-256) and
+  publishes `docs/data/game_logs.json` in the contract the props page consumes: one row per
+  player per game with the line and a cleared flag. **Line definition (stated on every row):**
+  the market's own strike applied to recent games — "cleared tonight's line in 9 of his last 10" —
+  because no historical bookmaker line feed exists in this repo (F-06) and none is invented.
+- **First real club + first real abstention (capture 2026-12-17T15:35Z):** Caleb Martin 2+ REB
+  (10/10), Kingston Flemings 2+ REB (9/10), Cameron Johnson 2+ REB (9/10) — and **zero bets**,
+  because the conservative two-estimator probability did not beat the ask by the frozen 5¢ bar
+  (and the quotes were already in-game; the new price-context gate refuses those). A hot streak
+  is not a bet when the market prices it higher than the model. The posting rule held.
+- **Two independent estimators, disagreement as the headline** (per the research brief):
+  E1 = empirical-Bayes clear rate with a 90% Wilson lower bound; E2 = method-of-moments negative
+  binomial season survival. `conservative_p = min(Wilson-low(E1), E2)`; |E1−E2| is published as
+  the primary confidence signal and anything above 0.15 refuses publication.
+- **Out-of-sample validation on real settled Kalshi props:** model Brier **0.174 vs 0.212**
+  base-rate (46 markets, capture 15:35Z) and **0.186 vs 0.234** (32 markets, capture 01:44Z) —
+  fitted only on games strictly before each market's game date. Small samples; reported as such
+  (`data/site/props_model_validation.json`, per-row market URLs).
+- **Strategy pre-registration before any bet:** `prereg/S7_props_two_estimator.json` frozen
+  2026-12-18T01:37:44Z (hash `30880318…`) — signal, thresholds (edge ≥ 5¢, disagreement ≤ 0.15,
+  ≥ 10 games), universe, fee model, settlement rule. The forward paper loop seals qualifying
+  picks into a hash-chained ledger (`data/paper/props_edge_ledger.jsonl`) and settles **only**
+  from official box scores; tonight: 0 qualified → 0 sealed (ledger verified).
+- **Honest performance state:** no strategy has made money yet. Marketlab RECORDED-REPLAY:
+  1,169 trades, 263 graded, −10.96% ROI after fees — the machinery does not invent profit where
+  none exists. Promotion gate stays closed at 200 settlements. Full critique (in-game quote
+  contamination, estimator dependence, line-definition risk, multiple looks):
+  `reports/strategy_lab_531ef79b.md`.
+- **CI defect found and fixed:** `tools/assert_kalshi_tracker.mjs` required the SIMULATED tier
+  whenever a synthetic fixture replaced the capture — an invariant that predates the LIVE
+  workflow snapshot (`docs/data/live/markets.json`). It was failing the Kalshi capture workflow
+  on any tree containing a live snapshot. Fixed to accept a labelled lower tier (SIMULATED or
+  LIVE demo feed) while keeping the strict half: a fixture is never labelled REAL. Capture
+  workflow green afterwards (run 50203556550).
+- **Verification:** 510/510 tests pass (9 new contract tests incl. a seal→settle→PnL round trip);
+  `pipeline.cli check-site` ok (28 pages, 8 pre-registrations verified, ledger 23 entries,
+  gate_honesty true); jsdom smoke renders props.html (3 tables, 19 rows) with the new model
+  columns, the 9-of-10 badges and the ρ-vs-naive parlay quotes.
+- **Still required from the owner:** rotate the chat-exposed Kalshi key (F-03/Q14). It is in no
+  file, log, workflow or page. No authenticated Kalshi call was made this session.

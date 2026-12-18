@@ -108,3 +108,30 @@ A "Demo trades (Kalshi demo exchange)" workflow was observed dispatching at 03:5
 `arena-ad1e66d8` (D1–D4). *Needed:* confirmation of its fill policy, order sizes, and whether its
 results will land in the shared portfolio/performance surfaces so they are not double-counted
 against the paper-trading numbers reported here.
+
+## Q16. NFL and NCAA game logs: which collector extends first?
+
+The props engine already emits blank+flagged rows for KXNFL*/KXNCAAF*/KXNCAAB*/KXNCAAWB* prop
+markets (8 NFL receiving-yards props on the 01:44Z capture) because this repo has **no verified
+game logs** for those leagues. *Needed:* a decision on the source order (official NFL box scores
+at nfl.com vs NCAA official pages at ncaa.com) and one runner cycle per source to measure what
+the pages actually return to GitHub runners (cf. `data/verification/runner_sources_probe.json`).
+The engine needs no code change when the logs land. (Numbering note: the site's
+questions page carries its own Q15 — flagged-queue review ownership — so this session's
+additions start at Q16 on both surfaces.)
+
+## Q17. Confirm the price-context gate policy for in-game quotes.
+
+The 2026-12-17 slate exposed the problem: props captured after tip carry LIVE prices that no
+pre-game model can beat. The engine now refuses any quote whose `occurrence_datetime` has
+passed and publishes the refusal reason. *Needed:* confirmation that (a) the morning pass should
+run pre-game only, and (b) in-game trading (if ever wanted) is a separate, separately
+pre-registered strategy — not a silent extension of S7.
+
+## Q18. Promotion-gate accounting: which ledger counts toward 200 settlements?
+
+S7's paper ledger (`data/paper/props_edge_ledger.jsonl`), the marketlab replay (263 graded
+RECORDED-REPLAY rows) and the demo account (2 settled DEMO orders) are three different data
+classes. *Needed:* a ruling that the promotion gate counts only hash-chained paper settlements
+from pre-registered strategies (my assumption in `reports/strategy_lab_531ef79b.md` §6), so a
+replay's graded rows cannot be mistaken for a track record.
