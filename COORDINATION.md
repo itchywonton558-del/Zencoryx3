@@ -2001,3 +2001,35 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+---
+
+## Session `arena/6b9b4e7e-zencoryx3` — 2026-12-18 (CI repair + verification)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/6b9b4e7e-zencoryx3` (fixed Arena branch; no alternate branch/worktree) |
+| Base commit | `b51d708748c5a25a8084d644943625dbfd3b9825` (`main`) |
+| Session ID | `arena-6b9b4e7e` |
+| Rules | GitHub only; no connector writes; no credential material written, echoed, or used |
+
+### Claim (pushed before any file change)
+
+| # | Task | Status | File scope |
+|---|---|---|---|
+| X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
+| X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
+| X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+
+### Why X1 is free of other claims
+`tools/assert_kalshi_tracker.mjs` and `.github/workflows/kalshi_sports.yml` are not in any open
+claim in this board (checked open PRs #23, #31, #34, #42, #53, #70, #95 file lists at claim time).
+No other session's scope is edited.
+
+### Log
+- 2026-12-18 (6b9b4e7e): Read the board. Baseline: `origin/main` = `b51d708` (single squashed
+  commit), my branch at the same commit, Pages `built`. Reproduced the failure locally end to end:
+  `python tools/fixture_kalshi_sports.py && node tools/smoke_pages.mjs live-sports.html &&
+  node tools/assert_live_sports.mjs && node tools/assert_kalshi_tracker.mjs` → first three pass,
+  `assert_kalshi_tracker` fails with `FAIL fixture/placeholder capture must fall back to the
+  SIMULATED tier (got: "LIVE demo feed")`.
