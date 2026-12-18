@@ -4156,6 +4156,18 @@ files or left blank and flagged; no value is inferred; data class is `RECORDED-O
   exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
   materially improve every time-based analysis, including this one. Logged, not edited.
 
+### RP-3 integration record — `arena/68a699b8-zencoryx3` (2026-12-18)
+
+| Item | Result |
+|---|---|
+| PR | [#186](https://github.com/itchywonton558-del/Zencoryx3/pull/186) (`arena/68a699b8-zencoryx3` → `main`) — *Time–price robustness study: spread, jumps, time-of-day and confound controls on recorded Kalshi data* |
+| Merge | **MERGED** 2026-12-18T23:15:12Z, merge commit `d02de13a61dcf64e1a7152a4ba3972c289c58256` (`gh pr merge 186 --merge`, no `--auto`) |
+| CI | `tests + site checks` **SUCCESS** on every head of the PR (50407521401 for `d5f120c`, then `6ff57b4` and `d873955`; run IDs for the last two not retrieved — GitHub Actions API returned HTTP 403 rate-limit at 23:19Z). `Verify preregistration and offline replays` **pass**. `Vercel` check **FAILURE** is the repo-wide non-required external `upgradeToPro=build-rate-limit` status; no Vercel project or connector was used by this session. |
+| Conflicts | Main advanced three times during publishing (`722e1ce → 5b992b5 → 3f8a0f9 → 9b50ba1`). Every conflict was `COORDINATION.md` only; resolved by **union** each time (both boards retained, markers verified 0, my section verified present once). No other session's work discarded. |
+| Pages | `https://itchywonton558-del.github.io/Zencoryx3/` — GitHub Pages build API reported **`built`** (commit `605dda2`, no error) at 2026-12-18T23:19Z, after the merge. The automatic `pages_probe.yml` (`workflow_run` on every deploy) could not be queried: Actions API rate-limited (HTTP 403). The sandbox cannot open `*.github.io` (egress), so browser-level confirmation of the new page is recorded as **not performed here** — same limitation every session has logged. |
+| Local verification at publish | `pytest tests/ python/tests -q` → **822 passed, 15 subtests** · `pipeline.cli check-site` ok (**36 pages**, 0 secret hits, ledger 23 entries, prereg 10, gate honesty true) · `node tools/smoke_pages.mjs` → **all 36 pages render** (incl. `time-price-robustness.html`) · `scripts/time_price_robustness.py --check` → document matches a fresh build · full local CI battery EXIT=0 (details: `reports/verification-2026-12-18-68a699b8.md` §7). |
+| Follow-up | This post-merge record ships in a documentation-only PR from the same assigned branch (no branch created or pushed other than `arena/68a699b8-zencoryx3`). |
+
 ### Log
 - 2026-12-18 (68a699b8): Claim pushed at `1229301` base. Repo is a shallow (depth-1) clone of
   `origin/main`; main advanced during the session, resolved by fetch + rebase as needed.
@@ -4530,3 +4542,31 @@ PR #166 remains open pending fresh required checks after latest-main conflict re
 
 - PR #182 base advanced to `131b106` with a scheduled time/price rebuild. Merged latest main and preserved its capture record plus the PR #164 result. Shared conflict resolved by union; test reruns on the synchronized branch.
 - Pre-push rebase after `131b106` conflicted while replaying another already-merged temporal-price claim (`f114db9`). Aborted, preserving merge `33d29cb`; remote feature ref is an ancestor. The fast-forward push keeps all coordination records.
+
+## Session arena-bde4e134 (branch `arena/bde4e134-zencoryx3`) — 2026-12-18
+
+Claim recorded before any edit (parallel-sessions protocol). Arena-assigned branch only; no branch switching.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| B1 | Make the morning props engine league-aware instead of NBA-only: it currently emits a *now-false* reason ("game logs cover NBA only") although verified logs exist for NFL/NCAAF/NCAAB-M/NCAAB-W, and it is never run on a schedule so `docs/data/game_logs.json` is stuck at 0 players and `docs/data/props_9of10.json` is ~20 h stale | in progress | arena-bde4e134 | `scripts/morning_props_check.py`, `tests/test_morning_props_check.py`, `docs/data/game_logs.json`, `docs/data/props_9of10.json`, `data/site/props_9of10.json`, `data/site/props_model_validation.json`, `data/site/props_passes.jsonl`, `data/paper/props_edge_ledger.jsonl`, a new `.github/workflows/props_morning.yml`, `reports/morning-props-2026-12-18-bde4e134.md` (new), this section |
+
+**Evidence (committed, verified this session — nothing inferred):**
+- `scripts/morning_props_check.py` `load_game_logs()` globs **only** `data/game_logs/nba/*.jsonl`; every other league falls through to `NO_LOGS_SERIES_PREFIX` and is stamped `verdict: blank` with the reason `"no verified game logs for <series> in this repository (game logs cover NBA only) …"` (script lines ~108, ~318). That sentence is now **factually wrong**: `data/game_logs/` holds nba 58 files / 10,185 rows, nfl 4 / 427, ncaaf 2 / 73, ncaab_m 47 / 49,216, ncaab_w 48 / 47,641; NCAAB-M has 2,675 players with ≥10 games, NCAAB-W 2,826, NCAAF 0 (53 players, 1 game each), NFL 0 (300 players, max 2 games).
+- `docs/data/game_logs.json` on `main` is the stale 0-player document (`generated_at 2026-12-18T02:07:00Z`, `counts {players 0, games_rows 0}`), and `docs/data/props_9of10.json` is likewise from 02:07Z (`markets_scanned 8`), while the live capture `docs/data/kalshi_sports.json` @22:17Z carries **32** prop markets (27 `KXNBAPTS` + 5 `KXNFLRECYDS`). The only writer of both documents is `scripts/morning_props_check.py`, and **no workflow schedules it** (`grep -rn morning_props_check .github/` → empty).
+
+**Scope of B1 (fail-closed, no rule/price/ledger semantics changed):**
+1. `load_game_logs()` reads all five league directories, tagging each row with its league; player matching stays exact-normalised-name **only** (`norm_name`), with the NFL `F.Last` abbreviation form matched *only* when the alias is unambiguous across the league (NFL: 299/299 aliases unique; NCAAF: full-name uppercase, 0 collisions; NCAAB collisions stay unmatched with an explicit reason). Never guess.
+2. Add per-league stat mapping so the pre-registered S7 series become computable where the logs actually support them: `KXNFLRECYDS→rec_yds`, `KXNFLPASSYDS→pass_yds`, `KXNFLRUSHYDS→rush_yds`, `KXNCAAFRECYDS/KXNCAAFPASSYDS/KXNCAAFRUSHYDS` equivalents, and NCAAB points/rebounds/assists when such a series exists. Rows whose league still lacks `>= MIN_GAMES` verified logs must stay **blank with the true reason** ("only N verified nfl game logs for <player>, need 10") — e.g. tonight's five NFL receiving props (M.Hibner 1 game, M.Pittman 1, R.Dowdle 2, G.Bernard 1, J.Cuevas 1) stay blank, and the script must say *why* accurately.
+3. Keep every invariant the tests pin: threshold parsing, `cleared = stat >= threshold`, 9-of-10 rule, E1/E2, rho shrinkage, source-URL-or-reason on every row, ledger chain, `verified: false` on the projection surface, `picks` untouched.
+4. Wire a **read-only, no-credential, no-order** scheduled workflow `props_morning.yml` (cron in the US-morning window + `workflow_dispatch`) that runs the script, `--check`-style validation, the offline tests, the row auditor (missing == 0) and the jsdom smoke for `props.html`, commits only the regenerated JSON with `[skip ci]`, and dispatches `pages.yml`. It must contain **no** `secrets.`, no Kalshi key, no order path.
+
+**Non-overlap:** not editing `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, `pipeline/core/streaks.py`, `docs/data/props_board.json`, `docs/assets/js/*`, `relay/**`, `pipeline/**` (except reading), `data/demo*/**`, `tests/test_nba_cdn.py`, `tests/test_a8bcc84c_demo_safety.py` (owned by d32410b4 / 8d976aed / 39c0422e), any `docs/*.html`, `LIMITATIONS.md`, or `prereg/**` (S7 stays frozen; changing its universe would require a new strategy id, which this task deliberately does not do — it only makes the frozen universe computable where logs exist).
+
+**Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
+
+**Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
+
+### Follow-up PR sync (816c369)
+
+- The coordination-only record PR #182 base advanced to `816c369` during CI. Merged latest main; all new session notes are retained via union. Only this documentation PR remains to integrate.
