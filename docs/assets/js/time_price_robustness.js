@@ -119,7 +119,7 @@
     const cf = DOC.confounds_and_robustness || {};
     const card = Z.el("div", { class: "card" });
     card.appendChild(Z.el("p", { class: "prose", text: cf.why || "" }));
-    const ul = Z.el("ul", { class: "check-list" });
+    const ul = Z.el("ul", { class: "tp-list" });
     (cf.reading || []).forEach((t) => ul.appendChild(Z.el("li", { text: t })));
     card.appendChild(ul);
     host.appendChild(card);
@@ -258,7 +258,7 @@
     const host = Z.q("tp-limitations");
     if (!host) return;
     host.textContent = "";
-    const ul = Z.el("ul", { class: "check-list" });
+    const ul = Z.el("ul", { class: "tp-list" });
     (DOC.limitations || []).forEach((t) => ul.appendChild(Z.el("li", { text: t })));
     host.appendChild(ul);
     const p = Z.el("p", { class: "small" });
