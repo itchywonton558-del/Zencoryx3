@@ -345,6 +345,7 @@ def build_injuries() -> dict[str, Any]:
             "current_status": c.get("new_status"),
             "change": c.get("change"),
             "changed_at": latest.get("revision_label"),
+            "source_url": latest.get("pdf_url"),
             "source": latest.get("pdf_url"),
         })
 
