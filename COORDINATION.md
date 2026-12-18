@@ -4552,3 +4552,22 @@ Claim recorded before any edit (parallel-sessions protocol). Arena-assigned bran
 **Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
 
 **Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
+---
+
+## Session `arena/862c6d26` — public Kalshi price/depth integrity repair (2026-12-18)
+
+Fixed Arena branch: `arena/862c6d26-zencoryx3`, based on `d02de13a61dcf64e1a7152a4ba3972c289c58256`. GitHub and repository-local evidence only.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 862-1 | Logged stale handoff: remove fabricated prices/depth from the public Kalshi collector; preserve missing values as null with explicit flags and official source links | in progress | arena-862c6d26 | `pipeline/collectors/kalshi_live.py`, `tests/test_kalshi_live.py`, this section |
+| 862-2 | Add adversarial no-inference/provenance tests and a source-linked review with exact verified/unverified counts and connected-tool limitations | pending | arena-862c6d26 | `reports/862c6d26/**` (new), `data/review/862c6d26/**` (new), this section |
+| 862-3 | Run focused/full/site verification, open and merge a PR only after green checks, confirm Pages, and record results | pending | arena-862c6d26 | PR/deploy metadata and this section only |
+
+**Handoff evidence:** `pipeline/collectors/kalshi_live.py::build_live_payload` currently fabricates a one-cent bid/ask when a quote is missing, defaults missing depth to 100 contracts, and assigns YES ask size to both bid and ask depth. `tick_row` does not preserve YES bid size. These behaviors conflict with the standing no-inference rule. Original owner `arena/6953b5be` last committed `2578f945ac64420eabbab7bb3c93434307357ec4` at 2026-12-17T03:34:31Z, over 60 minutes ago; its task is marked done and no open PR owns the collector or its test. This is a new defect-repair handoff, not concurrent work on an active claim.
+
+**Boundaries:** no credentials read/printed/stored, no orders, no connected-app calls, no production trading/workflow edits, no shared navigation/index/generated-feed edits, and no files owned by open PRs #187/#166/#180/#161/#162/#150/#182. Missing official values will remain null and flagged; derived values, if retained, must be explicitly labeled and reproducible from official fields. Official endpoints will be manual-review links unless actually fetched through an approved GitHub-hosted read-only workflow.
+
+**Auth boundary / cross-scope request:** existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` provide a manual signed-GET-only check; open PRs #161/#162 own overlapping alternatives and are not edited here. After this claim is pushed, dispatch only that existing read-only workflow on this fixed branch and report solely whether authentication succeeded. No order path will be enabled by this task. Owners of PRs #161/#162 and the auth-check owner should consolidate duplicate implementations and secret/output schemas before any future order gate.
+
+**862 conflict log (2026-12-18):** initial `git pull --rebase` on the grafted shallow clone attempted to replay base merge `d02de13` and produced add/add conflicts outside the claim; the rebase was aborted and `git fetch --unshallow origin` completed. The subsequent one-commit rebase conflicted only in `COORDINATION.md` with incoming session `arena-d32410b4`; resolved by union, preserving both complete sections without dropping or reordering either record. No code/test/generated-data conflict was resolved. Incoming notes report demo-order activity by that separate session; this session did not dispatch, place, adopt, or validate those orders and keeps its own scope read-only/public-data only.
