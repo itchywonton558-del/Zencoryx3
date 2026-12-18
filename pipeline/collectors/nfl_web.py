@@ -410,7 +410,7 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
     final_game = next(
         (r for r in out["pages"]
          if r.get("game_slug")
-         and (r.get("raw_file") or "").endswith("nfl_game_final.html")
+         and "nfl_game_final" in (r.get("raw_file") or "")
          and "tab=" not in r["url"]),
         None)
     if final_game and final_game.get("ok"):
