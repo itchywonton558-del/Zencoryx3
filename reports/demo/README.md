@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-18T23:42:32Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-18T23:54:38Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -8,8 +8,8 @@ Generated: 2026-12-18T23:42:32Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
 | Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
-| Balance | 4982.2201 (498222¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | 1187¢ | same |
+| Balance | 4979.9658 (497996¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Portfolio value | 1412¢ | same |
 
 ## Trades
 
@@ -99,8 +99,12 @@ Generated: 2026-12-18T23:42:32Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 82 | 2026-12-18T23:05:01.695155Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC19H00-UP` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-797d-a134-23507c8d0619 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC19H00-UP) |
 | 83 | 2026-12-18T23:01:32.880658Z | KXHIGHTPHX | `KXHIGHTPHX-26DEC19-B72.5` | None¢/Nonemin | yes | None¢ | 01a28b63-a0e0-796b-9e82-a16fd57a6752 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTPHX-26DEC19-B72.5) |
 | 84 | 2026-12-18T23:01:32.729312Z | KXHIGHTPHX | `KXHIGHTPHX-26DEC19-B74.5` | None¢/Nonemin | yes | None¢ | 01a28b63-a0e0-79fc-8776-91c860d0d3f2 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTPHX-26DEC19-B74.5) |
+| 85 | 2026-12-18T23:43:52Z | KXNCAAMBTOTAL | `KXNCAAMBTOTAL-26DEC18CSUNEV-192` | -12.0¢/17.95min | yes | 2.0¢ | 01a28b8a-62c0-7591-bc42-d2f7eec72b35 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192) |
+| 86 | 2026-12-18T23:47:26Z | KXQUICKSETTLE | `KXQUICKSETTLE-18DEC26H1850-2` | -40.0¢/3.55min | yes | 70.0¢ | 01a28b8d-a6b0-74d6-af34-d5ab44456e00 | settled | yes | 0.28 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2) |
+| 87 | 2026-12-18T23:50:59Z | KXNFLTOTAL | `KXNFLTOTAL-26DEC25GBCHI-53` | -21.0¢/3.57min | yes | 51.0¢ | 01a28b90-e6b8-7ebe-9027-f2654108f112 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-53) |
+| 88 | 2026-12-18T23:50:59Z | KXNFLTOTAL | `KXNFLTOTAL-26DEC25GBCHI-29` | -15.0¢/3.57min | yes | 99.0¢ | 01a28b90-eaa0-7b9d-8a5c-79ff74cd452e | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-29) |
 
-Settled: 4 · won: 3 · net PnL: **$0.14** · fees: $0.1 · open: 2 · rejected: 12
+Settled: 5 · won: 4 · net PnL: **$0.42** · fees: $0.16 · open: 5 · rejected: 12
 
 ### By topic
 
@@ -109,15 +113,16 @@ Settled: 4 · won: 3 · net PnL: **$0.14** · fees: $0.1 · open: 2 · rejected:
 | KXDEMOFUTHOURLY | 1 | 1 | 0.04 |
 | KXINXU | 1 | 1 | 0.54 |
 | KXNBAPTS | 2 | 1 | -0.44 |
+| KXQUICKSETTLE | 1 | 1 | 0.28 |
 
 ## Tamper-evident ledger
 
-- entries: 159 · head `d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc` · recomputed locally: **VERIFIED**
+- entries: 168 · head `9ec2220661de36d0c75a543b2c1c357f6ccb0de062b15bbe04de08851e2520fa` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
 
-- `insufficient sample (4/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
+- `insufficient sample (5/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
 - This report does not claim profitability; see [Flagged for review](../../flagged.html) for open items.
 
 ## Sources

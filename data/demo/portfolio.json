@@ -1,8 +1,63 @@
 {
- "balance_cents": 498222,
- "balance_dollars": "4982.2201",
- "portfolio_value_cents": 1187,
+ "balance_cents": 497996,
+ "balance_dollars": "4979.9658",
+ "portfolio_value_cents": 1412,
  "positions": [
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.000700",
+   "last_updated_ts": "2026-12-18T23:51:00.144604Z",
+   "market_exposure_dollars": "0.990000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXNFLTOTAL-26DEC25GBCHI-29",
+   "total_traded_dollars": "0.990000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.017500",
+   "last_updated_ts": "2026-12-18T23:50:59.953935Z",
+   "market_exposure_dollars": "0.510000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
+   "total_traded_dollars": "0.510000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.014700",
+   "last_updated_ts": "2026-12-18T23:47:26.342877Z",
+   "market_exposure_dollars": "0.700000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
+   "total_traded_dollars": "0.700000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.013800",
+   "last_updated_ts": "2026-12-18T22:54:35.688191Z",
+   "market_exposure_dollars": "0.270000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
+   "total_traded_dollars": "0.270000"
+  },
+  {
+   "exchange_index": 0,
+   "fees_paid_dollars": "0.001400",
+   "last_updated_ts": "2026-12-18T23:43:52.880414Z",
+   "market_exposure_dollars": "0.020000",
+   "netting_enabled": false,
+   "position_fp": "1.00",
+   "realized_pnl_dollars": "0.000000",
+   "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+   "total_traded_dollars": "0.020000"
+  },
   {
    "exchange_index": 0,
    "fees_paid_dollars": "0.012100",
@@ -57,17 +112,6 @@
    "realized_pnl_dollars": "0.000000",
    "ticker": "KXHIGHTPHX-26DEC19-B74.5",
    "total_traded_dollars": "0.690000"
-  },
-  {
-   "exchange_index": 0,
-   "fees_paid_dollars": "0.013800",
-   "last_updated_ts": "2026-12-18T22:54:35.688191Z",
-   "market_exposure_dollars": "0.270000",
-   "netting_enabled": false,
-   "position_fp": "1.00",
-   "realized_pnl_dollars": "0.000000",
-   "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
-   "total_traded_dollars": "0.270000"
   },
   {
    "exchange_index": 0,
@@ -160,6 +204,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-18T23:42:32Z",
- "updated_ts": 1797637351
+ "ts": "2026-12-18T23:54:38Z",
+ "updated_ts": 1797638077
 }
