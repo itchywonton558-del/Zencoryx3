@@ -5082,3 +5082,22 @@ Assigned branch `arena/c115ff0d-zencoryx3`, base `3f671ac9ab5966f500c0dbc252e511
 ### PR #182 third merge sync (2026-12-18)
 
 - Main advanced to `e9a0371f2b5602b258cb834d13692a55b8c6a570` during integration (including PR #188 and owner-fix records), so the PR was again conflicting. Merged current main; only `COORDINATION.md` conflicted and was resolved by union, retaining both histories. The prior exact-head CI runs passed; this new synced head will receive fresh checks. Vercel remains rate-limited.
+---
+
+---
+
+---
+
+---
+
+## Session `arena/ea948123-zencoryx3` — independent repository verification (2026-12-18)
+
+Claimed before implementation after reading this board. GitHub only: no connected-app calls, credentials, external data inference, orders, or edits to another session's active scope. Existing open PRs are not merged or rewritten by this claim.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| EA-1 | Read-only, line-level review of the current merged tree's evidence/provenance and execution/publication boundaries; reproduce any findings with new offline regression coverage | in progress | arena-ea948123 | new `tools/session_ea948123/**`, new `tests/test_session_ea948123_*.py`, new `data/review/ea948123/**`, new `reports/verification-2026-12-18-ea948123.md`, and this section |
+| EA-2 | Record exact commands, results, source limitations, and cross-scope requests for manual review | pending | arena-ea948123 | the new EA-1 report/data paths and this section only |
+
+Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay/**`, `docs/**`, `site/**`, shared data artifact, or existing test is edited by EA-1/EA-2. A finding in those paths is logged as a request, not silently repaired here. The chat-exposed Kalshi key is not read, reproduced, stored, or used; rotation remains an operator/security action.
+
