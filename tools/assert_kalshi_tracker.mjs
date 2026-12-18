@@ -15,8 +15,10 @@
  *
  * Against the synthetic fixture written by tools/fixture_kalshi_sports.py
  * (data_class: SYNTHETIC) it asserts the OPPOSITE: the tracker must refuse the
- * fixture and fall back to the labelled simulator — a fixture must never be
- * charted as exchange data.
+ * fixture. It may fall through to either of the two honest fallback tiers —
+ * data/live/markets.json (the refresh workflow's LIVE snapshot, when it holds
+ * markets) or the labelled simulator — but a fixture must never be charted as
+ * exchange data and the badge must never claim the REAL capture tier.
  *
  *   node tools/assert_kalshi_tracker.mjs
  *
@@ -107,9 +109,18 @@ if (!badge) {
   check(badge.textContent.includes("REAL"), `badge names the REAL tier (got: "${badge.textContent}")`);
   check(badge.classList.contains("verified"), "REAL badge is classed verified");
 } else {
-  check(badge.textContent.includes("SIMULATED"),
-    `fixture/placeholder capture must fall back to the SIMULATED tier (got: "${badge.textContent}")`);
-  check(!badge.textContent.includes("REAL"), "fixture is never labelled REAL");
+  const label = badge.textContent;
+  // Refuse the fixture outright: it is never the capture tier.
+  check(!label.includes("REAL") && !label.includes("Kalshi demo capture"),
+    `fixture/placeholder capture must never be charted as the REAL capture tier (got: "${label}")`);
+  // Then it must land on one of the two honest fallback tiers. Tier 2
+  // (data/live/markets.json) legitimately exists once the refresh workflow has
+  // committed a LIVE snapshot, so "SIMULATED" is not the only valid answer here.
+  check(label.includes("LIVE demo feed") || label.includes("SIMULATED feed"),
+    `fixture must fall back to a labelled non-capture tier (got: "${label}")`);
+  const note = textOf("session-note") || "";
+  check(!note.includes("provenance URLs"),
+    `fallback session note must not carry the REAL capture's provenance line (got: "${note.slice(0, 80)}")`);
 }
 
 if (isRealCapture) {

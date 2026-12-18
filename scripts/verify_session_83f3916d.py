@@ -145,6 +145,13 @@ def classify_row(row: dict, jpath: str, inherited: bool) -> str:
             raw = ss.strip()
     src_field = row.get("source")
     src_val = str(src_field).strip() if isinstance(src_field, str) else ""
+    # `source` is a per-row official link for some builders (e.g. the NBA injury
+    # diff rows point at the exact ak-static.cms.nba.com revision PDF). It is a
+    # source when it is a URL; when it is a bare word it is a flag marker, which
+    # `own_marker` below already treats as an explicit flag. Recognising the URL
+    # form here only stops a genuinely sourced row from being called a gap.
+    if not raw.startswith("http") and src_val.startswith("http"):
+        raw = src_val
     verified = row.get("verified")
     mode = str(row.get("mode", "")).upper()
     gate = str(row.get("gate", "")).upper()
