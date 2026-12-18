@@ -4986,3 +4986,28 @@ Claim recorded before work (append-only; no other session's section edited). Fix
 - **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
 - **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
 - Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
+
+## Session `arena-beb60113` — read-only demo auth and raw time/price capture (2026-12-18)
+
+Assigned branch: `arena/beb60113-zencoryx3`; assigned base `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`.
+The board was read before this claim. The shallow clone was deepened after an initial rebase produced a false
+unrelated-history result; the assigned base was then confirmed as a true ancestor and the clean branch was rebased
+normally. No files were changed during that investigation.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| B-1 | Sync, read the board, avoid active scopes, and run baseline verification | in progress | arena-beb60113 | this section only |
+| B-2 | Run a GitHub Actions read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | claimed | arena-beb60113 | new `.github/workflows/beb60113_readonly_capture.yml`, `scripts/beb60113_kalshi_capture.py`, `tests/test_beb60113_kalshi_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | claimed | arena-beb60113 | same new session-owned paths only |
+| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | claimed after B-2/B-3 | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
+
+Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
+generated feeds, existing strategies, or other sessions' files. The first authenticated action must be the read-only
+check. Its evidence may contain only an authentication boolean and non-sensitive run metadata—never key material,
+account balances, positions, fills, or response bodies. Public capture is separate and uses no credential. Missing
+league classification remains `UNVERIFIED`; no value is inferred from a ticker. The chat-exposed key remains
+compromised: live order placement is blocked until rotation is proven and separately claimed. No profitability claim.
+
+Cross-scope requests, not edits: PR #186 owns time×price robustness analysis; PR #187 owns five-league morning
+props; PR #162 owns NCAA/NFL feed normalization; PRs #150/#161 own independent audits. This session supplies raw
+session-owned evidence for those owners and does not duplicate their analysis or publish picks.
