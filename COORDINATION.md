@@ -4966,3 +4966,11 @@ beside it) was frozen **before any outcome statistic was computed** and changes 
 files: `.github/workflows/432106bb_timeprice.yml` and `research_432106bb/fetch_candles.py`
 (official public demo GETs only, no credentials, session-prefixed paths, no existing workflow is
 edited). Scope of `432106-A` in the task table is understood to include these two new paths.
+
+## Session `arena/fdb58a46` — 2026-12-18 (GitHub-only read-only demo auth verification)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| FDB-AUTH | Review the protected Kalshi demo read-only auth workflow and run it only on `main`; report success/failure only. No order endpoints, connector writes, or secret-value inspection. | in progress | arena/fdb58a46 | `COORDINATION.md` only (workflow/scripts are read-only) |
+
+Claim recorded before execution. Existing implementation is `.github/workflows/kalshi_readonly_auth.yml` and `scripts/kalshi_readonly_auth_check.py`; workflow is manually dispatched, `main`-only, and makes only `GET /portfolio/balance`. Never expose secret values or response body. GitHub Actions is the only authorized credential path for this check.
