@@ -1,41 +1,146 @@
 {
  "collector": "pipeline/collectors/nba_web.py",
  "counts": {
-  "finals_checked_this_run": 0,
+  "finals_checked_this_run": 3,
   "flags_this_run": 0,
-  "new_verified_this_run": 0,
-  "rows_total": 390,
-  "upcoming": 2
+  "new_verified_this_run": 3,
+  "rows_total": 393,
+  "upcoming": 12
  },
- "generated_at": "2026-12-18T01:24:20Z",
+ "generated_at": "2026-12-18T05:38:05Z",
  "league": "NBA",
  "pages": {
   "https://www.nba.com/games": {
-   "bytes": 321068,
+   "bytes": 342939,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-18T01:24:20Z",
-   "sha256": "98509dc213e223ea8fbf5dcc7080b32161e90fab98c3008bf077870df2aade51",
-   "status": 200
-  },
-  "https://www.nba.com/games?date=2026-12-16": {
-   "bytes": 722485,
-   "error": "",
-   "ok": true,
-   "retrieved_at": "2026-12-18T01:24:22Z",
-   "sha256": "0f7ae6a7736fb10ed46363df5f6402f7415043401dd7860771b960000e4c50e0",
+   "retrieved_at": "2026-12-18T05:38:06Z",
+   "sha256": "a18310874277273bb66c7a2c5d04a4a3a6c2308099b1724df779005ec3b0db87",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-17": {
-   "bytes": 321165,
+   "bytes": 343003,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-18T01:24:21Z",
-   "sha256": "10d8b4d232b22f70cf2b8bbd374fbf82002a3f315171c921cdddc0a92f9be293",
+   "retrieved_at": "2026-12-18T05:38:07Z",
+   "sha256": "5454dc7b94900139ac097d0afb82cb937e9c7fd54904fa44f82fcf0593b44f9a",
+   "status": 200
+  },
+  "https://www.nba.com/games?date=2026-12-18": {
+   "bytes": 384754,
+   "error": "",
+   "ok": true,
+   "retrieved_at": "2026-12-18T05:38:06Z",
+   "sha256": "b94a825b43a88845bd61a33c4d6bf1bc5c9e841b43679652b318ab8863a94692",
    "status": 200
   }
  },
  "rows": [
+  {
+   "away_final": 122,
+   "away_periods": [
+    22,
+    34,
+    35,
+    31
+   ],
+   "away_periods_of_home": null,
+   "away_team": "ATL",
+   "boxscore_retrieved_at": "2026-12-18T05:38:08Z",
+   "boxscore_sha256": "1b082c32a97175a41f46e7f4e0cdc613a16e5c39e2b767527a9ec68941318b07",
+   "date": "2026-12-17",
+   "game_id": "0022600383",
+   "game_time_utc": "2026-12-18T02:00:00Z",
+   "games_page_sha256": "5454dc7b94900139ac097d0afb82cb937e9c7fd54904fa44f82fcf0593b44f9a",
+   "home_final": 115,
+   "home_periods": [
+    36,
+    30,
+    25,
+    24
+   ],
+   "home_team": "DEN",
+   "league": "NBA",
+   "ot": 0,
+   "q1": 22,
+   "q2": 34,
+   "q3": 35,
+   "q4": 31,
+   "retrieved_at": "2026-12-18T05:38:05Z",
+   "schedule_source": "https://www.nba.com/games?date=2026-12-17",
+   "verification": "two-source verified (games card + box score agree; periods sum to final)",
+   "verified_source": "https://www.nba.com/game/atl-vs-den-0022600383/box-score"
+  },
+  {
+   "away_final": 108,
+   "away_periods": [
+    27,
+    28,
+    30,
+    23
+   ],
+   "away_periods_of_home": null,
+   "away_team": "DAL",
+   "boxscore_retrieved_at": "2026-12-18T05:38:08Z",
+   "boxscore_sha256": "32d70c1125f1d1d17677b75b54c7eda0ecb023613dde5301c00ca0c9de85a480",
+   "date": "2026-12-17",
+   "game_id": "0022600382",
+   "game_time_utc": "2026-12-18T00:00:00Z",
+   "games_page_sha256": "5454dc7b94900139ac097d0afb82cb937e9c7fd54904fa44f82fcf0593b44f9a",
+   "home_final": 111,
+   "home_periods": [
+    25,
+    34,
+    29,
+    23
+   ],
+   "home_team": "PHI",
+   "league": "NBA",
+   "ot": 0,
+   "q1": 27,
+   "q2": 28,
+   "q3": 30,
+   "q4": 23,
+   "retrieved_at": "2026-12-18T05:38:05Z",
+   "schedule_source": "https://www.nba.com/games?date=2026-12-17",
+   "verification": "two-source verified (games card + box score agree; periods sum to final)",
+   "verified_source": "https://www.nba.com/game/dal-vs-phi-0022600382/box-score"
+  },
+  {
+   "away_final": 108,
+   "away_periods": [
+    27,
+    35,
+    21,
+    25
+   ],
+   "away_periods_of_home": null,
+   "away_team": "POR",
+   "boxscore_retrieved_at": "2026-12-18T05:38:07Z",
+   "boxscore_sha256": "5e9c60eab47cf75fa072c31396ad9f1c006548f800ae28f6278000da4dbe68d6",
+   "date": "2026-12-17",
+   "game_id": "0022600381",
+   "game_time_utc": "2026-12-18T00:00:00Z",
+   "games_page_sha256": "5454dc7b94900139ac097d0afb82cb937e9c7fd54904fa44f82fcf0593b44f9a",
+   "home_final": 100,
+   "home_periods": [
+    16,
+    31,
+    25,
+    28
+   ],
+   "home_team": "IND",
+   "league": "NBA",
+   "ot": 0,
+   "q1": 27,
+   "q2": 35,
+   "q3": 21,
+   "q4": 25,
+   "retrieved_at": "2026-12-18T05:38:05Z",
+   "schedule_source": "https://www.nba.com/games?date=2026-12-17",
+   "verification": "two-source verified (games card + box score agree; periods sum to final)",
+   "verified_source": "https://www.nba.com/game/por-vs-ind-0022600381/box-score"
+  },
   {
    "away_final": 121,
    "away_periods": [
@@ -13691,27 +13796,117 @@
  "schema": "nba_results_web/v1",
  "source_urls": [
   "https://www.nba.com/games",
-  "https://www.nba.com/games?date=2026-12-17",
-  "https://www.nba.com/games?date=2026-12-16"
+  "https://www.nba.com/games?date=2026-12-18",
+  "https://www.nba.com/games?date=2026-12-17"
  ],
  "upcoming": [
   {
-   "away_team": "POR",
-   "date": "2026-12-18",
-   "game_id": "0022600381",
-   "game_time_utc": "2026-12-18T00:00:00Z",
-   "home_team": "IND",
-   "source_url": "https://www.nba.com/games?date=2026-12-17",
-   "status_text": "Q3 12:00"
+   "away_team": "OKC",
+   "date": "2026-12-19",
+   "game_id": "0022600384",
+   "game_time_utc": "2026-12-19T00:00:00Z",
+   "home_team": "CHA",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "7:00 pm ET"
   },
   {
-   "away_team": "DAL",
-   "date": "2026-12-18",
-   "game_id": "0022600382",
-   "game_time_utc": "2026-12-18T00:00:00Z",
-   "home_team": "PHI",
-   "source_url": "https://www.nba.com/games?date=2026-12-17",
-   "status_text": "Q3 11:16"
+   "away_team": "GSW",
+   "date": "2026-12-19",
+   "game_id": "0022600390",
+   "game_time_utc": "2026-12-19T00:00:00Z",
+   "home_team": "TOR",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "7:00 pm ET"
+  },
+  {
+   "away_team": "NYK",
+   "date": "2026-12-19",
+   "game_id": "0022600386",
+   "game_time_utc": "2026-12-19T00:00:00Z",
+   "home_team": "WAS",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "7:00 pm ET"
+  },
+  {
+   "away_team": "UTA",
+   "date": "2026-12-19",
+   "game_id": "0022600387",
+   "game_time_utc": "2026-12-19T00:30:00Z",
+   "home_team": "BOS",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "7:30 pm ET"
+  },
+  {
+   "away_team": "ORL",
+   "date": "2026-12-19",
+   "game_id": "0022600388",
+   "game_time_utc": "2026-12-19T00:30:00Z",
+   "home_team": "BKN",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "7:30 pm ET"
+  },
+  {
+   "away_team": "CLE",
+   "date": "2026-12-19",
+   "game_id": "0022600389",
+   "game_time_utc": "2026-12-19T00:30:00Z",
+   "home_team": "DET",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "7:30 pm ET"
+  },
+  {
+   "away_team": "LAC",
+   "date": "2026-12-19",
+   "game_id": "0022600385",
+   "game_time_utc": "2026-12-19T01:00:00Z",
+   "home_team": "MIA",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "8:00 pm ET"
+  },
+  {
+   "away_team": "HOU",
+   "date": "2026-12-19",
+   "game_id": "0022600391",
+   "game_time_utc": "2026-12-19T01:00:00Z",
+   "home_team": "MEM",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "8:00 pm ET"
+  },
+  {
+   "away_team": "PHX",
+   "date": "2026-12-19",
+   "game_id": "0022600392",
+   "game_time_utc": "2026-12-19T01:00:00Z",
+   "home_team": "MIL",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "8:00 pm ET"
+  },
+  {
+   "away_team": "SAC",
+   "date": "2026-12-19",
+   "game_id": "0022600394",
+   "game_time_utc": "2026-12-19T01:00:00Z",
+   "home_team": "NOP",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "8:00 pm ET"
+  },
+  {
+   "away_team": "LAL",
+   "date": "2026-12-19",
+   "game_id": "0022600393",
+   "game_time_utc": "2026-12-19T01:00:00Z",
+   "home_team": "MIN",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "8:00 pm ET"
+  },
+  {
+   "away_team": "CHI",
+   "date": "2026-12-19",
+   "game_id": "0022600395",
+   "game_time_utc": "2026-12-19T01:00:00Z",
+   "home_team": "SAS",
+   "source_url": "https://www.nba.com/games?date=2026-12-18",
+   "status_text": "8:00 pm ET"
   }
  ]
 }
