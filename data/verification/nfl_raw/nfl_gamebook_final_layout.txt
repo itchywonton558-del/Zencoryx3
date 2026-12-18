@@ -701,4 +701,57 @@ Largest Deficit                                                  0            -1
 Drives Trailing                                                  0              6                         0              5                                0            11
 Time of Possession Trailing                                  0:00          12:59                      0:00          10:44                             0:00         23:43
 Times Score Tied Up                                                             1                                        0                                              1
-Lead Changes                                                                    2                                        0                                              2
+Lead Changes                                                                    2                                        0                                              2                                                      Playtime Percentage
+                                 Percent of playtime per player on offense, defense and special teams (Unofficial)
+                          San Francisco 49ers                                                        Los Angeles Chargers
+
+                                Offense       Defense     Special Teams                                     Offense       Defense    Special Teams
+
+C.Colby                  OL      72 100%                       7     26%   J.Alt                     T      71  100%                       2       7%
+V.Lowe                   OL      72 100%                       7     26%   J.Slaughter               OL     71  100%                       2       7%
+D.Puni                   OL      68  94%                       7     26%   K.Awosika                 G      71  100%                       2       7%
+B.Purdy                  QB      66  92%                                   L.Taylor                  G      71  100%                       2       7%
+J.Brendel                OL      66  92%                                   J.Herbert                 QB     71  100%
+T.Williams               T       66  92%                                   T.Pipkins                 T      69   97%                       2       7%
+G.Kittle                 TE      60  83%                                   L.McConkey                WR     61   86%
+C.McCaffrey              RB      47  65%                       2      7%   O.Hampton                 RB     57   80%
+K.Allen                  WR      43  60%                       2      7%   Q.Johnston                WR     54   76%
+K.Juszczyk               FB      36  50%                       5     19%   C.Kolar                   TE     39   55%                       5      19%
+M.Evans                  WR      36  50%                                   D.Davis                   WR     38   54%                       9      33%
+D.Samuel                 WR      31  43%                                   D.Njoku                   TE     38   54%
+D.Robinson               WR      28  39%                                   O.Gadsden                 TE     17   24%                      10      37%
+L.Farrell                TE      26  36%                      20     74%   K.Lambert-Smith           WR     16   23%                       5      19%
+J.Watkins                WR      22  31%                       9     33%   S.Matlock                 FB/    13   18%                       9      33%
+K.Black                  RB      18  25%                                                             DL
+J.James                  RB       7  10%                      13     48%   K.Mitchell                RB     13   18%                       6      22%
+B.Willis                 TE       6    8%                     23     85%   L.Grimm                   WR       9  13%                       5      19%
+A.Pleasants              OL       6    8%                      7     26%   T.Burke                   T        2   3%
+J.Patterson              OL       6    8%                      7     26%   E.Molden                  DB                   67   93%
+M.Jones                  QB       6    8%                                  C.Hart                    CB                   61   85%         9      33%
+C.Willis                 OL       4    6%                      7     26%   T.Tuipulotu               LB                   58   81%         7      26%
+J.Brown                  S                     56  79%         6     22%   T.Still                   CB                   55   76%         5      19%
+F.Warner                 LB                    56  79%         6     22%   D.Phillips                LB                   53   74%         9      33%
+U.Stout                  CB                    56  79%         2      7%   M.Wax                     LB                   52   72%        25      93%
+M.Sigle                  S                     55  77%         8     30%   K.Mack                    LB                   47   65%
+R.Green                  CB                    55  77%         1      4%   T.Jefferson               S                    46   64%        11      41%
+N.Hobbs                  CB                    55  77%                     T.Tart                    DL                   46   64%
+D.Greenlaw               LB                    52  73%         2      7%   D.Tomlinson               DL                   43   60%         7      26%
+D.Buckner                DL                    39  55%         1      4%   D.Jackson                 CB                   37   51%         1       4%
+R.Height                 DL                    37  52%         3     11%   A.Mesidor                 LB                   34   47%
+N.Bosa                   DL                    37  52%         2      7%   D.James                   S                    29   40%
+O.Odighizuwa             DL                    36  51%         3     11%   J.Caldwell                DL                   27   38%         7      26%
+K.White                  DL                    35  49%         3     11%   J.Eboigbe                 DL                   26   36%        11      41%
+M.Williams               DL                    34  48%         2      7%   G.Smith                   S                    24   33%        17      63%
+J.Dugger                 LB                    30  42%        17     63%   T.Dye                     LB                   20   28%        25      93%
+J.Thompson               DL                    28  39%         3     11%   A.Smith                   CB                   20   28%         8      30%
+S.Valdez                 DL                    24  34%         5     19%   C.Murphy                  LB                   19   26%        23      85%
+M.Jackson                DL                    19  27%         1      4%   R.Mickens                 S                    18   25%        10      37%
+A.Davis                  S                     16  23%        18     67%   N.Barrett                 DL                   10   14%         7      26%
+S.Neal                   DB                    15  21%        18     67%   K.Williamson              S                                    18      67%
+G.Wallow                 LB                    15  21%        16     59%   L.Barton                  LB                                   16      59%
+J.Stroman                S                     15  21%         8     30%   J.Scott                   P                                     7      26%
+E.Prysock                CB                    15  21%         5     19%
+L.Gifford                LB                     2   3%        18     67%   J.Harris                  LS                                    7      26%
+                                                                           C.Dicker                  K                                     6      22%C.Waitman                 P                                     16     59%   C.Strange                  G                                      2       7%
+J.Weeks                   LS                                    10     37%
+E.Pineiro                 K                                      7     26%

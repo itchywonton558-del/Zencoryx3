@@ -811,4 +811,101 @@ Visitor Home Visitor Home Visitor Home
 0
 0
 1
-2
+2Playtime Percentage
+San Francisco 49ers Los Angeles Chargers
+Percent of playtime per player on offense, defense and special teams (Unofficial)
+Offense Defense Special Teams
+C.Colby 100%72 7 26%OL
+V.Lowe 100%72 7 26%OL
+D.Puni 94%68 7 26%OL
+B.Purdy 92%66QB
+J.Brendel 92%66OL
+T.Williams 92%66T
+G.Kittle 83%60TE
+C.McCaffrey 65%47 2 7%RB
+K.Allen 60%43 2 7%WR
+K.Juszczyk 50%36 5 19%FB
+M.Evans 50%36WR
+D.Samuel 43%31WR
+D.Robinson 39%28WR
+L.Farrell 36%26 20 74%TE
+J.Watkins 31%22 9 33%WR
+K.Black 25%18RB
+J.James 10%7 13 48%RB
+B.Willis 8%6 23 85%TE
+A.Pleasants 8%6 7 26%OL
+J.Patterson 8%6 7 26%OL
+M.Jones 8%6QB
+C.Willis 6%4 7 26%OL
+J.Brown 56 79% 6 22%S
+F.Warner 56 79% 6 22%LB
+U.Stout 56 79% 2 7%CB
+M.Sigle 55 77% 8 30%S
+R.Green 55 77% 1 4%CB
+N.Hobbs 55 77%CB
+D.Greenlaw 52 73% 2 7%LB
+D.Buckner 39 55% 1 4%DL
+R.Height 37 52% 3 11%DL
+N.Bosa 37 52% 2 7%DL
+O.Odighizuwa 36 51% 3 11%DL
+K.White 35 49% 3 11%DL
+M.Williams 34 48% 2 7%DL
+J.Dugger 30 42% 17 63%LB
+J.Thompson 28 39% 3 11%DL
+S.Valdez 24 34% 5 19%DL
+M.Jackson 19 27% 1 4%DL
+A.Davis 16 23% 18 67%S
+S.Neal 15 21% 18 67%DB
+G.Wallow 15 21% 16 59%LB
+J.Stroman 15 21% 8 30%S
+E.Prysock 15 21% 5 19%CB
+L.Gifford 2 3% 18 67%LB
+Offense Defense Special Teams
+J.Alt 100%71 2 7%T
+J.Slaughter 100%71 2 7%OL
+K.Awosika 100%71 2 7%G
+L.Taylor 100%71 2 7%G
+J.Herbert 100%71QB
+T.Pipkins 97%69 2 7%T
+L.McConkey 86%61WR
+O.Hampton 80%57RB
+Q.Johnston 76%54WR
+C.Kolar 55%39 5 19%TE
+D.Davis 54%38 9 33%WR
+D.Njoku 54%38TE
+O.Gadsden 24%17 10 37%TE
+K.Lambert-Smith 23%16 5 19%WR
+S.Matlock 18%13 9 33%FB/
+DL
+K.Mitchell 18%13 6 22%RB
+L.Grimm 13%9 5 19%WR
+T.Burke 3%2T
+E.Molden 67 93%DB
+C.Hart 61 85% 9 33%CB
+T.Tuipulotu 58 81% 7 26%LB
+T.Still 55 76% 5 19%CB
+D.Phillips 53 74% 9 33%LB
+M.Wax 52 72% 25 93%LB
+K.Mack 47 65%LB
+T.Jefferson 46 64% 11 41%S
+T.Tart 46 64%DL
+D.Tomlinson 43 60% 7 26%DL
+D.Jackson 37 51% 1 4%CB
+A.Mesidor 34 47%LB
+D.James 29 40%S
+J.Caldwell 27 38% 7 26%DL
+J.Eboigbe 26 36% 11 41%DL
+G.Smith 24 33% 17 63%S
+T.Dye 20 28% 25 93%LB
+A.Smith 20 28% 8 30%CB
+C.Murphy 19 26% 23 85%LB
+R.Mickens 18 25% 10 37%S
+N.Barrett 10 14% 7 26%DL
+K.Williamson 18 67%S
+L.Barton 16 59%LB
+J.Scott 7 26%P
+J.Harris 7 26%LS
+C.Dicker 6 22%KC.Waitman 16 59%P
+J.Weeks 10 37%LS
+E.Pineiro 7 26%K
+C.Strange 2 7%G
