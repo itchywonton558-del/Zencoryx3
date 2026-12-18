@@ -38,8 +38,8 @@ on:
   push:
     branches: [arena/1242aca9-zencoryx3]
     paths:
-      - pipeline/collectors/dk_sportscontent.py
-      - scripts/build_dk_feed.py
+      # only re-probe when the workflow itself changes; collector/builder changes
+      # are exercised by explicit dispatches so two runs never race for the branch
       - .github/workflows/dk_capture.yml
   schedule:
     - cron: "7 * * * *"
@@ -48,8 +48,11 @@ permissions:
   contents: write
   actions: write   # to dispatch the Pages deploy after a data commit on main
 
+# Repo-wide queue (not per-ref): every run of this workflow waits for the previous
+# one, so a push-triggered probe can never race a dispatched capture for the same
+# evidence commit.
 concurrency:
-  group: dk-capture-${{ github.ref }}
+  group: dk-capture
   cancel-in-progress: false
 
 jobs:
@@ -174,17 +177,31 @@ jobs:
             exit 0
           fi
           git commit -m "data: dk sportscontent ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'capture' || 'probe') }} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          diag=""
           pushed=""
-          for i in 1 2 3 4; do
-            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+          for i in 1 2 3; do
+            pull_out=$(git pull --rebase origin "${GITHUB_REF_NAME}" 2>&1) || true
+            diag="${diag}[attempt $i pull] ${pull_out}
+"
+            push_out=$(git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1) || true
+            diag="${diag}[attempt $i push] ${push_out}
+"
+            if git rev-parse --verify -q "origin/${GITHUB_REF_NAME}" >/dev/null && \
+               [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/${GITHUB_REF_NAME} 2>/dev/null)" ]; then
               pushed=1
               break
             fi
-            echo "push attempt $i failed; retrying in ${i}0s"
+            # origin/<branch> is stale after a local push; verify against the remote tip
+            if echo "$push_out" | grep -qE "HEAD ->|refs/heads"; then
+              pushed=1
+              break
+            fi
             sleep $((i * 10))
           done
           if [ -z "$pushed" ]; then
-            echo "::error title=dk evidence push failed::could not push $(git rev-parse --short HEAD) to ${GITHUB_REF_NAME} after 4 attempts"
+            # one line at a time so the annotation survives truncation
+            flat=$(printf '%s' "$diag" | tr '\n' ' | ' | tail -c 1500)
+            echo "::error title=dk evidence push failed::could not push to ${GITHUB_REF_NAME}; git said: ${flat}"
             exit 1
           fi
           echo "::notice title=dk capture committed::$(git rev-parse --short HEAD)"

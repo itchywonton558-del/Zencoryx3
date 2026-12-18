@@ -451,3 +451,45 @@ def test_cli_capture_with_channel_uses_it(tmp_path, monkeypatch):
                   "--verification", ver])
     assert rc == 0
     assert seen["ua"] == "my-ua"
+
+
+# --------------------------------------------------------------------------------------
+# from-file mode: an out-of-band channel (agent page-fetch) saved the document
+# --------------------------------------------------------------------------------------
+
+def test_from_file_mode_parses_saved_document(tmp_path, monkeypatch):
+    doc_path = tmp_path / "ncaab_w.json"
+    doc_path.write_text(json.dumps(fixture_doc("36647", "College Basketball (W)")),
+                        encoding="utf-8")
+    ver = str(tmp_path / "record.json")
+    out = str(tmp_path / "dk")
+    rc = dk.main(["--mode", "from-file", "--file", str(doc_path), "--league", "ncaab_w",
+                  "--source-url", dk.source_url("36647"),
+                  "--retrieved-at", "2026-12-18T23:00:00Z",
+                  "--out", out, "--history-dir", str(tmp_path / "history"),
+                  "--verification", ver])
+    assert rc == 0
+    payload = json.load(open(ver, encoding="utf-8"))
+    assert payload["mode"] == "from-file"
+    assert payload["leagues"]["ncaab_w"]["counts"]["rows"] == 6
+    # doc sha256 is computed from the saved bytes
+    expect = dk.sha256_hex(json.dumps(fixture_doc("36647", "College Basketball (W)")).encode())
+    assert payload["leagues"]["ncaab_w"]["doc_sha256"] == expect
+
+
+def test_from_file_mode_fails_closed_on_wrong_league(tmp_path):
+    doc_path = tmp_path / "doc.json"
+    doc_path.write_text(json.dumps(fixture_doc("42648", "NBA")), encoding="utf-8")
+    ver = str(tmp_path / "fail.json")
+    rc = dk.main(["--mode", "from-file", "--file", str(doc_path), "--league", "ncaab_w",
+                  "--verification", ver])
+    assert rc == 1
+    payload = json.load(open(ver, encoding="utf-8"))
+    assert payload["kind"] == "capture_failure"
+
+
+def test_from_file_mode_requires_file_and_league(tmp_path):
+    ver = str(tmp_path / "v.json")
+    assert dk.main(["--mode", "from-file", "--verification", ver]) == 2
+    assert dk.main(["--mode", "from-file", "--file", "x", "--league", "nope",
+                    "--verification", ver]) == 2

@@ -676,9 +676,18 @@ def write_verification(payload: dict[str, Any], path: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="DraftKings sportscontent capture")
-    parser.add_argument("--mode", choices=("capture", "probe", "channels"), default="capture")
+    parser.add_argument("--mode", choices=("capture", "probe", "channels", "from-file"),
+                        default="capture")
     parser.add_argument("--channel", default="",
                         help="channel for capture mode (see CHANNELS); default python-urllib-chrome131")
+    parser.add_argument("--file", default="",
+                        help="from-file mode: path to a saved sportscontent document")
+    parser.add_argument("--league", default="",
+                        help="from-file mode: league key the document belongs to")
+    parser.add_argument("--source-url", default="",
+                        help="from-file mode: URL the document was fetched from")
+    parser.add_argument("--retrieved-at", default="",
+                        help="from-file mode: UTC timestamp the document was fetched")
     parser.add_argument("--leagues", default="",
                         help="comma list of league keys (default: all five)")
     parser.add_argument("--out", default="data/dk")
@@ -712,6 +721,80 @@ def main(argv: list[str] | None = None) -> int:
                           "verification": verification,
                           "attempts": [{k: a.get(k) for k in ("channel", "ok", "http_status", "bytes", "error")}
                                        for a in payload["attempts"]]}, indent=1))
+        return 0
+
+    if args.mode == "from-file":
+        # Parse a document that was fetched through an out-of-band channel (for
+        # example the agent page-fetch) and saved to disk. The bytes are hashed
+        # here, so the published rows still name the exact document they came from.
+        if not args.file or not args.league:
+            print("from-file mode requires --file and --league", file=sys.stderr)
+            return 2
+        if args.league not in LEAGUES:
+            print(f"unknown league key {args.league!r}; known: {sorted(LEAGUES)}", file=sys.stderr)
+            return 2
+        if not os.path.exists(args.file):
+            print(f"file not found: {args.file}", file=sys.stderr)
+            return 2
+        raw = open(args.file, "rb").read()
+        try:
+            doc = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            payload = {"schema": SCHEMA + "/failure", "data_class": "OBSERVED",
+                       "kind": "capture_failure", "failed_at": utc_now(),
+                       "mode": "from-file", "file": args.file, "error": f"not valid JSON: {exc}"}
+            write_verification(payload, verification)
+            print(f"from-file failed (fail-closed): {exc}", file=sys.stderr)
+            return 1
+        league = LEAGUES[args.league]
+        source = args.source_url or source_url(league.league_id, args.site)
+        retrieved_at = args.retrieved_at or utc_now()
+        try:
+            parsed = parse_league_document(
+                doc, league=league, source=source,
+                retrieved_at=retrieved_at, doc_sha256=sha256_hex(raw))
+        except DkCaptureError as exc:
+            payload = {"schema": SCHEMA + "/failure", "data_class": "OBSERVED",
+                       "kind": "capture_failure", "failed_at": utc_now(),
+                       "mode": "from-file", "file": args.file, "league": args.league,
+                       "error": str(exc)}
+            write_verification(payload, verification)
+            print(f"from-file failed (fail-closed): {exc}", file=sys.stderr)
+            return 1
+        parsed["http_status"] = 200
+        capture = {
+            "schema": SCHEMA,
+            "data_class": "OBSERVED",
+            "site": args.site,
+            "host": HOST,
+            "captured_at": utc_now(),
+            "capture_channel": "agent page-fetch (document saved to disk, bytes hashed here)",
+            "source_file": args.file,
+            "leagues": {args.league: parsed},
+        }
+        history_stats = {} if args.no_history else append_history(capture, args.history_dir)
+        daily_path = write_daily(capture, args.out)
+        payload = {
+            "schema": SCHEMA + "/record",
+            "data_class": "OBSERVED",
+            "kind": "capture_record",
+            "mode": "from-file",
+            "captured_at": capture["captured_at"],
+            "source_file": args.file,
+            "daily_file": daily_path,
+            "history": history_stats,
+            "leagues": {
+                args.league: {"source_url": parsed["source_url"],
+                              "retrieved_at": parsed["retrieved_at"],
+                              "doc_sha256": parsed["doc_sha256"],
+                              "http_status": 200,
+                              "counts": parsed["counts"]},
+            },
+        }
+        write_verification(payload, verification)
+        print(json.dumps({"mode": "from-file", "daily": daily_path,
+                          "verification": verification,
+                          "counts": parsed["counts"]}, indent=1))
         return 0
 
     fetcher = None

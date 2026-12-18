@@ -229,6 +229,7 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
     last_meta = (captures[-1].get("leagues") if captures else {}) or {}
 
     seen = []
+    seen_keys: set[str] = set()
     for key in LEAGUE_ORDER:
         counts = league_counts.get(key)
         meta = last_meta.get(key) or {}
@@ -236,6 +237,7 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
             doc["unobserved"].append({"league": key,
                                       "reason": "not present in the latest capture"})
             continue
+        seen_keys.add(key)
         league_rows = [r for r in rows if r.get("league") == key]
         seen.append({
             "league": key,
@@ -251,7 +253,7 @@ def build(dk_dir: str = DK_DIR, history_dir: str = HISTORY_DIR,
 
     # A league whose capture existed in an earlier run but is absent now stays visible.
     for key in LEAGUE_ORDER:
-        if key not in seen and not any(u["league"] == key for u in doc["unobserved"]):
+        if key not in seen_keys and not any(u["league"] == key for u in doc["unobserved"]):
             doc["unobserved"].append({"league": key,
                                       "reason": "not present in the latest capture"})
 
