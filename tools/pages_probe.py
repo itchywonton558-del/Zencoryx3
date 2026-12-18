@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -112,7 +113,8 @@ def _classify(rel: str) -> str:
     return "asset"
 
 
-def probe_one(base: str, rel: str) -> dict:
+def _attempt(base: str, rel: str) -> dict:
+    """One fetch + validation pass. Never sleeps."""
     url = f"{base.rstrip('/')}/{rel}"
     kind = _classify(rel)
     row: dict = {"path": rel, "url": url, "kind": kind}
@@ -123,10 +125,12 @@ def probe_one(base: str, rel: str) -> dict:
             status = resp.status
             body = resp.read()
     except urllib.error.HTTPError as e:
-        row.update(ok=False, status=e.code, bytes=0, error=f"HTTP {e.code}", ms=0)
+        row.update(ok=False, status=e.code, bytes=0, error=f"HTTP {e.code}",
+                   ms=int((time.monotonic() - started) * 1000))
         return row
     except Exception as e:  # noqa: BLE001 - any transport failure is a probe failure
-        row.update(ok=False, status=None, bytes=0, error=f"{type(e).__name__}: {e}", ms=0)
+        row.update(ok=False, status=None, bytes=0, error=f"{type(e).__name__}: {e}",
+                   ms=int((time.monotonic() - started) * 1000))
         return row
 
     row["status"] = status
@@ -151,6 +155,28 @@ def probe_one(base: str, rel: str) -> dict:
     return row
 
 
+def probe_one(base: str, rel: str, attempts: int = 3, backoff_s: float = 4.0) -> dict:
+    """Fetch one file, retrying a bounded number of times.
+
+    The probe fires the moment ``Deploy GitHub Pages`` reports success, which is
+    exactly when GitHub Pages is still propagating the new deployment; a file can
+    answer 404 for a few seconds after its own deploy went green. A bounded retry
+    absorbs that. A file that is genuinely missing still fails every attempt, so
+    this cannot turn a real gap into a pass — and ``attempts`` is recorded so a
+    file that needed retrying is still visible.
+    """
+    attempts = max(1, attempts)
+    row = _attempt(base, rel)
+    row["attempts"] = 1
+    for i in range(2, attempts + 1):
+        if row.get("ok"):
+            break
+        time.sleep(backoff_s * (i - 1))
+        row = _attempt(base, rel)
+        row["attempts"] = i
+    return row
+
+
 def content_markers(base: str) -> list[dict]:
     """Two checks that the bytes are ours, not a hosting placeholder."""
     checks = [
@@ -166,27 +192,37 @@ def content_markers(base: str) -> list[dict]:
         },
     ]
     for c in checks:
-        req = urllib.request.Request(c["url"], headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
-                body = resp.read().decode("utf-8", "replace")
-            c["status"] = resp.status
-            c["ok"] = resp.status == 200 and c["must_contain"] in body
-            c["error"] = None if c["ok"] else (
-                f"HTTP {resp.status}" if resp.status != 200
-                else f"marker {c['must_contain']!r} not found"
-            )
-        except Exception as e:  # noqa: BLE001
-            c.update(status=None, ok=False, error=f"{type(e).__name__}: {e}")
+        # Same bounded retry as the file probes: these two requests run the moment
+        # the deploy is declared successful, i.e. during propagation.
+        for attempt in range(1, 3):
+            req = urllib.request.Request(c["url"], headers={"User-Agent": USER_AGENT})
+            try:
+                with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
+                    body = resp.read().decode("utf-8", "replace")
+                c["status"] = resp.status
+                c["ok"] = resp.status == 200 and c["must_contain"] in body
+                c["error"] = None if c["ok"] else (
+                    f"HTTP {resp.status}" if resp.status != 200
+                    else f"marker {c['must_contain']!r} not found"
+                )
+            except Exception as e:  # noqa: BLE001
+                c.update(status=None, ok=False, error=f"{type(e).__name__}: {e}")
+            c["attempts"] = attempt
+            if c["ok"] or attempt == 2:
+                break
+            time.sleep(3)
         c.pop("must_contain", None)
     return checks
 
 
-def run(base: str, root: Path = ROOT) -> dict:
+def run(base: str, root: Path = ROOT, attempts: int = 3, backoff_s: float = 4.0) -> dict:
     expected = expected_files(root)
     rows: list[dict] = []
     with cf.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        futures = [pool.submit(probe_one, base, rel) for rel, _ in expected]
+        futures = [
+            pool.submit(probe_one, base, rel, attempts=attempts, backoff_s=backoff_s)
+            for rel, _ in expected
+        ]
         for f in cf.as_completed(futures):
             rows.append(f.result())
     rows.sort(key=lambda r: r["path"])
@@ -276,6 +312,41 @@ def self_test(root: Path = ROOT) -> int:
     return 0
 
 
+def emit_annotations(report: dict, cap: int = 20) -> None:
+    """Surface each failure as a GitHub Actions annotation.
+
+    Why: a failed step's stdout is only reachable through the Actions log
+    endpoint, which the Arena sandbox cannot fetch (egress is limited to
+    github/npm/pypi). Annotations *are* readable through ``gh api``/``gh run
+    view``, so a red probe can actually be diagnosed from anywhere.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    failures = report.get("failures") or []
+    for f in failures[:cap]:
+        label = f.get("path") or f.get("url") or "?"
+        print(
+            f"::error title=live-site probe::{label} "
+            f"(status={f.get('status')}, bytes={f.get('bytes', 0)}) "
+            f"{f.get('error') or 'failed'}"
+        )
+    if len(failures) > cap:
+        print(f"::error title=live-site probe::...and {len(failures) - cap} more failing files")
+    retried = [r for r in (report.get("files") or []) if (r.get("attempts") or 1) > 1]
+    if retried:
+        sample = ", ".join(r["path"] for r in retried[:5])
+        print(
+            f"::warning title=live-site probe::{len(retried)} file(s) needed more than one "
+            f"attempt (likely Pages propagation): {sample}"
+        )
+    if not failures:
+        t = report["totals"]
+        print(
+            f"::notice title=live-site probe::checked {t['expected']} files, "
+            f"{t['ok']} served correctly, {t['markers_ok']}/{t['markers_total']} content markers"
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", default=DEFAULT_BASE, help="deployed site base URL")
@@ -284,6 +355,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-expected", type=int, default=50,
                     help="refuse to report success if fewer files than this were checked "
                          "(guards against a vacuous pass from an empty derived set)")
+    ap.add_argument("--attempts", type=int, default=3,
+                    help="bounded fetch attempts per file (propagation tolerance)")
+    ap.add_argument("--backoff", type=float, default=4.0,
+                    help="seconds between attempts, multiplied by the attempt number")
     ap.add_argument("--self-test", action="store_true", help="offline contract test; no network")
     args = ap.parse_args(argv)
 
@@ -291,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
         return self_test()
 
     try:
-        report = run(args.base)
+        report = run(args.base, attempts=args.attempts, backoff_s=args.backoff)
     except Exception as e:  # noqa: BLE001
         print(f"probe could not run: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
@@ -303,6 +378,11 @@ def main(argv: list[str] | None = None) -> int:
             "cannot be read as a pass.",
             file=sys.stderr,
         )
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(
+                f"::error title=live-site probe::derived file set too small "
+                f"({report['totals']['expected']} < {args.min_expected}); refusing to pass"
+            )
         return 2
 
     md = to_markdown(report)
@@ -314,6 +394,7 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.summary).parent.mkdir(parents=True, exist_ok=True)
         Path(args.summary).write_text(md, encoding="utf-8")
 
+    emit_annotations(report)
     return 0 if not report["failures"] else 1
 
 

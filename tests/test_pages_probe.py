@@ -120,9 +120,9 @@ def test_probe_end_to_end_against_a_local_server(tmp_path: Path) -> None:
     thread.start()
     base = f"http://127.0.0.1:{httpd.server_address[1]}"
     try:
-        report = P.run(base, root=tmp_path)
+        report = P.run(base, root=tmp_path, attempts=1)
         # a file the deploy never published -> real HTTP 404 from the same server
-        absent = P.probe_one(base, "docs/gone.html")
+        absent = P.probe_one(base, "docs/gone.html", attempts=1)
     finally:
         httpd.shutdown()
         httpd.server_close()
@@ -162,8 +162,80 @@ def test_markdown_summary_reports_failures_as_a_table() -> None:
     assert "Every staged page" in P.to_markdown(report)
 
 
+def test_bounded_retry_absorbs_propagation_but_never_a_missing_file(tmp_path: Path) -> None:
+    """A file can 404 for seconds after its own deploy went green; a truly absent one cannot."""
+    import threading
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    (tmp_path / "flaky.html").write_text(
+        "<html><body>now deployed</body></html>", encoding="utf-8")
+    hits = {"n": 0}
+
+    class Flaky(SimpleHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802 - stdlib naming
+            if self.path.rstrip("/").endswith("flaky.html"):
+                hits["n"] += 1
+                if hits["n"] <= 2:                      # first two requests hit the old edge
+                    self.send_error(404, "still propagating")
+                    return
+            super().do_GET()
+
+        def log_message(self, *args):  # noqa: D102 - silence the test server
+            pass
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), partial(Flaky, directory=str(tmp_path)))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        recovered = P.probe_one(base, "flaky.html", attempts=3, backoff_s=0.1)
+        missing = P.probe_one(base, "gone.html", attempts=3, backoff_s=0.1)
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+    assert recovered["ok"] is True, recovered
+    assert recovered["attempts"] == 3, "the retry must be observable, not silent"
+    assert missing["ok"] is False, "a genuinely absent file must still fail"
+    assert missing["attempts"] == 3, "it must have exhausted every allowed attempt"
+    assert missing["status"] == 404
+
+
+def test_failures_become_readable_annotations(monkeypatch, capsys) -> None:
+    """Logs are unreachable from the sandbox; annotations are readable via gh api."""
+    report = {
+        "totals": {"expected": 2, "ok": 1, "failed": 1, "bytes": 10,
+                   "markers_ok": 2, "markers_total": 2},
+        "failures": [{"path": "docs/x.html", "url": "u", "status": 404,
+                      "bytes": 0, "error": "HTTP 404"}],
+        "files": [{"path": "docs/slow.html", "attempts": 3},
+                  {"path": "docs/x.html", "attempts": 1}],
+    }
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    P.emit_annotations(report)
+    out = capsys.readouterr().out
+    assert "::error title=live-site probe::docs/x.html" in out
+    assert "HTTP 404" in out
+    # a file that needed retrying stays visible even when it eventually passed
+    assert "::warning title=live-site probe::1 file(s) needed more than one attempt" in out
+    assert "docs/slow.html" in out
+
+    # silent outside Actions so local runs stay clean
+    monkeypatch.delenv("GITHUB_ACTIONS")
+    P.emit_annotations(report)
+    assert capsys.readouterr().out == ""
+
+    # success reports a notice with the counts
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    report["failures"] = []
+    P.emit_annotations(report)
+    assert "::notice title=live-site probe::checked 2 files" in capsys.readouterr().out
+
+
 def test_vacuous_pass_is_refused(monkeypatch) -> None:
     """A probe that checked nothing must never be reported as a pass."""
+    # Keep Actions workflow-command output out of the CI log for this synthetic case.
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     empty = {
         "base": P.DEFAULT_BASE,
         "generated_at": "2026-01-01T00:00:00Z",
@@ -173,7 +245,7 @@ def test_vacuous_pass_is_refused(monkeypatch) -> None:
         "failures": [],
         "files": [],
     }
-    monkeypatch.setattr(P, "run", lambda base, root=None: dict(empty))
+    monkeypatch.setattr(P, "run", lambda base, root=None, **kw: dict(empty))
     assert P.main(["--min-expected", "50"]) == 2, "empty derived set must exit 2, not 0"
     empty["totals"]["expected"] = 147
     assert P.main(["--min-expected", "50"]) == 0
