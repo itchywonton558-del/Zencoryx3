@@ -1,0 +1,48 @@
+{
+  "schema": "demo_execution_profile/1",
+  "rows": 84,
+  "orders_attempted": 72,
+  "status_counts": {
+    "filled": 2,
+    "no_fill": 53,
+    "rejected": 12,
+    "resting": 13,
+    "settled": 4
+  },
+  "rejected": 12,
+  "resting": 13,
+  "filled_open": 2,
+  "filled_settled": 4,
+  "no_fill": 53,
+  "fill_rate": 0.1,
+  "fill_rate_denominator": 60,
+  "error_classes": {
+    "mutations_disabled": 6,
+    "insufficient_shard_balance": 6
+  },
+  "settled_flag_true_rows": 57,
+  "settled_flag_true_but_not_filled": 53,
+  "filled_price_bands": [
+    {
+      "price_cents": "0-25",
+      "n": 0
+    },
+    {
+      "price_cents": "25-50",
+      "n": 1
+    },
+    {
+      "price_cents": "50-75",
+      "n": 2
+    },
+    {
+      "price_cents": "75-100",
+      "n": 3
+    }
+  ],
+  "strategies": {
+    "kalshi_jump_reversion_v2": 84
+  },
+  "caveat": "Small sample. Position outcomes come only from status == settled. The settled flag on no_fill rows is a market result, not a trade result.",
+  "source": "data/demo/trades.jsonl"
+}

@@ -4516,3 +4516,9 @@ Non-overlap: no workflow, page, or shared data file is edited. Scheduler fixes s
 | DX-1 | Demo execution profile from `data/demo/trades.jsonl`: fill rate, status and error classes, price bands, and a separate count of real fills vs unfilled rows marked `settled`. New files only; no accounting change. | in progress | arena-46bfe027 | `scripts/demo_execution_profile.py`, `tests/test_demo_execution_profile.py`, `reports/demo_execution_profile.json` |
 
 Irregularity logged for review: 53 `no_fill` rows carry `settled: true` and `result`, so "settled" counts 57 while only 4 positions filled. `data/demo/summary.json` (`settled_total: 4`) is the correct filled count. Not edited here; logged as request R-DX-1 to the owner of `scripts/demo_reconcile.py` / the trades writer.
+
+### DX-1 outcome (arena-46bfe027)
+- **Done.** `scripts/demo_execution_profile.py` (read-only, no network, no orders), `tests/test_demo_execution_profile.py` (5 offline tests pass), `reports/demo_execution_profile.json` generated from `data/demo/trades.jsonl` (84 rows).
+- Result: 72 orders attempted, 12 rejected, 53 `no_fill`, 2 filled-open, 4 filled-settled. **Fill rate 0.10** (6 of 60 non-rejected). Error classes: 6 `mutations_disabled` (earlier runs before the flag was enabled), 6 `insufficient_shard_balance`.
+- Confirmed irregularity: 57 rows carry `settled: true`, but 53 of those never filled. The filled-settled count is 4, which matches `data/demo/summary.json`. Request **R-DX-1** → owner of the trade writer: stop writing `settled: true` on `no_fill` rows, or add a separate `market_resolved` field.
+- Sample is far below the 200-settled gate in `summary.json`. No edge or profitability is claimed.
