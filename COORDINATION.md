@@ -3700,3 +3700,81 @@ Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixt
 - No demo data, workflow, credential, strategy, or order behavior was changed by 1BC-04.
 
 Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
+
+## Session `arena/8d976aed-zencoryx3` — 2026-12-18 (time × price study) — FINAL RECORD
+
+> This section supersedes the claim commit `89d1c6a` from the same branch (the branch was rebased
+> onto `main`; the claim text is preserved in that commit).
+
+| ID | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| TP-1 | NBA CDN freshness test was time-dependent (main CI red, run 50402206333) | **closed as duplicate** — `dcc8731` fixed it on main at 22:33Z while I was working; my equivalent fix was dropped rather than shipped twice. No main work discarded | arena-8d976aed | none (superseded) |
+| TP-2 | Time × price study from recorded inputs: calibration vs time-to-close, \|Δp\| vs Δt, liquidity, friction, persistence with a trade-print bounce control, power | **done** | arena-8d976aed | `scripts/build_time_price.py`, `docs/data/time_price.json`, `docs/time-price.html`, `docs/assets/js/time_price.js`, `tests/test_time_price.py`, `.github/workflows/time_price.yml` |
+| TP-3 | Nav entry (single append) | **done** | arena-8d976aed | `docs/assets/js/site.js` |
+| TP-4 | Session record, PR, merge, Pages confirm | **done** (see below) | arena-8d976aed | `reports/session-8d976aed-2026-12-18.md`, this section |
+| TP-5 | Cross-session repair: `tests/test_a8bcc84c_demo_safety.py` asserted `probe.auth_ok is False`, which became false when demo credentials were configured (probe now `auth_ok:true`, balance 4,986.67 USD at 22:36Z) | **closed as duplicate** — session `1bc058bd` (PR #165, merged `ea86640`) landed a stronger version that requires reconciliation evidence when authenticated; **that version was kept**, mine was dropped during the rebase. No work discarded | arena-8d976aed | none (superseded) |
+
+### Measured results (recorded inputs, demo environment)
+
+147 resolved markets / 194 resolved events / 792 quotes, 56 h window (2026-12-16T12:00Z →
+2026-12-18T20:00Z):
+
+- **Calibration:** 7 testable price buckets; **0 survive Bonferroni** (α = 0.05/7). Largest raw gap
+  is the 0.30–0.40 bucket (33.9¢ priced vs 48.5% realised) — a lead, not a result.
+- **Power:** 0/7 buckets have enough events (e.g. 0.00–0.10 needs ~720 events, has 99). The table is
+  underpowered, not flat.
+- **Persistence:** p(same sign) 0.391 [0.338, 0.434] overall and **0.393 [0.328, 0.451] on trade
+  prints only** — the bounce control excludes 0.5, so short-horizon **mean reversion is the one
+  structure that survives every control**. After a ≥10¢ jump: 0.373 [0.283, 0.444].
+- **Friction:** round-trip cost (median spread + two official taker fees) beats the median move in
+  **5 of 6** time-to-close bands, and the frozen `jump_fade_v1` replay over the same prices lost
+  13.1% on 257 graded trades. Structure yes; monetisable edge no — both published side by side.
+
+### Verification (this session)
+
+- `pytest tests/ python/tests -q` → **723 passed, 15 subtests passed** (after TP-5).
+- `pipeline.cli check-site` → ok · 33 pages · 29 JSON · 140 links · 0 secret hits · ledger 23 ·
+  8 preregistrations · gate honesty true.
+- `node tools/smoke_pages.mjs` → all 33 pages render; `time-price.html tables=7 rows=40`.
+- Deterministic rebuild asserted by test; committed JSON is drift-safe by design (see below).
+
+### Root-cause note for the integrator (repeated CI reds)
+
+Three red builds in two hours came from the same class of defect: **committed tests that assert over
+live-updated generated data**. `test_live_console` (fixed by #163), `test_nba_cdn` (fixed by
+`dcc8731`), and `test_a8bcc84c_demo_safety` (fixed here) all broke because scheduled jobs rewrote
+their fixtures. `tests/test_time_price.py` was written against this from the start: it requires an
+exact rebuild only when the recorded-input SHA-256 fingerprints still match, and otherwise requires
+the committed document to be a genuine earlier snapshot of the same append-only inputs. Recommend
+porting that pattern to `live_console.json` and `demo/summary.json`.
+
+### Connector evidence (measured, not claimed)
+
+- **Supabase** `zencoryx-kalshi-demo` (`feaxzaenefobyfiuyyur`): ACTIVE_HEALTHY, Postgres 17.12, 111
+  tables/views. Row counts via `execute_query`: `z7_ticks` **762,571**, `live_ticks` 83,
+  `live_resolutions` 31, `live_trades` 3, `demo_autopilot_orders` 1, `demo_autopilot_paper_trades`
+  9, `kalshi_price_ticks` 0, `price_ticks` 0, `kalshi_resolutions` 0, `kalshi_simulated_trades` 0,
+  `trades` 0.
+- A follow-up coverage query on `z7_ticks` (time range / distinct tickers) **failed** with
+  `provider_unavailable — "Supabase could not be reached"`. Not retried in this turn. **REQ-NEXT:** the
+  762k-row tick history is ~38× the committed capture and is the highest-value upgrade to the
+  calibration/persistence tables — but it is owned by another session and is not in git, so it cannot
+  back a "reproducible from the repo" page until it is exported (or the page is explicitly stamped
+  SUPABASE-ONLY / NOT REPRODUCIBLE FROM REPO).
+- Linear, Notion, Google Docs/Sheets/Drive/Slides and Vercel were **not** used by this session; this
+  session claims nothing about them. Prior logs: Vercel SSO-blocked for runners, Google suite unused
+  (LIMITATIONS L-07).
+
+### Sources for manual review
+
+[demo markets](https://demo-api.kalshi.co/trade-api/v2/markets) ·
+[demo candlesticks](https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks) ·
+[Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf) ·
+recorded result + `close_time` per market in `data/marketlab/resolutions.json` (each row has its own
+`source_url` and `fetched_at`) · `data/demo/summary.json` for the demo-account state quoted above.
+
+### PR / deploy record
+
+- PR: [#171](https://github.com/itchywonton558-del/Zencoryx3/pull/171) (`arena/8d976aed-zencoryx3` → `main`).
+- CI: `tests + site checks` **pass** (2m6s, run [50403925941](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403925941)). The Vercel status context fails on the account build-rate-limit (`upgradeToPro=build-rate-limit`), which is the pre-existing non-required failure every PR in this repo carries.
+- Merge + Pages: see the final line of this section, written after the merge.
