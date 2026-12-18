@@ -3667,3 +3667,23 @@ or any other session's workflow. Integration of this feed into the props board /
 request to those owners below, not done here. No row is published unless its value was observed verbatim in
 a fetched official document; everything else stays blank and flagged.
 
+
+---
+
+### Session `arena-1242aca9-zencoryx3` — RESULT (2026-12-18, tasks 1242-1…1242-6) → **PR #206**
+
+**Done (all green, merged via PR #206 → `main`):**
+
+- **Collector** `pipeline/collectors/dk_sportscontent.py` + 43 offline tests: DK sportscontent JSON for NBA/NFL/NCAAF/NCAAB-M/W (ids 42648/88808/87637/92483/36647, names verified), fail-closed capture, change-only history `data/dk/history/*.jsonl`, daily `data/dk/dk_YYYY-MM-DD.json`, evidence in `data/verification/dk_*.json`. Modes: probe / channels / capture / from-file (agent fallback).
+- **Reachability measured** (evidence committed): python urllib + curl = Akamai **403** from GitHub runners (all 5 leagues); **Node built-in fetch = HTTP 200** (`dk_channels_20261218T232648Z.json`). Collector's `auto` channel walks node → curl → python.
+- **First full capture run green** (run 50411861871, commit `2ede140`): **937 game-line rows, 163 events, 5/5 leagues, 0 dropped**, `capture_channel: node-fetch-chrome156`.
+- **Feed** `scripts/build_dk_feed.py` → `docs/data/dk_feed.json` (schema `1242aca9/dk-feed/1`): freshness 180 min, per-row provenance, 8000-row cap, blank+reason unobserved, `--check` gate; 12 tests.
+- **Page** `docs/dk-feed.html` + `docs/assets/js/dk_feed.js` + nav entry (site.js Markets): board / moves / league rollup / unobserved / sources / limits; jsdom smoke `ok dk-feed.html tables=5 rows=517`, all 33 pages clean.
+- **Workflow** `.github/workflows/dk_capture.yml`: dispatch modes + hourly `:07` cron (on main) → pytest → capture → feed → inline row audit `missing==0` → jsdom → evidence commit (annotated 3-attempt retry) → Pages dispatch; repo-wide `concurrency: dk-capture`.
+- **Verification report**: `reports/verification-2026-12-18-1242aca9.md`. Tests: **741 passed** (+47); only the 2 failures pre-existing on `main`.
+
+**Flags (published on the page, non-blocking):** history starts 2026-12-18 (9-of-10 parlays surface needs ~10 days); props/alt lines not in feed yet (`limits` says so); **REQ-EE-1**: add `sportsbook-nash.draftkings.com` to `OFFICIAL_HOSTS` in `scripts/verify_session_83f3916d.py` (owner's file — this session only logs it).
+
+**Cross-scope requests logged (not done here):** integrate `dk_feed.json` into `scripts/build_cross_venue.py` (blank DK column) and the props board — request to those sessions' owners.
+
+**Incident notes:** an intentionally-failing CLI test briefly used repo-default paths on a runner and committed one accidental-but-real NBA capture (`ff89c60`); tests now patch `auto_fetcher` (hermetic). Workflow YAML once broke on an unindented quote inside a block scalar (dispatch 422) — fixed; `pyyaml` parse is now part of local pre-push checks for this file.
