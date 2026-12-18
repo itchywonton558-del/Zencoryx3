@@ -3641,3 +3641,4 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 
 ### ca10ffdf — in progress: F5 follow-up, atomic console refresh (.github/workflows/kalshi_sports.yml refresh/staging only, tests/test_capture_refresh.py, this log)
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
+- ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
