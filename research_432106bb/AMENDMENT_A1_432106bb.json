@@ -1,0 +1,39 @@
+{
+  "amendment": "A1",
+  "amends": "PREREG_432106bb.json",
+  "amends_sha256": "680cc670d1dc9b273e3367fbda6e6d0544cafcf322d14f367a1ad68dbf45b616",
+  "session": "arena/432106bb-zencoryx3",
+  "frozen_at": "2026-12-18T23:10:00Z",
+  "frozen_before_outcome_computation": true,
+  "why": "Structural sampling scan (point counts per window ONLY - no |mid-result| value, no |delta mid| value, no strategy PnL, no jump-rate value was computed) showed the frozen far windows are unobservable in every committed source: H1 far [-48h,-24h] qualifies 2 tickers at >=5 points (capture panel) and 0 (marketlab candles); H4 far [-36h,-24h] qualifies 2 tickers at >=1 point; capture-panel H1/H2 at the frozen >=20-point minimum qualifies 0 tickers in the far window. Proceeding would publish predetermined 'insufficient' for reasons of data depth rather than of the hypothesis. These amendments change observability only; every direction, statistic, gate, alpha and promotion rule stays as frozen.",
+  "structural_counts_cited": {
+    "capture_panel_resolved_with_history": 14,
+    "marketlab_candle_tickers_with_result": 138,
+    "marketlab_rows_per_file_median": 4,
+    "h1_original_far_ge5_both_windows": 2,
+    "h1_amended_far_ge5_both_windows": 7,
+    "h4_far_ge1_both_windows": 2,
+    "st1_candidates_committed_sources_only": 20,
+    "scan_script": "structural counts computed inline 2026-12-18T23:08Z; reproducible from research_432106bb/build_panel.py outputs + data/marketlab/"
+  },
+  "changes": {
+    "U1": "Outcome tests (H1, H2, ST1) may additionally use committed data/marketlab/candles/*.jsonl + data/marketlab/resolutions.json (public demo GETs, per-row source_url + fetched_at already recorded there). Read-only; marketlab files are not edited.",
+    "U2": "A session-owned fetch (research_432106bb/fetch_candles.py + .github/workflows/432106bb_timeprice.yml, new files) collects per-ticker candlesticks from the official public demo endpoint for every resolved ticker in the union universe: hourly bars for [anchor-48h, anchor] and minute bars for [anchor-24h, anchor]. No credentials. Each stored row carries source_url, retrieved_at and the capture manifest carries sha256. If the endpoint refuses or truncates, the observed shape is recorded and analysis proceeds on what exists.",
+    "U3": "H1 far window [-48h,-24h] -> [-24h,-12h] (H1 near window unchanged at [-6h,0h]). Justification: structural counts above; [-48h,-24h] has <=2 qualifying tickers in all committed data before any new fetch.",
+    "T1": "H1 and H2 minimum points per window: 20 -> 5 (structural: older bars in the capture panel are hourly, so 20 points demanded ~20 hours of continuous hourly coverage that the history endpoint does not return; 5 points = >=5 hours coverage). min_tickers stays 10 for H1/H2/H4.",
+    "T2": "Source unit rule: marketlab candle prices are cents (yes_ask_close 100.0 = $1.00) and are divided by 100 before use; capture panel and fetched candles are already dollars.",
+    "T3": "Anchor for tickers whose only metadata is marketlab resolutions: close_time (the only time field recorded there). Capture-panel tickers keep expected_expiration_time else settlement_ts.",
+    "T4": "Merge rule for outcome tests: per (ticker, bar timestamp) precedence capture panel > fetched candles > marketlab candles; conflicts counted, never averaged.",
+    "T5": "ST1 candidate universe may draw from all three sources; G1_n (>=30 graded) and every other gate stay unchanged.",
+    "T6": "H4 unchanged in definition; denominator = observed ticker-hours with >=1 panel/fetched bar in the window. If minute-bar coverage of the far window is absent, H4 reports insufficient - no further change is permitted."
+  },
+  "unchanged": [
+    "all hypothesis directions and statistics",
+    "H3 descriptive-only role and bins",
+    "ST1/ST2 rules, cushions, sizes, gates G1-G7, promotion rules",
+    "A5 audit matching rule",
+    "bootstrap seed 432106, replicates 2000, Bonferroni family k=5, alpha 0.05",
+    "no-look-ahead, never-impute, no-credential rules"
+  ],
+  "data_class": "LIVE (committed captures + official public demo GETs)"
+}
