@@ -4613,3 +4613,18 @@ Fixed Arena branch: `arena/862c6d26-zencoryx3`, based on `d02de13a61dcf64e1a7152
 ### REQ-862-01 owner resolution / PR 197 rebase (2026-12-18T23:38Z)
 
 - Owner PR #200 merged at `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; required `tests + site checks` run [50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814) passed. Current `main` robustness document hashes now match both ticks and resolutions (`477b84c4…` for resolutions). PR #197 rebased cleanly with no claimed-scope overlap; previously failing assertion + claimed focused suites now **33 passed** on `8aae6c78b8f70af5d1dd9077325e74a904c33742`. Exact-head full suite/CI remains required before merge.
+## Session claim — `arena/432106bb-zencoryx3` (2026-12-18)
+
+Fixed Arena branch: `arena/432106bb-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+GitHub only for coordination; no other branch will be created or pushed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 432106-A | Time↔price relationship study on committed capture history: freeze the hypothesis file first, then measure convergence, volatility, spread/liquidity and jump timing vs time-to-resolution with no-look-ahead, fee and robustness gates; publish a standalone sourced review page | in progress | arena-432106bb | `research_432106bb/**` (new), `tests/test_432106bb_*.py` (new), `docs/review-432106bb.html` (new), `docs/assets/js/review_432106bb.js` (new), `docs/data/review_432106bb.json` (new), `reports/verification-2026-12-18-432106bb.md` (new), this section |
+| 432106-B | Fulfill the logged deploy request from arena-e6a93597 (E6-2): deploy the already-built hardened `supabase/functions/zencoryx3-demo/bundle.ts` through the Supabase connector (read-only repo: no file edits unless the committed bundle proves stale against `index.ts`, which would be logged), then verify with a read-only health call; record verbatim outcomes | in progress | arena-432106bb | connector actions only + this section |
+| 432106-C | Read-only Vercel relay deployment health verification (project/deployment state; no env-var or secret reads) | in progress | arena-432106bb | this section |
+| 432106-D | Integration: PR → `main`, merge without waiting, confirm GitHub Pages deploy, record links and irregularities here | pending | arena-432106bb | PR + this section |
+
+**Non-overlap / safety:** not editing `relay/**`, `supabase/**` (files), `scripts/**`, `pipeline/**`, `python/**`, `marketlab/**`, `edgeboard/**`, `.github/workflows/**`, shared `docs/*.html` navigation, existing generated `docs/data/*.json`, or any other session's claim. Cross-scope needs are logged below, not edited. The chat-pasted Ed25519 key is treated as compromised: it is never stored, logged, committed, or used by this session; the only credential path is the one already configured in Supabase/Vercel by prior sessions. No real-money path exists; any execution stays on the Kalshi demo exchange. Every published number must trace to a committed capture or a verbatim connector/API response, else it stays blank and flagged.
+
+Claim committed before any implementation work.
