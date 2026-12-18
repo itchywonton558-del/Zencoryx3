@@ -2001,3 +2001,42 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+---
+
+## Session `arena-531ef79b` (branch `arena/531ef79b-zencoryx3`, base `b51d708` = `main`) — 2026-12-18
+
+Platform adaptation: Arena fixes one branch per session; no `session-<id>/<task>` branches are
+created. Tasks below use the `R531-` prefix (no prior session used it). Claims are file-scoped
+within this branch. All previously merged sessions' scopes are treated as historical; live open
+PRs (#23/#31/#34/#42/#53/#70/#95) are **not** taken over and their file scopes are avoided
+except where a stale claim is >60 min inactive and the handoff rule applies (noted inline).
+
+| ID | Task | Status | File scope |
+|---|---|---|---|
+| R531-1 | Claim + baseline verification (sync `main`, run full test suites, check-site) | in progress | this section |
+| R531-2 | Per-player game-log capture (M17 gap): min/pts/reb/ast/opp per game for at least injury-report players (NBA first), per-row source URL, fail-closed | in progress | `scripts/capture_game_logs.py` (new), `data/game_logs/nba/*`, `tests/test_game_logs_capture.py` (new) |
+| R531-3 | Morning props pass + 9-of-10 club: compute streaks from real game logs, compare to Kalshi prop strikes, publish only where numbers beat the price; blank + flag otherwise | in progress | `scripts/morning_props_check.py` (new), `data/site/props_9of10.json` (new) |
+| R531-4 | Strategy-lab iteration + simulated-trade loop: run pre-registered strategies end-to-end on captured/sim data, paper + simulated fills, categorize trades, performance report | in progress | `reports/strategy_lab_531ef79b.md` (new), `data/strategy_lab/run_531ef79b.json` (new) |
+| R531-5 | Dashboard verification pass: sec/min/hr chart windows, liquidity ladder, ≥$0.10 jump markers with links, resolution tracking; fix defects found | in progress | `docs/assets/js/live_sports.js`, `docs/live-sports.html` (only if defects found) |
+| R531-6 | Docs refresh: executive summary, questions (missing info), suggestions, flagged updates with this session's findings | in progress | `EXECUTIVE_SUMMARY.md`, `QUESTIONS.md`, `SUGGESTIONS.md` + matching `docs/` pages |
+| R531-7 | Final integration: PR → `main`, merge (no review wait), confirm Pages deploy, record here | pending | this section |
+
+**Non-overlap statement.** This session does not edit `relay/`, `supabase/`, `edgeboard/`,
+`python/` (legacy tree), `src/`, `pipeline/` (unless a test failure caused by my scope forces a
+surgical fix, which will be logged), `.github/workflows/` (except if a new workflow is strictly
+needed, logged inline), or other sessions' board sections. Requests for files owned elsewhere go
+in the Requests list below.
+
+### Secret handling
+The Kalshi Ed25519 private key appearing in the session request is **exposed by chat history**:
+it is not written to any file, commit, log, workflow input, or page in this session, and it is
+not used. Rotation before any account activity remains an owner action (F-03 / X24-37). Public
+market data only in this session; no authenticated Kalshi call is made from the sandbox.
+
+### Requests to other owners (not edited here)
+- (pending) — recorded as work proceeds.
+
+### Log
+- 2026-12-18 (531ef79b): Board read in full (2003 lines). Claim written and pushed before any
+  file change. Baseline: branch is at `main` (`b51d708`).
