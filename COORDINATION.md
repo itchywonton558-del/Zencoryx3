@@ -2571,7 +2571,7 @@ The fixed Arena branch takes precedence over the requested branch naming convent
 | X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | **done** (512 passed, check-site ok 28 pages, 28/28 smoke, ledger browser PASS) | read-only, this section |
 | X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | **done** (PR #117 + PR #126 merged; Pages API `built`) | this section + PR |
 | X5 | `Deploy GitHub Pages` fails 8 of its last 40 runs with `400 ... due to in progress deployment` — the repo's `actions/deploy-pages` step races GitHub's own legacy branch build for the same repo. Add a single bounded retry that waits out the in-flight deployment instead of failing the deploy | **done** (PR #126 merged; first post-merge deploy green) | `.github/workflows/pages.yml`, `tests/test_pages_deploy_retry.py`, this section |
-| X6 | Every session on this board records the same limitation: the sandbox cannot fetch `*.github.io`, so "the site is live" has only ever been confirmed through the Pages *API*, never by reading a page. Add a runner-side probe that fetches the deployed site and asserts every staged page is really there and really ours | **done** (PR #128 + #132 + #135 merged; 8 consecutive green probe runs; latest annotated `checked 182 files, 182 served correctly, 2/2 content markers`) | `tools/pages_probe.py` (new), `.github/workflows/pages_probe.yml` (new), `tests/test_pages_probe.py` (new), this section |
+| X6 | Every session on this board records the same limitation: the sandbox cannot fetch `*.github.io`, so "the site is live" has only ever been confirmed through the Pages *API*, never by reading a page. Add a runner-side probe that fetches the deployed site and asserts every staged page is really there and really ours | **done** (PR #128 + #132 + #135 + #152 merged; probes the **deployed** commit, not main HEAD; latest annotated `checked 185 files, 185 served correctly, 2/2 content markers`) | `tools/pages_probe.py` (new), `.github/workflows/pages_probe.yml` (new), `tests/test_pages_probe.py` (new), this section |
 | X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
 
 ### Why X1 is free of other claims
@@ -3406,3 +3406,39 @@ Scope boundaries: no edits to shared site data/navigation, workflows, trading co
 - Irregularities logged: (1) `docs/data/picks.json` is older than the 02:59 props-board artifact and must be rebuilt; (2) current props board contains 8 NFL rows only, no 9-of-10 candidates, no DK prices, no parlay cards, and no other requested league rows; (3) slate gates remain blocked and the injury snapshot is dated Dec 17; (4) replay report has negative aggregate P&L and no robust strategy, while 1,415 replay trades remain open; (5) demo account evidence is only 4/200 settled, auth is false and reconciliation was skipped; (6) chat-exposed key must be revoked/rotated; (7) the Pages API briefly reported a legacy build error during concurrent deployment, then returned `built` for `b98b5a1` at 03:08:25Z and `b3ea8dd` at 03:15Z; public HTTP content remains unverified; (8) non-GitHub connected services were not queried, as required by GitHub-only scope.
 - Sources checked as local artifacts and implementation: `docs/data/{picks,props_board,kalshi_sports,slate,injuries}.json`, `data/marketlab/report.json`, `data/demo/{summary,ledger}.json*`, `pipeline/cli.py`, `scripts/demo_trade_run.py`, and GitHub Pages Actions/API metadata. External sports, sportsbook and Kalshi page contents were not fetched; every official source URL in the report is a manual-review pointer, not a claim of fresh retrieval.
 - No credential material was copied or used; no order was placed; no Vercel/Supabase/Linear/Notion/Google tools were used.
+
+### X6 final fix — probe the deployed commit, not main HEAD (PR #152, merged 2026-12-18)
+
+Run [50215700164](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50215700164) went
+red, and the annotation channel from PR #135 named the cause exactly:
+
+> `failure: docs/live-console.html (status=404) HTTP 404` ·
+> `failure: docs/data/live_console.json (status=404)` ·
+> `failure: docs/assets/js/live_console.js (status=404)`
+
+Those files existed on `main` — another session had just added the live-console feature — but the
+probe was checking out **main HEAD** while the site still served the previous deploy. This
+repository commits about once a minute, so HEAD is almost always at least one deploy ahead: the
+probe was comparing a file set *newer than the site*. It also explains the two earlier reds
+(50208574577, 50208879876) and why four probes between them were green — the race only bites when
+new files land in the window.
+
+- `workflow_run` now probes `github.event.workflow_run.head_sha` (the exact commit the triggering
+  deploy published); `schedule`/`workflow_dispatch` ask GitHub for the newest **successful**
+  `pages.yml` run's `head_sha`, falling back to `github.sha`.
+- Checkout moved **after** the resolution step; `permissions:` gained `actions: read` only.
+- Uses `${{ github.token }}` — the workflow still contains no `secrets.` reference.
+- Pinned by `tests/test_pages_probe.py::test_probe_checks_out_the_deployed_commit_not_main_head`.
+
+**Verified after merge:** three consecutive green probes, each annotated
+`checked 185 files, 185 served correctly, 2/2 content markers` (runs 50216659274, 50217076266,
+50217523412).
+
+**Final probe tally:** 11 green / 3 red — all three reds now explained (2 by the HEAD race, 1 by
+propagation), **0 by a genuinely missing file**. Pages API `status=built`, no error.
+
+### Session close (final) — `arena/6b9b4e7e-zencoryx3`
+
+PRs merged to `main`: **#117, #126, #128, #132, #133, #135, #139, #148, #152**.
+Tests at close: **652 passed, 15 subtests passed**. Site verified by reading it:
+**185/185 deployed files, 2/2 content markers**.
