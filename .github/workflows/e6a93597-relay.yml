@@ -116,19 +116,24 @@ jobs:
           })().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
           JS
 
-      - name: Vercel relay probe (health + dry execute via POST, no secrets)
+      - name: Vercel relay probe (health + dry execute via POST, token from secrets)
         if: steps.mode.outputs.mode == 'probe_vercel'
         env:
           MAXF: ${{ inputs.max }}
+          # Same repo-secret pattern demo_trades.yml uses for Kalshi material;
+          # the value is never echoed, only forwarded as the auth header the
+          # hardened relay requires when RELAY_TOKEN is configured server-side.
+          RELAY_TOKEN: ${{ secrets.RELAY_TOKEN || secrets.DEMO_RELAY_TOKEN }}
         run: |
           set -uo pipefail
-          BASE="https://zencoryx3-demo-relay.vercel.app/api/demo"
+          BASE="https://zencoryx3-demo-relay-vercx.vercel.app/api/demo"
           echo "== health (GET, public) =="
           HCODE=$(curl -sS --max-time 60 -o health.json -w '%{http_code}' "$BASE?action=health" || echo 000)
           echo "http=$HCODE"; cat health.json 2>/dev/null || true; echo
           echo "== dry execute (POST dry_run=true; engine runs current main code) =="
           ECODE=$(curl -sS --max-time 300 -o execute.json -w '%{http_code}' \
             -X POST -H 'content-type: application/json' \
+            -H "x-relay-token: ${RELAY_TOKEN}" \
             -d "{\"dry_run\":true,\"max\":${MAXF:-1}}" \
             "$BASE?action=execute" || echo 000)
           echo "http=$ECODE"; head -c 4000 execute.json 2>/dev/null || true; echo
@@ -150,7 +155,7 @@ jobs:
               "run_id": os.environ.get("GITHUB_RUN_ID"),
               "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "channel": "e6a93597-relay.yml",
-              "vercel_base": "https://zencoryx3-demo-relay.vercel.app/api/demo",
+              "vercel_base": "https://zencoryx3-demo-relay-vercx.vercel.app/api/demo",
               "note": "Vercel runs relay/ from main (current engine: NCAAF skip + hardened execute); dry_run=true so no order can be placed",
               "health_http": hcode, "health": load("health.json"),
               "execute_http": ecode, "execute": load("execute.json"),
