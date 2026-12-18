@@ -375,3 +375,79 @@ def test_cli_capture_failure_records_evidence_and_exits_one(tmp_path, monkeypatc
     payload = json.load(open(ver, encoding="utf-8"))
     assert payload["kind"] == "capture_failure"
     assert "403" in payload["error"]
+
+
+# --------------------------------------------------------------------------------------
+# channel probe: which HTTP client survives the edge (injected, no sockets)
+# --------------------------------------------------------------------------------------
+
+def test_channel_probe_records_every_attempt_and_names_working_ones(monkeypatch):
+    calls = []
+
+    def ok(url, ua):
+        calls.append(("ok", ua))
+        return dk.FetchResult(url, True, 200, b'{"ok":1}', None, retrieved_at="2026-12-18T23:00:00Z")
+
+    def blocked(url, ua):
+        calls.append(("blocked", ua))
+        return dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied")
+
+    monkeypatch.setattr(dk, "CHANNELS", {"good": ok, "bad": blocked})
+    monkeypatch.setattr(dk, "CHANNEL_UA", {"good": "ua-good", "bad": "ua-bad"})
+    res = dk.probe_channels("nba", channels=["good", "bad"])
+    assert res["kind"] == "channel_probe"
+    assert res["working_channels"] == ["good"]
+    assert res["all_blocked"] is False
+    by_name = {a["channel"]: a for a in res["attempts"]}
+    assert by_name["good"]["bytes"] == len(b'{"ok":1}')
+    assert len(by_name["good"]["sha256"]) == 64
+    assert by_name["bad"]["http_status"] == 403
+
+
+def test_channel_probe_all_blocked_is_reported_not_raised(monkeypatch):
+    monkeypatch.setattr(dk, "CHANNELS", {
+        "a": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied"),
+    })
+    monkeypatch.setattr(dk, "CHANNEL_UA", {"a": "ua"})
+    res = dk.probe_channels("nba", channels=["a"])
+    assert res["all_blocked"] is True
+    assert res["working_channels"] == []
+
+
+def test_channel_probe_unknown_channel_recorded_as_error(monkeypatch):
+    monkeypatch.setattr(dk, "CHANNELS", {})
+    res = dk.probe_channels("nba", channels=["nope"])
+    assert res["attempts"][0]["error"] == "unknown channel"
+    assert res["all_blocked"] is True
+
+
+def test_cli_channels_mode_writes_evidence_and_exits_zero(tmp_path, monkeypatch):
+    monkeypatch.setattr(dk, "CHANNELS", {
+        "x": lambda url, ua: dk.FetchResult(url, True, 200, b"{}", None,
+                                            retrieved_at="2026-12-18T23:00:00Z"),
+    })
+    monkeypatch.setattr(dk, "CHANNEL_UA", {"x": "ua"})
+    ver = str(tmp_path / "channels.json")
+    rc = dk.main(["--mode", "channels", "--leagues", "nba", "--verification", ver])
+    assert rc == 0
+    payload = json.load(open(ver, encoding="utf-8"))
+    assert payload["kind"] == "channel_probe"
+    assert payload["working_channels"] == ["x"]
+
+
+def test_cli_capture_with_channel_uses_it(tmp_path, monkeypatch):
+    seen = {}
+
+    def fake(url, ua):
+        seen["ua"] = ua
+        return dk.FetchResult(url, True, 200, json.dumps(fixture_doc()).encode(), None,
+                              retrieved_at="2026-12-18T22:00:00Z")
+
+    monkeypatch.setattr(dk, "CHANNELS", {"ch": fake})
+    monkeypatch.setattr(dk, "CHANNEL_UA", {"ch": "my-ua"})
+    ver = str(tmp_path / "record.json")
+    rc = dk.main(["--mode", "capture", "--leagues", "nba", "--channel", "ch",
+                  "--no-history", "--out", str(tmp_path / "dk"),
+                  "--verification", ver])
+    assert rc == 0
+    assert seen["ua"] == "my-ua"

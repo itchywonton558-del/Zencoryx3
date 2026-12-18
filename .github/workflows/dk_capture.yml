@@ -23,12 +23,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe (reachability evidence) or capture (rows + feed)"
+        description: "probe (urllib reachability), channels (which HTTP client works), or capture (rows + feed)"
         type: choice
-        options: [probe, capture]
+        options: [probe, channels, capture]
         default: probe
       leagues:
         description: "comma list of league keys (nba,nfl,ncaaf,ncaab_m,ncaab_w); default all"
+        required: false
+        default: ""
+      channel:
+        description: "capture channel (empty = python-urllib-chrome131); see CHANNELS in the collector"
         required: false
         default: ""
   push:
@@ -74,6 +78,7 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && 'capture' || 'probe') }}
           LEAGUES: ${{ github.event.inputs.leagues || '' }}
+          CHANNEL: ${{ github.event.inputs.channel || '' }}
         run: |
           set -e
           mkdir -p data/dk data/verification
@@ -81,6 +86,7 @@ jobs:
           python -m pipeline.collectors.dk_sportscontent \
             --mode "$MODE" \
             ${LEAGUES:+--leagues "$LEAGUES"} \
+            ${CHANNEL:+--channel "$CHANNEL"} \
             2>&1 | tee -a dk_out.log
           rc=${PIPESTATUS[0]}
           set -e
@@ -91,8 +97,8 @@ jobs:
           latest=$(ls -t data/verification/dk_*.json 2>/dev/null | head -1 || true)
           echo "latest_verification=$latest" >> "$GITHUB_OUTPUT"
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
-          # probe mode always succeeds (evidence is the output); capture failures stay red
-          if [ "$MODE" = "probe" ]; then exit 0; fi
+          # probe/channel modes always succeed (evidence is the output); capture failures stay red
+          if [ "$MODE" = "probe" ] || [ "$MODE" = "channels" ]; then exit 0; fi
           exit "$rc"
 
       - name: Rebuild the published feed from the committed capture
@@ -137,6 +143,11 @@ jobs:
               for r in d.get("results", []):
                   mark = "OK " if r.get("ok") else "FAIL"
                   print(f"- [{mark}] {r.get('league')} status={r.get('http_status')} bytes={r.get('bytes')} {r.get('error') or ''}")
+          elif d.get("kind") == "channel_probe":
+              for a in d.get("attempts", []):
+                  mark = "OK " if a.get("ok") else "FAIL"
+                  print(f"- [{mark}] {a.get('channel')} status={a.get('http_status')} bytes={a.get('bytes')} {str(a.get('error') or '')[:120]}")
+              print(f"- working channels: {d.get('working_channels')}")
           elif d.get("kind") == "capture_record":
               for k, v in (d.get("leagues") or {}).items():
                   print(f"- {k}: rows={v.get('counts', {}).get('rows')} events={v.get('counts', {}).get('events')} sha={str(v.get('doc_sha256'))[:12]}")

@@ -381,6 +381,149 @@ def probe(keys: Iterable[str] | None = None, *, fetcher: Callable[[str], FetchRe
 
 
 # --------------------------------------------------------------------------------------
+# channel probe: which HTTP client survives Akamai on a GitHub-hosted runner?
+# --------------------------------------------------------------------------------------
+# Observed 2026-12-18: a GitHub `ubuntu-latest` runner receives
+# `403 Access Denied` (Akamai) from python urllib with a Chrome 131 UA — recorded
+# in data/verification/dk_probe_20261218T225441Z.json.  Public reporting on this
+# endpoint disagrees about whether the block is User-Agent based or TLS-fingerprint
+# based, so the probe measures instead of assuming: the same URL is requested
+# through several channels and every attempt is recorded verbatim.
+
+UA_CHROME_131 = DEFAULT_UA
+UA_CHROME_156 = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+)
+UA_CURL = "curl/8.5.0"
+UA_NODE = "node"  # replaced at runtime by the runner's node version string
+
+_FETCH_HEADERS = {
+    "Accept": "application/json,text/plain,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+
+def _fetch_curl(url: str, user_agent: str, timeout: float = 25.0) -> FetchResult:
+    import subprocess
+    cmd = ["curl", "-sS", "-m", str(int(timeout)), "-w", "\n%{http_code}", "-o", "-",
+           "-H", f"User-Agent: {user_agent}",
+           "-H", "Accept: application/json,text/plain,*/*",
+           "-H", "Accept-Language: en-US,en;q=0.9", url]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=timeout + 10)  # noqa: S603
+    except Exception as exc:  # noqa: BLE001
+        return FetchResult(url, False, None, None, f"curl spawn: {type(exc).__name__}: {exc}")
+    out = proc.stdout
+    if proc.returncode != 0 or not out:
+        err = proc.stderr.decode("utf-8", "replace")[:200]
+        return FetchResult(url, False, None, None, f"curl rc={proc.returncode}: {err}")
+    body, _, status_raw = out.rpartition(b"\n")
+    try:
+        status = int(status_raw.decode().strip() or "0")
+    except ValueError:
+        status = 0
+    if status != 200 or not body:
+        head = body[:160].decode("utf-8", "replace")
+        return FetchResult(url, False, status or None, None,
+                           f"curl HTTP {status}: {head}")
+    return FetchResult(url, True, status, body)
+
+
+def _fetch_node(url: str, user_agent: str, timeout: float = 25.0) -> FetchResult:
+    import subprocess
+    script = (
+        "const u=process.argv[1],a=process.argv[2];"
+        "const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);"
+        "fetch(u,{headers:{'User-Agent':a,'Accept':'application/json,text/plain,*/*',"
+        "'Accept-Language':'en-US,en;q=0.9'},signal:c.signal})"
+        ".then(r=>r.arrayBuffer().then(b=>{clearTimeout(t);"
+        "process.stdout.write(Buffer.concat([Buffer.from('\\n@@'+r.status+'@@\\n'),Buffer.from(b)]));}"
+        ")).catch(e=>{clearTimeout(t);process.stderr.write(String(e));process.exit(3);});"
+    )
+    try:
+        proc = subprocess.run(["node", "-e", script, url, user_agent],  # noqa: S603
+                              capture_output=True, timeout=timeout + 15)
+    except Exception as exc:  # noqa: BLE001
+        return FetchResult(url, False, None, None, f"node spawn: {type(exc).__name__}: {exc}")
+    if proc.returncode != 0:
+        return FetchResult(url, False, None, None,
+                           f"node rc={proc.returncode}: {proc.stderr.decode('utf-8', 'replace')[:200]}")
+    out = proc.stdout
+    marker = b"\n@@"
+    idx = out.rfind(marker)
+    if idx < 0:
+        return FetchResult(url, False, None, None, "node: no status marker in output")
+    end = out.find(b"@@\n", idx)
+    if end < 0:
+        return FetchResult(url, False, None, None, "node: malformed status marker")
+    try:
+        status = int(out[idx + 3:end].decode())
+    except ValueError:
+        return FetchResult(url, False, None, None, "node: unparsable status")
+    body = out[end + 3:]
+    if status != 200 or not body:
+        return FetchResult(url, False, status or None, None,
+                           f"node HTTP {status}: {body[:160].decode('utf-8', 'replace')}")
+    return FetchResult(url, True, status, body)
+
+
+CHANNELS: dict[str, Any] = {
+    # name -> callable(url, user_agent) -> FetchResult
+    "python-urllib-chrome131": lambda url, ua: fetch_url(url, user_agent=ua),
+    "python-urllib-chrome156": lambda url, ua: fetch_url(url, user_agent=ua),
+    "curl-chrome156": lambda url, ua: _fetch_curl(url, ua),
+    "node-fetch-chrome156": lambda url, ua: _fetch_node(url, ua),
+}
+CHANNEL_UA = {
+    "python-urllib-chrome131": UA_CHROME_131,
+    "python-urllib-chrome156": UA_CHROME_156,
+    "curl-chrome156": UA_CHROME_156,
+    "node-fetch-chrome156": UA_CHROME_156,
+}
+
+
+def probe_channels(league_key: str = "nba", *, site: str = SITE,
+                   channels: Iterable[str] | None = None) -> dict[str, Any]:
+    """Try every HTTP channel against ONE league and record each attempt verbatim."""
+    league = LEAGUES[league_key]
+    url = source_url(league.league_id, site)
+    wanted = list(channels) if channels else list(CHANNELS)
+    attempts = []
+    for name in wanted:
+        fn = CHANNELS.get(name)
+        if fn is None:
+            attempts.append({"channel": name, "ok": False, "error": "unknown channel"})
+            continue
+        res = fn(url, CHANNEL_UA.get(name, UA_CHROME_156))
+        attempts.append({
+            "channel": name,
+            "user_agent": CHANNEL_UA.get(name),
+            "source_url": url,
+            "retrieved_at": res.retrieved_at,
+            "ok": res.ok,
+            "http_status": res.status,
+            "bytes": len(res.body) if res.body else 0,
+            "sha256": sha256_hex(res.body) if res.body else None,
+            "error": res.error,
+        })
+    working = [a["channel"] for a in attempts if a.get("ok")]
+    return {
+        "schema": SCHEMA + "/channel-probe",
+        "data_class": "OBSERVED",
+        "kind": "channel_probe",
+        "site": site,
+        "host": HOST,
+        "league": league_key,
+        "source_url": url,
+        "probed_at": utc_now(),
+        "attempts": attempts,
+        "working_channels": working,
+        "all_blocked": not working,
+    }
+
+
+# --------------------------------------------------------------------------------------
 # history: append-only, change-only price/time series
 # --------------------------------------------------------------------------------------
 
@@ -533,7 +676,9 @@ def write_verification(payload: dict[str, Any], path: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="DraftKings sportscontent capture")
-    parser.add_argument("--mode", choices=("capture", "probe"), default="capture")
+    parser.add_argument("--mode", choices=("capture", "probe", "channels"), default="capture")
+    parser.add_argument("--channel", default="",
+                        help="channel for capture mode (see CHANNELS); default python-urllib-chrome131")
     parser.add_argument("--leagues", default="",
                         help="comma list of league keys (default: all five)")
     parser.add_argument("--out", default="data/dk")
@@ -557,8 +702,28 @@ def main(argv: list[str] | None = None) -> int:
                                       for r in payload["results"]]}, indent=1))
         return 0  # probe always records and exits 0; the recorded `ok` flags are the signal
 
+    if args.mode == "channels":
+        key = (keys or ["nba"])[0]
+        payload = probe_channels(key, site=args.site)
+        write_verification(payload, verification)
+        print(json.dumps({"mode": "channels", "league": key,
+                          "working_channels": payload["working_channels"],
+                          "all_blocked": payload["all_blocked"],
+                          "verification": verification,
+                          "attempts": [{k: a.get(k) for k in ("channel", "ok", "http_status", "bytes", "error")}
+                                       for a in payload["attempts"]]}, indent=1))
+        return 0
+
+    fetcher = None
+    if args.channel:
+        if args.channel not in CHANNELS:
+            print(f"unknown channel {args.channel!r}; known: {sorted(CHANNELS)}", file=sys.stderr)
+            return 2
+        ua = CHANNEL_UA.get(args.channel, UA_CHROME_156)
+        fetcher = (lambda url, _fn=CHANNELS[args.channel], _ua=ua: _fn(url, _ua))
+
     try:
-        capture = capture_leagues(keys, site=args.site)
+        capture = capture_leagues(keys, fetcher=fetcher, site=args.site)
     except DkCaptureError as exc:
         payload = {"schema": SCHEMA + "/failure", "data_class": "OBSERVED",
                    "kind": "capture_failure", "failed_at": utc_now(),
