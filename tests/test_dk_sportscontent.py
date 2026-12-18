@@ -348,9 +348,14 @@ def test_cli_probe_writes_evidence_and_exits_zero(tmp_path, monkeypatch):
 
 
 def test_cli_capture_writes_daily_history_and_record(tmp_path, monkeypatch):
-    monkeypatch.setattr(dk, "fetch_url", lambda url, **kw: dk.FetchResult(
-        url, True, 200, json.dumps(fixture_doc()).encode(), None,
-        retrieved_at="2026-12-18T22:00:00Z"))
+    # The CLI defaults to `--channel auto`, which walks CHANNEL_PRIORITY and can
+    # hit the real network on a machine with egress (this test once captured live
+    # NBA rows on a runner). Patch the auto fetcher itself so the walk never runs.
+    def _auto(url):
+        return dk.FetchResult(url, True, 200, json.dumps(fixture_doc()).encode(), None,
+                              retrieved_at="2026-12-18T22:00:00Z",
+                              channel="python-urllib-chrome131")
+    monkeypatch.setattr(dk, "auto_fetcher", _auto)
     out = str(tmp_path / "dk")
     hist = str(tmp_path / "history")
     ver = str(tmp_path / "record.json")
@@ -363,18 +368,23 @@ def test_cli_capture_writes_daily_history_and_record(tmp_path, monkeypatch):
     rec = json.load(open(ver, encoding="utf-8"))
     assert rec["kind"] == "capture_record"
     assert rec["leagues"]["nba"]["counts"]["rows"] == 6
+    assert rec["channels_used"] == ["python-urllib-chrome131"]
 
 
 def test_cli_capture_failure_records_evidence_and_exits_one(tmp_path, monkeypatch):
-    def _fail(url, **kw):
+    def _auto(url):
         return dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied")
-    monkeypatch.setattr(dk, "fetch_url", _fail)
+    monkeypatch.setattr(dk, "auto_fetcher", _auto)
     ver = str(tmp_path / "fail.json")
-    rc = dk.main(["--mode", "capture", "--leagues", "nba", "--verification", ver])
+    rc = dk.main(["--mode", "capture", "--leagues", "nba", "--verification", ver,
+                  "--out", str(tmp_path / "dk"),
+                  "--history-dir", str(tmp_path / "history")])
     assert rc == 1
     payload = json.load(open(ver, encoding="utf-8"))
     assert payload["kind"] == "capture_failure"
     assert "403" in payload["error"]
+    # fail-closed: no daily/history files were written for the failed league
+    assert not os.path.exists(os.path.join(str(tmp_path / "dk"), "dk_2026-12-18.json"))
 
 
 # --------------------------------------------------------------------------------------
