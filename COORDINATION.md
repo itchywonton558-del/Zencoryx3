@@ -3643,3 +3643,20 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
 - ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
 - ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).
+
+---
+
+## Current session `arena/1bc058bd-zencoryx3` — final follow-up (2026-12-18)
+
+Fixed Arena branch; GitHub only. PR #163 combined the stale-console and NBA fixture repairs and merged as `3d883bcfbe43a9f4650551f2310fe5e43fcee45f`; its GitHub CI run `50402492629` passed and Pages deploy run `50402908574` succeeded. This session reset its local draft to the latest main to remove duplicate implementation commits, then retained only an additional stale-schedule regression and the evidence record. No other session's work was discarded.
+
+| ID | Task | Status | Exclusive file scope |
+|---|---|---|---|
+| 1BC-01 | NBA CDN freshness fixture repair and stale-schedule fail-closed regression | combined fixture repair done in PR #163; additional stale regression in follow-up PR #165 | `tests/test_nba_cdn.py` (only the new stale test in this follow-up) |
+| 1BC-02 | Atomic live-console refresh and deployment | done in PR #163; Pages run `50402908574` succeeded | no files in this follow-up; owner PR #163 |
+| 1BC-03 | Evidence report, final CI, merge, and Pages confirmation | in progress | `reports/verification-2026-12-18-1bc058bd.md`, this section + PR #165 record |
+| 1BC-04 | Handoff: make the demo-summary safety assertion valid for both authenticated and unauthenticated observed states, requiring reconciliation when authenticated | in progress | `tests/test_a8bcc84c_demo_safety.py` |
+
+**1BC-04 handoff:** the file's last commit was `5000337826` at 2026-12-18T02:59:35Z, over 60 minutes ago, and no open PR touches it. Only the test is in scope; the observed demo summary, workflows, runner, credentials, and orders are not changed.
+
+Not touched: production collector logic, strategy gates, props/source data, relay/execution, shared navigation, credentials, or orders. The chat-exposed Kalshi key was not read, stored, or used. No external sports value was inferred; official links remain for manual review.
