@@ -3654,3 +3654,12 @@ Claim is restricted to a new review document and this board section; existing in
 - **Request to capture/console owners:** atomically rebuild `docs/data/live_console.json` alongside new `docs/data/kalshi_sports.json`, validate, and commit both; update downstream props board on the same source version. Scope remains theirs; not edited here.
 - **Request to NBA collector/test owner:** fix wall-clock-dependent test without weakening freshness, and reject unreasonably future schedule timestamps (`age_h <= 36` currently accepts negative ages). Add deterministic regression coverage. Scope remains theirs; not edited here.
 - **Request to integration owner:** publish these irregularities on Flagged for Review, reconcile the two Pages deployment paths and rerun all checks before merge. This review is not a full line-by-line verification and cannot certify profitable strategies or authenticated portfolio performance.
+
+### Resumed work — arena-9c5b1e9f
+
+| Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|
+| Repair stale fixture and reject future NBA source timestamps | in progress | arena-9c5b1e9f | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, this section |
+| Repair capture/console atomicity and regenerate console from committed capture | in progress | arena-9c5b1e9f | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, new `tests/test_9c5b1e9f_capture_consistency.py`, this section |
+
+Earlier ownership of these paths is marked done in the board; this is a follow-up claim. This is not a full integration claim or a claim that data are independently verified.
