@@ -1,6 +1,6 @@
 # Session `arena-beb60113`: read-only evidence capture
 
-Updated: 2026-12-18T23:30:10Z
+Updated: 2026-12-18T23:33:32Z
 Branch: `arena/beb60113-zencoryx3`
 Assigned base: `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`
 
@@ -11,7 +11,14 @@ Assigned base: `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`
   No Kalshi authentication request, account-balance value, order, fill, or position was obtained. Other branches'
   auth artifacts are not evidence for this branch.
 - **Live public capture: NOT YET RUN.** The implementation and offline regressions exist, but no live response is
-  represented as captured. The manual workflow must produce and verify raw evidence before any data commit.
+  represented as captured. The workflow must produce and verify raw evidence before any data commit. Manual API
+  dispatch returned GitHub HTTP 404 because the new workflow was absent from the default branch; no run or Kalshi
+  request resulted. A branch/path-scoped push trigger was added rather than merging a red PR just to register it.
+- **Newest full-suite result:** at rebased head `90e2a3fe5b62090bdf15caa0dd8dded0cbb44529`, the full suite returned
+  **897 passed, 5 skipped, 15 subtests passed, 1 failed in 88.66s**. The failure is a pre-existing `origin/main`
+  mismatch between `data/marketlab/resolutions.json` (actual SHA-256 `477b84c4…`) and the robustness document's
+  declared input hash (`2abf4ebc…`). Direct hashing of both `origin/main` blobs confirmed it. Those files are outside
+  this session's scope; PR #192's owner had already flagged the shared issue. Merge remains blocked pending green CI.
 - **Offline focused verification: 19 passed** at hardened code head
   `ceda3da3c5e3c52863f71edb03108c3219058b07`.
 - **Full verification at that same code head:** `.venv/bin/python -m pytest tests/ python/tests -q` returned
@@ -35,7 +42,9 @@ rejects unmanifested files, and revalidates every URL against its endpoint kind.
 The request bound is calculated before network activity. Pagination cursors and detail selection are bounded;
 request spacing is 120 ms. Only two explicit demo bases and exact public path/kind pairs are accepted. Redirects
 are refused by the default transport. The module reads no credential environment variable and contains no account
-or order code path. Its workflow is manual-dispatch only and uploads raw evidence before any commit/push step.
+or order code path. Its workflow retains manual dispatch and adds a push trigger restricted to the assigned branch
+and only the workflow/script/test paths; there is no schedule and no data-path trigger. Capture commits use
+`[skip ci]`. Raw evidence is uploaded before any commit/push step.
 
 `complete` describes only attempted requests with HTTP 200, valid JSON, and a recognized raw schema; it does not
 mean full coverage. `exhaustive` is always false. `detail_truncated` records eligible markets not selected under
@@ -85,6 +94,7 @@ raw-evidence review.
 .venv/bin/python -m pytest tests/ python/tests -q
 ```
 
-The manual GitHub workflow is [beb60113 public time-price capture](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/beb60113_public_capture.yml).
-It must be dispatched only on `arena/beb60113-zencoryx3`. A successful integrity check means internal consistency
-of the manifest and raw bytes, not external truth, complete coverage, authentication, settlement, or profitability.
+The GitHub workflow is [beb60113 public time-price capture](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/beb60113_public_capture.yml).
+Its push trigger is limited to `arena/beb60113-zencoryx3` and the three capture-code paths; manual dispatch is also
+restricted by repository procedure to that branch. A successful integrity check means internal consistency of the
+manifest and raw bytes, not external truth, complete coverage, authentication, settlement, or profitability.

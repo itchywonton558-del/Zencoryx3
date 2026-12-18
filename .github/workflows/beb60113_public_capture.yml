@@ -1,10 +1,18 @@
 name: beb60113 public time-price capture (read-only)
 
-# Manual first capture. No schedule, credentials, account endpoints, or orders.
-# Raw public responses are uploaded before any git operation. The commit step
-# stops on a rebase conflict; it never masks one.
+# First capture runs on a code push to the assigned branch because a workflow
+# absent from the default branch is not registered for API dispatch. No schedule,
+# credentials, account endpoints, or orders. Data commits use [skip ci] and do
+# not match the trigger paths. Raw evidence is uploaded before commit/push.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/beb60113-zencoryx3
+    paths:
+      - .github/workflows/beb60113_public_capture.yml
+      - scripts/beb60113_public_capture.py
+      - tests/test_beb60113_public_capture.py
 
 permissions:
   contents: write

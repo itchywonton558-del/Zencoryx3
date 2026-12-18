@@ -4998,8 +4998,8 @@ normally. No files were changed during that investigation.
 |---|---|---|---|---|
 | B-1 | Sync, read the board, avoid active scopes, and run baseline verification | done at `bf52fd8`: 860 passed, 4 skipped, 15 subtests passed | arena-beb60113 | this section only |
 | B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | attempted; **authentication UNMEASURED** after two GitHub HTTP 403 dispatch rejections and no created run | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
-| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | offline implementation done at `ceda3da` (19 focused tests); live runner capture not yet run | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
-| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | in progress; full local suite passed at `ceda3da`; push/PR/CI/Pages pending; auth remains explicitly unmeasured | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | offline implementation done; first runner capture pending branch-scoped push after manual API dispatch returned 404 | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
+| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | in progress; branch pushed at `90e2a3f`; newest full run has one pre-existing shared-artifact failure; merge blocked pending green CI | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
 
 Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
 generated feeds, existing strategies, or other sessions' files. The first authenticated action must be the read-only
@@ -5035,3 +5035,17 @@ session-owned evidence for those owners and does not duplicate their analysis or
   `.venv/bin/python -m pytest tests/ python/tests -q` returned **887 passed, 4 skipped, 15 subtests passed in
   85.78s**. Valid JSON with an unexpected raw schema now fails the usability gate and is independently rechecked.
   The same five generated snapshots drifted and were restored at `2026-12-18T23:30:10Z`; worktree then was clean.
+- A second pre-push rebase onto `1cabaece2b1f4f4a72fda72847410ffc8c07fd44` preserved all incoming entries and files.
+  At rebased head `90e2a3fe5b62090bdf15caa0dd8dded0cbb44529`, focused tests passed **19/19**, but the full suite returned
+  **897 passed, 5 skipped, 15 subtests passed, 1 failed in 88.66s**. `test_document_declares_its_data_class_and_inputs`
+  found `data/marketlab/resolutions.json` actual SHA-256 `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`
+  versus the robustness document's declared `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`.
+  Direct `git show origin/main:...` hashing confirmed the same mismatch on main; none of those files is in this scope.
+  The five ordinary generated test drifts were restored. **Cross-scope request:** the time-price robustness/marketlab
+  owner or integrator must reconcile the declared input hash and rerun full CI. PR #192's owner had already reported
+  this shared stale-artifact issue; no duplicate fix was made here and merge remains blocked while CI is red.
+- The branch was pushed with exact-SHA lease to `90e2a3f`. Manual public-capture API dispatch then returned GitHub
+  HTTP 404 because the new workflow is absent from the default branch; no run or Kalshi request resulted. The claimed
+  workflow now adds a push trigger restricted to `arena/beb60113-zencoryx3` and only its three code paths, while
+  retaining manual dispatch. There is no schedule, credential, account/order path, or data-path trigger; capture
+  commits use `[skip ci]`. This avoids merging a red PR merely to register the workflow.

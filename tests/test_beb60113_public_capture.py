@@ -397,17 +397,27 @@ def test_redirect_handler_never_follows_to_another_host(tmp_path):
     assert any(type(handler).__name__ == "_NoRedirect" for handler in policy)
 
 
-def test_workflow_is_manual_read_only_and_verifies_before_push():
+def test_workflow_is_branch_scoped_read_only_and_verifies_before_push():
     root = Path(__file__).resolve().parents[1]
-    workflow = yaml.safe_load((root / ".github/workflows/beb60113_public_capture.yml").read_text())
+    workflow_path = root / ".github/workflows/beb60113_public_capture.yml"
+    workflow = yaml.safe_load(workflow_path.read_text())
     # PyYAML parses the YAML 1.1 key `on` as boolean; accept either spelling.
-    assert workflow.get("on", workflow.get(True)) == {"workflow_dispatch": None}
+    trigger = workflow.get("on", workflow.get(True))
+    assert trigger["workflow_dispatch"] is None
+    assert trigger["push"]["branches"] == ["arena/beb60113-zencoryx3"]
+    assert set(trigger["push"]["paths"]) == {
+        ".github/workflows/beb60113_public_capture.yml",
+        "scripts/beb60113_public_capture.py",
+        "tests/test_beb60113_public_capture.py",
+    }
+    assert "schedule" not in trigger
     assert workflow["permissions"] == {"contents": "write"}
-    text = (root / ".github/workflows/beb60113_public_capture.yml").read_text()
+    text = workflow_path.read_text()
     assert "KALSHI_" not in text
     assert "/orders" not in text and "portfolio/" not in text
     assert text.index("verify_capture") < text.index("upload-artifact") < text.index("git pull --rebase")
     assert "|| true" not in text
+    assert "[skip ci]" in text
 
 
 def test_capture_module_has_no_secret_or_order_code_path():
