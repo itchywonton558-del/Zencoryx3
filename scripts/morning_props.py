@@ -86,12 +86,27 @@ def parse_ticker(t: str):
         return None
 
 
-def rotation_status(player: str, injury: dict) -> tuple[str, bool, str]:
+TEAM_FULL = {"DAL": "Dallas Mavericks", "PHI": "Philadelphia 76ers",
+             "POR": "Portland Trail Blazers", "DEN": "Denver Nuggets",
+             "CHI": "Chicago Bulls", "SAS": "San Antonio Spurs",
+             "BKN": "Brooklyn Nets", "UTA": "Utah Jazz", "CLE": "Cleveland Cavaliers",
+             "MIN": "Minnesota Timberwolves", "ATL": "Atlanta Hawks",
+             "MIA": "Miami Heat", "HOU": "Houston Rockets", "ORL": "Orlando Magic",
+             "NYK": "New York Knicks", "IND": "Indiana Pacers", "CHA": "Charlotte Hornets",
+             "WAS": "Washington Wizards", "BOS": "Boston Celtics", "MIL": "Milwaukee Bucks",
+             "PHX": "Phoenix Suns", "MEM": "Memphis Grizzlies", "GSW": "Golden State Warriors",
+             "TOR": "Toronto Raptors", "DET": "Detroit Pistons"}
+
+
+def rotation_status(player: str, injury: dict, team_code: str | None = None) -> tuple[str, bool, str]:
     """(label, gate_ok, source). Verified only when the team report is submitted
-    and the player is absent from it (active) or not Out/Doubtful."""
-    team = {"Cooper Flagg": "Dallas Mavericks", "Daniel Gafford": "Dallas Mavericks",
-            "LeBron James": "Philadelphia 76ers", "Tyrese Maxey": "Philadelphia 76ers",
-            "Deni Avdija": "Portland Trail Blazers", "Nikola Jokić": "Denver Nuggets"}[player]
+    and the player is absent from it (active) or not Out/Doubtful. Team resolves
+    from the game-log team code (never guessed)."""
+    team = TEAM_FULL.get(team_code or "")
+    if team is None:
+        team = {"Cooper Flagg": "Dallas Mavericks", "Daniel Gafford": "Dallas Mavericks",
+                "LeBron James": "Philadelphia 76ers", "Tyrese Maxey": "Philadelphia 76ers",
+                "Deni Avdija": "Portland Trail Blazers", "Nikola Jokić": "Denver Nuggets"}[player]
     rows = [r for r in injury["rows"] if r["team"] == team]
     if any(r["status"] == "NOT YET SUBMITTED" for r in rows):
         return ("pending — team injury report NOT YET SUBMITTED (10:00 AM ET)", False,
@@ -107,7 +122,7 @@ def rotation_status(player: str, injury: dict) -> tuple[str, bool, str]:
 
 def evaluate(player: str, market: str, thresh: int, games: list[dict],
              price_yes, price_no, quote: dict | None, injury: dict,
-             dk_leg: str | None, game_log_src: str) -> dict:
+             dk_leg: str | None, game_log_src: str, team_code: str | None = None) -> dict:
     """Projection + S7 gate evaluation for one (player, market, threshold) cell."""
     fn = STAT_FIELDS[market]
     values = [fn(g) for g in games]                 # newest-first as captured
@@ -121,7 +136,7 @@ def evaluate(player: str, market: str, thresh: int, games: list[dict],
     disc = abs(e1 - e2)
     blend = round((e1 + e2) / 2, 3)
     luck = props_engine.luck_zscore(player, game_log)  # None when log < 20
-    rot_label, rot_ok, rot_src = rotation_status(player, injury)
+    rot_label, rot_ok, rot_src = rotation_status(player, injury, team_code)
     row = {
         "player": player, "market": market, "threshold": thresh,
         "games_analyzed": len(values),
@@ -177,12 +192,24 @@ def evaluate(player: str, market: str, thresh: int, games: list[dict],
     if yes_ok or no_ok:
         row["surface"] = "bet"
         row["bet_side"] = "YES" if yes_ok else "NO"
-    elif set(blockers) <= {"rotation_verified", "luck_in_band_20g"} and checks["edge_yes_ge_0.05"]:
-        row["surface"] = "conditional (blocked: " + ", ".join(blockers) + ")"
-        row["bet_side"] = None
     else:
-        row["surface"] = "projection only"
-        row["bet_side"] = None
+        # Conditional candidate (frozen S7 rule): the pick's OWN side clears the
+        # price edge, and the only failed gates are luck-z uncomputable and/or
+        # rotation pending. The opposite side's edge gate never blocks this side
+        # (implementation fix F-MP-3: it wrongly did, suppressing candidates).
+        cond_blockers = [k for k in blockers
+                         if k not in ("edge_no_ge_0.05", "edge_yes_ge_0.05")]
+        cond_yes = checks["edge_yes_ge_0.05"] and \
+            set(cond_blockers) <= {"rotation_verified", "luck_in_band_20g"}
+        cond_no = checks.get("edge_no_ge_0.05") is True and \
+            set(cond_blockers) <= {"rotation_verified", "luck_in_band_20g"}
+        if cond_yes or cond_no:
+            row["surface"] = "conditional (blocked: " + ", ".join(
+                cond_blockers or ["edge side unpriced"]) + ")"
+            row["bet_side"] = None
+        else:
+            row["surface"] = "projection only"
+            row["bet_side"] = None
     return row
 
 
@@ -276,7 +303,8 @@ def main() -> int:
             continue
         row = evaluate(player, market, thresh, gp["games"], price_yes,
                        price_no, quote, injury,
-                       dk_legs.get((player, market, thresh)), gp["source"])
+                       dk_legs.get((player, market, thresh)), gp["source"],
+                       gp.get("team"))
         row["dk_source"] = player_to_event.get(player) if row.get("dk_sgp_leg") else None
         rows.append(row)
 
@@ -290,6 +318,9 @@ def main() -> int:
     for i in range(len(legs)):
         for j in range(i + 1, len(legs)):
             a, b = legs[i], legs[j]
+            if a["player"] == b["player"]:
+                continue  # F-MP-4: a parlay is a pair of PLAYERS; same-player
+                # nested thresholds (10+ implies 5+) are not a two-leg pair
             pa, pb = a["model_prob_blend"], b["model_prob_blend"]
             ga = games_by_player[a["player"]]["games"]
             gb = games_by_player[b["player"]]["games"]
