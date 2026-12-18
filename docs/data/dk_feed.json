@@ -1,6 +1,6 @@
 {
  "schema": "1242aca9/dk-feed/1",
- "generated_at": "2026-12-18T22:59:01Z",
+ "generated_at": "2026-12-18T23:02:55Z",
  "data_class": "OBSERVED",
  "surface": "PROJECTION",
  "source": {
@@ -26,6 +26,7 @@
  },
  "rows": [],
  "history": [],
+ "history_events": [],
  "unobserved": [
   {
    "league": "nba",
