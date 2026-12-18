@@ -1,7 +1,7 @@
 {
  "data_class": "RECORDED-OBSERVATION",
  "version": "1.0.0",
- "generated_at": "2026-12-18T23:04:55Z",
+ "generated_at": "2026-12-18T23:31:55Z",
  "note": "RECORDED-OBSERVATION: descriptive statistics over recorded Kalshi demo top-of-book snapshots plus the exchange's own finalized results. No order was placed, nothing is imputed, and no causal or predictive claim is made. Not a track record and not betting advice.",
  "method": {
   "question": "How do spread, price extremity, price movement per unit time and jump frequency vary with time-to-close and time-of-day, and how does the last observed price before close relate to the official result?",
@@ -64,7 +64,7 @@
   },
   "resolutions": {
    "path": "data/marketlab/resolutions.json",
-   "sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590",
+   "sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
    "markets": 150,
    "captured_from": "https://demo-api.kalshi.co/trade-api/v2/markets/{ticker}"
   }
@@ -927,24 +927,24 @@
  "convergence_and_calibration": {
   "definition": "markets present in both inputs, exchange-verified result, at least one recorded observation at or before close_time; price = recorded mid at that observation",
   "n_resolved_markets_in_input": 150,
-  "n_eligible": 126,
-  "n_skipped": 24,
+  "n_eligible": 125,
+  "n_skipped": 25,
   "skip_reasons": {
-   "no_observation_with_a_two_sided_book": 21,
-   "no_official_result_or_unverified": 3
+   "no_observation_with_a_two_sided_book": 19,
+   "no_official_result_or_unverified": 6
   },
-  "base_rate_yes": 0.3651,
-  "brier_first_observation": 0.1732,
-  "brier_last_observation": 0.1526,
-  "brier_constant_base_rate": 0.2318,
-  "brier_skill_last_vs_constant": 0.3415,
+  "base_rate_yes": 0.36,
+  "brier_first_observation": 0.1747,
+  "brier_last_observation": 0.1538,
+  "brier_constant_base_rate": 0.2304,
+  "brier_skill_last_vs_constant": 0.3323,
   "calibration_last_observation": [
    {
     "price_band": "0.0-0.2",
-    "n": 61,
-    "mean_price": 0.0566,
-    "win_rate": 0.1311,
-    "brier": 0.1119
+    "n": 60,
+    "mean_price": 0.0553,
+    "win_rate": 0.1333,
+    "brier": 0.1135
    },
    {
     "price_band": "0.2-0.4",
@@ -956,9 +956,9 @@
    {
     "price_band": "0.4-0.6",
     "n": 24,
-    "mean_price": 0.5071,
-    "win_rate": 0.5833,
-    "brier": 0.2542
+    "mean_price": 0.5073,
+    "win_rate": 0.5417,
+    "brier": 0.2548
    },
    {
     "price_band": "0.6-0.8",
@@ -978,24 +978,24 @@
   "brier_by_last_obs_gap": [
    {
     "last_obs_to_close": "<10 min",
-    "n": 6,
-    "brier": 0.0454,
-    "mean_price": 0.2863,
-    "win_rate": 0.3333
+    "n": 7,
+    "brier": 0.076,
+    "mean_price": 0.3182,
+    "win_rate": 0.2857
    },
    {
     "last_obs_to_close": "10-60 min",
-    "n": 38,
-    "brier": 0.1719,
-    "mean_price": 0.4797,
-    "win_rate": 0.4474
+    "n": 37,
+    "brier": 0.1699,
+    "mean_price": 0.4791,
+    "win_rate": 0.4324
    },
    {
     "last_obs_to_close": "60-240 min",
-    "n": 78,
-    "brier": 0.1404,
-    "mean_price": 0.2615,
-    "win_rate": 0.3205
+    "n": 77,
+    "brier": 0.142,
+    "mean_price": 0.2631,
+    "win_rate": 0.3247
    },
    {
     "last_obs_to_close": ">=240 min",
@@ -1005,7 +1005,7 @@
     "win_rate": 0.5
    }
   ],
-  "resolution_source_url_count": 126,
+  "resolution_source_url_count": 125,
   "resolution_source_url_sample": [
    "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT",
    "https://demo-api.kalshi.co/trade-api/v2/markets/KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR",
