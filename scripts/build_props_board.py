@@ -18,6 +18,7 @@ Hard rules, all enforced here:
 
 Run:  python3 scripts/build_props_board.py           # write the document
       python3 scripts/build_props_board.py --check    # build in memory, exit 1 on problems
+      python3 scripts/build_props_board.py --check-committed  # verify committed capture hash
 """
 
 from __future__ import annotations
@@ -308,13 +309,69 @@ def validate(doc: dict[str, Any]) -> list[str]:
     return problems
 
 
+def validate_committed(doc: dict[str, Any], capture_path: str = CAPTURE) -> list[str]:
+    """Validate an already-written board against the exact capture bytes on disk.
+
+    ``--check`` builds a fresh in-memory document.  This separate check is for the
+    committed artifact: a board generated from an older capture must never be treated
+    as current merely because its rows still pass the structural validator.
+    """
+    if not isinstance(doc, dict):
+        return ["committed props board must be a JSON object"]
+    problems = validate(doc)
+    try:
+        capture = load_capture(capture_path)
+        expected_sha = _sha256_file(capture_path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return problems + [f"cannot read capture for freshness check: {exc}"]
+    if not isinstance(capture, dict):
+        return problems + ["capture must be a JSON object"]
+    market_capture = doc.get("market_capture") or {}
+    if market_capture.get("sha256") != expected_sha:
+        problems.append(
+            "committed board capture SHA-256 does not match the current capture; rebuild required"
+        )
+    if market_capture.get("generated_at") != capture.get("generated_at"):
+        problems.append(
+            "committed board capture timestamp does not match the current capture; rebuild required"
+        )
+    if market_capture.get("data_class") != capture.get("data_class"):
+        problems.append("committed board capture data_class does not match the current capture")
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true", help="build in memory and validate; do not write")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="build in memory and validate; do not write")
+    mode.add_argument(
+        "--check-committed", action="store_true",
+        help="validate the existing --out file against the exact current capture; do not rebuild",
+    )
     ap.add_argument("--capture", default=CAPTURE)
     ap.add_argument("--logs", default=LOGS_DIR)
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
+
+    if args.check_committed:
+        try:
+            with open(args.out) as f:
+                committed = json.load(f)
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"committed props board validation FAILED: cannot read {args.out}: {exc}")
+            return 1
+        problems = validate_committed(committed, args.capture)
+        if problems:
+            print("committed props board validation FAILED:")
+            for p in problems:
+                print("  -", p)
+            return 1
+        print(
+            f"committed check ok: {committed['counts']['rows']} rows, "
+            f"capture {committed['market_capture']['generated_at']} / "
+            f"{committed['market_capture']['sha256'][:12]}…"
+        )
+        return 0
 
     doc = build(args.capture, args.logs)
     problems = validate(doc)

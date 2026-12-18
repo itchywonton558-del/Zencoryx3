@@ -98,3 +98,18 @@
 | M21 | Extend verified game logs to NFL (official nfl.com box scores) and NCAA (ncaa.com) so the engine's blank+flagged KXNFL*/KXNCAAB*/KXNCAAWB* prop rows become computable with no code change | proposed | — (blocked on Q15 source decision) |
 | P15 | Weekly calibration report generated from `data/site/props_passes.jsonl`: model Brier vs base rate over the growing settled-market sample, and the S7 paper ledger ROI beside the marketlab replay — three data classes kept separate (Q17) | proposed | — (cheap script once passes accumulate) |
 | P16 | Keep the promotion gate counting only hash-chained paper settlements from pre-registered strategies; never let RECORDED-REPLAY graded rows or demo fills count toward the 200 | proposed | — (rule stated in `reports/strategy_lab_531ef79b.md` §6, needs owner ruling Q17) |
+## 2026-12-17 — Morning props run (arena-4a4ab24f)
+
+- **S-91: Two-sided quotes or no bet.** Every tonight market was one-sided (ask-only, no resting
+  bids) at 10-lot size. Two-sided depth or signed liquidity on the demo book would make the NO side
+  executable and roughly double the live decision surface.
+- **S-92: Same-day afternoon injury feed.** The 10:00 AM report left DAL/IND as NOT YET SUBMITTED,
+  which gates every DAL/IND prop. A 5:00 PM ET capture (already the league's next revision) in the
+  runner would turn conditional rows into decisions the same evening.
+- **S-93: Publish estimator disagreement as a first-class price.** Flagg 4+ STOCK carried +12.4¢
+  of model-vs-market gap while Gafford 2+ STOCK's 9/10 run carried 0.21 disagreement + luck z 4.08.
+  A "disagreement-adjusted confidence" column (or stake multiplier) would monetize exactly the cases
+  the veto currently just rejects.
+- **S-94: DK parlay price capture.** With SGP legs captured but prices unrecoverable (IRR-DK-ODDS),
+  the 6-pair parlay board can never convert to bets. A licensed odds feed or a working DK capture
+  path is the single biggest unlock for the 9-of-10 product.

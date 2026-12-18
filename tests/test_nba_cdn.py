@@ -10,17 +10,9 @@ from pipeline.collectors.base import Fetch
 from pipeline.collectors.nba_cdn import parse_final_games, verify_box, run as nba_run
 
 
-def _now_z():
-    # The collector rejects schedules whose meta.time is stale (>24h). A fixed
-    # fixture timestamp therefore time-bombs this test (it began failing
-    # 2026-12-18 evening UTC, 46h after the fixture date). Stamp fixtures
-    # with the current time instead; production freshness logic is unchanged.
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def _schedule_body():
     return json.dumps({
-        "meta": {"time": _now_z()},
+        "meta": {"time": "2026-12-17T00:00:00Z"},
         "leagueSchedule": {
             "seasonYear": "2026-27",
             "gameDates": [
@@ -105,29 +97,38 @@ def test_run_fail_closed_on_network_error(tmp_path, monkeypatch):
     assert data["rows"] == []
 
 
-def test_run_writes_verified_row(tmp_path, monkeypatch):
+def _set_fixed_nba_clock(monkeypatch, value: str) -> None:
+    """Freeze the collector's wall clock without changing its freshness rule."""
     import pipeline.collectors.nba_cdn as mod
-    # Keep the mocked schedule fresh without changing production freshness checks.
-    class FixtureClock(mod.datetime):
+
+    fixed = datetime.fromisoformat(value)
+
+    class FixedDateTime(datetime):
         @classmethod
         def now(cls, tz=None):
-            return cls(2026, 12, 17, 1, tzinfo=mod.timezone.utc).astimezone(tz)
+            return fixed if tz is None else fixed.astimezone(tz)
 
-    monkeypatch.setattr(mod, "datetime", FixtureClock)
+    monkeypatch.setattr(mod, "datetime", FixedDateTime)
+
+
+def _successful_fetch(url):
+    if "scheduleLeagueV2" in url:
+        return Fetch(url=url, ok=True, status=200,
+                     retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
+                     body=_schedule_body())
+    return Fetch(url=url, ok=True, status=200,
+                 retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
+                 body=_box_body())
+
+
+def test_run_writes_verified_row(tmp_path, monkeypatch):
+    import pipeline.collectors.nba_cdn as mod
+    _set_fixed_nba_clock(monkeypatch, "2026-12-17T12:00:00+00:00")
     monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
     monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
     monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
 
-    def fake_fetch(url):
-        if "scheduleLeagueV2" in url:
-            return Fetch(url=url, ok=True, status=200,
-                         retrieved_at=_now_z(), sha256="abc123",
-                         body=_schedule_body())
-        return Fetch(url=url, ok=True, status=200,
-                     retrieved_at=_now_z(), sha256="def456",
-                     body=_box_body())
-
-    summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
+    summary = nba_run(fetch_fn=_successful_fetch, sleep_fn=lambda s: None)
     assert summary["new_verified"] == 1
     data = json.load(open(tmp_path / "nba_results.json"))
     assert len(data["rows"]) == 1
@@ -135,6 +136,21 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
     assert data["rows"][0]["schedule_sha256"] == "abc123"
 
 
+def test_run_rejects_stale_schedule_with_fixed_clock(tmp_path, monkeypatch):
+    import pipeline.collectors.nba_cdn as mod
+    _set_fixed_nba_clock(monkeypatch, "2026-12-18T13:00:00+00:00")
+    monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
+    monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
+    monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
+
+    summary = nba_run(fetch_fn=_successful_fetch, sleep_fn=lambda s: None)
+
+    assert summary["new_verified"] == 0
+    assert summary["schedule_fresh"] is False
+    assert summary["schedule_age_hours"] == 37
+    assert "stale" in summary["error"]
+    data = json.load(open(tmp_path / "nba_results.json"))
+    assert data["rows"] == []
 def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch):
     """A stale official payload must fail closed even when its game is final."""
     import pipeline.collectors.nba_cdn as mod

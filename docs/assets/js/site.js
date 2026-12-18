@@ -13,6 +13,7 @@
       ["picks.html", "Picks (gated)"],
       ["props.html", "Daily props & parlays"],
       ["props-board.html", "9-of-10 board (evidence)"],
+      ["morning-props.html", "Morning props (9-of-10)"],
       ["flagged.html", "Flagged for review"],
     ]},
     { label: "Data", links: [
@@ -34,6 +35,7 @@
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
       ["market-lab.html", "Market lab (replays)"],
+      ["time-price.html", "Time × price study"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],
