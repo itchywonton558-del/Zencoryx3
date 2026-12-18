@@ -3246,7 +3246,7 @@ comes verbatim from a committed capture/evidence file; blanks stay blank.
 ### Session `arena-fa067b5e-zencoryx3` — results (2026-12-18)
 
 - FA-1..FA-3 **done**: `scripts/build_live_console.py` -> `docs/data/live_console.json`
-  (capture LIVE 2026-12-18T02:59:55Z after rebase onto main+#141/#142; 20 markets, 4,080 points, 60 jumps: 59 crosscheck `match` + 1 `to_only` flagged, 50 resolutions, 72 demo rows); `docs/live-console.html`
+  (capture LIVE 2026-12-18T03:03:39Z after merging main incl #120/#141/#142; 20 markets, 4,195 points, 60 jumps: 58 crosscheck `match` + 2 `to_only` flagged, 50 resolutions, 72 demo rows); `docs/live-console.html`
   + `docs/assets/js/live_console.js` (league->event->contract, sec/min/hr windows,
   depth tables, jump feed with market/settlement-source/search links, resolutions,
   demo portfolio by strategy); `tests/test_live_console.py` (8 tests). Full suite
