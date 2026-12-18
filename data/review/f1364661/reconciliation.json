@@ -1,19 +1,19 @@
 {
   "account_verified": false,
   "chain": {
-    "entries": 159,
+    "entries": 168,
     "formats": {
       "v1_recomputed": 12,
-      "v2_stored_body": 147
+      "v2_stored_body": 156
     },
-    "head": "d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc",
+    "head": "9ec2220661de36d0c75a543b2c1c357f6ccb0de062b15bbe04de08851e2520fa",
     "types": {
       "adoption": 66,
       "no_fill": 53,
-      "order": 6,
+      "order": 10,
       "order_error": 12,
-      "pick": 18,
-      "settlement": 4
+      "pick": 22,
+      "settlement": 5
     },
     "valid": true
   },
@@ -22,8 +22,8 @@
     "all_trade_rows_classified": true,
     "blockers": 80,
     "classifications": {
-      "LOCAL_SETTLED_ARITHMETIC": 4,
-      "OPEN_FILL_UNVERIFIED": 2,
+      "LOCAL_SETTLED_ARITHMETIC": 5,
+      "OPEN_FILL_UNVERIFIED": 5,
       "REJECTED_NO_ORDER": 12,
       "UNRECONCILED_NO_FILL": 53,
       "UNRECONCILED_RESTING": 13
@@ -33,7 +33,7 @@
       "EXECUTED_ORDER_MARKED_NO_FILL": 53,
       "EXECUTED_ORDER_MARKED_RESTING": 13,
       "FEE_PROVENANCE_UNVERIFIED": 1,
-      "OPEN_FILL_EVIDENCE_MISSING": 2,
+      "OPEN_FILL_EVIDENCE_MISSING": 5,
       "POSITION_WITH_ZERO_RECORDED_FILL": 13,
       "PRE_TIP_PUBLICATION_NOT_VERIFIED": 1,
       "SUMMARY_OPEN_TOTAL_MISMATCH": 1
@@ -41,26 +41,26 @@
     "ledger_rows_by_type": {
       "adoption": 66,
       "no_fill": 53,
-      "order": 6,
+      "order": 10,
       "order_error": 12,
-      "pick": 18,
-      "settlement": 4
+      "pick": 22,
+      "settlement": 5
     },
-    "ledger_rows_total": 159,
-    "local_settled_rows": 4,
-    "raw_open_rows_including_resting": 15,
-    "raw_settled_rows": 4,
-    "trade_rows_classified": 84,
-    "trade_rows_total": 84,
-    "warnings": 5
+    "ledger_rows_total": 168,
+    "local_settled_rows": 5,
+    "raw_open_rows_including_resting": 18,
+    "raw_settled_rows": 5,
+    "trade_rows_classified": 88,
+    "trade_rows_total": 88,
+    "warnings": 8
   },
-  "generated_at": "2026-12-18T23:54:10Z",
+  "generated_at": "2026-12-18T23:57:00Z",
   "input_sha256": {
-    "ledger.jsonl": "97ce5a089b0199991fe330a2a18a7e0c9cd1b222aba551f4c6879856364bf805",
-    "portfolio.json": "c8da860c92a16255aa0cf1bec8bcc105860e7c7252815e34fc09f7b8309f9230",
-    "probe.json": "dca57a2cf03f76dde14bf14bf94a0c6eb6fd9bd7ffddef25729af815fb258f00",
-    "summary.json": "4e18f7fba48ae7b7ff0b91fb56558e3ad1ed27d36fe6470570d539a73dde2aab",
-    "trades.jsonl": "731b28f0e83284541bfa7341647297307752dcee5ddf9a7283ef80a5193d07da"
+    "ledger.jsonl": "ee53e68cecb17a8f5439e54e8fc70f3560f7d5b602a0856d3a5f2068c132dee7",
+    "portfolio.json": "00e76e52ba472df3a4a5dd21c9e85cca532d0bb24437d5bc9681e47899bdd12e",
+    "probe.json": "817f3f5db8bd117faa14847dd6541e9c49fb53cfcc7a20dd0015c5b911e314a7",
+    "summary.json": "3d882e2ddf35e7594ea0e914bfbbf30a2b0d3f1c1df738305e340a9854aafed6",
+    "trades.jsonl": "f1c07c0e3cd2c968118b6409dc3abb7e88e435897c2557368d3ab092efa5b3d9"
   },
   "issues": [
     {
@@ -1275,9 +1275,48 @@
       "trade_row": 84
     },
     {
+      "code": "OPEN_FILL_EVIDENCE_MISSING",
+      "detail": "Open fill/partial row has no independent fill evidence.",
+      "order_id": "01a28b8a-62c0-7591-bc42-d2f7eec72b35",
+      "pick_hash": "ffafb7f6a0304cba4681ebfc838460b273a22577ba43e4ee6e3aaa0bac0836d3",
+      "severity": "WARNING",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+      "trade_row": 85
+    },
+    {
+      "code": "OPEN_FILL_EVIDENCE_MISSING",
+      "detail": "Open fill/partial row has no independent fill evidence.",
+      "order_id": "01a28b90-e6b8-7ebe-9027-f2654108f112",
+      "pick_hash": "786f9f40e7dd26a883cfcea0198b708f1b4fdb3857e854927d6e8b84e9ccdc17",
+      "severity": "WARNING",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-53",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
+      "trade_row": 87
+    },
+    {
+      "code": "OPEN_FILL_EVIDENCE_MISSING",
+      "detail": "Open fill/partial row has no independent fill evidence.",
+      "order_id": "01a28b90-eaa0-7b9d-8a5c-79ff74cd452e",
+      "pick_hash": "688369b7ac5efae1648aa9293b90dd5ad0521469580d1e79dafb68ee33e75f20",
+      "severity": "WARNING",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-29",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "ticker": "KXNFLTOTAL-26DEC25GBCHI-29",
+      "trade_row": 88
+    },
+    {
       "code": "SUMMARY_OPEN_TOTAL_MISMATCH",
-      "detail": "summary open_total=2; recomputed raw count=15.",
-      "recomputed_value": 15,
+      "detail": "summary open_total=5; recomputed raw count=18.",
+      "recomputed_value": 18,
       "severity": "BLOCKER",
       "sources": [
         "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
@@ -1285,7 +1324,7 @@
         "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance"
       ],
       "summary_field": "open_total",
-      "summary_value": 2
+      "summary_value": 5
     },
     {
       "code": "EXCHANGE_ENDPOINTS_NOT_REFETCHED",
@@ -1322,16 +1361,21 @@
         "n": 2,
         "net_pnl_usd": "-0.44",
         "won": 1
+      },
+      "KXQUICKSETTLE": {
+        "n": 1,
+        "net_pnl_usd": "0.28",
+        "won": 1
       }
     },
-    "contracts": "4",
-    "excluding_largest_winner_usd": "-0.4",
+    "contracts": "5",
+    "excluding_largest_winner_usd": "-0.12",
     "largest_positive_net_winner_usd": "0.54",
-    "n": 4,
-    "net_pnl_usd": "0.14",
+    "n": 5,
+    "net_pnl_usd": "0.42",
     "note": "Internally consistent local rows only; not account-verified performance or evidence of profit.",
-    "raw_recorded_settled_net_usd": "0.14",
-    "recorded_fees_usd": "0.06",
+    "raw_recorded_settled_net_usd": "0.42",
+    "recorded_fees_usd": "0.08",
     "rows": [
       {
         "account_verified": false,
@@ -1416,9 +1460,30 @@
         "topic": "KXINXU",
         "trade_row": 14,
         "won": 1
+      },
+      {
+        "account_verified": false,
+        "fee_usd": "0.02",
+        "market_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2",
+        "net_pnl_usd": "0.28",
+        "order_id": "01a28b8d-a6b0-74d6-af34-d5ab44456e00",
+        "pick_hash": "d2b1ce6f1928633deb17d072b9297196800bf77e3c729aa132a29b7580c2d55d",
+        "price_usd": "0.7",
+        "quantity": "1",
+        "result": "yes",
+        "settlement_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2",
+        "side": "yes",
+        "sources": [
+          "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2",
+          "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+        ],
+        "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
+        "topic": "KXQUICKSETTLE",
+        "trade_row": 86,
+        "won": 1
       }
     ],
-    "won": 3
+    "won": 4
   },
   "promotion_allowed": false,
   "required_evidence": [
@@ -1434,7 +1499,7 @@
     "portfolio_matches_summary": true,
     "probe_matches_summary": true
   },
-  "source_commit": "a13ac9c",
+  "source_commit": "002d7180d2a7cb0c360c179310b772198bc568e7",
   "status": "FAIL_CLOSED",
   "trade_rows": [
     {
@@ -3209,6 +3274,98 @@
       "status": "resting",
       "ticker": "KXHIGHTPHX-26DEC19-B74.5",
       "trade_row": 84
+    },
+    {
+      "account_verified": false,
+      "blocking": false,
+      "classification": "OPEN_FILL_UNVERIFIED",
+      "fill_evidence_present": false,
+      "included_in_local_settled": false,
+      "issues": [
+        "OPEN_FILL_EVIDENCE_MISSING"
+      ],
+      "market_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+      "order_id": "01a28b8a-62c0-7591-bc42-d2f7eec72b35",
+      "pick_hash": "ffafb7f6a0304cba4681ebfc838460b273a22577ba43e4ee6e3aaa0bac0836d3",
+      "settlement_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "status": "filled",
+      "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+      "trade_row": 85
+    },
+    {
+      "account_verified": false,
+      "blocking": false,
+      "classification": "LOCAL_SETTLED_ARITHMETIC",
+      "expected_pnl_usd": "0.28",
+      "fee_basis": "RECORDED_TOTAL_FEE_ORIGIN_UNVERIFIED",
+      "fill_evidence_present": false,
+      "included_in_local_settled": true,
+      "issues": [],
+      "market_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2",
+      "order_id": "01a28b8d-a6b0-74d6-af34-d5ab44456e00",
+      "ordered_quantity": "1",
+      "pick_hash": "d2b1ce6f1928633deb17d072b9297196800bf77e3c729aa132a29b7580c2d55d",
+      "price_basis": "RECORDED_QUOTE_NOT_FILL",
+      "price_usd": "0.7",
+      "quantity": "1",
+      "recorded_fee_usd": "0.02",
+      "recorded_pnl_usd": "0.28",
+      "settlement_evidence": "URL_NOT_REFETCHED",
+      "settlement_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "status": "settled",
+      "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
+      "trade_row": 86,
+      "won": 1
+    },
+    {
+      "account_verified": false,
+      "blocking": false,
+      "classification": "OPEN_FILL_UNVERIFIED",
+      "fill_evidence_present": false,
+      "included_in_local_settled": false,
+      "issues": [
+        "OPEN_FILL_EVIDENCE_MISSING"
+      ],
+      "market_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-53",
+      "order_id": "01a28b90-e6b8-7ebe-9027-f2654108f112",
+      "pick_hash": "786f9f40e7dd26a883cfcea0198b708f1b4fdb3857e854927d6e8b84e9ccdc17",
+      "settlement_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-53",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-53",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "status": "filled",
+      "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
+      "trade_row": 87
+    },
+    {
+      "account_verified": false,
+      "blocking": false,
+      "classification": "OPEN_FILL_UNVERIFIED",
+      "fill_evidence_present": false,
+      "included_in_local_settled": false,
+      "issues": [
+        "OPEN_FILL_EVIDENCE_MISSING"
+      ],
+      "market_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-29",
+      "order_id": "01a28b90-eaa0-7b9d-8a5c-79ff74cd452e",
+      "pick_hash": "688369b7ac5efae1648aa9293b90dd5ad0521469580d1e79dafb68ee33e75f20",
+      "settlement_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-29",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-29",
+        "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders"
+      ],
+      "status": "filled",
+      "ticker": "KXNFLTOTAL-26DEC25GBCHI-29",
+      "trade_row": 88
     }
   ],
   "verification_boundary": "Offline local arithmetic only; no independent exchange/account/result fetch."
