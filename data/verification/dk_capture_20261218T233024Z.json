@@ -1,0 +1,8 @@
+{
+ "schema": "1242aca9/dk-sportscontent/1/failure",
+ "data_class": "OBSERVED",
+ "kind": "capture_failure",
+ "failed_at": "2026-12-18T23:30:24Z",
+ "site": "dkusva",
+ "error": "nba: fetch failed for https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648: HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+}
