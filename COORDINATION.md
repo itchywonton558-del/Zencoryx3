@@ -3643,3 +3643,23 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
 - ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
 - ca10ffdf takeover (6953b5be last branch commit Dec 17 03:34 UTC, >60 min): tests/test_nba_cdn.py only, freeze fixture clock for CI. [PR 163](https://github.com/itchywonton558-del/Zencoryx3/pull/163).
+---
+
+## Session arena-d32410b4 (branch `arena/d32410b4-zencoryx3`) — 2026-12-18
+
+Claim recorded before work (per parallel-sessions protocol). Arena-assigned branch only; no branch switching.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| D1 | Place/track real demo-exchange trades via GitHub runners only (dry first, then live `demo_cycle` jumpfade/xvenue if runner reports credentials configured); record every runner outcome verbatim under `data/demo_exec/` (workflow-owned) and summarize in `reports/demo-trading-2026-12-18-d32410b4.md` (new) | in progress | arena-d32410b4 | `data/demo_exec/cycle_*` (workflow commits only), `reports/demo-trading-2026-12-18-d32410b4.md`, this section |
+| D2 | Time×price study on committed OBSERVED ticks/candles/resolutions: jump frequency & fade P&L by time-to-close bucket, net of Kalshi quadratic fees; frozen thresholds stated before results; new script `scripts/time_price_d32410b4.py`, outputs `data/time_price_d32410b4.json` + `reports/time-price-2026-12-18-d32410b4.md` | in progress | arena-d32410b4 | those two new script/report paths + `data/time_price_d32410b4.json`, this section |
+| D3 | Connector-suite inventory (GitHub/Vercel/Supabase/Linear/Notion/Google) read-only via connector tools; honest per-tool status + limitations log entry | in progress | arena-d32410b4 | `reports/connectors-2026-12-18-d32410b4.md` (new), this section |
+| D4 | Final integration: full test + `check-site` verification, PR to `main`, merge only if green, confirm Pages deploy, record PR/merge here | pending | arena-d32410b4 | PR + this section |
+
+**Non-overlap:** not editing files in open PRs #161 (`reports/verification-2026-12-18-f27e5815.md`), #162 (`pipeline/build/build_feeds.py`, `tests/test_build_feeds.py`), #163 (`.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_capture_refresh.py`), nor `pipeline/**`, `relay/**`, `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, existing `docs/**` pages/nav, `LIMITATIONS.md` root (log request instead). Requests for shared files go below.
+
+**Hard rules:** the Ed25519 private key pasted in chat is compromised-exposed — never written to repo, logs, or dispatch inputs, and not used from this sandbox; it may only be used via pre-existing GitHub Actions secrets on runners (previous sessions verified `credentials_configured: true`, balance HTTP 200 on the Supabase-edge relay host) and should be rotated by the operator. No threshold changes after seeing results. Blank/unverified stays blank.
+
+### Requests to owning sessions
+- **REQ-D-01 (operator):** rotate the chat-exposed Kalshi key; provision rotated key via GitHub secrets / relay env only. (Restates L-02 / REQ-F-01.)
+- **REQ-D-02 (owner of `scripts/build_live_console.py` / capture workflow):** post-capture console rebuild — already requested by 176d26d3; PR #163 touches this area, coordinate there.
