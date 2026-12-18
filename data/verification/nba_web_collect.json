@@ -1,45 +1,45 @@
 {
- "generated_at": "2026-12-18T05:38:10Z",
+ "generated_at": "2026-12-18T15:07:47Z",
  "injuries": {
   "changes_vs_prev": 0,
   "errors": [],
-  "generated_at": "2026-12-18T05:38:09Z",
+  "generated_at": "2026-12-18T15:07:46Z",
   "hub_ok": true,
-  "hub_sha256": "4dee23f084d6fff4477d82282f60c9f7a0c0d3bc6c502daa45180b33a53dabc9",
-  "latest_revision": "2026-12-18 12:30 AM ET",
-  "pdfs_seen": 3,
-  "previous_revision": "2026-12-18 12:15 AM ET",
+  "hub_sha256": "43d82316de701c7648bd8ad8d4165c2eea5ffe13940d7b0d923a88957256cbd4",
+  "latest_revision": "2026-12-18 10:00 AM ET",
+  "pdfs_seen": 41,
+  "previous_revision": "2026-12-18 09:45 AM ET",
   "rows_latest": 133,
-  "stored_this_run": 3
+  "stored_this_run": 4
  },
  "results": {
-  "finals_checked_this_run": 3,
+  "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "generated_at": "2026-12-18T05:38:05Z",
-  "new_verified_this_run": 3,
+  "generated_at": "2026-12-18T15:07:45Z",
+  "new_verified_this_run": 0,
   "pages": {
    "https://www.nba.com/games": {
-    "bytes": 342939,
+    "bytes": 353865,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-18T05:38:06Z",
-    "sha256": "a18310874277273bb66c7a2c5d04a4a3a6c2308099b1724df779005ec3b0db87",
+    "retrieved_at": "2026-12-18T15:07:46Z",
+    "sha256": "f5c897912872bc45cd6ef2818571bf9f35b4e19103c6908fbe66b72dbb107106",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-17": {
-    "bytes": 343003,
+    "bytes": 353856,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-18T05:38:07Z",
-    "sha256": "5454dc7b94900139ac097d0afb82cb937e9c7fd54904fa44f82fcf0593b44f9a",
+    "retrieved_at": "2026-12-18T15:07:46Z",
+    "sha256": "f9bb88804400c73b3c37e2f22caf9c9e2ff73ec859752f8a2f08fff126aa784d",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-18": {
-    "bytes": 384754,
+    "bytes": 529812,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-18T05:38:06Z",
-    "sha256": "b94a825b43a88845bd61a33c4d6bf1bc5c9e841b43679652b318ab8863a94692",
+    "retrieved_at": "2026-12-18T15:07:46Z",
+    "sha256": "326ef066af21d6ee51de4d626f55e928d13ed8ef1eda93d77af515a356d59a9c",
     "status": 200
    }
   },
