@@ -3660,6 +3660,8 @@ No orders or credentials will be used. Shared integration files remain outside s
 
 | Task | Status | Owner | Files |
 |---|---|---|---|
-| Run an isolated, signed, read-only Kalshi demo authentication check using GitHub Actions secrets; never log or persist secret values and never submit orders | in progress | arena-919b03c4 | `.github/workflows/kalshi-auth-919b03c4.yml` (new), this section |
+| Run an isolated, signed, read-only Kalshi demo authentication check using GitHub Actions secrets; never log or persist secret values and never submit orders | done | arena-919b03c4 | `.github/workflows/kalshi-auth-919b03c4.yml` (new), this section |
 
 The workflow will use only an authenticated GET to the demo portfolio balance endpoint and will not expose account data or credentials.
+
+- Read-only authentication check [run 50402877040](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50402877040) succeeded.
