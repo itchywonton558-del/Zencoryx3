@@ -2,7 +2,7 @@
  "schema": "edge-board/1",
  "version": "1.0.0",
  "data_class": "OBSERVED-LIVE",
- "generated_at": "2026-12-18T01:27:45Z",
+ "generated_at": "2026-12-18T01:28:55Z",
  "capture": {
   "path": "docs/data/kalshi_sports.json",
   "generated_at": "2026-12-18T01:26:27Z",
@@ -10,7 +10,7 @@
   "sha256": "b3a0482e270e67109818ea90852ce85700b8d5a2fcf7f99881cc97613995bc12",
   "freshness": {
    "generated_at": "2026-12-18T01:26:27Z",
-   "age_minutes": 1.31,
+   "age_minutes": 2.47,
    "limit_minutes": 90.0,
    "fresh": true,
    "verdict": "fresh"
@@ -53,7 +53,7 @@
     "candlestick_1m": 0
    },
    "resolved_tickers": 134,
-   "built_at": "2026-12-18T01:27:45Z"
+   "built_at": "2026-12-18T01:28:55Z"
   },
   "expanded_topics": {
    "eb_jump_fade_sports_v1": [
