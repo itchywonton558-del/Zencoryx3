@@ -1,12 +1,11 @@
 {
- "auth_error": null,
- "auth_ok": true,
- "auth_status": 200,
- "balance_cents": 498586,
+ "auth_error": "HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}",
+ "auth_ok": false,
+ "auth_status": 429,
  "base": "https://external-api.demo.kalshi.co",
  "error": null,
  "http_status": 200,
  "note": "ok",
  "reachable": true,
- "ts": "2026-12-18T22:58:32Z"
+ "ts": "2026-12-18T22:59:03Z"
 }
