@@ -60,12 +60,16 @@
     "reason": "this is a market time-price replay, not a player-prop estimator pair",
     "status": "not_applicable"
   },
+  "evaluator_path": "research_validation/arena_51abf57f/replay.py",
+  "evaluator_sha256": "41fd18b0ea743369f7c981c4a5fef308725cb8791be801d2f4bf6bce49b68f88",
   "execution_audit": {
     "actual_side_ask_rows": 82,
     "derived_opposite_price_rows": 0,
-    "sports_rows_left_ungraded": 61
+    "sports_rows_left_ungraded": 61,
+    "sports_rows_official_final_or_rule_unverified": 15,
+    "sports_rows_without_explicit_resolution": 46
   },
-  "generated_at": "2026-12-18T23:22:02Z",
+  "generated_at": "2026-12-18T23:22:59Z",
   "inputs": {
     "resolutions": {
       "path": "/home/user/Zencoryx3/data/marketlab/resolutions.json",

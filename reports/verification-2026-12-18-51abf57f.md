@@ -17,7 +17,7 @@ This is an offline, recorded-replay robustness check, not a live account track r
 | `data/site/kalshi/ticks.jsonl` | `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27` | 19728 |
 | `data/marketlab/resolutions.json` | `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590` | 150 |
 
-Protocol: `arena-51abf57f-time-price-execution-replay-v1` · SHA-256 `d608e38812583fc145f90930a0df41d8366aa786717adca6e734f7ae10564eaf` · frozen `2026-12-18T23:17:34Z`.
+Protocol: `arena-51abf57f-time-price-execution-replay-v1` · SHA-256 `d608e38812583fc145f90930a0df41d8366aa786717adca6e734f7ae10564eaf` · frozen `2026-12-18T23:17:34Z`. Evaluator SHA-256: `41fd18b0ea743369f7c981c4a5fef308725cb8791be801d2f4bf6bce49b68f88`.
 
 The signal uses only the current and previous snapshot YES mid. Fade and momentum control enter at the actual current-row `yes_ask` or `no_ask`; missing/zero displayed size is skipped. Tick result fields are never used as settlement evidence.
 
@@ -59,7 +59,7 @@ Fee context for manual review: [Kalshi fee schedule](https://kalshi.com/docs/kal
 
 - Evaluability: 1/82 entered positions have verified recorded settlement; 81 remain ungraded or unverified. No profitability inference is made from an empty or tiny sample.
 - Execution audit: 82 actual-side-ask rows; 0 derived-opposite-price rows.
-- Sports rows left ungraded pending official final/rule provenance: 61.
+- Sports entries left ungraded: 61 (46 without an explicit resolution; 15 with official final/rule provenance unverified).
 - Fade/momentum shared-day Pearson correlation: blank (0 shared days; fewer than 5 shared day clusters).
 - Team luck z-scores: **not computed** because verified team mapping and ex-ante expected probabilities are absent.
 - Capture cadence is irregular; rows within a market and within a capture wave are not independent.

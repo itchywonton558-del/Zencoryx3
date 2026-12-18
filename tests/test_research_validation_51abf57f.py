@@ -201,6 +201,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(result["decision"], "NO_BET")
         self.assertEqual(result["diagnostic_gates"]["promotion"]["promising"], False)
         self.assertEqual(result["execution_audit"]["derived_opposite_price_rows"], 0)
+        self.assertRegex(result["evaluator_sha256"], r"^[0-9a-f]{64}$")
 
 
 if __name__ == "__main__":

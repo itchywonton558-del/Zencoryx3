@@ -371,6 +371,8 @@ def replay(protocol: dict[str, Any], ticks_path: str | Path = DEFAULT_TICKS,
         "schema": "arena-51abf57f-time-price-replay/1",
         "protocol_id": protocol["protocol_id"],
         "protocol_sha256": protocol["_sha256"],
+        "evaluator_path": "research_validation/arena_51abf57f/replay.py",
+        "evaluator_sha256": sha256_file(__file__),
         "protocol_frozen_at": protocol["frozen_at"],
         "preregistration_limit": protocol["preregistration_limit"],
         "data_class": "RECORDED-REPLAY",
@@ -628,6 +630,14 @@ def aggregate_result(result: dict[str, Any], protocol: dict[str, Any]) -> dict[s
                                                 for trade in result["trades"]),
             "sports_rows_left_ungraded": sum(_is_sports(trade["ticker"], protocol)
                                               and not trade["graded"] for trade in result["trades"]),
+            "sports_rows_without_explicit_resolution": sum(
+                _is_sports(trade["ticker"], protocol) and not trade["graded"]
+                and trade["settlement_skip_reason"] == "no_explicit_resolution"
+                for trade in result["trades"]),
+            "sports_rows_official_final_or_rule_unverified": sum(
+                _is_sports(trade["ticker"], protocol) and not trade["graded"]
+                and trade["settlement_skip_reason"] == "sports_official_final_or_rule_unverified"
+                for trade in result["trades"]),
         },
     }
     output["diagnostic_gates"] = diagnostic_gates(
@@ -661,7 +671,7 @@ def render_report(result: dict[str, Any]) -> str:
         f"| `data/marketlab/resolutions.json` | `{result['inputs']['resolutions']['sha256']}` | {result['inputs']['resolutions']['rows']} |",
         "",
         f"Protocol: `{result['protocol_id']}` · SHA-256 `{result['protocol_sha256']}` · "
-        f"frozen `{result['protocol_frozen_at']}`.",
+        f"frozen `{result['protocol_frozen_at']}`. Evaluator SHA-256: `{result['evaluator_sha256']}`.",
         "",
         "The signal uses only the current and previous snapshot YES mid. Fade and momentum control "
         "enter at the actual current-row `yes_ask` or `no_ask`; missing/zero displayed size is skipped. "
@@ -714,8 +724,9 @@ def render_report(result: dict[str, Any]) -> str:
         f"{result['counts']['unresolved_or_unverified_trades']} remain ungraded or unverified. No profitability inference is made from an empty or tiny sample.",
         f"- Execution audit: {result['execution_audit']['actual_side_ask_rows']} actual-side-ask rows; "
         f"{result['execution_audit']['derived_opposite_price_rows']} derived-opposite-price rows.",
-        f"- Sports rows left ungraded pending official final/rule provenance: "
-        f"{result['execution_audit']['sports_rows_left_ungraded']}.",
+        f"- Sports entries left ungraded: {result['execution_audit']['sports_rows_left_ungraded']} "
+        f"({result['execution_audit']['sports_rows_without_explicit_resolution']} without an explicit resolution; "
+        f"{result['execution_audit']['sports_rows_official_final_or_rule_unverified']} with official final/rule provenance unverified).",
         f"- Fade/momentum shared-day Pearson correlation: {result['correlation']['pearson'] if result['correlation']['pearson'] is not None else 'blank'} "
         f"({result['correlation']['shared_utc_entry_days']} shared days; {result['correlation']['reason'] or 'computed'}).",
         "- Team luck z-scores: **not computed** because verified team mapping and ex-ante expected probabilities are absent.",
