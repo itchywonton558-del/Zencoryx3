@@ -4105,3 +4105,17 @@ current open PR or a commit within the 60-minute handoff window; they are not tr
 - **Credential scan:** no literal standalone PEM private-key block was found in tracked files. Earlier grep
   hits were scanner/source string fragments or test fixtures; no exact chat-key match is asserted. The exposed
   chat key remains compromised and rotation is still required.
+
+### Rebase/overlap resolution log
+
+- Before the relay commit could be pushed, `main` advanced from `12293012` to `616c391` (including PR #163 and
+  automated data commits). `git pull --rebase origin main` stopped on `COORDINATION.md`; no push occurred. The
+  conflict was resolved as a union, preserving the new `ca10ffdf` entry and this session's claims, and all four
+  commits replayed. No other session's entry or file was deleted.
+- The newly merged `ca10ffdf` entry also claimed `tests/test_nba_cdn.py` for its own `FixtureClock` repair.
+  Auto-merge had retained both clock approaches. Final integration restores that shared test **byte-for-byte**
+  to `origin/main`, preserving `ca10ffdf`'s version and removing only this session's redundant edit. The NBA
+  production repair remains in `pipeline/collectors/nba_cdn.py`; deterministic/future/naive-clock coverage is
+  isolated in new `tests/test_audit_39c0422e.py`. Focused result after rebase: 26 passed.
+- Historical relay artifact scan: 10 dispatch files (6 dry, 4 live), 0 legacy `ordered` candidates, 0 strict
+  accepted orders. Thus the new classifier changes no historical count; it prevents future false counts.
