@@ -4545,7 +4545,7 @@ credential use, no orders, no frozen-rule changes, and no shared index/navigatio
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 775-1 | Repair the two reproduced baseline failures: retrieval-time freshness in the NBA CDN collector and stale live-console derivation; make the capture workflow rebuild/check dependent output before commit | in progress | arena-775dff50 | `pipeline/collectors/nba_cdn.py`, `scripts/build_live_console.py`, `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new `tests/test_775dff50_*.py` |
-| 775-2 | Add an independent cluster-aware robustness audit for recorded replay evidence; do not promote or alter any frozen strategy | unclaimed→in progress | arena-775dff50 | new `research_validation/cluster_audit.py`, new `tests/test_775dff50_cluster_audit.py`, new `data/review/cluster_audit_775dff50.json`, new `reports/verification-2026-12-18-775dff50.md` |
+| 775-2 | Add an independent cluster-aware robustness audit and fail closed on replay entries at/after recorded market close; do not promote or alter any frozen signal, threshold, universe, or settlement rule | in progress | arena-775dff50 | `marketlab/replay.py`, generated `data/marketlab/report.json` + `docs/data/market_lab.json`, new `research_validation/cluster_audit.py`, new `tests/test_775dff50_*.py`, new `data/review/cluster_audit_775dff50_{before,after}.json`, new `reports/verification-2026-12-18-775dff50.md` |
 | 775-3 | Run combined verification, open a PR from the fixed branch, merge only if checks pass, confirm Pages, and append the actual record | pending | arena-775dff50 | PR/deploy record in this section only |
 
 **Non-overlap:** open PR #150 owns `reports/f8e53f17/**` and `tests/test_flagged_links.py`;
@@ -4562,3 +4562,11 @@ changes from the baseline test run were restored before this claim.
 `test_run_writes_verified_row` (fixture schedule aged out against the wall clock). The NBA fix
 will compare official `meta.time` with the fetch's own `retrieved_at`, not processing time, and
 will add future/invalid/stale retrieval regression cases rather than relaxing the 36-hour gate.
+
+**Scope amendment recorded before implementation:** a full offline replay (2,057 trades, 257
+graded) joined to the recorded official `close_time` found **13 graded entries at or after close**,
+all from `candlestick_60m`; every graded row had a close time. Reported net was −2,312.15c; merely
+excluding those invalid rows gives −1,846.99c (244 graded). This is a validity correction, not a
+profit claim. The before/after evidence will be retained, the replay execution gate will reject
+`entry_ts >= close_time`, missing/invalid close evidence will remain explicitly unverified, and the
+same frozen report gates will be rerun. No signal or threshold is being tuned.
