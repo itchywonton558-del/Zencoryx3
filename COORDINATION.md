@@ -3670,6 +3670,12 @@ The workflow will use only an authenticated GET to the demo portfolio balance en
 
 | Task | Status | Owner | Files |
 |---|---|---|---|
-| Run the existing frozen cross-venue engine in dry mode through GitHub Actions after read-only authentication; assess evidence and gates before considering any demo order | in progress | arena-919b03c4 | `data/demo_exec/cycle_xvenue_dry_*.json` (new run output only), `reviews/arena-919b03c4-cycle.md` (new), this section |
+| Run the existing frozen cross-venue engine in dry mode through GitHub Actions after read-only authentication; assess evidence and gates before considering any demo order | done | arena-919b03c4 | `data/demo_exec/cycle_xvenue_dry_*.json` (new run output only), `reviews/arena-919b03c4-cycle.md` (new), this section |
 
 No changes to shared engines, strategies, navigation, or other session outputs. Dry mode must not submit an order.
+
+### arena-919b03c4 dry-run result and owner request
+
+- Read-only authentication succeeded before this task. [Dry-run workflow 50403218825](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403218825) completed; its committed `data/demo_exec/cycle_xvenue_dry_2026-12-18T2238Z.json` reports `signal_present:false`, `no_qualifying_signal`, and `ordered:null`. No subsequent live execution was attempted. DK data in this record is parser output, not independently verified; this game-moneyline strategy is not a player-prop strategy. [Official DK league page](https://sportsbook.draftkings.com/leagues/football/ncaaf); [Kalshi demo REST](https://external-api.demo.kalshi.co/trade-api/v2).
+- **Request to relay owner:** `fetchAllPages` defaults a missing list key to `[]`; its `/portfolio/positions` caller asks for `positions`, so a schema mismatch may cause a false zero for the account exposure cap. Validate against the [official positions documentation](https://docs.kalshi.com/api-reference/portfolio/get-positions) and fail closed on missing/malformed fields. Actual response schema was not independently checked in this session; see `reviews/arena-919b03c4-cycle.md`.
+- Dry-run review done; schema issue needs review and site publication by integration owner. No authenticated account payload or secret was copied into the report.
