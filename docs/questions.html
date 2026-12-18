@@ -156,6 +156,30 @@
           <td>Name an owner, set a weekly review, and close items only with a verified source link.</td>
           <td><span class="badge unverified">open · needs you</span></td>
         </tr>
+        <tr class="row-warn">
+          <td class="mono">Q16</td>
+          <td>Which collector extends first for NFL and NCAA game logs (official nfl.com box scores vs ncaa.com pages)?</td>
+          <td>The props engine emits blank+flagged rows for every NFL/NCAA prop market (8 on the 2026-12-18T01:44Z capture) because no verified game logs exist for those leagues.</td>
+          <td>Have: the engine covers those series with no code change once logs land (Q16 in QUESTIONS.md). Missing: one runner cycle per source measuring what the pages return.</td>
+          <td>Pick the source order, run the existing collector probe pattern (data/verification/runner_sources_probe.json), extend the logs dir.</td>
+          <td><span class="badge unverified">open</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q17</td>
+          <td>Confirm the price-context gate: in-game quotes are refused by the morning pass (and any in-game strategy is separately pre-registered).</td>
+          <td>The 2026-12-17 slate carried live quotes after tip that no pre-game model can beat; projecting an "edge" against them would be false.</td>
+          <td>Have: the gate refuses any quote whose occurrence_datetime has passed and publishes the reason. Missing: owner confirmation of the policy.</td>
+          <td>Confirm (a) morning pass is pre-game only, (b) in-game trading would be a new frozen strategy, not an S7 extension.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono">Q18</td>
+          <td>Which ledger counts toward the 200-settlement promotion gate — paper settlements only, or also replay-graded rows and demo fills?</td>
+          <td>Three data classes exist (hash-chained paper ledger, RECORDED-REPLAY marketlab, DEMO orders); counting the wrong one manufactures a track record.</td>
+          <td>Have: the assumption stated in reports/strategy_lab_531ef79b.md §6 — only pre-registered paper settlements count. Missing: the ruling.</td>
+          <td>Rule: paper ledger only; report replay and demo numbers beside it, never inside it.</td>
+          <td><span class="badge unverified">open · needs you</span></td>
+        </tr>
       </tbody>
     </table>
   </div>

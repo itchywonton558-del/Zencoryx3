@@ -5,33 +5,33 @@
   "flags_this_run": 0,
   "new_verified_this_run": 0,
   "rows_total": 390,
-  "upcoming": 3
+  "upcoming": 2
  },
- "generated_at": "2026-12-17T20:40:13Z",
+ "generated_at": "2026-12-18T01:24:20Z",
  "league": "NBA",
  "pages": {
   "https://www.nba.com/games": {
-   "bytes": 322263,
+   "bytes": 321068,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-17T20:40:13Z",
-   "sha256": "49ab7ea5978921f9f87a6b6bfab897adca986be4faae84bc2db79c068d70d184",
+   "retrieved_at": "2026-12-18T01:24:20Z",
+   "sha256": "98509dc213e223ea8fbf5dcc7080b32161e90fab98c3008bf077870df2aade51",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-16": {
-   "bytes": 728258,
+   "bytes": 722485,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-17T20:40:14Z",
-   "sha256": "24bde0b6c9f6b71ada55a5ea111936de00b6e150bf7abef29df3fbf104d1d3c0",
+   "retrieved_at": "2026-12-18T01:24:22Z",
+   "sha256": "0f7ae6a7736fb10ed46363df5f6402f7415043401dd7860771b960000e4c50e0",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-17": {
-   "bytes": 322232,
+   "bytes": 321165,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-17T20:40:13Z",
-   "sha256": "118ebfbf254cc73e1c2068fcd3e6fb8803f80a093949d99e45aa90eafc0c8c32",
+   "retrieved_at": "2026-12-18T01:24:21Z",
+   "sha256": "10d8b4d232b22f70cf2b8bbd374fbf82002a3f315171c921cdddc0a92f9be293",
    "status": 200
   }
  },
@@ -13702,7 +13702,7 @@
    "game_time_utc": "2026-12-18T00:00:00Z",
    "home_team": "IND",
    "source_url": "https://www.nba.com/games?date=2026-12-17",
-   "status_text": "7:00 pm ET"
+   "status_text": "Q3 12:00"
   },
   {
    "away_team": "DAL",
@@ -13711,16 +13711,7 @@
    "game_time_utc": "2026-12-18T00:00:00Z",
    "home_team": "PHI",
    "source_url": "https://www.nba.com/games?date=2026-12-17",
-   "status_text": "7:00 pm ET"
-  },
-  {
-   "away_team": "ATL",
-   "date": "2026-12-18",
-   "game_id": "0022600383",
-   "game_time_utc": "2026-12-18T02:00:00Z",
-   "home_team": "DEN",
-   "source_url": "https://www.nba.com/games?date=2026-12-17",
-   "status_text": "9:00 pm ET"
+   "status_text": "Q3 11:16"
   }
  ]
 }

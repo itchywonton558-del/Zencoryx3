@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-17T00:39:45.013641+00:00",
+  "generated_at": "2026-12-18T02:01:13.598468+00:00",
   "mode": "SIMULATED",
   "summary": {
-    "data_rows": 430,
-    "rows_without_source": 364,
-    "rows_unverified": 66,
-    "rows_off_allowlist": 0,
+    "data_rows": 1360,
+    "rows_without_source": 1028,
+    "rows_unverified": 332,
+    "rows_off_allowlist": 4,
     "broken_links": 0
   },
-  "data_rows": 430,
-  "rows_without_source": 364,
-  "rows_unverified": 66,
-  "rows_off_allowlist": 0,
+  "data_rows": 1360,
+  "rows_without_source": 1028,
+  "rows_unverified": 332,
+  "rows_off_allowlist": 4,
   "broken_links": [],
   "no_source_sample": [
     {
@@ -155,7 +155,44 @@
       "mode": null
     }
   ],
-  "off_allowlist_sample": [],
+  "off_allowlist_sample": [
+    {
+      "file": "docs/data/verified_slate.json",
+      "row": "?",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys",
+      "verified": false,
+      "mode": null,
+      "reason": "domain-not-allowlisted",
+      "domain": "docs.kalshi.com"
+    },
+    {
+      "file": "docs/data/verified_slate.json",
+      "row": "?",
+      "source_url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+      "verified": false,
+      "mode": null,
+      "reason": "domain-not-allowlisted",
+      "domain": "docs.kalshi.com"
+    },
+    {
+      "file": "docs/data/verified_slate.json",
+      "row": "?",
+      "source_url": "https://pro.kalshi.com/canvas",
+      "verified": false,
+      "mode": null,
+      "reason": "domain-not-allowlisted",
+      "domain": "pro.kalshi.com"
+    },
+    {
+      "file": "docs/data/verified_slate.json",
+      "row": "?",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys",
+      "verified": false,
+      "mode": null,
+      "reason": "domain-not-allowlisted",
+      "domain": "docs.kalshi.com"
+    }
+  ],
   "allowlist": [
     "basketball-reference.com",
     "nba.com",

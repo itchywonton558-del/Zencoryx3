@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "snapshot_status": "no_verified_sports_or_market_records",
+  "requirements": [
+    {
+      "id": "nba-schedule",
+      "topic": "NBA",
+      "requirement": "Official rolling schedule, game identifiers, start times, status, standings, and schedule revision time",
+      "source_ids": ["nba-schedule", "nba-standings"],
+      "status": "not_connected",
+      "gate": "Do not generate a slate or calculate rest until schedule rows are source-hashed, timestamped, and checked for freshness."
+    },
+    {
+      "id": "nfl-schedule",
+      "topic": "NFL",
+      "requirement": "Official schedule, game identifiers, kickoff times, game status, standings, and revision time",
+      "source_ids": ["nfl-schedule", "nfl-standings"],
+      "status": "not_connected",
+      "gate": "Do not generate a slate or calculate rest/travel until exact official rows and source timestamps are archived."
+    },
+    {
+      "id": "ncaa-football-schedule",
+      "topic": "NCAA college football",
+      "requirement": "Schedule and results coverage for the explicitly selected NCAA subdivisions; the current entry point only references FBS",
+      "source_ids": ["ncaa-football-scoreboard"],
+      "status": "coverage_unverified",
+      "gate": "FBS-only source link does not establish FCS or other-division coverage; define the universe before publishing."
+    },
+    {
+      "id": "ncaam-schedule",
+      "topic": "NCAA men's basketball",
+      "requirement": "Division I schedule, official game ID, tip time, game status, box score, and final score",
+      "source_ids": ["ncaa-mens-basketball-scoreboard"],
+      "status": "not_connected",
+      "gate": "No current slate, result, game log, or box score is loaded."
+    },
+    {
+      "id": "ncaaw-schedule",
+      "topic": "NCAA women's basketball",
+      "requirement": "Division I schedule, official game ID, tip time, game status, box score, and final score",
+      "source_ids": ["ncaa-womens-basketball-scoreboard"],
+      "status": "not_connected",
+      "gate": "No current slate, result, game log, or box score is loaded."
+    },
+    {
+      "id": "verified-finals",
+      "topic": "Results / settlement",
+      "requirement": "One official result row per game: date, teams, final score, quarter/period scores, source URL, retrieval timestamp, and payload hash",
+      "source_ids": ["nba-schedule", "nfl-schedule", "ncaa-football-scoreboard", "ncaa-mens-basketball-scoreboard", "ncaa-womens-basketball-scoreboard"],
+      "status": "not_connected",
+      "gate": "Settle only from a final verified game record; append corrections as revisions, never silently overwrite."
+    },
+    {
+      "id": "nba-injuries",
+      "topic": "NBA injuries and rotations",
+      "requirement": "Every official injury report PDF with report revision time, retrieval time, hash, and consecutive-report status diff",
+      "source_ids": ["nba-injuries"],
+      "status": "source_document_unverified",
+      "gate": "The linked NBA site root is a discovery link, not a verified report feed. No PDF or status change is present."
+    },
+    {
+      "id": "nfl-injuries",
+      "topic": "NFL injuries and availability",
+      "requirement": "Official report revision and retrieval times, source document/PDF hash, and status changes",
+      "source_ids": ["nfl-injuries"],
+      "status": "source_unverified",
+      "gate": "Confirm the exact current report and archive it; do not infer availability from news or practice participation."
+    },
+    {
+      "id": "ncaa-injuries",
+      "topic": "NCAA football and basketball injuries",
+      "requirement": "Official institution/team report source per team, with report revision/retrieval time and document hash",
+      "source_ids": ["ncaa-schools"],
+      "status": "no_central_feed_verified",
+      "gate": "No central NCAA injury feed has been selected. Each institution report must be individually sourced; absent reports remain unknown."
+    },
+    {
+      "id": "nba-team-stats",
+      "topic": "NBA team models",
+      "requirement": "Re-read official traditional, opponent, and advanced team-stat tables with season/as-of filters and payload hashes",
+      "source_ids": ["nba-team-stats"],
+      "status": "not_connected",
+      "gate": "All three table families, query parameters, and as-of cutoffs must be separately archived before model rebuild."
+    },
+    {
+      "id": "nfl-team-stats",
+      "topic": "NFL team models",
+      "requirement": "Official team and opponent statistics, with dated snapshots and provenance",
+      "source_ids": ["nfl-team-stats"],
+      "status": "not_connected",
+      "gate": "No team-stat snapshot is loaded or verified."
+    },
+    {
+      "id": "ncaa-team-stats",
+      "topic": "NCAA team models",
+      "requirement": "Separate traditional, opponent, and advanced team statistics for men's and women's basketball and football",
+      "source_ids": ["ncaa-statistics"],
+      "status": "tables_unverified",
+      "gate": "The portal is a discovery link only; exact tables, definitions, season coverage, and endpoint behavior are unknown."
+    },
+    {
+      "id": "player-logs",
+      "topic": "Player props and rotation",
+      "requirement": "Per-player game logs with minutes/snaps, points, rebounds, assists, and opponent where applicable",
+      "source_ids": ["nba-team-stats", "nfl-team-stats", "ncaa-statistics"],
+      "status": "not_connected",
+      "gate": "Require player ID, opponent, event ID, official box score, and complete/partial-game flags; no values are loaded."
+    },
+    {
+      "id": "draftkings-prices",
+      "topic": "Sportsbook prices",
+      "requirement": "Timestamped DraftKings player/game line, both-side price, market rules, jurisdiction, and line movement",
+      "source_ids": ["draftkings-sportsbook"],
+      "status": "not_connected",
+      "gate": "No price is confirmed. Never construct a bet edge from an absent, stale, or unpriced line."
+    },
+    {
+      "id": "kalshi-markets",
+      "topic": "Kalshi markets",
+      "requirement": "Demo market/event state, ticker, yes/no prices, order-book levels and sizes, timestamps, and settlement result/rules",
+      "source_ids": ["kalshi-demo-api-external", "kalshi-demo-api", "kalshi-canvas"],
+      "status": "not_connected",
+      "gate": "Demo API base URLs were user-provided but not fetched. Verify API contract and market-specific rules before live polling or paper settlement."
+    },
+    {
+      "id": "arena-coordinates",
+      "topic": "Rest, travel, and venue",
+      "requirement": "Official venue coordinates and stable arena/team IDs; calculate rest, back-to-back, and 3-in-4 from schedule rows",
+      "source_ids": ["nba-teams-directory", "ncaa-schools", "nfl-schedule"],
+      "status": "coordinates_missing",
+      "gate": "No coordinates are populated. Use a documented source per venue; do not geocode from memory or infer travel distance."
+    },
+    {
+      "id": "jump-attribution",
+      "topic": "Price-jump review",
+      "requirement": "For each absolute price move of at least $0.10, store market history and a separately verified contemporaneous source link; do not imply causation",
+      "source_ids": ["kalshi-demo-api-external", "kalshi-canvas"],
+      "status": "causal_sources_unavailable",
+      "gate": "A price move is observable only if snapshots are retained; no news/catalyst source is connected, and correlation is not causation."
+    }
+  ]
+}
