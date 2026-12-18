@@ -1,0 +1,61 @@
+name: Read-only demo authentication check
+
+on:
+  push:
+    branches: [arena/919b03c4-zencoryx3]
+    paths: [.github/workflows/kalshi-auth-919b03c4.yml]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install cryptography
+        run: python3 -m pip install --quiet cryptography
+      - name: Check demo authentication without placing orders
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, sys, time, urllib.request
+          from cryptography.hazmat.primitives import hashes, serialization
+          from cryptography.hazmat.primitives.asymmetric import ed25519, padding, rsa
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          ok = False
+          try:
+              kid = os.environ['KALSHI_KEY_ID']
+              pem = os.environ['KALSHI_PRIVATE_KEY'].replace('\\n', '\n')
+              if not kid or not pem:
+                  raise ValueError('missing credentials')
+              key = serialization.load_pem_private_key(pem.encode(), password=None)
+              path = '/trade-api/v2/portfolio/balance'
+              stamp = str(int(time.time() * 1000))
+              msg = (stamp + 'GET' + path).encode()
+              if isinstance(key, rsa.RSAPrivateKey):
+                  signature = key.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                      salt_length=hashes.SHA256().digest_size), hashes.SHA256())
+              elif isinstance(key, ed25519.Ed25519PrivateKey):
+                  signature = key.sign(msg)
+              else:
+                  raise ValueError('unsupported private key')
+              req = urllib.request.Request('https://external-api.demo.kalshi.co' + path,
+                  method='GET', headers={'KALSHI-ACCESS-KEY': kid,
+                  'KALSHI-ACCESS-TIMESTAMP': stamp,
+                  'KALSHI-ACCESS-SIGNATURE': base64.b64encode(signature).decode(),
+                  'Accept': 'application/json'})
+              with urllib.request.build_opener(NoRedirect()).open(req, timeout=20) as response:
+                  body = json.load(response)
+                  ok = response.status == 200 and isinstance(body, dict) and 'balance' in body
+          except Exception:
+              pass
+          print('Authentication succeeded.' if ok else 'Authentication not confirmed.')
+          sys.exit(0 if ok else 1)
+          PY
