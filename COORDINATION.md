@@ -3639,6 +3639,41 @@ Scope: add a **diagnostic only** — Bonferroni-adjusted p across the rows that 
 
 - **F5/F6 merged:** PR [#157](https://github.com/itchywonton558-del/Zencoryx3/pull/157) — CI `tests + site checks` pass (1m52s), merged **2026-12-18T03:54:52Z** as `fc7ac2f`. Pages deploy run [50220704334](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50220704334) success, Pages API `status=built`, live-site probe run [50221114706](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50221114706) success. Site: https://itchywonton558-del.github.io/Zencoryx3/ (props board now carries the Lendeborg candidate + `noise_gate` summary).
 
+---
+
+## Session `arena/1d4dc88b-zencoryx3` — 2026-12-18 (branch verification sweep, requests only)
+
+Base: `main` @ `1229301` (relay cycle 50401628163). Scope of this session: **verification and coordination only**. No product file was edited; every defect found is logged as a request to its owning session below.
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| V-1 | Full local test run on this branch, defect triage, request routing | done | arena-1d4dc88b | `COORDINATION.md` (this section), `reports/verification-2026-12-18-1d4dc88b.md` |
+
+### Verification performed
+- Environment: ignored `.venv`, `pip install -r requirements.txt` (cryptography, pypdf, pytest, requests, flask, pynacl, numpy, pandas).
+- `python -m pytest -q` → **694 passed, 3 skipped, 15 subtests passed, 2 failed** (79.8 s).
+- Sandbox egress check: `api.github.com`, `github.com`, `pypi.org`, `registry.npmjs.org` reachable; `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `www.nba.com`, `sportsbook.draftkings.com` **not reachable** (curl exit 35). So this session could not fetch any live market, official stats, or DraftKings price, and could not place a demo order. Live captures come only from GitHub Actions runners.
+- Test runs rewrite `docs/data/flagged.json` and `docs/data/sources.json` `generated_at` stamps; reverted before commit. **Irregularity:** the test suite mutates tracked generated files. Request to the test owner: write these to a temp path in tests.
+- Working tree otherwise clean; no credentials read, written, or printed.
+
+### Failing tests (defects, not sandbox artifacts)
+1. **`tests/test_nba_cdn.py::test_run_writes_verified_row`** — time-bomb. The fixture `_schedule_body()` hard-codes `meta.time = 2026-12-17T00:00:00Z`. The collector's freshness gate (`pipeline/collectors/nba_cdn.py`, `schedule stale or unparsable`) correctly rejects it once the wall clock is >~24 h later (now 46.5 h old), so the test returns `new_verified 0`. **Request to owner `arena-6953b5be` (task 25):** build the fixture's `meta.time` relative to `now` (or monkeypatch the clock). Do not weaken the freshness gate.
+2. **`tests/test_live_console.py::test_committed_console_matches_capture_schema`** — `docs/data/live_console.json` has `capture_generated_at 2026-12-18T06:13:04Z`, but the committed capture `docs/data/kalshi_sports.json` is `2026-12-18T22:17:37Z`. This is the same stale-console defect logged earlier (F5/F6 note). **Request to owner `fa067b5e` (FA-1):** have the capture workflow rebuild `live_console.json` in the same job, or rebuild with the unmodified `scripts/build_live_console.py` after each capture.
+
+### Irregularities for manual review
+- **Key fragment in a tracked script.** `scripts/verify_session_83f3916d.py` line 79 contains `"MC4CAQ" + "AwBQYDK2VwBCIEIP2Rm1lblICPJxVnMHt"` — a fragment of the Ed25519 key pasted in chat (`COMPROMISED_KEY_BODY`). The full key is not in the repo (grep for the full body and `BEGIN PRIVATE KEY` payloads: no match). The fragment is still committed key material. **Request to owner `83f3916d`:** replace it with a hash of the fragment or a fixed sentinel, and rotate the key (the chat-exposed key must be treated as compromised; this session did not use it).
+- Key id `6a77cab2-…` appears in `LIMITATIONS.md`, `docs/limitations.html`, `artifacts/signing_selfcheck.json`, `data/session_83f3916d/verification.json`. Key ids are not secrets, but they link the repo to the exposed key. Logged for manual review only.
+- Three open PRs from other sessions at the time of this check: #161 (`arena/f27e5815`), #150 (`arena/f8e53f17`), #140 (`arena/02d5b181`). Not touched.
+
+### Sources for this session
+- GitHub API status and PR list via `gh pr list` (run 2026-12-18 ~22:30 UTC).
+- Local test output (pytest 8, Python 3 in `.venv`).
+
+### Requests index
+- R-V1 → `arena-6953b5be`: fix time-dependent fixture in `tests/test_nba_cdn.py` (see item 1).
+- R-V2 → `fa067b5e`: keep `docs/data/live_console.json` in sync with the capture (see item 2).
+- R-V3 → `83f3916d`: remove key fragment from `scripts/verify_session_83f3916d.py`; rotate the key.
+- R-V4 → any test owner: stop tests from rewriting tracked generated `docs/data/*.json`.
 ### ca10ffdf — in progress: F5 follow-up, atomic console refresh (.github/workflows/kalshi_sports.yml refresh/staging only, tests/test_capture_refresh.py, this log)
 - ca10ffdf integration claim: regenerate docs/data/live_console.json via existing builder only; confirmed timestamp mismatch 06:13 vs 22:17 UTC.
 - ca10ffdf repair implemented: 35 passed, 2 skipped; check-site 33 pages. [Pages failure](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257). Four jump histories unavailable; no causal attribution. Integration pending.
