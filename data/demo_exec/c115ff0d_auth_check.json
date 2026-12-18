@@ -169,7 +169,34 @@
       "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
       "action_taken_by_c115": "none; owning session/integrator request logged in COORDINATION.md"
     },
-    "merge_allowed": false
+    "merge_allowed": false,
+    "resolution": {
+      "owner_pr": 200,
+      "owner_fix_commit": "890b856000310975122e900c6e194651660e5cd8",
+      "rebased_code_head": "5a42879ea40c0860680c12cd6d4ffd65f9331632",
+      "focused_fingerprint_test": "passed",
+      "input_hashes_match": true,
+      "local_pytest": {
+        "passed": 899,
+        "skipped": 4,
+        "failed": 0,
+        "subtests_passed": 15
+      },
+      "check_site": {
+        "ok": true,
+        "pages": 38,
+        "data_files_parsed": 33,
+        "data_files": 33,
+        "internal_links": 162,
+        "data_links": 18,
+        "secret_scan_hits": 0,
+        "ledger_entries": 23,
+        "prereg_verified": 10,
+        "gate_honesty": true
+      },
+      "exact_pushed_head_ci": "pending",
+      "note": "Local resolution does not authorize merge until exact-head GitHub Checks are green; it does not authorize orders or strategy promotion."
+    }
   },
   "sources": [
     {
