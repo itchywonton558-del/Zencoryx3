@@ -5150,3 +5150,13 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 **Non-overlap:** PR #161 / F27-A1 owns the workflow and probe code; this session only attempts the requested read-only run and records its boolean outcome here. No changes to existing workflows, scripts, account data, dashboard, site/navigation, or another session's scope. GitHub only: no Supabase, Vercel, Linear, Notion, Google, or other connector calls; no secret inventory query. No order endpoint is called, and no response or credential values are emitted.
 
 **Outcome:** inspected the merged workflow/probe on `main`: it is restricted to `refs/heads/main`, sends a single authenticated `GET` to the demo `/portfolio/balance` endpoint with redirects disabled, and prints only success/failure; it contains no order call. No dispatch or authentication attempt was made because the coordination notes warn the private key was exposed and must be rotated, and this session cannot safely establish that the configured secret is a new key. A `gh run list` metadata query failed with GitHub HTTP 403 (API rate limit exceeded); no secret was read, listed, or passed as input. Authentication outcome remains **unknown**, and the compromised key was not reused.
+
+### 7C-02 — remove committed compromised-key fragment from audit code
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 7C-02 | Remove the hard-coded fragment of the chat-exposed private key from the legacy row/source auditor; retain generic, redacted private-key detection and add a regression test using only an ephemeral synthetic fixture. Document historical generated-artifact caveats. | claimed | `arena/7c37b677-zencoryx3` | `scripts/verify_session_83f3916d.py`, `tests/test_session_83f3916d.py`, `reports/key-fragment-remediation-7c37b677.md` (new), this section only |
+
+**Handoff basis:** the prior `83-T1` audit is marked done, but its committed scanner still embeds a fragment of the compromised key; the later `R-V3` request to remove it is uncompleted and no active claim for these code/test files appears on the current board. This is a narrow follow-up, not a takeover of an active task. I will not inspect, repeat, hash, or use the exposed value.
+
+**Boundaries:** no key or secret access, Actions secret inventory, network/auth request, orders, generated JSON/page rebuild, shared site/navigation, source-data edits, or changes to another session's files. The older generated audit JSON/HTML remain outside this scope; any staleness introduced by the scanner-schema change will be explicitly flagged and requested from the integration owner rather than silently rewritten.
