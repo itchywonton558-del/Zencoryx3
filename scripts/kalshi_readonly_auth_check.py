@@ -5,8 +5,8 @@ intentionally restricted to a GET of /portfolio/balance on the demo host.
 """
 from __future__ import annotations
 
+import base64
 import os
-import sys
 import time
 from urllib.parse import urlparse
 
@@ -30,7 +30,7 @@ def main() -> int:
         timestamp = str(int(time.time() * 1000))
         full_path = urlparse(BASE).path.rstrip("/") + PATH
         message = f"{timestamp}GET{full_path}".encode("utf-8")
-        signature = private_key.sign(message).hex()
+        signature = base64.b64encode(private_key.sign(message)).decode("ascii")
         response = requests.get(
             BASE + PATH,
             headers={

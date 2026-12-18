@@ -1,3 +1,4 @@
+import base64
 import importlib.util
 from pathlib import Path
 
@@ -31,7 +32,7 @@ def test_probe_signs_demo_balance_get_only(monkeypatch, capsys):
         signed = (
             headers["KALSHI-ACCESS-TIMESTAMP"] + "GET" + "/trade-api/v2/portfolio/balance"
         ).encode()
-        key.public_key().verify(bytes.fromhex(headers["KALSHI-ACCESS-SIGNATURE"]), signed)
+        key.public_key().verify(base64.b64decode(headers["KALSHI-ACCESS-SIGNATURE"]), signed)
         return Response()
 
     monkeypatch.setattr(module.requests, "get", fake_get)

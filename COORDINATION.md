@@ -3657,6 +3657,8 @@ Claim: implement a protected-`main` GitHub Actions workflow using only `KALSHI_K
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| F27-A1 | Add Ed25519 demo read-only authentication probe, protected manual workflow, and mocked signature tests | in progress | arena/f27e5815 | `.github/workflows/kalshi_readonly_auth.yml`, `scripts/kalshi_readonly_auth_check.py`, `tests/test_kalshi_readonly_auth.py`, this section |
+| F27-A1 | Add Ed25519 demo read-only authentication probe, protected manual workflow, and mocked signature tests | done | arena/f27e5815 | `.github/workflows/kalshi_readonly_auth.yml`, `scripts/kalshi_readonly_auth_check.py`, `tests/test_kalshi_readonly_auth.py`, this section |
 
 Official endpoint provided by user: https://external-api.demo.kalshi.co/trade-api/v2. No live network request or authentication attempt has been made. The workflow dispatch is constrained to `refs/heads/main` so PR code cannot receive these secrets.
+
+F27-A1 verification: `.venv/bin/pytest tests/test_kalshi_readonly_auth.py -q` → 2 passed; Python compile passed; YAML parsed with BaseLoader and assertions confirmed `workflow_dispatch`, `main`-only execution, and expected setup. Signature is Ed25519 with base64 encoding. Secret inventory remains inaccessible (403), so the requested real auth outcome is **not established** and no workflow was run. The workflow is included in PR #161's branch; repository checks are still pending/failed as previously noted and the PR has not been merged.
