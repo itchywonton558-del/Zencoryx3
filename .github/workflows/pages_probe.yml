@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read   # to look up which commit the newest successful deploy actually built
 
 concurrency:
   group: pages-probe
@@ -35,7 +36,33 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      # Probe the commit that was *deployed*, not main HEAD. This repository takes a
+      # commit roughly every minute, so HEAD is almost always one or more deploys ahead
+      # of the live site — checking HEAD's file set against a site that has not been
+      # rebuilt yet reports files that are simply not published yet (measured: three
+      # 404s for docs/live-console.* in run 50215700164).
+      - name: Resolve the commit that is actually deployed
+        id: deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          FALLBACK_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          sha="$RUN_HEAD_SHA"
+          if [ -z "$sha" ] && [ "$EVENT_NAME" != "workflow_run" ]; then
+            # dispatch/schedule: ask which commit the newest successful deploy built.
+            sha="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" \
+                   --jq '.workflow_runs[0].head_sha' 2>/dev/null || true)"
+          fi
+          if [ -z "$sha" ]; then sha="$FALLBACK_SHA"; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Probing the file set at deployed commit $sha"
+
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.deployed.outputs.sha }}
 
       - uses: actions/setup-python@v5
         with:
