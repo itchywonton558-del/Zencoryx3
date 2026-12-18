@@ -2001,3 +2001,13 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   deployed via the Supabase connector (remote-import wrappers hang this runtime — do not
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
+
+---
+
+## Session `arena/78139d76-zencoryx3` — claim (2026-12-18)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| SEC-78139D76 | Independent, static audit of GitHub Actions demo-trading credential flow and order-safety boundaries; add a repeatable check and a line-cited report. Use repository/GitHub evidence only; do not dispatch workflows, call exchange APIs, access credentials, place orders, or modify another session's files. | in progress | arena/78139d76-zencoryx3 | `tools/audit_78139d76.py`, `reviews/REVIEW_arena-78139d76.md`, this section only |
+
+Scope guard: existing trading workflows, strategies, datasets, tests, site pages/navigation, connector configuration, and shared reports are out of scope. If a fix is needed in a claimed file, log a request here for its owner/integrator rather than editing it.
