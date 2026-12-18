@@ -5,13 +5,20 @@ What this does (and does not) claim
 -----------------------------------
 This script turns two OBSERVED inputs into a *projection* surface:
 
-1. per-player game logs  (data/game_logs/nba/<date>.jsonl — official NBA box scores,
-   every row carrying its box-score URL + payload SHA-256);
+1. per-player game logs  (data/game_logs/{nba,nfl,ncaaf,ncaab_m,ncaab_w}/*.jsonl —
+   official league box scores, every row carrying its box-score URL + payload SHA-256);
 2. the captured Kalshi demo market document (docs/data/kalshi_sports.json — public
    market data, one provenance row per HTTP request);
 
 and into the 9-of-10 parlay pool contract the site's props page reads
 (docs/data/game_logs.json).
+
+League coverage is read from disk and published as-is: whatever league directory has
+no verified game-log rows (or whose player cannot be resolved unambiguously in the
+league's own box scores) is emitted BLANK with the exact reason, never filled in.  The
+pre-registered S7 universe is NBA, NFL, NCAAF, NCAAB-M, NCAAB-W; a league whose logs
+do not yet support the minimum sample stays blank even though its log directory exists
+(e.g. NFL logs are a four-game window, so no player reaches MIN_GAMES).
 
 Line definition (important, and the only definition used)
 ---------------------------------------------------------
@@ -68,7 +75,7 @@ import os
 import re
 import sys
 import unicodedata
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
@@ -89,17 +96,63 @@ RHO_MIN_OVERLAP = 6
 PAPER_LEDGER = os.path.join(ROOT, "data", "paper", "props_edge_ledger.jsonl")
 PAPER_CONTRACTS = 10     # fixed paper stake: 10 contracts at the captured ask
 STRATEGY_ID = "S7_props_two_estimator"
+PREREG_PATH = os.path.join(ROOT, "prereg", "S7_props_two_estimator.json")
 
-STAT_BY_SERIES = {
-    "KXNBAPTS": "points",
-    "KXNBAREB": "rebounds",
-    "KXNBAAST": "assists",
-    "KXNBAPRA": "pra",
-    "KXNBATHREES": "threes",
+# Kalshi player-prop series tickers are <LEAGUE><STAT>.  The stat suffix -> canonical
+# stat name table below only names stats this repository has an evidenced mapping for
+# (the series list is the one the capture probes in docs/data/kalshi_sports.json
+# series_status and the prop titles it publishes).  Anything else stays blank.
+SERIES_STAT_SUFFIX = {
+    "PTS": "points",
+    "REB": "rebounds",
+    "AST": "assists",
+    "PRA": "pra",
+    "THREES": "threes",
+    "RECYDS": "rec_yds",
+    "PASSYDS": "pass_yds",
+    "RUSHYDS": "rush_yds",
+    "RECEPTIONS": "rec",
 }
-# NFL / NCAA series are listed so their rows are emitted as blank+flagged rather
-# than silently dropped: this repository has no verified NFL/NCAA game logs yet.
-NO_LOGS_SERIES_PREFIX = ("KXNFL", "KXNCAAF", "KXNCAAB", "KXNCAAWB", "KXNCAAM")
+
+# series prefix -> (game-log directory under data/game_logs/<dir>, site league key, label)
+LEAGUE_BY_PREFIX = (
+    ("KXNCAAWB", "ncaab_w", "ncaawb", "NCAAB-W"),
+    ("KXNCAAB", "ncaab_m", "ncaab", "NCAAB-M"),
+    ("KXNCAAF", "ncaaf", "ncaaf", "NCAAF"),
+    ("KXNFL", "nfl", "nfl", "NFL"),
+    ("KXNBA", "nba", "nba", "NBA"),
+    ("KXWNBA", "wnba", "wnba", "WNBA"),
+)
+LEAGUE_LABEL = {d: label for _p, d, _s, label in LEAGUE_BY_PREFIX}
+LEAGUE_DIR_TO_SITE = {d: site for _p, d, site, _l in LEAGUE_BY_PREFIX}
+LEAGUE_SITE_TO_DIR = {site: d for d, site in LEAGUE_DIR_TO_SITE.items()}
+
+# canonical stat -> the game-log field(s) that hold it, per league directory.
+# A stat is computable only when every listed field is present and non-null on the
+# row; a missing field is None (never zero, never inferred).
+LEAGUE_STAT_FIELDS = {
+    "nba": {
+        "points": ("points",), "rebounds": ("rebounds",), "assists": ("assists",),
+        "threes": ("fg3_made",), "pra": ("points", "rebounds", "assists"),
+    },
+    "ncaab_m": {
+        "points": ("points",), "rebounds": ("rebounds",), "assists": ("assists",),
+        "threes": ("three_made",), "pra": ("points", "rebounds", "assists"),
+    },
+    "ncaab_w": {
+        "points": ("points",), "rebounds": ("rebounds",), "assists": ("assists",),
+        "threes": ("three_made",), "pra": ("points", "rebounds", "assists"),
+    },
+    "nfl": {
+        "rec_yds": ("rec_yds",), "pass_yds": ("pass_yds",),
+        "rush_yds": ("rush_yds",), "rec": ("rec",),
+    },
+    "ncaaf": {
+        "rec_yds": ("receiving_yards",), "pass_yds": ("passing_yards",),
+        "rush_yds": ("rushing_yards",), "rec": ("receptions",),
+    },
+}
+GAME_LOG_DIRS = tuple(LEAGUE_LABEL)  # every league directory this script reads
 
 now_iso = lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
 
@@ -129,8 +182,50 @@ def parse_prop(title: str, floor_strike, strike_type: str):
     return (title or "").strip(), "", None
 
 
+def series_meta(series: str):
+    """(league_dir, league_site, league_label, stat) for a player-prop series, else None.
+
+    Only series whose suffix is in SERIES_STAT_SUFFIX and whose league prefix is in
+    LEAGUE_BY_PREFIX resolve; game moneylines (``...GAME``) and unknown series return
+    None and are out of scope for the props pass.
+    """
+    s = (series or "").upper()
+    for prefix, ldir, lsite, label in LEAGUE_BY_PREFIX:
+        if s.startswith(prefix):
+            stat = SERIES_STAT_SUFFIX.get(s[len(prefix):])
+            if stat:
+                return ldir, lsite, label, stat
+            return None
+    return None
+
+
+def row_league_dir(row: dict) -> str | None:
+    """League directory name for a game-log row (accepts dir or site key, any case)."""
+    lg = str(row.get("league") or "").strip().lower()
+    if not lg:
+        return None
+    if lg in LEAGUE_STAT_FIELDS:
+        return lg
+    return LEAGUE_SITE_TO_DIR.get(lg)
+
+
 def stat_value(row: dict, stat: str):
-    """Map a game-log row to the prop's stat.  None when not available."""
+    """Map a game-log row to the prop's stat.  None when not available.
+
+    The field(s) come from the row's own league schema (LEAGUE_STAT_FIELDS); a field
+    that is absent or null yields None — never zero, never inferred.  Rows with no
+    league tag (unit fixtures) fall back to the original NBA field names.
+    """
+    fields = LEAGUE_STAT_FIELDS.get(row_league_dir(row) or "")
+    if fields is not None:
+        spec = fields.get(stat)
+        if not spec:
+            return None
+        vals = [row.get(f) for f in spec]
+        if any(v is None for v in vals):
+            return None
+        return vals[0] if len(vals) == 1 else sum(vals)
+    # legacy/NBA field names for league-less rows
     if stat == "points":
         return row.get("points")
     if stat == "rebounds":
@@ -148,22 +243,35 @@ def stat_value(row: dict, stat: str):
 
 
 def load_game_logs():
-    """All NBA game-log rows, sorted by (player, date)."""
+    """Every game-log row across all league directories this repository holds."""
     rows = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "data", "game_logs", "nba", "*.jsonl"))):
-        with open(path) as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rows.append(json.loads(line))
-                except json.JSONDecodeError:
-                    continue
+    for league_dir in GAME_LOG_DIRS:
+        for path in sorted(glob.glob(os.path.join(ROOT, "data", "game_logs", league_dir, "*.jsonl"))):
+            with open(path) as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if not row.get("league"):
+                        row["league"] = league_dir
+                    rows.append(row)
     return rows
 
 
-def played(row: dict) -> bool:
+def played(row: dict, stat: str | None = None) -> bool:
+    """Did the player record a game here?
+
+    Basketball rows carry minutes and a did_not_play flag.  Football box scores carry
+    no minutes, so a football row counts as a game for `stat` when that stat's field
+    is present on the row (a rushing row does not count as a receiving game).
+    """
+    league_dir = row_league_dir(row)
+    if league_dir in ("nfl", "ncaaf"):
+        return True if stat is None else stat_value(row, stat) is not None
     return not row.get("did_not_play") and row.get("minutes") is not None
 
 
@@ -243,28 +351,181 @@ def measure_rho(hits_a: list[tuple[str, int]], hits_b: list[tuple[str, int]],
     return round(shrunk, 4), len(shared), "measured (shrunk)"
 
 
+# --------------------------------------------------------------------------- index / resolution
+
+def league_prefix_of(series: str):
+    """(league_dir, league_site, label) for a Kalshi series prefix, else None."""
+    s = (series or "").upper()
+    for prefix, ldir, lsite, label in LEAGUE_BY_PREFIX:
+        if s.startswith(prefix):
+            return ldir, lsite, label
+    return None
+
+
+def _row_identity(row: dict, league_dir: str):
+    """A per-row player identity within a league, used only to detect collisions."""
+    if league_dir == "nba":
+        return ("person_id", row.get("person_id"))
+    if league_dir in ("ncaab_m", "ncaab_w"):
+        return ("team_number", row.get("team"), row.get("number"))
+    return ("team", row.get("team"))
+
+
+def build_index(logs: list[dict]):
+    """League-scoped player index + alias index + identity sets.
+
+    index[(league_dir, norm_name)] = rows (sorted by date)
+    identities[(league_dir, norm_name)] = distinct identities seen for that name
+    aliases[(league_dir, initial, norm_surname)] = {norm_name, ...} for ``F.Last`` logs
+    """
+    index: dict[tuple, list[dict]] = {}
+    identities: dict[tuple, set] = {}
+    aliases: dict[tuple, set] = {}
+    for row in logs:
+        ldir = row_league_dir(row)
+        if not ldir:
+            continue
+        key = norm_name(row.get("player", ""))
+        if not key:
+            continue
+        index.setdefault((ldir, key), []).append(row)
+        identities.setdefault((ldir, key), set()).add(_row_identity(row, ldir))
+        if ldir == "nfl":
+            m = re.match(r"^([A-Za-z])\.\s*(.+)$", (row.get("player") or "").strip())
+            if m:
+                aliases.setdefault((ldir, m.group(1).lower(), norm_name(m.group(2))), set()).add(key)
+    for rows in index.values():
+        rows.sort(key=lambda r: (r.get("date") or "", r.get("game_id") or ""))
+    return index, identities, aliases
+
+
+def rows_for(index, league_dir: str | None, player: str) -> list[dict]:
+    """Rows for a player from either a league-keyed index or a flat name index.
+
+    ``forward_paper_pass``/``validate_on_resolved`` are also called by tests with a
+    flat ``{norm_name: rows}`` index; this helper keeps both shapes working without
+    mixing leagues (a league-keyed entry never falls back to another league).
+    """
+    key = norm_name(player or "")
+    if not key:
+        return []
+    if league_dir and (league_dir, key) in index:
+        return index[(league_dir, key)]
+    if key in index and isinstance(index.get(key), list):
+        return index[key]
+    if league_dir is None:
+        for (ldir, k), rows in index.items():
+            if isinstance(ldir, str) and k == key and ldir in LEAGUE_STAT_FIELDS:
+                return rows
+    return []
+
+
+def resolve_player(index, identities, aliases, league_dir: str, player: str):
+    """Resolve a market title's player name inside one league's verified logs.
+
+    Returns (key, rows, reason).  ``key`` is the normalized name matched; ``rows`` is
+    that player's rows; when the player cannot be resolved *unambiguously* both are
+    empty and ``reason`` states exactly why (never a guess).
+    """
+    key = norm_name(player)
+    if not key:
+        return None, [], "market title carried no parseable player name — value left blank"
+    if (league_dir, key) in index:
+        ids = identities.get((league_dir, key)) or set()
+        if len(ids) > 1:
+            return None, [], (f"player name '{player}' matches {len(ids)} distinct identities in the "
+                              f"{LEAGUE_LABEL.get(league_dir, league_dir)} logs — ambiguous, left blank")
+        return key, index[(league_dir, key)], None
+    if league_dir == "nfl":
+        parts = key.split()
+        if len(parts) >= 2:
+            ak = (league_dir, parts[0][0], " ".join(parts[1:]))
+            matches = aliases.get(ak) or set()
+            if len(matches) == 1:
+                mkey = next(iter(matches))
+                ids = identities.get((league_dir, mkey)) or set()
+                if len(ids) > 1:
+                    return None, [], (f"player '{player}' maps to NFL abbreviation '{mkey}' used by "
+                                      f"{len(ids)} teams — ambiguous, left blank")
+                return mkey, index[(league_dir, mkey)], None
+            if len(matches) > 1:
+                return None, [], (f"player '{player}' matches {len(matches)} NFL abbreviated names "
+                                  f"({', '.join(sorted(matches))}) — ambiguous, left blank")
+    return None, [], (f"no verified {LEAGUE_LABEL.get(league_dir, league_dir)} game log for "
+                      f"'{player}' in this repository — value left blank, not inferred")
+
+
+# --------------------------------------------------------------------------- pre-registration gates
+
+def load_prereg(path: str = PREREG_PATH) -> dict:
+    """The frozen S7 definition, or {} when the file is absent/unreadable (fail closed)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return (json.load(fh) or {}).get("definition") or {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def prereg_start_date(prereg: dict) -> "date | None":
+    """The exclusive earliest eligible game date from ``universe.start_date``.
+
+    The frozen text is "first verified slate after 2026-12-18": the first eligible slate
+    is strictly AFTER the named date, so a slate dated on that day is refused.
+    Returns None when no date can be parsed (caller decides how to fail closed).
+    """
+    raw = str(((prereg or {}).get("universe") or {}).get("start_date") or "")
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
+    if not m:
+        return None
+    try:
+        return date.fromisoformat(m.group(1))
+    except ValueError:
+        return None
+
+
+def slate_before_prereg_start(ticker: str, prereg: dict) -> bool:
+    """True when the market's embedded slate date is not strictly after the frozen start.
+
+    Fail-closed: when the frozen start date cannot be parsed, or the ticker carries no
+    date, the slate is treated as ineligible (the strategy may not bet before its
+    pre-registered start).
+    """
+    start = prereg_start_date(prereg)
+    gdate = event_game_date(ticker)
+    if start is None or not gdate:
+        return True
+    try:
+        return date.fromisoformat(gdate) <= start
+    except ValueError:
+        return True
+
+
 # --------------------------------------------------------------------------- main pass
 
 def main() -> int:
     generated = now_iso()
+    prereg = load_prereg()
     logs = load_game_logs()
     with open(os.path.join(ROOT, "docs", "data", "kalshi_sports.json")) as f:
         capture = json.load(f)
     markets = capture.get("markets", []) or []
 
-    # Player index: norm name -> rows
-    index: dict[str, list[dict]] = {}
+    # League-scoped player index over every league directory with rows.
+    index, identities, aliases = build_index(logs)
+    league_rows: dict[str, int] = {}
     for row in logs:
-        index.setdefault(norm_name(row.get("player", "")), []).append(row)
-    for rows in index.values():
-        rows.sort(key=lambda r: (r.get("date") or "", r.get("game_id") or ""))
+        ldir = row_league_dir(row)
+        if ldir:
+            league_rows[ldir] = league_rows.get(ldir, 0) + 1
 
-    # League base rates for E1 shrinkage, per (stat, threshold) bucket
-    def league_base(stat: str, threshold: int) -> float:
+    # League base rates for E1 shrinkage, per (league, stat, threshold) bucket.
+    def league_base(league_dir: str, stat: str, threshold: int) -> float:
         vals = []
-        for rows in index.values():
+        for k, rows in index.items():
+            if not (isinstance(k, tuple) and k[0] == league_dir):
+                continue
             for r in rows:
-                if not played(r):
+                if not played(r, stat):
                     continue
                 v = stat_value(r, stat)
                 if v is not None:
@@ -283,14 +544,18 @@ def main() -> int:
         api_url = m.get("api_market_url") or (
             "https://external-api.demo.kalshi.co/trade-api/v2/markets/" + m.get("ticker", "")
         )
-        if not series.startswith(tuple(STAT_BY_SERIES)) and not series.startswith(NO_LOGS_SERIES_PREFIX):
-            continue  # game markets (KXNBAGAME etc.) are out of scope for the props pass
         if "GAME" in series.upper() or (m.get("kind") or "") == "game":
             continue  # team-game moneylines are not player props
+        lmeta = league_prefix_of(series)
+        if lmeta is None:
+            continue  # series outside the recognised player-prop universe
+        league_dir, league_site, league_label = lmeta
+        smeta = series_meta(series)
+        stat = smeta[3] if smeta else None
         base = {
             "ticker": m.get("ticker"),
             "series_ticker": series,
-            "league": m.get("league"),
+            "league": m.get("league") or league_site,
             "title": title,
             "event_ticker": m.get("event_ticker"),
             "close_time": m.get("close_time"),
@@ -305,7 +570,7 @@ def main() -> int:
             "source_url": api_url,
             "strike_source_url": api_url,
         }
-        if series.startswith(NO_LOGS_SERIES_PREFIX):
+        if stat is None:
             analysis_rows.append({
                 **base,
                 "stat": None, "threshold": None,
@@ -315,14 +580,13 @@ def main() -> int:
                 "games_logged": 0, "clears_last_n": None, "nine_of_ten": False,
                 "availability": None,
                 "verdict": "blank",
-                "reasons": [f"no verified game logs for {series.split('-')[0]} in this repository "
-                            f"(game logs cover NBA only) — value left blank, not inferred"],
+                "reasons": [f"series {series} has no mapped stat in this repository's verified "
+                            f"game-log schema — value left blank, not inferred"],
             })
             continue
 
-        stat = STAT_BY_SERIES.get(series)
         player, phrase, threshold = parse_prop(title, m.get("floor_strike"), m.get("strike_type") or "greater")
-        if stat is None or threshold is None or not player:
+        if threshold is None or not player:
             analysis_rows.append({**base, "verdict": "blank",
                                   "reasons": ["could not parse player/stat/threshold from the market title"],
                                   "model_e1": None, "model_e2": None, "estimator_disagreement": None,
@@ -330,15 +594,45 @@ def main() -> int:
                                   "nine_of_ten": False})
             continue
 
-        rows_p = index.get(norm_name(player), [])
-        gp = [r for r in rows_p if played(r)]
+        if league_rows.get(league_dir, 0) == 0:
+            analysis_rows.append({
+                **base,
+                "stat": stat, "threshold": threshold,
+                "model_e1": None, "model_e1_wilson_low": None, "model_e2": None,
+                "estimator_disagreement": None,
+                "conservative_p": None, "edge_vs_ask": None, "edge_vs_mid": None,
+                "games_logged": 0, "clears_last_n": None, "nine_of_ten": False,
+                "availability": None,
+                "verdict": "blank",
+                "reasons": [f"no verified {league_label} game logs in this repository "
+                            f"(data/game_logs/{league_dir} is empty) — value left blank, not inferred"],
+            })
+            continue
+
+        _pkey, rows_p, unresolved = resolve_player(index, identities, aliases,
+                                                  league_dir, player)
+        if unresolved:
+            analysis_rows.append({
+                **base,
+                "stat": stat, "threshold": threshold,
+                "model_e1": None, "model_e1_wilson_low": None, "model_e2": None,
+                "estimator_disagreement": None,
+                "conservative_p": None, "edge_vs_ask": None, "edge_vs_mid": None,
+                "games_logged": 0, "clears_last_n": None, "nine_of_ten": False,
+                "availability": None,
+                "verdict": "blank",
+                "reasons": [unresolved],
+            })
+            continue
+
+        gp = [r for r in rows_p if played(r, stat)]
         last10 = gp[-10:]
         vals10 = [stat_value(g, stat) for g in last10]
         vals10 = [v for v in vals10 if v is not None]
         vals_season = [stat_value(g, stat) for g in gp]
         vals_season = [v for v in vals_season if v is not None]
 
-        lb = league_base(stat, threshold)
+        lb = league_base(league_dir, stat, threshold)
         e1, e1_lo, hits = e1_hitrate(last10, threshold, stat, lb)
         e2 = e2_distribution(vals_season, threshold)
         disag = None if (e1 is None or e2 is None) else round(abs(e1 - e2), 4)
@@ -358,8 +652,21 @@ def main() -> int:
 
         nine = len(vals10) >= 10 and hits >= 9
         reasons = []
+        # Pre-registration gates (frozen in prereg/S7_props_two_estimator.json):
+        #   * universe.start_date = "first verified slate after 2026-12-18" -> a slate
+        #     dated on/before that day may not be bet, so it is NOT sealed;
+        #   * universe.player_filter -> a player the official injury report lists OUT is
+        #     refused (status is still carried on the row as context).
+        if slate_before_prereg_start(m.get("ticker") or "", prereg):
+            reasons.append(
+                f"slate {event_game_date(m.get('ticker') or '') or '?'} is not after the frozen "
+                f"S7 start date (prereg universe.start_date) — not eligible, not sealed")
+        availability = availability_for(player, league_dir)
+        if (availability or "").strip().lower() == "out":
+            reasons.append("player listed OUT on the official injury report — pre-registration "
+                           "refuses an OUT player")
         if len(vals10) < MIN_GAMES:
-            reasons.append(f"only {len(vals10)} logged games (need {MIN_GAMES})")
+            reasons.append(f"only {len(vals10)} logged game(s) (need {MIN_GAMES})")
         if e2 is None:
             reasons.append(f"fewer than {MIN_GAMES_E2} season games for the distribution estimator")
         if disag is not None and disag > DISAGREE_MAX:
@@ -392,6 +699,7 @@ def main() -> int:
 
         row = {
             **base,
+            "league_key": league_dir,
             "player": player,
             "stat": stat,
             "stat_phrase": phrase,
@@ -415,7 +723,7 @@ def main() -> int:
                                      else round(float(yes_ask) + fee_per_contract(float(yes_ask)), 4)),
             "verdict": "projection-publishable" if publishable else "blank",
             "reasons": reasons,
-            "availability": availability_for(player),
+            "availability": availability,
         }
         analysis_rows.append(row)
 
@@ -435,7 +743,8 @@ def main() -> int:
             })
         club_rows.append({
             "player": player,
-            "league": row["league"] or "nba",
+            "league": league_site,
+            "league_key": league_dir,
             "stat": stat,
             "line": threshold,
             "line_source_url": api_url,
@@ -448,14 +757,17 @@ def main() -> int:
 
     # ------------------------------------------------------------ parlay pool
     # hit series for rho: (date, cleared) per pool leg
-    def hit_series(player: str, stat: str, threshold: int):
-        rows_p = [r for r in index.get(norm_name(player), []) if played(r)]
+    def hit_series(leg: dict):
+        ldir = leg.get("league_key") or "nba"
+        _k, rows_p, _why = resolve_player(index, identities, aliases, ldir, leg.get("player", ""))
         out = []
         for g in rows_p:
-            v = stat_value(g, stat)
+            if not played(g, leg.get("stat")):
+                continue
+            v = stat_value(g, leg.get("stat"))
             if v is None:
                 continue
-            out.append((g.get("date"), 1 if v >= threshold else 0))
+            out.append((g.get("date"), 1 if v >= leg.get("threshold") else 0))
         return out
 
     parlays = []
@@ -464,8 +776,8 @@ def main() -> int:
             a, b = pool[i], pool[j]
             same_game = (a.get("event_ticker") and a.get("event_ticker") == b.get("event_ticker"))
             rho, overlap, how = measure_rho(
-                hit_series(a["player"], a["stat"], a["threshold"]),
-                hit_series(b["player"], b["stat"], b["threshold"]),
+                hit_series(a),
+                hit_series(b),
                 bool(same_game),
             )
             p1, p2 = a["conservative_p"], b["conservative_p"]
@@ -491,7 +803,7 @@ def main() -> int:
     parlays.sort(key=lambda r: -(r["ev_at_rho_per_dollar"] or -9))
 
     # ------------------------------------------------------------ validation
-    validation = validate_on_resolved(capture, index)
+    validation = validate_on_resolved(capture, index, identities, aliases)
 
     # ------------------------------------------------------------ forward paper pass
     paper = forward_paper_pass([r for r in analysis_rows if r.get("verdict") == "projection-publishable"],
@@ -506,9 +818,13 @@ def main() -> int:
                             "no bookmaker line feed exists in this repo (F-06), and none is invented"),
         "players": club_rows,
         "counts": {"players": len(club_rows),
-                   "games_rows": sum(len(c["games"]) for c in club_rows)},
-        "source_note": ("game rows come from official NBA box scores (data/game_logs/nba/*.jsonl, "
-                        "each row carries its own box-score source_url + payload sha256)"),
+                   "games_rows": sum(len(c["games"]) for c in club_rows),
+                   "log_rows_by_league": dict(sorted(league_rows.items()))},
+        "leagues_with_logs": sorted(league_rows),
+        "source_note": ("game rows come from official league box scores under "
+                        "data/game_logs/<league>/*.jsonl, each row carrying its own box-score "
+                        "source_url + payload sha256; a league with no rows there is absent, "
+                        "never inferred"),
     }
     doc_props = {
         "generated_at": generated,
@@ -524,6 +840,12 @@ def main() -> int:
             "edge_rule": f"projection-publishable only if conservative_p - yes_ask >= {EDGE_MIN} "
                          f"and disagreement <= {DISAGREE_MAX} and >= {MIN_GAMES} games",
             "fee_model": "pipeline/kalshi/fees.py — fee_model_verified: false",
+        },
+        "league_coverage": {
+            "logs_rows_by_league": dict(sorted(league_rows.items())),
+            "leagues": {ldir: LEAGUE_LABEL.get(ldir, ldir) for ldir in sorted(league_rows)},
+            "note": ("every league directory present under data/game_logs is read; a player with "
+                     "no unambiguous match in its own league's logs stays blank with the reason"),
         },
         "rows": analysis_rows,
         "parlay_pool": pool and {
@@ -568,7 +890,7 @@ def main() -> int:
             "validation_scored": validation.get("counts", {}).get("scored"),
             "notable_rows": [{
                 "ticker": r.get("ticker"), "player": r.get("player"),
-                "stat": r.get("stat"), "threshold": r.get("threshold"),
+                "league": r.get("league"), "stat": r.get("stat"), "threshold": r.get("threshold"),
                 "clears_last_n": r.get("clears_last_n"), "games_logged": r.get("games_logged"),
                 "nine_of_ten": r.get("nine_of_ten"), "verdict": r.get("verdict"),
                 "edge_vs_ask": r.get("edge_vs_ask"), "yes_ask": r.get("yes_ask"),
@@ -578,6 +900,7 @@ def main() -> int:
 
     print(json.dumps({
         "markets_scanned": doc_props["counts"]["markets_scanned"],
+        "log_rows_by_league": dict(sorted(league_rows.items())),
         "projection_publishable": doc_props["counts"]["projection_publishable"],
         "nine_of_ten": doc_props["counts"]["nine_of_ten"],
         "club_rows": len(club_rows),
@@ -626,8 +949,9 @@ def forward_paper_pass(rows: list[dict], index: dict) -> dict:
         if not gdate or gdate >= today:
             continue
         player, stat, thr = payload.get("player"), payload.get("stat"), payload.get("threshold")
-        row = next((r for r in index.get(norm_name(player or ""), [])
-                    if r.get("date") == gdate and played(r)), None)
+        lkey = payload.get("league_key")
+        row = next((r for r in rows_for(index, lkey, player or "")
+                    if r.get("date") == gdate and played(r, stat)), None)
         price = float(payload.get("price") or 0)
         c = int(payload.get("contracts") or PAPER_CONTRACTS)
         fee = trade_fee_usd(c, price)
@@ -676,6 +1000,7 @@ def forward_paper_pass(rows: list[dict], index: dict) -> dict:
         led.seal_pick(pick_id, {
             "ticker": r.get("ticker"), "side": "YES", "price": r.get("yes_ask"),
             "contracts": PAPER_CONTRACTS, "player": r.get("player"),
+            "league_key": r.get("league_key"), "league": r.get("league"),
             "stat": r.get("stat"), "threshold": r.get("threshold"),
             "game_date": gdate, "model_e1": r.get("model_e1"), "model_e2": r.get("model_e2"),
             "conservative_p": r.get("conservative_p"), "edge_vs_ask": r.get("edge_vs_ask"),
@@ -702,8 +1027,15 @@ def forward_paper_pass(rows: list[dict], index: dict) -> dict:
     }
 
 
-def availability_for(player: str) -> str | None:
-    """Injury-report status for the player, from the parsed official report. None = not listed."""
+def availability_for(player: str, league_dir: str | None = None) -> str | None:
+    """Injury-report status for the player, from that league's parsed official report.
+
+    Only NBA has a parsed injury report in this repository; a player of any other league
+    returns None (not listed) rather than borrowing the NBA report, which would match on
+    a shared surname across sports. None always means "no official status recorded".
+    """
+    if league_dir is not None and league_dir != "nba":
+        return None
     path = os.path.join(ROOT, "data", "injuries", "nba", "latest.json")
     if not os.path.exists(path):
         return None
@@ -725,37 +1057,55 @@ def availability_for(player: str) -> str | None:
     return None
 
 
-def validate_on_resolved(capture: dict, index: dict) -> dict:
-    """Score the model on settled prop markets using only games before the market date."""
+def validate_on_resolved(capture: dict, index: dict,
+                         identities: dict | None = None,
+                         aliases: dict | None = None) -> dict:
+    """Score the model on settled prop markets using only games before the market date.
+
+    League-aware: the market's own series selects the game-log directory and stat, and a
+    player that cannot be resolved unambiguously in that league is recorded as skipped
+    with the reason instead of being scored across mixed leagues.
+    """
     rows_out = []
+    identities = identities or {}
+    aliases = aliases or {}
     resolved = [r for r in (capture.get("resolutions") or [])
                 if (r.get("result") in ("yes", "no")) and r.get("ticker")]
     for m in resolved:
         series = m.get("series_ticker") or ""
-        stat = STAT_BY_SERIES.get(series)
+        smeta = series_meta(series)
+        if smeta is None:
+            continue  # not a recognised player-prop series (game moneylines etc.)
+        league_dir, league_site, _label, stat = smeta
         player, _phrase, threshold = parse_prop(m.get("title"), m.get("floor_strike"),
                                                 m.get("strike_type") or "greater")
-        if stat is None or threshold is None or not player:
+        if threshold is None or not player:
             continue
-        game_date = None
-        # Kalshi game tickers embed the date as YY-MON-DD (e.g. ...-26DEC16LALMIN = 2026-12-16).
-        em = re.search(r"-(\d{2})([A-Z]{3})(\d{2})", m.get("ticker", ""))
-        if em:
-            months = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
-                      "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
-            mo = months.get(em.group(2))
-            if mo:
-                game_date = f"{2000 + int(em.group(1)):04d}-{mo:02d}-{int(em.group(3)):02d}"
-        rows_p = [r for r in index.get(norm_name(player), []) if played(r)]
-        prior = [r for r in rows_p if game_date and (r.get("date") or "") < game_date]
+        game_date = event_game_date(m.get("ticker", ""))
+        if identities or aliases:
+            _k, rows_p, unresolved = resolve_player(index, identities, aliases, league_dir, player)
+            if unresolved:
+                rows_out.append({
+                    "ticker": m.get("ticker"), "player": player, "stat": stat,
+                    "league": league_site, "threshold": threshold, "game_date": game_date,
+                    "result": m.get("result"), "model_p": None, "scored": False,
+                    "reason": unresolved,
+                    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/" + m.get("ticker", ""),
+                })
+                continue
+        else:
+            rows_p = rows_for(index, league_dir, player)
+        prior = [r for r in rows_p if played(r, stat)
+                 and game_date and (r.get("date") or "") < game_date]
         if len(prior) < MIN_GAMES_E2:
             rows_out.append({
                 "ticker": m.get("ticker"), "player": player, "stat": stat,
-                "threshold": threshold, "game_date": game_date,
+                "league": league_site, "threshold": threshold, "game_date": game_date,
                 "result": m.get("result"),
                 "model_p": None,
                 "scored": False,
-                "reason": f"only {len(prior)} pre-game logs (need {MIN_GAMES_E2})",
+                "reason": (f"only {len(prior)} pre-game {LEAGUE_LABEL.get(league_dir, league_dir)} "
+                           f"game logs (need {MIN_GAMES_E2})"),
                 "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/" + m.get("ticker", ""),
             })
             continue
@@ -768,7 +1118,7 @@ def validate_on_resolved(capture: dict, index: dict) -> dict:
         outcome = 1 if m.get("result") == "yes" else 0
         rows_out.append({
             "ticker": m.get("ticker"), "player": player, "stat": stat,
-            "threshold": threshold, "game_date": game_date,
+            "league": league_site, "threshold": threshold, "game_date": game_date,
             "result": m.get("result"), "outcome": outcome,
             "model_p": round(p, 4),
             "model_e1": (None if e1 is None else round(e1, 4)),
