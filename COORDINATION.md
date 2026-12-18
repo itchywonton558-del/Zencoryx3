@@ -3684,3 +3684,8 @@ After the prior attempt, fetched `origin/main` without checking it out. Main now
 
 - Successfully dispatched the existing protected-main workflow `kalshi_readonly_auth.yml` on `main` via `gh workflow run`; run [50409161282](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409161282), job 155530936267. This is the pre-existing read-only check (not our duplicate branch workflow); its source signs one GET to demo `/portfolio/balance` and prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED` or `...FAILED`.
 - The GitHub run page showed the job as **Starting job** when checked. Subsequent Actions API polling was rejected by shared API rate limiting (403); the unauthenticated GitHub page does not expose step logs/result. Therefore this session cannot confirm authentication succeeded or failed. No orders were placed by this workflow; its configured script contains only the GET balance request.
+
+### Read-only authentication result — supersedes queued/unknown note above
+
+- GitHub Actions run [50409161282](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409161282) for `kalshi_readonly_auth.yml` on protected `main` finished **Success**. The workflow source was inspected before dispatch: `scripts/kalshi_readonly_auth_check.py` makes only the signed demo balance GET, sets `auth_ok=true` only on HTTP 200, returns exit code 0 only when `auth_ok` is true, and prints success/failure only. Thus the read-only demo authentication **succeeded**. No order request is present in this workflow. No secret values or account response data were accessed or recorded.
+- GitHub run page showed the job complete in 1m 9s. One unrelated Node.js 20 deprecation warning was present; it did not fail the run.
