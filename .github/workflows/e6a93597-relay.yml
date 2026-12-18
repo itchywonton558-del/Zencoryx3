@@ -122,7 +122,7 @@ jobs:
           MAXF: ${{ inputs.max }}
         run: |
           set -uo pipefail
-          BASE="https://zencoryx3.vercel.app/api/demo"
+          BASE="https://zencoryx3-demo-relay.vercel.app/api/demo"
           echo "== health (GET, public) =="
           HCODE=$(curl -sS --max-time 60 -o health.json -w '%{http_code}' "$BASE?action=health" || echo 000)
           echo "http=$HCODE"; cat health.json 2>/dev/null || true; echo
@@ -150,7 +150,7 @@ jobs:
               "run_id": os.environ.get("GITHUB_RUN_ID"),
               "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "channel": "e6a93597-relay.yml",
-              "vercel_base": "https://zencoryx3.vercel.app/api/demo",
+              "vercel_base": "https://zencoryx3-demo-relay.vercel.app/api/demo",
               "note": "Vercel runs relay/ from main (current engine: NCAAF skip + hardened execute); dry_run=true so no order can be placed",
               "health_http": hcode, "health": load("health.json"),
               "execute_http": ecode, "execute": load("execute.json"),
