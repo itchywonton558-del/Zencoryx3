@@ -3790,6 +3790,15 @@ never commits, pushes, deploys, trades, or edits `kalshi_sports.yml`, `props_boa
 JSON. Request to the owner of open PR #166: consider calling the same validator from that writer
 workflow after its integration; no writer file is edited here.
 
+**BA-4 local result (2026-12-18):** focused tests 6 passed; full suites 756 passed, 15 subtests
+passed. The committed-data audit intentionally fails closed on one observed mismatch:
+`live_console.json` demo_summary SHA-256 `8b7a6ba0…` versus current `data/demo/summary.json`
+`972edae0…` (summary generated 22:53:24Z, console generated 22:47:43Z). The console/demo-writer
+owners must refresh the console and keep subsequent demo-summary updates aligned; this session did
+not edit generated data. See `reports/verification-2026-12-18-ba55a393.md` for exact hashes and the
+handoff. Pages API reported `errored`; inspected run 50405437793 was cancelled, so no deployment or
+live-site success is claimed.
+
 ---
 
 ## Current session `arena/1bc058bd-zencoryx3` — final follow-up (2026-12-18)
