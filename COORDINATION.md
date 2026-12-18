@@ -3419,3 +3419,32 @@ Scope boundaries: no edits to shared site data/navigation, workflows, trading co
 - Irregularities logged: (1) `docs/data/picks.json` is older than the 02:59 props-board artifact and must be rebuilt; (2) current props board contains 8 NFL rows only, no 9-of-10 candidates, no DK prices, no parlay cards, and no other requested league rows; (3) slate gates remain blocked and the injury snapshot is dated Dec 17; (4) replay report has negative aggregate P&L and no robust strategy, while 1,415 replay trades remain open; (5) demo account evidence is only 4/200 settled, auth is false and reconciliation was skipped; (6) chat-exposed key must be revoked/rotated; (7) the Pages API briefly reported a legacy build error during concurrent deployment, then returned `built` for `b98b5a1` at 03:08:25Z and `b3ea8dd` at 03:15Z; public HTTP content remains unverified; (8) non-GitHub connected services were not queried, as required by GitHub-only scope.
 - Sources checked as local artifacts and implementation: `docs/data/{picks,props_board,kalshi_sports,slate,injuries}.json`, `data/marketlab/report.json`, `data/demo/{summary,ledger}.json*`, `pipeline/cli.py`, `scripts/demo_trade_run.py`, and GitHub Pages Actions/API metadata. External sports, sportsbook and Kalshi page contents were not fetched; every official source URL in the report is a manual-review pointer, not a claim of fresh retrieval.
 - No credential material was copied or used; no order was placed; no Vercel/Supabase/Linear/Notion/Google tools were used.
+---
+
+## Session arena-176d26d3 (branch `arena/176d26d3-zencoryx3`) — 2026-12-18
+
+| # | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| F1 | Repo audit + local verification (tests, check-site, build) | in progress | arena-176d26d3 | `reports/verification-2026-12-18-176d26d3.md` (new), this section |
+| F2 | Demo-exchange strategy testing via GitHub Actions runners (dry → live cycles, settle, portfolio tracking) | pending | arena-176d26d3 | `data/demo_exec/176d26d3_*` (new, append-only), this section |
+| F3 | Fresh data capture refresh (Kalshi sports capture, props board) via runner workflows | pending | arena-176d26d3 | generated `docs/data/*.json` only via pipeline builders, this section |
+| F4 | Final integration: PR → main, merge, confirm GitHub Pages deploy, record here | pending | arena-176d26d3 | PR + this section |
+
+**Non-overlap statement.** Not editing: PR #120 scope (`arena/c4ab8e31-zencoryx3`: sports capture / edge board builders),
+`.github/workflows/*` (no workflow edits), `pipeline/**`, `relay/**`, `supabase/**`, `scripts/**`,
+existing `docs/*.html` pages, `docs/assets/**`, `python/**`, `src/**`, `LIMITATIONS.md`,
+`docs/limitations.html`, `data/connections.json`. Cross-scope needs logged as requests below.
+Hard rules: no credential material in any file/log/dispatch input; chat-exposed key NOT used;
+every recorded number verbatim from a runner response, never inferred; no threshold changes after seeing results.
+
+### Log
+- 2026-12-18 (176d26d3): Sandbox egress re-confirmed blocked for Kalshi + sports hosts (curl 000 on
+  `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `www.nba.com`). Live demo testing therefore
+  runs through GitHub Actions runners (workflows `demo_cycle.yml`, `demo_trades.yml`, `kalshi_sports.yml`,
+  `props_board.yml`), which have egress. Baseline local verification: `pytest tests/ python/tests`
+  **620 passed, 15 subtests passed**; `pipeline.cli check-site` ok (30 pages, ledger 23 entries,
+  gate honesty true, 0 secret hits). PR #120 (arena-c4ab8e31) still OPEN — untouched.
+
+### Requests to owning sessions (not edited here)
+- **REQ-F-01 (operator):** rotate the chat-exposed Kalshi key (pre-existing L-02); provision the rotated
+  key via GitHub Actions secrets only. This session cannot create secrets (HTTP 403 re-verified 2026-12-18).
