@@ -2123,6 +2123,7 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 | X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
 | X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
 | X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+| X5 | `Deploy GitHub Pages` fails 8 of its last 40 runs with `400 ... due to in progress deployment` — the repo's `actions/deploy-pages` step races GitHub's own legacy branch build for the same repo. Add a single bounded retry that waits out the in-flight deployment instead of failing the deploy | claimed | `.github/workflows/pages.yml`, this section |
 | X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
 
 ### Why X1 is free of other claims
@@ -2234,6 +2235,15 @@ requests below instead of editing.
 #### Requests to other owners (from this session; not edited here)
 - **REQ-0B1 (owner of `pipeline/build/build_site.py::build_picks`):** the bet-surface blocker text says the "10-game player logs for 9-of-10 filter" are missing; NBA logs exist and the filter now runs (`docs/data/props_board.json`). Narrow the blocker to the genuinely missing inputs (verified DK price, estimator B, team luck z).
 - **REQ-0B2 (owner of `docs/data/injuries.json` generation):** a cross-feed join of injury-report players to the props board (rotation availability per row) can slot into `scripts/build_props_board.py` without touching the injury builder.
+
+### X5 — why `pages.yml` is in this session's scope
+Checked every open PR at claim time (#123, #122, #120, #95, #70, #53, #42, #34, #31, #23): none
+touches `.github/workflows/pages.yml`. No other session holds an open claim on it. The failure is
+reproducible from the run logs alone (no external fetch needed):
+`Failed to create deployment (status: 400) ... due to in progress deployment. Please cancel
+<sha> first or wait for it to complete.` — the blocking `<sha>` is a repo commit, i.e. GitHub's
+legacy branch build, not this workflow's own run (runs are already serialised by
+`concurrency: group: pages`).
 ---
 
 ## Session `arena/ee229337-zencoryx3` — 2026-12-18 (cross-venue price check: DK vs Kalshi demo)
