@@ -3663,7 +3663,15 @@ Claim before implementation. Assigned branch `arena/354535cb-zencoryx3` remains 
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 354-K1 | Implement read-only demo auth check with no secret/account output | in progress | arena-354535cb | new workflow/script/test + this section |
-| 354-K2 | Test locally with ephemeral Ed25519 key and invoke workflow; record only authentication status | in progress | arena-354535cb | same |
+| 354-K1 | Implement read-only demo auth check with no secret/account output | done | arena-354535cb | new workflow/script/test + this section |
+| 354-K2 | Test locally with ephemeral Ed25519 key and invoke workflow; record only authentication status | needs review | arena-354535cb | same |
 
 Credential API inventory attempt: GitHub REST `GET /repos/itchywonton558-del/Zencoryx3/actions/secrets` returned 403 Resource not accessible by integration. This reveals no values; the manual workflow run will determine whether secrets are configured and authentication succeeds.
+
+### arena-354535cb read-only authentication probe outcome
+
+- `scripts/kalshi_readonly_auth.py` plus manually dispatched `.github/workflows/kalshi-readonly-auth.yml` added. It signs exactly one GET `/trade-api/v2/portfolio/balance` to the explicit external **demo** host; redirects disabled; no mutation method, order endpoint, response/body logging, artifacts, or account values. It prints only `AUTHENTICATION_SUCCEEDED` / `AUTHENTICATION_FAILED`.
+- Unit tests with generated ephemeral Ed25519 keys: **3 passed**. Empty-secret direct invocation printed only `AUTHENTICATION_FAILED` and made no request. No actual credentials were read or used locally.
+- Attempted to dispatch through GitHub Actions, but GitHub returned workflow lookup HTTP 404 because a `workflow_dispatch` workflow must first be present in the repository's default branch. Listing repository Actions secret names is denied (403 Resource not accessible by integration). Thus actual GitHub-secret authentication is **NOT TESTED / NOT DETERMINED**; it must not be described as succeeded or failed.
+- Branch CI [50403204326](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403204326) failed at the broad unit-test step; known previously reproduced failures are stale live-console/capture timestamps and NBA collector fixture returning 0 instead of 1. Logs were not retrievable in this sandbox (Actions log endpoint returned EOF). Do not merge pending resolution/checks. No PR opened, no workflow ran, and no demo order was placed.
+- Commits pushed on assigned branch: `e87b943` (claim), `c63931a` (workflow, probe, tests), `bbcc849` (script import-path correction). Source docs referenced by existing local signing implementation: https://docs.kalshi.com/getting_started/api_keys and https://docs.kalshi.com/getting_started/quick_start_authenticated_requests (not re-fetched in this session).
