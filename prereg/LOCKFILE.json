@@ -41,6 +41,12 @@
       "path": "/home/user/Zencoryx3/prereg/S6_market_anchor_prior.json",
       "sha256": "a80e0eab70d0692a8b34ff073f34c8bc83d7c5037c59fa949194e2064e78cf31",
       "strategy_id": "S6_market_anchor_prior"
+    },
+    {
+      "frozen_at": "2026-12-18T01:37:44Z",
+      "path": "prereg/S7_props_two_estimator.json",
+      "sha256": "30880318d12fbc4c265d9ba11178798aed87be9abf75edf79f741559f97d23b2",
+      "strategy_id": "S7_props_two_estimator"
     }
   ]
 }

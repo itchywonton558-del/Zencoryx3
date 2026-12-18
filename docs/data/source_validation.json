@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-17T03:30:00Z",
+  "data_class": "VERIFIED",
+  "method": "Direct fetch of each URL via the session fetch tool (sandbox bash egress cannot reach these hosts; the fetch path can). Each entry records what was actually observed. URL validation only — no dataset is marked publishable by this file.",
+  "validations": [
+    {
+      "id": "kalshi_docs_api_keys",
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "reachable": true,
+      "observed": "Ed25519 signing confirmed from Kalshi's own docs: signature = base64(Ed25519(timestamp_ms + METHOD + path)), path WITHOUT query parameters; headers KALSHI-ACCESS-KEY / KALSHI-ACCESS-TIMESTAMP / KALSHI-ACCESS-SIGNATURE; timestamp must be within 30s of Kalshi clock; demo base https://external-api.demo.kalshi.co with path /trade-api/v2/portfolio/balance in the worked example.",
+      "resolves_flag": "F-04 (signing convention now docs-verified; API acceptance still unproven)"
+    },
+    {
+      "id": "kalshi_demo_exchange_status",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
+      "reachable": true,
+      "observed": "{\"exchange_active\":true,\"trading_active\":true} with 5 exchange indexes (Default, Demo shard 1, Demo shard 2, FCC collateral). Public endpoint, no auth required.",
+      "resolves_flag": "F-02 (demo host reachable via fetch path; sandbox bash egress still blocked)"
+    },
+    {
+      "id": "kalshi_demo_markets",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=5&status=open",
+      "reachable": true,
+      "observed": "Open demo markets returned, including sports series KXNBAGAME, KXNCAAMBGAME, KXNCAAWBGAME, KXNFLGAME (e.g. KXNBAGAME-26DEC18UTABOS-UTA, KXNFLGAME-26DEC20NOTB-NO). Confirms the demo exchange lists the exact leagues this project prices.",
+      "resolves_flag": "F-02"
+    },
+    {
+      "id": "nba_schedule",
+      "url": "https://www.nba.com/schedule",
+      "reachable": true,
+      "observed": "Week 9 (Dec 14 - Dec 20) slate rendered: Dec 16 finals listed (e.g. WAS 114 @ BOS 119 Final) and Dec 17 upcoming (POR @ IND 7:00 PM ET, DAL @ PHI 7:00 PM ET, ATL @ DEN 9:00 PM ET).",
+      "resolves_flag": "F-01 (URL validated; dataset fetch still needs a collector run)"
+    },
+    {
+      "id": "nfl_schedules",
+      "url": "https://www.nfl.com/schedules/",
+      "reachable": true,
+      "observed": "2026 schedule rendered: Thu Dec 17 TNF 49ers at Chargers 8:15 PM PRIME; Week 15 slate (Dec 19-20) with records.",
+      "resolves_flag": "F-01 (URL validated)"
+    },
+    {
+      "id": "ncaa_mbb_scoreboard",
+      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+      "reachable": true,
+      "observed": "D1 men's scoreboard rendered with live and FINAL games (e.g. Alcorn 56 @ #19 Miami (FL) 119 FINAL, Morehead St. 41 @ #25 Tennessee 82 FINAL).",
+      "resolves_flag": "F-01 (URL validated)"
+    },
+    {
+      "id": "nba_injury_report",
+      "url": "https://official.nba.com/nba-injury-report",
+      "reachable": true,
+      "observed": "NBA Injury Report 2026-27 hub rendered; Dec 16 reports listed as PDFs at ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_*.pdf (15-min cadence).",
+      "resolves_flag": "F-01 (URL validated; PDF capture + diff still needs collector run)"
+    }
+  ],
+  "not_validated": [
+    "ncaa_wbb_scoreboard (not fetched this session)",
+    "ncaa_football (not fetched this session)",
+    "nba team stats traditional/opponent/advanced (dynamic pages; need JSON endpoint capture)",
+    "DraftKings prices (no official feed; F-06 still open)",
+    "Any authenticated Kalshi call (needs rotated key via secrets; F-03 still open)"
+  ],
+  "honesty_note": "This file validates URLs and records observations. It does NOT make any dataset publishable: picks/projections stay gated until collectors fetch, hash, and pass freshness+provenance gates."
+}

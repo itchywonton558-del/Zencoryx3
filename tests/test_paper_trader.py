@@ -1,5 +1,4 @@
-"""Full paper-trading cycle: signals -> ledger -> signed orders -> settlement
--> categorized performance, against the local emulator."""
+"""Full simulated cycle against the local emulator; no Kalshi account calls."""
 import json
 import os
 import threading
@@ -73,7 +72,7 @@ def test_full_cycle(env, tmp_path, monkeypatch):
                           data_mode="SIMULATED", settle_after=False,
                           fast_forward=True, universe_limit=150)
     assert "error" not in out, out
-    assert out["trades"] > 0, "gate-passing strategies must place demo trades"
+    assert out["trades"] > 0, "gate-passing strategies should create local emulator trades"
 
     trades = [json.loads(l) for l in open(trades_path)]
     assert trades
@@ -110,3 +109,64 @@ def test_failing_strategies_are_not_tradable(env, tmp_path, monkeypatch):
         with pytest.raises(Exception):
             from src.strategy.pre_registration import assert_can_bet
             assert_can_bet(sid, env["ledger"], base_dir=env["strat_dir"])
+
+
+def test_live_demo_is_refused_before_client_construction(monkeypatch):
+    def unexpected_client(*args, **kwargs):
+        pytest.fail("LIVE_DEMO must be refused before creating a client")
+
+    monkeypatch.setattr(trader, "KalshiClient", unexpected_client)
+    result = trader.run_pass(
+        "https://external-api.demo.kalshi.co/trade-api/v2",
+        "unused-key-id", "unused-private-key", data_mode="LIVE_DEMO")
+
+    assert "error" in result
+    assert "LIVE_DEMO is disabled" in result["error"]
+    assert "does not yet validate official signal provenance" in result["error"]
+
+
+def test_simulated_run_refuses_remote_target_before_client_construction(monkeypatch):
+    def unexpected_client(*args, **kwargs):
+        pytest.fail("remote targets must be refused before creating a client")
+
+    monkeypatch.setattr(trader, "KalshiClient", unexpected_client)
+    result = trader.run_pass(
+        "https://external-api.demo.kalshi.co/trade-api/v2",
+        "unused-key-id", "unused-private-key", data_mode="SIMULATED")
+
+    assert "error" in result
+    assert "restricted to a loopback emulator" in result["error"]
+    assert "No order was sent" in result["error"]
+
+
+def test_execute_repeats_guard_for_direct_call(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(trader, "REPORT_DIR", str(tmp_path))
+    remote_client = SimpleNamespace(
+        base_url="https://external-api.demo.kalshi.co/trade-api/v2")
+    with pytest.raises(RuntimeError, match="loopback emulator"):
+        trader.execute(remote_client, [], ledger=None, specs={}, data_mode="SIMULATED")
+
+    local_client = SimpleNamespace(base_url="http://127.0.0.1:8099/trade-api/v2")
+    with pytest.raises(RuntimeError, match="LIVE_DEMO is disabled"):
+        trader.execute(local_client, [], ledger=None, specs={}, data_mode="LIVE_DEMO")
+    assert not list(tmp_path.iterdir())
+
+
+def test_cli_refuses_live_demo_before_loading_key_files(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("KALSHI_KEY_ID", raising=False)
+    monkeypatch.delenv("KALSHI_PRIVATE_KEY", raising=False)
+    with pytest.raises(SystemExit) as exc:
+        trader.main(["--base-url", "http://127.0.0.1:8099/trade-api/v2",
+                     "--data-mode", "LIVE_DEMO"])
+    assert exc.value.code == 2
+
+
+def test_loopback_url_check_is_literal():
+    assert trader.is_loopback_base_url("http://127.0.0.1:8099/trade-api/v2")
+    assert trader.is_loopback_base_url("http://[::1]:8099/trade-api/v2")
+    assert trader.is_loopback_base_url("http://localhost:8099/trade-api/v2")
+    assert not trader.is_loopback_base_url("https://external-api.demo.kalshi.co/trade-api/v2")
+    assert not trader.is_loopback_base_url("http://localhost.example/trade-api/v2")

@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-17T23:59:53Z",
+ "generated_at": "2026-12-18T02:06:59Z",
  "data_class": "SIMULATED",
  "verification": {
   "ok": true,
-  "entries": 25,
-  "head": "0c265d1487e6d80fba176160a0f36293c89c981fc92941c50a0b4eb6599d5013",
+  "entries": 23,
+  "head": "d61719966ac0176f42b26e6e3a5385f993c672fb171636a253976959ea64f61a",
   "problems": [],
   "sealed_picks": 17,
   "settled_picks": 6,
@@ -27,456 +27,424 @@
    "SIM-PICK-0016",
    "SIM-PICK-0017"
   ],
-  "merkle_root": "56f06e987f457fd6b021b483d23d0277ccfdb0489733696285a58575ba8ba9fe"
+  "merkle_root": "6369209acfae6b244e556364d5600336cb1722a8ff5a66832dcfb6042e17c055"
  },
  "entries": [
   {
    "seq": 1,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0001",
-   "payload_hash": "56e5584a5c0d4f8165ee95dfb0a6b18bb3243febe3ad639fee73cf8484e30ad3",
+   "payload_hash": "b11c2626a487f060388d3e5832c5b4bfa3b9371a0baa9e5232b2858256d2ebc0",
    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.9173,
     "price": 0.86,
     "side": "NO",
     "strategy_id": "S3_b2b_road_fade",
     "ticker": "SIM-NBA-01-YES"
    },
-   "hash": "f69cb6e614a8db3ad985771beb23df8b0ac2603a62eb0c9b7245cb035a500b90",
+   "hash": "42e3068dec9d52213b9675711e6692617b3763021bc1d23e2c1a9b762fed7868",
    "meta": {}
   },
   {
    "seq": 2,
-   "ts": "2026-12-17T00:14:57Z",
+   "ts": "2026-12-18T01:39:46Z",
    "kind": "settlement",
    "subject": "SIM-NBA-01",
-   "payload_hash": "2c423e2fe8f65dafe7470a9a447c4c58909e935b196c1ccf7acd7946544b89b6",
-   "prev_hash": "f69cb6e614a8db3ad985771beb23df8b0ac2603a62eb0c9b7245cb035a500b90",
+   "payload_hash": "d4cacafd017b280f2fdfaac40183b853b6cceaaeeb221d687f78a2896f99223f",
+   "prev_hash": "42e3068dec9d52213b9675711e6692617b3763021bc1d23e2c1a9b762fed7868",
    "payload": {
     "data_class": "SIMULATED",
     "resolution": "YES",
-    "trades_settled": 1
+    "trades_settled": 0
    },
-   "hash": "1de809c9a36a5bc823c287e31e4f2081c438df27805ae9c8e600a3b730ed0e7c",
+   "hash": "aa044eee7400f6e9a31af7fc651352fb4fe3f11127cd75f13821c82227c4b4a3",
    "meta": {}
   },
   {
    "seq": 3,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0002",
-   "payload_hash": "e32f25121c974efe9b5c4d766ef0ef24392bd1e9e96e3e8c102f0ee36cc9b763",
-   "prev_hash": "1de809c9a36a5bc823c287e31e4f2081c438df27805ae9c8e600a3b730ed0e7c",
+   "payload_hash": "98975691ad6492e734c2158fd36b62900c502d7a2077b3f5b35e95852c57cf3a",
+   "prev_hash": "aa044eee7400f6e9a31af7fc651352fb4fe3f11127cd75f13821c82227c4b4a3",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.477,
     "price": 0.4,
     "side": "YES",
     "strategy_id": "S6_market_anchor_prior",
     "ticker": "SIM-NBA-02-YES"
    },
-   "hash": "64e5d4be36b7f61e3c0f797fd36556d5e05477656aeff037aa7cdb6eb3476619",
+   "hash": "9f6a3dd087aa7fb3b06ca5376c4bda729777f66d497cf2a925fe8ba27f987c97",
    "meta": {}
   },
   {
    "seq": 4,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0003",
-   "payload_hash": "702905e98e94835adf9c36d7890b1de9741fb8739a60d7fe1745c3e4142bbf1f",
-   "prev_hash": "64e5d4be36b7f61e3c0f797fd36556d5e05477656aeff037aa7cdb6eb3476619",
+   "payload_hash": "6bf69597abe150aecb090681502f3a53e802c23a7b5ccde2d06de18f3c74d073",
+   "prev_hash": "9f6a3dd087aa7fb3b06ca5376c4bda729777f66d497cf2a925fe8ba27f987c97",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.7122,
     "price": 0.71,
     "side": "NO",
     "strategy_id": "S4_rho_parlay_2leg",
     "ticker": "SIM-NFL-01-YES"
    },
-   "hash": "1edc2ea828defcf44d485424fdcd36446e24c19c8d155dac6d74672bb5eba1b9",
+   "hash": "58f04d6d32a617d76b53e08c22b75977641311e9d54802f21c3f88d16ba8ad23",
    "meta": {}
   },
   {
    "seq": 5,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0004",
-   "payload_hash": "ba6e222d63ab85ec66baed2291bc6a9c56676dd9f021c6fe29b43831a11d22d5",
-   "prev_hash": "1edc2ea828defcf44d485424fdcd36446e24c19c8d155dac6d74672bb5eba1b9",
+   "payload_hash": "528fd543dca19871fb01de4a26a3c8f868ab2223ba21fe78bb4da013285c812b",
+   "prev_hash": "58f04d6d32a617d76b53e08c22b75977641311e9d54802f21c3f88d16ba8ad23",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.3103,
     "price": 0.31,
     "side": "YES",
     "strategy_id": "S5_disagreement_veto",
     "ticker": "SIM-NFL-01-YES"
    },
-   "hash": "c16bf11926ef270f2120a37b84413f6f295d93f55af462e76c9c4a297c99fcf4",
+   "hash": "8c46f52272a89dd6a0ce1676345dd610b2c3b37896299c503f7a626595ec69ec",
    "meta": {}
   },
   {
    "seq": 6,
-   "ts": "2026-12-17T00:14:57Z",
+   "ts": "2026-12-18T01:39:46Z",
    "kind": "settlement",
    "subject": "SIM-NFL-01",
-   "payload_hash": "0c5a11d0949a87b1ee3419726768329129daf84ee058775ad95adb4b6fe1523b",
-   "prev_hash": "c16bf11926ef270f2120a37b84413f6f295d93f55af462e76c9c4a297c99fcf4",
+   "payload_hash": "c2b6c48eb8802dadd645b28f54c5fa556cc78a54f8c28341e11cd04f1b465efb",
+   "prev_hash": "8c46f52272a89dd6a0ce1676345dd610b2c3b37896299c503f7a626595ec69ec",
    "payload": {
     "data_class": "SIMULATED",
     "resolution": "NO",
-    "trades_settled": 2
+    "trades_settled": 0
    },
-   "hash": "a17edf0cdbaf890dd8c3974cb9c47d83da7b6c12386c1e5699e19f8c59251076",
+   "hash": "e8c288cff0714560eab50ca62ce0ae32883e70744517404809d238f75009bf3b",
    "meta": {}
   },
   {
    "seq": 7,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0005",
-   "payload_hash": "663d58b1a1f0263c1900bf941cbeef8fcbf97432d813418436eca5ef53d7e47d",
-   "prev_hash": "a17edf0cdbaf890dd8c3974cb9c47d83da7b6c12386c1e5699e19f8c59251076",
+   "payload_hash": "e27fb78759bb29ad411c48e2d6d59435eda2bb092fc313bc455148319f26f724",
+   "prev_hash": "e8c288cff0714560eab50ca62ce0ae32883e70744517404809d238f75009bf3b",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.6432,
     "price": 0.59,
     "side": "YES",
     "strategy_id": "S4_rho_parlay_2leg",
     "ticker": "SIM-NFL-02-YES"
    },
-   "hash": "6730cca71364673a1402e688bebf50040b98568c2bb2c6c1121b00344a08e747",
+   "hash": "fb235719216ea4d55640f96c63327b511a67341b4762f99eb8bfbe7e6d1a94db",
    "meta": {}
   },
   {
    "seq": 8,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0006",
-   "payload_hash": "4276cf1a7771a483d71d97c65d11572a94947c9746edc8064ae1c5833efba0ee",
-   "prev_hash": "6730cca71364673a1402e688bebf50040b98568c2bb2c6c1121b00344a08e747",
+   "payload_hash": "cc64556cb322e81471c3657a107dec6238733fae5e05ca28bc5e4bf6e3a285bb",
+   "prev_hash": "fb235719216ea4d55640f96c63327b511a67341b4762f99eb8bfbe7e6d1a94db",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.6272,
     "price": 0.59,
     "side": "YES",
     "strategy_id": "S4_rho_parlay_2leg",
     "ticker": "SIM-NFL-02-YES"
    },
-   "hash": "ca6e7a81c213d886c69a0a3cd4d7780c97586001bd4bf26ecdfef14fea4cb662",
+   "hash": "e7d6af1294e1a2c9ab381616976a4cb0952147e9da4d53870d359e44cf64eb86",
    "meta": {}
   },
   {
    "seq": 9,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0007",
-   "payload_hash": "6af9d42de8033277374b956b89b57b0cd77abc316df8e427da85b821cce3f169",
-   "prev_hash": "ca6e7a81c213d886c69a0a3cd4d7780c97586001bd4bf26ecdfef14fea4cb662",
+   "payload_hash": "31dff409b295599a1caf1e43b47640a61e7156a7837306579c365aa7f54892a4",
+   "prev_hash": "e7d6af1294e1a2c9ab381616976a4cb0952147e9da4d53870d359e44cf64eb86",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.4293,
     "price": 0.36,
     "side": "YES",
     "strategy_id": "S6_market_anchor_prior",
     "ticker": "SIM-NCAAF-01-YES"
    },
-   "hash": "5b01b911755710f76e424e826c205ed57bc501e36d6d57ed3952e2a6424d41d7",
+   "hash": "fb86c0f51d2ec9775f30dfb4b2d48698a2306c6c630c74e21a9b7cb5988c3b05",
    "meta": {}
   },
   {
    "seq": 10,
-   "ts": "2026-12-17T00:14:57Z",
+   "ts": "2026-12-18T01:39:46Z",
    "kind": "settlement",
    "subject": "SIM-NCAAF-01",
-   "payload_hash": "2c423e2fe8f65dafe7470a9a447c4c58909e935b196c1ccf7acd7946544b89b6",
-   "prev_hash": "5b01b911755710f76e424e826c205ed57bc501e36d6d57ed3952e2a6424d41d7",
+   "payload_hash": "d4cacafd017b280f2fdfaac40183b853b6cceaaeeb221d687f78a2896f99223f",
+   "prev_hash": "fb86c0f51d2ec9775f30dfb4b2d48698a2306c6c630c74e21a9b7cb5988c3b05",
    "payload": {
     "data_class": "SIMULATED",
     "resolution": "YES",
-    "trades_settled": 1
+    "trades_settled": 0
    },
-   "hash": "c4e8729e4d1d21eba944f7910ebb8a3d3c5b05cd380307b9ac782733f5538763",
+   "hash": "27d5a097d61b75245267b98ece385ef0d2fa040a0a665769153b98c38cd7b11c",
    "meta": {}
   },
   {
    "seq": 11,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0008",
-   "payload_hash": "ea15e95637d0e9bc1fe1e2fc362038ea6d72427db70b83c211181721dc1d42e3",
-   "prev_hash": "c4e8729e4d1d21eba944f7910ebb8a3d3c5b05cd380307b9ac782733f5538763",
+   "payload_hash": "b8d9cb31a9bf21827c7a2b5605b37a9737de2116be54168a674d14d4cb9f91de",
+   "prev_hash": "27d5a097d61b75245267b98ece385ef0d2fa040a0a665769153b98c38cd7b11c",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.4203,
     "price": 0.43,
     "side": "NO",
     "strategy_id": "S3_b2b_road_fade",
     "ticker": "SIM-NCAAF-02-YES"
    },
-   "hash": "060fabdb761c65a08bf3e29e03ff41ef4187ee9330213499a1f1d3416faa4700",
+   "hash": "a5fb61f3967930224e62d3cdd94fd26970b534df85d3d6772bce97e6b2f998eb",
    "meta": {}
   },
   {
    "seq": 12,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0009",
-   "payload_hash": "017422fcd7e1ed911bc7e8a829a7812892e1b093c502eafe52c6dcccfc46062a",
-   "prev_hash": "060fabdb761c65a08bf3e29e03ff41ef4187ee9330213499a1f1d3416faa4700",
+   "payload_hash": "70467c4dc6f9deca5235fefaacda3f260cd8790b8ec1a8f106c5b5775ab8b903",
+   "prev_hash": "a5fb61f3967930224e62d3cdd94fd26970b534df85d3d6772bce97e6b2f998eb",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.4228,
     "price": 0.43,
     "side": "NO",
     "strategy_id": "S4_rho_parlay_2leg",
     "ticker": "SIM-NCAAF-02-YES"
    },
-   "hash": "61b219461435e69540503096bed46e25b2bebfed8b8748ea3d7bb2074bb69c84",
+   "hash": "e8b0e0a1a2a41fc8aa1357a4cf5795ee6805fc0852d032953099df71c071ab68",
    "meta": {}
   },
   {
    "seq": 13,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0010",
-   "payload_hash": "8ca92a09364352e63f973026e15192a6ae4d345b6834596c42ddf74b95b5c065",
-   "prev_hash": "61b219461435e69540503096bed46e25b2bebfed8b8748ea3d7bb2074bb69c84",
+   "payload_hash": "36110e54a1ab836cd360588c0adca22c9cda84be2a82e7d12c7b286b53b4d71f",
+   "prev_hash": "e8b0e0a1a2a41fc8aa1357a4cf5795ee6805fc0852d032953099df71c071ab68",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.2325,
     "price": 0.25,
     "side": "YES",
     "strategy_id": "S1_nine_of_ten",
     "ticker": "SIM-NCAAB-M-01-YES"
    },
-   "hash": "f407ad1dc7f5c46096a4ce042c79241d61c03614c8185e50535af81729bd0840",
+   "hash": "e445af4f64827725e6c509f80b54830617664431daa7a86b8241c58474642588",
    "meta": {}
   },
   {
    "seq": 14,
-   "ts": "2026-12-17T00:14:57Z",
+   "ts": "2026-12-18T01:39:46Z",
    "kind": "settlement",
    "subject": "SIM-NCAAB-M-01",
-   "payload_hash": "967f06c7d9df821d7a0d83bc9547161d0ab213c1242a6342d9fdf99282aa23e7",
-   "prev_hash": "f407ad1dc7f5c46096a4ce042c79241d61c03614c8185e50535af81729bd0840",
+   "payload_hash": "c2b6c48eb8802dadd645b28f54c5fa556cc78a54f8c28341e11cd04f1b465efb",
+   "prev_hash": "e445af4f64827725e6c509f80b54830617664431daa7a86b8241c58474642588",
    "payload": {
     "data_class": "SIMULATED",
     "resolution": "NO",
-    "trades_settled": 1
+    "trades_settled": 0
    },
-   "hash": "fd6d689162126ae298ed7fbf4b5c7d321be3a2389fbd844d0fe8b8bb501b4c93",
+   "hash": "7d809fe61351cf95462ba45ea84cda6eca4a5d686672d5193cf9960454b41eaf",
    "meta": {}
   },
   {
    "seq": 15,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0011",
-   "payload_hash": "2ac1483df3ae2a0618cf92d66cde79fabb89178c8586c47b337e72f0f3035df4",
-   "prev_hash": "fd6d689162126ae298ed7fbf4b5c7d321be3a2389fbd844d0fe8b8bb501b4c93",
+   "payload_hash": "4d2cf9f7d5aea28d72b33b3edc25e6ccd9a6ff6c1b6532bf49f7d1649644c826",
+   "prev_hash": "7d809fe61351cf95462ba45ea84cda6eca4a5d686672d5193cf9960454b41eaf",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.5226,
     "price": 0.54,
     "side": "YES",
     "strategy_id": "S1_nine_of_ten",
     "ticker": "SIM-NCAAB-M-02-YES"
    },
-   "hash": "b88a2e70b6cb208b474b441be1518e19f766fa1f7eaf84280c9aa196e8a10a48",
+   "hash": "3a9d92b080a92b2275557112af5197629faa9baf7d8d276a621b8fd0bf1f7398",
    "meta": {}
   },
   {
    "seq": 16,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0012",
-   "payload_hash": "26fc5f6023bc60a445abf6d54255cf9107ec39c525c236dbb761cf3b5c536034",
-   "prev_hash": "b88a2e70b6cb208b474b441be1518e19f766fa1f7eaf84280c9aa196e8a10a48",
+   "payload_hash": "707f07fda8fcecec14f9a5e4eaf6f4d1e8ced200899823c34f4609c4eca97944",
+   "prev_hash": "3a9d92b080a92b2275557112af5197629faa9baf7d8d276a621b8fd0bf1f7398",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.5891,
     "price": 0.57,
     "side": "NO",
     "strategy_id": "S6_market_anchor_prior",
     "ticker": "SIM-NCAAB-W-01-YES"
    },
-   "hash": "10ddda8f29dbaeff808c1f98198793945e2e570757ce0e3a12dde85219a10224",
+   "hash": "fb4295bbb5c8823edcd5969de64acfba6ccd9fefd0ebc739b0fd4482a53d7713",
    "meta": {}
   },
   {
    "seq": 17,
-   "ts": "2026-12-17T00:14:57Z",
+   "ts": "2026-12-18T01:39:46Z",
    "kind": "settlement",
    "subject": "SIM-NCAAB-W-01",
-   "payload_hash": "2c423e2fe8f65dafe7470a9a447c4c58909e935b196c1ccf7acd7946544b89b6",
-   "prev_hash": "10ddda8f29dbaeff808c1f98198793945e2e570757ce0e3a12dde85219a10224",
+   "payload_hash": "d4cacafd017b280f2fdfaac40183b853b6cceaaeeb221d687f78a2896f99223f",
+   "prev_hash": "fb4295bbb5c8823edcd5969de64acfba6ccd9fefd0ebc739b0fd4482a53d7713",
    "payload": {
     "data_class": "SIMULATED",
     "resolution": "YES",
-    "trades_settled": 1
+    "trades_settled": 0
    },
-   "hash": "ceb2fbe35cc7c51aaf891d6bebbf5a4db91ee1c1c4506aaa4f58d47708647b8f",
+   "hash": "298d210efc7142fdaac095938aba897140d887d6fd9f30392e48fbb27c05777c",
    "meta": {}
   },
   {
    "seq": 18,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0013",
-   "payload_hash": "77ea04fbf861230f8d0ffa086e05c81a06a1f59a84a88b09f0af49a816d033eb",
-   "prev_hash": "ceb2fbe35cc7c51aaf891d6bebbf5a4db91ee1c1c4506aaa4f58d47708647b8f",
+   "payload_hash": "c408288951943bab4c26503da3310ee5359700cb33d90ab89bb565d0c23cf7ed",
+   "prev_hash": "298d210efc7142fdaac095938aba897140d887d6fd9f30392e48fbb27c05777c",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.6737,
     "price": 0.68,
     "side": "YES",
     "strategy_id": "S3_b2b_road_fade",
     "ticker": "SIM-NCAAB-W-02-YES"
    },
-   "hash": "bbebaad9893036aa5c649b557d3b40cf9f98e3fb574c462d05a2f90d2d8a5186",
+   "hash": "df29361f09346649a9dd573481f2e04380ce54eae468640cebb0f4db84fe4629",
    "meta": {}
   },
   {
    "seq": 19,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0014",
-   "payload_hash": "b62dbcc4f78a9660db8fdab4a81e66f7fd8378a7b20f18574639985638f7c0e4",
-   "prev_hash": "bbebaad9893036aa5c649b557d3b40cf9f98e3fb574c462d05a2f90d2d8a5186",
+   "payload_hash": "5f650a3401940eee6c24f0b1813e739416ee1ddbb09ef530c833234965c1664f",
+   "prev_hash": "df29361f09346649a9dd573481f2e04380ce54eae468640cebb0f4db84fe4629",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.6824,
     "price": 0.6,
     "side": "NO",
     "strategy_id": "S4_rho_parlay_2leg",
     "ticker": "SIM-CANVAS-01-YES"
    },
-   "hash": "d6d92f3649b4a9ead1ac0a37876474d1bd49ed23752e844025c3b174d5271609",
+   "hash": "194d921def6da0faf70b42ad2d9549176e1e81b803e76473190039c888013c30",
    "meta": {}
   },
   {
    "seq": 20,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0015",
-   "payload_hash": "9a020f846af75ff6a25c408d6d958650aea73cfe7baa4abefab7552fd5cb7491",
-   "prev_hash": "d6d92f3649b4a9ead1ac0a37876474d1bd49ed23752e844025c3b174d5271609",
+   "payload_hash": "c94cc840a27ee4208d1b98775409596c259ca4e89933133aa06aabe2e52c9438",
+   "prev_hash": "194d921def6da0faf70b42ad2d9549176e1e81b803e76473190039c888013c30",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.5967,
     "price": 0.6,
     "side": "NO",
     "strategy_id": "S1_nine_of_ten",
     "ticker": "SIM-CANVAS-01-YES"
    },
-   "hash": "aff2ccc0d829e0817642cabcf066650a2c99469e48da5bef92366e3e70d65a68",
+   "hash": "dca2d6e7fb23a2a660826f580fd0c7a9c5bd211006f156b83b25347c80139883",
    "meta": {}
   },
   {
    "seq": 21,
-   "ts": "2026-12-17T00:14:57Z",
+   "ts": "2026-12-18T01:39:46Z",
    "kind": "settlement",
    "subject": "SIM-CANVAS-01",
-   "payload_hash": "0c5a11d0949a87b1ee3419726768329129daf84ee058775ad95adb4b6fe1523b",
-   "prev_hash": "aff2ccc0d829e0817642cabcf066650a2c99469e48da5bef92366e3e70d65a68",
+   "payload_hash": "c2b6c48eb8802dadd645b28f54c5fa556cc78a54f8c28341e11cd04f1b465efb",
+   "prev_hash": "dca2d6e7fb23a2a660826f580fd0c7a9c5bd211006f156b83b25347c80139883",
    "payload": {
     "data_class": "SIMULATED",
     "resolution": "NO",
-    "trades_settled": 2
+    "trades_settled": 0
    },
-   "hash": "587b920cea95f749da8e628b34e6014916089b2fbeeed336755ebb3ede4fbea3",
+   "hash": "28eaa95000226d0849760a6ddc319f1c766650d5cbc075f4d00d33137a510897",
    "meta": {}
   },
   {
    "seq": 22,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0016",
-   "payload_hash": "b02d82b40040862bb41328aaa5cb3663652ce632761be30123bbec230e45296c",
-   "prev_hash": "587b920cea95f749da8e628b34e6014916089b2fbeeed336755ebb3ede4fbea3",
+   "payload_hash": "73c3b3c494c4ff659bceac91a90d3afaeedd94c7b2588d3c1cc8adf78f8cf6d6",
+   "prev_hash": "28eaa95000226d0849760a6ddc319f1c766650d5cbc075f4d00d33137a510897",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.7848,
     "price": 0.76,
     "side": "NO",
     "strategy_id": "S5_disagreement_veto",
     "ticker": "SIM-CANVAS-02-YES"
    },
-   "hash": "5573b4dad3371cf2da454151d1c9584b5ad1fbd6108dbbf7fc70c35cf0bbc11b",
+   "hash": "fef9571b05dca50cb2d287b742c3dfe63a9ecf8edf4914dd34ba16316def1f78",
    "meta": {}
   },
   {
    "seq": 23,
-   "ts": "2026-12-16T20:15:57Z",
+   "ts": "2026-12-17T21:40:46Z",
    "kind": "pick_seal",
    "subject": "SIM-PICK-0017",
-   "payload_hash": "4675c823c0dc71de396bff6926db1664ea75eff53e6e28d03d3ddcc37e442019",
-   "prev_hash": "5573b4dad3371cf2da454151d1c9584b5ad1fbd6108dbbf7fc70c35cf0bbc11b",
+   "payload_hash": "f9e119c619236cf34fbd6541efb715c7a8cb70225b68bad0a9d744b1e2410881",
+   "prev_hash": "fef9571b05dca50cb2d287b742c3dfe63a9ecf8edf4914dd34ba16316def1f78",
    "payload": {
     "data_class": "SIMULATED",
-    "event_start": "2026-12-16T20:15:57Z",
+    "event_start": "2026-12-17T21:40:46Z",
     "model_prob": 0.8328,
     "price": 0.76,
     "side": "NO",
     "strategy_id": "S5_disagreement_veto",
     "ticker": "SIM-CANVAS-02-YES"
    },
-   "hash": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
-   "meta": {}
-  },
-  {
-   "seq": 24,
-   "ts": "2026-12-17T17:00:28Z",
-   "kind": "paper_live_seal",
-   "subject": "kalshi_jump_reversion_v2",
-   "payload_hash": "541853dc60450586d1332e4eeedb8db72cc3c22ce37ed3711e349e44482e77e2",
-   "prev_hash": "d09a5b2589e1ac58d9b02d83e908e9e1d4f3fdccce77de6912b800ac45b3ef7d",
-   "payload": {
-    "data_class": "LIVE",
-    "markets": 682,
-    "seal_hash": "7fc7df18b4f72f0385682129ea3030a07b30540ddb9e985a5440d33d3a664fc4",
-    "source": "artifacts/kalshi_state.json"
-   },
-   "hash": "19f2fe490ec6fed88d9173144775df4f2a07049401088259385943c28c273d5e",
-   "meta": {}
-  },
-  {
-   "seq": 25,
-   "ts": "2026-12-17T23:59:53Z",
-   "kind": "paper_live_seal",
-   "subject": "kalshi_jump_reversion_v2",
-   "payload_hash": "fd92edea792aa90d54a7f884dc5c80bcb02a6291894a4d8f654956848d409cd4",
-   "prev_hash": "19f2fe490ec6fed88d9173144775df4f2a07049401088259385943c28c273d5e",
-   "payload": {
-    "data_class": "LIVE",
-    "markets": 569,
-    "seal_hash": "5ca78be3c6be271dea5bc3879a6cea62cf591fdae689b9ea7fa92d7f9187d245",
-    "source": "artifacts/kalshi_state.json"
-   },
-   "hash": "0c265d1487e6d80fba176160a0f36293c89c981fc92941c50a0b4eb6599d5013",
+   "hash": "d61719966ac0176f42b26e6e3a5385f993c672fb171636a253976959ea64f61a",
    "meta": {}
   }
  ],
- "entry_count": 25,
+ "entry_count": 23,
  "seal_before_tip_rule": "the head hash of the ledger is published (site + commit) before the first event start; settlement references the seal entry hash",
  "note": "Entries below come from the simulated paper run, not from real picks."
 }

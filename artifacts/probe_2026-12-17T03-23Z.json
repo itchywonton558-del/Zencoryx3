@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-17T03:23:49Z",
+  "env": {
+    "note": "sandbox egress allowlist: github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org",
+    "python": "3.11.2"
+  },
+  "note": "A 'reachable: false' row with error_kind 'network' means the sandbox could not open a connection. That is a limitation of the environment, not proof the publisher is down.",
+  "probed": 7,
+  "reachable": 1,
+  "results": [
+    {
+      "elapsed_ms": 48,
+      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "error_kind": "network",
+      "http_status": null,
+      "reachable": false,
+      "sha256": null,
+      "url": "https://demo-api.kalshi.co/trade-api/v2/exchange/status"
+    },
+    {
+      "elapsed_ms": 53,
+      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "error_kind": "network",
+      "http_status": null,
+      "reachable": false,
+      "sha256": null,
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
+    },
+    {
+      "elapsed_ms": 56,
+      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "error_kind": "network",
+      "http_status": null,
+      "reachable": false,
+      "sha256": null,
+      "url": "https://docs.kalshi.com/"
+    },
+    {
+      "elapsed_ms": 49,
+      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "error_kind": "network",
+      "http_status": null,
+      "reachable": false,
+      "sha256": null,
+      "url": "https://www.nba.com/schedule"
+    },
+    {
+      "elapsed_ms": 26,
+      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "error_kind": "network",
+      "http_status": null,
+      "reachable": false,
+      "sha256": null,
+      "url": "https://www.nfl.com/schedules/"
+    },
+    {
+      "elapsed_ms": 33,
+      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "error_kind": "network",
+      "http_status": null,
+      "reachable": false,
+      "sha256": null,
+      "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+    },
+    {
+      "elapsed_ms": 1174,
+      "error": "",
+      "error_kind": "",
+      "http_status": 200,
+      "reachable": true,
+      "sha256": "db45478fe4bdd6e0956a83ca55b187c7fa1e4af9df0f01740a67d725c915b5da",
+      "url": "https://github.com/itchywonton558-del/Zencoryx3"
+    }
+  ]
+}

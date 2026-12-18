@@ -1,48 +1,48 @@
 {
- "generated_at": "2026-12-17T20:40:15Z",
+ "generated_at": "2026-12-18T01:24:23Z",
  "injuries": {
   "changes_vs_prev": 2,
   "errors": [],
-  "generated_at": "2026-12-17T20:40:14Z",
+  "generated_at": "2026-12-18T01:24:22Z",
   "hub_ok": true,
-  "hub_sha256": "234a1c5a3d4654cd3449e99a47df2938c830c3b338a6a9f61e22f2a62d4d03dd",
-  "latest_revision": "2026-12-17 12:45 PM ET",
-  "pdfs_seen": 63,
-  "rows_latest": 46,
+  "hub_sha256": "47e5835b979c5bb90b56edda4311fd1953671fce573180b414054e460f0a35ac",
+  "latest_revision": "2026-12-17 11:45 AM ET",
+  "pdfs_seen": 82,
+  "rows_latest": 45,
   "stored_this_run": 4
  },
  "results": {
   "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "generated_at": "2026-12-17T20:40:13Z",
+  "generated_at": "2026-12-18T01:24:20Z",
   "new_verified_this_run": 0,
   "pages": {
    "https://www.nba.com/games": {
-    "bytes": 322263,
+    "bytes": 321068,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T20:40:13Z",
-    "sha256": "49ab7ea5978921f9f87a6b6bfab897adca986be4faae84bc2db79c068d70d184",
+    "retrieved_at": "2026-12-18T01:24:20Z",
+    "sha256": "98509dc213e223ea8fbf5dcc7080b32161e90fab98c3008bf077870df2aade51",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-16": {
-    "bytes": 728258,
+    "bytes": 722485,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T20:40:14Z",
-    "sha256": "24bde0b6c9f6b71ada55a5ea111936de00b6e150bf7abef29df3fbf104d1d3c0",
+    "retrieved_at": "2026-12-18T01:24:22Z",
+    "sha256": "0f7ae6a7736fb10ed46363df5f6402f7415043401dd7860771b960000e4c50e0",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-17": {
-    "bytes": 322232,
+    "bytes": 321165,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-17T20:40:13Z",
-    "sha256": "118ebfbf254cc73e1c2068fcd3e6fb8803f80a093949d99e45aa90eafc0c8c32",
+    "retrieved_at": "2026-12-18T01:24:21Z",
+    "sha256": "10d8b4d232b22f70cf2b8bbd374fbf82002a3f315171c921cdddc0a92f9be293",
     "status": 200
    }
   },
   "rows_total": 390,
-  "upcoming": 3
+  "upcoming": 2
  }
 }
