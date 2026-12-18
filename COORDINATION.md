@@ -4458,3 +4458,14 @@ Claim recorded before work (per parallel-sessions protocol). Arena-assigned bran
 - D5 continuation (d32410b4): after rebase over PR #163 (merged), full suite locally **697 passed, 3 skipped** once a second brittle pin was fixed: `tests/test_a8bcc84c_demo_safety.py` asserted transient `probe.auth_ok is False` in the living `data/demo/summary.json`; main's signed 22:36Z pass legitimately committed `auth_ok:true`. Removed that single assertion (insufficient-sample gate assertions retained), owner a8bcc84c notified here. `pipeline.cli check-site` ok (32 pages, 134 internal links, 0 secret hits, ledger/prereg/gate-honesty green); generated timestamp churn from check-site reverted, not committed.
 - D1 cycle 4 (run 50402744645, jumpfade live): engine succeeded, commit step failed on push race with d32410b4's rebase force-push; evidence lost on runner, no order claimed (see reports/demo-trading-2026-12-18-d32410b4.md). Lesson logged for integrators: do not rebase-push while bot cycles are in flight on the same branch.
 - D1 cycle 4 RESOLVED (d32410b4): run 50402744645 placed 3 demo orders (kalshi_jump_reversion_v2, 1ct each, resting fill 0): KXBTCD-26DEC1917-T46249.99 + T46499.99 at 22:39:48Z, KXCS2GAME-26DEC181400HOTUBBL-BBL at 22:41:07Z — adopted by main's signed passes (trades_total 72→75, data/demo/trades.jsonl). Runner evidence file lost to commit-step push race (integrator rebase); account adoption is the evidence. D1 done; D2/D3 done; D4 PR #170 in flight.
+
+## Session claim — `arena/46bfe027-zencoryx3` (2026-12-18)
+
+Base: `main` @ `98ea8fd` (this session's branch was cut from that tip; the branch note listed `b3f0064`, which is earlier on main).
+
+| # | Task | Status | Owner | Files touched |
+|---|------|--------|-------|---------------|
+| AUTH-2 | Re-run the read-only Kalshi demo authentication check (GitHub Actions secrets, one signed GET `/portfolio/balance`, no orders) and record the result | in progress | arena-46bfe027 | this section only |
+| AUTH-3 | Re-check R-AUTH1 (`test_a8bcc84c_demo_safety.py` pins a live demo probe value) on current main; record outcome | in progress | arena-46bfe027 | this section only |
+
+Non-overlap: no product, workflow, test, or data file is edited by this session. Requests for changes go below as R-items.
