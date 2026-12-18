@@ -167,3 +167,30 @@ def test_page_and_renderer_are_wired_to_the_document():
     assert "assets/js/cross_venue.js" in page
     assert 'Z.data("cross_venue.json")' in js
     assert 'id="cv-rows"' in page
+
+
+# ---------------------------------------------------------------- engine probe
+
+
+def test_engine_probe_is_read_from_committed_evidence(published):
+    probe = published.get("engine_probe")
+    if probe is None:
+        pytest.skip("no dry-run probe evidence committed yet")
+    evidence = ROOT / probe["evidence_path"]
+    assert evidence.exists(), f"{probe['evidence_path']} is referenced but missing"
+    raw = json.loads(evidence.read_text(encoding="utf-8"))
+    assert probe["captured_at"] == raw["captured_at"]
+    assert probe["gates"] == (raw["execute"] or {}).get("gates", {})
+    assert probe["orders_placed"] == (raw["execute"] or {}).get("ordered")
+
+
+def test_probe_cannot_claim_an_order_that_is_not_in_the_response(published):
+    probe = published.get("engine_probe")
+    if probe is None:
+        pytest.skip("no dry-run probe evidence committed yet")
+    # A dry run must never report an order, and a null `ordered` must stay null.
+    if probe.get("dry_run"):
+        assert probe.get("orders_placed") in (None,), probe
+    if probe.get("orders_placed") is None:
+        assert "placed nothing" in (probe.get("reading") or "") or \
+               "order was placed" not in (probe.get("reading") or "")

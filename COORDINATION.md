@@ -2232,6 +2232,14 @@ demo prices are play money and that a cross-venue gap is an observation, not a c
   allowlist), so the workflow was updated to commit the verbatim response as
   `data/session_ee229337/relay_probe_<run_id>.json` and will be re-dispatched after that lands.
   No order is placed by that workflow; it only records what the engine would do.
+- **Relay dry-run observed (2026-12-18T01:36:42Z)**, run `50202553575`, evidence committed at
+  `data/session_ee229337/relay_probe_50202553575.json` and summarised on `cross-venue.html`:
+  engine gates all pass (`trades_enabled`, credentials, balance 200, positions 200,
+  `open_contracts: 0`, cap ok, orders endpoint 200, all three universes 200) but
+  **`signal_present: false`**, `candidates: []`, `ordered: null` → **no order placed**. Its
+  DraftKings reader returned **HTTP 429** on attempt 2 and on the league-page fallback, and
+  parsed no odds on attempt 1. Two separate causes of a no-trade day are visible in one
+  response; the 429 is a reliability defect in the reader channel, not a market fact.
 - CI annotation carried over from before this session: *“a clean rebuild changed tracked files —
   commit the regenerated artifacts.”* The files involved are `docs/data/flagged.json` and
   `docs/data/sources.json`, regenerated with new timestamps by `pipeline.cli build` (owned by

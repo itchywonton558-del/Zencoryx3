@@ -158,6 +158,75 @@
       "Kalshi document: " + (m.exchange_source || "—"),
     ].forEach((t) => method.appendChild(Z.el("li", { text: t })));
 
+    const eng = Z.q("cv-engine");
+    if (eng) {
+      eng.textContent = "";
+      const p = doc.engine_probe;
+      if (!p) {
+        Z.banner(eng, {
+          tone: "warn",
+          title: "No probe recorded yet",
+          text: "No dry-run probe evidence file exists for this build, so nothing is claimed about the engine's state.",
+        });
+      } else {
+        const g = p.gates || {};
+        const card = Z.el("div", { class: "card" });
+        card.appendChild(Z.el("h3", { text: "Engine state — captured " + Z.fmt.ts(p.captured_at) }));
+        card.appendChild(Z.el("p", { class: "card-sub", text: p.reading || "" }));
+        const stats = Z.el("div", { class: "grid cols-4", style: "margin:12px 0" });
+        [
+          { label: "Trades enabled", value: p.trades_enabled ? "yes" : "no" },
+          { label: "Dry run", value: p.dry_run ? "yes" : "no" },
+          { label: "Signal present", value: g.signal_present ? "yes" : "no" },
+          { label: "Orders placed", value: p.orders_placed ? "1" : "0" },
+        ].forEach((it) => {
+          const c = Z.el("div", { class: "card stat" });
+          c.appendChild(Z.el("span", { class: "label", text: it.label }));
+          c.appendChild(Z.el("span", { class: "value", text: it.value }));
+          stats.appendChild(c);
+        });
+        card.appendChild(stats);
+
+        const gateList = Z.el("ul", { class: "prose" });
+        Object.keys(g).forEach((k) => {
+          const v = g[k];
+          gateList.appendChild(Z.el("li", { text: k + ": " + (v === true ? "true" : v === false ? "false" : String(v)) }));
+        });
+        card.appendChild(Z.el("h4", { text: "Gates reported" }));
+        card.appendChild(gateList);
+
+        if ((p.refusals || []).length) {
+          card.appendChild(Z.el("h4", { text: "Refusals" }));
+          const rl = Z.el("ul", { class: "prose" });
+          p.refusals.forEach((r) => rl.appendChild(Z.el("li", { text: r })));
+          card.appendChild(rl);
+        }
+        if ((p.dk_attempts || []).length) {
+          card.appendChild(Z.el("h4", { text: "DraftKings reader attempts" }));
+          const dl = Z.el("ul", { class: "prose" });
+          p.dk_attempts.forEach((d) => {
+            const tries = (d.attempts || []).map((a) => {
+              if (a.http) return "HTTP " + a.http;
+              if (a.parsed === false) return "rendered, no odds parsed";
+              if (a.ok) return "rendered";
+              return a.error || "no result";
+            }).join("; ");
+            dl.appendChild(Z.el("li", { text: (d.event || "event") + " — " + (d.result || "") + " — " + tries }));
+          });
+          card.appendChild(dl);
+        }
+
+        const foot = Z.el("p", { class: "small muted" });
+        foot.appendChild(document.createTextNode("Evidence: "));
+        foot.appendChild(link("../" + p.evidence_path, p.evidence_path));
+        foot.appendChild(document.createTextNode(" · relay: "));
+        foot.appendChild(link(p.relay_url + "?action=health", "health endpoint"));
+        foot.appendChild(document.createTextNode(" · strategy: " + (p.strategy || "—")));
+        card.appendChild(foot);
+        eng.appendChild(card);
+      }
+    }
+
     const lim = Z.q("cv-limitations");
     lim.textContent = "";
     (doc.limitations || []).forEach((t) => lim.appendChild(Z.el("li", { text: t })));
