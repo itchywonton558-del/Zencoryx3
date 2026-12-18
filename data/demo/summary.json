@@ -15,6 +15,11 @@
    "pnl_usd": -0.44,
    "won": 1
   },
+  "KXNCAAMBTOTAL": {
+   "n": 1,
+   "pnl_usd": -0.03,
+   "won": 0
+  },
   "KXQUICKSETTLE": {
    "n": 1,
    "pnl_usd": 0.28,
@@ -26,19 +31,19 @@
  "fees_usd": 0.16,
  "filled_or_open": 10,
  "gate_min_settled": 200,
- "gate_status": "insufficient sample (5/200)",
- "generated_at": "2026-12-18T23:54:38Z",
+ "gate_status": "insufficient sample (6/200)",
+ "generated_at": "2026-12-18T23:56:56Z",
  "ledger": {
-  "entries": 168,
-  "head": "9ec2220661de36d0c75a543b2c1c357f6ccb0de062b15bbe04de08851e2520fa",
+  "entries": 171,
+  "head": "2643eaeb40523d39c51b6f4f27977f55dbd9330049d815b1b38a0845677207f7",
   "verifies": true
  },
- "net_pnl_usd_settled": 0.42,
- "open_total": 5,
+ "net_pnl_usd_settled": 0.39,
+ "open_total": 4,
  "portfolio": {
   "balance_cents": 497996,
   "balance_dollars": "4979.9658",
-  "portfolio_value_cents": 1412,
+  "portfolio_value_cents": 1395,
   "positions": [
    {
     "exchange_index": 0,
@@ -241,28 +246,24 @@
   ],
   "positions_error": null,
   "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
-  "ts": "2026-12-18T23:54:38Z",
-  "updated_ts": 1797638077
+  "ts": "2026-12-18T23:56:56Z",
+  "updated_ts": 1797638216
  },
  "probe": {
   "auth_error": null,
   "auth_ok": true,
   "auth_status": 200,
-  "balance_cents": 498222,
+  "balance_cents": 497996,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-18T23:43:19Z"
+  "ts": "2026-12-18T23:56:50Z"
  },
  "rejected": 12,
  "run": {
   "adopted_from_account": 0,
-  "dry_run": false,
-  "errors": [],
-  "observations": 4,
-  "orders_placed": 4,
   "reconcile": {
    "fills_adopted": 0,
    "fills_fetch": {
@@ -278,10 +279,9 @@
    },
    "total_adopted": 0
   },
-  "settled_this_run": 1,
-  "signals": 4
+  "settled_this_run": 3
  },
- "settled_total": 5,
+ "settled_total": 6,
  "sources": {
   "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",
   "canvas": "https://pro.kalshi.com/canvas",
