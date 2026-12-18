@@ -2022,3 +2022,18 @@ Hard boundaries: GitHub and local repository evidence only; no connected-app wri
 reads, credential dispatch, demo orders, or real-money activity. The chat-exposed key is not used.
 No strategy threshold is changed after seeing results. Synthetic fixtures never overwrite the
 committed capture. Every published value must retain its direct source URL or remain null/flagged.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| C4-4 | Handoff of stale injury-site generator: repair the baseline row-provenance failure without weakening the independent auditor | in progress | arena-c4ab8e31 | `pipeline/build/build_site.py` (`build_injuries` only), `tests/test_c4ab8e31_injuries.py` (new), generated `docs/data/injuries.json` |
+
+- Baseline executed after claim: `pytest tests/ python/tests/ -q` = **500 passed, 1 failed**.
+  `tests/test_session_83f3916d.py::test_every_row_sourced_or_flagged` found two
+  `docs/data/injuries.json` `status_changes` rows with no auditor-recognized `source_url`; the
+  generator currently emits the official PDF only under `source`. C4-4 was added before any
+  generator edit; the auditor will not be relaxed.
+- Capture failure reproduced locally with automatic restore: smoke and live-sports assertions
+  passed; `tools/assert_kalshi_tracker.mjs` failed because it requires SIMULATED fallback after
+  refusing the synthetic capture, while the current truthful fallback is the existing LIVE
+  `docs/data/live/markets.json` feed. The fix must assert the selected tier and its provenance,
+  not label the LIVE fallback as synthetic or accept the fixture as REAL.
