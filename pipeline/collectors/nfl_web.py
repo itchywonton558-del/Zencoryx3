@@ -1,0 +1,384 @@
+"""NFL collector over the runner-reachable official nfl.com pages.
+
+Why this exists
+---------------
+The runner source probe (``reports/runner_sources_probe.md``, run
+50091832944) measured HTTP 200 for nfl.com standings + injuries pages, but
+no collector consumed the scores/game-center pages, so the official NFL
+per-game result feed and player game-log evidence base stayed empty. This
+module closes that gap (task 24596-3).
+
+Discovery discipline
+--------------------
+The structure of nfl.com pages is captured verbatim by ``--shapes`` into
+``data/verification/nfl_raw/`` before any parser is written — same rule as
+the NCAA collector: no guessed selectors, no inferred values. Observed so
+far (2026-12-18, via rendered reads):
+
+* ``https://www.nfl.com/scores/`` renders LIVE / UPCOMING sections with
+  game links of the form ``/games/<away>-at-<home>-2026-reg-<week>``
+  (observed slug: ``49ers-at-chargers-2026-reg-15``);
+* a dated URL guess ``/scores/2026/reg/15`` answers 404 — the week/date
+  navigation pattern is taken from the captured page, never assumed;
+* the game page ``/games/<slug>?tab=boxscore`` shows a quarter-by-quarter
+  table (observed: SF 14/14/7/3 = 31, LAC 7/0/0/8 = 15) and team records
+  in the rendered output; player-level boxscore rows must be confirmed in
+  the raw capture before use.
+
+Fail-closed rules (mirrors ``ncaa_web.py`` / ``nba_web.py``)
+------------------------------------------------------------
+* a fetch that fails is recorded as a failure — never as an empty success;
+* a game enters the results feed only when the scoreboard source and a
+  second independent official source agree on state and scores;
+* each stored row carries URL + retrieval time + SHA-256 of every payload
+  it was derived from;
+* a player game-log row is written only from a verified boxscore payload;
+* values that cannot be confirmed stay blank; nothing is inferred.
+
+Outputs (collect mode)
+----------------------
+``data/results/nfl_results_web.json``      verified finals + upcoming
+``data/game_logs/nfl/<date>.jsonl``        per-player game logs
+``data/results/nfl_web_flags.jsonl``       parse/failure flags
+``data/verification/nfl_web_collect.json`` run summary
+``data/verification/nfl_shapes.json``      ``--shapes`` structure capture
+``data/verification/nfl_raw/*.html``       size-capped verbatim captures
+
+Run on a host with egress (GitHub runner):
+    python -m pipeline.collectors.nfl_web --shapes
+    python -m pipeline.collectors.nfl_web --start 2026-12-15 --end 2026-12-18
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import ssl
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from typing import Any, Callable, Optional
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DATA = os.path.join(ROOT, "data")
+RESULTS_PATH = os.path.join(DATA, "results", "nfl_results_web.json")
+FLAGS_PATH = os.path.join(DATA, "results", "nfl_web_flags.jsonl")
+STATUS_PATH = os.path.join(DATA, "verification", "nfl_web_collect.json")
+SHAPES_PATH = os.path.join(DATA, "verification", "nfl_shapes.json")
+RAW_DIR = os.path.join(DATA, "verification", "nfl_raw")
+
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+SCORES_URL = "https://www.nfl.com/scores/"
+
+RAW_CAP_BYTES = 400_000
+
+# Observed game-link shape on /scores/: href="/games/<slug>-<year>-reg-<week>"
+# with an optional ?tab=... query (observed: ?tab=live on the live game).
+GAME_HREF_RE = re.compile(r'href="(/games/[^"?#]+)(?:\?[^"]*)?"')
+JSON_SCRIPT_RE = re.compile(
+    r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', re.S)
+
+
+# --------------------------------------------------------------------------- fetch
+def _fetch(
+    url: str,
+    *,
+    timeout: float = 20.0,
+    headers: Optional[dict[str, str]] = None,
+    max_bytes: int = 6_000_000,
+    fetch_fn: Optional[Callable[..., Any]] = None,
+) -> dict[str, Any]:
+    """Fail-closed fetch: never raises, records status/redirect/sha256/body."""
+    if fetch_fn is not None:
+        return fetch_fn(url, headers=headers or BROWSER_HEADERS, timeout=timeout,
+                        max_bytes=max_bytes)
+    hdrs = dict(BROWSER_HEADERS)
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    started = time.time()
+    ctx = ssl.create_default_context()
+    out: dict[str, Any] = {
+        "url": url, "final_url": url, "ok": False, "status": None,
+        "retrieved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "sha256": None, "content_length": None, "body": b"",
+        "error": "", "error_kind": "", "elapsed_ms": 0,
+    }
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as fh:
+            body = fh.read(max_bytes)
+            out["status"] = fh.status
+            out["final_url"] = fh.geturl() or url
+        out["ok"] = out["status"] == 200
+        out["sha256"] = hashlib.sha256(body).hexdigest()
+        out["content_length"] = len(body)
+        out["body"] = body
+        if not out["ok"]:
+            out["error"] = f"HTTP {out['status']}"
+            out["error_kind"] = "http"
+    except urllib.error.HTTPError as exc:
+        out["status"] = exc.code
+        out["error"] = f"HTTP {exc.code}"
+        out["error_kind"] = "http"
+    except Exception as exc:  # noqa: BLE001 - fail-closed by design
+        out["error"] = f"{type(exc).__name__}: {exc}"
+        out["error_kind"] = "network"
+    out["elapsed_ms"] = int((time.time() - started) * 1000)
+    return out
+
+
+def _decode(body: bytes) -> str:
+    return body.decode("utf-8", "ignore")
+
+
+# ------------------------------------------------------------- structure discovery
+def find_json_scripts(html: str) -> list[dict[str, Any]]:
+    """Enumerate embedded <script type=application/json> islands (observed
+    structure recorded, not assumed — sizes/keys come from the capture)."""
+    out = []
+    for i, m in enumerate(JSON_SCRIPT_RE.finditer(html)):
+        raw = m.group(1)
+        entry: dict[str, Any] = {
+            "index": i, "bytes": len(raw), "parseable": False, "keys": [],
+        }
+        try:
+            doc = json.loads(raw)
+            entry["parseable"] = True
+            if isinstance(doc, dict):
+                entry["keys"] = sorted(doc.keys())[:40]
+                entry["type"] = "object"
+            elif isinstance(doc, list):
+                entry["type"] = "list"
+                entry["length"] = len(doc)
+        except json.JSONDecodeError:
+            entry["type"] = "invalid-json"
+        out.append(entry)
+    return out
+
+
+def find_next_flight(html: str) -> dict[str, Any]:
+    """Record presence of Next.js flight data (self.__next_f.push) — nfl.com
+    is a Next.js app; whether the scoreboard lives there is decided from the
+    capture, never assumed."""
+    n = html.count("self.__next_f.push")
+    return {"next_f_push_calls": n,
+            "has_next_data": "__NEXT_DATA__" in html}
+
+
+def extract_game_hrefs(html: str) -> list[str]:
+    """Observed anchor shape: href="/games/<slug>" (no query in raw anchors)."""
+    seen: list[str] = []
+    for m in GAME_HREF_RE.finditer(html):
+        href = m.group(1)
+        if href not in seen:
+            seen.append(href)
+    return seen
+
+
+def _save_raw(name: str, body: bytes) -> dict[str, Any]:
+    os.makedirs(RAW_DIR, exist_ok=True)
+    cap = body[:RAW_CAP_BYTES]
+    path = os.path.join(RAW_DIR, name)
+    with open(path, "wb") as fh:
+        fh.write(cap)
+    return {
+        "raw_file": os.path.relpath(path, ROOT),
+        "raw_sha256": hashlib.sha256(cap).hexdigest(),
+        "raw_capped": len(body) > RAW_CAP_BYTES,
+        "raw_bytes": len(cap),
+    }
+
+
+def _flag(kind: str, detail: dict[str, Any]) -> None:
+    os.makedirs(os.path.dirname(FLAGS_PATH), exist_ok=True)
+    with open(FLAGS_PATH, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": _now(), "kind": kind, **detail},
+                            sort_keys=True) + "\n")
+
+
+def _now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _load_json(path: str) -> dict[str, Any]:
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    return {}
+
+
+def _write_json(path: str, obj: dict[str, Any]) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+
+
+# ------------------------------------------------------------------------ shapes
+def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, Any]:
+    """Fetch the scores page + one game page (any tab) + boxscore tab, record
+    bounded structure samples and verbatim raw captures."""
+    out: dict[str, Any] = {
+        "schema": "nfl_shapes/v1",
+        "captured_at": _now(),
+        "note": ("Verbatim structure capture from official nfl.com pages. Raw "
+                 "payloads under data/verification/nfl_raw/ are size-capped "
+                 "and used to write and test the parsers. Recorded: JSON "
+                 "script islands, Next.js flight markers, game hrefs."),
+        "pages": [],
+    }
+
+    f = _fetch(SCORES_URL, fetch_fn=fetch_fn)
+    scores_rec: dict[str, Any] = {
+        "url": SCORES_URL, "status": f["status"], "ok": f["ok"],
+        "sha256": f["sha256"], "bytes": f["content_length"],
+        "error": f["error"], "final_url": f["final_url"],
+    }
+    game_slug: Optional[str] = None
+    if f["ok"]:
+        html = _decode(f["body"])
+        scores_rec["json_scripts"] = find_json_scripts(html)
+        scores_rec["flight"] = find_next_flight(html)
+        hrefs = extract_game_hrefs(html)
+        scores_rec["game_hrefs_sample"] = hrefs[:6]
+        scores_rec["game_hrefs_total"] = len(hrefs)
+        scores_rec.update(_save_raw("nfl_scores.html", f["body"]))
+        if hrefs:
+            game_slug = hrefs[0].lstrip("/")
+    out["pages"].append(scores_rec)
+
+    if game_slug:
+        for tab, name in ((None, "game"), ("boxscore", "boxscore")):
+            url = f"https://www.nfl.com/{game_slug}"
+            if tab:
+                url += f"?tab={tab}"
+            gf = _fetch(url, fetch_fn=fetch_fn)
+            rec: dict[str, Any] = {
+                "url": url, "status": gf["status"], "ok": gf["ok"],
+                "sha256": gf["sha256"], "bytes": gf["content_length"],
+                "error": gf["error"], "final_url": gf["final_url"],
+            }
+            if gf["ok"]:
+                ghtml = _decode(gf["body"])
+                rec["json_scripts"] = find_json_scripts(ghtml)
+                rec["flight"] = find_next_flight(ghtml)
+                rec["game_hrefs_total"] = len(extract_game_hrefs(ghtml))
+                rec.update(_save_raw(f"nfl_{name}.html", gf["body"]))
+            out["pages"].append(rec)
+
+    _write_json(SHAPES_PATH, out)
+    return out
+
+
+# ------------------------------------------------------------------- collect (skeleton)
+def collect(
+    start: str,
+    end: str,
+    fetch_fn: Optional[Callable[..., Any]] = None,
+) -> dict[str, Any]:
+    """Collect verified NFL finals + upcoming rows for ``start..end``.
+
+    The scoreboard parser is written from the committed shapes capture; until
+    it is confirmed against raw markup this function fails closed: any missing
+    structure is flagged and no row is written.
+    """
+    f = _fetch(SCORES_URL, fetch_fn=fetch_fn)
+    counts = {
+        "scoreboards_fetched": 0, "scoreboard_failures": 0,
+        "games_seen": 0, "final_candidates": 0, "new_verified_this_run": 0,
+        "agreement_failures": 0, "upcoming": 0, "flags_this_run": 0,
+        "player_log_rows": 0,
+    }
+    doc = _load_json(RESULTS_PATH)
+    if not doc:
+        doc = {
+            "schema": "nfl_results_web/v1",
+            "collector": "pipeline/collectors/nfl_web.py",
+            "league": "NFL",
+            "rule": ("Two-source verified: the /scores/ page and an independent "
+                     "official nfl.com payload agree on state and scores."),
+            "rows": [], "upcoming": [], "source_urls": [],
+            "counts": {}, "generated_at": _now(),
+        }
+    counts["scoreboards_fetched"] += 1
+    if not f["ok"]:
+        counts["scoreboard_failures"] += 1
+        _flag("scoreboard_fetch_failed", {"url": SCORES_URL, "error": f["error"]})
+        counts["flags_this_run"] += 1
+    else:
+        html = _decode(f["body"])
+        hrefs = extract_game_hrefs(html)
+        counts["games_seen"] = len(hrefs)
+        if not hrefs:
+            _flag("scoreboard_no_game_hrefs", {"url": SCORES_URL,
+                                               "sha256": f["sha256"]})
+            counts["flags_this_run"] += 1
+
+    doc["counts"] = counts
+    doc["generated_at"] = _now()
+    _write_json(RESULTS_PATH, doc)
+    _write_json(STATUS_PATH, {
+        "collector": "pipeline/collectors/nfl_web.py",
+        "mode": "collect", "window": {"start": start, "end": end},
+        "generated_at": _now(), "counts": counts,
+    })
+    return doc
+
+
+def _date_range(start: str, end: str) -> list[str]:
+    d0 = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    d1 = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    if d1 < d0:
+        d0, d1 = d1, d0
+    out = []
+    cur = d0
+    while cur <= d1:
+        out.append(cur.strftime("%Y-%m-%d"))
+        cur += timedelta(days=1)
+    return out
+
+
+def _default_window() -> tuple[str, str]:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    yday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    return yday, today
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="NFL official-page collector (nfl.com)")
+    ap.add_argument("--shapes", action="store_true",
+                    help="capture observed structure samples instead of collecting")
+    ap.add_argument("--start", default="", help="window start YYYY-MM-DD")
+    ap.add_argument("--end", default="", help="window end YYYY-MM-DD")
+    args = ap.parse_args(argv)
+
+    if args.shapes:
+        out = capture_shapes()
+        ok = sum(1 for p in out["pages"] if p.get("ok"))
+        print(f"shapes: {ok}/{len(out['pages'])} pages captured -> {SHAPES_PATH}")
+        return 0 if ok else 1
+
+    start = args.start or _default_window()[0]
+    end = args.end or _default_window()[1]
+    doc = collect(start, end)
+    c = doc.get("counts", {})
+    print(f"collect {start}..{end}: games_seen={c.get('games_seen')} "
+          f"scoreboard_failures={c.get('scoreboard_failures')} "
+          f"flags={c.get('flags_this_run')}")
+    return 0 if c.get("scoreboards_fetched", 0) > 0 and c.get("scoreboard_failures", 0) == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
