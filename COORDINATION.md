@@ -2002,6 +2002,45 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
 
+---
+
+## Session `arena/6b9b4e7e-zencoryx3` — 2026-12-18 (CI repair + verification)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/6b9b4e7e-zencoryx3` (fixed Arena branch; no alternate branch/worktree) |
+| Base commit | `b51d708748c5a25a8084d644943625dbfd3b9825` (`main`) |
+| Session ID | `arena-6b9b4e7e` |
+| Rules | GitHub only; no connector writes; no credential material written, echoed, or used |
+
+### Claim (pushed before any file change)
+
+| # | Task | Status | File scope |
+|---|---|---|---|
+| X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
+| X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
+| X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+| X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
+
+### Why X1 is free of other claims
+`tools/assert_kalshi_tracker.mjs` and `.github/workflows/kalshi_sports.yml` are not in any open
+claim in this board (checked open PRs #23, #31, #34, #42, #53, #70, #95 file lists at claim time).
+No other session's scope is edited.
+
+### Log
+- 2026-12-18 (6b9b4e7e): Read the board. Baseline: `origin/main` = `b51d708` (single squashed
+  commit), my branch at the same commit, Pages `built`. Reproduced the failure locally end to end:
+  `python tools/fixture_kalshi_sports.py && node tools/smoke_pages.mjs live-sports.html &&
+  node tools/assert_live_sports.mjs && node tools/assert_kalshi_tracker.mjs` → first three pass,
+  `assert_kalshi_tracker` fails with `FAIL fixture/placeholder capture must fall back to the
+  SIMULATED tier (got: "LIVE demo feed")`.
+- 2026-12-18 (6b9b4e7e): X4 was claimed, reproduced (2 missing rows), and fixed here — then
+  `origin/main` advanced with **PR #111 (`arena/aaa9c200`)** fixing the identical defect better
+  (compact `source` URL + `urlparse` hostname-suffix validation, `wnba.com` added). Merge
+  conflict in `scripts/verify_session_83f3916d.py` resolved **in favour of main's version**;
+  this session's redundant hunk was discarded, not theirs. `COORDINATION.md` conflict resolved
+  as a union (both sections kept).
+
 ## Current session — `arena/aaa9c200-zencoryx3` (2026-12-18)
 
 | ID | Task | Status | Owner | File scope |
