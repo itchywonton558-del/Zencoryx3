@@ -3687,3 +3687,5 @@ No changes to shared engines, strategies, navigation, or other session outputs. 
 | Verify the demo positions response schema without logging account rows or secret values; report whether the existing relay exposure gate recognizes it | in progress | arena-919b03c4 | `.github/workflows/kalshi-position-schema-919b03c4.yml` (new), `reviews/arena-919b03c4-position-schema.md` (new), this section |
 
 Authentication was checked read-only first. This task performs only a signed GET and reports key presence and types, never values, balances, positions, or secret material; it will not place orders or change other owners' engines.
+
+- Positions schema check [run 50409060982](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409060982) was queued when last inspected. GitHub REST returned a rate-limit error, so no schema result is asserted; task remains in progress. Workflow uses a signed GET and prints only presence/type booleans for fixed response keys. No order is placed. Authentication check had succeeded earlier.
