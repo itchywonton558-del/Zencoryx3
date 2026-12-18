@@ -2260,7 +2260,7 @@ The chat-exposed private key is not used or stored. No missing value may be infe
 fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
 files are out of scope; any needed change there will be logged as a request instead.
 
-### E59 completion log (2026-12-18T01:20:58Z)
+### E59 completion log (updated 2026-12-18T01:25:18Z)
 
 - **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
   unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
@@ -2275,11 +2275,19 @@ files are out of scope; any needed change there will be logged as a request inst
   shows Philon Probable and Walker added Questionable. Both headers and both changed-player rows
   match the recomputed output. This was a targeted check, not a full external comparison of all 46 rows.
 - **E59-2 done.** Evidence: `reports/verification-2026-12-18-e5902e60.md` and
-  `data/verification/e5902e60_injuries.json`. Executed results: **509 passed** across
-  `tests/ python/tests/`; 8 new injury regressions passed; all 28 pages rendered cleanly; root link
+  `data/verification/e5902e60_injuries.json`. Executed results on the final combined tree:
+  **513 passed** across `tests/ python/tests/`; 8 new injury regressions passed; all 28 pages rendered cleanly; root link
   checker OK; tracked-file credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true
   (21/21 data files, 115 internal links, 18 data links, 0 secret hits, 25-entry ledger, 7 preregs,
   gate honesty true). Timestamp-only side effects in unrelated generated files were reverted.
+- **Rebase/conflict log:** the required final `git pull --rebase origin main` stopped at
+  `COORDINATION.md` after main advanced to `f1c0c71`, including PR #111 (`arena/aaa9c200`).
+  Resolved as a union and continued; all incoming and E59 records were retained. PR #111 fixed
+  the auditor's compact `source` handling independently; E59 fixes the distinct collector /
+  publisher predecessor and recomputation defects. The first combined run was 512 passed / 1
+  failed because PR #111's new test requires legacy `source`. Without editing their test or files,
+  E59 now emits `source` and `source_url` with the identical verified URL; final combined suite:
+  **513 passed**. Timestamp-only test side effects were again reverted.
 - **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
   reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
   git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
