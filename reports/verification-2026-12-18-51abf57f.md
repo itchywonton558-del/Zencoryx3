@@ -14,7 +14,7 @@ This is an offline, recorded-replay robustness check, not a live account track r
 
 | Input | SHA-256 | Rows |
 |---|---|---:|
-| `data/site/kalshi/ticks.jsonl` | `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27` | 19728 |
+| `data/site/kalshi/ticks.jsonl` | `9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e` | 20066 |
 | `data/marketlab/resolutions.json` | `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62` | 150 |
 
 Protocol: `arena-51abf57f-time-price-execution-replay-v1` · SHA-256 `d608e38812583fc145f90930a0df41d8366aa786717adca6e734f7ae10564eaf` · frozen `2026-12-18T23:17:34Z`. Evaluator SHA-256: `2e5360338ae055b1550849ce0ab9755886cbbbc3b95c94851220d8d625da9479`.
