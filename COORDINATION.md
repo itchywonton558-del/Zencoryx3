@@ -2033,7 +2033,7 @@ the evidence file comes from a verbatim HTTP response, never inferred.
 
 | ID | Task | Status | Owner | Files touched |
 |---|---|---|---|---|
-| DC-03 | Final integration: PR to `main`, merge after checks, confirm GitHub Pages deployment, and record the result | in progress | arena/8d465bee-zencoryx3 | PR + this section |
+| DC-03 | Final integration: PR to `main`, merge after checks, confirm GitHub Pages deployment, and record the result | done | arena/8d465bee-zencoryx3 | PR #113 + coordination-only follow-up + this section |
 
 ### DC-01/DC-02 completion and verification — 2026-12-18T01:20Z
 
@@ -2077,6 +2077,36 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   verified. No live demo order was placed by this session. DraftKings prices, a complete verified
   multi-league slate, and strategy-grade profitability remain unverified; the Bet surface stays
   empty rather than inferring values.
+
+### DC-03 final integration record — 2026-12-18T01:34Z
+
+- **PR #113 merged:** https://github.com/itchywonton558-del/Zencoryx3/pull/113 — source head
+  `a57fd60299998cef8ff2bc2c7705a7f6d6219075`, merged at `2026-12-18T01:31:23Z` as merge commit
+  `3c317020be7a7bdf2dcc57b3fbfab5f40a7b55f7`. GitHub CI run
+  https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50201825902 passed on the merged
+  `main` commit.
+- **Concurrent integration:** while checks were pending, `main` advanced through PRs #115, #117,
+  and #114 plus automated data commits. The local merge of `origin/main` `47c848c` (`a57fd60`)
+  resolved the only conflict in `COORDINATION.md` as a union, retaining both this session's DC
+  record and the `arena/6b9b4e7e` record; the upstream Kalshi tracker assertion was retained. The
+  final combined tree also contains PR #114's cross-venue work. No upstream work was discarded.
+- **Final combined-tree verification:** `.venv/bin/python -m pytest tests/ python/tests -q` →
+  **522 passed**; relay **15 passed**; all **29 pages** rendered; tracker and browser-ledger checks
+  passed; `pipeline.cli check-site` → OK (22 JSON files, 118 internal links, zero secret hits,
+  25-entry ledger, seven pre-registrations, gate honesty); falsification and site generation passed.
+  Local generated timestamp/derived-output changes were restored rather than committed as a new
+  generated snapshot.
+- **Pages confirmed:** the merge commit's own dynamic Pages run `50201823828` had its deploy job
+  cancelled by a newer push. A later descendant of the merge, `main` commit
+  `ee16d3e8cbd5db2c30ba25bf7c0fb39ef9a47926`, deployed successfully through run
+  https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50201877618. The GitHub Pages API
+  reported `status=built` for that commit, and
+  https://itchywonton558-del.github.io/Zencoryx3/ was fetched successfully; it rendered the
+  dashboard with **0 published picks**. The earlier Vercel `build-rate-limit` check remains an
+  external free-plan limitation, not a GitHub CI failure.
+- This coordination-only follow-up records the completed PR/Pages result; it does not change
+  strategy thresholds, official values, credentials, or trading behavior.
+
 ## Session `arena/6b9b4e7e-zencoryx3` — 2026-12-18 (CI repair + verification)
 
 | Field | Value |
