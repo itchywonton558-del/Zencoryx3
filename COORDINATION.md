@@ -3777,6 +3777,31 @@ Base: `main` @ `1229301` (relay cycle 50401628163). Scope of this session: **ver
 - The required `git pull --rebase origin arena/5978f553-zencoryx3` was attempted after creating the merge commit but Git tried to flatten already-merged `origin/main` commits and conflicted in `COORDINATION.md` (`33eb294`). Rebase was aborted, preserving the local merge commit; remote feature ref `3d3c02a` is an ancestor of local HEAD, so no remote commit is omitted. Conflict and recovery are recorded; push follows after this resolution.
 - **5978-A5 claim:** A8-01's `tests/test_a8bcc84c_demo_safety.py` froze a mutable probe snapshot at `auth_ok=false`. The latest committed `data/demo/summary.json` now has `auth_ok=true` (HTTP 200), while `settled_total=4 < gate_min_settled=200` and gate remains `insufficient sample (4/200)`. The boolean assertion is stale and unrelated to the sample guard; replace it with a type/safety-invariant assertion so CI checks the gate rather than snapshot auth state. This is a test-only handoff after the A8-01 owner completed hours ago; no credential or API was accessed by this session.
 - **5978-A5 done:** identified that `auth_ok=false` was a stale snapshot assertion while the sample gate stayed insufficient at 4/200. The subsequent latest-main update from session `1bc058bd` adds a stronger conditional check: if auth succeeds, reconciliation fetches must succeed; if auth fails, the run must say `no signer`. This branch adopts that stronger upstream test rather than retaining a duplicate local assertion change. No external API or credential access. Targeted suite (audit + NBA + live console + demo safety) **24 passed**; final full suite **703 passed, 3 skipped, 15 subtests passed**. Site check passed as recorded above.
+## Session `arena/ba55a393-zencoryx3` — read-only drift audit (BA-4, 2026-12-18)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| BA-4 | Add a standalone read-only provenance drift audit for the capture, props board, live console, and every present console input; do not modify the already-merged atomic writer workflows or generated data | in progress | arena-ba55a393 | `scripts/verify_capture_dependents.py` (new), `tests/test_capture_dependents.py` (new), `.github/workflows/capture_dependents_audit.yml` (new), `reports/verification-2026-12-18-ba55a393.md` (new), this section |
+
+**Non-overlap / handoff:** PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) has
+already merged the atomic capture + props + console writer transaction. Earlier duplicate writer
+ drafts were abandoned. This BA-4 is deliberately read-only: it audits exact commit provenance and
+never commits, pushes, deploys, trades, or edits `kalshi_sports.yml`, `props_board.yml`, or generated
+JSON. Request to the owner of open PR #166: consider calling the same validator from that writer
+workflow after its integration; no writer file is edited here.
+
+**BA-4 local result (2026-12-18):** focused tests 6 passed; full suites 756 passed, 15 subtests
+passed. The committed-data audit intentionally fails closed on one observed mismatch:
+`live_console.json` demo_summary SHA-256 `8b7a6ba0…` versus `data/demo/summary.json` at observed
+base `ba0923f` hash `be6abb19…` (summary generated 22:54:25Z, console generated 22:47:43Z). The console/demo-writer
+owners must refresh the console and keep subsequent demo-summary updates aligned; this session did
+not edit generated data. See `reports/verification-2026-12-18-ba55a393.md` for exact hashes and the
+handoff. Draft PR [#180](https://github.com/itchywonton558-del/Zencoryx3/pull/180) is open and not
+merged; code-commit CI runs 50406024003 and 50406042826 passed, and documentation commit `419bc50`
+CI run 50406457314 passed (2m8s), with the known non-required Vercel build-rate-limit failure. Pages
+API later reported `built`; at 22:59:38Z newer main Pages runs 50406221103 (pending) and 50406172486
+(in progress) had not completed. A later check showed 50406172486 succeeded while 50406221103 was
+still running, so no final deployment or live-site success is claimed.
 
 ---
 
@@ -4455,3 +4480,33 @@ Claim recorded before work (per parallel-sessions protocol). Arena-assigned bran
 
 - PR #182 base advanced to `b3f0064` during checks. Merged latest main, preserved the incoming coordination record and this PR's merge/deploy record via union, and retained all session logs. Required CI reruns against the synchronized head.
 - Pre-push rebase after `b3f0064` again conflicted in the shared board while flattening an already-merged time/price research claim (`1c9faa6`). Aborted without losing merge commit `20e2967`; remote feature branch is an ancestor and push remains fast-forward. All incoming claims are preserved.
+
+### Session arena/f27e5815 — execution evidence audit
+
+Claim recorded before work. Scope limited to this report and this coordination section; no trading code, credentials, generated market data, or site navigation edited.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| F27-E1 | Audit committed demo execution artifacts; distinguish live-mode success from order/fill evidence and record limitations | done | arena/f27e5815 | `reports/verification-2026-12-18-f27e5815.md`, this section |
+
+No other session claim was found for these files. The report is based on existing JSON artifacts; no API calls or orders were made. Official source links are included for manual review, with explicit caveat that current page content was not independently fetched. The exposed Kalshi key was not used or reproduced.
+
+Verification: `python3 -m pipeline.cli check-site` passed (32 pages, 28/28 JSON parsed, 134 internal links, 18 data links, 0 secret-scan hits, ledger 23 entries, 8 preregistrations verified, gate honesty true). Full pytest was not run because system Python has no pytest and no `.venv` exists in this checkout; no dependencies installed.
+
+### Session arena/f27e5815 — read-only demo auth workflow
+
+Claim: implement a protected-`main` GitHub Actions workflow using only `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`, with a read-only GET balance probe and success/failure-only output. No order endpoints or secret values are included. GitHub Actions secret inventory query returned HTTP 403, so secret presence and authentication cannot be verified from this session; workflow execution must remain pending until repository Actions access is available.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| F27-A1 | Add Ed25519 demo read-only authentication probe, protected manual workflow, and mocked signature tests | done | arena/f27e5815 | `.github/workflows/kalshi_readonly_auth.yml`, `scripts/kalshi_readonly_auth_check.py`, `tests/test_kalshi_readonly_auth.py`, this section |
+
+Official endpoint provided by user: https://external-api.demo.kalshi.co/trade-api/v2. No live network request or authentication attempt has been made. The workflow dispatch is constrained to `refs/heads/main` so PR code cannot receive these secrets.
+
+F27-A1 verification: `.venv/bin/pytest tests/test_kalshi_readonly_auth.py -q` → 2 passed; Python compile passed; YAML parsed with BaseLoader and assertions confirmed `workflow_dispatch`, `main`-only execution, and expected setup. Signature is Ed25519 with base64 encoding. Secret inventory remains inaccessible (403), so the requested real auth outcome is **not established** and no workflow was run. The workflow is included in PR #161's branch; repository checks are still pending/failed as previously noted and the PR has not been merged.
+
+CI follow-up for PR #161 head `e2b9d42`: CI rerun [50403221690](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403221690) failed at full-suite tests. Local full-suite reproduction with repo requirements: **696 passed, 3 skipped, 15 subtests passed, 2 failed**. Failures are existing generated-capture mismatch (`tests/test_live_console.py::test_committed_console_matches_capture_schema`, capture timestamp 22:17Z vs console 06:13Z) and existing NBA collector fixture (`tests/test_nba_cdn.py::test_run_writes_verified_row`, expected 1 got 0); neither touches F27-A1 scope. Our focused auth tests pass. Do not merge until project CI is green. No authenticated check was performed because secret inventory access returned 403 and workflow is main-only.
+
+### Follow-up PR sync (605dda2)
+
+- PR #182 base advanced with a scheduled demo snapshot to `605dda2`. Merged latest main, preserving all audit integration records and upstream logs through union resolution; CI reruns on this synchronized head.
