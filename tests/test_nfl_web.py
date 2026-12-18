@@ -189,3 +189,17 @@ def test_name_matches_observed_short_vs_full():
     assert nfl_web._name_matches("Chargers", "Los Angeles Chargers")
     assert nfl_web._name_matches("Vikings", "Minnesota Vikings")
     assert not nfl_web._name_matches("Patriots", "Minnesota Vikings")
+
+
+@pytest.mark.skipif(not GAME_FLIGHT_FINAL.exists(),
+                    reason="no verbatim final-game flight capture yet")
+def test_game_flight_rejects_foreign_game_book():
+    # Observed failure mode: every week-14 game page also embeds the
+    # just-finished TNF game's gameBookUrl — a naive first-match returned
+    # the 49ers book for all 15 games. The team + date filters must reject
+    # it when the schedule entry is a different game.
+    text = GAME_FLIGHT_FINAL.read_text(encoding="utf-8", errors="ignore")
+    info = nfl_web.parse_game_flight(text, teams=["Vikings", "Patriots"],
+                                     date="2026-12-10")
+    assert info["game_book_url"] is None
+    assert info["phase"] is None
