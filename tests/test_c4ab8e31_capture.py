@@ -6,6 +6,7 @@ committed capture/feed bytes do not change.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,11 @@ CAPTURE = ROOT / "docs" / "data" / "kalshi_sports.json"
 LIVE_FEED = ROOT / "docs" / "data" / "live" / "markets.json"
 LIVE_JS = ROOT / "docs" / "assets" / "js" / "live.js"
 WORKFLOW = ROOT / ".github" / "workflows" / "kalshi_sports.yml"
+SPEC = importlib.util.spec_from_file_location(
+    "c4_kalshi_sports", ROOT / "scripts" / "kalshi_sports.py"
+)
+ks = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(ks)
 
 
 def _run(command: list[str], *, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
@@ -46,6 +52,48 @@ def _fixture(tmp_path: Path) -> Path:
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert json.loads(out.read_text())["data_class"] == "SYNTHETIC"
     return out
+
+
+def _ranked_markets(leagues: list[str]) -> list[dict[str, str]]:
+    # Already in the capture's descending upcoming/volume rank order.
+    return [
+        {"ticker": f"{league}-{index}", "league": league}
+        for index in range(3)
+        for league in leagues
+    ]
+
+
+def test_bounded_selection_reserves_each_available_core_league() -> None:
+    leagues = ["wnba", "nfl", "ncaaf", "nba", "ncaawb", "ncaab"]
+    selected, shortfalls = ks.select_bounded_markets(_ranked_markets(leagues), limit=7)
+    assert len(selected) == 7
+    assert len({row["ticker"] for row in selected}) == 7
+    assert {row["league"] for row in selected[:5]} == set(ks.CORE_LEAGUES)
+    assert shortfalls == []
+    # WNBA is optional and cannot displace a requested core league.
+    assert "wnba" not in {row["league"] for row in selected[:5]}
+
+
+def test_bounded_selection_reports_absence_and_never_invents_rows() -> None:
+    selected, shortfalls = ks.select_bounded_markets(
+        _ranked_markets(["nfl", "ncaaf", "nba"]), limit=12
+    )
+    assert len(selected) == 9
+    assert set(shortfalls) == {"ncaab", "ncaawb"}
+    assert all(row["league"] in {"nfl", "ncaaf", "nba"} for row in selected)
+
+
+def test_bounded_selection_enforces_small_caps_and_zero() -> None:
+    selected, shortfalls = ks.select_bounded_markets(
+        _ranked_markets(list(ks.CORE_LEAGUES)), limit=2
+    )
+    assert len(selected) == 2
+    assert len(shortfalls) == 3
+    empty, empty_shortfalls = ks.select_bounded_markets(
+        _ranked_markets(list(ks.CORE_LEAGUES)), limit=0
+    )
+    assert empty == []
+    assert empty_shortfalls == list(ks.CORE_LEAGUES)
 
 
 def test_both_remote_feed_tiers_require_live_data_class() -> None:
