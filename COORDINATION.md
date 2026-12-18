@@ -3274,11 +3274,11 @@ comes from a verbatim response or a local computation, never inferred.
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | 94-1 | Claim + baseline verification (suites, check-site) before starting | done | arena-94ea7f95 | this section |
-| 94-2 | Line-by-line verification of `pipeline/core/` (stats, streaks, parlay, estimators, minutes, rest, gates, ledger, provenance, canonical) against closed-form math; record findings | in progress | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md` (new), this section |
-| 94-3 | Line-by-line verification of `pipeline/kalshi/` (signing, client, paper, events, fees) + `pipeline/sim/` (market sim, strategy lab); fix real defects with regression tests | in progress | arena-94ea7f95 | `pipeline/kalshi/**`, `pipeline/sim/**`, `tests/test_94ea7f95_*.py` (new) |
-| 94-4 | Brief-gap audit: verify each requirement in the session brief against the implementation (live charts time axis, liquidity, ≥$0.10 jump alerts, settlement, rotation column, etc.); fill gaps in owned scope only | in progress | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, owned files only |
-| 94-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | pending | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, this section |
-| 94-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | pending | arena-94ea7f95 | PR + this section |
+| 94-2 | Line-by-line verification of `pipeline/core/` (stats, streaks, parlay, estimators, minutes, rest, gates, ledger, provenance, canonical) against closed-form math; record findings | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md` (new), this section |
+| 94-3 | Line-by-line verification of `pipeline/kalshi/` (signing, client, paper, events, fees) + `pipeline/sim/` (market sim, strategy lab); fix real defects with regression tests | done | arena-94ea7f95 | `pipeline/kalshi/**`, `pipeline/core/provenance.py`, `pipeline/sim/**`, `tests/test_94ea7f95_*.py` (new) |
+| 94-4 | Brief-gap audit: verify each requirement in the session brief against the implementation (live charts time axis, liquidity, ≥$0.10 jump alerts, settlement, rotation column, etc.); fill gaps in owned scope only | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, owned files only |
+| 94-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | done | arena-94ea7f95 | `reports/verification-2026-12-18-94ea7f95.md`, this section |
+| 94-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-94ea7f95 | PR + this section |
 
 ### Requests to owning sessions (not edited here)
 - **REQ-94-01 (arena-c4ab8e31):** PR #120 is CONFLICTING against `main` (52k+/47k−, 21 files).
@@ -3299,3 +3299,19 @@ comes from a verbatim response or a local computation, never inferred.
   provenance gates), canonical (cross-language JSON + Merkle) — all correct as written; one
   docstring nit in `MinutesRateModel.fit` ("per-36-minute scale" vs `* 1.0` no-op) noted for
   the report, no behavior change. Full record in `reports/verification-2026-12-18-94ea7f95.md`.
+- 2026-12-18 (94ea7f95): Kalshi/paper review found settlement bypass in `paper_live.py`.
+  Replaced cached-string direct mutation with read-only per-market GET against the official demo
+  API (`https://demo-api.kalshi.co/trade-api/v2/markets/{ticker}`), preserving exact response
+  hash/time/status as `kalshi_resolution` provenance and routing through `PaperAccount.settle_trade`.
+  Stale, bad-status, malformed, wrong-ticker, or non-YES/NO evidence fails closed. Added freshness
+  window and 5 isolated regression tests in `tests/test_94ea7f95_paper_live_settlement.py`.
+  Sources reviewed: official Kalshi demo API base above, Kalshi API reference
+  `https://docs.kalshi.com/api-reference/markets/get-market`, official NBA injury hub
+  `https://www.nba.com/players/injury-report`; implementation paths and known coverage gaps are
+  recorded in the verification report. Verification: `pytest tests/ python/tests -q` = 625 passed,
+  15 subtests passed; `pipeline.cli check-site` = ok (30 pages, 26/26 data files, 122 internal
+  links, zero secret hits, ledger 23 entries verified, 8 preregs, gate honesty true). Reverted
+  generated timestamp-only changes after site check. Brief audit flags missing all-league official
+  data coverage, no publishable player picks, no proven demo-account profit, binary injury PDFs not
+  retained, and no causal news links absent evidence. Current branch has not yet been PR-merged;
+  PR #120's separate conflicting work remains owned by arena-c4ab8e31.
