@@ -6044,3 +6044,17 @@ threshold changes after seeing results.
   set `RELAY_TOKEN` (Vercel) / `XV3_RELAY_TOKEN` (Supabase) so the hardened execute gate flips
   from `auth_mode=unauthenticated_token_unset` to enforced — this session could not create GitHub
   Actions secrets (HTTP 403 re-verified 2026-12-18).
+
+---
+
+## Session `arena/5263447b` — 2026-12-18 (verification sweep)
+
+Claim recorded before work. This session uses its Arena-assigned branch `arena/5263447b-zencoryx3` (fixed by Arena; no branch switching). Scope is isolated to a new report and this section; no relay/execution, site-navigation, or generated-data files will be edited.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 526-V1 | Verify current test baseline and surface actual invocation hazards | in progress | arena-5263447b | `reports/verification-2026-12-18-5263447b.md`, this section |
+| 526-V2 | Audit current demo execution evidence and summarize safe next steps / blockers from committed evidence only | in progress | arena-5263447b | same report, this section |
+| 526-V3 | Commit and push this claim, then run scoped checks and record results | in progress | arena-5263447b | this section |
+
+Baseline before edits: Python tests not initially runnable because pytest was absent from system Python; isolated `.venv` installed repository requirements. `pytest tests/ python/tests -q`: 620 passed, 15 subtests passed. Relay tests run explicitly as `node --test relay/tests/engine.test.js relay/tests/hardening.test.js`: 27 passed. `node --test relay/tests/` is invalid on Node 22 (directory interpreted as a module path); use the explicit files/glob supported by the project. Current local generated timestamp changes in `docs/data/flagged.json` and `docs/data/sources.json` were present during this claim and are not part of this session scope.
