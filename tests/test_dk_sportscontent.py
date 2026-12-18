@@ -493,3 +493,57 @@ def test_from_file_mode_requires_file_and_league(tmp_path):
     assert dk.main(["--mode", "from-file", "--verification", ver]) == 2
     assert dk.main(["--mode", "from-file", "--file", "x", "--league", "nope",
                     "--verification", ver]) == 2
+
+
+# --------------------------------------------------------------------------------------
+# auto channel: measured priority order, first success wins
+# --------------------------------------------------------------------------------------
+
+def test_auto_fetcher_prefers_the_channel_that_works(monkeypatch):
+    order = []
+
+    def node_ok(url, ua):
+        order.append("node")
+        return dk.FetchResult(url, True, 200, b"{}", None, channel="node-fetch-chrome156")
+
+    def curl_ok(url, ua):
+        order.append("curl")
+        return dk.FetchResult(url, True, 200, b"{}", None, channel="curl-chrome156")
+
+    monkeypatch.setattr(dk, "CHANNELS", {
+        "python-urllib-chrome131": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403"),
+        "python-urllib-chrome156": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403"),
+        "curl-chrome156": curl_ok,
+        "node-fetch-chrome156": node_ok,
+    })
+    res = dk.auto_fetcher("https://example.invalid/x")
+    assert res.ok is True
+    assert res.channel == "node-fetch-chrome156"
+    assert order == ["node"]  # nothing after the first success was called
+
+
+def test_auto_fetcher_walks_the_priority_order_and_reports_every_failure(monkeypatch):
+    monkeypatch.setattr(dk, "CHANNELS", {
+        "python-urllib-chrome131": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied"),
+        "python-urllib-chrome156": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied"),
+        "curl-chrome156": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied"),
+        "node-fetch-chrome156": lambda url, ua: dk.FetchResult(url, False, 403, None, "HTTP 403: Access Denied"),
+    })
+    res = dk.auto_fetcher("https://example.invalid/x")
+    assert res.ok is False
+    assert "all channels blocked" in res.error
+    assert len(res.channel_errors) == len(dk.CHANNEL_PRIORITY)
+    # measured order: node first (it is the one that answered 200 on the runner)
+    assert dk.CHANNEL_PRIORITY[0] == "node-fetch-chrome156"
+
+
+def test_capture_without_explicit_fetcher_records_the_channel_used(monkeypatch):
+    def node_ok(url, ua):
+        return dk.FetchResult(url, True, 200, json.dumps(fixture_doc()).encode(), None,
+                              channel="node-fetch-chrome156",
+                              retrieved_at="2026-12-18T23:00:00Z")
+    monkeypatch.setattr(dk, "CHANNELS", {"node-fetch-chrome156": node_ok})
+    cap = dk.capture_leagues(["nba"], now="2026-12-18T23:00:00Z")
+    assert cap["channels_used"] == ["node-fetch-chrome156"]
+    assert cap["leagues"]["nba"]["channel"] == "node-fetch-chrome156"
+    assert "node-fetch-chrome156" in cap["capture_channel"]

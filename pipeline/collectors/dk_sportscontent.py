@@ -109,6 +109,8 @@ class FetchResult:
     body: bytes | None = None
     error: str | None = None
     retrieved_at: str = field(default_factory=utc_now)
+    channel: str | None = None          # which CHANNEL served this result
+    channel_errors: list[str] = field(default_factory=list)  # attempts that failed first
 
 
 def fetch_url(url: str, *, timeout: float = 25.0, user_agent: str = DEFAULT_UA) -> FetchResult:
@@ -304,8 +306,12 @@ def capture_leagues(
     site: str = SITE,
     now: str | None = None,
 ) -> dict[str, Any]:
-    """Fetch and parse each requested league. Raises if ANY league fails (fail-closed)."""
-    fetch = fetcher or fetch_url
+    """Fetch and parse each requested league. Raises if ANY league fails (fail-closed).
+
+    With no explicit ``fetcher`` the measured :data:`CHANNEL_PRIORITY` is used
+    (Node's fetch first — the only client Akamai answered 200 from a runner).
+    """
+    fetch = fetcher or auto_fetcher
     wanted = list(keys) if keys else list(LEAGUES)
     unknown = [k for k in wanted if k not in LEAGUES]
     if unknown:
@@ -331,14 +337,19 @@ def capture_leagues(
             doc_sha256=sha256_hex(result.body),
         )
         leagues[key]["http_status"] = result.status
+        leagues[key]["channel"] = getattr(result, "channel", None) or None
+        leagues[key]["channel_errors"] = list(getattr(result, "channel_errors", []) or [])
 
+    channels_used = sorted({v["channel"] for v in leagues.values() if v.get("channel")})
     return {
         "schema": SCHEMA,
         "data_class": "OBSERVED",
         "site": site,
         "host": HOST,
         "captured_at": captured_at,
-        "capture_channel": "public logged-out GET (no credentials)",
+        "capture_channel": "public logged-out GET (no credentials); channels used: "
+                           + (", ".join(channels_used) or "unknown"),
+        "channels_used": channels_used,
         "leagues": leagues,
     }
 
@@ -475,6 +486,35 @@ CHANNELS: dict[str, Any] = {
     "curl-chrome156": lambda url, ua: _fetch_curl(url, ua),
     "node-fetch-chrome156": lambda url, ua: _fetch_node(url, ua),
 }
+
+# Measured on a GitHub-hosted ubuntu-latest runner, 2026-12-18
+# (data/verification/dk_channels_20261218T232648Z.json): Akamai answered
+# 403 Access Denied to python urllib (Chrome 131 AND 156) and to curl, but
+# 200 (79,195 bytes) to Node's built-in fetch with the Chrome 156 UA — the
+# block follows the TLS/HTTP client stack, not just the User-Agent string.
+# Capture therefore tries this order and records which channel served each league.
+CHANNEL_PRIORITY = ("node-fetch-chrome156", "curl-chrome156",
+                    "python-urllib-chrome156", "python-urllib-chrome131")
+
+
+def auto_fetcher(url: str) -> FetchResult:
+    """Try channels in measured preference order; record why each attempt failed."""
+    errors: list[str] = []
+    for name in CHANNEL_PRIORITY:
+        fn = CHANNELS.get(name)
+        if fn is None:
+            continue
+        res = fn(url, CHANNEL_UA.get(name, UA_CHROME_156))
+        if res.ok:
+            res.channel = name
+            res.channel_errors = list(errors)
+            return res
+        errors.append(f"{name}: {res.error}")
+    last = FetchResult(url, False, None, None,
+                       "all channels blocked: " + " | ".join(errors))
+    last.channel = None
+    last.channel_errors = errors
+    return last
 CHANNEL_UA = {
     "python-urllib-chrome131": UA_CHROME_131,
     "python-urllib-chrome156": UA_CHROME_156,
@@ -637,9 +677,11 @@ def write_daily(capture: dict[str, Any], out_dir: str, *, max_captures: int = 48
             pass
     meta = {
         "captured_at": capture.get("captured_at"),
+        "channels_used": capture.get("channels_used"),
         "leagues": {
             k: {"source_url": v.get("source_url"), "retrieved_at": v.get("retrieved_at"),
                 "doc_sha256": v.get("doc_sha256"), "http_status": v.get("http_status"),
+                "channel": v.get("channel"),
                 "counts": v.get("counts")}
             for k, v in capture.get("leagues", {}).items()
         },
@@ -678,8 +720,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="DraftKings sportscontent capture")
     parser.add_argument("--mode", choices=("capture", "probe", "channels", "from-file"),
                         default="capture")
-    parser.add_argument("--channel", default="",
-                        help="channel for capture mode (see CHANNELS); default python-urllib-chrome131")
+    parser.add_argument("--channel", default="auto",
+                        help="channel for capture mode: 'auto' (default; measured "
+                             "CHANNEL_PRIORITY) or a CHANNELS key")
     parser.add_argument("--file", default="",
                         help="from-file mode: path to a saved sportscontent document")
     parser.add_argument("--league", default="",
@@ -798,7 +841,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     fetcher = None
-    if args.channel:
+    if args.channel and args.channel != "auto":
         if args.channel not in CHANNELS:
             print(f"unknown channel {args.channel!r}; known: {sorted(CHANNELS)}", file=sys.stderr)
             return 2
@@ -823,11 +866,13 @@ def main(argv: list[str] | None = None) -> int:
         "kind": "capture_record",
         "captured_at": capture["captured_at"],
         "site": args.site,
+        "channels_used": capture.get("channels_used"),
         "daily_file": daily_path,
         "history": history_stats,
         "leagues": {
             k: {"source_url": v["source_url"], "retrieved_at": v["retrieved_at"],
                 "doc_sha256": v["doc_sha256"], "http_status": v.get("http_status"),
+                "channel": v.get("channel"),
                 "counts": v["counts"]}
             for k, v in capture["leagues"].items()
         },
