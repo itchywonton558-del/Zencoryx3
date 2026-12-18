@@ -122,6 +122,58 @@ def _payload_schema_valid(kind: str, payload: Any) -> bool:
     return isinstance(payload.get("candlesticks"), list)
 
 
+def _coverage_values(kind: str, payload: Any) -> dict[str, Any]:
+    """Count raw levels/points without interpreting prices or filling missing data."""
+    if kind == "orderbook":
+        book = None
+        if isinstance(payload, dict):
+            candidate = payload.get("orderbook") or payload.get("orderbook_fp")
+            if isinstance(candidate, dict):
+                book = candidate
+        levels = (
+            {key: len(value) for key, value in book.items() if isinstance(value, list)}
+            if book is not None
+            else None
+        )
+        return {
+            "levels_by_raw_field": levels,
+            "total_levels": sum(levels.values()) if levels is not None else None,
+        }
+    candles = payload.get("candlesticks") if isinstance(payload, dict) else None
+    if not isinstance(candles, list):
+        return {"points": None, "min_end_period_ts": None, "max_end_period_ts": None}
+    timestamps = [
+        row.get("end_period_ts")
+        for row in candles
+        if isinstance(row, dict)
+        and isinstance(row.get("end_period_ts"), (int, float))
+        and not isinstance(row.get("end_period_ts"), bool)
+    ]
+    return {
+        "points": len(candles),
+        "min_end_period_ts": min(timestamps) if timestamps else None,
+        "max_end_period_ts": max(timestamps) if timestamps else None,
+    }
+
+
+def _append_coverage(
+    detail: dict[str, Any],
+    kind: str,
+    record: dict[str, Any],
+    payload: Any,
+) -> None:
+    row = {
+        "kind": kind,
+        "http_status": record["status"],
+        "source_sequence": record["sequence"],
+        "source_response": record["file"],
+        "source_url": record["url"],
+        "source_sha256": record["sha256"],
+    }
+    row.update(_coverage_values(kind, payload))
+    detail.setdefault("coverage", []).append(row)
+
+
 def _validate_request_path(
     path: str,
     kind: str,
@@ -450,7 +502,7 @@ def run_capture(
             route_series = detail["series_ticker"]
             basis = detail["series_ticker_basis"]
             quoted_ticker = urllib.parse.quote(ticker, safe="")
-            client.get(
+            _status, payload, record = client.get(
                 f"/markets/{quoted_ticker}/orderbook",
                 {"depth": 10},
                 kind="orderbook",
@@ -458,8 +510,9 @@ def run_capture(
                 ticker=ticker,
                 series_basis=basis,
             )
+            _append_coverage(detail, "orderbook", record, payload)
             path = f"/series/{quoted_series}/markets/{quoted_ticker}/candlesticks"
-            client.get(
+            _status, payload, record = client.get(
                 path,
                 {"period_interval": 1, "start_ts": end_ts - fine_hours * 3600, "end_ts": end_ts},
                 kind="candlesticks_fine",
@@ -467,7 +520,8 @@ def run_capture(
                 ticker=ticker,
                 series_basis=basis,
             )
-            client.get(
+            _append_coverage(detail, "candlesticks_fine", record, payload)
+            _status, payload, record = client.get(
                 path,
                 {"period_interval": 60, "start_ts": end_ts - coarse_hours * 3600, "end_ts": end_ts},
                 kind="candlesticks_coarse",
@@ -475,6 +529,7 @@ def run_capture(
                 ticker=ticker,
                 series_basis=basis,
             )
+            _append_coverage(detail, "candlesticks_coarse", record, payload)
 
     if len(client.records) > request_bound:
         raise RuntimeError("internal request bound exceeded")
@@ -487,6 +542,24 @@ def run_capture(
     complete = bool(client.records) and all(
         record["status"] == 200 and record["json_valid"] and record["schema_valid"]
         for record in client.records
+    )
+    coverage_rows = [row for detail in details for row in detail.get("coverage", [])]
+    orderbooks_with_levels = sum(
+        row["kind"] == "orderbook" and (row.get("total_levels") or 0) > 0
+        for row in coverage_rows
+    )
+    fine_with_points = sum(
+        row["kind"] == "candlesticks_fine" and (row.get("points") or 0) > 0
+        for row in coverage_rows
+    )
+    coarse_with_points = sum(
+        row["kind"] == "candlesticks_coarse" and (row.get("points") or 0) > 0
+        for row in coverage_rows
+    )
+    candlestick_points = sum(
+        (row.get("points") or 0)
+        for row in coverage_rows
+        if row["kind"] in {"candlesticks_fine", "candlesticks_coarse"}
     )
     summary = {
         "schema": CAPTURE_SCHEMA,
@@ -529,6 +602,11 @@ def run_capture(
             "detail_candidates": detail_candidates,
             "detail_selected": detail_selected,
             "detail_truncated": detail_candidates - detail_selected,
+            "detail_coverage_rows": len(coverage_rows),
+            "orderbooks_with_levels": orderbooks_with_levels,
+            "fine_candlesticks_with_points": fine_with_points,
+            "coarse_candlesticks_with_points": coarse_with_points,
+            "candlestick_points": candlestick_points,
             "warnings": client.warning_events,
             "warning_groups": len(client.warnings),
         },
@@ -745,6 +823,61 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
                 or record.get("series_ticker_basis") != basis
             ):
                 raise ValueError("detail request routing basis is inconsistent")
+        coverage = detail.get("coverage")
+        if "detail_coverage_rows" not in counts and coverage is None:
+            continue  # additive coverage fields were absent in earlier /2 captures
+        if not isinstance(coverage, list) or len(coverage) != 3:
+            raise ValueError("selected detail must have three coverage rows")
+        records_by_sequence = {record["sequence"]: record for record in detail_records}
+        if Counter(row.get("kind") for row in coverage) != expected_detail_kinds:
+            raise ValueError("coverage kinds are inconsistent")
+        for row in coverage:
+            record = records_by_sequence.get(row.get("source_sequence"))
+            if record is None or row.get("kind") != record.get("kind"):
+                raise ValueError("coverage source sequence is inconsistent")
+            for coverage_field, record_field in (
+                ("http_status", "status"),
+                ("source_response", "file"),
+                ("source_url", "url"),
+                ("source_sha256", "sha256"),
+            ):
+                if row.get(coverage_field) != record.get(record_field):
+                    raise ValueError(f"coverage provenance mismatch: {coverage_field}")
+            payload = None
+            if record.get("file"):
+                try:
+                    payload = json.loads((root / record["file"]).read_bytes())
+                except (json.JSONDecodeError, UnicodeDecodeError):
+                    payload = None
+            expected_coverage = _coverage_values(record["kind"], payload)
+            for field, value in expected_coverage.items():
+                if row.get(field) != value:
+                    raise ValueError(f"coverage value mismatch: {field}")
+    if "detail_coverage_rows" in counts:
+        coverage_rows = [row for detail in details for row in detail["coverage"]]
+        recomputed = {
+            "detail_coverage_rows": len(coverage_rows),
+            "orderbooks_with_levels": sum(
+                row["kind"] == "orderbook" and (row.get("total_levels") or 0) > 0
+                for row in coverage_rows
+            ),
+            "fine_candlesticks_with_points": sum(
+                row["kind"] == "candlesticks_fine" and (row.get("points") or 0) > 0
+                for row in coverage_rows
+            ),
+            "coarse_candlesticks_with_points": sum(
+                row["kind"] == "candlesticks_coarse" and (row.get("points") or 0) > 0
+                for row in coverage_rows
+            ),
+            "candlestick_points": sum(
+                (row.get("points") or 0)
+                for row in coverage_rows
+                if row["kind"] in {"candlesticks_fine", "candlesticks_coarse"}
+            ),
+        }
+        for field, value in recomputed.items():
+            if counts.get(field) != value:
+                raise ValueError(f"coverage total mismatch: {field}")
     return {
         "ok": True,
         "integrity": "manifest-and-raw-bytes-consistent",
@@ -753,6 +886,7 @@ def verify_capture(output_dir: str | Path) -> dict[str, Any]:
         "raw_bytes": raw_bytes,
         "schema_valid_responses": valid_schema_responses,
         "detail_rows_verified": len(details),
+        "coverage_rows_verified": sum(len(detail.get("coverage", [])) for detail in details),
         "warning_events": counts["warnings"],
         "external_truth_verified": False,
         "exhaustive": False,

@@ -4998,8 +4998,8 @@ normally. No files were changed during that investigation.
 |---|---|---|---|---|
 | B-1 | Sync, read the board, avoid active scopes, and run baseline verification | done at `bf52fd8`: 860 passed, 4 skipped, 15 subtests passed | arena-beb60113 | this section only |
 | B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | attempted; **authentication UNMEASURED** after two GitHub HTTP 403 dispatch rejections and no created run | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
-| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | offline implementation done; first runner capture pending branch-scoped push after manual API dispatch returned 404 | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
-| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | in progress; branch pushed at `90e2a3f`; newest full run has one pre-existing shared-artifact failure; merge blocked pending green CI | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | in progress; `/1` and `/2` raw captures verified; `/2` has 10 details but only 2 nonempty candlestick pairs; bounded cap-5 coverage run pending | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
+| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | in progress; PR #201 open; latest completed local full suite 904 passed at `870b1b5`; current candidate 21 focused tests green in clean venv; current-head CI/Pages pending | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
 
 Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
 generated feeds, existing strategies, or other sessions' files. The first authenticated action must be the read-only
@@ -5008,9 +5008,9 @@ account balances, positions, fills, or response bodies. Public capture is separa
 league classification remains `UNVERIFIED`; no value is inferred from a ticker. The chat-exposed key remains
 compromised: live order placement is blocked until rotation is proven and separately claimed. No profitability claim.
 
-Cross-scope requests, not edits: PR #186 owns time×price robustness analysis; PR #187 owns five-league morning
-props; PR #162 owns NCAA/NFL feed normalization; PRs #150/#161 own independent audits. This session supplies raw
-session-owned evidence for those owners and does not duplicate their analysis or publish picks.
+Cross-scope requests, not edits: the shared robustness/input mismatch reported here and by PR #192 was repaired on
+main `d60b5a4`; no duplicate fix was made. Other owners' strategies, feeds, navigation, and generated files remain
+untouched. This session supplies raw session-owned evidence and does not duplicate their analysis or publish picks.
 
 ### beb60113 evidence log
 - Baseline at `bf52fd80d3f4728163a3ad04578aefffc6632a9c`: `.venv/bin/python -m pytest tests/ python/tests -q`
@@ -5049,3 +5049,22 @@ session-owned evidence for those owners and does not duplicate their analysis or
   workflow now adds a push trigger restricted to `arena/beb60113-zencoryx3` and only its three code paths, while
   retaining manual dispatch. There is no schedule, credential, account/order path, or data-path trigger; capture
   commits use `[skip ci]`. This avoids merging a red PR merely to register the workflow.
+- Public capture run `50411603474` completed all steps and committed `/1` raw evidence. The original verifier
+  recomputed 40 files/9,271,768 bytes with 35 schema-valid responses and 5 candidate 404s. It retained
+  `complete:false` and zero details after the old selector conflated absent `series_ticker` with missing `ticker`.
+- Public capture run `50412338316` completed all steps and committed `/2` raw evidence at `29a543c`. The `/2`
+  verifier recomputed 70 files/9,367,932 bytes, 65 schema-valid responses, 10 details and all 30 detail requests.
+  There were 5 candidate 404s, 1,626 eligible details, 10 selected and 1,616 unselected; `complete:false` and
+  `exhaustive:false` remain. Direct raw inspection found 2/10 order books with levels, 2/10 fine and 2/10 coarse
+  candlesticks nonempty (454 total points); empty arrays were not represented as data.
+- CI run `50412338388` exited 2 during pytest collection. The runner installed only `requirements.txt`, while the
+  local venv also had manually installed PyYAML and the new test imported `yaml`. Raw log download was blocked, so
+  no unobserved error text is quoted. The test-only YAML dependency was removed; **21 focused tests passed in a
+  clean temporary venv with PyYAML confirmed absent**. Current-head CI must still be observed before merge.
+- Main `d60b5a4e19be71801c1bb0d90194c6d76b02ed6d` repaired the shared robustness hash (actual and declared now
+  both `477b84c4…`). At rebased head `870b1b5a80ff271dab079b050c16fe269617d309`, the full suite returned **904
+  passed, 4 skipped, 15 subtests passed in 92.69s**. Seven generated outputs drifted and were restored, not committed.
+- The current candidate adds raw level/point coverage counts with independent recomputation and raises only the
+  workflow's first-returned detail cap from 1 to 5 per series (no price/volume ranking). This cap-5 run has not yet
+  executed. PR: https://github.com/itchywonton558-del/Zencoryx3/pull/201. No auth success, official final, pick,
+  order, profitability, causal link, or Pages deployment is claimed.

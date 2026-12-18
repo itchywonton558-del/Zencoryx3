@@ -1,91 +1,123 @@
 # Session `arena-beb60113`: read-only evidence capture
 
-Updated: 2026-12-18T23:33:32Z
+Updated: 2026-12-18T23:45:39Z
 Branch: `arena/beb60113-zencoryx3`
 Assigned base: `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`
+PR: [#201](https://github.com/itchywonton558-del/Zencoryx3/pull/201)
 
 ## Status that can be stated without inference
 
 - **Kalshi authentication success: UNMEASURED.** GitHub rejected the initial workflow dispatch and the single
-  permitted retry with HTTP 403 before creating a run. The Actions HTML showed no run on this assigned branch.
-  No Kalshi authentication request, account-balance value, order, fill, or position was obtained. Other branches'
-  auth artifacts are not evidence for this branch.
-- **Live public capture: NOT YET RUN.** The implementation and offline regressions exist, but no live response is
-  represented as captured. The workflow must produce and verify raw evidence before any data commit. Manual API
-  dispatch returned GitHub HTTP 404 because the new workflow was absent from the default branch; no run or Kalshi
-  request resulted. A branch/path-scoped push trigger was added rather than merging a red PR just to register it.
-- **Newest full-suite result:** at rebased head `90e2a3fe5b62090bdf15caa0dd8dded0cbb44529`, the full suite returned
-  **897 passed, 5 skipped, 15 subtests passed, 1 failed in 88.66s**. The failure is a pre-existing `origin/main`
-  mismatch between `data/marketlab/resolutions.json` (actual SHA-256 `477b84c4…`) and the robustness document's
-  declared input hash (`2abf4ebc…`). Direct hashing of both `origin/main` blobs confirmed it. Those files are outside
-  this session's scope; PR #192's owner had already flagged the shared issue. Merge remains blocked pending green CI.
-- **Offline focused verification: 19 passed** at hardened code head
-  `ceda3da3c5e3c52863f71edb03108c3219058b07`.
-- **Full verification at that same code head:** `.venv/bin/python -m pytest tests/ python/tests -q` returned
-  **887 passed, 4 skipped, 15 subtests passed in 85.78s**. The rebase onto `origin/main` `7bd4e38` preserved the
-  incoming board; only the first board append conflicted and was resolved as a union. The five known generated
-  snapshots drifted during testing and were restored at 2026-12-18T23:30:10Z.
-- **Baseline:** at `bf52fd80d3f4728163a3ad04578aefffc6632a9c`, the full command
-  `.venv/bin/python -m pytest tests/ python/tests -q` returned 860 passed, 4 skipped, and 15 subtests passed in
-  86.16 seconds. Generated snapshot drift was restored rather than committed.
+  permitted retry with HTTP 403 before creating a run. No Kalshi authentication request, account-balance value,
+  order, fill, or position was obtained. Other branches' auth artifacts are not evidence for this branch.
+- **Two public demo captures have run.** Both workflow runs completed their raw capture, independent verification,
+  artifact upload, and commit steps. Neither run used credentials or placed an order. Both summaries say
+  `complete:false` and `exhaustive:false`; workflow success is not full-coverage or profitability evidence.
+- **Current candidate tree:** 21 focused tests passed both in `.venv` and in a clean temporary venv installed only
+  from `requirements.txt`; `PyYAML` was confirmed absent in the clean venv. The test-only YAML import was removed
+  rather than editing out-of-scope requirements. A new full-suite result will be recorded only after it runs.
+- **Latest completed full suite:** at `870b1b5a80ff271dab079b050c16fe269617d309`, after main repaired the shared
+  robustness-input hash, `.venv/bin/python -m pytest tests/ python/tests -q` returned **904 passed, 4 skipped, 15
+  subtests passed in 92.69s**. Generated test drift was restored, including the two newer trade-analytics outputs.
 - No pick, official sports final, strategy validation, trade, profit, or causal price-jump explanation is claimed.
+
+## Source-linked capture ledger
+
+Each row links the exact raw summary and the GitHub Actions run. Byte/digest verification establishes internal
+consistency only; it does not establish external truth or nonempty market coverage.
+
+| Capture | Raw evidence and run | Verified result | Coverage and irregularities |
+|---|---|---|---|
+| `/1`, 2026-12-18T23:36:49Z | [summary](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/beb60113-zencoryx3/data/session_beb60113/captures/20261218T233649Z/capture_summary.json) · [run 50411603474](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411603474) | Original verifier: 40 records/files, 9,271,768 bytes, 35 schema-valid responses; raw consistency OK | 35 HTTP 200 and 5 HTTP 404; zero details. The old selector incorrectly treated absent `series_ticker` as missing `ticker`. Retained as a flagged historical partial capture, not used for price analysis. |
+| `/2`, 2026-12-18T23:42:20Z | [summary](https://github.com/itchywonton558-del/Zencoryx3/blob/arena/beb60113-zencoryx3/data/session_beb60113/captures/20261218T234220Z/capture_summary.json) · [run 50412338316](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412338316) | `/2` verifier: 70 records/files, 9,367,932 bytes, 65 schema-valid responses, 10 detail rows and all 30 detail requests; raw consistency OK | 65 HTTP 200 and 5 HTTP 404; 10 of 1,626 eligible details selected, 1,616 unselected. Manual raw inspection found 2/10 order books with levels, 2/10 fine and 2/10 coarse candlesticks nonempty, totaling 454 points. Empty arrays remain empty. |
+
+The five candidate metadata 404s in both captures were `KXNBATHREES`, `KXNFLRUSHYDS`, `KXNFLRECEPTIONS`,
+`KXNCAABPTS`, and `KXNCAAWBPTS`. A 404 at retrieval time is not proof that a series never existed or that no games
+were scheduled. The next bounded run raises only the workflow's first-returned detail cap from one to five per
+series; it does not rank by price/volume and will record raw level/point counts automatically.
+
+## Verification and CI history
+
+- Baseline `bf52fd80d3f4728163a3ad04578aefffc6632a9c`: **860 passed, 4 skipped, 15 subtests passed in 86.16s**.
+- Hardened code head `ceda3da3c5e3c52863f71edb03108c3219058b07`: **887 passed, 4 skipped, 15 subtests passed in
+  85.78s**, plus 19 focused tests at that stage.
+- Head `90e2a3fe5b62090bdf15caa0dd8dded0cbb44529`: **897 passed, 5 skipped, 15 subtests passed, 1 failed**. The
+  failure was a shared robustness-document/input hash mismatch. Direct `origin/main` blob hashing confirmed it;
+  PR #192's owner had also flagged it. This is historical, not the current result.
+- Main `d60b5a4e19be71801c1bb0d90194c6d76b02ed6d` subsequently made the resolutions blob and declared hash equal
+  (`477b84c4…`). The 904-test green result above was run after that repair.
+- CI run [50412338388](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412338388) exited 2 during
+  pytest collection. The runner installed only `requirements.txt`, while the local venv also contained manually
+  installed `PyYAML`, and the new test imported `yaml`. Raw log download was blocked, so no unobserved error text is
+  quoted. The import was removed; the clean-venv 21-test result above is the reproduction check. Current-head CI
+  must still be observed before merge.
+- Earlier capture run [50411305069](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411305069)
+  stopped in offline collection before network activity. Its missing test dependency and empty artifact-path
+  secondary error were addressed; no Kalshi request or data commit resulted.
 
 ## Capture contract
 
-The session-owned script preserves each response body within its explicit size cap as raw bytes. Oversize bodies
-are rejected and flagged, never silently truncated. Its JSONL manifest records the GET method, source URL, UTC
-request-start and completion times, HTTP status, byte count, payload SHA-256, raw filename, JSON validity, and
-error type. Valid JSON with an unexpected raw schema is not counted as usable evidence. A separate verifier
-re-reads the files, recomputes sizes/digests/JSON/schema validity, checks contiguous sequences and summary totals,
-rejects unmanifested files, and revalidates every URL against its endpoint kind.
+The script preserves each response body within its explicit size cap as raw bytes. Oversize bodies are rejected and
+flagged, never silently truncated. Its JSONL manifest records GET method, source URL, UTC request-start/completion
+times, HTTP status, byte count, payload SHA-256, raw filename, JSON/schema validity, error type, and series-routing
+basis. Valid JSON with an unexpected raw schema is not counted as usable evidence.
 
-The request bound is calculated before network activity. Pagination cursors and detail selection are bounded;
-request spacing is 120 ms. Only two explicit demo bases and exact public path/kind pairs are accepted. Redirects
-are refused by the default transport. The module reads no credential environment variable and contains no account
-or order code path. Its workflow retains manual dispatch and adds a push trigger restricted to the assigned branch
-and only the workflow/script/test paths; there is no schedule and no data-path trigger. Capture commits use
-`[skip ci]`. Raw evidence is uploaded before any commit/push step.
+A present mismatched raw `series_ticker` skips detail. If that field is absent, `raw_series_ticker` remains null and
+only the already-explicit candidate query may route the detail URL; `series_ticker_basis` discloses this. No league
+is inferred from a ticker. Every selected detail links its source market URL, raw response, digest, and retrieval
+time. Repeated warnings are aggregated with event counts rather than committed as thousands of duplicate rows.
 
-`complete` describes only attempted requests with HTTP 200, valid JSON, and a recognized raw schema; it does not
-mean full coverage. `exhaustive` is always false. `detail_truncated` records eligible markets not selected under
-the bound. Candidate league mappings are copied exactly from the existing five-league
-candidate list but remain **UNVERIFIED**. Exchange settlement fields are preserved as exchange claims, not promoted
-to independently verified official sports finals. Retrieval timestamps are not event-occurrence timestamps.
+New coverage rows record raw order-book level counts by field name, candlestick point counts, and raw min/max
+`end_period_ts`. They do not interpret prices or fill missing values. The verifier recomputes sizes, digests,
+JSON/schema validity, sequences, totals, URLs, detail provenance, warning counts, and these coverage values when
+present. Additive coverage fields remain optional so the earlier `/2` capture can still be verified.
+
+The request bound is calculated before network activity. Pagination and detail selection are bounded, with 120 ms
+spacing, explicit demo hosts, exact public path/kind pairs, and default redirect refusal. The module reads no
+credential environment variable and contains no account or order code path. The workflow has no schedule or
+data-path trigger; its push trigger is limited to this branch and three code paths. Capture commits use `[skip ci]`.
+Raw evidence is uploaded before commit/push.
+
+`complete` describes only attempted requests with HTTP 200, valid JSON, and a recognized raw schema. It does not
+mean full coverage or nonempty books/candles. `exhaustive` is always false. Candidate league mappings remain
+**UNVERIFIED**. Exchange settlements are exchange claims, not independently verified official finals. Retrieval
+timestamps are not event-occurrence timestamps.
 
 ## Sources actually inspected
 
-- [Verified Kalshi GitHub organization](https://github.com/Kalshi) — establishes the official GitHub organization
-  used for the reference below; it does not verify any market value.
-- [Kalshi official Python starter, `clients.py` at commit `08fd693c`](https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py)
-  — confirms `https://demo-api.kalshi.co`, `/trade-api/v2`, the balance path, and a signing pre-image of timestamp +
-  method + path without query. This old starter uses RSA-PSS; it does **not** independently verify the current
-  Ed25519 documentation or the series/orderbook/candlestick endpoint semantics.
-- [Repository auth workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/kalshi_auth_check.yml)
-  and [repository auth script](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/kalshi_auth_check.py)
-  — inspected as existing dispatch-only references; neither was edited by this session.
-- [Repository public-capture reference](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/kalshi_sports.py)
-  — source of the candidate tickers and existing endpoint patterns; it is not independent official documentation.
-- [Auth workflow run history](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/kalshi_auth_check.yml)
-  — HTML inspected after the first rejected dispatch; only the two other-branch runs listed above were present.
+- [Verified Kalshi GitHub organization](https://github.com/Kalshi) — official GitHub organization used for the
+  reference below; it does not verify any market value.
+- [Official Kalshi Python starter at `08fd693c`](https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py)
+  — confirms demo host/base and signing pre-image structure. It uses RSA-PSS and does not verify current Ed25519 or
+  all public endpoint semantics.
+- [Existing auth workflow](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/kalshi_auth_check.yml)
+  and [script](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/kalshi_auth_check.py) — existing
+  dispatch-only references, not edited here.
+- [Existing public-capture reference](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/kalshi_sports.py)
+  — candidate/endpoint pattern source, not independent official documentation.
+- [Auth workflow history](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/kalshi_auth_check.yml)
+  — HTML inspected after the first rejected dispatch; no run on this branch was present.
 
-Current official Kalshi web documentation and official sports pages were not independently fetched in this session;
-the sandbox's outbound host allowlist does not include those web hosts. No endpoint is represented as currently
-documented merely because a repository docstring cites it. Live response schemas and values remain subject to
-raw-evidence review.
+Current official Kalshi web documentation and official sports pages were not independently fetched because those
+hosts are outside the sandbox allowlist. A repository docstring is not represented as current official documentation.
 
 ## Flagged for review / manual links
 
-1. **Authentication unmeasured:** use the [manual auth workflow](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/kalshi_auth_check.yml)
-   only through the existing read-only dispatch after GitHub access is restored. Do not infer failure from dispatch
-   rate limiting and do not infer success from another branch.
+1. **Authentication unmeasured:** use only the [existing read-only auth workflow](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/kalshi_auth_check.yml)
+   after GitHub access is restored. Dispatch rate limiting is neither auth success nor auth failure.
 2. **Compromised chat-exposed key:** rotation remains required. Live ordering stays blocked pending proven rotation
-   and a separate claim. No secret value is stored in this report, source, workflow, or artifact.
-3. **Public endpoint documentation not independently verified:** compare any future raw capture with current
-   official documentation before deriving prices, depth, intervals, or resolutions.
-4. **Bounded sample:** review `detail_truncated`, warnings, HTTP statuses, and `exhaustive:false` in each future
-   `capture_summary.json`, including `schema_valid` response counts; do not describe the sample as full-market coverage.
-5. **Official results and causality missing:** exchange YES/NO fields are not official finals, and raw price series
-   alone do not establish why a price moved.
+   and a separate claim. No secret value is stored here.
+3. **Current endpoint documentation unverified:** compare raw responses with current official documentation before
+   deriving prices, depth, interval units, or resolutions.
+4. **Partial/empty coverage:** review `detail_truncated`, `complete:false`, `exhaustive:false`, HTTP statuses,
+   warning groups, and raw level/point counts in each [capture summary](data/session_beb60113/captures/). Schema
+   validity does not mean an array is nonempty.
+5. **Missing raw series fields:** the `/2` open-market rows omitted `series_ticker`; nulls and explicit-query routing
+   basis are preserved for manual review rather than silently filled.
+6. **Official results and causality missing:** exchange YES/NO fields are not official finals, and raw prices alone
+   do not establish why a price moved.
+7. **Actions dependency warning:** runs reported Node.js 20 deprecation for existing v4/v5 action majors. This is a
+   warning, not a test pass; update action majors separately after verifying current official releases.
 
 ## Reproduction
 
@@ -94,7 +126,6 @@ raw-evidence review.
 .venv/bin/python -m pytest tests/ python/tests -q
 ```
 
-The GitHub workflow is [beb60113 public time-price capture](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/beb60113_public_capture.yml).
-Its push trigger is limited to `arena/beb60113-zencoryx3` and the three capture-code paths; manual dispatch is also
-restricted by repository procedure to that branch. A successful integrity check means internal consistency of the
-manifest and raw bytes, not external truth, complete coverage, authentication, settlement, or profitability.
+The [capture workflow](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/beb60113_public_capture.yml)
+is limited by repository procedure to `arena/beb60113-zencoryx3`. Integrity success means manifest/raw-byte
+consistency, not external truth, complete coverage, authentication, settlement, or profitability.

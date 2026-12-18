@@ -10,7 +10,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
-import yaml
 
 from scripts.beb60113_public_capture import (
     DEMO_BASES,
@@ -210,9 +209,20 @@ def test_raw_bytes_manifest_and_independent_verification(tmp_path, clock):
     assert detail["source_market_url"] == source["url"]
     assert detail["source_market_response"] == source["file"]
     assert detail["source_market_sha256"] == source["sha256"]
+    assert len(detail["coverage"]) == 3
+    assert detail["coverage"][0]["levels_by_raw_field"] == {"yes": 1, "no": 0}
+    assert detail["coverage"][0]["total_levels"] == 1
+    assert detail["coverage"][1]["points"] == 1
+    assert detail["coverage"][2]["points"] == 1
+    assert summary["counts"]["detail_coverage_rows"] == 3
+    assert summary["counts"]["orderbooks_with_levels"] == 1
+    assert summary["counts"]["fine_candlesticks_with_points"] == 1
+    assert summary["counts"]["coarse_candlesticks_with_points"] == 1
+    assert summary["counts"]["candlestick_points"] == 2
     result = verify_capture(client.output_dir)
     assert result["records"] == len(client.records)
     assert result["detail_rows_verified"] == 1
+    assert result["coverage_rows_verified"] == 3
     for record in client.records:
         body = (client.output_dir / record["file"]).read_bytes()
         assert hashlib.sha256(body).hexdigest() == record["sha256"]
@@ -228,6 +238,21 @@ def test_verifier_detects_tampering(tmp_path):
     target = client.output_dir / record["file"]
     target.write_bytes(target.read_bytes() + b" ")
     with pytest.raises(ValueError, match="byte-count mismatch|SHA-256 mismatch"):
+        verify_capture(client.output_dir)
+
+
+def test_verifier_detects_coverage_tampering(tmp_path):
+    client, _ = make_client(tmp_path)
+    run_capture(
+        client,
+        candidates=(Candidate("KXNBAGAME", "nba_candidate"),),
+        global_pages=1,
+    )
+    summary_path = client.output_dir / "capture_summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["details"][0]["coverage"][1]["points"] = 99
+    summary_path.write_text(json.dumps(summary))
+    with pytest.raises(ValueError, match="coverage value mismatch: points"):
         verify_capture(client.output_dir)
 
 
@@ -463,21 +488,25 @@ def test_redirect_handler_never_follows_to_another_host(tmp_path):
 def test_workflow_is_branch_scoped_read_only_and_verifies_before_push():
     root = Path(__file__).resolve().parents[1]
     workflow_path = root / ".github/workflows/beb60113_public_capture.yml"
-    workflow = yaml.safe_load(workflow_path.read_text())
-    # PyYAML parses the YAML 1.1 key `on` as boolean; accept either spelling.
-    trigger = workflow.get("on", workflow.get(True))
-    assert trigger["workflow_dispatch"] is None
-    assert trigger["push"]["branches"] == ["arena/beb60113-zencoryx3"]
-    assert set(trigger["push"]["paths"]) == {
+    text = workflow_path.read_text()
+    # Standard-library structural checks avoid adding a YAML package to CI's
+    # requirements. The trigger block ends at the next top-level key.
+    trigger = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+    assert "  workflow_dispatch:\n" in trigger
+    assert "  push:\n" in trigger
+    assert "      - arena/beb60113-zencoryx3\n" in trigger
+    for path in (
         ".github/workflows/beb60113_public_capture.yml",
         "scripts/beb60113_public_capture.py",
         "tests/test_beb60113_public_capture.py",
-    }
-    assert "schedule" not in trigger
-    assert workflow["permissions"] == {"contents": "write"}
-    text = workflow_path.read_text()
+    ):
+        assert f"      - {path}\n" in trigger
+    assert "  schedule:" not in trigger
+    assert "\npermissions:\n  contents: write\n" in text
+    assert 'run: python -m pip install --quiet "pytest>=8.0"' in text
+    assert "PyYAML" not in text
+    assert "--details-per-series 5" in text
     assert "KALSHI_" not in text
-    assert '"PyYAML>=6.0"' in text
     assert "if: always() && steps.capture.outputs.dir != ''" in text
     assert "/orders" not in text and "portfolio/" not in text
     assert text.index("verify_capture") < text.index("upload-artifact") < text.index("git pull --rebase")
