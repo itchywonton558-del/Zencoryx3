@@ -35,12 +35,10 @@ on:
         description: "capture channel (empty = python-urllib-chrome131); see CHANNELS in the collector"
         required: false
         default: ""
-  push:
-    branches: [arena/1242aca9-zencoryx3]
-    paths:
-      # only re-probe when the workflow itself changes; collector/builder changes
-      # are exercised by explicit dispatches so two runs never race for the branch
-      - .github/workflows/dk_capture.yml
+  # No push trigger on purpose: every run of this workflow serializes on the
+  # concurrency group below, and a push-triggered probe racing a dispatched
+  # capture once cost an evidence file. Collector/builder changes are exercised
+  # by explicit dispatches instead.
   schedule:
     - cron: "7 * * * *"
 
@@ -181,11 +179,9 @@ jobs:
           pushed=""
           for i in 1 2 3; do
             pull_out=$(git pull --rebase origin "${GITHUB_REF_NAME}" 2>&1) || true
-            diag="${diag}[attempt $i pull] ${pull_out}
-"
+            diag="${diag}[attempt $i pull] ${pull_out} :: "
             push_out=$(git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1) || true
-            diag="${diag}[attempt $i push] ${push_out}
-"
+            diag="${diag}[attempt $i push] ${push_out} :: "
             if git rev-parse --verify -q "origin/${GITHUB_REF_NAME}" >/dev/null && \
                [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/${GITHUB_REF_NAME} 2>/dev/null)" ]; then
               pushed=1
