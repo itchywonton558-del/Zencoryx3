@@ -111,6 +111,62 @@ def kalshi_prices_block(market: dict[str, Any], model_prob: float | None) -> dic
     }
 
 
+NOISE_ALPHA = 0.05
+"""Family-wise significance level for the screening diagnostic (not a publication gate)."""
+
+
+def apply_noise_gate(rows: list[dict[str, Any]], alpha: float = NOISE_ALPHA) -> dict[str, Any]:
+    """Bonferroni-correct the per-row selection-noise p across every row that measured one.
+
+    The board screens dozens of player-lines at once, so the smallest raw p-value is a
+    maximum over tests, not a pre-registered hypothesis. The correction is printed beside the
+    raw value and turned into a per-row gate, but it never changes the frozen S1 candidate
+    definition (9 of 10) and never removes a row: a failing gate is a published flag.
+
+    The null being tested is "a league-average player at this exact line", because the base
+    rate is league-scoped. A player who is simply good at rebounds can clear 6+ nightly, so a
+    passing gate is evidence the *streak* is unusual for the league, not that this player
+    beats his own history. That caveat is carried in the board's methodology block.
+    """
+    measured = [r for r in rows if ((r.get("evidence") or {}).get("selection_noise_p") is not None)]
+    m = len(measured)
+    for r in rows:
+        ev = r.get("evidence") or {}
+        p = ev.get("selection_noise_p") if ev else None
+        if p is None:
+            if ev:
+                ev["selection_noise_p_adj"] = None
+                ev["noise_gate"] = "unmeasured"
+            r.setdefault("flags", []).append(
+                "noise gate unmeasured: no league base rate for this line, so the streak cannot be "
+                "separated from ordinary player quality"
+            ) if ev else None
+            continue
+        adj = min(1.0, float(p) * m) if m else None
+        ev["selection_noise_p_adj"] = None if adj is None else round(adj, 8)
+        ev["noise_tests"] = m
+        ev["noise_gate"] = "pass" if (adj is not None and adj < alpha) else "fail"
+        if ev["noise_gate"] == "fail":
+            r.setdefault("flags", []).append(
+                f"noise gate FAILS after Bonferroni (raw p={p}, m={m}, adj={ev['selection_noise_p_adj']}): "
+                "the streak is not distinguishable from screening many lines"
+            )
+    return {
+        "method": "bonferroni",
+        "alpha": alpha,
+        "tests": m,
+        "passed": sum(1 for r in measured if ((r.get("evidence") or {}).get("noise_gate") == "pass")),
+        "failed": sum(1 for r in measured if ((r.get("evidence") or {}).get("noise_gate") == "fail")),
+        "unmeasured": sum(1 for r in rows if not (r.get("evidence") or {}).get("selection_noise_p")),
+        "null_hypothesis": (
+            "league-average player at this exact line (base rate is league-scoped); NOT the "
+            "player's own baseline — a pass means the streak is unusual for the league, not that "
+            "this player beats his own history"
+        ),
+        "role": "diagnostic published beside the frozen S1 candidate flag; it does not change the rule",
+    }
+
+
 def build(path_capture: str = CAPTURE, logs_dir: str = LOGS_DIR) -> dict[str, Any]:
     capture = load_capture(path_capture)
     logs = load_logs(logs_dir)
@@ -163,6 +219,8 @@ def build(path_capture: str = CAPTURE, logs_dir: str = LOGS_DIR) -> dict[str, An
         prereg_ref = {"strategy_id": "S1_nine_of_ten", "file": "prereg/S1_nine_of_ten.json",
                       "sha256": None, "frozen_at": None}
 
+    noise_gate = apply_noise_gate(built["rows"])
+
     n_candidates = sum(1 for r in built["rows"] if r.get("status") == "candidate_9of10")
     doc = {
         "generated_at": _now(),
@@ -196,6 +254,7 @@ def build(path_capture: str = CAPTURE, logs_dir: str = LOGS_DIR) -> dict[str, An
             "unmatched_markets": len(built["unmatched_markets"]),
             "parlay_cards": len(card.get("cards", [])),
         },
+        "noise_gate": noise_gate,
         "rows": built["rows"],
         "unmatched_markets": built["unmatched_markets"],
         "parlay_card": card,
@@ -203,6 +262,7 @@ def build(path_capture: str = CAPTURE, logs_dir: str = LOGS_DIR) -> dict[str, An
             "F-02": "no verified DraftKings feed: dk_price/edge_vs_dk stay blank; the beat-the-price gate cannot run",
             "F-06": "model/disagreement/luck cells stay blank when their verified inputs do not exist",
             "selection-noise": "P(>=k of 10 clears | league base rate) — a 9-of-10 streak alone is not an edge",
+            "noise-gate": "Bonferroni-corrected selection-noise diagnostic; fail is published, never hidden",
             "estimator-B": "the disagreement headline needs two independent estimators; B has no verified team feed yet",
         },
         "methodology": {
@@ -210,6 +270,12 @@ def build(path_capture: str = CAPTURE, logs_dir: str = LOGS_DIR) -> dict[str, An
             "window": "last 10 games with the player appearing, strictly before the market's game date (no look-ahead)",
             "dnp": "DNP games are excluded from the window and counted, mirroring the frozen settlement rule (DNP = void)",
             "clear": "strike_type 'greater': cleared iff stat > floor_strike; range strikes are refused, never approximated",
+            "selection_noise": (
+                "selection_noise_p is the raw probability that a league-average player at this "
+                "exact line clears >=k of 10; noise_gate applies a Bonferroni correction across "
+                "every row that measured a p-value. Both are diagnostics: the frozen S1 rule "
+                "alone decides candidate status (prereg/S1_nine_of_ten.json)."
+            ),
             "parlay_pricing": "naive product printed beside the Gaussian-copula price at the shrunk phi rho of the legs' co-clear outcomes (G6)",
         },
         "provenance": [prov[k] for k in sorted(prov)],

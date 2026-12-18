@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T02:59:32Z",
+ "generated_at": "2026-12-18T08:05:53Z",
  "surface": "projection",
  "publishable_as_bet": false,
  "note": "Projection surface only. The bet surface (docs/data/picks.json) stays gated: this board never mixes the two.",
@@ -7,12 +7,12 @@
  "market_capture": {
   "file": "docs/data/kalshi_sports.json",
   "data_class": "LIVE",
-  "generated_at": "2026-12-18T01:29:57Z",
-  "sha256": "bea7b1aa265af6bf751e75e678d0086d1f8af92921f2322c2d9f764e76a11087"
+  "generated_at": "2026-12-18T06:13:04Z",
+  "sha256": "5e8eeb07c4c4db2d72ec60bf45dddff391a7ec031991bad55e6e07ec94643f3e"
  },
  "log_data_class": "OBSERVED (official league box scores; per-row source_url + sha256)",
  "log_leagues_loaded": {
-  "nba": 10109
+  "nba": 10185
  },
  "prereg": {
   "strategy_id": "S1_nine_of_ten",
@@ -41,30 +41,537 @@
   "source"
  ],
  "counts": {
-  "prop_markets": 8,
-  "rows": 8,
+  "prop_markets": 7,
+  "rows": 7,
   "candidates_9of10": 0,
   "unmatched_markets": 0,
   "parlay_cards": 0
  },
+ "noise_gate": {
+  "method": "bonferroni",
+  "alpha": 0.05,
+  "tests": 5,
+  "passed": 1,
+  "failed": 4,
+  "unmeasured": 2,
+  "null_hypothesis": "league-average player at this exact line (base rate is league-scoped); NOT the player's own baseline \u2014 a pass means the streak is unusual for the league, not that this player beats his own history",
+  "role": "diagnostic published beside the frozen S1 candidate flag; it does not change the rule"
+ },
  "rows": [
   {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40",
-   "player": "Oronde Gadsden",
-   "stat": "receiving yards",
+   "id": "KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6",
+   "league": "nba",
+   "event_ticker": "KXNBAREB-26DEC18GSWTOR",
+   "market_ticker": "KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6",
+   "player": "Charles Bassey",
+   "stat": "rebounds",
    "stat_fields": [
-    "receiving_yards"
+    "rebounds"
    ],
-   "line": "40+ receiving yards",
-   "line_value": 39.5,
-   "game_date": "2026-12-17",
+   "line": "6+ rebounds",
+   "line_value": 5.5,
+   "game_date": "2026-12-18",
    "surface": "projection",
    "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40",
-   "title": "Oronde Gadsden: 40+ receiving yards",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6",
+   "title": "Charles Bassey: 6+ rebounds",
+   "evidence": {
+    "games_in_window": 10,
+    "clears": 8,
+    "hit_rate": 0.8,
+    "wilson_95": [
+     0.4902,
+     0.9433
+    ],
+    "base_rate": 0.2548,
+    "sufficient": true,
+    "selection_noise_p": 0.000479,
+    "streak_z_vs_base": 3.9568,
+    "dnp_excluded": 0,
+    "missing_stat_excluded": 0,
+    "games": [
+     {
+      "date": "2026-11-19",
+      "opponent": "MEM",
+      "stat": 13.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/gsw-vs-mem-0022600270/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "b345261c5c3ad2759ce4c7e059b3dd8c9b53e74f564300d845584b40baf76005"
+     },
+     {
+      "date": "2026-11-22",
+      "opponent": "BOS",
+      "stat": 9.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/bos-vs-gsw-0022600286/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "d9737d833381afe819663907b4c512f9545e594b1a96f423e5c9fcd1a5cf35ee"
+     },
+     {
+      "date": "2026-11-25",
+      "opponent": "SAC",
+      "stat": 7.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/sac-vs-gsw-0022600062/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "eddf00a481846a0f07405041c599814bb059d1f8ae42f3d601fd06ee534c05d5"
+     },
+     {
+      "date": "2026-11-27",
+      "opponent": "POR",
+      "stat": 5.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/gsw-vs-por-0022600074/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "cc8ed69390c8e5f5cdacbf3112a6bca0d06558aab839febe647b3dd1e11ad66b"
+     },
+     {
+      "date": "2026-11-29",
+      "opponent": "LAC",
+      "stat": 12.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/lac-vs-gsw-0022600310/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "815a841d4a3ee8c0557de73fa6906a3118bbd134db3a0d2c285322d683315d9e"
+     },
+     {
+      "date": "2026-12-01",
+      "opponent": "UTA",
+      "stat": 6.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/uta-vs-gsw-0022600326/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "173f8c48f8b8bb9a4bd9cfb06f8892c919e5d19208d138cbff52f82226c30210"
+     },
+     {
+      "date": "2026-12-07",
+      "opponent": "NOP",
+      "stat": 11.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/gsw-vs-nop-0022601215/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "42947b10582b3b6d964e426b9faea6f555a3dab78174fd92d23f77086884a148"
+     },
+     {
+      "date": "2026-12-10",
+      "opponent": "DEN",
+      "stat": 9.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/den-vs-gsw-0022601223/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "164db4f44c9edc55993633f647685167b6f990016154e3ee02148d649d9a2d5e"
+     },
+     {
+      "date": "2026-12-12",
+      "opponent": "CLE",
+      "stat": 8.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/gsw-vs-cle-0022600344/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "b25c4b7ff38b022277a91585f93d8329c0a48cf7ce244e1fa2765236cfdb91a7"
+     },
+     {
+      "date": "2026-12-14",
+      "opponent": "MEM",
+      "stat": 2.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/gsw-vs-mem-0022600361/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "505d1fb387cc6f91810ed26710f98a92437eb60baabe8ba872d2457c84f46aed"
+     }
+    ],
+    "selection_noise_p_adj": 0.002395,
+    "noise_tests": 5,
+    "noise_gate": "pass"
+   },
+   "model": {
+    "a_prob_clear": 0.7892,
+    "a_mean": 8.006,
+    "a_sd": 3.119,
+    "b_prob_clear": null,
+    "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
+    "disagreement_z": null,
+    "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)"
+   },
+   "status": "streak_below_9of10",
+   "prices": {
+    "dk_price": null,
+    "dk_implied_prob": null,
+    "edge_vs_dk": null,
+    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
+    "kalshi": {
+     "yes_bid": 0.58,
+     "yes_ask": 0.69,
+     "mid": 0.635,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 89.0,
+     "open_interest": 7.0,
+     "fee_est_per_contract": 0.015,
+     "breakeven_at_ask_incl_fee_est": 0.705,
+     "edge_vs_kalshi_ask": 0.0842,
+     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
+    },
+    "edge_vs_kalshi_ask": null,
+    "breakeven_at_kalshi_ask": null,
+    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
+    "model_prob": 0.7892
+   },
+   "flags": [
+    "estimator A pace/defence multipliers pinned at 1.0 (no verified team feed)",
+    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
+   ]
+  },
+  {
+   "id": "KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6",
+   "league": "nba",
+   "event_ticker": "KXNBAREB-26DEC18SACNOP",
+   "market_ticker": "KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6",
+   "player": "De'Andre Hunter",
+   "stat": "rebounds",
+   "stat_fields": [
+    "rebounds"
+   ],
+   "line": "6+ rebounds",
+   "line_value": 5.5,
+   "game_date": "2026-12-18",
+   "surface": "projection",
+   "verified": false,
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6",
+   "title": "De'Andre Hunter: 6+ rebounds",
+   "evidence": {
+    "games_in_window": 10,
+    "clears": 5,
+    "hit_rate": 0.5,
+    "wilson_95": [
+     0.2366,
+     0.7634
+    ],
+    "base_rate": 0.2548,
+    "sufficient": true,
+    "selection_noise_p": 0.08384,
+    "streak_z_vs_base": 1.7796,
+    "dnp_excluded": 1,
+    "missing_stat_excluded": 0,
+    "games": [
+     {
+      "date": "2026-11-20",
+      "opponent": "LAL",
+      "stat": 6.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/sac-vs-lal-0022600051/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "21d8b867afe4bb8d241a7f624e7b2584e62522bc58d2457e9236ba8acb54bf32"
+     },
+     {
+      "date": "2026-11-21",
+      "opponent": "BOS",
+      "stat": 6.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/bos-vs-sac-0022600279/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "9febf7fad9216ff8424d7d02de46479233d9dba381f0425ef88fdf825896a3f9"
+     },
+     {
+      "date": "2026-11-23",
+      "opponent": "SAS",
+      "stat": 7.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/sas-vs-sac-0022600296/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "eb362ed931c7462a404dff37df1be16f2fff671c1ede2f19dd468f823cf2e45f"
+     },
+     {
+      "date": "2026-11-25",
+      "opponent": "GSW",
+      "stat": 7.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/sac-vs-gsw-0022600062/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "eddf00a481846a0f07405041c599814bb059d1f8ae42f3d601fd06ee534c05d5"
+     },
+     {
+      "date": "2026-11-29",
+      "opponent": "MIN",
+      "stat": 3.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/min-vs-sac-0022600311/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "0cdd2f44d54bb14898323a11d41cd52503da7ea46be1fadb8ee12159a74e443f"
+     },
+     {
+      "date": "2026-11-30",
+      "opponent": "NOP",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/nop-vs-sac-0022600318/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "0767e144ba488daa85edb528cc1f589bffdcaf772aaa3765dceebeed6b8e2833"
+     },
+     {
+      "date": "2026-12-02",
+      "opponent": "PHX",
+      "stat": 2.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/sac-vs-phx-0022600334/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "78590543405f8927af4aa2cdaa353839678314ea66ebdeb2fe9328f7f344b2a3"
+     },
+     {
+      "date": "2026-12-06",
+      "opponent": "DEN",
+      "stat": 10.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/sac-vs-den-0022601211/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "15e00aa846214884cf44e505db21330b23a1f69af71c04c954734ce887ae1169"
+     },
+     {
+      "date": "2026-12-10",
+      "opponent": "MIN",
+      "stat": 4.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/min-vs-sac-0022601225/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "fc88c3d88b473f2e1031548d3e9a49c5c902f42fd355f625dfff8f60614d3d10"
+     },
+     {
+      "date": "2026-12-13",
+      "opponent": "NOP",
+      "stat": 2.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/nop-vs-sac-0022600354/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "22951a9bf139d227cc142b462964fc35476d7650655e7563055e6dd66b074345"
+     }
+    ],
+    "selection_noise_p_adj": 0.4192,
+    "noise_tests": 5,
+    "noise_gate": "fail"
+   },
+   "model": {
+    "a_prob_clear": 0.3729,
+    "a_mean": 4.708,
+    "a_sd": 2.445,
+    "b_prob_clear": null,
+    "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
+    "disagreement_z": null,
+    "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)"
+   },
+   "status": "streak_below_9of10",
+   "prices": {
+    "dk_price": null,
+    "dk_implied_prob": null,
+    "edge_vs_dk": null,
+    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
+    "kalshi": {
+     "yes_bid": 0.24,
+     "yes_ask": 0.34,
+     "mid": 0.29,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 10.0,
+     "open_interest": 10.0,
+     "fee_est_per_contract": 0.0157,
+     "breakeven_at_ask_incl_fee_est": 0.3557,
+     "edge_vs_kalshi_ask": 0.0172,
+     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
+    },
+    "edge_vs_kalshi_ask": null,
+    "breakeven_at_kalshi_ask": null,
+    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
+    "model_prob": 0.3729
+   },
+   "flags": [
+    "estimator A pace/defence multipliers pinned at 1.0 (no verified team feed)",
+    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run",
+    "noise gate FAILS after Bonferroni (raw p=0.08384, m=5, adj=0.4192): the streak is not distinguishable from screening many lines"
+   ]
+  },
+  {
+   "id": "KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2",
+   "league": "nba",
+   "event_ticker": "KXNBAREB-26DEC18OKCCHA",
+   "market_ticker": "KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2",
+   "player": "Dennis Schr\u00f6der",
+   "stat": "rebounds",
+   "stat_fields": [
+    "rebounds"
+   ],
+   "line": "2+ rebounds",
+   "line_value": 1.5,
+   "game_date": "2026-12-18",
+   "surface": "projection",
+   "verified": false,
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2",
+   "title": "Dennis Schr\u00f6der: 2+ rebounds",
+   "evidence": {
+    "games_in_window": 10,
+    "clears": 8,
+    "hit_rate": 0.8,
+    "wilson_95": [
+     0.4902,
+     0.9433
+    ],
+    "base_rate": 0.7364,
+    "sufficient": true,
+    "selection_noise_p": 0.485197,
+    "streak_z_vs_base": 0.4564,
+    "dnp_excluded": 1,
+    "missing_stat_excluded": 0,
+    "games": [
+     {
+      "date": "2026-10-26",
+      "opponent": "WAS",
+      "stat": 2.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/was-vs-cha-0022600119/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "1e3cdf696dc41653a36bade92fdb9c261b898b6e92e38686ffea9d09dbe5c1e0"
+     },
+     {
+      "date": "2026-10-28",
+      "opponent": "DET",
+      "stat": 4.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/cha-vs-det-0022600134/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "593d3c1777905d16445ca75991178f7106a4af30deeea84c9bdc69b6c5774bf5"
+     },
+     {
+      "date": "2026-10-30",
+      "opponent": "WAS",
+      "stat": 2.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/cha-vs-was-0022600015/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "3fab611654ad54ae5112ab0298a27a2809cb7930338cc60be47a7e0fd20d784b"
+     },
+     {
+      "date": "2026-10-31",
+      "opponent": "PHI",
+      "stat": 3.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/phi-vs-cha-0022600148/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "522e410e51271f301bcadd978b2c51ec4f0c086ebffd0f7eab7c43688aa56afa"
+     },
+     {
+      "date": "2026-11-02",
+      "opponent": "DET",
+      "stat": 2.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/det-vs-cha-0022600159/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "23ec44ea914fb200c52e5568319e66ab571e3a114ec2062be358b2eaea090866"
+     },
+     {
+      "date": "2026-11-04",
+      "opponent": "BKN",
+      "stat": 5.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/cha-vs-bkn-0022600176/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "dda8de6151dd84b27a0078d83a74659bc85343c5da1c4d36e782a1b6738ee0ed"
+     },
+     {
+      "date": "2026-12-07",
+      "opponent": "TOR",
+      "stat": 2.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/cha-vs-tor-0022601213/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "6c5a5151861e28302327c8163804038978d74e318f5933213bb595e44c5dff2a"
+     },
+     {
+      "date": "2026-12-10",
+      "opponent": "NYK",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/nyk-vs-cha-0022601216/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "8f52a3fe75b301b1f974c22f727b27cc5aa722383bae532d0dc14601b2408053"
+     },
+     {
+      "date": "2026-12-12",
+      "opponent": "WAS",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/cha-vs-was-0022600342/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "8a45fbe6e1732a76ef42c936308a2b4db9f9f92473cc4e63c392d87bc146d3ed"
+     },
+     {
+      "date": "2026-12-14",
+      "opponent": "TOR",
+      "stat": 2.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/tor-vs-cha-0022600355/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "e63d38514b63ff861b33ffdf22b6602b5cdf2e08e067c46184e7c4d1a53d9264"
+     }
+    ],
+    "selection_noise_p_adj": 1.0,
+    "noise_tests": 5,
+    "noise_gate": "fail"
+   },
+   "model": {
+    "a_prob_clear": 0.7299,
+    "a_mean": 2.693,
+    "a_sd": 1.947,
+    "b_prob_clear": null,
+    "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
+    "disagreement_z": null,
+    "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)"
+   },
+   "status": "streak_below_9of10",
+   "prices": {
+    "dk_price": null,
+    "dk_implied_prob": null,
+    "edge_vs_dk": null,
+    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
+    "kalshi": {
+     "yes_bid": 0.56,
+     "yes_ask": 0.75,
+     "mid": 0.655,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 0.0,
+     "open_interest": 0.0,
+     "fee_est_per_contract": 0.0131,
+     "breakeven_at_ask_incl_fee_est": 0.7631,
+     "edge_vs_kalshi_ask": -0.0332,
+     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
+    },
+    "edge_vs_kalshi_ask": null,
+    "breakeven_at_kalshi_ask": null,
+    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
+    "model_prob": 0.7299
+   },
+   "flags": [
+    "estimator A pace/defence multipliers pinned at 1.0 (no verified team feed)",
+    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run",
+    "noise gate FAILS after Bonferroni (raw p=0.485197, m=5, adj=1.0): the streak is not distinguishable from screening many lines"
+   ]
+  },
+  {
+   "id": "KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2",
+   "league": "nba",
+   "event_ticker": "KXNBAREB-26DEC18OKCCHA",
+   "market_ticker": "KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2",
+   "player": "Christian Anderson Jr.",
+   "stat": "rebounds",
+   "stat_fields": [
+    "rebounds"
+   ],
+   "line": "2+ rebounds",
+   "line_value": 1.5,
+   "game_date": "2026-12-18",
+   "surface": "projection",
+   "verified": false,
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2",
+   "title": "Christian Anderson Jr.: 2+ rebounds",
    "evidence": null,
    "model": null,
    "prices": {
@@ -73,15 +580,15 @@
     "edge_vs_dk": null,
     "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
     "kalshi": {
-     "yes_bid": 0.04,
-     "yes_ask": 0.07,
-     "mid": 0.055,
-     "yes_ask_size": 260.85,
-     "yes_bid_size": 75.1,
-     "volume_24h": 40703.82,
-     "open_interest": 9403.44,
-     "fee_est_per_contract": 0.0046,
-     "breakeven_at_ask_incl_fee_est": 0.0746,
+     "yes_bid": 0.57,
+     "yes_ask": 0.7,
+     "mid": 0.635,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 0.0,
+     "open_interest": 0.0,
+     "fee_est_per_contract": 0.0147,
+     "breakeven_at_ask_incl_fee_est": 0.7147,
      "edge_vs_kalshi_ask": null,
      "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
     },
@@ -91,346 +598,459 @@
     "model_prob": null
    },
    "flags": [
-    "no verified nfl game-log feed: streak not computable",
+    "ambiguous player match for 'Christian Anderson Jr.': ['chris cenac jr', 'christopher cenac jr', 'craig porter jr']",
     "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
    ],
    "status": "insufficient_evidence"
   },
   {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50",
-   "player": "Charlie Kolar",
-   "stat": "receiving yards",
+   "id": "KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2",
+   "league": "nba",
+   "event_ticker": "KXNBAREB-26DEC18ORLBKN",
+   "market_ticker": "KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2",
+   "player": "Kevin Porter Jr.",
+   "stat": "rebounds",
    "stat_fields": [
-    "receiving_yards"
+    "rebounds"
    ],
-   "line": "50+ receiving yards",
-   "line_value": 49.5,
-   "game_date": "2026-12-17",
+   "line": "2+ rebounds",
+   "line_value": 1.5,
+   "game_date": "2026-12-18",
    "surface": "projection",
    "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50",
-   "title": "Charlie Kolar: 50+ receiving yards",
-   "evidence": null,
-   "model": null,
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2",
+   "title": "Kevin Porter Jr.: 2+ rebounds",
+   "evidence": {
+    "games_in_window": 5,
+    "clears": 4,
+    "hit_rate": null,
+    "wilson_95": null,
+    "base_rate": 0.7364095338734296,
+    "selection_noise_p": null,
+    "streak_z_vs_base": null,
+    "sufficient": false,
+    "dnp_excluded": 0,
+    "missing_stat_excluded": 0,
+    "games": [
+     {
+      "date": "2026-12-02",
+      "opponent": "DAL",
+      "stat": 5.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/orl-vs-dal-0022600330/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "af126c341a41a7cc61308cd036670ce58129f998ed87cc3ea72941adcc9f1dce"
+     },
+     {
+      "date": "2026-12-06",
+      "opponent": "CLE",
+      "stat": 4.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/orl-vs-cle-0022601207/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "64bcc7d8efc3fad20d81f82939aa2ff2feb404b94674bfa76525deeb50f815c9"
+     },
+     {
+      "date": "2026-12-10",
+      "opponent": "CHI",
+      "stat": 5.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "0a513d85317107b5df011e95914bb166883edf63c8b4efdd1b1bfeae9ba42473"
+     },
+     {
+      "date": "2026-12-12",
+      "opponent": "PHI",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/orl-vs-phi-0022600343/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "7e4e85d053f11d7f1018a5d09a0396855229060e667ad02f559c4e6a7d08038e"
+     },
+     {
+      "date": "2026-12-14",
+      "opponent": "PHI",
+      "stat": 5.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/phi-vs-orl-0022600357/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "e5084ec4b972b87fe1b89ead7ea327cf46a2a0459d06a0079808aa8b576f44f5"
+     }
+    ],
+    "selection_noise_p_adj": null,
+    "noise_gate": "unmeasured"
+   },
+   "model": {
+    "a_prob_clear": 0.8647,
+    "a_mean": 4.017,
+    "a_sd": 2.284,
+    "b_prob_clear": null,
+    "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
+    "disagreement_z": null,
+    "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)"
+   },
+   "status": "insufficient_evidence",
    "prices": {
     "dk_price": null,
     "dk_implied_prob": null,
     "edge_vs_dk": null,
     "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
     "kalshi": {
-     "yes_bid": 0.02,
-     "yes_ask": 0.04,
-     "mid": 0.03,
-     "yes_ask_size": 305.28,
-     "yes_bid_size": 458.8,
-     "volume_24h": 40197.58,
-     "open_interest": 6921.37,
-     "fee_est_per_contract": 0.0027,
-     "breakeven_at_ask_incl_fee_est": 0.0427,
-     "edge_vs_kalshi_ask": null,
+     "yes_bid": 0.79,
+     "yes_ask": 0.89,
+     "mid": 0.84,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 0.0,
+     "open_interest": 0.0,
+     "fee_est_per_contract": 0.0069,
+     "breakeven_at_ask_incl_fee_est": 0.8969,
+     "edge_vs_kalshi_ask": -0.0322,
      "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
     },
     "edge_vs_kalshi_ask": null,
     "breakeven_at_kalshi_ask": null,
     "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
+    "model_prob": 0.8647
    },
    "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
+    "estimator A pace/defence multipliers pinned at 1.0 (no verified team feed)",
+    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run",
+    "noise gate unmeasured: no league base rate for this line, so the streak cannot be separated from ordinary player quality"
+   ]
   },
   {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40",
-   "player": "Charlie Kolar",
-   "stat": "receiving yards",
+   "id": "KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2",
+   "league": "nba",
+   "event_ticker": "KXNBAAST-26DEC18OKCCHA",
+   "market_ticker": "KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2",
+   "player": "Grant Williams",
+   "stat": "assists",
    "stat_fields": [
-    "receiving_yards"
+    "assists"
    ],
-   "line": "40+ receiving yards",
-   "line_value": 39.5,
-   "game_date": "2026-12-17",
+   "line": "2+ assists",
+   "line_value": 1.5,
+   "game_date": "2026-12-18",
    "surface": "projection",
    "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40",
-   "title": "Charlie Kolar: 40+ receiving yards",
-   "evidence": null,
-   "model": null,
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2",
+   "title": "Grant Williams: 2+ assists",
+   "evidence": {
+    "games_in_window": 10,
+    "clears": 1,
+    "hit_rate": 0.1,
+    "wilson_95": [
+     0.0179,
+     0.4042
+    ],
+    "base_rate": 0.5296,
+    "sufficient": true,
+    "selection_noise_p": 0.99947,
+    "streak_z_vs_base": -2.7221,
+    "dnp_excluded": 1,
+    "missing_stat_excluded": 0,
+    "games": [
+     {
+      "date": "2026-11-12",
+      "opponent": "PHX",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/cha-vs-phx-0022600230/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "b1ff52cebd1ba74ee13b9612eeeb75ef189010be20f9364914cf493621aa5598"
+     },
+     {
+      "date": "2026-11-15",
+      "opponent": "LAC",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/cha-vs-lac-0022600238/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "0abf43917f5bfa267454a6a49f712a4c281a136db075e229125855a2545f34d1"
+     },
+     {
+      "date": "2026-11-25",
+      "opponent": "CHI",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "6162aef751570913c14ecaa3f8b9a12d7a8574894b906eaa83f28f7412524434"
+     },
+     {
+      "date": "2026-11-28",
+      "opponent": "BKN",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/bkn-vs-cha-0022600298/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "de59b14fa8a0130b8d194642f3bba818ccdbe06eb655531951d6c4ac2f789ea5"
+     },
+     {
+      "date": "2026-11-30",
+      "opponent": "WAS",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/was-vs-cha-0022600312/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "a3e035d4dd2b39e576016bced67eaf6eb35a95361276ea448ecc936c6bc8e9f1"
+     },
+     {
+      "date": "2026-12-02",
+      "opponent": "BOS",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/cha-vs-bos-0022600329/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "c5ee89eb427b6018b361e3fb791ab07d7c3e5df05015361c8b55766242c8e62b"
+     },
+     {
+      "date": "2026-12-07",
+      "opponent": "TOR",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/cha-vs-tor-0022601213/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "6c5a5151861e28302327c8163804038978d74e318f5933213bb595e44c5dff2a"
+     },
+     {
+      "date": "2026-12-10",
+      "opponent": "NYK",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/nyk-vs-cha-0022601216/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "8f52a3fe75b301b1f974c22f727b27cc5aa722383bae532d0dc14601b2408053"
+     },
+     {
+      "date": "2026-12-12",
+      "opponent": "WAS",
+      "stat": 4.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/cha-vs-was-0022600342/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "8a45fbe6e1732a76ef42c936308a2b4db9f9f92473cc4e63c392d87bc146d3ed"
+     },
+     {
+      "date": "2026-12-14",
+      "opponent": "TOR",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/tor-vs-cha-0022600355/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "e63d38514b63ff861b33ffdf22b6602b5cdf2e08e067c46184e7c4d1a53d9264"
+     }
+    ],
+    "selection_noise_p_adj": 1.0,
+    "noise_tests": 5,
+    "noise_gate": "fail"
+   },
+   "model": {
+    "a_prob_clear": 0.3326,
+    "a_mean": 0.901,
+    "a_sd": 1.385,
+    "b_prob_clear": null,
+    "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
+    "disagreement_z": null,
+    "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)"
+   },
+   "status": "streak_below_9of10",
    "prices": {
     "dk_price": null,
     "dk_implied_prob": null,
     "edge_vs_dk": null,
     "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
     "kalshi": {
-     "yes_bid": 0.03,
-     "yes_ask": 0.06,
-     "mid": 0.045,
-     "yes_ask_size": 278.79,
-     "yes_bid_size": 233.33,
-     "volume_24h": 38083.71,
-     "open_interest": 6395.93,
-     "fee_est_per_contract": 0.0039,
-     "breakeven_at_ask_incl_fee_est": 0.0639,
-     "edge_vs_kalshi_ask": null,
+     "yes_bid": 0.28,
+     "yes_ask": 0.39,
+     "mid": 0.335,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 0.0,
+     "open_interest": 0.0,
+     "fee_est_per_contract": 0.0167,
+     "breakeven_at_ask_incl_fee_est": 0.4067,
+     "edge_vs_kalshi_ask": -0.0741,
      "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
     },
     "edge_vs_kalshi_ask": null,
     "breakeven_at_kalshi_ask": null,
     "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
+    "model_prob": 0.3326
    },
    "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
+    "estimator A pace/defence multipliers pinned at 1.0 (no verified team feed)",
+    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run",
+    "noise gate FAILS after Bonferroni (raw p=0.99947, m=5, adj=1.0): the streak is not distinguishable from screening many lines"
+   ]
   },
   {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25",
-   "player": "Oronde Gadsden",
-   "stat": "receiving yards",
+   "id": "KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4",
+   "league": "nba",
+   "event_ticker": "KXNBAAST-26DEC18LACMIA",
+   "market_ticker": "KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4",
+   "player": "Keaton Wagler",
+   "stat": "assists",
    "stat_fields": [
-    "receiving_yards"
+    "assists"
    ],
-   "line": "25+ receiving yards",
-   "line_value": 24.5,
-   "game_date": "2026-12-17",
+   "line": "4+ assists",
+   "line_value": 3.5,
+   "game_date": "2026-12-18",
    "surface": "projection",
    "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25",
-   "title": "Oronde Gadsden: 25+ receiving yards",
-   "evidence": null,
-   "model": null,
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4",
+   "title": "Keaton Wagler: 4+ assists",
+   "evidence": {
+    "games_in_window": 10,
+    "clears": 2,
+    "hit_rate": 0.2,
+    "wilson_95": [
+     0.0567,
+     0.5098
+    ],
+    "base_rate": 0.2463,
+    "sufficient": true,
+    "selection_noise_p": 0.747609,
+    "streak_z_vs_base": -0.34,
+    "dnp_excluded": 0,
+    "missing_stat_excluded": 0,
+    "games": [
+     {
+      "date": "2026-11-19",
+      "opponent": "SAS",
+      "stat": 2.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/lac-vs-sas-0022600273/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "f3af997feef395522988c99ac59cb4f45850a45592bae7b0243269c931abbd50"
+     },
+     {
+      "date": "2026-11-21",
+      "opponent": "DAL",
+      "stat": 3.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/lac-vs-dal-0022600276/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "a545ac7369ee36302057d69a84e10ae2f36e03ee6d581f328cf6bdaac765db9a"
+     },
+     {
+      "date": "2026-11-23",
+      "opponent": "HOU",
+      "stat": 2.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/lac-vs-hou-0022600294/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "5a578f952957dbf68812c900d52edd42f6e479474b839d4a472908d959218783"
+     },
+     {
+      "date": "2026-11-25",
+      "opponent": "MEM",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/lac-vs-mem-0022600059/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "8a9d32b2618df6b06e22ec22cc5c42189cca6265f355cb471cf349b5e3c12553"
+     },
+     {
+      "date": "2026-11-27",
+      "opponent": "NOP",
+      "stat": 0.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/nop-vs-lac-0022600073/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "f3bc91f3c7ab0804bd2343b11283222db207476c213d918de72c94bf435346b0"
+     },
+     {
+      "date": "2026-11-29",
+      "opponent": "GSW",
+      "stat": 4.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/lac-vs-gsw-0022600310/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "815a841d4a3ee8c0557de73fa6906a3118bbd134db3a0d2c285322d683315d9e"
+     },
+     {
+      "date": "2026-12-01",
+      "opponent": "PHX",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/lac-vs-phx-0022600324/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "02d2d91271c5822c96d08bb1900cb56a6c6589dec001c11c86b822561da7ec85"
+     },
+     {
+      "date": "2026-12-02",
+      "opponent": "MIN",
+      "stat": 4.0,
+      "cleared": true,
+      "source_url": "https://www.nba.com/game/min-vs-lac-0022600335/box-score",
+      "retrieved_at": "2026-12-17T16:05:55Z",
+      "source_sha256": "7b87e52ae4c9bab99848f76e6e9f7a4b1383261a12aaf13e0416898b9bf595af"
+     },
+     {
+      "date": "2026-12-06",
+      "opponent": "MIN",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/lac-vs-min-0022601209/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "f15ac4723d29a1675908d44501bc5f272dac9ddd13685e20a9824b6c434dc579"
+     },
+     {
+      "date": "2026-12-10",
+      "opponent": "HOU",
+      "stat": 1.0,
+      "cleared": false,
+      "source_url": "https://www.nba.com/game/hou-vs-lac-0022601226/box-score",
+      "retrieved_at": "2026-12-17T16:02:11Z",
+      "source_sha256": "19dee63a22f92ade4ab9b46cb9fed5e8fb1e775aa1e18b232dd8a18c61002141"
+     }
+    ],
+    "selection_noise_p_adj": 1.0,
+    "noise_tests": 5,
+    "noise_gate": "fail"
+   },
+   "model": {
+    "a_prob_clear": 0.2547,
+    "a_mean": 2.29,
+    "a_sd": 1.834,
+    "b_prob_clear": null,
+    "b_missing_reason": "estimator B (RidgeContext) requires verified team advanced-stats + context feeds, which this repository does not yet collect",
+    "disagreement_z": null,
+    "notes": "MinutesRate on game logs, empirical-Bayes shrinkage; normal approximation for P(clear)"
+   },
+   "status": "streak_below_9of10",
    "prices": {
     "dk_price": null,
     "dk_implied_prob": null,
     "edge_vs_dk": null,
     "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
     "kalshi": {
-     "yes_bid": 0.13,
-     "yes_ask": 0.14,
-     "mid": 0.135,
-     "yes_ask_size": 87.21,
-     "yes_bid_size": 55.24,
-     "volume_24h": 36785.53,
-     "open_interest": 8270.53,
-     "fee_est_per_contract": 0.0084,
-     "breakeven_at_ask_incl_fee_est": 0.1484,
-     "edge_vs_kalshi_ask": null,
+     "yes_bid": 0.21,
+     "yes_ask": 0.32,
+     "mid": 0.265,
+     "yes_ask_size": 10.0,
+     "yes_bid_size": 10.0,
+     "volume_24h": 0.0,
+     "open_interest": 0.0,
+     "fee_est_per_contract": 0.0152,
+     "breakeven_at_ask_incl_fee_est": 0.3352,
+     "edge_vs_kalshi_ask": -0.0805,
      "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
     },
     "edge_vs_kalshi_ask": null,
     "breakeven_at_kalshi_ask": null,
     "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
+    "model_prob": 0.2547
    },
    "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
-  },
-  {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50",
-   "player": "Oronde Gadsden",
-   "stat": "receiving yards",
-   "stat_fields": [
-    "receiving_yards"
-   ],
-   "line": "50+ receiving yards",
-   "line_value": 49.5,
-   "game_date": "2026-12-17",
-   "surface": "projection",
-   "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50",
-   "title": "Oronde Gadsden: 50+ receiving yards",
-   "evidence": null,
-   "model": null,
-   "prices": {
-    "dk_price": null,
-    "dk_implied_prob": null,
-    "edge_vs_dk": null,
-    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
-    "kalshi": {
-     "yes_bid": 0.02,
-     "yes_ask": 0.05,
-     "mid": 0.035,
-     "yes_ask_size": 200.85,
-     "yes_bid_size": 308.5,
-     "volume_24h": 36059.05,
-     "open_interest": 8437.95,
-     "fee_est_per_contract": 0.0033,
-     "breakeven_at_ask_incl_fee_est": 0.0533,
-     "edge_vs_kalshi_ask": null,
-     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
-    },
-    "edge_vs_kalshi_ask": null,
-    "breakeven_at_kalshi_ask": null,
-    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
-   },
-   "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
-  },
-  {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30",
-   "player": "Oronde Gadsden",
-   "stat": "receiving yards",
-   "stat_fields": [
-    "receiving_yards"
-   ],
-   "line": "30+ receiving yards",
-   "line_value": 29.5,
-   "game_date": "2026-12-17",
-   "surface": "projection",
-   "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30",
-   "title": "Oronde Gadsden: 30+ receiving yards",
-   "evidence": null,
-   "model": null,
-   "prices": {
-    "dk_price": null,
-    "dk_implied_prob": null,
-    "edge_vs_dk": null,
-    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
-    "kalshi": {
-     "yes_bid": 0.08,
-     "yes_ask": 0.09,
-     "mid": 0.085,
-     "yes_ask_size": 345.0,
-     "yes_bid_size": 365.87,
-     "volume_24h": 35700.42,
-     "open_interest": 7209.81,
-     "fee_est_per_contract": 0.0057,
-     "breakeven_at_ask_incl_fee_est": 0.0957,
-     "edge_vs_kalshi_ask": null,
-     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
-    },
-    "edge_vs_kalshi_ask": null,
-    "breakeven_at_kalshi_ask": null,
-    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
-   },
-   "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
-  },
-  {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25",
-   "player": "Charlie Kolar",
-   "stat": "receiving yards",
-   "stat_fields": [
-    "receiving_yards"
-   ],
-   "line": "25+ receiving yards",
-   "line_value": 24.5,
-   "game_date": "2026-12-17",
-   "surface": "projection",
-   "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25",
-   "title": "Charlie Kolar: 25+ receiving yards",
-   "evidence": null,
-   "model": null,
-   "prices": {
-    "dk_price": null,
-    "dk_implied_prob": null,
-    "edge_vs_dk": null,
-    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
-    "kalshi": {
-     "yes_bid": 0.12,
-     "yes_ask": 0.14,
-     "mid": 0.13,
-     "yes_ask_size": 319.47,
-     "yes_bid_size": 390.1,
-     "volume_24h": 33538.84,
-     "open_interest": 7331.54,
-     "fee_est_per_contract": 0.0084,
-     "breakeven_at_ask_incl_fee_est": 0.1484,
-     "edge_vs_kalshi_ask": null,
-     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
-    },
-    "edge_vs_kalshi_ask": null,
-    "breakeven_at_kalshi_ask": null,
-    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
-   },
-   "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
-  },
-  {
-   "id": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30",
-   "league": "nfl",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "market_ticker": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30",
-   "player": "Charlie Kolar",
-   "stat": "receiving yards",
-   "stat_fields": [
-    "receiving_yards"
-   ],
-   "line": "30+ receiving yards",
-   "line_value": 29.5,
-   "game_date": "2026-12-17",
-   "surface": "projection",
-   "verified": false,
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30",
-   "title": "Charlie Kolar: 30+ receiving yards",
-   "evidence": null,
-   "model": null,
-   "prices": {
-    "dk_price": null,
-    "dk_implied_prob": null,
-    "edge_vs_dk": null,
-    "edge_vs_dk_status": "blocked: F-02 no verified DraftKings feed",
-    "kalshi": {
-     "yes_bid": 0.07,
-     "yes_ask": 0.09,
-     "mid": 0.08,
-     "yes_ask_size": 310.32,
-     "yes_bid_size": 105.04,
-     "volume_24h": 33409.81,
-     "open_interest": 6356.28,
-     "fee_est_per_contract": 0.0057,
-     "breakeven_at_ask_incl_fee_est": 0.0957,
-     "edge_vs_kalshi_ask": null,
-     "comparison_note": "secondary reference against the Kalshi demo book only; the frozen S1 rule prices against DraftKings, which has no verified feed (F-02) \u2014 this column never satisfies the beat-the-price gate"
-    },
-    "edge_vs_kalshi_ask": null,
-    "breakeven_at_kalshi_ask": null,
-    "fee_note": "fee model 0.07\u00d7C\u00d7p\u00d7(1\u2212p) is itself UNVERIFIED (prereg S1); edges shown exclude fees",
-    "model_prob": null
-   },
-   "flags": [
-    "no verified nfl game-log feed: streak not computable",
-    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run"
-   ],
-   "status": "insufficient_evidence"
+    "estimator A pace/defence multipliers pinned at 1.0 (no verified team feed)",
+    "DraftKings price unavailable (no verified DK feed): the beat-the-DK-price test cannot run",
+    "noise gate FAILS after Bonferroni (raw p=0.747609, m=5, adj=1.0): the streak is not distinguishable from screening many lines"
+   ]
   }
  ],
  "unmatched_markets": [],
@@ -447,6 +1067,7 @@
   "F-02": "no verified DraftKings feed: dk_price/edge_vs_dk stay blank; the beat-the-price gate cannot run",
   "F-06": "model/disagreement/luck cells stay blank when their verified inputs do not exist",
   "selection-noise": "P(>=k of 10 clears | league base rate) \u2014 a 9-of-10 streak alone is not an edge",
+  "noise-gate": "Bonferroni-corrected selection-noise diagnostic; fail is published, never hidden",
   "estimator-B": "the disagreement headline needs two independent estimators; B has no verified team feed yet"
  },
  "methodology": {
@@ -454,565 +1075,872 @@
   "window": "last 10 games with the player appearing, strictly before the market's game date (no look-ahead)",
   "dnp": "DNP games are excluded from the window and counted, mirroring the frozen settlement rule (DNP = void)",
   "clear": "strike_type 'greater': cleared iff stat > floor_strike; range strikes are refused, never approximated",
+  "selection_noise": "selection_noise_p is the raw probability that a league-average player at this exact line clears >=k of 10; noise_gate applies a Bonferroni correction across every row that measured a p-value. Both are diagnostics: the frozen S1 rule alone decides candidate status (prereg/S1_nine_of_ten.json).",
   "parlay_pricing": "naive product printed beside the Gaussian-copula price at the shrunk phi rho of the legs' co-clear outcomes (G6)"
  },
  "provenance": [
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
-   "retrieved_at": "2026-12-18T01:29:57Z",
+   "retrieved_at": "2026-12-18T06:13:04Z",
    "sha256": "affb7c3a2053e75691a660010afdc6809904820508d7a716e8e7db0afe23a5e1"
   },
   {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:46Z",
+   "sha256": "ff0b130609941273b493eed01252c4bc0cc397271a806851f55dfa8b0f44c641"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:45Z",
+   "sha256": "94410147db71dd7bacccb847ce59012ae219ecc2b7d0f6933b5040d66d652d19"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:39Z",
+   "sha256": "fe2d13a9d5c12ad74354aaff247cf2aedc33c89086d15bc16d45167694a1815c"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:26Z",
+   "sha256": "e11e15c0b50c00bc179dc555adc6127629a0100637b48fa7e16b129b8f4dd34b"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:41Z",
+   "sha256": "4dc9ab4ea8ddae4a370d0c90d725491d0c3f5c1617dd76a4708609d5b8533372"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:44Z",
+   "sha256": "23b9b8335b76a13d13a8ef7e4eb5ad39e368a60ba6985c27e6c192e2fcbd251f"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:43Z",
+   "sha256": "3cf52b6ea50f1b57097d87b9913eee64579274081c2691f818578a49ad20f3e8"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:44Z",
+   "sha256": "8dc5a9bfaf36aa358b3e4cbd0391a146e09e22b20ef0ebddbbd75930183a0cb0"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6",
+   "retrieved_at": null
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:42Z",
+   "sha256": "34fe4d9101a4147d7f43e2cc06c8eb08aa0b09f68c7237df7bdb7ac54f17be4f"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-CIN/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:38Z",
+   "sha256": "25d87deff54cb1aa2bf362c854ac87a12950fb62b9db9147c1a8c1f2e8526ffb"
+  },
+  {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:16Z",
-   "sha256": "89a92ff48054c6428c05c8e288c38d0e28c5df669ea9d28ad1f6eee78c5bfa0e"
+   "retrieved_at": "2026-12-18T06:13:28Z",
+   "sha256": "88230ae1b3e0a99f8ad890dfddccc255f072ac439b279b3a74d767ba52a4f4af"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:16Z",
-   "sha256": "793f6d10d0a692db36f7a84e134bdaaf6cd9940db49d8d8413d1b34b2719dcf5"
+   "retrieved_at": "2026-12-18T06:13:29Z",
+   "sha256": "bb80f3d69d135d979bb0513aba933c45722d984b41a77da54b2836db91ea07d6"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:18Z",
-   "sha256": "ee54f1f37e516bddccbd3e14f48dda6a3a5ec8270569f1ab05aa0486bdb372b2"
+   "retrieved_at": "2026-12-18T06:13:32Z",
+   "sha256": "781ae25ad4691a9034bf5e5450d69bf25907e8e8c22adf1782e6bf597086bf7c"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:17Z",
-   "sha256": "39d00542ad873c34b48044dc14a361bc82a8329158b72e90837636ac49cc144d"
+   "retrieved_at": "2026-12-18T06:13:31Z",
+   "sha256": "ad8b6459b13534d9bebc77768472aa1611359684bdfe79811952f01652b91ca9"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:37Z",
+   "sha256": "e507494bb7e44332de444c4e00c730737434473cb5fcbc767e0100dc5934d897"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN/orderbook?depth=10",
+   "retrieved_at": "2026-12-18T06:13:38Z",
+   "sha256": "bca9029a595fb58d5bf8ca1b76f0d9eddadcb8d20ed4e22b419c51d99d94d3d4"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:22Z",
-   "sha256": "09cb14cf55090cc365b3beaf4c74ce7c5f0de0daae789df3e5870bcab50b8c00"
+   "retrieved_at": "2026-12-18T06:13:36Z",
+   "sha256": "52a2e75836c01bf38774392763726cc3094361e8b8d92983807498a0958d8f97"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:21Z",
-   "sha256": "ec721204a31003870765f5ff783c5dd9e45da6b03254b3941baf6fc18eff2c0e"
+   "retrieved_at": "2026-12-18T06:13:35Z",
+   "sha256": "eecd9d8dcdfbcd323b53c34d916001c6cebe73ee56c12739bead8123ec66c8a8"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:20Z",
-   "sha256": "6ca4d80ad5a1731d1133d67d4ce4cf9199276ede7431e9b95115f518812034a4"
+   "retrieved_at": "2026-12-18T06:13:34Z",
+   "sha256": "d0f9352311c0e7be7cccee326661d285346b251c755c0b4b71e4000e9c68ff92"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-CHI/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:19Z",
-   "sha256": "5db6b1774d584386134d4f4740fec4e4194ad8b89013f65f754a425d9ddc133d"
+   "retrieved_at": "2026-12-18T06:13:33Z",
+   "sha256": "80e2d73eb60dbe7ab3931e16a2dff521ec9ed62228a89234f2029f5aafcbe341"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-PHI/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:23Z",
-   "sha256": "50ccbb6e2b38e9e9f7eb35d0e0eef20ff942a55970711e332a085182abd0a775"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-SEA/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:23Z",
-   "sha256": "62a3c13aa53ef231d3fb2a73b1c991cac0858340146cd6af360542377226b8da"
+   "retrieved_at": "2026-12-18T06:13:40Z",
+   "sha256": "69c174ad07ea5689b0371251dd372bab0a4e19f0b31c8fc05a5b9254612e56a2"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:15Z",
-   "sha256": "20001f5109f7150db65ea448e14dd1d38d457b0d233bf615ab6f24217d470665"
+   "retrieved_at": "2026-12-18T06:13:30Z",
+   "sha256": "cb0e89b96f2a3e18946015bda863326d74b5ca283fc03f2233a1322e9f7bcbe2"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-JAC/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:14Z",
-   "sha256": "79cefa18b5b61c91abd19d44643db254e556c74c7c18dbed52d6fad6bf230b40"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:29Z",
-   "sha256": "38ee4c09ff4136005a79b307a7646c505b85cf5b78f25a68a2eb79f427ae8903"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:30Z",
-   "sha256": "10629a8096c92147d4dabb6ea58eccb047fd79c6dd7b549f948d13b1f2ad1ab6"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:26Z",
-   "sha256": "465c2b5889e296e3420a9fbf406596ff90b25bcf3aa115a2b62e570f2715d4d3"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:25Z",
-   "sha256": "d21e2b99d69c9b72e4e72415815e6ae541e8efebd1ffe1a9f5b8377d47dfa6c9"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:26Z",
-   "sha256": "3d25839063685d887e3ccc5f9b25972e3f634455c6600a868135f4c395a2f359"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:28Z",
-   "sha256": "bde3a4a9efa9025503535d01504deb519b3da012732edc6d861ed6bcbd3ca596"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:24Z",
-   "sha256": "93ae567853c0018e4d0bea71409cbee4a4c79881351f335a9a49492425ccd399"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50",
-   "retrieved_at": null
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50/orderbook?depth=10",
-   "retrieved_at": "2026-12-18T01:30:27Z",
-   "sha256": "06d1c4194fe9d4a7d680e4368d69882031b321d005df7fd718c9686fbc082fc1"
+   "retrieved_at": "2026-12-18T06:13:27Z",
+   "sha256": "de94057dab7515c145ce3dc50151e9f5363bd64bc1e74a9e97cb0edf29009619"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:01Z",
-   "sha256": "f01a9eacebb60a1f97192fd04b147c5f63658ab146eed67eac16cf71835d7c54"
+   "retrieved_at": "2026-12-18T06:13:10Z",
+   "sha256": "fcabc35060dd94dddf6ab01d9b8c0e4b8ac8c9564d2ebf7d310a67cfe6c77305"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=open&limit=200&cursor=CgsIuPGS2QYQ6LWVYxIlS1hOQkFBU1QtMjZERUMxOExBTE1JTi1MQUxBUkVBVkVTMTUtMg",
+   "retrieved_at": "2026-12-18T06:13:11Z",
+   "sha256": "e44efeab345dc3fd80d0583b263c2e173aa3c0ec560c423b762c9c5525b04d35"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:02Z",
-   "sha256": "49f1c33057524225cd58f81741b48ddec7181e3a1092ffd5d7e6403511274ef7"
+   "retrieved_at": "2026-12-18T06:13:12Z",
+   "sha256": "8ad8879471bcb13815987338da0db616206f4656842411fcce2245846f379916"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:29:58Z",
-   "sha256": "ea0c8e4c1fc433a7ca2c76e094666cb02b09d2a1161c231f383cae1b6478891c"
+   "retrieved_at": "2026-12-18T06:13:05Z",
+   "sha256": "af9eec8d99deeaf98eab44ca96d0de410cae9c62c2560db155b965c459f65bac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:29:58Z",
-   "sha256": "c7ef4ac275b25e9f1d79fd930633d2d4511e8aa254cc63c46ccddafbdde6d29a"
+   "retrieved_at": "2026-12-18T06:13:05Z",
+   "sha256": "070fe3dff8b99d86fa5bb125946e549a443824f911c0ea44cd7154253baf1d71"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:03Z",
-   "sha256": "7b7c3696261abf70deee78f944376863ddfbd2f3ecf2e3957981888d4ab231f1"
+   "retrieved_at": "2026-12-18T06:13:13Z",
+   "sha256": "e88aa4097d2021539b558d7a19f14c3a09c80a0d11a4fc08804d1fbab855490a"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=open&limit=200&cursor=CgwIv8eS2QYQ8J3SowMSJEtYTkJBUFJBLTI2REVDMThOWUtXQVMtV0FTVFlPVU5HMy0zMA",
+   "retrieved_at": "2026-12-18T06:13:13Z",
+   "sha256": "568a25af8ca2688c8776b4b867dea5ce7aba41e2c1d52d67bc2752468d59627a"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:03Z",
-   "sha256": "53aa07266b3293162d2222761d873720e5b719a7989041c0f0590f1cc53990d7"
+   "retrieved_at": "2026-12-18T06:13:14Z",
+   "sha256": "1509e2e092ebb062e2ed78766d606adb1d5bb6da6766b7b492f8bab811154094"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:29:59Z",
-   "sha256": "6846c0052a313ea382847810ac92ecd4ef27249f6e9edc004a28f4102496fcfc"
+   "retrieved_at": "2026-12-18T06:13:06Z",
+   "sha256": "57e853408f967ad3ae09c2ef645d8f6dd5b86f60ea7c6f0eb935d84c84e36426"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=open&limit=200&cursor=CgwIt_GS2QYQ8OXkmAISJUtYTkJBUFRTLTI2REVDMThMQUxNSU4tTEFMUUdSSU1FUzUtMjA",
+   "retrieved_at": "2026-12-18T06:13:07Z",
+   "sha256": "e082147cf1ffecf9c9307eb341877d78b52ae3bf0b9e2228724b97c15545ca8f"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:29:59Z",
-   "sha256": "a71de9b18afcde09bfc73cfc9d7a7aba734f62ff7ff0aec5f7dc30480b2c29c4"
+   "retrieved_at": "2026-12-18T06:13:07Z",
+   "sha256": "47c5df118a73fcff48dfba7d0b2d1051d0ebd0f39da3c7d73ff6290c1fca094e"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:00Z",
-   "sha256": "75a169a29d532cead5cc1a0be005c3a6ca351ec8871399dc1ae7d9c4504a4ca1"
+   "retrieved_at": "2026-12-18T06:13:08Z",
+   "sha256": "6168e2878a15a195a9c45f4148e5aa0324fab847a41c2264a2278c83f9a6cafe"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=open&limit=200&cursor=CgsIt_GS2QYQ-P6WfxIlS1hOQkFSRUItMjZERUMxOExBTE1JTi1NSU5SR09CRVJUMjctNg",
+   "retrieved_at": "2026-12-18T06:13:09Z",
+   "sha256": "7595ea4ab1c1a3bd6c052cc7a76b70b04eab4a68a34cdfc784742c0f3a13ab87"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:01Z",
-   "sha256": "cee4a5fea6877e07e3f6d1151632e58ad3b6de9c17e1382fbb468cb95df44226"
+   "retrieved_at": "2026-12-18T06:13:10Z",
+   "sha256": "124d4dc6192fc65bfa548ed2b89a40c62917823d1039c435ed02540b88a28adc"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:10Z",
+   "retrieved_at": "2026-12-18T06:13:22Z",
    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:10Z",
+   "retrieved_at": "2026-12-18T06:13:22Z",
    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:09Z",
-   "sha256": "fd75c93431169566423575ff498d8259616ee6640b4026f2967d7dbcaf7a6513"
+   "retrieved_at": "2026-12-18T06:13:21Z",
+   "sha256": "564d4473fafd4ba27f80735576868e67eed8869c0e7d5b3ddddabf2a24882eed"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:09Z",
-   "sha256": "e9a1eb30d27eb15be4b2476702829f7b5bea2786c837feadcefc10c46674c96a"
+   "retrieved_at": "2026-12-18T06:13:21Z",
+   "sha256": "ed20177f1b9f3b82832e1cda86ee5bef4d8616d57ba9b85581b39e310546f137"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:11Z",
-   "sha256": "70a54218a7f87978611468e315e71ea4223270506ee803febe1af09323ac719e"
+   "retrieved_at": "2026-12-18T06:13:23Z",
+   "sha256": "a48f4529aed7c40431ebbba4c5dc3969a078ed3f8d4b999442193af4f0cf2c13"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=open&limit=200&cursor=CgwIgqeL2QYQ6O-UxgMSIUtYTkNBQVdCR0FNRS0yNkRFQzIwUklDSENPRkMtQ09GQw",
-   "retrieved_at": "2026-12-18T01:30:12Z",
-   "sha256": "9e356e09e68f65ba2a1aaefa5c4ce479af1f45dd9ba8ab14b6a702e8a8cc94ec"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=open&limit=200&cursor=CgwIp8OL2QYQ8LaYggESIUtYTkNBQVdCR0FNRS0yNkRFQzIwV0lDSFNIU1UtU0hTVQ",
+   "retrieved_at": "2026-12-18T06:13:24Z",
+   "sha256": "fa5a915ac3b1dbb9f21cacef56a92994cadc17e491819585a79d1ed756d4cfdd"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWBGAME&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:12Z",
-   "sha256": "df75e27744101f59f9297b2809dae0ee808aca011097a2fd104141f777ac9df7"
+   "retrieved_at": "2026-12-18T06:13:24Z",
+   "sha256": "4044490ac1c9a037fd8288ef3c0f92d74c248a742d30bb2e8f526153dbe6b432"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:04Z",
-   "sha256": "dac10a4f2a66d545dee2e11a4303ccb55a68e176742d5697a61d0b61e27d0505"
+   "retrieved_at": "2026-12-18T06:13:15Z",
+   "sha256": "72999a0ab7b44f856b9b8ce97ada3a20f214d4298c8e97150db5cde622a4862b"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:04Z",
+   "retrieved_at": "2026-12-18T06:13:15Z",
    "sha256": "570d832f4d1a184d19e2958393f6894f52962b165e4334cbbe3388d3c9d1ec0a"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLPASSYDS&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:05Z",
+   "retrieved_at": "2026-12-18T06:13:16Z",
    "sha256": "48ccb6d7db0b50faf7a3ce8870b176137dbc9d63c2c399b179ede85f7c6cfd40"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLPASSYDS&status=open&limit=200&cursor=CgwIxfSG2QYQyPXy7gESKktYTkZMUEFTU1lEUy0yNkRFQzIwQ0lOQ0FSLUNJTkpCVVJST1c5LTQwMA",
-   "retrieved_at": "2026-12-18T01:30:06Z",
-   "sha256": "df5b0abbcf170259d8531efc2ac04403d5bbd213ee5ef0cd1d0863a479c9a8f0"
+   "retrieved_at": "2026-12-18T06:13:17Z",
+   "sha256": "ab662ff1374f69557f1106589d094d16fe39e77b57bda560f4ecca766ef6d5f2"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLPASSYDS&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:06Z",
-   "sha256": "7b4248293f8ac17c7268d7b077121d4a5631e5c0563df849d21c1c42b6c2d79d"
+   "retrieved_at": "2026-12-18T06:13:17Z",
+   "sha256": "feacd7e19829cc2d140f11075963826fa06519e7e8cfae47e838ed21166f2dd1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:07Z",
-   "sha256": "015f2bb2e2743109aadeb4d86b5675ebf8057f17d0e2ff222e0c352e80ac9f4a"
+   "retrieved_at": "2026-12-18T06:13:18Z",
+   "sha256": "f2bc45bba4fb2a6378d63cc63382a3e84bb07c92bac981f49dd74d790e2cc3a5"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=open&limit=200&cursor=CgwIvrKN2QYQuJPJ8AESJUtYTkZMUkVDWURTLTI2REVDMjFORUtDLU5FSEhFTlJZODUtOTA",
-   "retrieved_at": "2026-12-18T01:30:08Z",
-   "sha256": "0c92c069eb0935abcfda84cc987cb830191141cae344c226a76dabfd017f6ba4"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=open&limit=200&cursor=CgsIwbKN2QYQ8Jq_CRIpS1hORkxSRUNZRFMtMjZERUMyMEJBTFBJVC1QSVRSRE9XRExFMTMtMTU",
+   "retrieved_at": "2026-12-18T06:13:19Z",
+   "sha256": "50c87b50747a731629961f6d3937dc1bcdc21e282e04e4e84139761d83da9339"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLRECYDS&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:08Z",
-   "sha256": "1241dff46eceffbd4e8ccfb1f9e9a6736020a3a7ebe7a8beef945fed1faaea32"
+   "retrieved_at": "2026-12-18T06:13:20Z",
+   "sha256": "9eff47c9088c48334f2ba638ead0970f644f2d751254c767e4b19c5fc9d3e011"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXWNBAGAME&status=open&limit=200",
-   "retrieved_at": "2026-12-18T01:30:13Z",
+   "retrieved_at": "2026-12-18T06:13:25Z",
    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXWNBAGAME&status=settled&limit=100",
-   "retrieved_at": "2026-12-18T01:30:13Z",
+   "retrieved_at": "2026-12-18T06:13:25Z",
    "sha256": "931ea9411615244861decb4c4000f8773f4bf6c05ac121b73d6301d673d94fc0"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST",
-   "retrieved_at": "2026-12-18T01:30:01Z",
+   "retrieved_at": "2026-12-18T06:13:10Z",
    "sha256": "4716b9056b681099376d838cee045b69033ff3f258470ed8b7c15bdc861f7eb0"
   },
   {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:46Z",
+   "sha256": "d7ae36ad45ac02aca9e3ce19a074e9a2b86da42d62a62f77d8ba5e8616f5abbf"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18LACMIA-LACKWAGLER1-4/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:46Z",
+   "sha256": "61919fb593a4f1cab837e9237f381094708ac1a3363705eb6116038abffe18bd"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:45Z",
+   "sha256": "ab0036f8f91177959c2034d8e22ecd6f7b4910376e0b5e6604bba117d9a1c7a3"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAAST/markets/KXNBAAST-26DEC18OKCCHA-CHAGWILLIAMS2-2/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:45Z",
+   "sha256": "a043c956f44476711b8c7847492fb365c1fff6b126bc7d18fb6ebbe3169ce5e0"
+  },
+  {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME",
-   "retrieved_at": "2026-12-18T01:29:58Z",
+   "retrieved_at": "2026-12-18T06:13:04Z",
    "sha256": "c2b0334e8a9c9953843cd0b58a5f95195ea464f56a18932eb79a50730a96775c"
   },
   {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LALMIN-LAL/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:40Z",
+   "sha256": "a42a33521e3f3b5e92d9129652b48c37bfcfafc0e18b334b357f72f0655c6b43"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LALMIN-LAL/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:40Z",
+   "sha256": "82d6b573cfb17f711e0e0a8f3f9417ba0e45cbdb008aa9bf2d0d28532a27dea3"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LALMIN-MIN/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:26Z",
+   "sha256": "fd6d3a216467800ea868b3009d99a6602b6c2ebea5b813278866170ced54d8d6"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LALMIN-MIN/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:27Z",
+   "sha256": "84362a62219a22a5dd9d33867f6b0d1fbe602e7af691812901d8b32e4483f6d2"
+  },
+  {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPRA",
-   "retrieved_at": "2026-12-18T01:30:02Z",
-   "sha256": "a8b1d5f5ef8f6f7ad91330841273bf0ae0dcedf54eae1d00f41a1cb664ae38d2"
+   "retrieved_at": "2026-12-18T06:13:12Z",
+   "sha256": "58c52af8334505032ed4e22e268521662788fac1ca0879e77042827e04ac3107"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAPTS",
-   "retrieved_at": "2026-12-18T01:29:59Z",
+   "retrieved_at": "2026-12-18T06:13:06Z",
    "sha256": "2e7ca38bd58fbd9e5aad1e40841f1637c2dceffbe627c3d34810e4cee9f9f34e"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB",
-   "retrieved_at": "2026-12-18T01:30:00Z",
+   "retrieved_at": "2026-12-18T06:13:08Z",
    "sha256": "128f592d7c3afa239d136386ecdbb9be3ff863047ca3d52904dd7b02f6aa6bb5"
   },
   {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:42Z",
+   "sha256": "c7c4825d855ba5865c4f5280145f9d08aa70e9d96292d365f334a8c621d589bc"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18GSWTOR-GSWCBASSEY28-6/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:42Z",
+   "sha256": "92e062e1f5e22b6fd74b32de27765d94e3fccaab74a3b3c1e293197678f0482f"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:44Z",
+   "sha256": "08c5f4b2d8943aa021b50a1cd2c772a645efa6e188306c5b0f0b8adc966ca3fb"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18OKCCHA-CHACANDERSON5-2/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:44Z",
+   "sha256": "eec4b3226c8df40dd8890d501da4825917b96c6acb804e1ad8eaee544d42878f"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:43Z",
+   "sha256": "2b78abeed4b3f55b2614b1a4047d3f8287b1ba33ea40ae0d4ceaeecaeec656e9"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18OKCCHA-CHADSCHRODERPG-2/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:43Z",
+   "sha256": "ccd52e48f1a7e4562df3a925b83a465e63f5358614b6ce3bd6d7bf2737f31fa9"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:44Z",
+   "sha256": "f24fdb63c05654e1430c0e182128edf48304c321f6b23ef0c1c29e7dfdd5e1f3"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18ORLBKN-ORLKPORTER7-2/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:45Z",
+   "sha256": "95593f154861aa8170703705f28d2dd0bd6033bd47c6dbb4a655d037ad578ddc"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:42Z",
+   "sha256": "70aa57e46080101bbe4d6a5084912c09baec305f3859a49a450167a2864dea7c"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAREB/markets/KXNBAREB-26DEC18SACNOP-SACDHUNTER15-6/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:43Z",
+   "sha256": "8a17f53c36aefd9c482dd9d9b349ac8306ea0fb23c6fcd516e801c5a6d6ed7af"
+  },
+  {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBATHREES",
-   "retrieved_at": "2026-12-18T01:30:03Z",
+   "retrieved_at": "2026-12-18T06:13:14Z",
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAABGAME",
-   "retrieved_at": "2026-12-18T01:30:10Z",
-   "sha256": "bbbceb55414caf2c4c08ab230c4492d4f26c8e346ed16c1236a5250af2857c37"
+   "retrieved_at": "2026-12-18T06:13:22Z",
+   "sha256": "b7e7d21194d9398bbb142d40cffb567658f2a787ccff5fe077a350758dbe82f6"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAABPTS",
-   "retrieved_at": "2026-12-18T01:30:11Z",
+   "retrieved_at": "2026-12-18T06:13:22Z",
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME",
-   "retrieved_at": "2026-12-18T01:30:09Z",
+   "retrieved_at": "2026-12-18T06:13:21Z",
    "sha256": "a9c86ba95c21625bcff92741f991c94586816f0d6b306fa87404d0e332109f53"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:16Z",
-   "sha256": "81d97cf94269e5775cdd29d99ac9aeb56d6a1eaa01fbba5be74358fabe574a9e"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18CINALA-CIN/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:39Z",
+   "sha256": "e598e78ec1cde0cb8ba41d361de8a433267776a2b533453c23a7299e2fb5d221"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:16Z",
-   "sha256": "48b08e209cc6144f2366a5d761a5fb827b0275658dbc309986f3d87c4e627604"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18CINALA-CIN/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:39Z",
+   "sha256": "c7a48efb146f9a58314d803f481fdd0faf8dac26bb45532ad61381f39924a7b6"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:17Z",
-   "sha256": "6ce0f78f68c4eda642bee44914a1b98aa22821522f469e2e5519d643646ef3b0"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:28Z",
+   "sha256": "b4e2e6d78d51d4e66f50bb37ed1314dc4378fae421a04df0299ac10e4e95e7ad"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:17Z",
-   "sha256": "0de796c6c4caf3bef7525ed70ddb0f4e7abcfa75d25045103378b47e4a8ab825"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-BYU/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:29Z",
+   "sha256": "87a717b2c6cf65c2c562b2a4db9aab4a142e26000d38caaf3d9e00082b23e364"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:18Z",
-   "sha256": "11e9b9e8c914e56d9812fd0c25723da12e0cdccf17941270f40d5f0dbdb51189"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:29Z",
+   "sha256": "663da0e5e46833a2935f674dfeef5d5ff01ce222450fef47083dc340b68b68f0"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:19Z",
-   "sha256": "6836f83141b65ec8459e98c4b74b3f46ee06a06349cf8adf6d5c0b0dd85c830e"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC18INDBYU-IND/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:29Z",
+   "sha256": "c4853e9c1b50f481d59159b023100c0aa6cc82109d06db188a8653f6279d191b"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:18Z",
-   "sha256": "9b9cf15a1ededd38a0db79b3a5f9f50e76777a7e7fd8d9fe5807bb64d017568e"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:32Z",
+   "sha256": "a172e7921d2fd97ec85c4d1b27b860c6cb4839b29d2cca0c08c5d1a6498993ed"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:18Z",
-   "sha256": "ab21058e61acaa0acdea4812c80dcb1c5fc1ad3fff3e7bf9177e46cc6102cef4"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:32Z",
+   "sha256": "bb5419a784fe5760bd3e5576fa86d39136bd61dc3e7604a74a656c4f74ef2151"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:22Z",
-   "sha256": "bb02a4ff4343098f2dfe57bc821fcfd2f87a8f7f706b712da7cca55f4be240a1"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:31Z",
+   "sha256": "e52e4f845d8bbed3ce341874b5ce0d9d26936441f1997363e7f118d76df5700a"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:22Z",
-   "sha256": "c2a11e344b6dda291f3a8c2fafa47a2b9c9d116685c108c275afc2f7532a4a64"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:31Z",
+   "sha256": "5f69202e22023d693ee540182ac5e4ecd6cb455fc5b91ab7821c768eda1ebfb2"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:21Z",
-   "sha256": "e7807ef9eb77dfac09f464746273d9ed0770ffa53ad156084245820d7a661451"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:37Z",
+   "sha256": "9dc75e797dbb993266c60c7139210262945614cc3646e71bac1e5c9c5f9eb2c4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:21Z",
-   "sha256": "53886a93518e0c6ab1a1bea0c4ba89d41a91657c7461656d1fd0fcacb58f86f4"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:37Z",
+   "sha256": "c923555d4b4ed967a251f7a29db92aec897ee3f0ccf287d3ff78ea60b34aca8c"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:38Z",
+   "sha256": "58557424fc7756320680d5b4ac9c07784b524e2b64598dd5dc20fec868413e91"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:38Z",
+   "sha256": "f585dfb6000673833036566d2ec1bcdd9896d103792030decf76311e2db977b3"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:36Z",
+   "sha256": "743f70ba3a033ed32a0650c30b2c49aa1037675cb9d149c4cf5005ddc04efd2a"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:36Z",
+   "sha256": "1182b0e0adf865c45e064569eebb04e37e4e58964a4a63d362506353abf2a339"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:35Z",
+   "sha256": "046d582fca86f1bbbcfc1c639fd5bd7d3cc35f5afe1f112c71e19d4a26a9fdd3"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAFGAME/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:35Z",
+   "sha256": "5ee7da220b0432e322c727af50181a84a6135d677fe99a4bf7b6efd54cbd227f"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBGAME",
-   "retrieved_at": "2026-12-18T01:30:11Z",
+   "retrieved_at": "2026-12-18T06:13:23Z",
    "sha256": "938dcf2294436193c5aa30f7cf4b346dbe1960429db055de8645bd87fdd512d4"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAWBPTS",
-   "retrieved_at": "2026-12-18T01:30:13Z",
+   "retrieved_at": "2026-12-18T06:13:25Z",
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME",
-   "retrieved_at": "2026-12-18T01:30:04Z",
+   "retrieved_at": "2026-12-18T06:13:15Z",
    "sha256": "1037e90acabb1c9d3aead5cc6e131108ac4c42e18479beaa980809dd6ae54841"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:20Z",
-   "sha256": "337ab5d66aad748f4738ab7b644d1b3cc0df7eb0d1f77803d0972bd96b68e9bb"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:34Z",
+   "sha256": "fd0ff30fd49d81e0466d427fd26887cbe5613e1e2ae3d8824994f359714b1839"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:21Z",
-   "sha256": "52b42ad2b2dc9b8cc4920fec1eefe116548a07e532d1bf5e7485cc606175b904"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-BUF/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:34Z",
+   "sha256": "715cefcfc57d0b1c7eff5021e348829e04d7029eb3fed10bb4923cf716de8877"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:19Z",
-   "sha256": "4709c1b62deeb4b5288fe44fa6a908ad0b1afdc74ddb4864490325b1f9fd4923"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:33Z",
+   "sha256": "5d43fda396803b37d1a760927c7d6797929bcd6d7f73f149dad1aba0b12fa2f2"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:20Z",
-   "sha256": "87d3b0c69da0c81f2adda5caeacd2b066d6cf67355648c0460a87fee6011cae9"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19CHIBUF-CHI/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:33Z",
+   "sha256": "ed1bf5a31db43efed75d7e14ddc19ae4afdc7677673ebc709a903d7b931092d9"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19SEAPHI-PHI/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:24Z",
-   "sha256": "22ef5f23e61f56405c9ab94c48e47f3bdc00516b1fdb9679a6d9da18ee68443b"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19SEAPHI-PHI/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:41Z",
+   "sha256": "7ae07c795c98af610dbf20fa94e5fd7e7ad3b0111d3f865cefa0872afa1699e4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19SEAPHI-PHI/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:24Z",
-   "sha256": "8eeb3448d4947058ebbf7db712c4eecfeec2c5167948ef5659d65593e58e3230"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19SEAPHI-PHI/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:41Z",
+   "sha256": "5cff44f34a14668a90c235c0be0c575cda0763986b764023abaf696a704dc3e6"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19SEAPHI-SEA/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:23Z",
-   "sha256": "98af6c397d87a21ea10fa04669f4d9938596c01358fd5b2cf912b8feb779b672"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:30Z",
+   "sha256": "68818918e04a8d4aff539e19fcb9d79e8548ee29a5972963d6199958abb0c2d2"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC19SEAPHI-SEA/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:23Z",
-   "sha256": "93a9eb1cfbb825d307bb72d9b48007f8b45030eb4ed9e2b113a7dd25008052f0"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:30Z",
+   "sha256": "3f96a21915f0f005ddf1f1583915831c7d5a89726ac6823c0285d56e201dacdc"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:15Z",
-   "sha256": "fe8027d9dcb909326aa4d9695cf22815659afa9b2cf61ca3ff68c9aa45ff7757"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=1&start_ts=1797563584&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:27Z",
+   "sha256": "d377b48ec43ba1370993a97664601ecbfad2b542540a288d2a2ad9fdf19d8de8"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-HOU/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:15Z",
-   "sha256": "46ab3d6bf5e40ee7e2a6d34e1d145dd342dfd7cfbbd2b26dfbae18b3fbab89ca"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:14Z",
-   "sha256": "065fe5db6a7d1c9c87672630a7447d275b6d0ac2aba3e602fae1e81c1b110a6f"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:14Z",
-   "sha256": "e374b7d63e3a59116eb4e4961df77cb57ed1ad4871fe8b7f766efdb542eb51e0"
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLGAME/markets/KXNFLGAME-26DEC20JACHOU-JAC/candlesticks?period_interval=60&start_ts=1797315184&end_ts=1797574384",
+   "retrieved_at": "2026-12-18T06:13:28Z",
+   "sha256": "6e4489f0a45a45a992b9db63cdb359835cc355bb95e68ba722af3d9bae2209ac"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLPASSYDS",
-   "retrieved_at": "2026-12-18T01:30:05Z",
+   "retrieved_at": "2026-12-18T06:13:16Z",
    "sha256": "e4731481bc25956dab1b7cd89bce00cca27c7b5c38459e7fc7bc818b07364b78"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECEPTIONS",
-   "retrieved_at": "2026-12-18T01:30:09Z",
+   "retrieved_at": "2026-12-18T06:13:20Z",
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS",
-   "retrieved_at": "2026-12-18T01:30:07Z",
+   "retrieved_at": "2026-12-18T06:13:18Z",
    "sha256": "c626253b1783a0e1d6fa1070c37e0224f81e1e3c13a113cfe86e49267b8bec42"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:29Z",
-   "sha256": "8d8556024b9d8835a02e1bc2674b205b0091d166ce49c388a8bff5f9955c3d6f"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-25/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:29Z",
-   "sha256": "9b094fcfac2544f11036582ee327e59be27488c0cdbf61c8aa6299d323bc733d"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:30Z",
-   "sha256": "826f4d7e6fc9039370119456fa5f15aeb62d278ddc9e30ee8ce38f5c67337de0"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:30Z",
-   "sha256": "3f24c179aa4a6b90a1f5ad952ee7005b4bfec3284dcbbf1ea7885c338a85e416"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:26Z",
-   "sha256": "988c2047bb7c03d26fe6f090b48fc5628a010b59f04c54555262c8d46297071f"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:26Z",
-   "sha256": "6e37eabffae481a2dd656aee28fa51046d5111551bd467d23e1dd9d4d766cfc9"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:25Z",
-   "sha256": "85f35e0442dfe96cbc7576f9dfd59efa30fad856b89882234ffd1c15e19eb5f6"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:25Z",
-   "sha256": "6ac550d4769438ee48d4542e766b6ce728b7dc089ddbefc455b6f95ab26730ea"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:27Z",
-   "sha256": "3d34b2351a96cf3bc483d8e0f3155418a10742f0a7df35577ea008df9eb3eb23"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:27Z",
-   "sha256": "0db5a8a3104a8c4bf566775f7ee2b493b2ab867924acb11e480dc1fa86672d42"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:28Z",
-   "sha256": "c75d3d9abd421fdd3afec656a6e85dab54e30bea0ae45cbf0e417e7d25e53cef"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:29Z",
-   "sha256": "7679aa70190cc4610dcf509482ced731341e31f0292eb5f07ad68d25ecb9eb72"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:24Z",
-   "sha256": "4dcff25fd4212ee5e75ac328aa38334986ef04a2345f26eb53033422b2cbfbeb"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:25Z",
-   "sha256": "5b0d119efddcf931aa6574abeebc81a9714c37ed225eaf2fdadffc80cbada71f"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50/candlesticks?period_interval=1&start_ts=1797546597&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:27Z",
-   "sha256": "6abe2f8906e6c9463cf23afd85708a0a444953260a09520e432d99e644ad2bbf"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50/candlesticks?period_interval=60&start_ts=1797298197&end_ts=1797557397",
-   "retrieved_at": "2026-12-18T01:30:28Z",
-   "sha256": "7ea9b9f11932e47738e073fbb02262db1cd7679f0c566e1e6dcb74eac8cf1ea2"
-  },
-  {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNFLRUSHYDS",
-   "retrieved_at": "2026-12-18T01:30:07Z",
+   "retrieved_at": "2026-12-18T06:13:18Z",
    "sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXWNBAGAME",
-   "retrieved_at": "2026-12-18T01:30:13Z",
+   "retrieved_at": "2026-12-18T06:13:25Z",
    "sha256": "b9f31dbecc1666fc48fd5633c29877dd70a29c5acfd1b317efa85f57a51386dd"
+  },
+  {
+   "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "de59b14fa8a0130b8d194642f3bba818ccdbe06eb655531951d6c4ac2f789ea5"
+  },
+  {
+   "url": "https://www.nba.com/game/bos-vs-gsw-0022600286/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "d9737d833381afe819663907b4c512f9545e594b1a96f423e5c9fcd1a5cf35ee"
+  },
+  {
+   "url": "https://www.nba.com/game/bos-vs-sac-0022600279/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "9febf7fad9216ff8424d7d02de46479233d9dba381f0425ef88fdf825896a3f9"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-bkn-0022600176/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "dda8de6151dd84b27a0078d83a74659bc85343c5da1c4d36e782a1b6738ee0ed"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-bos-0022600329/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "c5ee89eb427b6018b361e3fb791ab07d7c3e5df05015361c8b55766242c8e62b"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-det-0022600134/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "593d3c1777905d16445ca75991178f7106a4af30deeea84c9bdc69b6c5774bf5"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-lac-0022600238/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "0abf43917f5bfa267454a6a49f712a4c281a136db075e229125855a2545f34d1"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-phx-0022600230/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "b1ff52cebd1ba74ee13b9612eeeb75ef189010be20f9364914cf493621aa5598"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-tor-0022601213/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "6c5a5151861e28302327c8163804038978d74e318f5933213bb595e44c5dff2a"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-was-0022600015/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "3fab611654ad54ae5112ab0298a27a2809cb7930338cc60be47a7e0fd20d784b"
+  },
+  {
+   "url": "https://www.nba.com/game/cha-vs-was-0022600342/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "8a45fbe6e1732a76ef42c936308a2b4db9f9f92473cc4e63c392d87bc146d3ed"
+  },
+  {
+   "url": "https://www.nba.com/game/chi-vs-cha-0022600056/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "6162aef751570913c14ecaa3f8b9a12d7a8574894b906eaa83f28f7412524434"
+  },
+  {
+   "url": "https://www.nba.com/game/chi-vs-orl-0022601217/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "0a513d85317107b5df011e95914bb166883edf63c8b4efdd1b1bfeae9ba42473"
+  },
+  {
+   "url": "https://www.nba.com/game/den-vs-gsw-0022601223/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "164db4f44c9edc55993633f647685167b6f990016154e3ee02148d649d9a2d5e"
+  },
+  {
+   "url": "https://www.nba.com/game/det-vs-cha-0022600159/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "23ec44ea914fb200c52e5568319e66ab571e3a114ec2062be358b2eaea090866"
+  },
+  {
+   "url": "https://www.nba.com/game/gsw-vs-cle-0022600344/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "b25c4b7ff38b022277a91585f93d8329c0a48cf7ce244e1fa2765236cfdb91a7"
+  },
+  {
+   "url": "https://www.nba.com/game/gsw-vs-mem-0022600270/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "b345261c5c3ad2759ce4c7e059b3dd8c9b53e74f564300d845584b40baf76005"
+  },
+  {
+   "url": "https://www.nba.com/game/gsw-vs-mem-0022600361/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "505d1fb387cc6f91810ed26710f98a92437eb60baabe8ba872d2457c84f46aed"
+  },
+  {
+   "url": "https://www.nba.com/game/gsw-vs-nop-0022601215/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "42947b10582b3b6d964e426b9faea6f555a3dab78174fd92d23f77086884a148"
+  },
+  {
+   "url": "https://www.nba.com/game/gsw-vs-por-0022600074/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "cc8ed69390c8e5f5cdacbf3112a6bca0d06558aab839febe647b3dd1e11ad66b"
+  },
+  {
+   "url": "https://www.nba.com/game/hou-vs-lac-0022601226/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "19dee63a22f92ade4ab9b46cb9fed5e8fb1e775aa1e18b232dd8a18c61002141"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-dal-0022600276/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "a545ac7369ee36302057d69a84e10ae2f36e03ee6d581f328cf6bdaac765db9a"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-gsw-0022600310/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "815a841d4a3ee8c0557de73fa6906a3118bbd134db3a0d2c285322d683315d9e"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-hou-0022600294/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "5a578f952957dbf68812c900d52edd42f6e479474b839d4a472908d959218783"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-mem-0022600059/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "8a9d32b2618df6b06e22ec22cc5c42189cca6265f355cb471cf349b5e3c12553"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-min-0022601209/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "f15ac4723d29a1675908d44501bc5f272dac9ddd13685e20a9824b6c434dc579"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-phx-0022600324/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "02d2d91271c5822c96d08bb1900cb56a6c6589dec001c11c86b822561da7ec85"
+  },
+  {
+   "url": "https://www.nba.com/game/lac-vs-sas-0022600273/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "f3af997feef395522988c99ac59cb4f45850a45592bae7b0243269c931abbd50"
+  },
+  {
+   "url": "https://www.nba.com/game/min-vs-lac-0022600335/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "7b87e52ae4c9bab99848f76e6e9f7a4b1383261a12aaf13e0416898b9bf595af"
+  },
+  {
+   "url": "https://www.nba.com/game/min-vs-sac-0022600311/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "0cdd2f44d54bb14898323a11d41cd52503da7ea46be1fadb8ee12159a74e443f"
+  },
+  {
+   "url": "https://www.nba.com/game/min-vs-sac-0022601225/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "fc88c3d88b473f2e1031548d3e9a49c5c902f42fd355f625dfff8f60614d3d10"
+  },
+  {
+   "url": "https://www.nba.com/game/nop-vs-lac-0022600073/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "f3bc91f3c7ab0804bd2343b11283222db207476c213d918de72c94bf435346b0"
+  },
+  {
+   "url": "https://www.nba.com/game/nop-vs-sac-0022600318/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "0767e144ba488daa85edb528cc1f589bffdcaf772aaa3765dceebeed6b8e2833"
+  },
+  {
+   "url": "https://www.nba.com/game/nop-vs-sac-0022600354/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "22951a9bf139d227cc142b462964fc35476d7650655e7563055e6dd66b074345"
+  },
+  {
+   "url": "https://www.nba.com/game/nyk-vs-cha-0022601216/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "8f52a3fe75b301b1f974c22f727b27cc5aa722383bae532d0dc14601b2408053"
+  },
+  {
+   "url": "https://www.nba.com/game/orl-vs-cle-0022601207/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "64bcc7d8efc3fad20d81f82939aa2ff2feb404b94674bfa76525deeb50f815c9"
+  },
+  {
+   "url": "https://www.nba.com/game/orl-vs-dal-0022600330/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "af126c341a41a7cc61308cd036670ce58129f998ed87cc3ea72941adcc9f1dce"
+  },
+  {
+   "url": "https://www.nba.com/game/orl-vs-phi-0022600343/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "7e4e85d053f11d7f1018a5d09a0396855229060e667ad02f559c4e6a7d08038e"
+  },
+  {
+   "url": "https://www.nba.com/game/phi-vs-cha-0022600148/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "522e410e51271f301bcadd978b2c51ec4f0c086ebffd0f7eab7c43688aa56afa"
+  },
+  {
+   "url": "https://www.nba.com/game/phi-vs-orl-0022600357/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "e5084ec4b972b87fe1b89ead7ea327cf46a2a0459d06a0079808aa8b576f44f5"
+  },
+  {
+   "url": "https://www.nba.com/game/sac-vs-den-0022601211/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "15e00aa846214884cf44e505db21330b23a1f69af71c04c954734ce887ae1169"
+  },
+  {
+   "url": "https://www.nba.com/game/sac-vs-gsw-0022600062/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "eddf00a481846a0f07405041c599814bb059d1f8ae42f3d601fd06ee534c05d5"
+  },
+  {
+   "url": "https://www.nba.com/game/sac-vs-lal-0022600051/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "21d8b867afe4bb8d241a7f624e7b2584e62522bc58d2457e9236ba8acb54bf32"
+  },
+  {
+   "url": "https://www.nba.com/game/sac-vs-phx-0022600334/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "78590543405f8927af4aa2cdaa353839678314ea66ebdeb2fe9328f7f344b2a3"
+  },
+  {
+   "url": "https://www.nba.com/game/sas-vs-sac-0022600296/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "eb362ed931c7462a404dff37df1be16f2fff671c1ede2f19dd468f823cf2e45f"
+  },
+  {
+   "url": "https://www.nba.com/game/tor-vs-cha-0022600355/box-score",
+   "retrieved_at": "2026-12-17T16:02:11Z",
+   "sha256": "e63d38514b63ff861b33ffdf22b6602b5cdf2e08e067c46184e7c4d1a53d9264"
+  },
+  {
+   "url": "https://www.nba.com/game/uta-vs-gsw-0022600326/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "173f8c48f8b8bb9a4bd9cfb06f8892c919e5d19208d138cbff52f82226c30210"
+  },
+  {
+   "url": "https://www.nba.com/game/was-vs-cha-0022600119/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "1e3cdf696dc41653a36bade92fdb9c261b898b6e92e38686ffea9d09dbe5c1e0"
+  },
+  {
+   "url": "https://www.nba.com/game/was-vs-cha-0022600312/box-score",
+   "retrieved_at": "2026-12-17T16:05:55Z",
+   "sha256": "a3e035d4dd2b39e576016bced67eaf6eb35a95361276ea448ecc936c6bc8e9f1"
   }
  ]
 }

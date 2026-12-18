@@ -410,3 +410,48 @@ def test_capture_output_is_json_serialisable(mock_exchange):
     document = ks.capture(mock_exchange, top=1, max_points=20)
     encoded = json.dumps(document)
     assert json.loads(encoded)["schema"] == "kalshi_sports/1"
+
+
+def test_props_are_published_player_diverse_within_the_cap():
+    """A volume cap alone returns many strikes of one player; the board needs one line per player.
+
+    Built entirely from local fixtures: three strikes each for two NBA players plus one NFL
+    prop, capped at 3 rows. The contract is: one slot per core league first, then distinct
+    players before a second strike of a player already published.
+    """
+    def prop(ticker, league, event, title, floor, volume):
+        return {
+            "ticker": ticker, "event_ticker": event, "series_ticker": ticker.split("-")[0],
+            "league": league, "title": title, "kind": "prop",
+            "floor_strike": floor, "volume_24h": volume, "open_interest": volume,
+            "occurrence_datetime": "2026-12-19T00:00:00Z", "close_time": "2026-12-20T00:00:00Z",
+        }
+
+    pool = [
+        prop("KXNBAPTS-26DEC18LALMIN-AAA10-25", "nba", "KXNBAPTS-26DEC18LALMIN", "Alice A: 25+ points", 24.5, 900),
+        prop("KXNBAPTS-26DEC18LALMIN-AAA10-30", "nba", "KXNBAPTS-26DEC18LALMIN", "Alice A: 30+ points", 29.5, 800),
+        prop("KXNBAPTS-26DEC18LALMIN-AAA10-35", "nba", "KXNBAPTS-26DEC18LALMIN", "Alice A: 35+ points", 34.5, 700),
+        prop("KXNBAPTS-26DEC18LALMIN-BBB10-20", "nba", "KXNBAPTS-26DEC18LALMIN", "Bob B: 20+ points", 19.5, 600),
+        prop("KXNFLRECYDS-26DEC18XXXYYY-CCC10-40", "nfl", "KXNFLRECYDS-26DEC18XXXYYY", "Cal C: 40+ receiving yards", 39.5, 500),
+    ]
+
+    selected, shortfalls = ks.select_diverse_props(pool, 3)
+    tickers = [m["ticker"] for m in selected]
+
+    assert len(selected) == 3
+    # both core leagues that have a prop keep a reserved slot
+    assert {m["league"] for m in selected} == {"nba", "nfl"}
+    # the second NBA slot goes to the other player, not a second strike of Alice
+    assert "KXNBAPTS-26DEC18LALMIN-BBB10-20" in tickers
+    assert sum(1 for t in tickers if t.startswith("KXNBAPTS-26DEC18LALMIN-AAA10")) == 1
+    # a player with no prop in the pool is a reported shortfall, never an invented row
+    assert "ncaab" in shortfalls and "ncaawb" in shortfalls
+    assert all(not m["ticker"].startswith("KXNCAAB") for m in selected)
+
+
+def test_prop_player_key_never_invents_a_name():
+    """A title without its own player prefix must not be attributed to a guessed player."""
+    market = {"ticker": "KXNBAPTS-26DEC18LALMIN-XYZ-20", "title": "Will someone score 20+"}
+    assert ks.prop_player_key(market) == "will someone score 20+"
+    bare = {"ticker": "KXNEW-26DEC18AAA", "title": ""}
+    assert ks.prop_player_key(bare) == bare["ticker"]

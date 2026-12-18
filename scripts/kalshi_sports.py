@@ -440,8 +440,8 @@ def series_provenance_urls(meta: dict[str, Any] | None) -> dict[str, Any]:
 def capture(
     base: str,
     *,
-    top: int = 12,
-    top_props: int = 8,
+    top: int = 16,
+    top_props: int = 32,
     max_points: int = 400,
     max_resolutions: int = 25,
     market_pages: int = 2,
@@ -627,7 +627,7 @@ def capture(
     props = sorted((m for m in tradable if m["kind"] == "prop"), key=order, reverse=True)
 
     tracked_games, game_shortfalls = select_bounded_markets(games, top)
-    tracked_props, prop_shortfalls = select_bounded_markets(props, top_props)
+    tracked_props, prop_shortfalls = select_diverse_props(props, top_props)
     tracked = tracked_games + tracked_props
     document["markets"] = tracked
     document["truncation"] = {
@@ -643,12 +643,18 @@ def capture(
         "core_leagues": list(CORE_LEAGUES),
         "game_selection_shortfalls": game_shortfalls,
         "prop_selection_shortfalls": prop_shortfalls,
+        "distinct_prop_players": len({
+            prop_player_key(m) for m in tracked_props if m.get("kind") == "prop"
+        }),
         "selection_rule": (
-            "Reserve up to one slot per requested core league in each kind, "
-            "then fill the fixed cap by upcoming/volume rank; absent rows stay shortfalls."
+            "Games: reserve up to one slot per requested core league, then fill the fixed cap "
+            "by upcoming/volume rank. Props: reserve one slot per core league, then one "
+            "highest-ranked strike per distinct (event, player), then rank fill — a plain "
+            "volume cap returns many strikes of one player, which the 9-of-10 board cannot "
+            "use. Absent leagues/players stay shortfalls, never invented."
         ),
         "note": (
-            "Only the highest-24h-volume open markets that are not effectively decided "
+            "Only open markets that are not effectively decided "
             "(mid outside 0.02-0.98, or unquoted) get books, candles and chart space. "
             "Decided markets are counted, not published."
         ),
@@ -763,6 +769,77 @@ def select_bounded_markets(
     return selected, shortfalls
 
 
+def prop_player_key(market: dict[str, Any]) -> str:
+    """The player a prop is about, taken from the market's own title ("Name: 15+ points").
+
+    No inference: when the title carries no "Name:" prefix the ticker is used, so a market
+    is never silently attributed to a player it does not name.
+    """
+    title = str(market.get("title") or "")
+    head = title.split(":", 1)[0].strip()
+    return head.lower() or str(market.get("ticker") or "")
+
+
+def select_diverse_props(
+    pool: list[dict[str, Any]], limit: int
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Publish a player-diverse prop set instead of the loudest few names.
+
+    A plain volume cap on player props returns many strikes of one or two players, which the
+    9-of-10 board (prereg S1) can never turn into a card: it needs *players*, one line each.
+    So the cap is filled in three passes, all fail-closed:
+
+      1. one slot per requested core league (highest-ranked market of that league),
+      2. one highest-ranked strike per distinct (event, player),
+      3. rank fill — extra strikes of already-seen players, only if slots remain.
+
+    Nothing is invented: a league or player absent from the pool is reported as a shortfall.
+    """
+    if limit <= 0:
+        return [], list(CORE_LEAGUES)
+    selected: list[dict[str, Any]] = []
+    selected_ids: set[str] = set()
+
+    def take(market: dict[str, Any]) -> None:
+        selected.append(market)
+        selected_ids.add(market["ticker"])
+
+    for league in CORE_LEAGUES:
+        if len(selected) >= limit:
+            break
+        candidate = next((m for m in pool if m.get("league") == league), None)
+        if candidate is not None:
+            take(candidate)
+
+    # Pass 2 must know which players pass 1 already published, or it would spend a slot on a
+    # second strike of a player who is already on the board.
+    seen_players: set[tuple[Any, str]] = {
+        (m.get("event_ticker"), prop_player_key(m)) for m in selected
+    }
+    for market in pool:
+        if len(selected) >= limit:
+            break
+        if market["ticker"] in selected_ids:
+            continue
+        key = (market.get("event_ticker"), prop_player_key(market))
+        if key in seen_players:
+            continue
+        seen_players.add(key)
+        take(market)
+
+    for market in pool:
+        if len(selected) >= limit:
+            break
+        if market["ticker"] not in selected_ids:
+            take(market)
+
+    shortfalls = [
+        league for league in CORE_LEAGUES
+        if not any(m.get("league") == league for m in selected)
+    ]
+    return selected, shortfalls
+
+
 def load_previous(path: Path) -> dict[str, Any] | None:
     try:
         return json.loads(path.read_text())
@@ -791,8 +868,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", default=DEFAULT_BASE, help="Trade API base URL (default: demo)")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output JSON path")
-    parser.add_argument("--top", type=int, default=12, help="game markets to publish in detail")
-    parser.add_argument("--top-props", type=int, default=8, help="player-prop markets to publish")
+    parser.add_argument("--top", type=int, default=16, help="game markets to publish in detail")
+    parser.add_argument("--top-props", type=int, default=32, help="player-prop markets to publish")
     parser.add_argument("--max-points", type=int, default=400, help="chart points per market")
     parser.add_argument("--max-resolutions", type=int, default=25, help="settled rows per series")
     parser.add_argument("--market-pages", type=int, default=2, help="pages of 200 open markets per series")
