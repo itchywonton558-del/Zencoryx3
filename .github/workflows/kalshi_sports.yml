@@ -44,7 +44,7 @@ jobs:
         run: npm install --no-save --no-audit --no-fund jsdom
 
       - name: Offline unit tests for the capture and feed gates
-        run: python -m pytest tests/test_kalshi_sports.py tests/test_c4ab8e31_capture.py -q
+        run: python -m pytest tests/test_kalshi_sports.py tests/test_c4ab8e31_capture.py tests/test_temporal_research.py -q
 
       - name: Render synthetic fixtures without replacing the committed capture
         env:
@@ -58,6 +58,9 @@ jobs:
       - name: Capture sports markets, books, candles and resolutions
         id: capture
         run: python scripts/kalshi_sports.py --check
+
+      - name: Rebuild frozen temporal-strategy audit from captured evidence
+        run: python scripts/temporal_research.py
 
       - name: Tracker tier must match the capture (REAL when it has markets)
         run: node tools/assert_kalshi_tracker.mjs
@@ -101,7 +104,7 @@ jobs:
         run: |
           git config user.name "zencoryx-capture-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/kalshi_sports.json
+          git add docs/data/kalshi_sports.json docs/data/temporal_research.json
           if git diff --cached --quiet; then
             echo "capture identical to the committed document; nothing to do"
             exit 0
