@@ -25,7 +25,9 @@
  *
  * Exits 0 on success, 1 on a failed assertion, 2 when jsdom is unavailable.
  */
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -82,6 +84,12 @@ check(liveJs.includes('live.data_class === "LIVE"'),
   "workflow tier also refuses non-LIVE data instead of mislabelling it");
 check(liveJs.includes('Z.data("markets.json")'),
   "synthetic simulator remains the last-resort tier");
+check(liveJs.includes("S.last = lastPoint ? lastPoint.v : null"),
+  "an empty observed history does not become a 0.5 price");
+check(liveJs.includes("source: m.source || null") && liveJs.includes("market_url: m.market_url || null"),
+  "polling does not inherit stale provenance when new fields are absent");
+check(!liveJs.includes("best_ask_size || 0"),
+  "missing best-ask size is not coerced to zero");
 try {
   new Function(liveJs); // compiles the classic script without executing it
   check(true, "live.js parses");
@@ -195,5 +203,134 @@ if (isRealCapture) {
   check(feedNote.includes("data/kalshi_sports.json"), "honesty note names the capture file");
 }
 
-console.log(failures ? `\n${failures} assertion(s) failed` : "\nkalshi.html renders the correct feed tier");
+/* ---- LIVE schema-v2 integrity scenario ---------------------------------
+ * The parent renders the repository capture above, then launches this same
+ * guard against an isolated synthetic-primary/LIVE-fallback fixture. This
+ * exercises the actual page JavaScript rather than duplicating its formulas.
+ */
+if (process.env.KALSHI_INTEGRITY_CHILD === "1") {
+  const statValue = (label) => {
+    const card = Array.from(doc.querySelectorAll("#chart-stats .stat")).find(
+      (el) => el.querySelector(".label")?.textContent === label);
+    return card ? card.querySelector(".value")?.textContent : null;
+  };
+  check(expectedMode === "LIVE", "integrity fixture selects the LIVE tier");
+  check(statValue("Midpoint (derived)") === "$0.460",
+    `derived midpoint is labelled and valued from official quotes (got ${statValue("Midpoint (derived)")})`);
+  check(statValue("Contracts at best ask") === "—",
+    `missing ask depth renders unavailable, not zero (got ${statValue("Contracts at best ask")})`);
+  check(statValue("Book liquidity") === "—",
+    `incomplete book is not totaled as zero (got ${statValue("Book liquidity")})`);
+  check(statValue("Jumps ≥ $0.10") === "0",
+    "last-trade -> derived-mid basis change creates no jump marker");
+  check((textOf("ladder-meta") || "").includes("unverified fields: yes_bid_size, yes_ask_size"),
+    "ladder visibly names unverified depth fields");
+  const marketLink = doc.querySelector("#event-state a[href='https://demo-api.kalshi.co/trade-api/v2/markets/KXTEST-MISSING']");
+  check(Boolean(marketLink), "LIVE market links its official record for manual review");
+
+  const select = doc.getElementById("market-select");
+  check(Boolean(select && select.options.length === 2), "integrity fixture lists both markets");
+  if (select && select.options.length === 2) {
+    select.value = "1";
+    select.dispatchEvent(new dom.window.Event("change"));
+    check(statValue("Last price") === "$0.500",
+      `official last trade remains distinct (got ${statValue("Last price")})`);
+    check(statValue("Contracts at best ask") === "0",
+      `observed zero ask depth remains zero (got ${statValue("Contracts at best ask")})`);
+    check(statValue("Book liquidity") === "$0",
+      `observed zero complete book totals zero (got ${statValue("Book liquidity")})`);
+    check((textOf("ladder") || "").includes("observed zero"),
+      "zero-depth ladder explains that no positive resting depth is displayed");
+  }
+  const values = Array.from(doc.querySelectorAll("#chart-stats .value")).map((el) => el.textContent);
+  check(!values.includes("100"), "no stat fabricates the legacy 100-contract default");
+} else {
+  const dir = await mkdtemp(path.join(tmpdir(), "kalshi-live-integrity-"));
+  const syntheticPath = path.join(dir, "synthetic.json");
+  const livePath = path.join(dir, "live.json");
+  const ts0 = "2026-12-17T00:00:00Z";
+  const ts1 = "2026-12-17T00:10:00Z";
+  const source = "https://demo-api.kalshi.co/trade-api/v2/markets?status=open";
+  const point = (ts, price, basis, lastTrade) => ({
+    schema_version: 2, ts, yes_price: price, last_trade: lastTrade,
+    price_basis: basis, is_derived: basis === "derived_mid",
+    yes_bid: 0.45, yes_ask: 0.47, yes_bid_size: null, yes_ask_size: null,
+    contracts_available: null, source,
+  });
+  const integrityLive = {
+    schema_version: 2,
+    generated_at: ts1,
+    data_class: "LIVE",
+    source,
+    markets: [
+      {
+        schema_version: 2,
+        market_ticker: "KXTEST-MISSING",
+        event_ticker: "KXTEST",
+        title: "Missing depth and mixed basis fixture",
+        category: "test",
+        window: { from: ts0, to: ts1, ticks: 2 },
+        last: point(ts1, 0.46, "derived_mid", null),
+        last_trade: null,
+        reference_price: 0.46,
+        price_basis: "derived_mid",
+        book: {
+          levels: [], best_bid: null, best_ask: null,
+          best_bid_size: null, best_ask_size: null, spread: 0.02,
+          complete: false,
+          quotes: { yes_bid: 0.45, yes_ask: 0.47, yes_bid_size: null, yes_ask_size: null },
+        },
+        prices: [point(ts0, 0.35, "last_trade", 0.35), point(ts1, 0.46, "derived_mid", null)],
+        jumps: [],
+        source,
+        market_url: "https://demo-api.kalshi.co/trade-api/v2/markets/KXTEST-MISSING",
+        unverified_fields: ["yes_bid_size", "yes_ask_size"],
+        no_quote_fields: [],
+      },
+      {
+        schema_version: 2,
+        market_ticker: "KXTEST-ZERO",
+        event_ticker: "KXTEST",
+        title: "Observed zero depth fixture",
+        category: "test",
+        window: { from: ts1, to: ts1, ticks: 1 },
+        last: { ...point(ts1, 0.50, "last_trade", 0.50),
+          yes_bid: 0.49, yes_ask: 0.51, yes_bid_size: 0, yes_ask_size: 0,
+          contracts_available: 0 },
+        last_trade: 0.50,
+        reference_price: 0.50,
+        price_basis: "last_trade",
+        book: {
+          levels: [{ bid_price: 0.49, bid_contracts: 0, ask_price: 0.51, ask_contracts: 0 }],
+          best_bid: 0.49, best_ask: 0.51, best_bid_size: 0, best_ask_size: 0,
+          spread: 0.02, complete: true,
+          quotes: { yes_bid: 0.49, yes_ask: 0.51, yes_bid_size: 0, yes_ask_size: 0 },
+        },
+        prices: [{ ...point(ts1, 0.50, "last_trade", 0.50),
+          yes_bid: 0.49, yes_ask: 0.51, yes_bid_size: 0, yes_ask_size: 0,
+          contracts_available: 0 }],
+        jumps: [],
+        source,
+        market_url: "https://demo-api.kalshi.co/trade-api/v2/markets/KXTEST-ZERO",
+        unverified_fields: [],
+        no_quote_fields: [],
+      },
+    ],
+  };
+  await writeFile(syntheticPath, JSON.stringify({ data_class: "SYNTHETIC", markets: [] }));
+  await writeFile(livePath, JSON.stringify(integrityLive));
+  const child = spawnSync(process.execPath, [fileURLToPath(import.meta.url)], {
+    env: { ...process.env,
+      KALSHI_SPORTS_FIXTURE: syntheticPath,
+      KALSHI_LIVE_FIXTURE: livePath,
+      KALSHI_INTEGRITY_CHILD: "1",
+    },
+    encoding: "utf8",
+  });
+  if (child.stdout) process.stdout.write(child.stdout);
+  if (child.stderr) process.stderr.write(child.stderr);
+  check(child.status === 0, "headless LIVE null/zero/derived/basis integrity scenario");
+}
+
+console.log(failures ? `\n${failures} assertion(s) failed` : "\nkalshi.html renders the correct feed tier and preserves null/zero/basis integrity");
 process.exit(failures ? 1 : 0);

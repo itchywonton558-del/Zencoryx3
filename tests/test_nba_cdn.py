@@ -186,3 +186,31 @@ def test_run_rejects_stale_schedule_without_writing_a_row(tmp_path, monkeypatch)
     assert "stale" in summary["error"]
     data = json.load(open(tmp_path / "nba_results.json"))
     assert data["rows"] == []
+
+
+def test_run_injected_clock_rejects_stale_before_boxscore(tmp_path, monkeypatch):
+    """Preserve the 2f6d5539 injected-clock and no-post-gate-fetch regression."""
+    import pipeline.collectors.nba_cdn as mod
+    monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
+    monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
+    monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
+    calls = []
+
+    def fake_fetch(url):
+        calls.append(url)
+        # Keep main's 37-hour stale/no-boxscore regression, but make the
+        # retrieval evidence itself 37 hours old. now_fn controls generated_at
+        # only and must not substitute for the fetch's own retrieval time.
+        return _successful_fetch(url, "2026-12-18T13:00:00Z")
+
+    summary = nba_run(
+        fetch_fn=fake_fetch,
+        sleep_fn=lambda s: None,
+        now_fn=lambda: datetime(2026, 12, 18, 13, tzinfo=timezone.utc),
+    )
+    assert summary["new_verified"] == 0
+    assert summary["schedule_fresh"] is False
+    assert summary["schedule_age_hours"] == 37
+    assert "stale" in summary["error"]
+    assert calls == [mod.SCHEDULE_URL]
+    assert json.load(open(tmp_path / "nba_results.json"))["rows"] == []
