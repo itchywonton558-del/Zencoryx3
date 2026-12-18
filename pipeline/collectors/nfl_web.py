@@ -83,6 +83,10 @@ BROWSER_HEADERS = {
 SCORES_URL = "https://www.nfl.com/scores/"
 
 RAW_CAP_BYTES = 400_000
+# Decoded flight text carries the actual page data (observed: markers at
+# ~94KB on /scores/, boxscore content past 400KB on game pages) — cap it
+# separately and generously so the data, not the CSS head, survives.
+FLIGHT_CAP_BYTES = 1_500_000
 
 # Observed game-link shape on /scores/: href="/games/<slug>-<year>-reg-<week>"
 # with an optional ?tab=... query (observed: ?tab=live on the live game).
@@ -217,16 +221,16 @@ def extract_game_hrefs(html: str) -> list[str]:
     return seen
 
 
-def _save_raw(name: str, body: bytes) -> dict[str, Any]:
+def _save_raw(name: str, body: bytes, cap_bytes: int = RAW_CAP_BYTES) -> dict[str, Any]:
     os.makedirs(RAW_DIR, exist_ok=True)
-    cap = body[:RAW_CAP_BYTES]
+    cap = body[:cap_bytes]
     path = os.path.join(RAW_DIR, name)
     with open(path, "wb") as fh:
         fh.write(cap)
     return {
         "raw_file": os.path.relpath(path, ROOT),
         "raw_sha256": hashlib.sha256(cap).hexdigest(),
-        "raw_capped": len(body) > RAW_CAP_BYTES,
+        "raw_capped": len(body) > cap_bytes,
         "raw_bytes": len(cap),
     }
 
@@ -290,7 +294,7 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
         scores_rec["flight_markers"] = flight_markers(flight)
         if flight:
             scores_rec.update(_save_raw("nfl_scores_flight.txt",
-                                        flight.encode()))
+                                        flight.encode(), FLIGHT_CAP_BYTES))
         # script srcs — the bundle that builds XHR calls (observed need:
         # find the data endpoint the client polls, from the page's own code)
         srcs = sorted(set(re.findall(r'src="(/[^"]+\.js[^"]*)"', html)))
@@ -322,8 +326,52 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                 rec["flight_markers"] = flight_markers(gflight)
                 if gflight:
                     rec.update(_save_raw(f"nfl_{name}_flight.txt",
-                                         gflight.encode()))
+                                         gflight.encode(), FLIGHT_CAP_BYTES))
             out["pages"].append(rec)
+
+    # Schedule pages (observed: /schedules/2026/by-week/week-<N> carries
+    # finals as link titles like "Vikings 10, Patriots 9, FINAL, ..." and
+    # game slugs <away>-at-<home>-2026-reg-<week>). Capture current week,
+    # the week before it, and the schedules landing page.
+    weeks: list[int] = []
+    if game_slug:
+        m = re.search(r"-reg-(\d+)$", game_slug)
+        if m:
+            weeks.append(int(m.group(1)))
+    if weeks:
+        cur = weeks[0]
+        want = [f"https://www.nfl.com/schedules/2026/by-week/week-{cur}"]
+        if cur > 1:
+            want.append(f"https://www.nfl.com/schedules/2026/by-week/week-{cur - 1}")
+        want.append("https://www.nfl.com/schedules/")
+        for url in want:
+            sf = _fetch(url, fetch_fn=fetch_fn)
+            srec: dict[str, Any] = {
+                "url": url, "status": sf["status"], "ok": sf["ok"],
+                "sha256": sf["sha256"], "bytes": sf["content_length"],
+                "error": sf["error"], "final_url": sf["final_url"],
+            }
+            if sf["ok"]:
+                shtml = _decode(sf["body"])
+                srec["flight"] = find_next_flight(shtml)
+                srec["game_hrefs_total"] = len(extract_game_hrefs(shtml))
+                # observed title shape: "<Away> <n>, <Home> <n>, FINAL, <day>"
+                finals = re.findall(
+                    r'href="/games/([^"]+)"[^>]*>([^<]*FINAL[^<]*)<', shtml)
+                srec["final_titles_sample"] = [
+                    {"slug": s, "title": t.strip()} for s, t in finals[:4]]
+                srec["final_titles_total"] = len(finals)
+                stem = ("schedules" if url.endswith("/schedules/")
+                        else f"schedule_week_{cur}" if url.endswith(f"week-{cur}")
+                        else f"schedule_week_{cur - 1}")
+                srec.update(_save_raw(f"nfl_{stem}.html", sf["body"]))
+                sflight = extract_flight_text(shtml)
+                srec["flight_text_bytes"] = len(sflight)
+                srec["flight_markers"] = flight_markers(sflight)
+                if sflight:
+                    srec.update(_save_raw(f"nfl_{stem}_flight.txt",
+                                         sflight.encode(), FLIGHT_CAP_BYTES))
+            out["pages"].append(srec)
 
     _write_json(SHAPES_PATH, out)
     return out
