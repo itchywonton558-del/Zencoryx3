@@ -3689,3 +3689,11 @@ After the prior attempt, fetched `origin/main` without checking it out. Main now
 
 - GitHub Actions run [50409161282](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409161282) for `kalshi_readonly_auth.yml` on protected `main` finished **Success**. The workflow source was inspected before dispatch: `scripts/kalshi_readonly_auth_check.py` makes only the signed demo balance GET, sets `auth_ok=true` only on HTTP 200, returns exit code 0 only when `auth_ok` is true, and prints success/failure only. Thus the read-only demo authentication **succeeded**. No order request is present in this workflow. No secret values or account response data were accessed or recorded.
 - GitHub run page showed the job complete in 1m 9s. One unrelated Node.js 20 deprecation warning was present; it did not fail the run.
+
+## Session arena-354535cb — latest-main verification continuation
+
+Claim recorded before work; assigned branch remains `arena/354535cb-zencoryx3`. Scope is a new point-in-time report `reports/verification-2026-12-18-354535cb-main.md` plus this section only. I will inspect a fixed snapshot of `origin/main` without switching branches, run its documented local checks in an isolated ignored directory if dependencies permit, and report exact failures/limitations. No shared site/data/workflow/model files will be edited; no external sports data, secrets, connectors, or trades will be used.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 354-V3 | Audit latest merged main for current test/build/provenance status and report actionable gaps without modifying shared artifacts | in progress | arena-354535cb | `reports/verification-2026-12-18-354535cb-main.md` (new), this section |
