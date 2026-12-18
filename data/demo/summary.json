@@ -22,7 +22,7 @@
  "filled_or_open": 4,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (4/200)",
- "generated_at": "2026-12-17T22:31:05Z",
+ "generated_at": "2026-12-18T01:19:52Z",
  "ledger": {
   "entries": 143,
   "head": "711015f5bc9e0832881eb941abbc8b1c17eb4275388fb64256a856250f4d71d6",
@@ -38,15 +38,20 @@
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-17T22:31:05Z"
+  "ts": "2026-12-18T01:19:12Z"
  },
  "rejected": 10,
  "run": {
   "adopted_from_account": 0,
+  "dry_run": true,
+  "errors": [],
+  "observations": 1,
+  "orders_placed": 0,
   "reconcile": {
    "skipped": "no signer"
   },
-  "settled_this_run": 1
+  "settled_this_run": 0,
+  "signals": 0
  },
  "settled_total": 4,
  "sources": {
