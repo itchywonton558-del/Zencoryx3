@@ -1,0 +1,45 @@
+{
+  "balance_shape": {
+    "keys": [
+      "balance",
+      "balance_breakdown",
+      "balance_dollars",
+      "portfolio_value",
+      "portfolio_value_dollars",
+      "updated_ts"
+    ]
+  },
+  "base_url": "https://demo-api.kalshi.co",
+  "checked_at": "2026-12-18T22:35:25Z",
+  "checks": [
+    {
+      "detail": "env=demo",
+      "name": "env_is_demo",
+      "ok": true
+    },
+    {
+      "detail": "https://demo-api.kalshi.co",
+      "name": "base_url_matches_env",
+      "ok": true
+    },
+    {
+      "detail": "KALSHI_KEY_ID present",
+      "name": "key_configured",
+      "ok": true
+    },
+    {
+      "detail": "http=200 kind= ",
+      "name": "exchange_status_reachable",
+      "ok": true
+    },
+    {
+      "detail": "http=200 kind= ",
+      "name": "balance_readable",
+      "ok": true
+    }
+  ],
+  "env": "demo",
+  "mode": "demo-read",
+  "note": "read-only: no order was placed or attempted",
+  "ok": true
+}
