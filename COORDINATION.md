@@ -5186,3 +5186,27 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 - **Boundary:** no edits to `docs/data/kalshi_sports.json`, `pipeline/**`, `scripts/kalshi_sports.py`,
   shared navigation, workflows, or another session's files. GitHub/local evidence only; no connector
   calls, external API verification, credentials, demo orders, or profitability claim.
+- **Implementation checkpoint:** removed stale hard-coded board claims, labeled old spot checks as
+  historical, made missing/invalid depth unavailable rather than zero, added verified-source-only
+  possible-cause rendering, and added dynamic history-count drift flagging. No capture value changed.
+- **Verification:** focused pytest **4 passed**; standalone guard **28 checks passed** (including
+  jsdom); pre-rebase full Python suite **971 passed + 15 subtests**. After rebasing onto `origin/main`
+  `002d718`, focused checks remained green, pipeline build/check-site passed (**41 pages / 37 JSON /
+  174 internal links / 0 secret hits**), root checks passed **33 pages**, full browser smoke passed
+  **41/41 pages**, and the tracker integrity guard passed. Generated test/build/check drift was
+  restored; `artifacts/site_check.json` was not changed in this scope. Evidence:
+  `data/review/43516614/live_sports_board.json` and `reports/live-sports-2026-12-18-43516614.md`.
+- **Open integration blocker (not caused by this change):** the rebased full suite is **990 passed,
+  1 failed, 1 skipped + 15 subtests**. `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`
+  fails because the robustness document expects tick SHA-256
+  `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27`, while the committed
+  `data/site/kalshi/ticks.jsonl` hashes to
+  `9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e`. Direct `git show origin/main`
+  inspection confirmed the same mismatch on clean main. This is outside the claimed scope and was not
+  repaired here. **Do not merge or claim Pages deployment until the time-price owner fixes the
+  recorded input/document atomically and exact-head CI passes.**
+- **Cross-scope request:** the capture declares `history_points=4230` while its history arrays contain
+  **11,781** points (capture SHA-256 `77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35`).
+  The capture owner must rebuild the count and provenance atomically; this session left the file
+  untouched and published the mismatch as `435-LS-04`. None of the 19 jumps has a verified possible-
+  cause source (`435-LS-05`), so all causes remain unverified. PR/merge/Pages are not claimed yet.

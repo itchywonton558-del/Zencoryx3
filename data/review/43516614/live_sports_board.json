@@ -1,0 +1,121 @@
+{
+  "schema": "live-sports-board-review/1",
+  "session": "arena-43516614",
+  "generated_at": "2026-12-18T23:58:45Z",
+  "data_class": "REVIEW",
+  "verification_boundary": "Repository capture inspection and local offline tests only. No external exchange, sportsbook, official finals, credential, connector, or order call was made. LIVE in the capture is the capture's label, not a fresh verification by this session.",
+  "capture": {
+    "path": "docs/data/kalshi_sports.json",
+    "sha256": "77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35",
+    "generated_at": "2026-12-18T22:17:37Z",
+    "declared_data_class": "LIVE",
+    "markets": 48,
+    "history_points_declared": 4230,
+    "history_points_recomputed": 11781,
+    "books": 48,
+    "book_levels": 329,
+    "book_levels_missing_or_invalid_size": 0,
+    "jumps": 19,
+    "jumps_with_verified_possible_cause": 0
+  },
+  "checks": [
+    {
+      "command": "node --check docs/assets/js/live_sports.js",
+      "result": "pass"
+    },
+    {
+      "command": "node tools/assert_live_sports_board_43516614.mjs",
+      "result": "pass: 28 checks including jsdom render"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_live_sports_board_43516614.py -q",
+      "result": "pass: 4 passed"
+    },
+    {
+      "command": "node tools/smoke_pages.mjs live-sports.html",
+      "result": "pass: 1 page, 9 tables, 365 rows"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/ python/tests -q (pre-rebase head d3532f4)",
+      "result": "pass: 971 passed, 15 subtests passed; superseded by the rebased-head result below"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/ python/tests -q (rebased onto origin/main 002d718)",
+      "result": "fail: 990 passed, 1 failed, 1 skipped, 15 subtests passed; test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs; the same ticks hash mismatch exists on clean origin/main and was not repaired outside scope"
+    },
+    {
+      "command": ".venv/bin/python -m pipeline.cli build",
+      "result": "pass on rebased tree; 18 unrelated generated outputs were restored afterward"
+    },
+    {
+      "command": ".venv/bin/python -m pipeline.cli check-site",
+      "result": "pass: 41 pages, 37/37 JSON files, 174 internal links, 22 data links, 0 secret hits, ledger and 10 preregistrations verified"
+    },
+    {
+      "command": "node scripts/check-site.mjs && .venv/bin/python python/site_check.py && .venv/bin/python scripts/verify_official_data.py",
+      "result": "pass: 33 root pages validated; official-data verification OK"
+    },
+    {
+      "command": "node tools/smoke_pages.mjs",
+      "result": "pass: 41/41 pages rendered cleanly"
+    },
+    {
+      "command": "node tools/assert_kalshi_tracker.mjs",
+      "result": "pass: LIVE null/zero/basis integrity scenarios"
+    },
+    {
+      "command": "git diff --check",
+      "result": "pass on final cleaned tree"
+    }
+  ],
+  "findings": [
+    {
+      "id": "435-LS-01",
+      "status": "fixed",
+      "finding": "The live board contained stale hard-coded claims about game logs, historical 404s, and an unconditional real-quote label.",
+      "resolution": "General limitations are labeled as such; old spot checks are explicitly historical; capture-specific values come from the document."
+    },
+    {
+      "id": "435-LS-02",
+      "status": "fixed",
+      "finding": "Missing or invalid order-book sizes could be coerced to zero in depth totals.",
+      "resolution": "Incomplete or malformed levels render unavailable and are not summed; an explicitly observed zero remains zero."
+    },
+    {
+      "id": "435-LS-03",
+      "status": "fixed",
+      "finding": "Jump causes needed a fail-closed source path rather than an invented explanation.",
+      "resolution": "A possible cause is rendered only for an explicitly verified HTTPS source; all other causes remain unverified."
+    },
+    {
+      "id": "435-LS-04",
+      "status": "needs review",
+      "finding": "The repository capture declares history_points=4230 but its history arrays contain 11781 points.",
+      "resolution": "The board now flags the mismatch dynamically. The capture was not edited; the capture owner must rebuild the count and provenance atomically."
+    },
+    {
+      "id": "435-LS-05",
+      "status": "open",
+      "finding": "None of the 19 captured jumps supplies an explicitly verified possible-cause source.",
+      "resolution": "All jump causes remain unverified. A timestamped source feed and per-jump review are required; no cause was inferred."
+    },
+    {
+      "id": "MAIN-ROBUSTNESS-HASH",
+      "status": "open-blocker",
+      "finding": "On rebased origin/main 002d718, docs/data/time_price_robustness.json expects data/site/kalshi/ticks.jsonl SHA-256 f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27, but the file hashes to 9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e.",
+      "resolution": "Confirmed by comparing git show origin/main without changing files. The failure is pre-existing on main and outside this session's scope. Do not merge until the time-price owner repairs the recorded input/document atomically and CI is green."
+    }
+  ],
+  "manual_review": {
+    "kalshi_markets": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+    "kalshi_docs": "https://docs.kalshi.com/",
+    "kalshi_canvas": "https://pro.kalshi.com/canvas",
+    "draftkings_nba": "https://sportsbook.draftkings.com/leagues/basketball/nba"
+  },
+  "unverified": [
+    "Fresh exchange responses and current account state",
+    "DraftKings prices and any resulting bet eligibility",
+    "Official-final settlement verification",
+    "Profitability or strategy promotion"
+  ]
+}
