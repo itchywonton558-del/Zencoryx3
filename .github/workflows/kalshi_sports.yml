@@ -144,6 +144,7 @@ jobs:
           fi
           git commit -m "data: Kalshi sports capture $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
+          python -m pytest tests/test_live_console.py -q
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Redeploy the site so the new capture is what visitors see
