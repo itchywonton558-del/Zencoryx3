@@ -4454,3 +4454,4 @@ Claim recorded before work (per parallel-sessions protocol). Arena-assigned bran
 ### Follow-up PR sync (b3f0064)
 
 - PR #182 base advanced to `b3f0064` during checks. Merged latest main, preserved the incoming coordination record and this PR's merge/deploy record via union, and retained all session logs. Required CI reruns against the synchronized head.
+- Pre-push rebase after `b3f0064` again conflicted in the shared board while flattening an already-merged time/price research claim (`1c9faa6`). Aborted without losing merge commit `20e2967`; remote feature branch is an ancestor and push remains fast-forward. All incoming claims are preserved.
