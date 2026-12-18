@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time↔price study (432106bb) · Zencoryx3</title>
+<meta name="description" content="Frozen time-to-resolution price study: convergence, volatility decay, spread/liquidity vs time, jump timing, two preregistered strategies and an exchange-vs-official resolution audit. Every number traces to a committed capture or official source.">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .rp-tabs { display:flex; gap:.4rem; flex-wrap:wrap; margin:1rem 0; }
+  .rp-tabs button { padding:.45rem .9rem; border:1px solid var(--border,#ccc); border-radius:6px; background:var(--card,#fff); cursor:pointer; }
+  .rp-tabs button.active { background:var(--accent,#2563eb); color:#fff; border-color:var(--accent,#2563eb); }
+  .rp-panel { display:none; }
+  .rp-panel.active { display:block; }
+  table.rp { width:100%; border-collapse:collapse; font-size:.85rem; margin:.6rem 0; }
+  table.rp th, table.rp td { padding:.35rem .55rem; border-bottom:1px solid var(--border,#ddd); text-align:left; vertical-align:top; }
+  table.rp th { background:var(--muted, #f5f5f5); }
+  .badge { display:inline-block; padding:.1rem .45rem; border-radius:4px; font-size:.72rem; font-weight:600; }
+  .b-ok { background:#dcfce7; color:#166534; }
+  .b-warn { background:#fef9c3; color:#854d0e; }
+  .b-bad { background:#fee2e2; color:#991b1b; }
+  .b-neutral { background:#e5e7eb; color:#374151; }
+  .muted, .rp-note { font-size:.8rem; opacity:.75; }
+  .num { font-variant-numeric: tabular-nums; }
+  code { font-size:.8em; }
+  .rp-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.8rem 0; }
+  .rp-card { border:1px solid var(--border,#ddd); border-radius:8px; padding:.6rem .75rem; background:var(--card,#fff); }
+  .rp-card h4 { margin:0 0 .3rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; opacity:.7; }
+  .rp-card .v { font-size:1.25rem; font-weight:700; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research · frozen study T1_time_price_atlas_v1</p>
+    <h1>Time ↔ price for contracts — frozen study (session 432106bb)</h1>
+    <p class="lede">
+      How does contract price behave as resolution approaches? This page publishes a
+      <strong>preregistered</strong> study of the committed Kalshi demo capture history:
+      convergence to the outcome, volatility decay, spread/depth vs time-to-close, jump timing,
+      two frozen strategy tests (late-window drift and event-pair arbitrage), and an audit that
+      checks each exchange yes/no resolution against official league finals.
+      Every number is computed from committed data; anything unconfirmable stays blank and flagged.
+      <strong>This is research, not a pick and not a track record.</strong>
+    </p>
+    <p class="rp-note" id="rp-meta">loading…</p>
+  </section>
+
+  <div class="rp-tabs" role="tablist">
+    <button type="button" data-tab="hyp" class="active">Hypotheses</button>
+    <button type="button" data-tab="strat">Strategy tests</button>
+    <button type="button" data-tab="audit">Resolution audit</button>
+    <button type="button" data-tab="data">Data &amp; provenance</button>
+    <button type="button" data-tab="limits">Limitations</button>
+  </div>
+
+  <section id="tab-hyp" class="rp-panel active">
+    <h2>Frozen hypotheses</h2>
+    <p class="rp-note">Family: H1, H2, H4, ST1, ST2 — Bonferroni α = 0.05/5 = 0.01. H3 is descriptive.
+      Windows for H1's far range were amended (A1-U3) <em>before</em> any outcome statistic was
+      computed, for observability only — directions and gates are unchanged.</p>
+    <div class="rp-grid" id="hyp-cards"></div>
+    <div id="hyp-tables"></div>
+  </section>
+
+  <section id="tab-strat" class="rp-panel">
+    <h2>Preregistered strategy tests</h2>
+    <div id="strat-body"></div>
+  </section>
+
+  <section id="tab-audit" class="rp-panel">
+    <h2>Exchange resolution vs official finals (A5)</h2>
+    <p class="rp-note">Frozen rule: same league + same date + both Kalshi team names exactly present
+      in the official row. No fuzzy matching — ambiguous rows stay <strong>unmatched</strong> and are
+      listed with the reason. Official rows carry their own source URL, retrieval time and SHA-256.</p>
+    <div id="audit-body"></div>
+  </section>
+
+  <section id="tab-data" class="rp-panel">
+    <h2>Data &amp; provenance</h2>
+    <div id="data-body"></div>
+  </section>
+
+  <section id="tab-limits" class="rp-panel">
+    <h2>Limitations (read before using anything here)</h2>
+    <ul id="limits-list"></ul>
+    <p class="rp-note" id="promo-note"></p>
+  </section>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/review_432106bb.js"></script>
+</body>
+</html>
