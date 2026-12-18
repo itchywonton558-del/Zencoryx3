@@ -3650,3 +3650,13 @@ Claim recorded before work. Scope limited to this report and this coordination s
 No other session claim was found for these files. The report is based on existing JSON artifacts; no API calls or orders were made. Official source links are included for manual review, with explicit caveat that current page content was not independently fetched. The exposed Kalshi key was not used or reproduced.
 
 Verification: `python3 -m pipeline.cli check-site` passed (32 pages, 28/28 JSON parsed, 134 internal links, 18 data links, 0 secret-scan hits, ledger 23 entries, 8 preregistrations verified, gate honesty true). Full pytest was not run because system Python has no pytest and no `.venv` exists in this checkout; no dependencies installed.
+
+### Session arena/f27e5815 — read-only demo auth workflow
+
+Claim: implement a protected-`main` GitHub Actions workflow using only `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`, with a read-only GET balance probe and success/failure-only output. No order endpoints or secret values are included. GitHub Actions secret inventory query returned HTTP 403, so secret presence and authentication cannot be verified from this session; workflow execution must remain pending until repository Actions access is available.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| F27-A1 | Add Ed25519 demo read-only authentication probe, protected manual workflow, and mocked signature tests | in progress | arena/f27e5815 | `.github/workflows/kalshi_readonly_auth.yml`, `scripts/kalshi_readonly_auth_check.py`, `tests/test_kalshi_readonly_auth.py`, this section |
+
+Official endpoint provided by user: https://external-api.demo.kalshi.co/trade-api/v2. No live network request or authentication attempt has been made. The workflow dispatch is constrained to `refs/heads/main` so PR code cannot receive these secrets.
