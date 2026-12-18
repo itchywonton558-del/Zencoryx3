@@ -83,7 +83,7 @@ def test_scores_fixture_yields_game_hrefs():
 @pytest.mark.skipif(not SHAPES.exists(), reason="shapes capture not committed yet")
 def test_shapes_capture_records_provenance():
     doc = json.loads(SHAPES.read_text())
-    assert doc["schema"] == "nfl_shapes/v1"
+    assert doc["schema"] in ("nfl_shapes/v1", "nfl_shapes/v2")
     assert doc["captured_at"]
     scores = doc["pages"][0]
     assert scores["url"] == nfl_web.SCORES_URL

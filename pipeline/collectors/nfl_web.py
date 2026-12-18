@@ -262,18 +262,26 @@ def _write_json(path: str, obj: dict[str, Any]) -> None:
 
 # ------------------------------------------------------------------------ shapes
 def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, Any]:
-    """Fetch the scores page + one game page (any tab) + boxscore tab, record
-    bounded structure samples and verbatim raw captures."""
+    """Fetch scores + schedule + game pages (live and FINAL), record bounded
+    structure samples and verbatim raw captures.
+
+    Order matters: schedule pages are captured BEFORE the game pages so a
+    known-FINAL game slug (observed link titles like "Vikings 10, Patriots 9,
+    FINAL, ...") can be captured too — player boxscore rows exist only on
+    finished games.
+    """
     out: dict[str, Any] = {
-        "schema": "nfl_shapes/v1",
+        "schema": "nfl_shapes/v2",
         "captured_at": _now(),
         "note": ("Verbatim structure capture from official nfl.com pages. Raw "
                  "payloads under data/verification/nfl_raw/ are size-capped "
-                 "and used to write and test the parsers. Recorded: JSON "
-                 "script islands, Next.js flight markers, game hrefs."),
+                 "(HTML 400KB, decoded flight text 1.5MB) and used to write "
+                 "and test the parsers. Recorded: JSON script islands, Next.js "
+                 "flight markers, game hrefs, schedule final titles."),
         "pages": [],
     }
 
+    # ---- 1) scores page: live/upcoming strip + current week slug ----
     f = _fetch(SCORES_URL, fetch_fn=fetch_fn)
     scores_rec: dict[str, Any] = {
         "url": SCORES_URL, "status": f["status"], "ok": f["ok"],
@@ -281,6 +289,7 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
         "error": f["error"], "final_url": f["final_url"],
     }
     game_slug: Optional[str] = None
+    cur_week: Optional[int] = None
     if f["ok"]:
         html = _decode(f["body"])
         scores_rec["json_scripts"] = find_json_scripts(html)
@@ -295,54 +304,22 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
         if flight:
             scores_rec.update(_save_raw("nfl_scores_flight.txt",
                                         flight.encode(), FLIGHT_CAP_BYTES))
-        # script srcs — the bundle that builds XHR calls (observed need:
-        # find the data endpoint the client polls, from the page's own code)
         srcs = sorted(set(re.findall(r'src="(/[^"]+\.js[^"]*)"', html)))
         scores_rec["script_srcs_sample"] = srcs[:20]
         scores_rec["script_srcs_total"] = len(srcs)
         if hrefs:
             game_slug = hrefs[0].lstrip("/")
+            m = re.search(r"-reg-(\d+)$", game_slug)
+            if m:
+                cur_week = int(m.group(1))
     out["pages"].append(scores_rec)
 
-    if game_slug:
-        for tab, name in ((None, "game"), ("boxscore", "boxscore")):
-            url = f"https://www.nfl.com/{game_slug}"
-            if tab:
-                url += f"?tab={tab}"
-            gf = _fetch(url, fetch_fn=fetch_fn)
-            rec: dict[str, Any] = {
-                "url": url, "status": gf["status"], "ok": gf["ok"],
-                "sha256": gf["sha256"], "bytes": gf["content_length"],
-                "error": gf["error"], "final_url": gf["final_url"],
-            }
-            if gf["ok"]:
-                ghtml = _decode(gf["body"])
-                rec["json_scripts"] = find_json_scripts(ghtml)
-                rec["flight"] = find_next_flight(ghtml)
-                rec["game_hrefs_total"] = len(extract_game_hrefs(ghtml))
-                rec.update(_save_raw(f"nfl_{name}.html", gf["body"]))
-                gflight = extract_flight_text(ghtml)
-                rec["flight_text_bytes"] = len(gflight)
-                rec["flight_markers"] = flight_markers(gflight)
-                if gflight:
-                    rec.update(_save_raw(f"nfl_{name}_flight.txt",
-                                         gflight.encode(), FLIGHT_CAP_BYTES))
-            out["pages"].append(rec)
-
-    # Schedule pages (observed: /schedules/2026/by-week/week-<N> carries
-    # finals as link titles like "Vikings 10, Patriots 9, FINAL, ..." and
-    # game slugs <away>-at-<home>-2026-reg-<week>). Capture current week,
-    # the week before it, and the schedules landing page.
-    weeks: list[int] = []
-    if game_slug:
-        m = re.search(r"-reg-(\d+)$", game_slug)
-        if m:
-            weeks.append(int(m.group(1)))
-    if weeks:
-        cur = weeks[0]
-        want = [f"https://www.nfl.com/schedules/2026/by-week/week-{cur}"]
-        if cur > 1:
-            want.append(f"https://www.nfl.com/schedules/2026/by-week/week-{cur - 1}")
+    # ---- 2) schedule pages (before game pages: gives a FINAL slug) ----
+    final_slugs: list[str] = []
+    if cur_week:
+        want = [f"https://www.nfl.com/schedules/2026/by-week/week-{cur_week}"]
+        if cur_week > 1:
+            want.append(f"https://www.nfl.com/schedules/2026/by-week/week-{cur_week - 1}")
         want.append("https://www.nfl.com/schedules/")
         for url in want:
             sf = _fetch(url, fetch_fn=fetch_fn)
@@ -361,9 +338,15 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                 srec["final_titles_sample"] = [
                     {"slug": s, "title": t.strip()} for s, t in finals[:4]]
                 srec["final_titles_total"] = len(finals)
-                stem = ("schedules" if url.endswith("/schedules/")
-                        else f"schedule_week_{cur}" if url.endswith(f"week-{cur}")
-                        else f"schedule_week_{cur - 1}")
+                for s, _t in finals:
+                    if s not in final_slugs:
+                        final_slugs.append(s)
+                if url.endswith("/schedules/"):
+                    stem = "schedules"
+                elif url.endswith(f"week-{cur_week}"):
+                    stem = f"schedule_week_{cur_week}"
+                else:
+                    stem = f"schedule_week_{cur_week - 1}"
                 srec.update(_save_raw(f"nfl_{stem}.html", sf["body"]))
                 sflight = extract_flight_text(shtml)
                 srec["flight_text_bytes"] = len(sflight)
@@ -372,6 +355,42 @@ def capture_shapes(fetch_fn: Optional[Callable[..., Any]] = None) -> dict[str, A
                     srec.update(_save_raw(f"nfl_{stem}_flight.txt",
                                          sflight.encode(), FLIGHT_CAP_BYTES))
             out["pages"].append(srec)
+
+    # ---- 3) game + boxscore pages: live/recent slug AND a FINAL slug ----
+    slugs: list[str] = []
+    if game_slug:
+        slugs.append(game_slug)
+    for s in final_slugs:
+        if s not in slugs:
+            slugs.append(s)
+        if len(slugs) >= 2:
+            break
+    for idx, slug in enumerate(slugs):
+        suffix = "" if idx == 0 else "_final"
+        for tab, name in ((None, "game"), ("boxscore", "boxscore")):
+            url = f"https://www.nfl.com/{slug}"
+            if tab:
+                url += f"?tab={tab}"
+            gf = _fetch(url, fetch_fn=fetch_fn)
+            rec: dict[str, Any] = {
+                "url": url, "status": gf["status"], "ok": gf["ok"],
+                "sha256": gf["sha256"], "bytes": gf["content_length"],
+                "error": gf["error"], "final_url": gf["final_url"],
+                "game_slug": slug,
+            }
+            if gf["ok"]:
+                ghtml = _decode(gf["body"])
+                rec["json_scripts"] = find_json_scripts(ghtml)
+                rec["flight"] = find_next_flight(ghtml)
+                rec["game_hrefs_total"] = len(extract_game_hrefs(ghtml))
+                rec.update(_save_raw(f"nfl_{name}{suffix}.html", gf["body"]))
+                gflight = extract_flight_text(ghtml)
+                rec["flight_text_bytes"] = len(gflight)
+                rec["flight_markers"] = flight_markers(gflight)
+                if gflight:
+                    rec.update(_save_raw(f"nfl_{name}{suffix}_flight.txt",
+                                         gflight.encode(), FLIGHT_CAP_BYTES))
+            out["pages"].append(rec)
 
     _write_json(SHAPES_PATH, out)
     return out
