@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -9,9 +10,9 @@ from pipeline.collectors.base import Fetch
 from pipeline.collectors.nba_cdn import parse_final_games, verify_box, run as nba_run
 
 
-def _schedule_body():
+def _schedule_body(meta_time="2026-12-17T00:00:00Z"):
     return json.dumps({
-        "meta": {"time": "2026-12-17T00:00:00Z"},
+        "meta": {"time": meta_time},
         "leagueSchedule": {
             "seasonYear": "2026-27",
             "gameDates": [
@@ -106,7 +107,7 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
         if "scheduleLeagueV2" in url:
             return Fetch(url=url, ok=True, status=200,
                          retrieved_at="2026-12-17T00:00:00Z", sha256="abc123",
-                         body=_schedule_body())
+                         body=_schedule_body(datetime.now(timezone.utc).isoformat()))
         return Fetch(url=url, ok=True, status=200,
                      retrieved_at="2026-12-17T00:00:00Z", sha256="def456",
                      body=_box_body())
@@ -117,3 +118,23 @@ def test_run_writes_verified_row(tmp_path, monkeypatch):
     assert len(data["rows"]) == 1
     assert data["rows"][0]["verification"] == "two-source verified"
     assert data["rows"][0]["schedule_sha256"] == "abc123"
+
+
+def test_run_rejects_stale_schedule_metadata(tmp_path, monkeypatch):
+    import pipeline.collectors.nba_cdn as mod
+    monkeypatch.setattr(mod, "RESULTS_PATH", str(tmp_path / "nba_results.json"))
+    monkeypatch.setattr(mod, "FLAGS_PATH", str(tmp_path / "nba_flags.jsonl"))
+    monkeypatch.setattr(mod, "FETCH_LOG", str(tmp_path / "nba_fetch_log.jsonl"))
+    calls = []
+
+    def fake_fetch(url):
+        calls.append(url)
+        return Fetch(url=url, ok=True, status=200,
+                     retrieved_at="2020-01-01T00:00:00Z", sha256="abc123",
+                     body=_schedule_body("2020-01-01T00:00:00Z"))
+
+    summary = nba_run(fetch_fn=fake_fetch, sleep_fn=lambda s: None)
+    assert summary["schedule_fresh"] is False
+    assert summary["new_verified"] == 0
+    assert "stale" in summary["error"]
+    assert len(calls) == 1  # stale schedule must not trigger any box-score lookup
