@@ -5,9 +5,9 @@
 This session repaired the props evidence pipeline and the derived live-console publication
 path. The implementation covers tasks 2E-1 through 2E-4 and the deterministic NBA fixture
 fix (2E-6). Task 2E-5 is this report. The branch initially used `main` commit
-`12293012372c2f924d61cffe1bd3315cf276dfb4`; latest `main` commit `ec89f9f` and the #165
+`12293012372c2f924d61cffe1bd3315cf276dfb4`; latest `main` commit `3380b11` and the #165
 integration head `4b856e8` were then merged into the fixed branch, and the complete suite was
-rerun green afterward.
+rerun green afterward. PR #165 was subsequently merged into `main` as `ea86640`.
 
 **Integration status at the time of this report: the combined tree is verified locally and PR
 #167 is open; merge and GitHub Pages deployment are not yet claimed.** No new market API request,
@@ -57,9 +57,9 @@ order, settlement, or profitability claim was made.
   filters, not bets. The board's Bonferroni diagnostic currently marks two of them `fail`
   and two `pass`; a failing diagnostic is published as a flag and does not change the frozen
   S1 candidate rule.
-- Live console: `docs/data/live_console.json`, generated `2026-12-18T22:41:19Z`, capture
+- Live console: `docs/data/live_console.json`, generated `2026-12-18T22:47:43Z`, capture
   timestamp `2026-12-18T22:17:37Z`; SHA-256
-  `0dfaf3d655919fb53afdff3e2cbba9bb40faf9a13743256f71d83de6d7c00cbf`. It carries the same
+  `44ffa84d5e4d017df5c20964894fe4a8739403809180f3bc6e43e8951e0d94eb`. It carries the same
   props-board timestamp and counts. Its source records match the capture and board SHA-256 values.
   It contains 48 markets,
   4,230 history points, 19 jumps, and 50 resolved markets grouped into 4 league/event topics.
@@ -116,8 +116,8 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
   was merged into `main` as `3d883bc`; its console-refresh regression is retained. PR
   [#165](https://github.com/itchywonton558-del/Zencoryx3/pull/165) supplied the additional NBA
   stale-schedule regression and the authenticated-demo reconciliation assertion; its head
-  `4b856e8` was merged into this fixed branch for the combined verification. PR #165 remains open
-  for final deduplication, and PR [#166](https://github.com/itchywonton558-del/Zencoryx3/pull/166)
+  `4b856e8` was merged into this fixed branch for the combined verification, and PR #165 was then
+  merged into `main` as `ea86640`. PR [#166](https://github.com/itchywonton558-del/Zencoryx3/pull/166)
   remains a separate temporal-research scope that also edits the capture workflow. No remote PR
   was closed by this session. Final integration must preserve #166's distinct work and deduplicate
   overlapping console/workflow/test changes without discarding this branch's atomic transaction.
@@ -127,10 +127,9 @@ inputs remain blank when their verified feeds are unavailable. `publishable_as_b
 ## Integration record
 
 PR [#167](https://github.com/itchywonton558-del/Zencoryx3/pull/167) was opened from this fixed
-branch. GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403194888)
-passed `tests + site checks` on implementation head `f55339c`. The run emitted the repository's
-non-fatal “clean rebuild changed tracked files” warning and Node deprecation annotation; its
-site checks still passed. Log download returned EOF in this sandbox, so no more detailed log
-claim is made. Subsequent merges of latest `main` and #165 changed the head, so that earlier run
-is not used as final approval. A fresh CI run on the resolved head, followed by merge and Pages
-verification, remains pending.
+branch. Earlier GitHub CI run [50403194888](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50403194888)
+passed `tests + site checks` on implementation head `f55339c`; it emitted the repository's
+non-fatal clean-rebuild warning and Node deprecation annotation, and log download returned EOF in
+this sandbox. Subsequent merges of latest `main` and #165 changed the head, so that earlier run is
+not used as final approval. The final resolved head includes the current console snapshot above;
+a fresh CI run, merge, and Pages verification remain pending.

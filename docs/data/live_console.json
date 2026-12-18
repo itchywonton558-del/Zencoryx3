@@ -1,6 +1,6 @@
 {
  "schema": "live_console/1",
- "generated_at": "2026-12-18T22:41:19Z",
+ "generated_at": "2026-12-18T22:47:43Z",
  "capture_generated_at": "2026-12-18T22:17:37Z",
  "capture_data_class": "LIVE",
  "capture_environment": "demo",
@@ -16,13 +16,13 @@
   {
    "label": "demo_summary",
    "file": "data/demo/summary.json",
-   "sha256": "f7b70019dc1102f83b90a02128cc6dc1a3ff06a30ec06e748caa45f75752fac0",
+   "sha256": "8b7a6ba0bea4e96f44771119da44801177031e098ee6d3c724f1d2911efc9d33",
    "present": true
   },
   {
    "label": "demo_trades",
    "file": "data/demo/trades.jsonl",
-   "sha256": "9637ca59aec59f6a3c427b9d6c9dbb0d249bfe7bd49ed6a3df8ae084f24671dd",
+   "sha256": "2ddc5b1c880d9b465a9425c2c61d2a52ab7294dfb813b93f18d31a4b81641122",
    "present": true
   },
   {
@@ -98959,7 +98959,7 @@
  ],
  "demo": {
   "data_class": "OBSERVED",
-  "generated_at": "2026-12-18T22:36:14Z",
+  "generated_at": "2026-12-18T22:45:03Z",
   "net_pnl_usd_settled": 0.14,
   "fees_usd": 0.06,
   "settled_total": 4,
@@ -98984,26 +98984,28 @@
   },
   "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample — not evidence of profitability.",
   "ledger": {
-   "entries": 143,
-   "head": "711015f5bc9e0832881eb941abbc8b1c17eb4275388fb64256a856250f4d71d6",
+   "entries": 146,
+   "head": "24749b0b87d88659891a6ed0f08d1b97f159c9e8c8c4f6bc380105987fc6a8eb",
    "verifies": true
   },
   "strategies": [
    {
     "strategy_id": "kalshi_jump_reversion_v2",
-    "trade_rows": 72,
+    "trade_rows": 75,
     "settled_rows_with_pnl": 57,
     "pnl_usd_sum_nonnull": 0.14,
     "status_counts": {
      "no_fill": 53,
      "rejected": 10,
-     "resting": 5,
+     "resting": 8,
      "settled": 4
     },
     "topics": {
      "KXAAAGASW": 1,
      "KXBTC1M": 3,
+     "KXBTCD": 2,
      "KXBTCY": 3,
+     "KXCS2GAME": 1,
      "KXDEMOFUTHOURLY": 3,
      "KXINDSLTOTAL": 2,
      "KXINXU": 1,
@@ -99018,7 +99020,7 @@
     }
    }
   ],
-  "trade_rows_total": 72
+  "trade_rows_total": 75
  },
  "props_gate": {
   "generated_at": "2026-12-18T22:27:42Z",
