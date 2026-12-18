@@ -1,0 +1,15 @@
+# Pre-registration S4 — Kalshi pre-close momentum (FROZEN 2026-12-18)
+
+**Purpose:** falsifiable research protocol for whether a one-hour directional price trend adds predictive information beyond the contemporaneous executable quote. This is a candidate paper strategy, not a recommendation or an edge claim.
+
+- **Universe:** resolved Kalshi demo sports binary markets for NBA, NFL, NCAA men's football, NCAA men's basketball, and NCAA women's basketball. A market is eligible only when its identifier matches an archived quote history and its exchange record has a YES/NO result, close timestamp, and source URL.
+- **Signal time:** 60 minutes before the exchange `close_time`. Use the latest recorded two-sided quote at or before each cutoff, only if each quote is no more than 5 minutes old; compare the quote at T−60m against T−120m. No interpolation, post-close price, or result-derived feature is allowed.
+- **Signal:** if YES quote midpoint rises by at least $0.05 over the prior hour, hypothetically buy YES at the recorded YES ask, provided ask ≤ $0.80. If midpoint falls by at least $0.05, hypothetically buy NO at `1 − recorded YES bid`, provided that price ≤ $0.80. Otherwise no trade. One contract per signal; both directions cannot be opened for the same market.
+- **Settlement:** only exchange result exactly `yes` or `no`, with market status finalized/settled and exchange settlement timestamp. One-contract gross P&L is $1 − entry price on a win and −entry price on a loss. Fees, queue position, partial fills, and slippage are excluded and remain an explicit gate.
+- **Validation:** fixed signal parameters; order observations by settlement timestamp, earliest 70% as development and latest 30% as held-out. No retuning on held-out data. Publication requires ≥200 held-out trades, ≥100 distinct event tickers, at least 25 held-out trades in each of at least three leagues, positive event-cluster bootstrap 95% lower bound for held-out ROI, and independently verified fees/slippage with those costs still leaving positive ROI. Report league, entry-price, and calendar-period slices; require the sign to survive each sensitivity analysis. This initial protocol does not authorize orders.
+- **Stop rule:** any use of post-cutoff data, non-final settlement, duplicate market/event leakage, or mismatch between exchange rule and settlement record invalidates the run. A single failed required gate means `BLOCKED`, not a reduced threshold.
+- **Execution:** research/paper ledger only. The demo credential previously pasted into chat is exposed and is not authorized for use; no signed account call or order is part of this preregistration.
+
+## Current status
+
+Frozen before any S4 trade. Current repository data has no price-history ticker matching a settled market, so the evaluable sample is zero. The strategy is blocked. The capture job is being extended to preserve market histories when a currently tracked contract settles; a future sample still requires all the validation gates above.
