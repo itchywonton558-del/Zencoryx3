@@ -187,40 +187,47 @@ def test_emulator_v2_rejects_bad_side(server):
 
 
 # ------------------------------------------------- live-demo provenance gate
-def test_live_demo_refuses_synthetic_signals_by_default(monkeypatch, tmp_path):
+def test_live_demo_refuses_synthetic_signals_by_default(monkeypatch):
     from src.paper import trader
-    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
+
+    def unexpected_client(*args, **kwargs):
+        pytest.fail("LIVE_DEMO refusal must precede client construction")
+
+    monkeypatch.setattr(trader, "KalshiClient", unexpected_client)
     out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
                           data_mode="LIVE_DEMO")
     assert out.get("blocked") is True
-    assert "SIMULATED_FIXTURE" in out["error"]
+    assert out["signal_source"] == "SIMULATED_FIXTURE"
+    assert "LIVE_DEMO is disabled" in out["error"]
+    assert out["data_mode"] == "LIVE_DEMO"
 
 
-def test_live_demo_allow_flag_is_explicit_and_labelled(monkeypatch, tmp_path):
+def test_allow_flag_cannot_bypass_live_demo_refusal(monkeypatch):
     from src.paper import trader
-    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
-    monkeypatch.setattr(trader, "load_passing_strategies", lambda: [])
+
+    def unexpected_client(*args, **kwargs):
+        pytest.fail("LIVE_DEMO refusal must precede client construction")
+
+    monkeypatch.setattr(trader, "KalshiClient", unexpected_client)
     out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
                           data_mode="LIVE_DEMO", allow_synthetic_signals=True)
-    assert "blocked" not in out
+    assert out.get("blocked") is True
     assert out["signal_source"] == "SIMULATED_FIXTURE"
-    assert "SIMULATED_FIXTURE" in out["warning"]
+    assert "LIVE_DEMO is disabled" in out["error"]
+    assert "No demo order was sent" in out["warning"]
 
 
 # ------------------------------------------- live-demo real-market gate
 def test_live_demo_blocks_without_intents(monkeypatch, tmp_path):
-    """Synthetic SIG- tickers do not exist on the exchange: refuse rather than
-    run a pass that places nothing while reporting success."""
+    """No intent file may turn the fixture-backed legacy path into an order."""
     from src.paper import trader
     monkeypatch.setenv("INTENTS_PATH", str(tmp_path / "absent.jsonl"))
     monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
     monkeypatch.setenv("TRADES_PATH", str(tmp_path / "trades.jsonl"))
-    monkeypatch.setattr(trader, "load_passing_strategies",
-                        lambda: [{"strategy_id": "streak_9of10"}])
     out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
                           data_mode="LIVE_DEMO", allow_synthetic_signals=True)
     assert out.get("blocked") is True
-    assert "intents" in out["error"]
+    assert "LIVE_DEMO is disabled" in out["error"]
 
 
 def test_attach_intent_tickers_remaps_only_matching_rows():
@@ -283,23 +290,15 @@ def test_intent_signals_require_a_gated_strategy_and_prices():
     assert b["model_p"] == 0.62
 
 
-def test_live_demo_blocks_when_no_signal_matches_intents(monkeypatch, tmp_path):
+def test_live_demo_with_intent_file_still_refuses_unverified_signal_path(monkeypatch, tmp_path):
     from src.paper import trader
     monkeypatch.setenv("INTENTS_PATH", str(tmp_path / "intents.jsonl"))
-    monkeypatch.setenv("LEDGER_PATH", str(tmp_path / "ledger.jsonl"))
-    monkeypatch.setenv("TRADES_PATH", str(tmp_path / "trades.jsonl"))
     (tmp_path / "intents.jsonl").write_text(
         '{"ticker": "KXNFLGAME-26DEC20JACHOU-JAC", "player": "Nobody", '
         '"stat": "points", "side": "over", "line": 99.5}\n')
-    monkeypatch.setattr(trader, "load_passing_strategies",
-                        lambda: [{"strategy_id": "streak_9of10"}])
-    monkeypatch.setattr(trader, "build_signals", lambda past, today, allowed: [
-        {"row": {"game_id": "g1", "stat": "points", "line": 14.5,
-                 "player": "Kevin Durant"},
-         "side": "over", "strategy_id": "streak_9of10", "model_p": 0.6,
-         "price": 0.5, "edge": 0.1}])
+    monkeypatch.setattr(trader, "build_signals",
+                        lambda *args: pytest.fail("must refuse before fixture reads"))
     out = trader.run_pass("http://127.0.0.1:1/trade-api/v2", "kid", "",
                           data_mode="LIVE_DEMO", allow_synthetic_signals=True)
     assert out.get("blocked") is True
-    assert "match" in out["error"]
-    assert out["signals"] == 1
+    assert "LIVE_DEMO is disabled" in out["error"]
