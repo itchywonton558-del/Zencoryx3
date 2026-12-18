@@ -1,0 +1,53 @@
+name: 432106bb time-price study
+
+# Session arena/432106bb: official public demo GETs (no auth, no credentials),
+# panel rebuild, frozen analysis, hermetic tests, then a single data commit.
+# Amendment A1-U2 of research_432106bb/PREREG_432106bb.json.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build_panel.py falls back to `git show` for capture blobs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -q requests pytest
+
+      - name: Fetch candles (official demo public endpoint)
+        run: python research_432106bb/fetch_candles.py
+
+      - name: Rebuild capture panel
+        run: python research_432106bb/build_panel.py
+
+      - name: Run frozen analysis
+        run: python research_432106bb/analyze.py
+
+      - name: Hermetic tests
+        run: python -m pytest tests/test_432106bb_time_price.py -q
+
+      - name: Commit outputs
+        run: |
+          git config user.name "432106bb-study-bot"
+          git config user.email "432106bb-study-bot@users.noreply.github.com"
+          git add research_432106bb/data docs/data/review_432106bb.json || true
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git commit -m "data: 432106bb time-price study refresh [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

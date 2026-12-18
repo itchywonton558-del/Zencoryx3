@@ -18,6 +18,7 @@ import os
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
 RAW = os.path.join(HERE, ".raw")
 OUT = os.path.join(HERE, "data")
 
@@ -33,19 +34,42 @@ def parse_ts(s: str | None) -> int | None:
         return None
 
 
-def load_captures() -> list[dict]:
+def _capture_from_git(commit_prefix: str) -> bytes | None:
+    """CI fallback: full-history checkout can read the blob straight from git."""
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "show", f"{commit_prefix}:docs/data/kalshi_sports.json"],
+            capture_output=True, check=True, cwd=ROOT)
+        return out.stdout
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def load_captures() -> tuple[list, list]:
     manifest = json.load(open(os.path.join(RAW, "manifest.json")))
     docs = []
     for entry in manifest:
         fsha = entry["blob_sha"]
         matches = glob.glob(os.path.join(RAW, f"{entry['commit'][:8]}_{fsha[:12]}.json"))
-        if not matches:
-            raise SystemExit(f"missing raw blob for {entry['commit']}")
+        if matches:
+            try:
+                raw = open(matches[0], "rb").read()
+            except OSError as exc:
+                entry["parse_error"] = str(exc)
+                continue
+        else:
+            raw = _capture_from_git(entry["commit"])
+            if raw is None:
+                entry["parse_error"] = "raw blob missing and git show failed"
+                continue
         try:
-            doc = json.load(open(matches[0]))
-        except (json.JSONDecodeError, OSError) as exc:
+            doc = json.loads(raw)
+        except json.JSONDecodeError as exc:
             entry["parse_error"] = str(exc)
             continue
+        entry["_raw_sha256"] = hashlib.sha256(raw).hexdigest()
+        entry["_raw_bytes"] = len(raw)
         if not doc.get("generated_at"):
             entry["parse_error"] = "no generated_at (empty capture)"
             continue
@@ -172,12 +196,14 @@ def main() -> None:
     # ---- write outputs ----
     provenance = []
     for entry in manifest:
-        path = glob.glob(os.path.join(RAW, f"{entry['commit'][:8]}_{entry['blob_sha'][:12]}.json"))
-        sha = hashlib.sha256(open(path[0], "rb").read()).hexdigest() if path else None
+        sha = entry.get("_raw_sha256")
+        if sha is None:
+            path = glob.glob(os.path.join(RAW, f"{entry['commit'][:8]}_{entry['blob_sha'][:12]}.json"))
+            sha = hashlib.sha256(open(path[0], "rb").read()).hexdigest() if path else None
         provenance.append({
             "commit": entry["commit"], "blob_sha": entry["blob_sha"],
             "generated_at": entry.get("generated_at"),
-            "bytes": entry.get("bytes"), "raw_sha256": sha,
+            "bytes": entry.get("_raw_bytes") or entry.get("bytes"), "raw_sha256": sha,
             "url": f"https://github.com/itchywonton558-del/Zencoryx3/blob/{entry['commit']}/docs/data/kalshi_sports.json",
         })
 

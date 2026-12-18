@@ -1,0 +1,933 @@
+{
+ "schema": "review_432106bb/1",
+ "session": "arena/432106bb-zencoryx3",
+ "generated_at": "2026-12-18T23:06:35Z",
+ "data_class": "LIVE (committed captures + official public demo GETs) + OBSERVED official finals",
+ "prereg": {
+  "file": "research_432106bb/PREREG_432106bb.json",
+  "sha256": "680cc670d1dc9b273e3367fbda6e6d0544cafcf322d14f367a1ad68dbf45b616",
+  "amendment": "research_432106bb/AMENDMENT_A1_432106bb.json",
+  "amendment_sha256": "081cfd62855098f2ec26d29f0e90486a280af46edc9a276b292e0505b8bc805e",
+  "frozen_before_outcome_computation": true
+ },
+ "fee_model": {
+  "formula": "0.07 * C * p * (1-p) dollars, rounded up to centicent",
+  "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+  "in_repo": "marketlab/fees.py"
+ },
+ "sources": [
+  {
+   "name": "Kalshi sports captures (15 committed versions)",
+   "path": "docs/data/kalshi_sports.json",
+   "url": "https://github.com/itchywonton558-del/Zencoryx3/blob/636e67f02b37eb7e40422a232ab5a554ec6b9a3c/docs/data/kalshi_sports.json",
+   "commits": [
+    "636e67f02b37eb7e40422a232ab5a554ec6b9a3c",
+    "3ed515dd6f17a8ead5c8af70e079421e3cb475f0",
+    "f518fbed3371a06f41651df53b38c5da9eb27e75",
+    "397c9826e827ca060eca524597b592db52429e4d",
+    "f86e75453f1a348288c981160ba4ec3132eedfd0",
+    "f24cd93a1af9d5f9b5d515581ace14926a4e9482",
+    "d72e40e0f83fb917bf08d11fcc87989c13abc72e",
+    "4e008b32fdbc4d1257749e3c66efbd773da0fc3e",
+    "d2b7331890babfad8acd5f794a7ea2410dea49d2",
+    "f1d657b0c71381652fbce1a822bcafb568166dec",
+    "610af1750bfb368f420ff3aeb396560bf0eaad85",
+    "e13b7255614b197dc3252a99088cbdad5002061e",
+    "3d8d712673d7cf7e8f33a7fa26bd480318bd6e8d",
+    "0529c1d41d7f7c3c0875718c78ea9632bfb662b9",
+    "a8af2f99a1ca5e06d0de03d83d80e078141016d2"
+   ],
+   "sha256": [
+    "3f08bdfbbb0928075372bb5c189ae99856e16d29f712826cbce34191c1699374",
+    "7898d8a546272bb3261b0f0a17227e6e670cba7ad3acf215f6390ef18a1949ea",
+    "58915ebcfe8a298e2c342a9bf011ffc4261dc12b22d6df8deda2f5e4356f90d6",
+    "c3793be5d0424a836e15f5d8423d4500c6d5f9546bcaaa64824b4d3327a64c74",
+    "5b08fb430309c959cbfd2549e791fd4de9fcbe95e5659b17c1c92c15acda9730",
+    "1d44e5c505bc7248987916fbe8b791ff145472628ecaf6ba800a6e8065370ee8",
+    "54a4ecefcb5b24a6f0ce6feea4cf8ffa1fe671f98dfbc37f5a66b4b1e3ff9240",
+    "bea7b1aa265af6bf751e75e678d0086d1f8af92921f2322c2d9f764e76a11087",
+    "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018",
+    "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4",
+    "fa921c748f002004699a3a6f1b026aa48c0ee7778cc6dd289b87bf48c7f7edf6",
+    "5e8eeb07c4c4db2d72ec60bf45dddff391a7ec031991bad55e6e07ec94643f3e",
+    "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016",
+    "4b271679987544791c4490871485c728a91bb2b2cbca287cc8f4f24268bc2f80",
+    "77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35"
+   ],
+   "retrieved_window": null,
+   "data_class": "LIVE"
+  },
+  {
+   "name": "A1-U2 candle fetch (official public demo endpoint)",
+   "path": "research_432106bb/data/fetched/",
+   "url": null,
+   "generated_at": null,
+   "files": 0,
+   "points": 0,
+   "sha256": [],
+   "data_class": "LIVE"
+  },
+  {
+   "name": "marketlab committed candle backfill (read-only)",
+   "path": "data/marketlab/candles/",
+   "url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
+   "data_class": "RECORDED-REPLAY inputs (read-only reuse)"
+  },
+  {
+   "name": "official league finals (audit only)",
+   "paths": [
+    "data/results/nba_results_web.json",
+    "data/results/nfl_results_web.json",
+    "data/results/ncaa_results_web.json"
+   ],
+   "urls": [
+    "https://www.nba.com/games",
+    "https://www.nfl.com/schedule",
+    "https://www.ncaa.com/scoreboard"
+   ],
+   "data_class": "OBSERVED (official, per-row source_url + sha256)"
+  }
+ ],
+ "panel": {
+  "captures_used": 14,
+  "panel_points_unique": 29517,
+  "tickers_in_panel": 146,
+  "tickers_with_result": 251,
+  "resolutions_rows": 251,
+  "liquidity_snapshots": 327,
+  "jumps_rows": 316,
+  "panel_t_min": 1797220800,
+  "panel_t_max": 1797632257,
+  "data_class": "LIVE (committed Kalshi demo public capture)",
+  "merge_stats": {
+   "capture_points": 29517,
+   "fetched_points": 0,
+   "marketlab_points": 2171,
+   "conflicts_capture_over_fetched": 0,
+   "conflicts_capture_over_marketlab": 0,
+   "conflicts_fetched_over_marketlab": 0
+  },
+  "fetched_points": 0
+ },
+ "hypotheses": {
+  "H1_convergence": {
+   "window_near": [
+    -6,
+    0
+   ],
+   "window_far_amended": [
+    -24,
+    -12
+   ],
+   "min_pts_window_amended": 5,
+   "tickers_qualifying": 3,
+   "min_tickers": 10,
+   "status": "insufficient",
+   "reason": "3 tickers with >=5 points in both windows; frozen minimum is 10"
+  },
+  "H2_volatility_decay": {
+   "window_near": [
+    -6,
+    0
+   ],
+   "window_far": [
+    -24,
+    -12
+   ],
+   "min_pts_window_amended": 5,
+   "tickers_qualifying": 4,
+   "min_tickers": 10,
+   "status": "insufficient",
+   "reason": "4 tickers; frozen minimum is 10"
+  },
+  "H3_spread_time": {
+   "role": "descriptive only (excluded from Bonferroni family)",
+   "bins_hours_to_close": [
+    "gt48",
+    "24-48",
+    "6-24",
+    "1-6",
+    "lt1"
+   ],
+   "panel_points": {
+    "gt48": {
+     "n": 24053,
+     "median_spread_usd": 0.01,
+     "median_rel_spread": 0.0241
+    },
+    "24-48": {
+     "n": 5522,
+     "median_spread_usd": 0.02,
+     "median_rel_spread": 0.1176
+    },
+    "6-24": {
+     "n": 70,
+     "median_spread_usd": 0.01,
+     "median_rel_spread": 0.0588
+    },
+    "1-6": {
+     "n": 188,
+     "median_spread_usd": 0.02,
+     "median_rel_spread": 0.3529
+    },
+    "lt1": {
+     "n": 44,
+     "median_spread_usd": 0.08,
+     "median_rel_spread": 0.6667
+    }
+   },
+   "capture_snapshots": {
+    "gt48": {
+     "n": 109,
+     "median_spread_usd": 0.01,
+     "median_depth_yes": 1344.71,
+     "n_captures": 14
+    },
+    "24-48": {
+     "n": 53,
+     "median_spread_usd": 0.01,
+     "median_depth_yes": 1375.98,
+     "n_captures": 10
+    },
+    "6-24": {
+     "n": 60,
+     "median_spread_usd": 0.11,
+     "median_depth_yes": 15.0,
+     "n_captures": 7
+    },
+    "1-6": {
+     "n": 81,
+     "median_spread_usd": 0.02,
+     "median_depth_yes": 1226.48,
+     "n_captures": 7
+    },
+    "lt1": {
+     "n": 15,
+     "median_spread_usd": 0.04,
+     "median_depth_yes": 1280.22,
+     "n_captures": 2
+    }
+   },
+   "leave_one_capture_out": {
+    "gt48": {
+     "max_abs_deviation": null,
+     "captures_dropped": 14
+    },
+    "24-48": {
+     "max_abs_deviation": null,
+     "captures_dropped": 14
+    },
+    "6-24": {
+     "max_abs_deviation": null,
+     "captures_dropped": 14
+    },
+    "1-6": {
+     "max_abs_deviation": null,
+     "captures_dropped": 14
+    },
+    "lt1": {
+     "max_abs_deviation": null,
+     "captures_dropped": 14
+    }
+   },
+   "status": "evaluated"
+  },
+  "H4_jump_timing": {
+   "window_near": [
+    -12,
+    0
+   ],
+   "window_far": [
+    -36,
+    -24
+   ],
+   "jump_definition": "|mid2-mid1| >= 0.10, consecutive merged points <=120s apart",
+   "tickers_both_windows": 1,
+   "min_tickers": 10,
+   "near_jumps": 0,
+   "far_jumps": 0,
+   "near_ticker_hours": 4,
+   "far_ticker_hours": 3,
+   "panel_jump_events_total": 260,
+   "status": "insufficient",
+   "reason": "1 tickers cover both windows; frozen minimum is 10"
+  }
+ },
+ "strategies": {
+  "ST1_late_drift": {
+   "statement": "In the final 6h before expiration a >=4c mid drift over the trailing 3h continues often enough that taking the drifting side at the recorded ask settles positive after fees (frozen prereg ST1_late_drift).",
+   "status": "evaluated",
+   "n_trades": 4,
+   "n_graded": 4,
+   "net_pnl_usd": -0.8393,
+   "staked_usd": 2.8393,
+   "roi": -0.295601,
+   "win_rate": 0.5,
+   "ci95_mean_pnl": [
+    -0.8304,
+    0.6136
+   ],
+   "ci99_bonferroni": [
+    -0.8304,
+    0.6136
+   ],
+   "gates": {
+    "G1_n": {
+     "pass": false,
+     "value": 4,
+     "need": ">=30 graded"
+    },
+    "G2_pnl": {
+     "pass": false,
+     "value": -0.8393,
+     "need": ">0 after fees"
+    },
+    "G3_bootstrap95": {
+     "pass": false,
+     "value": [
+      -0.8304,
+      0.6136
+     ],
+     "need": "95% bootstrap lower bound of mean PnL > 0"
+    },
+    "G4_split": {
+     "pass": false,
+     "value": {
+      "half_a": -0.8393,
+      "half_b": 0
+     },
+     "need": "both chronological halves >= 0"
+    },
+    "G5_concentration": {
+     "pass": false,
+     "value": 1.0,
+     "need": "no league > 80% of positive PnL"
+    },
+    "G6_bonferroni": {
+     "pass": false,
+     "value": [
+      -0.8304,
+      0.6136
+     ],
+     "need": "Bonferroni (k=5) lower bound > 0"
+    },
+    "G7_fill_size": {
+     "pass": false,
+     "value": "all fills size_unverified (candles carry no book size)",
+     "need": "size evidence required for promotion"
+    }
+   },
+   "promotable": false,
+   "promotion_note": "G7 is frozen false for candle-based fills: ST1 can be reported but never promoted on this evidence alone",
+   "skips": {
+    "no_result_or_anchor": 369,
+    "stale_points": 103,
+    "no_qualifying_signal": 24,
+    "no_mid": 23,
+    "spread_gate": 4,
+    "lt_6h_history": 120,
+    "mid_out_of_range": 5,
+    "missing_drift_points": 12
+   },
+   "trades": [
+    {
+     "ticker": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR",
+     "league": null,
+     "series": "KXATPCHALLENGERMATCH",
+     "signal_ts": 1797484829,
+     "side": "no",
+     "entry": 0.37,
+     "mid": 0.635,
+     "drift": -0.115,
+     "fee": 0.0164,
+     "result": "no",
+     "pnl": 0.6136,
+     "size_unverified": true,
+     "anchor_src": "marketlab_close_time"
+    },
+    {
+     "ticker": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR",
+     "league": null,
+     "series": "KXATPCHALLENGERMATCH",
+     "signal_ts": 1797488501,
+     "side": "yes",
+     "entry": 0.82,
+     "mid": 0.815,
+     "drift": 0.295,
+     "fee": 0.0104,
+     "result": "no",
+     "pnl": -0.8304,
+     "size_unverified": true,
+     "anchor_src": "marketlab_close_time"
+    },
+    {
+     "ticker": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL",
+     "league": null,
+     "series": "KXATPCHALLENGERMATCH",
+     "signal_ts": 1797488501,
+     "side": "no",
+     "entry": 0.82,
+     "mid": 0.185,
+     "drift": -0.275,
+     "fee": 0.0104,
+     "result": "yes",
+     "pnl": -0.8304,
+     "size_unverified": true,
+     "anchor_src": "marketlab_close_time"
+    },
+    {
+     "ticker": "KXITFWMATCH-26DEC16POPCIR-POP",
+     "league": null,
+     "series": "KXITFWMATCH",
+     "signal_ts": 1797499301,
+     "side": "yes",
+     "entry": 0.78,
+     "mid": 0.77,
+     "drift": 0.05,
+     "fee": 0.0121,
+     "result": "yes",
+     "pnl": 0.2079,
+     "size_unverified": true,
+     "anchor_src": "marketlab_close_time"
+    }
+   ]
+  },
+  "ST2_event_pair_arb": {
+   "statement": "Two-outcome game event: simultaneous YES asks sum below $1 minus fees -> riskless locked payoff (frozen prereg ST2_event_pair_arb).",
+   "status": "evaluated",
+   "pair_snapshots_evaluated": 91,
+   "rule_fired": 0,
+   "min_cost_with_fees_observed": 1.0121,
+   "threshold": 0.99,
+   "candidates": 0,
+   "n_graded": 0,
+   "n_open": 0,
+   "net_pnl_usd": 0,
+   "locked_profit_sum_usd": 0,
+   "ci95_mean_pnl": null,
+   "ci99_bonferroni": null,
+   "gates": {
+    "G1_n": {
+     "pass": false,
+     "value": 0,
+     "need": ">=10 graded"
+    },
+    "G2_pnl": {
+     "pass": false,
+     "value": 0,
+     "need": ">0 after fees"
+    },
+    "G3_bootstrap95": {
+     "pass": false,
+     "value": null,
+     "need": "95% bootstrap lower bound > 0"
+    },
+    "G4_split": {
+     "pass": false,
+     "value": {
+      "half_a": 0,
+      "half_b": 0
+     },
+     "need": "both capture halves >= 0"
+    },
+    "G5_concentration": {
+     "pass": true,
+     "value": null,
+     "need": "no league > 80% of positive PnL"
+    },
+    "G6_bonferroni": {
+     "pass": false,
+     "value": null,
+     "need": "Bonferroni (k=5) lower bound > 0"
+    },
+    "G7_size": {
+     "pass": true,
+     "value": "sizes from capture book",
+     "need": "missing book -> no fill (structural)"
+    }
+   },
+   "promotable": false,
+   "skips": {
+    "missing_ask_or_size": 1,
+    "no_arb_after_fees": 91,
+    "not_exactly_two_markets": 4
+   },
+   "trades": [],
+   "open_trades": [],
+   "window_split_ts": 1797562663
+  }
+ },
+ "audit": {
+  "A5_resolution_crosscheck": {
+   "statement": "Exchange yes/no vs official final score; exact date + exact name matching only, ambiguous -> unmatched (frozen A5 rule).",
+   "events_total": 19,
+   "events_agree": 8,
+   "events_disagree": 0,
+   "events_unmatched": 11,
+   "rows": [
+    {
+     "event_ticker": "KXNBAGAME-26DEC16LALMIN",
+     "date": "2026-12-16",
+     "kalshi_teams": [
+      "Los Angeles L",
+      "Minnesota"
+     ],
+     "league": "nba",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAFGAME-26DEC18CONNFAU",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "UConn",
+      "Florida Atlantic"
+     ],
+     "league": "ncaaf",
+     "status": "unmatched",
+     "reason": "no official row for this league+date (collector coverage or freshness gap)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC16MIAUSC",
+     "date": "2026-12-16",
+     "kalshi_teams": [
+      "Miami (FL)",
+      "USC"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17CAMPECU",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Campbell",
+      "East Carolina"
+     ],
+     "official_row": {
+      "teams": [
+       "East Carolina",
+       "Campbell"
+      ],
+      "winner": "East Carolina",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:16Z",
+      "sha256": "481d60177cefb9b9ce52b55a2efa77b1049b5289c9a3fcc71bc85fee633e79f4"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17CAMPECU-CAMP",
+       "title": "Campbell wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17CAMPECU-CAMP"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17CAMPECU-ECU",
+       "title": "East Carolina wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17CAMPECU-ECU"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17DELSTON",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Delaware",
+      "Stony Brook"
+     ],
+     "official_row": {
+      "teams": [
+       "Stony Brook",
+       "Delaware"
+      ],
+      "winner": "Stony Brook",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:15Z",
+      "sha256": "57634073e522875542e0dcffe9be0c95a02b5ac6547a4f3ad699075bf4b64a5d"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17DELSTON-DEL",
+       "title": "Delaware wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17DELSTON-DEL"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17DELSTON-STON",
+       "title": "Stony Brook wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17DELSTON-STON"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17DSUWIS",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Delaware St.",
+      "Wisconsin"
+     ],
+     "official_row": {
+      "teams": [
+       "Wisconsin",
+       "Delaware St."
+      ],
+      "winner": "Wisconsin",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:18Z",
+      "sha256": "5817827dfc9ac5c338100288abfdbc39e5baffee4dc4b9fe22e418efa9f0fa6f"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17DSUWIS-DSU",
+       "title": "Delaware St. wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17DSUWIS-DSU"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17DSUWIS-WIS",
+       "title": "Wisconsin wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17DSUWIS-WIS"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17EIUDEP",
+     "date": "2026-12-17",
+     "kalshi_teams": [
+      "DePaul",
+      "Eastern Illinois"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17GTUNC",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Georgia Tech",
+      "North Carolina"
+     ],
+     "official_row": {
+      "teams": [
+       "North Carolina",
+       "Georgia Tech"
+      ],
+      "winner": "North Carolina",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:23Z",
+      "sha256": "63b3cc16226084739928bc993b4fec98b4583ee2ad4c6d331a2f2565a6a7496d"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17GTUNC-GT",
+       "title": "Georgia Tech wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17GTUNC-GT"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17GTUNC-UNC",
+       "title": "North Carolina wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17GTUNC-UNC"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17JACUGA",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Jacksonville",
+      "Georgia"
+     ],
+     "official_row": {
+      "teams": [
+       "Georgia",
+       "Jacksonville"
+      ],
+      "winner": "Georgia",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:20Z",
+      "sha256": "f5af5719578b7b2bdf3298e13d8fe3b18373617b977a5c24ad9eec451b9feb0b"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17JACUGA-JAC",
+       "title": "Jacksonville wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17JACUGA-JAC"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17JACUGA-UGA",
+       "title": "Georgia wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17JACUGA-UGA"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17JKSTAUB",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Auburn",
+      "Jackson St."
+     ],
+     "official_row": {
+      "teams": [
+       "Auburn",
+       "Jackson St."
+      ],
+      "winner": "Auburn",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:21Z",
+      "sha256": "23af3ce3ad3813ef4c8a6c81eb966a3e38bba081335b5fbf0e5161713e1d0b86"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17JKSTAUB-AUB",
+       "title": "Auburn wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17JKSTAUB-AUB"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17JKSTAUB-JKST",
+       "title": "Jackson St. wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17JKSTAUB-JKST"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17NORFFLA",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Florida",
+      "Norfolk St."
+     ],
+     "official_row": {
+      "teams": [
+       "Florida",
+       "Norfolk St."
+      ],
+      "winner": "Florida",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:22Z",
+      "sha256": "e87d4d3bd992e19bfa3ed9fc90cc234c064bab18a511b24fe8a31952220916fb"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17NORFFLA-FLA",
+       "title": "Florida wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17NORFFLA-FLA"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17NORFFLA-NORF",
+       "title": "Norfolk St. wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17NORFFLA-NORF"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC17SHSUTXAM",
+     "date": "2026-12-17",
+     "league": "ncaawb",
+     "kalshi_teams": [
+      "Sam Houston",
+      "Texas A&M"
+     ],
+     "official_row": {
+      "teams": [
+       "Texas A&M",
+       "Sam Houston"
+      ],
+      "winner": "Sam Houston",
+      "date": "2026-12-17",
+      "source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/17/all-conf",
+      "file": "data/results/ncaa_results_web.json",
+      "retrieved_at": "2026-12-18T17:50:19Z",
+      "sha256": "67595a1e9c941404ed4c1afc52a85581cc4df66ccc2aa006da7459c867023701"
+     },
+     "legs": [
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17SHSUTXAM-SHSU",
+       "title": "Sam Houston wins",
+       "kalshi_result": "yes",
+       "expected_result": "yes",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17SHSUTXAM-SHSU"
+      },
+      {
+       "ticker": "KXNCAAWBGAME-26DEC17SHSUTXAM-TXAM",
+       "title": "Texas A&M wins",
+       "kalshi_result": "no",
+       "expected_result": "no",
+       "agree": true,
+       "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAWBGAME-26DEC17SHSUTXAM-TXAM"
+      }
+     ],
+     "status": "agree"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18BUCKSYR",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "Bucknell",
+      "Syracuse"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18CHSEWU",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "Chicago St.",
+      "Eastern Washington"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18GWNW",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "George Washington",
+      "Northwestern"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18HAMPNCCU",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "Hampton",
+      "North Carolina Central"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18MORGFIU",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "Florida International",
+      "Morgan St."
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18UMBCMD",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "Maryland",
+      "UMBC"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    },
+    {
+     "event_ticker": "KXNCAAWBGAME-26DEC18WMPENN",
+     "date": "2026-12-18",
+     "kalshi_teams": [
+      "Penn",
+      "William & Mary"
+     ],
+     "league": "ncaawb",
+     "status": "unmatched",
+     "reason": "official row(s) exist for league+date but Kalshi team names are not exactly present (truncated display names or spelling mismatch; fuzzy matching forbidden)"
+    }
+   ],
+   "status": "evaluated",
+   "sources": [
+    "data/results/nba_results_web.json",
+    "data/results/nfl_results_web.json",
+    "data/results/ncaa_results_web.json",
+    "research_432106bb/data/resolutions.csv (exchange, api_market_url per row)"
+   ]
+  }
+ },
+ "statistics": {
+  "bootstrap_replicates": 2000,
+  "seed": 432106,
+  "bonferroni_family_k": 5,
+  "alpha_per_test": 0.01
+ },
+ "limitations": [
+  "Candle-based fills carry no book size: every ST1 fill is size_unverified and G7 keeps ST1 unpromotable by construction (frozen rule).",
+  "Capture-panel far windows are shallow because committed captures begin 2026-12-17; amendment A1-U3 narrows H1's far window for observability only.",
+  "No DraftKings feed is used anywhere in this study (F-02); nothing here is a pick.",
+  "Demo-exchange microstructure may differ from the real exchange; results are RECORDED/LIVE-capture analysis, not a track record.",
+  "The chat-pasted Ed25519 key is treated as compromised and is never used here."
+ ],
+ "promotion_rule_note": "A strategy is published as promising only if every frozen gate passes; otherwise tested-and-not-promoted or insufficient. Nothing here is betting advice."
+}
