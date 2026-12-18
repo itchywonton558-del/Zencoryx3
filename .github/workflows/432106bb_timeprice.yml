@@ -6,6 +6,9 @@ name: 432106bb time-price study
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/432106bb-zencoryx3
   schedule:
     - cron: '17 5 * * *'
 
