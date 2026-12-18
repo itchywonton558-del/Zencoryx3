@@ -14,11 +14,13 @@
  *   - the event lifecycle says open/resolved, the chart note is filled
  *
  * Against the synthetic fixture written by tools/fixture_kalshi_sports.py
- * (data_class: SYNTHETIC) it asserts the OPPOSITE: the tracker must refuse the
- * fixture and fall back to the labelled simulator — a fixture must never be
- * charted as exchange data.
+ * (data_class: SYNTHETIC) it asserts that the tracker refuses the fixture as REAL.
+ * The badge must instead match the next eligible tier: a data_class LIVE workflow
+ * feed when present, otherwise the visibly labelled simulator.
  *
  *   node tools/assert_kalshi_tracker.mjs
+ *   python tools/fixture_kalshi_sports.py --out /tmp/kalshi-fixture.json
+ *   KALSHI_SPORTS_FIXTURE=/tmp/kalshi-fixture.json node tools/assert_kalshi_tracker.mjs
  *
  * Exits 0 on success, 1 on a failed assertion, 2 when jsdom is unavailable.
  */
@@ -28,6 +30,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const docs = path.resolve(here, "..", "docs");
+const captureFixture = process.env.KALSHI_SPORTS_FIXTURE
+  ? path.resolve(process.env.KALSHI_SPORTS_FIXTURE)
+  : null;
+const capturePath = captureFixture || path.join(docs, "data", "kalshi_sports.json");
+const liveFixture = process.env.KALSHI_LIVE_FIXTURE
+  ? path.resolve(process.env.KALSHI_LIVE_FIXTURE)
+  : null;
+const liveFallbackPath = liveFixture || path.join(docs, "data", "live", "markets.json");
 
 let JSDOM;
 try {
@@ -38,9 +48,20 @@ try {
 }
 
 const page = path.join(docs, "kalshi.html");
-const capture = JSON.parse(await readFile(path.join(docs, "data", "kalshi_sports.json"), "utf8"));
+const capture = JSON.parse(await readFile(capturePath, "utf8"));
 const isRealCapture =
   capture.data_class === "LIVE" && Array.isArray(capture.markets) && capture.markets.length > 0;
+
+// Match the tracker's actual fallback contract. A synthetic/placeholder primary
+// capture may truthfully fall through to a LIVE workflow feed; it must never be
+// relabelled REAL, and a non-LIVE workflow feed must fall through to SIMULATED.
+let liveFallback = null;
+try {
+  liveFallback = JSON.parse(await readFile(liveFallbackPath, "utf8"));
+} catch { /* absent fallback is a valid SIMULATED-test condition */ }
+const isLiveFallback = liveFallback && liveFallback.data_class === "LIVE" &&
+  Array.isArray(liveFallback.markets) && liveFallback.markets.length > 0;
+const expectedMode = isRealCapture ? "REAL" : (isLiveFallback ? "LIVE" : "SIMULATED");
 
 /* ---- static source checks (no rendering) -------------------------------- */
 
@@ -56,6 +77,8 @@ check(liveJs.indexOf('data/kalshi_sports.json') < liveJs.indexOf('data/live/mark
   "capture tier is consulted before the workflow tier");
 check(liveJs.includes('cap.data_class === "LIVE"'),
   "capture tier accepts only data_class LIVE (a SYNTHETIC fixture is refused)");
+check(liveJs.includes('live.data_class === "LIVE"'),
+  "workflow tier also refuses non-LIVE data instead of mislabelling it");
 check(liveJs.includes('Z.data("markets.json")'),
   "synthetic simulator remains the last-resort tier");
 try {
@@ -79,8 +102,13 @@ const dom = new JSDOM(await readFile(page, "utf8"), {
   pretendToBeVisual: true,
   beforeParse(window) {
     window.fetch = async (input) => {
-      const name = String(input).split("?")[0];
-      const text = await readFile(path.join(docs, name), "utf8");
+      const name = String(input).split("?")[0].replace(/^\.\//, "");
+      const target = captureFixture && name === "data/kalshi_sports.json"
+        ? captureFixture
+        : liveFixture && name === "data/live/markets.json"
+          ? liveFixture
+          : path.join(docs, name);
+      const text = await readFile(target, "utf8");
       return { ok: true, status: 200, async json() { return JSON.parse(text); } };
     };
     const noop = () => {};
@@ -107,9 +135,19 @@ if (!badge) {
   check(badge.textContent.includes("REAL"), `badge names the REAL tier (got: "${badge.textContent}")`);
   check(badge.classList.contains("verified"), "REAL badge is classed verified");
 } else {
-  check(badge.textContent.includes("SIMULATED"),
-    `fixture/placeholder capture must fall back to the SIMULATED tier (got: "${badge.textContent}")`);
+  check(badge.textContent.includes(expectedMode),
+    `fixture/placeholder capture selects the expected ${expectedMode} fallback (got: "${badge.textContent}")`);
   check(!badge.textContent.includes("REAL"), "fixture is never labelled REAL");
+  const session = textOf("session-note") || "";
+  const feedNote = textOf("feed-note") || "";
+  if (expectedMode === "LIVE") {
+    check(badge.classList.contains("verified"), "LIVE fallback is classed verified");
+    check(session.includes("data/live/markets.json") && feedNote.includes("data/live/markets.json"),
+      "LIVE fallback names its actual workflow-feed provenance");
+  } else {
+    check(badge.classList.contains("simulated"), "SIMULATED fallback is visibly watermarked");
+    check(feedNote.includes("synthetic"), "SIMULATED fallback explains that prices are synthetic");
+  }
 }
 
 if (isRealCapture) {
