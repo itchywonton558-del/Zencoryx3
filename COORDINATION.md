@@ -3040,3 +3040,11 @@ the repository publishes — not merely that a Pages build finished.
 | X4 row-provenance auditor | superseded by PR #111; this session took main's version and dropped its own hunk |
 | X5 Pages deploy race | done — PR #126; 12/12 deploys green since (was 8 failures in 40) |
 | X6 live-site probe | done — PRs #128/#132/#135; `182/182 files, 2/2 markers` proven from a runner |
+
+## Session `arena/388e2b52` — bounded repository verification (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| R388-1 | Current-checkout verification: execute test suites and site checker; query GitHub Pages and recent run statuses; record limits and decision readiness | done | arena-388e2b52 | `reports/review-2026-12-18-arena-388e2b52.md`, this section |
+
+**Claim/scope:** This session did not touch source, data, production workflows, published site files, or another session's files. Inputs: root overview and coordination board, local test/site checks, GitHub API via `gh`. Test results: 620 passed + 15 subtests; site checker passed (30 pages, 26 data JSON files, 122 internal links, 18 data links, 0 secret hits, 23-entry ledger valid, 8 preregistrations verified). Pages API returned `built`; CI and workflow run links and caveats are in the report. No external sports/Kalshi endpoints were fetched and no demo trades were placed. No profitability or source-row verification claim is made.
