@@ -1,6 +1,6 @@
 # Session `arena-beb60113`: read-only evidence capture
 
-Updated: 2026-12-18T23:24:58Z
+Updated: 2026-12-18T23:30:10Z
 Branch: `arena/beb60113-zencoryx3`
 Assigned base: `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`
 
@@ -12,8 +12,12 @@ Assigned base: `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`
   auth artifacts are not evidence for this branch.
 - **Live public capture: NOT YET RUN.** The implementation and offline regressions exist, but no live response is
   represented as captured. The manual workflow must produce and verify raw evidence before any data commit.
-- **Offline focused verification: 18 passed** on the pre-rebase tree at 2026-12-18T23:24:58Z. Full-suite and
-  post-rebase results will be appended only after they actually run.
+- **Offline focused verification: 19 passed** at hardened code head
+  `ceda3da3c5e3c52863f71edb03108c3219058b07`.
+- **Full verification at that same code head:** `.venv/bin/python -m pytest tests/ python/tests -q` returned
+  **887 passed, 4 skipped, 15 subtests passed in 85.78s**. The rebase onto `origin/main` `7bd4e38` preserved the
+  incoming board; only the first board append conflicted and was resolved as a union. The five known generated
+  snapshots drifted during testing and were restored at 2026-12-18T23:30:10Z.
 - **Baseline:** at `bf52fd80d3f4728163a3ad04578aefffc6632a9c`, the full command
   `.venv/bin/python -m pytest tests/ python/tests -q` returned 860 passed, 4 skipped, and 15 subtests passed in
   86.16 seconds. Generated snapshot drift was restored rather than committed.
@@ -24,16 +28,18 @@ Assigned base: `3f671ac9ab5966f500c0dbc252e5114d0fcb97c5`
 The session-owned script preserves each response body within its explicit size cap as raw bytes. Oversize bodies
 are rejected and flagged, never silently truncated. Its JSONL manifest records the GET method, source URL, UTC
 request-start and completion times, HTTP status, byte count, payload SHA-256, raw filename, JSON validity, and
-error type. A separate verifier re-reads the files, recomputes sizes/digests/JSON validity, checks contiguous
-sequences and summary totals, rejects unmanifested files, and revalidates every URL against its endpoint kind.
+error type. Valid JSON with an unexpected raw schema is not counted as usable evidence. A separate verifier
+re-reads the files, recomputes sizes/digests/JSON/schema validity, checks contiguous sequences and summary totals,
+rejects unmanifested files, and revalidates every URL against its endpoint kind.
 
 The request bound is calculated before network activity. Pagination cursors and detail selection are bounded;
 request spacing is 120 ms. Only two explicit demo bases and exact public path/kind pairs are accepted. Redirects
 are refused by the default transport. The module reads no credential environment variable and contains no account
 or order code path. Its workflow is manual-dispatch only and uploads raw evidence before any commit/push step.
 
-`complete` describes attempted HTTP requests only. `exhaustive` is always false. `detail_truncated` records eligible
-markets not selected under the bound. Candidate league mappings are copied exactly from the existing five-league
+`complete` describes only attempted requests with HTTP 200, valid JSON, and a recognized raw schema; it does not
+mean full coverage. `exhaustive` is always false. `detail_truncated` records eligible markets not selected under
+the bound. Candidate league mappings are copied exactly from the existing five-league
 candidate list but remain **UNVERIFIED**. Exchange settlement fields are preserved as exchange claims, not promoted
 to independently verified official sports finals. Retrieval timestamps are not event-occurrence timestamps.
 
@@ -68,7 +74,7 @@ raw-evidence review.
 3. **Public endpoint documentation not independently verified:** compare any future raw capture with current
    official documentation before deriving prices, depth, intervals, or resolutions.
 4. **Bounded sample:** review `detail_truncated`, warnings, HTTP statuses, and `exhaustive:false` in each future
-   `capture_summary.json`; do not describe the sample as full-market coverage.
+   `capture_summary.json`, including `schema_valid` response counts; do not describe the sample as full-market coverage.
 5. **Official results and causality missing:** exchange YES/NO fields are not official finals, and raw price series
    alone do not establish why a price moved.
 

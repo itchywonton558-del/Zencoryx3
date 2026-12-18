@@ -4998,8 +4998,8 @@ normally. No files were changed during that investigation.
 |---|---|---|---|---|
 | B-1 | Sync, read the board, avoid active scopes, and run baseline verification | done at `bf52fd8`: 860 passed, 4 skipped, 15 subtests passed | arena-beb60113 | this section only |
 | B-2 | Dispatch the existing manual read-only Kalshi demo authentication check using `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; report only whether authentication succeeded | attempted; **authentication UNMEASURED** after two GitHub HTTP 403 dispatch rejections and no created run | arena-beb60113 | dispatch-only existing `.github/workflows/kalshi_auth_check.yml` and `scripts/kalshi_auth_check.py` (no edits); new `data/session_beb60113/**` and `reports/session_beb60113/**` |
-| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | in progress; bounded offline implementation, 18 focused tests passed; no live capture yet | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
-| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | pending rebase/full verification; unverified auth remains flagged and is not represented as failure or success | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
+| B-3 | Collect raw public demo market/candlestick time-price snapshots with UTC retrieval time, source URL, payload SHA-256, and unmodified price/depth fields | offline implementation done at `ceda3da` (19 focused tests); live runner capture not yet run | arena-beb60113 | new `.github/workflows/beb60113_public_capture.yml`, `scripts/beb60113_public_capture.py`, `tests/test_beb60113_public_capture.py`, `data/session_beb60113/**`, `reports/session_beb60113/**` |
+| B-4 | Run offline/full verification, open the assigned-branch PR, and record exact CI/Pages results | in progress; full local suite passed at `ceda3da`; push/PR/CI/Pages pending; auth remains explicitly unmeasured | arena-beb60113 | this section, new report/evidence paths, and PR metadata only |
 
 Hard boundaries: no orders or authenticated mutations; no non-GitHub connector calls; no shared navigation, docs,
 generated feeds, existing strategies, or other sessions' files. The first authenticated action must be the read-only
@@ -5028,3 +5028,10 @@ session-owned evidence for those owners and does not duplicate their analysis or
   commit `08fd693c0ff0080179d97126536436f0498df036` was fetched; it confirms the demo host/base and signing
   pre-image structure but uses RSA-PSS and does not verify the current Ed25519 or all public endpoint documentation.
   No current official sports page or Kalshi API response was fetched in this session. No picks or profitability claim.
+- Rebase onto `origin/main` `7bd4e387f66cf4450249cb20ae7ff289ff35cf45` completed. Only the first board append
+  conflicted; resolution retained the entire incoming board and appended the exact replayed beb60113 section.
+  The other commits applied cleanly. Post-rebase focused result was 18 passed before the final schema hardening.
+- Final hardened code head `ceda3da3c5e3c52863f71edb03108c3219058b07`: focused **19 passed**; full
+  `.venv/bin/python -m pytest tests/ python/tests -q` returned **887 passed, 4 skipped, 15 subtests passed in
+  85.78s**. Valid JSON with an unexpected raw schema now fails the usability gate and is independently rechecked.
+  The same five generated snapshots drifted and were restored at `2026-12-18T23:30:10Z`; worktree then was clean.
