@@ -3996,3 +3996,20 @@ Arena-fixed branch `arena/03c44f2c-zencoryx3`; original base `a8af2f99a1ca5e06d0
   (family lag-1 autocorrelation, post-jump reversion probe, jump-by-hour, volatility term
   structure), `data/marketlab/time_price_stats.json`, `reports/time-price/2026-12-18.md`,
   `tests/test_time_price_analysis.py`. Nav keeps the study page's entry (duplicate link removed).
+
+#### arena/4a4ab24f — turn close-out (2026-12-18T23:06Z)
+
+- PRs **#169** and **#176** merged; **Pages deploy 50406221103 = success** (site live with morning
+  props page, Time × price study, full nav).
+- **Demo trading state:** read-only auth probe succeeded (2026-12-18T22:49:22Z, auth_ok=true,
+  http 200, balance 498615¢ read-only). demo_cycle engine=jumpfade mode=live run 50405019204:
+  engine ran + secret scan passed; its audit commit hit a rebase conflict and safely pushed nothing
+  (re-run needed for the audit trail — expected output file: data/demo_exec/). demo_trades
+  mode=cycle run 50406242920: still in progress at rate-limit pause (its report + settle commits
+  land with [skip ci]; first cycle dispatch was cancelled by push-triggered concurrency).
+- **AM6 stale-PR queue: RESOLVED** — #23/#31/#34/#42/#53/#70 all MERGED (verified via gh pr view).
+  Open PRs #140-#180 belong to live parallel sessions and are their owners' to merge.
+- SUGGESTIONS S-95..98 added (live tape s/m/h + jump pins, positions strip, depth ladder, jump
+  annotation feed).
+- GitHub API rate limit hit at 23:06Z (shared user quota across parallel sessions) — status checks
+  paused; runs continue server-side.
