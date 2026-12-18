@@ -51,7 +51,7 @@ ROW_BLOCKER_CODES = frozenset({
     "capture_stale", "not_active", "already_decided", "no_close_time",
     "bad_close_time", "closed", "one_sided_quote", "crossed_quote",
     "spread_too_wide", "entry_ask_missing", "no_liquidity",
-    "ask_size_unverified", "does_not_beat_price",
+    "ask_size_unverified", "does_not_beat_price", "draftkings_price_unverified",
     "insufficient_measured_sample", "signal_error", "no_history_point",
 })
 
@@ -132,8 +132,16 @@ def ev_cents(p_win: float, entry_ask_cents: float) -> dict:
     }
 
 
-def row_checks(m: dict, freshness: dict) -> list[dict]:
-    """Blockers common to every signal on this row (empty = row is tradable)."""
+def row_checks(m: dict, freshness: dict,
+               now: Optional[datetime] = None) -> list[dict]:
+    """Blockers common to every signal on this row (empty = row is tradable).
+
+    ``now`` is injectable so a build is deterministic for its explicit evaluation
+    timestamp; production callers default to the current UTC time.
+    """
+    evaluation_now = now or datetime.now(timezone.utc)
+    if evaluation_now.tzinfo is None:
+        evaluation_now = evaluation_now.replace(tzinfo=timezone.utc)
     blockers = []
     if not freshness.get("fresh"):
         blockers.append({
@@ -153,7 +161,7 @@ def row_checks(m: dict, freshness: dict) -> list[dict]:
     else:
         try:
             close_unix = parse_iso(close).timestamp()
-            now_unix = datetime.now(timezone.utc).timestamp()
+            now_unix = evaluation_now.timestamp()
             if close_unix <= now_unix:
                 blockers.append({"code": "closed",
                                  "detail": f"close_time {close} <= now"})
@@ -175,13 +183,16 @@ def row_checks(m: dict, freshness: dict) -> list[dict]:
 
 
 def signal_row(spec: dict, summary: dict, m: dict, doc: dict,
-               freshness: dict) -> Optional[dict]:
+               freshness: dict, now: Optional[datetime] = None) -> Optional[dict]:
     """Evaluate one strategy on one observed market. None = does not fire."""
+    evaluation_now = now or datetime.now(timezone.utc)
+    if evaluation_now.tzinfo is None:
+        evaluation_now = evaluation_now.replace(tzinfo=timezone.utc)
     capture_iso = doc.get("generated_at") or ""
     try:
         capture_unix = parse_iso(capture_iso).timestamp()
     except (ValueError, TypeError):
-        capture_unix = datetime.now(timezone.utc).timestamp()
+        capture_unix = evaluation_now.timestamp()
 
     cur = market_point(m, capture_iso)
     prev = history_prev(doc, m.get("ticker") or "", capture_unix)
@@ -196,7 +207,7 @@ def signal_row(spec: dict, summary: dict, m: dict, doc: dict,
     # Move rules need a previous point; level rules ignore prev.
     needs_prev = spec.get("signal", {}).get("rule") in (
         "jump_fade", "momentum", "mean_reversion")
-    row_level = row_checks(m, freshness)
+    row_level = row_checks(m, freshness, now=evaluation_now)
     if needs_prev and prev is None:
         row_level.append({"code": "no_history_point",
                           "detail": "no recorded history point before the capture "
@@ -262,6 +273,18 @@ def signal_row(spec: dict, summary: dict, m: dict, doc: dict,
             "code": "not_robust",
             "detail": "G1-G5 pass but Bonferroni lower bound "
                       f"{measured['bonferroni_lb']} <= 0 (multiple testing)",
+        })
+
+    if m.get("kind") == "prop":
+        # The requested sportsbook bet surface requires an exact DraftKings
+        # player/stat/line/side price. A Kalshi-ask EV is research evidence,
+        # not a substitute for that missing comparison. This build has no
+        # verified DK prop-price input, so even an otherwise perfect signal
+        # remains blocked rather than becoming a published sportsbook bet.
+        row_level.append({
+            "code": "draftkings_price_unverified",
+            "detail": "no verified DraftKings price matched to this exact player, "
+                      "stat, line and side; Kalshi-ask EV is not a DK bet",
         })
 
     if row_level:

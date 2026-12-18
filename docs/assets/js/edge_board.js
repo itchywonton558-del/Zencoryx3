@@ -27,6 +27,12 @@
     v === null || v === undefined || Number.isNaN(Number(v))
       ? "—"
       : "$" + (Number(v) / 100).toFixed(2);
+  // Capture quote fields are already dollars per contract. Do not pass them
+  // through dollars(), which is exclusively for integer/float cent values.
+  const contractPrice = (v) =>
+    v === null || v === undefined || Number.isNaN(Number(v))
+      ? "—"
+      : "$" + Number(v).toFixed(2);
   const short = (v, n) => (!v ? "—" : v.length > (n || 14) ? v.slice(0, n) + "…" : v);
 
   function clock(iso) {
@@ -122,7 +128,9 @@
         sub: "fresh ≤ " + f.limit_minutes + "m",
         tone: f.fresh ? "" : "muted" },
       { label: "DraftKings price", value: "blank",
-        sub: "no verified feed (F-2)" },
+        sub: "player-prop bets blocked (F-2)" },
+      { label: "Player props", value: t.player_props_evaluated,
+        sub: (t.player_props_published || 0) + " published · exact DK match required" },
       { label: "Data class", value: doc.data_class || "—",
         sub: "replay: RECORDED-REPLAY" },
     ]);
@@ -135,8 +143,9 @@
       Z.banner(host, {
         tone: "",
         title: t.published_rows + " row(s) cleared every gate",
-        text: "Each published row passed the row checks, the price test at the current ask, " +
-              "G1–G5, and the Bonferroni bound. Verify the source link before acting on anything.",
+        text: "Each published row passed the exchange row checks, the price test at the current ask, " +
+              "G1–G5, and the Bonferroni bound. This is not a DraftKings-qualified player-prop bet; " +
+              "prop signals remain blocked while that exact price is unavailable.",
       });
       return;
     }
@@ -150,9 +159,9 @@
     Z.banner(host, {
       tone: "blocked",
       title: "Nothing published today — the gates said no",
-      text: "0 rows cleared every gate. That is the board working: a signal must beat the " +
-            "current ask AND its strategy must be robust after multiple-testing correction " +
-            "before it may be called a bet. Blockers on fired signals:",
+      text: "0 rows cleared every exchange gate. A signal must beat the current ask AND its " +
+            "strategy must be robust after multiple-testing correction. Player props additionally " +
+            "require an exact DraftKings match and stay blocked while it is unavailable. Blockers:",
       items: items,
     });
   }
@@ -233,6 +242,32 @@
     });
   }
 
+  function renderLeagueCoverage(doc) {
+    Z.table(Z.q("league-coverage-table"), {
+      empty: "No league-coverage document was generated.",
+      columns: [
+        { label: "League", key: "label" },
+        { label: "Games", num: true, key: "games" },
+        { label: "Player props", num: true, key: "player_props" },
+        { label: "Published", num: true, key: "published_rows" },
+        { label: "Series evidence", render: (r) => {
+          const rows = r.series || [];
+          if (!rows.length) return "—";
+          return rows.map((s) => (s.series_ticker || "?") + ": " +
+            (s.exists === true ? "found" : s.exists === false ? "absent" : "unknown") +
+            (s.http_status ? " (HTTP " + s.http_status + ")" : "")).join(", ");
+        }},
+        { label: "Status", render: (r) => r.verified === true
+          ? Z.badge("OBSERVED", "sourced")
+          : Z.badge("UNVERIFIED", "no sourced rows") },
+        { label: "Source", render: (r) => r.source_url
+          ? Z.link(r.source_url, "market", "")
+          : Z.badge("UNVERIFIED", "blank") },
+      ],
+      rows: doc.league_coverage || [],
+    });
+  }
+
   function renderMarkets(doc) {
     Z.table(Z.q("market-table"), {
       empty: "Capture has no markets.",
@@ -247,7 +282,7 @@
         { label: "Kind", key: "kind" },
         { label: "YES bid/ask", num: true, render: (r) => {
           const q = r.quote || {};
-          return dollars(q.yes_bid) + " / " + dollars(q.yes_ask);
+          return contractPrice(q.yes_bid) + " / " + contractPrice(q.yes_ask);
         }},
         { label: "Spread", num: true, render: (r) => {
           const s = r.quote && r.quote.spread;
@@ -320,6 +355,7 @@
       renderPublished(doc);
       renderCandidates(doc);
       renderSignals(doc);
+      renderLeagueCoverage(doc);
       renderMarkets(doc);
       renderStrategies(doc);
       renderFlags(doc);

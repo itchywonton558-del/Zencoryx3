@@ -30,6 +30,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_OUT = os.path.join(ROOT, "docs", "data", "edge_board.json")
 
 FEE_SCHEDULE_URL = "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+REQUIRED_LEAGUES = (
+    ("nba", "NBA"),
+    ("nfl", "NFL"),
+    ("ncaaf", "NCAA football"),
+    ("ncaab", "NCAA men's basketball"),
+    ("ncaawb", "NCAA women's basketball"),
+)
 
 # The frozen publish rule. Changing these constants changes what the board is
 # allowed to say; they are recorded verbatim in every generated document.
@@ -43,10 +50,13 @@ PUBLISH_RULE = {
                 "family k",
     "row": "capture fresh, market active and undecided, close_time in the "
            "future, two-sided quote with spread <= max_spread_cents, entry "
-           "ask size >= 1, measured EV at the current ask >= min_ev_cents",
+           "ask size >= 1, measured EV at the current ask >= min_ev_cents; "
+           "player props additionally require an exact verified DraftKings "
+           "player/stat/line/side comparison (unavailable => blocked)",
     "verdicts": {
-        "published": "row + strategy + price test all clear — the only rows "
-                     "that may be treated as bets",
+        "published": "row + strategy + price test all clear for exchange "
+                     "research; never a DraftKings-qualified player-prop bet "
+                     "while the DK gate is unavailable",
         "candidate": "row + price test clear, strategy promising but not yet "
                      "robust — watchlist only, NOT a bet",
         "blocked": "anything else, with blockers listed",
@@ -55,21 +65,24 @@ PUBLISH_RULE = {
 
 DRAFTKINGS = {
     "status": "unavailable",
+    "scope": "player props and any sportsbook-qualified bet",
     "price_column": None,
-    "reason": "No verified DraftKings price feed exists in this repository: "
-              "the DK probe channels (data/strategy_lab/dk_probe.json, "
-              "supabase relay) recorded 429s / unreachable endpoints and "
-              "never a both-sides price for a live line. The column stays "
-              "blank rather than inventing a number.",
-    "flag": "F-2 (flagged.json) — DraftKings price channel missing",
-    "comparable_price_used": "the Kalshi ask of the entry side, from the "
-                             "observed capture (this board's price test)",
+    "reason": "No verified DraftKings player-prop price has been matched to the "
+              "exact player, stat, line and side of a captured prop. Existing "
+              "DraftKings moneyline captures are different markets and are not "
+              "substituted. The price stays blank and every prop signal carries "
+              "draftkings_price_unverified rather than inventing a number.",
+    "flag": "F-2 (flagged.json) — DraftKings player-prop price channel missing",
+    "comparable_price_used": "the Kalshi ask of the entry side for exchange "
+                             "research only; never represented as a DK price",
+    "player_prop_blocker": "draftkings_price_unverified",
 }
 
 NOTES = [
-    "Projection surface: rows here are measurements, not bets, except "
-    "'published' rows which additionally require the frozen strategy gates "
-    "and the Bonferroni robustness bound. See docs/edge-board.html.",
+    "Projection/research surface: 'published' rows clear the frozen exchange "
+    "strategy gates and Bonferroni bound. They are not DraftKings-qualified "
+    "player-prop bets; prop signals are blocked while that exact price is "
+    "unavailable. See docs/edge-board.html.",
     "p_win is the strategy's POOLED win rate over graded replay trades "
     "(RECORDED-REPLAY data class) — a price comparison, not a per-market "
     "probability model. Per-market projection lives on the projections "
@@ -79,7 +92,8 @@ NOTES = [
     "so. The Bonferroni k counts the whole family (marketlab 4 + edgeboard "
     "3), which is the only honest correction for that selection.",
     "DraftKings price column is blank by design (F-2). No row may claim to "
-    "beat a DraftKings price until that feed exists.",
+    "beat a DraftKings price until that exact feed exists; in particular, "
+    "every player-prop signal is blocked with draftkings_price_unverified.",
     "No credentials are read by this build. No order is placed. Public "
     "market data only.",
 ]
@@ -114,12 +128,52 @@ def _strategy_block(spec: dict, summary: dict, expanded=None) -> dict:
     }
 
 
+def _league_coverage(capture: dict, rows: list[dict]) -> list[dict]:
+    """Coverage for every requested league; absence is visible, never inferred."""
+    metadata = {entry.get("key"): entry for entry in capture.get("leagues") or []}
+    coverage = []
+    for key, label in REQUIRED_LEAGUES:
+        selected = [row for row in rows if row.get("league") == key]
+        series = []
+        for item in (metadata.get(key) or {}).get("series") or []:
+            series.append({
+                "series_ticker": item.get("series_ticker") or item.get("ticker"),
+                "exists": item.get("exists"),
+                "http_status": item.get("http_status"),
+            })
+        sourced = bool(selected) and all(
+            str(row.get("source_url") or "").startswith("https://")
+            for row in selected
+        )
+        coverage.append({
+            "league": key,
+            "label": label,
+            "capture_markets": len(selected),
+            "games": sum(1 for row in selected if row.get("kind") == "game"),
+            "player_props": sum(1 for row in selected if row.get("kind") == "prop"),
+            "published_rows": sum(1 for row in selected if row.get("verdict") == "published"),
+            "series": series,
+            "source_url": next(
+                (row.get("source_url") for row in selected
+                 if str(row.get("source_url") or "").startswith("https://")),
+                None,
+            ),
+            "verified": sourced,
+            "status": "OBSERVED" if sourced else "UNVERIFIED",
+            "flag": None if sourced else "NO_VERIFIED_MARKET_ROWS_IN_LATEST_CAPTURE",
+        })
+    return coverage
+
+
 def build_document(capture_path: str = DEFAULT_CAPTURE,
                    family: Optional[dict] = None,
                    now=None) -> dict:
     """Build the edge-board document in memory (family injected in tests)."""
+    evaluation_now = now or datetime.now(timezone.utc)
+    if evaluation_now.tzinfo is None:
+        evaluation_now = evaluation_now.replace(tzinfo=timezone.utc)
     capture = load_capture(capture_path)
-    fresh = freshness(capture, now=now)
+    fresh = freshness(capture, now=evaluation_now)
     family = family if family is not None else replay_family()
     summaries = _summary_by_id(family)
 
@@ -131,7 +185,8 @@ def build_document(capture_path: str = DEFAULT_CAPTURE,
         signals = []
         # Evaluate every frozen spec against this row.
         for spec in family.get("specs") or []:
-            res = signal_row(spec, summaries.get(spec["id"], {}), m, capture, fresh)
+            res = signal_row(spec, summaries.get(spec["id"], {}), m, capture, fresh,
+                             now=evaluation_now)
             if res is not None:
                 signals.append(res)
         signals.sort(key=lambda r: r.get("spec_id") or "")
@@ -204,14 +259,16 @@ def build_document(capture_path: str = DEFAULT_CAPTURE,
                 spec, s,
                 (family.get("expanded_topics") or {}).get(spec["id"])))
 
+    coverage = _league_coverage(capture, rows_out)
     published_rows = [r for r in rows_out if r["verdict"] == "published"]
     candidate_rows = [r for r in rows_out if r["verdict"] == "candidate"]
+    prop_rows = [r for r in rows_out if r.get("kind") == "prop"]
 
     return {
         "schema": SCHEMA,
         "version": VERSION,
         "data_class": DATA_CLASS,
-        "generated_at": _now_str(now),
+        "generated_at": _now_str(evaluation_now),
         "capture": {
             "path": os.path.relpath(capture_path, ROOT),
             "generated_at": capture.get("generated_at"),
@@ -231,8 +288,15 @@ def build_document(capture_path: str = DEFAULT_CAPTURE,
         "fee_schedule_url": FEE_SCHEDULE_URL,
         "publish_rule": PUBLISH_RULE,
         "draftkings": DRAFTKINGS,
+        "league_coverage": coverage,
         "totals": {
             "markets_evaluated": counts["markets"],
+            "player_props_evaluated": len(prop_rows),
+            "player_props_published": sum(
+                1 for row in prop_rows if row.get("verdict") == "published"),
+            "required_leagues": len(REQUIRED_LEAGUES),
+            "leagues_with_sourced_markets": sum(
+                1 for row in coverage if row.get("verified") is True),
             "signals_fired": counts["signals"],
             "published_rows": len(published_rows),
             "candidate_rows": len(candidate_rows),

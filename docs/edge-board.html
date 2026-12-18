@@ -24,13 +24,16 @@
       value at <em>today's ask</em> clears the frozen threshold, and the
       strategy passes every gate <em>including</em> the Bonferroni robustness
       bound. Anything else is a <strong>candidate</strong> (watchlist, not a bet)
-      or <strong>blocked</strong> with its blockers spelled out.
+      or <strong>blocked</strong> with its blockers spelled out. Player props
+      additionally require an exact DraftKings player/stat/line/side match;
+      without it they are blocked, not published from the Kalshi price alone.
     </p>
     <p class="small muted">
       Projection surface — measurements, not orders. The DraftKings price column
       is <strong>blank by design</strong> until a verified DK feed exists
-      (F-2); this board compares against the Kalshi ask, not a number we would
-      have to invent. No credentials are read; no order is placed. See
+      (F-2); exchange research compares against the Kalshi ask, not a number we
+      would have to invent, and is never labelled a DK-qualified prop bet.
+      No credentials are read; no order is placed. See
       <a href="live-sports.html">Live sports board</a>,
       <a href="picks.html">Picks (gated)</a> and
       <a href="flagged.html">Flagged for review</a>.
@@ -48,10 +51,12 @@
 
   <div id="verdict-banner"></div>
 
-  <h2>Published picks</h2>
+  <h2>Published exchange-research picks</h2>
   <p class="small muted">
-    The only rows that may be treated as bets. Every cell traces to the observed
-    capture (source link per row) and the frozen spec hash shown below.
+    Rows that cleared the frozen exchange gates. Every cell traces to the observed
+    capture (source link per row) and the frozen spec hash shown below. This is
+    not a DraftKings player-prop bet surface; prop signals stay blocked while
+    their exact DK comparison is unavailable.
   </p>
   <div id="published-table"></div>
 
@@ -70,6 +75,14 @@
     blocker that kept the row from publication.
   </p>
   <div id="signal-table"></div>
+
+  <h2>Requested five-league coverage</h2>
+  <p class="small muted">
+    NBA, NFL, NCAA football, NCAA men's basketball and NCAA women's basketball
+    are reported separately. Zero captured rows is an explicit UNVERIFIED coverage
+    gap, not evidence that no games exist. Series 404s remain visible.
+  </p>
+  <div id="league-coverage-table"></div>
 
   <h2>All evaluated markets</h2>
   <p class="small muted">
@@ -90,11 +103,10 @@
 
   <h2>Robustness critique (read before believing any row)</h2>
   <ul class="prose">
-    <li><strong>Power.</strong> Graded samples are 43–60 trades per strategy.
-      At that size a bootstrap lower bound above zero is genuinely hard to
-      reach; every strategy currently fails G3, which is why the published
-      list is empty. An empty publish list is the honest output of the gates,
-      not a bug.</li>
+    <li><strong>Power.</strong> Current graded sample sizes and every gate
+      verdict are read from the generated strategy table above; no sample count
+      or pass/fail claim is hard-coded here. Small samples limit power, and an
+      empty publish list is reported as the gate output rather than hidden.</li>
     <li><strong>Multiple testing.</strong> Seven strategies are tested, three
       of them variants chosen after seeing v1 results (their spec files carry
       a <code>post_hoc_variant_note</code>). The Bonferroni bound at k = 7
@@ -112,9 +124,10 @@
       this ask", never "will this game go over". Per-market projection lives
       on the projections surface; the two are never mixed in one table.</li>
     <li><strong>No DraftKings comparison.</strong> The DK price column is
-      blank (F-2). "Beats the price" on this page means beats the Kalshi ask
-      of the entry side. Until a verified DK feed exists, no row here claims
-      anything about a sportsbook number.</li>
+      blank (F-2). Exchange research means beats the Kalshi ask of the entry
+      side. Every player-prop signal is blocked with
+      <code>draftkings_price_unverified</code>; no prop claims to beat a
+      sportsbook number without an exact verified match.</li>
     <li><strong>Fees.</strong> Every EV subtracts the official taker fee
       (<a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf">fee
       schedule</a>). A 1-cent edge that fees can eat is not an edge; the
