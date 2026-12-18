@@ -1,0 +1,54 @@
+name: NCAAB frozen research replay (offline)
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "ncaab_lab/**"
+      - "tests/test_ncaab_lab_e8a8c909.py"
+      - "data/results/ncaa_results_web.json"
+      - "data/game_logs/ncaab_m/**"
+      - "data/game_logs/ncaab_w/**"
+      - ".github/workflows/ncaab_line_research.yml"
+  pull_request:
+    paths:
+      - "ncaab_lab/**"
+      - "tests/test_ncaab_lab_e8a8c909.py"
+      - "data/results/ncaa_results_web.json"
+      - "data/game_logs/ncaab_m/**"
+      - "data/game_logs/ncaab_w/**"
+      - ".github/workflows/ncaab_line_research.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Verify preregistration and offline replays
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Unit tests
+        run: python -m unittest -v tests.test_ncaab_lab_e8a8c909
+      - name: Verify frozen v1 and v2 registrations
+        run: |
+          python -m ncaab_lab.cli verify-prereg --prereg ncaab_lab/specs/ncaab_game_lines_v1.json
+          python -m ncaab_lab.cli verify-prereg --prereg ncaab_lab/specs/ncaab_game_lines_v2.json
+      - name: Replay v1 and v2 against committed inputs (no network, no credentials, no orders)
+        env:
+          V1_SHA256: 68824d75d8c858b87c0ccad37fdfc6687f2321b885150b87ced8310625535cb9
+          V2_SHA256: 5863cbf946b1a8a085a8b49b4b2b9da694240c058ecab156f06244fa38ff1508
+        run: |
+          python -m ncaab_lab.cli run \
+            --expected-sha256 "$V1_SHA256" \
+            --output "$RUNNER_TEMP/ncaab_report_v1.json" \
+            --markdown "$RUNNER_TEMP/ncaab_report_v1.md"
+          python -m ncaab_lab.cli run-v2 \
+            --expected-sha256 "$V2_SHA256" \
+            --output "$RUNNER_TEMP/ncaab_report_v2.json" \
+            --markdown "$RUNNER_TEMP/ncaab_report_v2.md"

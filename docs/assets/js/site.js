@@ -34,8 +34,8 @@
     ]},
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
-      ["time-price.html", "Time & price"],
       ["market-lab.html", "Market lab (replays)"],
+      ["time-price.html", "Time × price study"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],

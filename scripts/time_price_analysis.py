@@ -248,9 +248,8 @@ def main() -> int:
     os.makedirs(os.path.join(ROOT, "data", "marketlab"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "marketlab", "time_price_stats.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=1)
-    os.makedirs(os.path.join(ROOT, "docs", "data"), exist_ok=True)
-    with open(os.path.join(ROOT, "docs", "data", "time_price.json"), "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=1)
+    # NOTE: docs/data/time_price.json is owned by the richer "Time x price study"
+    # (schema time_price/1, adopted from main) — this runner must NOT write it.
     print(json.dumps(stats["counts"], indent=1))
     print("term structure:", json.dumps(term_structure, indent=1))
     print("families:", json.dumps(family_summary, indent=1))

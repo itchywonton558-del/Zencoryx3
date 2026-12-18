@@ -1,0 +1,16 @@
+{
+  "frozen": [
+    {
+      "frozen_at": "2026-12-18T22:34:03Z",
+      "path": "ncaab_lab/specs/ncaab_game_lines_v1.json",
+      "sha256": "68824d75d8c858b87c0ccad37fdfc6687f2321b885150b87ced8310625535cb9",
+      "strategy_id": "ncaab_game_lines_v1"
+    },
+    {
+      "frozen_at": "2026-12-18T22:39:09Z",
+      "path": "ncaab_lab/specs/ncaab_game_lines_v2.json",
+      "sha256": "5863cbf946b1a8a085a8b49b4b2b9da694240c058ecab156f06244fa38ff1508",
+      "strategy_id": "ncaab_game_lines_v2"
+    }
+  ]
+}

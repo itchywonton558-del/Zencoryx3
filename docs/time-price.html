@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Time &amp; price · Zencoryx3</title>
-<meta name="description" content="Exploratory analysis of the relationship between time and price for Kalshi event contracts and 15-minute rolling contracts: volatility term structure, jump rates, mean reversion.">
+<title>Time × price study · Zencoryx3</title>
+<meta name="description" content="Measured relationship between time-to-resolution and contract price, from recorded Kalshi demo data only: calibration by time-to-close, |Δprice| vs Δtime, liquidity and round-trip friction by band, move persistence with a trade-print bounce control, and the sample size an edge would need.">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -13,126 +13,146 @@
 
 <main id="main">
   <section class="page-head">
-    <p class="kicker">Research</p>
-    <h1>Time &amp; price</h1>
+    <p class="kicker">Research · time × price</p>
+    <h1>Does price behave differently as resolution approaches?</h1>
     <p class="lede">
-      The project's core measurement question: how does price behave as a function of time for event
-      contracts and 15-minute rolling (perp-like) contracts? Everything on this page is
-      <strong>exploratory</strong> — computed from recorded public-demo market data only, with every
-      dust row excluded from pricing rather than guessed. No strategy is claimed here.
+      This page measures the thing the project exists to measure: <strong>how contract price
+      relates to time</strong>. Every number is computed from data already committed to this
+      repository — the scheduled 30-minute public snapshots, backfilled public candlesticks, and
+      the exchange's own recorded results. Nothing is fetched, synthesised or imputed. Bins are
+      keyed on each observation's <em>actual</em> minutes-to-close, never on a nominal horizon.
+    </p>
+    <p class="small muted">
+      Environment: Kalshi <strong>demo</strong>. Recorded window: <span id="window-line">—</span>.
+      Sample: <span id="sample-line">—</span>. This is a measurement, not a track record, not a
+      pick, and not betting advice. Projection surface — no price is published as a bet here; see
+      <a href="picks.html">Picks (gated)</a> and <a href="market-lab.html">Market lab</a> for the
+      strategy replay, and <a href="methodology.html">Methodology</a> for the gates.
     </p>
   </section>
 
   <div id="tp-banner"></div>
-  <div class="grid cols-4" id="tp-stats" style="margin-bottom:16px"></div>
+  <div class="grid cols-4" id="tp-stats" style="margin-bottom:18px"></div>
 
-  <h2>Volatility term structure — |Δprice| vs time to close</h2>
+  <h2>1 · Price against time-to-close</h2>
   <p class="prose">
-    Median absolute price change scaled to a 30-minute step, bucketed by each record's own
-    <code>close_time</code>. Jumps are |Δmid| ≥ $0.10. The action is near the close.
+    Each dot is one recorded quote from a market whose result the exchange has published:
+    x = minutes before that market's <em>close</em> (log scale, so the last hour is legible),
+    y = yes price in cents, green = resolved yes, red = resolved no. The step line is the mean
+    recorded price inside each time-to-close band. If price converged cleanly on the outcome, the
+    dots would peel apart toward 100 and 0 as x shrinks; the vertical spread that remains near the
+    left edge is the measurement.
   </p>
-  <div id="tp-term"></div>
+  <div class="card">
+    <div class="pill-row" style="margin-bottom:10px">
+      <span class="badge neutral" id="scatter-badge">loading</span>
+      <span class="small muted" id="scatter-note"></span>
+      <label class="small muted" style="margin-left:auto;display:flex;gap:6px;align-items:center">
+        <input type="checkbox" id="toggle-line" checked> mean price by band
+      </label>
+      <label class="small muted" style="display:flex;gap:6px;align-items:center">
+        <input type="checkbox" id="toggle-no" checked> show resolved-no
+      </label>
+    </div>
+    <canvas id="scatter" data-height="360" style="width:100%;display:block"></canvas>
+    <div class="small muted" id="scatter-hover" style="min-height:18px"></div>
+  </div>
 
-  <h2>Contract families — jump rate and lag-1 autocorrelation</h2>
+  <h2>2 · Price vs time-to-close, by band</h2>
   <p class="prose">
-    Consecutive price deltas by family. Negative lag-1 autocorrelation = moves tend to be partially
-    offset at the observed cadences (thin-market quote bounce); the 15m rolling contracts show the
-    strongest reversal and the most jumps.
+    <code>gap</code> = realised YES rate − mean recorded price, with a 95% interval from a
+    <strong>cluster bootstrap that resamples whole events</strong> (the YES and NO legs of one
+    event, and repeated quotes of one market, are not independent). <code>Brier</code> scores the
+    recorded price against the outcome; <code>base Brier</code> scores the band's own average rate,
+    so a price is only informative if its Brier is <em>lower</em>. A band is marked
+    <em>testable</em> only with ≥25 observations across ≥15 events.
   </p>
-  <div id="tp-families"></div>
+  <div id="tbl-close"></div>
 
-  <h2>Jump timing by hour (UTC)</h2>
-  <div id="tp-hours"></div>
+  <h2>3 · Calibration by price bucket (exploratory)</h2>
+  <p class="prose">
+    Does a contract quoted at 5¢ resolve YES about 5% of the time? The <code>p (Bonf.)</code> column
+    multiplies the one-sided bootstrap p-value by the number of testable buckets
+    (<span id="bonf-family">—</span>), because these buckets were chosen after looking at the data.
+    A bucket is only flagged as clearing zero when the corrected p &lt; 0.05 <em>and</em> the
+    interval excludes zero. On this sample, read the whole table as a lead, not a result.
+  </p>
+  <div id="tbl-cal"></div>
 
-  <h2>Post-jump reversion probe</h2>
-  <div id="tp-reversion"></div>
+  <h2>4 · |Δprice| versus Δtime</h2>
+  <p class="prose">
+    Consecutive recorded quotes, grouped by the elapsed time between them: how far price travels,
+    how often it jumps ≥10¢ (the site's published jump threshold), and what share of quote pairs
+    moved one cent or less — the latter is the honest measure of how much of this series is a
+    stale quote rather than a price change.
+  </p>
+  <div id="tbl-move"></div>
 
-  <h2>Sources and method</h2>
-  <div id="tp-sources"></div>
+  <h2>5 · Liquidity and round-trip friction by time-to-close</h2>
+  <p class="prose">
+    Snapshot rows only, because candlesticks carry no depth. <code>friction</code> is the measured
+    median spread plus two official taker fees at the measured price — what a round trip must clear
+    before it makes a cent. <code>median move</code> is how far the price actually travelled between
+    consecutive quotes while the market sat in that band, with the median elapsed time beside it.
+    A median move larger than the friction does <strong>not</strong> imply an edge: it only says a
+    <em>correct</em> directional call would pay.
+  </p>
+  <div id="tbl-liq"></div>
+
+  <h2>6 · Persistence: does a move predict the next move?</h2>
+  <p class="prose">
+    The assumption-free form of the jump-fade question. <code>p(same sign)</code> is the share of
+    consecutive non-zero moves that went the same direction; 0.5 is a coin flip, below 0.5 is
+    reversion. The <code>trade prints only</code> row is the bounce control: it uses recorded trades
+    and never the bid/ask mid, so bid/ask oscillation cannot manufacture the result. Intervals
+    resample events; the triples overlap in time, so they are descriptive rather than a formal test.
+  </p>
+  <div id="tbl-persist"></div>
+
+  <h2>7 · What sample would an edge need?</h2>
+  <p class="prose">
+    Two-proportion power calculation at 80% and α = 0.05/<span class="bonf-inline">k</span>, counting
+    one observation per event (conservative). This is the answer to "is the measurement above merely
+    underpowered, or is it flat?" — it is the former wherever the needed count is far larger than the
+    recorded one.
+  </p>
+  <div id="tbl-power"></div>
+
+  <h2>8 · Coverage, caveats, and what would change this</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Coverage of the resolved sample</h3>
+      <dl class="kv" id="coverage-kv"></dl>
+    </div>
+    <div class="card">
+      <h3>Interpretation limits</h3>
+      <ul class="prose small" id="notes-list"></ul>
+    </div>
+  </div>
+  <p class="prose">
+    <strong>What would falsify the reading above:</strong> a recording window long enough that the
+    power column is satisfied — then either the calibration gaps shrink toward zero (price is
+    calibrated, and time adds nothing) or they hold up (a real favourite–longshot bias to price
+    against). For the persistence row, a re-run on a multi-week capture in which the
+    trade-print control stops excluding 0.5 would kill the reversion claim. Until either happens,
+    the honest statement is: one measurable structure, no monetisable edge, and a measured friction
+    that eats most of the median move.
+  </p>
+
+  <h2>9 · Verdict</h2>
+  <div id="verdict-banner"></div>
+
+  <h2>10 · Sources for manual review</h2>
+  <p class="prose">
+    Every figure on this page is reproducible with <code>python3 scripts/build_time_price.py</code>
+    from files in the repository. The endpoints that produced those files are listed below; each
+    source row in the JSON also carries the per-row record URL and fetch time.
+  </p>
+  <div id="sources-list"></div>
 </main>
 
 <footer id="page-footer"></footer>
 <script src="assets/js/site.js"></script>
-<script>
-(async () => {
-  try {
-    const d = await Z.data("time_price.json");
-    Z.banner(Z.q("tp-banner"), {
-      tone: "sim",
-      title: "Exploratory — not a strategy",
-      items: [
-        "Price rules: two-sided mid (0 < yes_bid, yes_ask < 100) or last trade; " + d.counts.tick_rows_dust_unpriced + " one-sided dust rows counted but never priced.",
-        "Every statistic carries its sample count; under-powered buckets (0-15m, 15-60m) are shown with their n so the gap is visible, not hidden.",
-        "strategy_claimed: false — see reports/time-price/ in the repo for the narrative and caveats.",
-      ],
-    });
-    Z.stats(Z.q("tp-stats"), [
-      { label: "Tick rows", value: d.counts.tick_rows, sub: d.counts.tick_rows_dust_unpriced + " dust" },
-      { label: "Markets analyzed", value: d.counts.markets_analyzed },
-      { label: "Price deltas", value: d.counts.delta_obs },
-      { label: "Jump threshold", value: "$0.10", sub: "per consecutive observations" },
-    ]);
-
-    const ts = d.vol_term_structure_by_time_to_close;
-    Z.table(Z.q("tp-term"), {
-      rows: Object.entries(ts).map(([k, v]) => ({ bucket: k, ...v })),
-      columns: [
-        { key: "bucket", label: "Time to close" },
-        { key: "obs", label: "Obs", num: true },
-        { key: "median_abs_delta_30m", label: "Median |Δ| / 30min", num: true, render: (r) => r.median_abs_delta_30m == null ? null : Z.fmt.num(r.median_abs_delta_30m, 4) },
-        { key: "jump_rate_per_obs", label: "Jump rate", num: true, render: (r) => r.jump_rate_per_obs == null ? null : Z.fmt.pct(r.jump_rate_per_obs) },
-      ],
-    });
-
-    Z.table(Z.q("tp-families"), {
-      rows: Object.entries(d.family_summary).map(([k, v]) => ({ family: k, ...v })),
-      columns: [
-        { key: "family", label: "Family" },
-        { key: "obs", label: "Obs", num: true },
-        { key: "median_abs_delta", label: "Median |Δ|", num: true, render: (r) => Z.fmt.num(r.median_abs_delta, 3) },
-        { key: "jump_rate", label: "Jump rate", num: true, render: (r) => Z.fmt.pct(r.jump_rate) },
-        { key: "autocorr_lag1", label: "Lag-1 autocorr", num: true, render: (r) => r.autocorr_lag1 == null ? Z.badge("unverified", "n<20") : Z.fmt.num(r.autocorr_lag1, 3) },
-      ],
-    });
-
-    Z.table(Z.q("tp-hours"), {
-      rows: Object.entries(d.jump_rate_by_hour_utc).map(([h, n]) => ({ hour: h + ":00", jumps: n })),
-      columns: [
-        { key: "hour", label: "Hour (UTC)", mono: true },
-        { key: "jumps", label: "≥10¢ jumps", num: true },
-      ],
-    });
-
-    const rv = d.post_jump_reversion_probe;
-    Z.table(Z.q("tp-reversion"), {
-      rows: [{
-        jumps: rv.jumps_with_followup,
-        revert: rv.revert_share == null ? null : Z.fmt.pct(rv.revert_share),
-        intervals: rv.followup_intervals,
-      }],
-      columns: [
-        { key: "jumps", label: "Jumps with follow-up", num: true },
-        { key: "intervals", label: "Follow-up intervals", num: true },
-        { key: "revert", label: "Revert share (next ≤3 deltas)", num: true },
-      ],
-    });
-
-    Z.table(Z.q("tp-sources"), {
-      rows: [
-        { what: "Tick snapshots", where: "data/site/kalshi/ticks.jsonl (recorded public Kalshi demo snapshots, ts + book + close_time)", note: d.method.price },
-        { what: "Candlesticks", where: "data/marketlab/candles/*.jsonl (demo-api /markets/candlesticks, 60s periods)", note: "no close_time in candle rows — excluded from ttc buckets" },
-        { what: "Jump rule", where: d.method.jump, note: "gap > 6h between observations is not treated as a comparable interval" },
-      ],
-      columns: [
-        { key: "what", label: "Input" },
-        { key: "where", label: "Source / rule" },
-        { key: "note", label: "Note" },
-      ],
-    });
-  } catch (e) {
-    Z.fail(Z.q("tp-banner"), e);
-  }
-})();
-</script>
+<script src="assets/js/time_price.js"></script>
 </body>
 </html>

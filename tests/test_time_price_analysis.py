@@ -17,8 +17,9 @@ def test_run_produces_stats_with_safety_stamps():
     assert stats["exploratory"] is True
     assert stats["strategy_claimed"] is False
     assert stats["counts"]["delta_obs"] > 0
-    site = json.load(open(os.path.join(ROOT, "docs", "data", "time_price.json")))
-    assert site["counts"] == stats["counts"]
+    # NOTE: docs/data/time_price.json is owned by the richer "Time x price study"
+    # (schema time_price/1, adopted at merge) — this runner's payload lives only in
+    # data/marketlab/time_price_stats.json to avoid clobbering it.
 
 
 def test_term_structure_buckets_carry_counts_and_never_fill_missing():

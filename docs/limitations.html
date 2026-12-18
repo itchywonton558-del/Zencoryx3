@@ -90,6 +90,72 @@
     </table>
   </div>
 
+  <h2>1a · Connected-tool re-check — 2026-12-18 (session arena-8d976aed)</h2>
+  <p class="prose">
+    The table above was written by earlier sessions and two of its rows are now out of date. This
+    section records what was actually probed on 2026-12-18 and is additive: the earlier statements
+    are kept, not overwritten. Every result below is what the tool returned, verbatim.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Probe</th><th>Result</th><th>Limitation / what a human must check</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-ok">
+          <td>Supabase (project <code>zencoryx-kalshi-demo</code>, ref <code>feaxzaenefobyfiuyyur</code>)</td>
+          <td><code>list_projects</code> + <code>execute_query</code> (read-only)</td>
+          <td>Project <strong>ACTIVE_HEALTHY</strong>, Postgres 17.12, 111 tables/views. Row counts:
+            <code>z7_ticks</code> <strong>762,571</strong> · <code>live_ticks</code> 83 ·
+            <code>live_resolutions</code> 31 · <code>live_trades</code> 3 ·
+            <code>demo_autopilot_orders</code> 1 · <code>demo_autopilot_paper_trades</code> 9 ·
+            <code>kalshi_price_ticks</code> 0 · <code>price_ticks</code> 0 ·
+            <code>kalshi_resolutions</code> 0 · <code>kalshi_simulated_trades</code> 0 · <code>trades</code> 0</td>
+          <td><strong>This contradicts the row above.</strong> The database is not empty. But the largest
+            tick table (<code>z7_ticks</code>, ~38× the committed capture) is <em>not in git</em>, so no
+            page can claim it is reproducible from the repository. A second coverage query
+            (time range / distinct tickers) failed with the connector's
+            <code>provider_unavailable — "Supabase could not be reached"</code>; nothing about that
+            table is verified beyond the counts above. A human must decide whether these rows get a
+            committed export or a page stamped SUPABASE-ONLY / NOT REPRODUCIBLE FROM REPO.</td>
+        </tr>
+        <tr class="row-warn">
+          <td>Linear / Notion / Google Docs / Sheets / Drive / Slides / Vercel</td>
+          <td>not exercised this session</td>
+          <td>No claim made.</td>
+          <td>The earlier rows stand. Vercel remains SSO-blocked for GitHub runners per the earlier
+            logs; the Google suite is still unused. An unexercised connection is unverified, not
+            available.</td>
+        </tr>
+        <tr class="row-ok">
+          <td>GitHub</td>
+          <td>branch, PR, merge, Pages API, Actions run listing, check-run annotations</td>
+          <td>Worked end to end. Pages API reported <code>status=built</code>.</td>
+          <td>The sandbox egress allowlist blocks <code>*.github.io</code>, so public delivery is
+            verified from the Pages/Builds API and deploy logs, never from a browser fetch. Runner logs
+            for failed jobs also failed to download (<code>EOF</code> from the log host), so failing
+            steps were diagnosed from check-run annotations and a local reproduction instead.</td>
+        </tr>
+        <tr class="row-warn">
+          <td>Kalshi demo API (account)</td>
+          <td><code>data/demo/summary.json</code> written by the scheduled demo job at 2026-12-18T22:36Z</td>
+          <td>Probe <code>reachable: true</code>, <code>http_status: 200</code>,
+            <code>auth_ok: true</code>, balance 4,986.67 USD; 72 candidates, 4 filled/settled, 3 won,
+            net <strong>+$0.14</strong>, fees $0.06, gate
+            <code>insufficient sample (4/200)</code>.</td>
+          <td>So "no demo order was placed" is no longer true on the runner: demo credentials exist and
+            orders have filled. Four settled trades are <strong>not</strong> evidence of a
+            strategy — the gate itself says the sample is insufficient. Balance is demo money.
+            The chat-pasted private key remains compromised and must be rotated.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose small">
+    Related new page: <a href="time-price.html">Time × price study</a> — the only place in the site
+    where price and time are measured against each other, with its own caveats and power table.
+  </p>
+
   <h2>2 · Data limitations</h2>
   <ul class="prose">
     <li><strong>No verified sports value exists in this repo.</strong> All tables ship blank with a

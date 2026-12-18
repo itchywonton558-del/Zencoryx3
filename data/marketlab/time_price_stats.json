@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T22:52:56Z",
+ "generated_at": "2026-12-18T22:57:48Z",
  "question": "relationship between time and price for event contracts and 15m rolling (perp-like) contracts",
  "method": {
   "price": "two-sided mid (0<yes_bid, yes_ask<100) or last trade; one-sided dust never priced",
