@@ -16,6 +16,238 @@
 > on their assigned branch and push only to it. The `session-<id>/<task>` convention in the
 > request is recorded but not used, to avoid orphaning work.
 
+## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
+
+Fixed Arena branch: `arena/2f6d5539-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
+Session ID: `arena-2f6d5539`. Many other Arena branches were actively pushing during the initial
+board review, so this claim uses **new, session-prefixed paths only** and does not take over any
+existing implementation, generated feed, shared navigation, workflow, connector, or trading path.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
+| 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | complete (local validation; CI unknown) | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
+| 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | in progress | arena-2f6d5539 | this section + PR/deploy metadata only |
+| 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
+| 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
+| 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | complete (`6f641e8`) | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
+
+Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
+credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
+thresholds in existing preregistrations. The private key pasted in chat is treated as compromised
+and will not be repeated, stored, or used. Every reported number must come from a committed capture,
+a direct official/public response, or reproducible local arithmetic; otherwise it stays blank and is
+flagged. Existing shared files are read-only. Requests for shared navigation/index/generated feeds
+will be logged here rather than edited.
+
+### Claim log
+- 2026-12-18T22:30Z: baseline checkout was clean at `a8af2f9`; 1,333 tracked files and extensive
+  historical coordination records were present. Open PRs #140 and #150 were conflicting; numerous
+  other branches had queued/running CI, so no shared-scope takeover was attempted.
+
+### Narrow stale-handoff amendment (2026-12-18T22:35Z)
+- Baseline after installing the ignored `.venv`: **694 passed, 2 failed, 3 skipped, 15 subtests
+  passed**. Failures: `test_committed_console_matches_capture_schema` (console `06:13:04Z` vs capture
+  `22:17:37Z`) and `test_run_writes_verified_row` (fixture `meta.time` is now outside the collector's
+  36-hour freshness window). GitHub custom Pages run
+  [50400190257](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257) stopped at
+  the same fail-closed test step; the separate legacy Pages run succeeding is not treated as proof of
+  the custom artifact deployment.
+- Handoff check: open PRs #140/#150 do not touch these paths. Latest commits found through GitHub's
+  path API: `pipeline/collectors/nba_cdn.py` + `tests/test_nba_cdn.py` 2026-12-17T03:28:04Z;
+  `scripts/build_live_console.py` 2026-12-18T03:02:50Z; `.github/workflows/kalshi_sports.yml`
+  2026-12-18T01:16:25Z; generated console last rebuilt 2026-12-18T10:01:58Z. All are beyond the
+  board's 60-minute stale-claim threshold. Previous owners are therefore handed off only for these
+  two narrow repairs; no other part of their scopes is taken.
+- Added 2F-5: make the NBA test clock deterministic without weakening the production 36-hour gate;
+  scope `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, new
+  `tests/test_2f6d5539_*.py`. Added 2F-6: rebuild the console from the current capture and make the
+  capture workflow rebuild it in the same job so the next capture cannot leave it stale; scope
+  `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new regression
+  tests. Shared index/navigation and all other workflows remain untouched.
+- 2F-7 claim recorded before editing the builder: a focused test found that
+  `python scripts/build_live_console.py --out /tmp/...` writes the requested file and then raises
+  `ValueError` at the success-message `args.out.relative_to(ROOT)` line. The same stale console
+  owner/handoff applies; no open PR touches this builder. The repair will only make the displayed
+  path absolute when it is outside `ROOT`; capture parsing, values, and default output stay unchanged.
+- Push incident: the first amendment rebase rewrote my own earlier claim and the normal push was
+  rejected as non-fast-forward. After verifying the remote branch contained only my own claim, I used
+  an explicit `--force-with-lease` tied to that exact remote SHA; the lease-protected push succeeded.
+  No concurrent or other-session commit was overwritten.
+- 2026-12-18T22:52Z: 2F-5/2F-6 completed in pushed `0edb059`; 2F-7 completed in pushed `6f641e8`.
+  The full suite at `6f641e8` passed **700 passed, 3 skipped, 15 subtests passed** before the new
+  study tests were added. The generated-console capture crosscheck and external-`--out` regression are
+  retained; no unknown CI run is treated as passing.
+- 2026-12-18T22:52Z, 2F-2 pre-replay: revision 3 froze 29 coverage-eligible sports series and pinned
+  official per-series fee evidence after finding that a universal multiplier was invalid. The code now
+  uses explicit multipliers and combined positionCost+fee centicent rounding, and fails closed on an
+  unmodeled fee change. Twenty-seven isolated/synthetic tests pass. `verify-specs` returned
+  `replay_executed=false`; eligible schema coverage is 6,844 rows, 3,503 tickers, 1,464 multi-point
+  tickers and 73 multi-point verified-final YES/NO records. NO ask size is missing on all 6,844 rows,
+  so affected fills are only `liquidity_unverified`. The subsequent full repository suite passed
+  **727 passed, 3 skipped, 15 subtests passed**. **No pinned PnL replay or outcome table has run.**
+  The actual run now awaits only the clean, committed Git preflight.
+- 2026-12-18T22:55Z: pushed pre-replay commit `2c8d117` passed the clean-Git/input preflight and the
+  first pinned replay completed. Run 1 produced 52 simulated fills (14 graded, 38 open), zero
+  provenance errors, fade net **-193.59c** on 7 graded and momentum net **+80.04c** on 7 graded;
+  neither strategy promoted. Exact-decimal accounting reconciled and every open row had null PnL.
+- 2026-12-18T22:56Z, post-run implementation audit: run 1 is preserved under
+  `data/review/2f6d5539/audit/` with SHA-256 manifest. The audit found extra unregistered n>=30 /
+  five-cluster cutoffs inside G5/G6 even though revision 3 assigns sample size to G1, plus an overly
+  soft `not_evaluable` label for known one-topic concentration. The correction changes gate labels
+  only: frozen spec hashes, entries, trades and PnL logic are untouched. Focused tests now pass 28;
+  a same-input rerun under a new code commit is required before final reporting. No promotion changed
+  in the preserved run or is expected from relabeling.
+- 2026-12-18T22:59Z, 2F-2 complete: same-input run 2 under pushed `7cf678a` preserved byte-identical
+  trades/skips and changed only timestamp, code lineage and intended gate labels. Report SHA-256 is
+  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`; trades SHA-256 remains
+  `e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe`. An independent Decimal audit
+  (`data/review/2f6d5539/audit/accounting_check.json`) passed all 52 entries, exact fees/PnL, raw
+  lineage, next-quote timing, settlement and centicent alignment. Full suite: **728 passed, 3 skipped,
+  15 subtests passed**. Momentum's +80.04c is only 7 graded trades in one topic/two event clusters;
+  G1/G2/G7 do not pass and G8 fails. Fade is negative. Neither is promising/robust; no bet is published.
+- 2026-12-18T22:59Z: claimed 2F-3 before page edits. Scope is only the new standalone
+  `docs/review-2f6d5539.html`, `docs/assets/js/review_2f6d5539.js` and
+  `docs/data/review_2f6d5539.json`. Shared index/navigation/generated feeds remain read-only. The page
+  must label RECORDED-REPLAY/demo/simulated data, separate research projections from any bet surface,
+  show sources/flags/limitations and missing-information Q&A, and must not promote the 7-trade result.
+  Before any page edit, the claim was amended to include only the new isolated test
+  `tests/test_2f6d5539_review_page.py`; no existing test or shared site file is in scope.
+- 2026-12-18T23:12Z, 2F-3 implementation complete: the four claimed files now provide a
+  standalone RECORDED-REPLAY/demo/SIMULATED review with separate research and gated/empty bet
+  surfaces, exact report/audit/commit lineage, all 52 fills, 114-skip accounting, 29-series
+  coverage, frozen execution/fee/settlement rules, robustness gates, two manual-review flags,
+  limitations, missing-information Q&A and immutable artifact links. It links the existing live
+  console for interactive time/price/depth views rather than duplicating them. The docs payload
+  preserves every run-2 report field, adds only root `mode="SIMULATED"` for the inherited published-
+  row audit plus `page_payload` lineage, and retains source report SHA-256
+  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`. Neither alternative is
+  promoted and their PnL is never added. No reward terms, DraftKings offer, parlay edge, real-money
+  result or supported bet is claimed.
+- 2F-3 verification: 17 focused tests passed, including actual JavaScript helper execution and
+  fail-closed corruption cases. A full jsdom render made only the local payload request and passed
+  with 52 trade rows, 18 gate rows, two accounting rows, 29 coverage rows, working filters and null
+  open PnL displayed as blank. The first full-suite attempt exposed 139 unsourced-row findings from
+  the inherited `test_every_row_sourced_or_flagged`; adding only the explicit root SIMULATED envelope
+  to the new payload resolved that integration issue without editing the shared auditor/test. Final
+  full suite: **748 passed, 15 subtests passed** (the locked jsdom install enabled three browser tests
+  that were skipped in the earlier dependency-less run). `node --check`, local-link/duplicate-ID
+  checks and `git diff --check` passed. Only timestamp changes in `docs/data/flagged.json` and
+  `docs/data/sources.json` appeared after the suite; both were restored. Shared index/navigation/
+  generated feeds remain untouched.
+- External limitation at 2026-12-18T23:11:49Z: `gh run list` failed with GitHub API HTTP 403 rate
+  limiting, so no CI result is claimed for the page commit. Final PR/CI/Pages integration remains
+  2F-4. Integration request for the final shared-surface owner: link this standalone review from the
+  appropriate research/navigation surface only after combined-site verification; no shared file was
+  edited here. GitHub only; no connected-app writes or order endpoints were used.
+- 2026-12-18T23:15Z: claimed 2F-4 on the fixed `arena/2f6d5539-zencoryx3` branch after pushing
+  standalone review commit `58d8327`. Scope is this coordination section and PR/deploy metadata
+  only. Verify the combined branch and existing site build/link checks, inspect existing PRs and
+  required checks, then create/merge a PR and confirm Pages only if the evidence permits; record
+  exact results and any external blocker here. No shared index/navigation/generated feed edit is
+  claimed, no connected app or order endpoint will be used, and an unknown/red check is not green.
+- 2026-12-18T23:17Z, 2F-4 combined-merge inspection: `origin/main` was `d02de13` (503 commits
+  ahead; this branch 10 ahead). A no-commit merge produced exactly five conflicts. Resolutions
+  preserve all incoming records/work: main's stricter NBA 0–36h/future/naive timestamp gate and
+  injectable clock, plus the 2f6d5539 injected-clock/no-boxscore regression; main's serialized
+  derived-view workflow with the explicit live-console test retained; and a full coordination
+  union with one copy of this session section. Focused conflict regressions: **29 passed**.
+- Console conflict decision: main's committed console was preserved byte-for-byte. A fresh external
+  `--out` build from the merged inputs had the same capture `2026-12-18T22:17:37Z` and market counts,
+  but inherited demo-ledger drift (main console 76 trade rows/147 ledger entries/$0.06 fees versus
+  fresh 84/159/$0.10) and newer build timestamps/hashes. This is logged as an integration request
+  for the derived-view owner to verify and rebuild; 2F-4 does not silently edit that generated feed.
+- Frozen-input alert: main advanced `data/site/kalshi/ticks.jsonl` to SHA-256
+  `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27` and
+  `data/marketlab/resolutions.json` to `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`,
+  while revision 3 pins `b4c9de03cb6e88c00bbe8e78bd9a070745d20470b996263e1b6ef6ffa7da1341` and
+  `bccffbd4e72f9efab23346c9b037f0e5b950b14c6a0c1dfb660939ac9ad3f3e5`. Accordingly,
+  `python -m research_2f6d5539.cli verify-specs` now returns `ok=false` on the changed ticks input;
+  the 28 isolated research tests still pass. This is the intended fail-closed provenance behavior,
+  not a successful reproduction on new data. Run 2 and its page remain an immutable historical
+  RECORDED-REPLAY tied to the old commits/hashes; no new outcome is claimed. Revision-3 specs must
+  not be rewritten after seeing outcomes. Any new replay needs preserved raw inputs or a new
+  pre-registered revision and clean preflight. This irregularity remains explicitly flagged here.
+- 2026-12-18T23:21Z, combined local verification before merge commit: **907 passed, 15 subtests
+  passed** across `tests/` and `python/tests/`; 29 focused conflict/page regressions and 28 isolated
+  research tests also passed. CI-command verification passed 15 relay tests, 112 unittest-discovery
+  tests, pipeline preregistrations, Python/JavaScript compilation, pipeline build, quick falsification
+  (960-bet power check 0.802), both artifact builders, tracker assertions and browser ledger recomputation
+  (23 entries). `pipeline.cli check-site` returned `ok=true` with 37 pages, 159 internal links, 32 parsed
+  data files, 18 data links, zero secret-scan hits, ledger OK and 10 preregistrations verified; the
+  separate earlier checker validated 33 pages. Headless rendering passed all 37 docs pages (including
+  this review: 9 tables/118 rows) and all 11 Signal Desk pages; the research generator built 11 pages.
+  These are local results, not a claim about unknown GitHub Actions runs. The separate research
+  `verify-specs` fail-closed result above is unchanged and is not relabeled as passing.
+- Generated side effects were inspected and removed from the intended patch: five files after pytest
+  (including regenerated time-price counts), 18 after pipeline build/check, and 11 research-site
+  timestamp lines after `scripts/build_site.py`; each was restored from its staged merge version.
+  The review payload stayed SHA-256 `a66d63603b379e28553f1808df2bd3438dfeaef2c60a5ae02421b0b3b68134d2`.
+  No unmerged, unstaged tracked or untracked non-ignored paths remained. My conflict/page files pass
+  `git diff --check`; the all-incoming cached check additionally reports two trailing-space lines in
+  incoming `reviews/REVIEW_arena-39c0422e.md`, which was left untouched as another session's file.
+- Actions limitation persists: at 2026-12-18T23:15:52Z both `gh run view 50406006834` and the commit
+  check-runs endpoint returned HTTP 403 rate-limit errors, although `gh pr list` and `gh api rate_limit`
+  succeeded. No Actions result is inferred from local checks. PR creation/merge will require fresh
+  check evidence and a mergeable combined branch; any continued external blocker will be recorded.
+- 2026-12-18T23:22Z: opened PR **#194**, https://github.com/itchywonton558-del/Zencoryx3/pull/194,
+  from the fixed branch to `main` with the local evidence, official sources and all flags in its body.
+  At inspection, head `1ef579d` was `CONFLICTING`/`DIRTY` against newer main. `gh pr checks 194`
+  showed ci run `50409591457` queued, NCAAB offline-replay run `50409591487` in progress, and a Vercel
+  status-context failure whose target was `https://vercel.com/vercx?upgradeToPro=build-rate-limit`.
+  No merge was attempted. The direct commit check-runs REST endpoint still returned HTTP 403, while
+  `gh pr checks` successfully supplied the status rollup.
+- PR conflict update: fetched main `06127a6a2832c73ea138d267eb4db5143e2f6878` (42 commits after the
+  previously verified `d02de13` parent). New overlap was only `.github/workflows/kalshi_sports.yml`
+  and this board. A second no-commit merge auto-merged the workflow with main's temporal-research
+  test/rebuild/artifact **and** the retained explicit live-console test; the board was again unioned
+  from latest main plus one complete copy of this session section. Focused workflow/NBA/page tests:
+  **29 passed**. Full combined verification and fresh PR checks are still required before any merge.
+- 2026-12-18T23:24Z, PR-update local verification: **921 passed, 15 subtests passed**. On the exact
+  `06127a6` combined tree, pipeline build/check-site again returned `ok=true`, now with **38 pages,
+  166 internal links, 33 parsed data files**, 18 data links, zero secret-scan hits, ledger OK and 10
+  preregistrations verified. All 38 docs pages (including new main temporal-research and this review)
+  and all 11 Signal Desk pages rendered cleanly; the earlier checker validated 33 pages, browser
+  ledger recomputation matched 23 entries, and the research generator built 11 pages. The same five
+  pytest outputs and 29 build/site outputs were restored from staged versions; no unstaged/untracked
+  non-ignored files remain and the review payload hash is unchanged. Fresh PR checks remain required.
+- 2026-12-18T23:28:34Z, PR #194 check/conflict update: both GitHub ci runs for `c0b928e` succeeded
+  (`50410077954` push and `50410082621` pull_request, each about 2m9s). Vercel remained an external
+  build-rate-limit failure. New main `720c06b8f843199872126536211e7a4e0710ee83` then caused another
+  board-only conflict. To stop repeated append-at-EOF conflicts, this complete session section is
+  relocated immediately before the first `## Task board` heading (after the initial branch note), with
+  every prior record retained. Latest-main content remains intact and future end-of-file session
+  appends should auto-merge. Fresh checks for the new head and the external Vercel limitation still
+  require explicit evaluation.
+- 2026-12-18T23:31Z, integration hold: line-anchored validation proved that removing the relocated
+  session block reproduces latest main byte-for-byte and that the complete prior session block remains.
+  The newest combined suite was **931 passed, 1 skipped, 1 failed**. Incoming
+  `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` fails because
+  `docs/data/time_price_robustness.json` pins resolutions SHA-256
+  `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`, while working, staged and main
+  (checked at `720c06b` and `1cabaec`) all contain
+  `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. This is an incoming main
+  consistency issue, not a test-dirtied local file. Owner request, also commented on PR #194:
+  regenerate that derived document through its owning study/session or preserve its pinned inputs and
+  rerun the suite. No assertion was weakened and no other session's study was regenerated outside
+  scope. PR #194 remains unmerged; Vercel's external build-rate-limit failure also remains open.
+- 2026-12-18T23:37:24Z, main consistency restored: owning-study PR **#200** merged as
+  `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; the Git-only watcher then confirmed every
+  `time_price_robustness.json` input hash matches main. The superseded uncommitted merge was aborted
+  cleanly at `c0b928e` after saving this complete section; no committed work was discarded. A fresh
+  merge onto fixed main is now being verified. PR #194 remains unmerged pending suite/check success.
+- 2026-12-18T23:39Z, fixed-main verification complete: **933 passed, 15 subtests passed**; focused
+  page/workflow/robustness tests passed 41. Pipeline build/check-site returned `ok=true` with 38 pages,
+  166 internal links, 33 parsed data files, 18 data links, zero secret-scan hits, ledger OK and 10
+  preregistrations verified; all 38 docs pages rendered cleanly, including this review. The five usual
+  pytest outputs and 18 pipeline outputs were restored from staged versions. No unstaged/untracked
+  non-ignored files remain and the review payload hash is unchanged. The stabilized merge is ready to
+  commit/push; fresh PR checks and the external Vercel status still require explicit evaluation.
+
+
+---
+
 ## Task board
 
 | # | Task | Status | Owner | Files touched |
@@ -4156,6 +4388,36 @@ files or left blank and flagged; no value is inferred; data class is `RECORDED-O
   exactly one wave). A denser, metronomic cadence (e.g. every 5–10 min with a rate guard) would
   materially improve every time-based analysis, including this one. Logged, not edited.
 
+### RP-3 close (arena-68a699b8, 2026-12-18T23:2xZ)
+
+- **Follow-up record PR:** [#191](https://github.com/itchywonton558-del/Zencoryx3/pull/191)
+  (`arena/68a699b8-zencoryx3` → `main`) — CI `tests + site checks` **SUCCESS** on head
+  `2157dc6`, **MERGED** 2026-12-18T23:23:43Z as `d9d908d`. (Non-required `Vercel` check again
+  FAILED on the external `upgradeToPro=build-rate-limit` status; no Vercel project used.)
+- **Pages confirmed:** build API → **`built`** (commit `816c369`, no error) at ~23:27Z.
+- **Live-site probe (browser-level, GitHub-hosted):** run
+  [50410234078](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410234078)
+  **success**, annotation verbatim: `checked 200 files, 200 served correctly, 2/2 content markers`.
+  This session additionally verified offline that all three new files are inside the probe's
+  expected set (`tools/pages_probe.py::expected_files`, 197 entries):
+  `docs/time-price-robustness.html`, `docs/assets/js/time_price_robustness.js`,
+  `docs/data/time_price_robustness.json` — so the probe's 200/200 includes this study's page.
+- **RP-1, RP-2, RP-3: done.** No credential read, no order placed, no strategy registered by this
+  session; flagged items (REQ-RP-01 capture cadence, REQ-RP-02 size-field semantics) remain open
+  for their owners and do not block anything.
+
+### RP-3 integration record — `arena/68a699b8-zencoryx3` (2026-12-18)
+
+| Item | Result |
+|---|---|
+| PR | [#186](https://github.com/itchywonton558-del/Zencoryx3/pull/186) (`arena/68a699b8-zencoryx3` → `main`) — *Time–price robustness study: spread, jumps, time-of-day and confound controls on recorded Kalshi data* |
+| Merge | **MERGED** 2026-12-18T23:15:12Z, merge commit `d02de13a61dcf64e1a7152a4ba3972c289c58256` (`gh pr merge 186 --merge`, no `--auto`) |
+| CI | `tests + site checks` **SUCCESS** on every head of the PR (50407521401 for `d5f120c`, then `6ff57b4` and `d873955`; run IDs for the last two not retrieved — GitHub Actions API returned HTTP 403 rate-limit at 23:19Z). `Verify preregistration and offline replays` **pass**. `Vercel` check **FAILURE** is the repo-wide non-required external `upgradeToPro=build-rate-limit` status; no Vercel project or connector was used by this session. |
+| Conflicts | Main advanced three times during publishing (`722e1ce → 5b992b5 → 3f8a0f9 → 9b50ba1`). Every conflict was `COORDINATION.md` only; resolved by **union** each time (both boards retained, markers verified 0, my section verified present once). No other session's work discarded. |
+| Pages | `https://itchywonton558-del.github.io/Zencoryx3/` — GitHub Pages build API reported **`built`** (commit `605dda2`, no error) at 2026-12-18T23:19Z, after the merge. The automatic `pages_probe.yml` (`workflow_run` on every deploy) could not be queried: Actions API rate-limited (HTTP 403). The sandbox cannot open `*.github.io` (egress), so browser-level confirmation of the new page is recorded as **not performed here** — same limitation every session has logged. |
+| Local verification at publish | `pytest tests/ python/tests -q` → **822 passed, 15 subtests** · `pipeline.cli check-site` ok (**36 pages**, 0 secret hits, ledger 23 entries, prereg 10, gate honesty true) · `node tools/smoke_pages.mjs` → **all 36 pages render** (incl. `time-price-robustness.html`) · `scripts/time_price_robustness.py --check` → document matches a fresh build · full local CI battery EXIT=0 (details: `reports/verification-2026-12-18-68a699b8.md` §7). |
+| Follow-up | This post-merge record ships in a documentation-only PR from the same assigned branch (no branch created or pushed other than `arena/68a699b8-zencoryx3`). |
+
 ### Log
 - 2026-12-18 (68a699b8): Claim pushed at `1229301` base. Repo is a shallow (depth-1) clone of
   `origin/main`; main advanced during the session, resolved by fetch + rebase as needed.
@@ -4499,201 +4761,26 @@ Focused tests: 40 passed; page smoke and live sports assertions passed; site che
 
 PR #166 remains open pending fresh required checks after latest-main conflict resolution. The earlier stale-test failure is superseded by main's latest fixes, but this merged tree must still pass full CI before merge. Vercel's non-required check previously returned account build-rate-limit; no Vercel connector was used.
 
----
+## Session arena-bde4e134 (branch `arena/bde4e134-zencoryx3`) — 2026-12-18
 
-## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
-
-Fixed Arena branch: `arena/2f6d5539-zencoryx3`, base `a8af2f99a1ca5e06d0de03d83d80e078141016d2`.
-Session ID: `arena-2f6d5539`. Many other Arena branches were actively pushing during the initial
-board review, so this claim uses **new, session-prefixed paths only** and does not take over any
-existing implementation, generated feed, shared navigation, workflow, connector, or trading path.
+Claim recorded before any edit (parallel-sessions protocol). Arena-assigned branch only; no branch switching.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
-| 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
-| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | complete (local validation; CI unknown) | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
-| 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | in progress | arena-2f6d5539 | this section + PR/deploy metadata only |
-| 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
-| 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
-| 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | complete (`6f641e8`) | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
+| B1 | Make the morning props engine league-aware instead of NBA-only: it currently emits a *now-false* reason ("game logs cover NBA only") although verified logs exist for NFL/NCAAF/NCAAB-M/NCAAB-W, and it is never run on a schedule so `docs/data/game_logs.json` is stuck at 0 players and `docs/data/props_9of10.json` is ~20 h stale | in progress | arena-bde4e134 | `scripts/morning_props_check.py`, `tests/test_morning_props_check.py`, `docs/data/game_logs.json`, `docs/data/props_9of10.json`, `data/site/props_9of10.json`, `data/site/props_model_validation.json`, `data/site/props_passes.jsonl`, `data/paper/props_edge_ledger.jsonl`, a new `.github/workflows/props_morning.yml`, `reports/morning-props-2026-12-18-bde4e134.md` (new), this section |
 
-Hard boundaries: GitHub and direct official/public source reads only; no connected-app writes; no
-credential reads, credential dispatch, demo orders, real-money orders, or changes to strategy
-thresholds in existing preregistrations. The private key pasted in chat is treated as compromised
-and will not be repeated, stored, or used. Every reported number must come from a committed capture,
-a direct official/public response, or reproducible local arithmetic; otherwise it stays blank and is
-flagged. Existing shared files are read-only. Requests for shared navigation/index/generated feeds
-will be logged here rather than edited.
+**Evidence (committed, verified this session — nothing inferred):**
+- `scripts/morning_props_check.py` `load_game_logs()` globs **only** `data/game_logs/nba/*.jsonl`; every other league falls through to `NO_LOGS_SERIES_PREFIX` and is stamped `verdict: blank` with the reason `"no verified game logs for <series> in this repository (game logs cover NBA only) …"` (script lines ~108, ~318). That sentence is now **factually wrong**: `data/game_logs/` holds nba 58 files / 10,185 rows, nfl 4 / 427, ncaaf 2 / 73, ncaab_m 47 / 49,216, ncaab_w 48 / 47,641; NCAAB-M has 2,675 players with ≥10 games, NCAAB-W 2,826, NCAAF 0 (53 players, 1 game each), NFL 0 (300 players, max 2 games).
+- `docs/data/game_logs.json` on `main` is the stale 0-player document (`generated_at 2026-12-18T02:07:00Z`, `counts {players 0, games_rows 0}`), and `docs/data/props_9of10.json` is likewise from 02:07Z (`markets_scanned 8`), while the live capture `docs/data/kalshi_sports.json` @22:17Z carries **32** prop markets (27 `KXNBAPTS` + 5 `KXNFLRECYDS`). The only writer of both documents is `scripts/morning_props_check.py`, and **no workflow schedules it** (`grep -rn morning_props_check .github/` → empty).
 
-### Claim log
-- 2026-12-18T22:30Z: baseline checkout was clean at `a8af2f9`; 1,333 tracked files and extensive
-  historical coordination records were present. Open PRs #140 and #150 were conflicting; numerous
-  other branches had queued/running CI, so no shared-scope takeover was attempted.
+**Scope of B1 (fail-closed, no rule/price/ledger semantics changed):**
+1. `load_game_logs()` reads all five league directories, tagging each row with its league; player matching stays exact-normalised-name **only** (`norm_name`), with the NFL `F.Last` abbreviation form matched *only* when the alias is unambiguous across the league (NFL: 299/299 aliases unique; NCAAF: full-name uppercase, 0 collisions; NCAAB collisions stay unmatched with an explicit reason). Never guess.
+2. Add per-league stat mapping so the pre-registered S7 series become computable where the logs actually support them: `KXNFLRECYDS→rec_yds`, `KXNFLPASSYDS→pass_yds`, `KXNFLRUSHYDS→rush_yds`, `KXNCAAFRECYDS/KXNCAAFPASSYDS/KXNCAAFRUSHYDS` equivalents, and NCAAB points/rebounds/assists when such a series exists. Rows whose league still lacks `>= MIN_GAMES` verified logs must stay **blank with the true reason** ("only N verified nfl game logs for <player>, need 10") — e.g. tonight's five NFL receiving props (M.Hibner 1 game, M.Pittman 1, R.Dowdle 2, G.Bernard 1, J.Cuevas 1) stay blank, and the script must say *why* accurately.
+3. Keep every invariant the tests pin: threshold parsing, `cleared = stat >= threshold`, 9-of-10 rule, E1/E2, rho shrinkage, source-URL-or-reason on every row, ledger chain, `verified: false` on the projection surface, `picks` untouched.
+4. Wire a **read-only, no-credential, no-order** scheduled workflow `props_morning.yml` (cron in the US-morning window + `workflow_dispatch`) that runs the script, `--check`-style validation, the offline tests, the row auditor (missing == 0) and the jsdom smoke for `props.html`, commits only the regenerated JSON with `[skip ci]`, and dispatches `pages.yml`. It must contain **no** `secrets.`, no Kalshi key, no order path.
 
-### Narrow stale-handoff amendment (2026-12-18T22:35Z)
-- Baseline after installing the ignored `.venv`: **694 passed, 2 failed, 3 skipped, 15 subtests
-  passed**. Failures: `test_committed_console_matches_capture_schema` (console `06:13:04Z` vs capture
-  `22:17:37Z`) and `test_run_writes_verified_row` (fixture `meta.time` is now outside the collector's
-  36-hour freshness window). GitHub custom Pages run
-  [50400190257](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50400190257) stopped at
-  the same fail-closed test step; the separate legacy Pages run succeeding is not treated as proof of
-  the custom artifact deployment.
-- Handoff check: open PRs #140/#150 do not touch these paths. Latest commits found through GitHub's
-  path API: `pipeline/collectors/nba_cdn.py` + `tests/test_nba_cdn.py` 2026-12-17T03:28:04Z;
-  `scripts/build_live_console.py` 2026-12-18T03:02:50Z; `.github/workflows/kalshi_sports.yml`
-  2026-12-18T01:16:25Z; generated console last rebuilt 2026-12-18T10:01:58Z. All are beyond the
-  board's 60-minute stale-claim threshold. Previous owners are therefore handed off only for these
-  two narrow repairs; no other part of their scopes is taken.
-- Added 2F-5: make the NBA test clock deterministic without weakening the production 36-hour gate;
-  scope `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, new
-  `tests/test_2f6d5539_*.py`. Added 2F-6: rebuild the console from the current capture and make the
-  capture workflow rebuild it in the same job so the next capture cannot leave it stale; scope
-  `.github/workflows/kalshi_sports.yml`, generated `docs/data/live_console.json`, new regression
-  tests. Shared index/navigation and all other workflows remain untouched.
-- 2F-7 claim recorded before editing the builder: a focused test found that
-  `python scripts/build_live_console.py --out /tmp/...` writes the requested file and then raises
-  `ValueError` at the success-message `args.out.relative_to(ROOT)` line. The same stale console
-  owner/handoff applies; no open PR touches this builder. The repair will only make the displayed
-  path absolute when it is outside `ROOT`; capture parsing, values, and default output stay unchanged.
-- Push incident: the first amendment rebase rewrote my own earlier claim and the normal push was
-  rejected as non-fast-forward. After verifying the remote branch contained only my own claim, I used
-  an explicit `--force-with-lease` tied to that exact remote SHA; the lease-protected push succeeded.
-  No concurrent or other-session commit was overwritten.
-- 2026-12-18T22:52Z: 2F-5/2F-6 completed in pushed `0edb059`; 2F-7 completed in pushed `6f641e8`.
-  The full suite at `6f641e8` passed **700 passed, 3 skipped, 15 subtests passed** before the new
-  study tests were added. The generated-console capture crosscheck and external-`--out` regression are
-  retained; no unknown CI run is treated as passing.
-- 2026-12-18T22:52Z, 2F-2 pre-replay: revision 3 froze 29 coverage-eligible sports series and pinned
-  official per-series fee evidence after finding that a universal multiplier was invalid. The code now
-  uses explicit multipliers and combined positionCost+fee centicent rounding, and fails closed on an
-  unmodeled fee change. Twenty-seven isolated/synthetic tests pass. `verify-specs` returned
-  `replay_executed=false`; eligible schema coverage is 6,844 rows, 3,503 tickers, 1,464 multi-point
-  tickers and 73 multi-point verified-final YES/NO records. NO ask size is missing on all 6,844 rows,
-  so affected fills are only `liquidity_unverified`. The subsequent full repository suite passed
-  **727 passed, 3 skipped, 15 subtests passed**. **No pinned PnL replay or outcome table has run.**
-  The actual run now awaits only the clean, committed Git preflight.
-- 2026-12-18T22:55Z: pushed pre-replay commit `2c8d117` passed the clean-Git/input preflight and the
-  first pinned replay completed. Run 1 produced 52 simulated fills (14 graded, 38 open), zero
-  provenance errors, fade net **-193.59c** on 7 graded and momentum net **+80.04c** on 7 graded;
-  neither strategy promoted. Exact-decimal accounting reconciled and every open row had null PnL.
-- 2026-12-18T22:56Z, post-run implementation audit: run 1 is preserved under
-  `data/review/2f6d5539/audit/` with SHA-256 manifest. The audit found extra unregistered n>=30 /
-  five-cluster cutoffs inside G5/G6 even though revision 3 assigns sample size to G1, plus an overly
-  soft `not_evaluable` label for known one-topic concentration. The correction changes gate labels
-  only: frozen spec hashes, entries, trades and PnL logic are untouched. Focused tests now pass 28;
-  a same-input rerun under a new code commit is required before final reporting. No promotion changed
-  in the preserved run or is expected from relabeling.
-- 2026-12-18T22:59Z, 2F-2 complete: same-input run 2 under pushed `7cf678a` preserved byte-identical
-  trades/skips and changed only timestamp, code lineage and intended gate labels. Report SHA-256 is
-  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`; trades SHA-256 remains
-  `e8a6f54cfb97a0f0e4bd3ea03065ac6a223504228b0e0bd3fa363ce7222834fe`. An independent Decimal audit
-  (`data/review/2f6d5539/audit/accounting_check.json`) passed all 52 entries, exact fees/PnL, raw
-  lineage, next-quote timing, settlement and centicent alignment. Full suite: **728 passed, 3 skipped,
-  15 subtests passed**. Momentum's +80.04c is only 7 graded trades in one topic/two event clusters;
-  G1/G2/G7 do not pass and G8 fails. Fade is negative. Neither is promising/robust; no bet is published.
-- 2026-12-18T22:59Z: claimed 2F-3 before page edits. Scope is only the new standalone
-  `docs/review-2f6d5539.html`, `docs/assets/js/review_2f6d5539.js` and
-  `docs/data/review_2f6d5539.json`. Shared index/navigation/generated feeds remain read-only. The page
-  must label RECORDED-REPLAY/demo/simulated data, separate research projections from any bet surface,
-  show sources/flags/limitations and missing-information Q&A, and must not promote the 7-trade result.
-  Before any page edit, the claim was amended to include only the new isolated test
-  `tests/test_2f6d5539_review_page.py`; no existing test or shared site file is in scope.
-- 2026-12-18T23:12Z, 2F-3 implementation complete: the four claimed files now provide a
-  standalone RECORDED-REPLAY/demo/SIMULATED review with separate research and gated/empty bet
-  surfaces, exact report/audit/commit lineage, all 52 fills, 114-skip accounting, 29-series
-  coverage, frozen execution/fee/settlement rules, robustness gates, two manual-review flags,
-  limitations, missing-information Q&A and immutable artifact links. It links the existing live
-  console for interactive time/price/depth views rather than duplicating them. The docs payload
-  preserves every run-2 report field, adds only root `mode="SIMULATED"` for the inherited published-
-  row audit plus `page_payload` lineage, and retains source report SHA-256
-  `b9bd4584bac63ebfcfa3a6e6242e3a6d289306a5f1a7a33acbf70544c9573407`. Neither alternative is
-  promoted and their PnL is never added. No reward terms, DraftKings offer, parlay edge, real-money
-  result or supported bet is claimed.
-- 2F-3 verification: 17 focused tests passed, including actual JavaScript helper execution and
-  fail-closed corruption cases. A full jsdom render made only the local payload request and passed
-  with 52 trade rows, 18 gate rows, two accounting rows, 29 coverage rows, working filters and null
-  open PnL displayed as blank. The first full-suite attempt exposed 139 unsourced-row findings from
-  the inherited `test_every_row_sourced_or_flagged`; adding only the explicit root SIMULATED envelope
-  to the new payload resolved that integration issue without editing the shared auditor/test. Final
-  full suite: **748 passed, 15 subtests passed** (the locked jsdom install enabled three browser tests
-  that were skipped in the earlier dependency-less run). `node --check`, local-link/duplicate-ID
-  checks and `git diff --check` passed. Only timestamp changes in `docs/data/flagged.json` and
-  `docs/data/sources.json` appeared after the suite; both were restored. Shared index/navigation/
-  generated feeds remain untouched.
-- External limitation at 2026-12-18T23:11:49Z: `gh run list` failed with GitHub API HTTP 403 rate
-  limiting, so no CI result is claimed for the page commit. Final PR/CI/Pages integration remains
-  2F-4. Integration request for the final shared-surface owner: link this standalone review from the
-  appropriate research/navigation surface only after combined-site verification; no shared file was
-  edited here. GitHub only; no connected-app writes or order endpoints were used.
-- 2026-12-18T23:15Z: claimed 2F-4 on the fixed `arena/2f6d5539-zencoryx3` branch after pushing
-  standalone review commit `58d8327`. Scope is this coordination section and PR/deploy metadata
-  only. Verify the combined branch and existing site build/link checks, inspect existing PRs and
-  required checks, then create/merge a PR and confirm Pages only if the evidence permits; record
-  exact results and any external blocker here. No shared index/navigation/generated feed edit is
-  claimed, no connected app or order endpoint will be used, and an unknown/red check is not green.
-- 2026-12-18T23:17Z, 2F-4 combined-merge inspection: `origin/main` was `d02de13` (503 commits
-  ahead; this branch 10 ahead). A no-commit merge produced exactly five conflicts. Resolutions
-  preserve all incoming records/work: main's stricter NBA 0–36h/future/naive timestamp gate and
-  injectable clock, plus the 2f6d5539 injected-clock/no-boxscore regression; main's serialized
-  derived-view workflow with the explicit live-console test retained; and a full coordination
-  union with one copy of this session section. Focused conflict regressions: **29 passed**.
-- Console conflict decision: main's committed console was preserved byte-for-byte. A fresh external
-  `--out` build from the merged inputs had the same capture `2026-12-18T22:17:37Z` and market counts,
-  but inherited demo-ledger drift (main console 76 trade rows/147 ledger entries/$0.06 fees versus
-  fresh 84/159/$0.10) and newer build timestamps/hashes. This is logged as an integration request
-  for the derived-view owner to verify and rebuild; 2F-4 does not silently edit that generated feed.
-- Frozen-input alert: main advanced `data/site/kalshi/ticks.jsonl` to SHA-256
-  `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27` and
-  `data/marketlab/resolutions.json` to `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`,
-  while revision 3 pins `b4c9de03cb6e88c00bbe8e78bd9a070745d20470b996263e1b6ef6ffa7da1341` and
-  `bccffbd4e72f9efab23346c9b037f0e5b950b14c6a0c1dfb660939ac9ad3f3e5`. Accordingly,
-  `python -m research_2f6d5539.cli verify-specs` now returns `ok=false` on the changed ticks input;
-  the 28 isolated research tests still pass. This is the intended fail-closed provenance behavior,
-  not a successful reproduction on new data. Run 2 and its page remain an immutable historical
-  RECORDED-REPLAY tied to the old commits/hashes; no new outcome is claimed. Revision-3 specs must
-  not be rewritten after seeing outcomes. Any new replay needs preserved raw inputs or a new
-  pre-registered revision and clean preflight. This irregularity remains explicitly flagged here.
-- 2026-12-18T23:21Z, combined local verification before merge commit: **907 passed, 15 subtests
-  passed** across `tests/` and `python/tests/`; 29 focused conflict/page regressions and 28 isolated
-  research tests also passed. CI-command verification passed 15 relay tests, 112 unittest-discovery
-  tests, pipeline preregistrations, Python/JavaScript compilation, pipeline build, quick falsification
-  (960-bet power check 0.802), both artifact builders, tracker assertions and browser ledger recomputation
-  (23 entries). `pipeline.cli check-site` returned `ok=true` with 37 pages, 159 internal links, 32 parsed
-  data files, 18 data links, zero secret-scan hits, ledger OK and 10 preregistrations verified; the
-  separate earlier checker validated 33 pages. Headless rendering passed all 37 docs pages (including
-  this review: 9 tables/118 rows) and all 11 Signal Desk pages; the research generator built 11 pages.
-  These are local results, not a claim about unknown GitHub Actions runs. The separate research
-  `verify-specs` fail-closed result above is unchanged and is not relabeled as passing.
-- Generated side effects were inspected and removed from the intended patch: five files after pytest
-  (including regenerated time-price counts), 18 after pipeline build/check, and 11 research-site
-  timestamp lines after `scripts/build_site.py`; each was restored from its staged merge version.
-  The review payload stayed SHA-256 `a66d63603b379e28553f1808df2bd3438dfeaef2c60a5ae02421b0b3b68134d2`.
-  No unmerged, unstaged tracked or untracked non-ignored paths remained. My conflict/page files pass
-  `git diff --check`; the all-incoming cached check additionally reports two trailing-space lines in
-  incoming `reviews/REVIEW_arena-39c0422e.md`, which was left untouched as another session's file.
-- Actions limitation persists: at 2026-12-18T23:15:52Z both `gh run view 50406006834` and the commit
-  check-runs endpoint returned HTTP 403 rate-limit errors, although `gh pr list` and `gh api rate_limit`
-  succeeded. No Actions result is inferred from local checks. PR creation/merge will require fresh
-  check evidence and a mergeable combined branch; any continued external blocker will be recorded.
-- 2026-12-18T23:22Z: opened PR **#194**, https://github.com/itchywonton558-del/Zencoryx3/pull/194,
-  from the fixed branch to `main` with the local evidence, official sources and all flags in its body.
-  At inspection, head `1ef579d` was `CONFLICTING`/`DIRTY` against newer main. `gh pr checks 194`
-  showed ci run `50409591457` queued, NCAAB offline-replay run `50409591487` in progress, and a Vercel
-  status-context failure whose target was `https://vercel.com/vercx?upgradeToPro=build-rate-limit`.
-  No merge was attempted. The direct commit check-runs REST endpoint still returned HTTP 403, while
-  `gh pr checks` successfully supplied the status rollup.
-- PR conflict update: fetched main `06127a6a2832c73ea138d267eb4db5143e2f6878` (42 commits after the
-  previously verified `d02de13` parent). New overlap was only `.github/workflows/kalshi_sports.yml`
-  and this board. A second no-commit merge auto-merged the workflow with main's temporal-research
-  test/rebuild/artifact **and** the retained explicit live-console test; the board was again unioned
-  from latest main plus one complete copy of this session section. Focused workflow/NBA/page tests:
-  **29 passed**. Full combined verification and fresh PR checks are still required before any merge.
-- 2026-12-18T23:24Z, PR-update local verification: **921 passed, 15 subtests passed**. On the exact
-  `06127a6` combined tree, pipeline build/check-site again returned `ok=true`, now with **38 pages,
-  166 internal links, 33 parsed data files**, 18 data links, zero secret-scan hits, ledger OK and 10
-  preregistrations verified. All 38 docs pages (including new main temporal-research and this review)
-  and all 11 Signal Desk pages rendered cleanly; the earlier checker validated 33 pages, browser
-  ledger recomputation matched 23 entries, and the research generator built 11 pages. The same five
-  pytest outputs and 29 build/site outputs were restored from staged versions; no unstaged/untracked
-  non-ignored files remain and the review payload hash is unchanged. Fresh PR checks remain required.
+**Non-overlap:** not editing `scripts/kalshi_sports.py`, `scripts/build_props_board.py`, `pipeline/core/streaks.py`, `docs/data/props_board.json`, `docs/assets/js/*`, `relay/**`, `pipeline/**` (except reading), `data/demo*/**`, `tests/test_nba_cdn.py`, `tests/test_a8bcc84c_demo_safety.py` (owned by d32410b4 / 8d976aed / 39c0422e), any `docs/*.html`, `LIMITATIONS.md`, or `prereg/**` (S7 stays frozen; changing its universe would require a new strategy id, which this task deliberately does not do — it only makes the frozen universe computable where logs exist).
+
+**Hard rules restated:** blank + flag when unverified, never infer a value; every emitted row carries a source URL or an explicit reason; the chat-pasted Kalshi key stays compromised (L-02) and is never written or used from this sandbox; no thresholds changed after seeing results; time-vs-price stays out of scope (owned by 8d976aed/d32410b4/3fba5c19/432106bb).
+
+**Known pre-existing issue outside scope:** `tests/test_a8bcc84c_demo_safety.py::test_live_run_summary_is_marked_insufficient_without_minimum_sample` asserts `probe.auth_ok is False`, which the 22:36Z signed demo pass legitimately flipped to `true`; three branches (d32410b4, 8d976aed, 39c0422e) already carry that fix, so it is **not** edited here.
