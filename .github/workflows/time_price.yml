@@ -45,7 +45,10 @@ jobs:
         run: python3 scripts/build_time_price.py
 
       - name: Study tests still pass
-        run: python3 -m unittest discover -s tests -p "test_time_price.py" -q 2>/dev/null || python3 -m pytest tests/test_time_price.py -q
+        # The suite uses pytest fixtures (module-scoped), so `unittest` cannot run it.
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest tests/test_time_price.py -q
 
       - name: Commit only if the document changed
         run: |

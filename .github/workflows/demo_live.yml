@@ -1,46 +1,25 @@
-name: Live demo trading (v2, fail-closed)
+name: Demo execution safety (read-only)
 
-# Runs the src/ paper trader against the Kalshi DEMO host using the real v2
-# unified-book order schema. It is deliberately separate from `daily.yml`:
-# that job is the credential-free research cycle, this one is the only path
-# that places demo orders.
-#
-# Fail-closed rules:
-#   * If KALSHI_KEY_ID / KALSHI_PRIVATE_KEY are absent, the job writes a
-#     `blocked` evidence file and exits 0 without calling the exchange.
-#   * LIVE_DEMO orders on synthetic fixture signals require the explicit
-#     `--allow-synthetic-signals` flag, and every row is stamped
-#     `signal_source=SIMULATED_FIXTURE`.
-#   * LIVE_DEMO refuses to run without a real-market intent file
-#     (`data/demo_intents.jsonl`): synthetic ``SIG-...`` tickers do not exist on
-#     the exchange, so a pass without intents would place nothing while looking
-#     like a clean run. When the file is absent the job records `blocked`.
-#   * `--fast-forward` / `--settle` are not used on the real exchange: it has no
-#     time control, so settling early would assert an outcome that is not known.
-#   * The client refuses any non-demo host (src/kalshi/client.py::_check_demo).
-#   * Key material is never printed, committed, or written to an artifact.
-#
-# Scheduled workflows run only on the default branch (main).
+# Remote demo order entry is intentionally disabled in this workflow.
+# The previous scheduled synthetic-signal path was inconsistent with the
+# trader's fail-closed LIVE_DEMO refusal. Keep this job dispatch-only and
+# credential-free; it verifies the safety boundary and uploads no account data.
+# A future order runner must require verified inputs, frozen strategy gates,
+# approved secrets, explicit mutation switches, and authenticated reconciliation.
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"   # 00:17, 06:17, 12:17, 18:17 UTC
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: demo-live
+  group: demo-execution-safety
   cancel-in-progress: false
 
 jobs:
-  demo-live:
+  safety:
     runs-on: ubuntu-latest
-    env:
-      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
     steps:
       - uses: actions/checkout@v4
 
@@ -48,91 +27,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install
+      - name: Install test dependencies
         run: python -m pip install --quiet -r requirements.txt
 
-      - name: Schema regression tests (v2 order path)
-        run: python -m pytest tests/test_kalshi_v2_schema.py -q
+      - name: Verify the read-only execution boundary
+        run: python -m pytest tests/test_session_6e528b98_demo_live_workflow.py -q
 
-      - name: Credential presence check (never print the key)
-        id: creds
+      - name: Record the fail-closed status without committing artifacts
         run: |
-          mkdir -p artifacts/live_demo reports/live_demo
-          kid_present=false; key_present=false
-          if [ -n "${KALSHI_KEY_ID:-}" ]; then kid_present=true; fi
-          if [ -n "${KALSHI_PRIVATE_KEY:-}" ]; then key_present=true; fi
-          printf '{"key_id_present": %s, "private_key_present": %s, "checked_at": "%s"}\n' \
-            "$kid_present" "$key_present" "$(date -u +%FT%TZ)" \
-            > artifacts/live_demo/credentials.json
-          if [ "$kid_present" != true ] || [ "$key_present" != true ]; then
-            printf '{"status": "blocked", "reason": "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY repo secrets are not set", "checked_at": "%s"}\n' \
-              "$(date -u +%FT%TZ)" > reports/live_demo/blocked.json
-            echo "::warning::demo-live blocked: repo secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY are absent"
-            echo "blocked=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "blocked=false" >> "$GITHUB_OUTPUT"
-          fi
+          mkdir -p reports/live_demo
+          printf '{"status":"blocked","reason":"remote demo order entry is disabled; verified inputs, frozen gates, approved secrets, and authenticated reconciliation are required","checked_at":"%s"}\n' \
+            "$(date -u +%FT%TZ)" > reports/live_demo/blocked.json
 
-      - name: Real-market intent gate (no intents, no orders)
-        if: steps.creds.outputs.blocked != 'true'
-        id: intents
-        run: |
-          n=$( [ -f data/demo_intents.jsonl ] && grep -c . data/demo_intents.jsonl || echo 0 )
-          printf '{\"intent_rows\": %s, \"intents_path\": \"data/demo_intents.jsonl\"}\n' \
-            "$n" > reports/live_demo/intents.json
-          if [ "$n" -lt 1 ]; then
-            printf '{\"status\": \"blocked\", \"reason\": \"no real-market intents in data/demo_intents.jsonl; synthetic SIG- tickers do not exist on the exchange\", \"checked_at\": \"%s\"}\n' \
-              "$(date -u +%FT%TZ)" > reports/live_demo/blocked.json
-            echo "::warning::demo-live blocked: no real-market intent file (nothing would be placed)"
-            echo "blocked=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "blocked=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Live demo trading pass (v2 orders, real tickers, labelled signals)
-        if: steps.creds.outputs.blocked != 'true' && steps.intents.outputs.blocked != 'true'
-        id: trade
-        env:
-          LEDGER_PATH: ledger/live_demo.jsonl
-          TRADES_PATH: reports/live_demo/trades.jsonl
-          PERF_MD: reports/live_demo/performance.md
-          PERF_JSON: reports/live_demo/performance.json
-          INTENTS_PATH: data/demo_intents.jsonl
-        run: |
-          set +e
-          python -m src.paper.trader \
-            --base-url "$KALSHI_BASE_URL" \
-            --data-mode LIVE_DEMO \
-            --allow-synthetic-signals \
-            --intents data/demo_intents.jsonl \
-            --universe-limit 200 \
-            > reports/live_demo/trader_output.json 2> reports/live_demo/trader_stderr.txt
-          code=$?
-          set -e
-          printf '{"status": "%s", "exit_code": %s, "finished_at": "%s", "base_url": "%s", "intents": "data/demo_intents.jsonl"}\n' \
-            "$([ $code -eq 0 ] && echo ok || echo error)" "$code" \
-            "$(date -u +%FT%TZ)" "$KALSHI_BASE_URL" > reports/live_demo/run.json
-          exit $code
-
-      - name: Secret scan of everything this job wrote
-        if: steps.creds.outputs.blocked != 'true'
-        run: |
-          if grep -RIl --exclude-dir=.git "BEGIN PRIVATE KEY" artifacts/live_demo reports/live_demo ledger/live_demo.jsonl 2>/dev/null; then
-            echo "::error::private key material found in demo-live artifacts"
-            exit 1
-          fi
-          echo "no key material in demo-live artifacts"
-
-      - name: Commit demo-live evidence
-        if: steps.creds.outputs.blocked != 'true'
-        run: |
-          git config user.name "zencoryx-demo-bot"
-          git config user.email "demo-bot@users.noreply.github.com"
-          git add artifacts/live_demo reports/live_demo ledger/live_demo.jsonl || true
-          if git diff --cached --quiet; then
-            echo "no demo-live changes"
-          else
-            git commit -m "demo-live: scheduled pass $(date -u +%FT%TZ) [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
-          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-execution-safety
+          path: reports/live_demo/blocked.json
+          if-no-files-found: error

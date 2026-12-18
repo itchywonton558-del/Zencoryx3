@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time–price robustness · Zencoryx3</title>
+<meta name="description" content="Robustness companion to the time × price study: how spread, movement and jump frequency relate to time-to-close and time-of-day, which correlations survive degenerate-book and capture-wave controls, and where the near-close sports data is missing.">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .tp-chart { width: 100%; height: auto; display: block; }
+  .tp-chart .bar { fill: #4c8dff; }
+  .tp-chart .bar-alt { fill: #9aa7bd; }
+  .tp-chart .axis { stroke: #c7d0de; stroke-width: 1; }
+  .tp-chart text { font-size: 11px; fill: #5b6779; }
+  .tp-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #5b6779; margin: 6px 0 2px; }
+  .tp-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: #4c8dff; vertical-align: -1px; }
+  .tp-legend span.alt::before { background: #9aa7bd; }
+  .tp-cut { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 14px; }
+  .tp-cut button { font: inherit; padding: 6px 12px; border: 1px solid #c7d0de; background: #fff; border-radius: 6px; cursor: pointer; }
+  .tp-cut button[aria-pressed="true"] { background: #101828; color: #fff; border-color: #101828; }
+  .tp-note { font-size: 13px; color: #5b6779; margin: 4px 0 10px; }
+  .tp-list { padding-left: 20px; margin: 8px 0; color: #3d4a5f; font-size: 13.5px; }
+  .tp-list li { margin: 5px 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research · time–price robustness</p>
+    <h1>Time–price robustness</h1>
+    <p class="lede">
+      How does price behaviour change with <em>time</em>? This page measures the recorded
+      Kalshi demo snapshots against <strong>time-to-close</strong> of each contract,
+      <strong>time-of-day</strong>, and how the last observed price before close relates to the
+      exchange's <strong>official result</strong>. Every number is computed from two committed
+      input files; anything that cannot be computed is left blank and counted.
+      <strong>RECORDED-OBSERVATION — descriptive only, not a track record, not betting advice.</strong>
+    </p>
+  </section>
+
+  <div id="tp-banner"></div>
+  <div class="grid cols-4" id="tp-stats" style="margin-bottom:16px"></div>
+
+  <h2>Time-to-close bands</h2>
+  <p class="prose">
+    Each recorded observation is placed in a band by how long before its own
+    <code>close_time</code> it was captured. Pairs are two consecutive observations of the same
+    market; a <strong>jump</strong> is a move of $0.10 or more between them. Band edges and the
+    jump threshold were declared before any statistic was computed.
+  </p>
+  <div class="tp-cut" role="group" aria-label="Universe cut">
+    <span class="tp-note" style="margin:0">Universe:</span>
+    <button type="button" data-cut="all" aria-pressed="true">All recorded topics</button>
+    <button type="button" data-cut="nba_nfl_ncaa" aria-pressed="false">NBA / NFL / NCAA prefix cut</button>
+  </div>
+  <div class="tp-legend"><span>median spread (¢)</span><span class="alt">degenerate-book share (spread ≥ 95¢)</span></div>
+  <div class="card"><div id="tp-bucket-chart"></div></div>
+  <div id="tp-buckets"></div>
+
+  <h2>Relationships (Spearman rank correlation)</h2>
+  <p class="prose">
+    <span class="mono">ρ</span> between time and each price measure. The sensitivity row drops
+    degenerate one-sided books; the capture-wave row aggregates to one point per snapshot so
+    <span class="mono">n</span> counts independent waves instead of clustered rows. Read those
+    two before the primary row.
+  </p>
+  <div id="tp-correlations"></div>
+
+  <h2>Confounds &amp; robustness</h2>
+  <p class="prose">Computed composition facts that limit how the correlations may be read.</p>
+  <div id="tp-confounds"></div>
+
+  <h2>Time of day (UTC)</h2>
+  <p class="prose">Median spread and jump rate by hour of the snapshot timestamp. Hours with no
+    recorded observations show blanks, never zeros.</p>
+  <div class="card"><div id="tp-hour-chart"></div></div>
+  <div id="tp-hours"></div>
+
+  <h2>Last price before close vs official result</h2>
+  <p class="prose">
+    For markets that appear in both inputs and carry an exchange-verified result, the recorded
+    mid at the first and at the last observation at or before close is scored with the Brier
+    score against the official yes/no outcome. Lower is better; the constant base-rate forecast
+    is the benchmark.
+  </p>
+  <div class="grid cols-4" id="tp-conv-stats" style="margin-bottom:16px"></div>
+  <h3>Calibration (last observation)</h3>
+  <div id="tp-calibration"></div>
+  <h3>Accuracy by how early the last observation was</h3>
+  <div id="tp-gap"></div>
+
+  <h2>Topics in the feed</h2>
+  <p class="prose">Top topics by recorded observations. <em>League hint</em> comes from a
+    mechanical ticker-prefix rule defined by this study; the example title is the market's own
+    text, published so the hint can be checked by eye.</p>
+  <div id="tp-topics"></div>
+
+  <h2>Method &amp; definitions</h2>
+  <div id="tp-method"></div>
+
+  <h2>Sources</h2>
+  <p class="prose">Reference links recorded from the repository. External documentation hosts
+    are not reachable from this sandbox, so these are <strong>not</strong> fresh verifications
+    in this session; the two data inputs below are committed files with published SHA-256.</p>
+  <div id="tp-sources"></div>
+
+  <h2>Limitations</h2>
+  <div id="tp-limitations"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/time_price_robustness.js"></script>
+</body>
+</html>
