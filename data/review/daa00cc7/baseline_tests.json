@@ -1,0 +1,30 @@
+{
+  "schema": "daa00cc7/test-evidence/v1",
+  "source_commit": "d3099771a402ecb62cc7933e1d075ea8c29fa01e",
+  "observed_at": "2026-12-18T23:52:43Z",
+  "command": ".venv/bin/python -m pytest tests/ python/tests -q",
+  "exit_code": 1,
+  "passed": 961,
+  "failed": 1,
+  "skipped": 5,
+  "subtests_passed": 15,
+  "failures": [
+    {
+      "test": "tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs",
+      "reason": "Committed input SHA-256 does not match the robustness document pin.",
+      "path": "data/site/kalshi/ticks.jsonl",
+      "document_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
+      "actual_sha256": "9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e"
+    }
+  ],
+  "generated_files_restored_after_run": [
+    "data/demo_exec/trade_analytics.json",
+    "data/marketlab/time_price_stats.json",
+    "data/morning/report-2026-12-17.json",
+    "docs/data/flagged.json",
+    "docs/data/morning_props.json",
+    "docs/data/sources.json",
+    "docs/data/trade_analytics.json"
+  ],
+  "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/d3099771a402ecb62cc7933e1d075ea8c29fa01e/tests/test_time_price_robustness.py"
+}
