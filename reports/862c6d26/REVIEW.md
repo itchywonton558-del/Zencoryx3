@@ -1,10 +1,11 @@
 # Kalshi public price/depth integrity review
 
 - **Session:** `arena-862c6d26`
-- **Code head reviewed:** `7253bdc09e681b412cb4e5820511a6b18c6c81f0`
-- **Integration head at this update:** `8aae6c78b8f70af5d1dd9077325e74a904c33742`
+- **Initial code head reviewed:** `7253bdc09e681b412cb4e5820511a6b18c6c81f0`
+- **Final tested PR head:** `dfc7a3749841a0e1e0da51256a075d3225938727`
+- **Merge commit:** `6aa57c8d2e18708164266f17e2c9405635314bd5`
 - **Evidence generated:** 2026-12-18T23:28:12Z
-- **Status:** implementation and local verification complete; the owner’s PR #200 hash repair is merged and the previously failing focused test now passes. Exact-head full CI, fresh live capture, integration, and Pages verification remain pending.
+- **Status:** PR #197 merged; exact-head CI, Pages deployment, and live-content probe succeeded. Legacy-feed regeneration remains flagged for a fresh official capture.
 
 ## Executive summary
 
@@ -79,24 +80,30 @@ Adversarial cases cover the former ±$0.01 substitution, 100-contract default, a
 | Collector tests | **22 passed** |
 | Current-head focused collector + tracker Python tests | **32 passed** |
 | Capture regression tests | **7 passed** |
-| Full Python suites on the pre-rebase, code-identical worktree | **881 passed; 15 subtests passed** |
-| Previous integration head `818ff71`, unmodified full suite | **897 passed; 1 skipped; 15 subtests passed; 1 external-scope failure** |
-| Same previous head with only the known external hash assertion deselected | **897 passed; 1 skipped; 1 deselected; 15 subtests passed** |
-| Rebased head `8aae6c7`, previously failing test + claimed focused suites | **33 passed**; full unmodified suite and CI pending |
+| Final tested-head local full suites | **899 passed; 15 subtests passed** |
+| Final tested-head push CI | [50411792491](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411792491) — **SUCCESS** |
+| Final tested-head PR CI | [50411798200](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411798200) — **SUCCESS** |
 | Remaining local CI battery | **Passed**: relay, preregistrations, builds, falsification, 112 unittest tests, compile/ledger/site checks, 37/37 pages, tracker, and browser ledger |
 | Headless tracker integrity guard | **Return 0; 59 `ok` assertions** |
 | Site check | **36 pages; 153 internal links; 31/31 JSON; 0 secret hits; 23 ledger entries; 10 preregistrations verified** |
 | Kalshi page smoke | **Rendered cleanly** |
 | JavaScript syntax / Python compile / `git diff --check` | **Passed** |
-| Current-head GitHub CI | Previous heads failed on REQ-862-01; the rebased `8aae6c7` head is **pending** |
+| Merge-commit Pages deployment | [50412335396](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412335396) — **SUCCESS** |
+| Merge-commit live-content probe | [50412336552](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412336552) — **202/202 files served; 2/2 generic ownership markers** |
 
-Generated timestamp drift outside the claimed scope was reverted. Full current-head CI remains required before integration; neither the earlier full-suite result nor the one-assertion diagnostic is represented as green CI.
+Generated timestamp drift outside the claimed scope was reverted. The clean-rebuild warning was reproduced on the final tested head and confined to 28 generated files; zero claimed-scope files drifted. Earlier checkpoints and the resolved external failure remain in the machine-readable evidence, but are not represented as final green CI.
 
 ### Cross-scope integration blocker
 
 On the exact integration head and current `main`, `docs/data/time_price_robustness.json` expects `data/marketlab/resolutions.json` SHA-256 `2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590`, while the committed resolutions file hashes to `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`. The failing assertion is owned by `arena/68a699b8`; PR #193 owns the rebuilt JSON. Those owners were active, so this session logged REQ-862-01 and did not edit their files.
 
-PR #193's required check subsequently passed, and its rebuilt document was independently hash-checked here: both tick and resolutions fingerprints match. The owning session then merged **PR #200** at merge commit `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; its required check passed in [run 50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814). Current `main` now matches both input hashes. PR #197 was rebased onto that repair, and the previously failing assertion plus the claimed focused suites pass **33/33**. Exact-head full CI is still required.
+PR #193's required check subsequently passed, and its rebuilt document was independently hash-checked here: both tick and resolutions fingerprints match. The owning session then merged **PR #200** at merge commit `3d9acd6e4896c67cac8771e0c2c199442a0ac6d8`; its required check passed in [run 50411343814](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50411343814). Current `main` matches both input hashes. PR #197 was rebased onto that repair; the previously failing assertion plus the claimed focused suites passed **33/33**, followed by the final **899-test** local suite and two green exact-head GitHub CI runs.
+
+## Final integration and deployed verification
+
+[PR #197](https://github.com/itchywonton558-del/Zencoryx3/pull/197) merged at `6aa57c8d2e18708164266f17e2c9405635314bd5`. The exact merge commit completed Pages deployment [50412335396](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412335396), including fail-closed tests and the non-empty artifact gate. Automatic live probe [50412336552](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412336552) then reported **202/202 expected files served correctly and 2/2 content markers**.
+
+The probe's two markers are its generic root-redirect/site-name ownership checks, not custom assertions for this repair. Its repository-derived file set includes `docs/assets/js/live.js`; this report does not claim a custom live-JavaScript content assertion. The Markdown report and `data/review` evidence are published on GitHub and are not represented as separate Pages pages.
 
 ## Sources and manual-review register
 
@@ -120,5 +127,5 @@ Under the standing **GitHub-only** instruction, Google Docs, Drive, Sheets, Slid
 
 1. Regenerate the legacy feed from a fresh, complete, provenance-stamped public capture; do not hand-edit historical values.
 2. Review the 32 legacy 100-contract flags and 200 equal-size flags against raw responses before reclassifying them.
-3. Require current-head CI, integration checks, and verified Pages deployment before calling the repair published.
+3. Preserve the final PR/CI/Pages/probe links above as the integration record; do not treat the non-required Vercel rate-limit status as a successful deployment.
 4. Keep simulated, local-arithmetic, and any future authenticated demo results separate. This review establishes none of their profitability.
