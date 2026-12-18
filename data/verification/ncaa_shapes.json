@@ -1,0 +1,61 @@
+{
+ "captured_at": "2026-12-18T03:27:24Z",
+ "note": "Verbatim structure capture from official ncaa.com pages. Raw HTML files under data/verification/ncaa_raw/ are size-capped verbatim captures used to write and test the parsers.",
+ "pages": [
+  {
+   "bytes": 113747,
+   "date_in_final_url": null,
+   "error": "",
+   "error_kind": "",
+   "excerpts": [],
+   "final_count": 2,
+   "final_url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+   "game_hrefs": [],
+   "league": "ncaab_m",
+   "ok": true,
+   "raw_capped": false,
+   "raw_file": "data/verification/ncaa_raw/ncaab_m_scoreboard.html",
+   "raw_sha256": "dc45944185d743841d12a3e337b69d5215d9eadc4dfcc34ff395b2a8e2c6e2da",
+   "sha256": "dc45944185d743841d12a3e337b69d5215d9eadc4dfcc34ff395b2a8e2c6e2da",
+   "status": 200,
+   "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+  },
+  {
+   "bytes": 130550,
+   "date_in_final_url": null,
+   "error": "",
+   "error_kind": "",
+   "excerpts": [],
+   "final_count": 36,
+   "final_url": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+   "game_hrefs": [],
+   "league": "ncaab_w",
+   "ok": true,
+   "raw_capped": false,
+   "raw_file": "data/verification/ncaa_raw/ncaab_w_scoreboard.html",
+   "raw_sha256": "9a22c807c315a329e5b7addd40ecedd913b54e7aadddea4b4c1515ab09da9d0e",
+   "sha256": "9a22c807c315a329e5b7addd40ecedd913b54e7aadddea4b4c1515ab09da9d0e",
+   "status": 200,
+   "url": "https://www.ncaa.com/scoreboard/basketball-women/d1"
+  },
+  {
+   "bytes": 137128,
+   "date_in_final_url": null,
+   "error": "",
+   "error_kind": "",
+   "excerpts": [],
+   "final_count": 6,
+   "final_url": "https://www.ncaa.com/scoreboard/football/fbs",
+   "game_hrefs": [],
+   "league": "ncaaf",
+   "ok": true,
+   "raw_capped": false,
+   "raw_file": "data/verification/ncaa_raw/ncaaf_scoreboard.html",
+   "raw_sha256": "758f936e8e31e968f470ca7e3a48d4a9c4db41e2fb076fb5bf4d7ed03696e64e",
+   "sha256": "758f936e8e31e968f470ca7e3a48d4a9c4db41e2fb076fb5bf4d7ed03696e64e",
+   "status": 200,
+   "url": "https://www.ncaa.com/scoreboard/football/fbs"
+  }
+ ],
+ "schema": "ncaa_shapes/v1"
+}
