@@ -7,7 +7,7 @@ This is an offline, recorded-replay robustness check, not a live account track r
 ## Evidence boundary
 
 - This replay performs no network request, reads no credentials, invokes no order endpoint, and places no order.
-- At the recorded run, Kalshi read-only authentication was **not established**. The protected-main Actions dispatch was blocked by GitHub API HTTP 403 rate limiting; no authentication success is claimed. No order workflow was dispatched and no orders were placed by this session.
+- Kalshi read-only authentication **succeeded** in protected-main GitHub Actions run `50410598299` (authentication step exit 0 at `2026-12-18T23:29:35Z`). The workflow sends one signed GET to `/portfolio/balance`; it has no order step. This is authentication evidence only, not balance, fill, or profit evidence. No credential or balance value is reproduced here, and no orders were placed by this session.
 - The recorded resolution links are provenance pointers, not freshly fetched official verification in this offline run.
 
 ## Inputs and frozen method
@@ -17,7 +17,7 @@ This is an offline, recorded-replay robustness check, not a live account track r
 | `data/site/kalshi/ticks.jsonl` | `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27` | 19728 |
 | `data/marketlab/resolutions.json` | `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62` | 150 |
 
-Protocol: `arena-51abf57f-time-price-execution-replay-v1` · SHA-256 `d608e38812583fc145f90930a0df41d8366aa786717adca6e734f7ae10564eaf` · frozen `2026-12-18T23:17:34Z`. Evaluator SHA-256: `41fd18b0ea743369f7c981c4a5fef308725cb8791be801d2f4bf6bce49b68f88`.
+Protocol: `arena-51abf57f-time-price-execution-replay-v1` · SHA-256 `d608e38812583fc145f90930a0df41d8366aa786717adca6e734f7ae10564eaf` · frozen `2026-12-18T23:17:34Z`. Evaluator SHA-256: `2e5360338ae055b1550849ce0ab9755886cbbbc3b95c94851220d8d625da9479`.
 
 The signal uses only the current and previous snapshot YES mid. Fade and momentum control enter at the actual current-row `yes_ask` or `no_ask`; missing/zero displayed size is skipped. Tick result fields are never used as settlement evidence.
 
@@ -71,7 +71,7 @@ Fee context for manual review: [Kalshi fee schedule](https://kalshi.com/docs/kal
 - **Censoring:** 81 of 82 entered positions lack verified recorded settlement; no win/loss or profit inference is made for them. Sources: [snapshots](../data/site/kalshi/ticks.jsonl), [resolutions](../data/marketlab/resolutions.json).
 - **Existing D2 execution irregularity:** the prior momentum control derives a price as `100 - fade_ask`; this session uses the recorded opposite-side ask instead and does not edit D2. [Prior D2 report](../reports/time-price-2026-12-18-d32410b4.md).
 - **Sports provenance:** official final-score and contract-rule fields are required for the scoped sports prefixes; missing fields remain ungraded rather than inferred. [Recorded resolutions](../data/marketlab/resolutions.json).
-- **Authentication limitation at the recorded run:** protected-main GitHub Actions dispatch was rate-limited with HTTP 403; no success/failure result from Kalshi was obtained. [Workflow](https://github.com/itchywonton558-del/Zencoryx3/actions/workflows/kalshi_readonly_auth.yml).
+- **Authentication provenance:** earlier dispatch attempts were rate-limited, but protected-main run [50410598299](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410598299) subsequently succeeded using the GET-only workflow. No secret or balance value is included; no order workflow was dispatched. [Workflow source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/kalshi_readonly_auth.yml).
 - **Execution context:** [Kalshi demo markets](https://external-api.demo.kalshi.co/trade-api/v2/markets) and [fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf) are manual-review links; this offline run did not fetch their current contents.
 
 ## Reproducibility and source links
