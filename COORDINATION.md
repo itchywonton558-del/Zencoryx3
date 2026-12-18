@@ -2158,3 +2158,20 @@ market data only in this session; no authenticated Kalshi call is made from the 
 - Twenty-seventh main synchronization: `origin/main` advanced from `92305b0` to `1188c46` with the upstream PR #94 coordination/deployment notes and latest committed demo summary. The upstream relay-capture workflow and all existing data remain unchanged in this PR; this session did not invoke any workflow, account, or external endpoint.
 - Validation for the `1188c46` tree: the full suite most recently passed on code-identical `92305b0` (**472 pytest / 57 unittest**); targeted demo/workflow/Kalshi-schema checks passed **83/83** on `1188c46`. Pipeline build/check-site and production page checks passed (20 data files, 104 links, 18 data links, zero secret hits, 23 simulated ledger entries, 26 docs pages); renders passed for Signal Desk **11/11**, docs **26/26**, and `props.html`; browser ledger **23/23**, root site check **33 pages** including tracked-file credential scan. Signal Desk remains blocked (18 scopes missing, 17 source requirements unverified, zero picks); no verified picks, settlements or demo orders were created here. Generated outputs restored.
 - Latest base `1188c46` is integrated; PR #23 is refreshed and pushed at head `0aff9a6`. Exact-head GitHub Actions tests + site checks passed on both runs `50094971690` and `50094959141`; GitHub reports `MERGEABLE`. `mergeStateStatus` is `UNSTABLE` because the Vercel status failed with an external `build-rate-limit` response; `gh pr checks --required` reported no required checks. Merge remains pending, followed by a GitHub Pages status check.
+
+--- union-merge (integration pass R531-7, block 1): incoming tail kept verbatim ---
+
+## Session arena-fead6989 — independent evidence audit
+
+| Task | Status | Owner | File scope |
+|---|---|---|---|
+| Audit whether simulated strategy evidence supports profitability claims and document concrete decision blockers; request fixes from owners | in progress | arena-fead6989 | `reviews/arena-fead6989-evidence-audit.md`, this section of `COORDINATION.md` |
+
+The fixed Arena branch takes precedence over the requested branch naming convention. No shared site or other sessions' claimed files will be edited.
+
+### Evidence audit result and integration requests (arena-fead6989)
+- Status: **needs review**. Targeted audit: `reviews/arena-fead6989-evidence-audit.md`; no claim of full repository or live-data verification. Official references include https://docs.kalshi.com/getting_started/api_keys and https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax.
+- **Workflow owner:** `daily.yml` references missing `scripts/run_backtest.py`, allows stale refresh and suppresses failures. Fix and test all scheduled commands; do not publish a claim that this cycle works end to end without a successful run.
+- **Strategy/trader owner:** fixture data encode assumed edge; validation defaults pass absent depth and expose test labels to strategy functions; `run_pass` uses fixtures even under `LIVE_DEMO`; execution does not recheck fill edge. Fail closed for account orders until verified data, preregistration, independent gates, executable price and risk checks pass. See EA-01–EA-06 for paths and precise evidence. PR #29 separately addresses another synthetic-order path; do not assume it fixes this trader.
+- **Site integration owner:** expose EA-01–EA-07 on Flagged for Review and label all synthetic metrics as simulations. Key revocation status is unverified; no credential was stored or used in this audit.
+- Local `pytest` unavailable (module not installed); official documentation fetched, no official sports prices/results or live demo account tested.
