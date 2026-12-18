@@ -2,11 +2,11 @@
  "auth_error": null,
  "auth_ok": true,
  "auth_status": 200,
- "balance_cents": 498667,
+ "balance_cents": 498615,
  "base": "https://external-api.demo.kalshi.co",
  "error": null,
  "http_status": 200,
  "note": "ok",
  "reachable": true,
- "ts": "2026-12-18T22:36:13Z"
+ "ts": "2026-12-18T22:45:01Z"
 }
