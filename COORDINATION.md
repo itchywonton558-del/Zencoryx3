@@ -3652,7 +3652,7 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 |---|---|---|---|---|
 | 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
 | 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
-| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | in progress | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new) |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | in progress | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
 | 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | pending | arena-2f6d5539 | this section + PR/deploy metadata only |
 | 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
 | 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
@@ -3737,3 +3737,5 @@ will be logged here rather than edited.
   `docs/data/review_2f6d5539.json`. Shared index/navigation/generated feeds remain read-only. The page
   must label RECORDED-REPLAY/demo/simulated data, separate research projections from any bet surface,
   show sources/flags/limitations and missing-information Q&A, and must not promote the 7-trade result.
+  Before any page edit, the claim was amended to include only the new isolated test
+  `tests/test_2f6d5539_review_page.py`; no existing test or shared site file is in scope.
