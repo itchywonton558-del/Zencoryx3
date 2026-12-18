@@ -242,10 +242,10 @@ beyond rotating the Kalshi key and reviewing flagged items.
 
 | Surface / Class | Metric | Value (UTC timestamp) | Source artifact |
 |---|---|---|---|
-| **OBSERVED · Kalshi Demo** | Auth probe | `HTTP 200`, `auth_ok: true`, `external-api.demo.kalshi.co` (`2026-12-18T23:42:26Z`) | `data/demo/probe.json` |
-| **OBSERVED · Kalshi Demo** | Account balance / positions | `$4,982.2201` cash, `$11.87` portfolio value, `14` exchange positions | `data/demo/portfolio.json` |
-| **OBSERVED · Kalshi Demo** | Runner settled P&L / gate | `+$0.14` net settled (`$0.10` fees), `6` filled/open, `12` rejected, `insufficient sample (4/200)` | `data/demo/summary.json` |
-| **OBSERVED · Kalshi Demo** | Hash-chained demo ledger | `159` entries, `verifies: true` (head `d2e5687c17d8…`) | `data/demo/summary.json` |
+| **OBSERVED · Kalshi Demo** | Auth probe | `HTTP 200`, `auth_ok: true`, `external-api.demo.kalshi.co` (`2026-12-18T23:43:19Z`) | `data/demo/probe.json` |
+| **OBSERVED · Kalshi Demo** | Account balance / positions | `$4,979.9658` cash, `$14.12` portfolio value, `18` exchange positions | `data/demo/portfolio.json` |
+| **OBSERVED · Kalshi Demo** | Runner settled P&L / gate | `+$0.42` net settled (`$0.16` fees), `10` filled/open, `12` rejected, `insufficient sample (5/200)` (`23:54:38Z`) | `data/demo/summary.json` |
+| **OBSERVED · Kalshi Demo** | Hash-chained demo ledger | `168` entries, `verifies: true` (head `9ec2220661de…`) | `data/demo/summary.json` |
 | **OBSERVED · Trade analytics** | Demo-runner rows | `84` rows (`53` no-fill, `13` resting, `12` rejected-observe, `4` settled-verified, `2` filled-unsettled) | `docs/data/trade_analytics.json` |
 | **SIMULATED · Paper tracker** | Continuous jump-reversion v2 | `1,542` markets seen, `16` entries (`15` settled, `1` open), `-216.25¢` (`-$2.16`) settled (`23:46:40Z`) | `data/site/paper_summary.json` |
 | **SIMULATED · Baseline fixture** | Pipeline fixture portfolio | `$964.52` equity, `17` trades (`0` graded), ledger `23` entries verified | `docs/data/paper.json`, `docs/data/ledger.json` |
@@ -258,7 +258,7 @@ beyond rotating the Kalshi key and reviewing flagged items.
 | **GOVERNANCE · Sources / Flags** | Registry & review queue | `12/23` validated; `33` flagged (`4` high, `23` medium, `6` low) | `docs/data/sources.json`, `docs/data/flagged.json` |
 
 ### What changed this session (`arena-1b496f4e`)
-- **Command Center landing page (`docs/index.html`)** rebuilt on top of a deterministic, zero-inference aggregator (`scripts/build_command_center.py` → `docs/data/command_center.json` + `docs/assets/js/command_center.js`): dataset freshness/cadence badges (`D16`), live observed demo card separated from simulated paper & replay cards (`D17`), 5-league coverage matrix, complete **40/40 page directory** (including the 7 pages not yet in `site.js` nav), JSON exports (`D15`), and trader keyboard shortcuts `1–6` (`D13`).
+- **Command Center landing page (`docs/index.html`)** rebuilt on top of a deterministic, zero-inference aggregator (`scripts/build_command_center.py` → `docs/data/command_center.json` + `docs/assets/js/command_center.js`): dataset freshness/cadence badges (`D16`), live observed demo card separated from simulated paper & replay cards (`D17`), 5-league coverage matrix, complete **41/41 page directory** (including `docs/timeprice.html` from PR #205 and the 7 pages not yet in `site.js` nav), JSON exports (`D15`), and trader keyboard shortcuts `1–6` (`D13`).
 - **Connected-apps live audit & security check (E6-2):** verified committed `supabase/functions/zencoryx3-demo/bundle.ts` is byte-identical (`90,382 B`, `sha256: 718a96ec…5c756d`) to `scripts/build_edge_function.mjs`, confirmed live Supabase `zencoryx3-demo` is still v16 (pre-hardening), and documented why an inline 90 KB MCP paste without post-upload SHA verification was refused in favor of CLI deployment (`supabase functions deploy zencoryx3-demo --no-verify-jwt --project-ref feaxzaenefobyfiuyyur`). Also synced factual status to Linear (`X24-39`, `X24-42`) and Notion.
 - **No profitability claim:** neither recorded replays (`-11.4%` ROI, `0` robust) nor the `4/200` demo sample (`+$0.14`) establishes a profitable edge. Promotion gates remain closed.
 - **Still needed from owner:** rotate the chat-exposed Ed25519 key (`X24-37`), deploy hardened `zencoryx3-demo` v17 via Supabase CLI, decide official DraftKings feed acceptance (`X24-40` / PR #206), and answer `X24-44` (`z7_ticks` export) / Q17–Q18.

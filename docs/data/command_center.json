@@ -1,6 +1,6 @@
 {
   "schema": "zencoryx3.command_center.v1",
-  "generated_at": "2026-12-18T23:56:12Z",
+  "generated_at": "2026-12-18T23:56:51Z",
   "policy": "Zero inference: every value is read verbatim from committed repo artifacts. Observed demo data, simulated paper data, and recorded-replay data are strictly separated.",
   "errors": [],
   "freshness_counts": {
@@ -15,8 +15,8 @@
       "id": "demo_probe",
       "label": "Kalshi demo auth probe",
       "path": "data/demo/probe.json",
-      "timestamp": "2026-12-18T23:42:26Z",
-      "age_minutes": 13.8,
+      "timestamp": "2026-12-18T23:43:19Z",
+      "age_minutes": 13.5,
       "max_age_minutes": 180,
       "freshness": "fresh",
       "data_class": "OBSERVED",
@@ -27,8 +27,8 @@
       "id": "demo_summary",
       "label": "Kalshi demo portfolio & ledger",
       "path": "data/demo/summary.json",
-      "timestamp": "2026-12-18T23:42:32Z",
-      "age_minutes": 13.7,
+      "timestamp": "2026-12-18T23:54:38Z",
+      "age_minutes": 2.2,
       "max_age_minutes": 180,
       "freshness": "fresh",
       "data_class": "OBSERVED",
@@ -40,7 +40,7 @@
       "label": "Continuous paper tracker summary",
       "path": "data/site/paper_summary.json",
       "timestamp": "2026-12-18T23:46:40Z",
-      "age_minutes": 9.5,
+      "age_minutes": 10.2,
       "max_age_minutes": 180,
       "freshness": "fresh",
       "data_class": "SIMULATED",
@@ -51,8 +51,8 @@
       "id": "trade_analytics",
       "label": "Demo-runner trade analytics",
       "path": "docs/data/trade_analytics.json",
-      "timestamp": "2026-12-18T23:55:49Z",
-      "age_minutes": 0.4,
+      "timestamp": "2026-12-18T23:36:55Z",
+      "age_minutes": 19.9,
       "max_age_minutes": 180,
       "freshness": "fresh",
       "data_class": "OBSERVED",
@@ -64,7 +64,7 @@
       "label": "Kalshi sports live capture",
       "path": "docs/data/kalshi_sports.json",
       "timestamp": "2026-12-18T22:17:37Z",
-      "age_minutes": 98.6,
+      "age_minutes": 99.2,
       "max_age_minutes": 240,
       "freshness": "fresh",
       "data_class": "LIVE",
@@ -76,7 +76,7 @@
       "label": "Live console snapshot",
       "path": "docs/data/live_console.json",
       "timestamp": "2026-12-18T23:05:35Z",
-      "age_minutes": 50.6,
+      "age_minutes": 51.3,
       "max_age_minutes": 240,
       "freshness": "fresh",
       "data_class": "LIVE",
@@ -88,7 +88,7 @@
       "label": "5-league player game logs",
       "path": "docs/data/game_logs.json",
       "timestamp": "2026-12-18T23:28:42Z",
-      "age_minutes": 27.5,
+      "age_minutes": 28.2,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "OBSERVED",
@@ -100,7 +100,7 @@
       "label": "9-of-10 props board",
       "path": "docs/data/props_9of10.json",
       "timestamp": "2026-12-18T23:28:42Z",
-      "age_minutes": 27.5,
+      "age_minutes": 28.2,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "PROJECTION",
@@ -111,8 +111,8 @@
       "id": "morning_props",
       "label": "Morning props workflow",
       "path": "docs/data/morning_props.json",
-      "timestamp": "2026-12-18T23:55:09Z",
-      "age_minutes": 1.1,
+      "timestamp": "2026-12-18T23:36:09Z",
+      "age_minutes": 20.7,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "PROJECTION",
@@ -124,7 +124,7 @@
       "label": "Daily edge board",
       "path": "docs/data/edge_board.json",
       "timestamp": "2026-12-18T18:02:34Z",
-      "age_minutes": 353.6,
+      "age_minutes": 354.3,
       "max_age_minutes": 720,
       "freshness": "fresh",
       "data_class": "OBSERVED-LIVE",
@@ -135,8 +135,8 @@
       "id": "time_price",
       "label": "Time \u00d7 price replay study",
       "path": "docs/data/time_price.json",
-      "timestamp": "2026-12-18T23:48:08Z",
-      "age_minutes": 8.1,
+      "timestamp": "2026-12-18T23:56:20Z",
+      "age_minutes": 0.5,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "RECORDED-REPLAY",
@@ -148,7 +148,7 @@
       "label": "Time\u2013price robustness study",
       "path": "docs/data/time_price_robustness.json",
       "timestamp": "2026-12-18T23:27:56Z",
-      "age_minutes": 28.3,
+      "age_minutes": 28.9,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "RECORDED-OBSERVATION",
@@ -160,7 +160,7 @@
       "label": "Market lab replays",
       "path": "docs/data/market_lab.json",
       "timestamp": "2026-12-18T23:48:46Z",
-      "age_minutes": 7.4,
+      "age_minutes": 8.1,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "RECORDED-REPLAY",
@@ -171,8 +171,8 @@
       "id": "sources",
       "label": "Official source registry",
       "path": "docs/data/sources.json",
-      "timestamp": "2026-12-18T23:55:04Z",
-      "age_minutes": 1.1,
+      "timestamp": "2026-12-18T23:46:09Z",
+      "age_minutes": 10.7,
       "max_age_minutes": 720,
       "freshness": "fresh",
       "data_class": "VERIFIED",
@@ -183,8 +183,8 @@
       "id": "flagged",
       "label": "Flagged for review queue",
       "path": "docs/data/flagged.json",
-      "timestamp": "2026-12-18T23:55:04Z",
-      "age_minutes": 1.1,
+      "timestamp": "2026-12-18T23:46:09Z",
+      "age_minutes": 10.7,
       "max_age_minutes": 720,
       "freshness": "fresh",
       "data_class": "FLAGGED",
@@ -196,7 +196,7 @@
       "label": "Collected official feeds",
       "path": "docs/data/collected_feeds.json",
       "timestamp": "2026-12-18T17:50:48Z",
-      "age_minutes": 365.4,
+      "age_minutes": 366.1,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "OBSERVED",
@@ -208,7 +208,7 @@
       "label": "NBA injury report bundle",
       "path": "docs/data/injuries.json",
       "timestamp": "2026-12-18T02:06:59Z",
-      "age_minutes": 1309.2,
+      "age_minutes": 1309.9,
       "max_age_minutes": 720,
       "freshness": "aging",
       "data_class": "OBSERVED",
@@ -220,7 +220,7 @@
       "label": "Legacy pipeline status.json",
       "path": "docs/data/status.json",
       "timestamp": "2026-12-18T02:06:59Z",
-      "age_minutes": 1309.2,
+      "age_minutes": 1309.9,
       "max_age_minutes": 720,
       "freshness": "aging",
       "data_class": "MIXED",
@@ -232,7 +232,7 @@
       "label": "Row-level source verification",
       "path": "docs/data/verification.json",
       "timestamp": "2026-12-18T02:01:13.598468+00:00",
-      "age_minutes": 1315.0,
+      "age_minutes": 1315.6,
       "max_age_minutes": 1440,
       "freshness": "fresh",
       "data_class": "AUDIT",
@@ -243,17 +243,62 @@
   "demo": {
     "data_class": "OBSERVED",
     "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample \u2014 not evidence of profitability.",
-    "probe_ts": "2026-12-18T23:42:26Z",
+    "probe_ts": "2026-12-18T23:43:19Z",
     "base": "https://external-api.demo.kalshi.co",
     "reachable": true,
     "auth_ok": true,
     "auth_status": 200,
     "balance_cents": 498222,
-    "balance_dollars": "4982.2201",
-    "portfolio_value_cents": 1187,
-    "positions_count": 14,
+    "balance_dollars": "4979.9658",
+    "portfolio_value_cents": 1412,
+    "positions_count": 18,
     "positions_error": null,
     "positions": [
+      {
+        "ticker": "KXNFLTOTAL-26DEC25GBCHI-29",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.990000",
+        "fees_paid_dollars": "0.000700",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.990000",
+        "last_updated_ts": "2026-12-18T23:51:00.144604Z"
+      },
+      {
+        "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.510000",
+        "fees_paid_dollars": "0.017500",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.510000",
+        "last_updated_ts": "2026-12-18T23:50:59.953935Z"
+      },
+      {
+        "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.700000",
+        "fees_paid_dollars": "0.014700",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.700000",
+        "last_updated_ts": "2026-12-18T23:47:26.342877Z"
+      },
+      {
+        "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.270000",
+        "fees_paid_dollars": "0.013800",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.270000",
+        "last_updated_ts": "2026-12-18T22:54:35.688191Z"
+      },
+      {
+        "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+        "position_fp": "1.00",
+        "market_exposure_dollars": "0.020000",
+        "fees_paid_dollars": "0.001400",
+        "realized_pnl_dollars": "0.000000",
+        "total_traded_dollars": "0.020000",
+        "last_updated_ts": "2026-12-18T23:43:52.880414Z"
+      },
       {
         "ticker": "KXHIGHTEWR-26DEC19-B42.5",
         "position_fp": "1.00",
@@ -298,15 +343,6 @@
         "realized_pnl_dollars": "0.000000",
         "total_traded_dollars": "0.690000",
         "last_updated_ts": "2026-12-18T23:01:32.729312Z"
-      },
-      {
-        "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
-        "position_fp": "1.00",
-        "market_exposure_dollars": "0.270000",
-        "fees_paid_dollars": "0.013800",
-        "realized_pnl_dollars": "0.000000",
-        "total_traded_dollars": "0.270000",
-        "last_updated_ts": "2026-12-18T22:54:35.688191Z"
       },
       {
         "ticker": "KXCS2GAME-26DEC181400HOTUBBL-BBL",
@@ -381,13 +417,13 @@
         "last_updated_ts": "2026-12-14T23:38:33.482531Z"
       }
     ],
-    "summary_generated_at": "2026-12-18T23:42:32Z",
-    "filled_or_open": 6,
-    "open_total": 2,
+    "summary_generated_at": "2026-12-18T23:54:38Z",
+    "filled_or_open": 10,
+    "open_total": 5,
     "rejected": 12,
-    "fees_usd": 0.1,
-    "net_pnl_usd_settled": 0.14,
-    "gate_status": "insufficient sample (4/200)",
+    "fees_usd": 0.16,
+    "net_pnl_usd_settled": 0.42,
+    "gate_status": "insufficient sample (5/200)",
     "gate_min_settled": 200,
     "by_topic": {
       "KXDEMOFUTHOURLY": {
@@ -404,11 +440,16 @@
         "n": 2,
         "pnl_usd": -0.44,
         "won": 1
+      },
+      "KXQUICKSETTLE": {
+        "n": 1,
+        "pnl_usd": 0.28,
+        "won": 1
       }
     },
     "ledger": {
-      "entries": 159,
-      "head": "d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc",
+      "entries": 168,
+      "head": "9ec2220661de36d0c75a543b2c1c357f6ccb0de062b15bbe04de08851e2520fa",
       "verifies": true
     },
     "analytics_rows": 84,
@@ -855,11 +896,11 @@
     "sources_probe_checked_at": "2026-12-17T23:59:27Z",
     "sources_probe_reachable": 7,
     "sources_probe_probed": 7,
-    "flagged_count": 33,
+    "flagged_count": 37,
     "flagged_by_severity": {
       "high": 4,
-      "medium": 23,
-      "low": 6
+      "medium": 25,
+      "low": 8
     },
     "verification_generated_at": "2026-12-18T02:01:13.598468+00:00",
     "verification_summary": {
@@ -953,7 +994,7 @@
       "parlay_pool_count": 2
     },
     "morning_props": {
-      "generated_at": "2026-12-18T23:55:09Z",
+      "generated_at": "2026-12-18T23:36:09Z",
       "date": "2026-12-17",
       "counts": {
         "rows": 23,
@@ -1007,7 +1048,7 @@
   },
   "research": {
     "time_price": {
-      "generated_at": "2026-12-18T23:48:08Z",
+      "generated_at": "2026-12-18T23:56:20Z",
       "data_class": "RECORDED-REPLAY",
       "window": {
         "series_first_ts": "2026-12-16T12:00:00Z",
@@ -1153,7 +1194,7 @@
     }
   },
   "directory": {
-    "page_count": 40,
+    "page_count": 41,
     "missing_from_shared_nav": [
       "collected-feeds.html",
       "live-console.html",
@@ -1492,6 +1533,14 @@
         "description": "Site, modeling, and process suggestions with status",
         "in_shared_nav": true,
         "bytes": 23467
+      },
+      {
+        "file": "timeprice.html",
+        "title": "Time\u2013price lab",
+        "category": "Other",
+        "description": "",
+        "in_shared_nav": true,
+        "bytes": 5445
       }
     ]
   }
