@@ -1,0 +1,68 @@
+{
+  "schema": "ee229337/kalshi-moneyline-capture/1",
+  "league": "NBA",
+  "provider": "Kalshi demo exchange — public trade API v2 (no credentials, no orders)",
+  "market": "Game-winner markets (one binary market per team), yes bid/ask taken verbatim",
+  "source_api_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/{event_ticker}?with_nested_markets=true",
+  "channel": "agent page-fetch (Arena fetch_page). Each event URL below returns the quoted markets; nothing here is signed, ordered, or mutated.",
+  "retrieved_at": "2026-12-18T00:50:00Z",
+  "retrieved_at_basis": "recorded immediately after the fetch returned; accurate to approximately +/- 15 minutes",
+  "capture_rule": "A market is recorded only when its yes_bid_dollars and yes_ask_dollars both appeared in the fetched response. A side whose quote was cut off in transport is recorded as observed=false with null prices — never reconstructed from the opposite side.",
+  "notes": [
+    "These are DEMO exchange quotes (play money). They are not real-money prices and no order was placed.",
+    "The API returns quote fields as dollar strings (yes_bid_dollars / yes_ask_dollars); they are stored here as numbers verbatim after reading the string.",
+    "Kalshi market metadata carries updated_time; that is a metadata stamp, not a quote timestamp. Freshness here is the retrieval time.",
+    "Event KXNBAGAME-26DEC18ATLDEN could not be retrieved in two attempts through the agent channel (fetch error, no HTTP body). It is recorded as unobserved so the game is reported as NOT COMPARABLE rather than estimated."
+  ],
+  "events": [
+    {
+      "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
+      "title": "Golden State vs Toronto",
+      "occurrence_datetime": "2026-12-19T03:00:00Z",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18GSWTOR?with_nested_markets=true",
+      "markets": [
+        {"ticker": "KXNBAGAME-26DEC18GSWTOR-GSW", "abbrev": "GS", "yes_sub_title": "Golden State", "yes_bid": 0.49, "yes_ask": 0.51, "yes_bid_size": 388.67, "yes_ask_size": 306.72, "volume": 14400.28, "observed": true},
+        {"ticker": "KXNBAGAME-26DEC18GSWTOR-TOR", "abbrev": "TOR", "yes_sub_title": "Toronto", "yes_bid": 0.50, "yes_ask": 0.51, "yes_bid_size": 350.37, "yes_ask_size": 291.60, "volume": 15852.90, "observed": true}
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18NYKWAS",
+      "title": "New York vs Washington",
+      "occurrence_datetime": "2026-12-19T03:00:00Z",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18NYKWAS?with_nested_markets=true",
+      "markets": [
+        {"ticker": "KXNBAGAME-26DEC18NYKWAS-NYK", "abbrev": "NYK", "yes_sub_title": "New York", "yes_bid": 0.70, "yes_ask": 0.71, "yes_bid_size": 759.75, "yes_ask_size": 759.75, "volume": 90.00, "observed": true},
+        {"ticker": "KXNBAGAME-26DEC18NYKWAS-WAS", "abbrev": "WAS", "yes_sub_title": "Washington", "yes_bid": null, "yes_ask": null, "yes_bid_size": null, "yes_ask_size": null, "volume": null, "observed": false, "unobserved_reason": "response truncated in transport at this market; its quotes were not read. Its no_ask/no_bid values were also partly cut off, so nothing is reconstructed."}
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18OKCCHA",
+      "title": "Oklahoma City vs Charlotte",
+      "occurrence_datetime": "2026-12-19T03:00:00Z",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18OKCCHA?with_nested_markets=true",
+      "markets": [
+        {"ticker": "KXNBAGAME-26DEC18OKCCHA-OKC", "abbrev": "OKC", "yes_sub_title": "Oklahoma City", "yes_bid": 0.61, "yes_ask": 0.62, "yes_bid_size": 514.51, "yes_ask_size": 514.51, "volume": 199.22, "observed": true},
+        {"ticker": "KXNBAGAME-26DEC18OKCCHA-CHA", "abbrev": "CHA", "yes_sub_title": "Charlotte", "yes_bid": 0.37, "yes_ask": 0.38, "yes_bid_size": 418.08, "yes_ask_size": 418.08, "volume": 134.00, "observed": true}
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18UTABOS",
+      "title": "Utah vs Boston",
+      "occurrence_datetime": "2026-12-19T03:30:00Z",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18UTABOS?with_nested_markets=true",
+      "markets": [
+        {"ticker": "KXNBAGAME-26DEC18UTABOS-UTA", "abbrev": "UTA", "yes_sub_title": "Utah", "yes_bid": 0.14, "yes_ask": 0.15, "yes_bid_size": 253.86, "yes_ask_size": 253.86, "volume": 93.00, "observed": true},
+        {"ticker": "KXNBAGAME-26DEC18UTABOS-BOS", "abbrev": "BOS", "yes_sub_title": "Boston", "yes_bid": 0.84, "yes_ask": 0.85, "yes_bid_size": 362.10, "yes_ask_size": 357.10, "volume": 169.10, "observed": true}
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18ATLDEN",
+      "title": "Atlanta vs Denver",
+      "occurrence_datetime": null,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18ATLDEN?with_nested_markets=true",
+      "observed": false,
+      "unobserved_reason": "two fetch attempts through the agent channel returned a fetch error with no body; no value is inferred, the game is reported NOT COMPARABLE",
+      "markets": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-venue check · Zencoryx3</title>
+<meta name="description" content="DraftKings posted moneylines versus Kalshi demo quotes on the same NBA fixtures: multiplicative de-vig, the exchange taker fee, and an explicit edge gate. Every row carries both source links and a retrieval timestamp; nothing is inferred.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Cross-venue price check · NBA · research surface</p>
+    <h1>What DraftKings is offering, next to what the Kalshi demo book is charging</h1>
+    <p class="lede">
+      One question, asked properly: for the same pre-game NBA fixture, is the de-vigged
+      DraftKings moneyline far enough above the Kalshi ask (or below the Kalshi bid) to survive
+      the exchange's taker fee? The join is on team tricode, both sides must be observed, and a
+      side that was cut off in transport is reported as <strong>not comparable</strong> rather than
+      reconstructed.
+    </p>
+    <p class="small muted">
+      Research only. No pick is published here, no order is placed, and the Kalshi quotes are
+      <strong>demo exchange quotes on play money</strong> — a gap against a real sportsbook is not a
+      realizable profit. What this page establishes is the measurement: how large the raw gap is,
+      how much of it is sportsbook vig, and how much the fee eats.
+    </p>
+  </section>
+
+  <div id="cv-banner"></div>
+  <div class="grid cols-4" id="cv-stats" style="margin-bottom:18px"></div>
+
+  <h2>The measurement</h2>
+  <p class="prose" id="cv-conclusion"></p>
+  <div id="cv-rows"></div>
+
+  <h2>Fixtures compared</h2>
+  <p class="small muted">
+    Overround is the sum of the two-way implied probabilities before de-vig. A sportsbook
+    overround near 1.04 means the book charges about four cents to take both sides; the
+    exchange sums are the same arithmetic on the Kalshi ask and bid ladders.
+  </p>
+  <div id="cv-games"></div>
+
+  <h2>Rows that could not be compared</h2>
+  <p class="small muted">
+    These are omissions, not zeros. A fixture where the exchange event was never retrieved, or a
+    market whose quote was truncated in transport, produces no row on purpose — the alternative
+    would be inventing the missing price.
+  </p>
+  <div id="cv-unobserved"></div>
+
+  <div class="grid cols-2" style="margin-top:22px">
+    <div class="card">
+      <h3>Gates applied before a row can say “candidate”</h3>
+      <ul class="prose" id="cv-gates"></ul>
+    </div>
+    <div class="card">
+      <h3>Method, verbatim from the builder</h3>
+      <ul class="prose" id="cv-method"></ul>
+    </div>
+  </div>
+
+  <h2>Limitations of this measurement</h2>
+  <ul class="prose" id="cv-limitations"></ul>
+
+  <h2>Sources</h2>
+  <p class="small muted">
+    Each row links its own two documents. This list is the capture-level provenance: the exact
+    endpoints read, and the retrieval time recorded when the response was written down.
+  </p>
+  <div id="cv-sources"></div>
+
+  <h2>How to reproduce</h2>
+  <p class="prose">
+    The two captures live in <code>data/session_ee229337/</code>; the builder is
+    <code>scripts/build_cross_venue.py</code>; the page data is <code>data/cross_venue.json</code>.
+    Re-fetch the two source URLs, update the captures with the values you read, and run
+    <code>python3 scripts/build_cross_venue.py</code>. The tests recompute the table from the
+    captures, so a hand-edited number in the JSON fails the suite.
+  </p>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/cross_venue.js"></script>
+</body>
+</html>
