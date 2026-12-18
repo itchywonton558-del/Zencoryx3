@@ -22,19 +22,52 @@
  "filled_or_open": 4,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (4/200)",
- "generated_at": "2026-12-18T22:36:14Z",
+ "generated_at": "2026-12-18T22:45:03Z",
  "ledger": {
-  "entries": 143,
-  "head": "711015f5bc9e0832881eb941abbc8b1c17eb4275388fb64256a856250f4d71d6",
+  "entries": 146,
+  "head": "24749b0b87d88659891a6ed0f08d1b97f159c9e8c8c4f6bc380105987fc6a8eb",
   "verifies": true
  },
  "net_pnl_usd_settled": 0.14,
  "open_total": 0,
  "portfolio": {
-  "balance_cents": 498667,
-  "balance_dollars": "4986.6701",
-  "portfolio_value_cents": 702,
+  "balance_cents": 498615,
+  "balance_dollars": "4986.1527",
+  "portfolio_value_cents": 744,
   "positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.004000",
+    "last_updated_ts": "2026-12-18T22:41:07.923385Z",
+    "market_exposure_dollars": "0.060000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXCS2GAME-26DEC181400HOTUBBL-BBL",
+    "total_traded_dollars": "0.060000"
+   },
+   {
+    "exchange_index": 2,
+    "fees_paid_dollars": "0.013500",
+    "last_updated_ts": "2026-12-18T22:39:48.385931Z",
+    "market_exposure_dollars": "0.260000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCD-26DEC1917-T46249.99",
+    "total_traded_dollars": "0.260000"
+   },
+   {
+    "exchange_index": 2,
+    "fees_paid_dollars": "0.009900",
+    "last_updated_ts": "2026-12-18T22:39:48.28553Z",
+    "market_exposure_dollars": "0.170000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCD-26DEC1917-T46499.99",
+    "total_traded_dollars": "0.170000"
+   },
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.035000",
@@ -93,20 +126,20 @@
   ],
   "positions_error": null,
   "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
-  "ts": "2026-12-18T22:36:14Z",
-  "updated_ts": 1797633374
+  "ts": "2026-12-18T22:45:03Z",
+  "updated_ts": 1797633903
  },
  "probe": {
   "auth_error": null,
   "auth_ok": true,
   "auth_status": 200,
-  "balance_cents": 498667,
+  "balance_cents": 498615,
   "base": "https://external-api.demo.kalshi.co",
   "error": null,
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-18T22:36:13Z"
+  "ts": "2026-12-18T22:45:01Z"
  },
  "rejected": 10,
  "run": {
@@ -115,13 +148,13 @@
    "fills_adopted": 0,
    "fills_fetch": {
     "error": null,
-    "fetched": 76,
+    "fetched": 79,
     "ok": true
    },
    "orders_adopted": 0,
    "orders_fetch": {
     "error": null,
-    "fetched": 63,
+    "fetched": 66,
     "ok": true
    },
    "total_adopted": 0
@@ -138,6 +171,6 @@
   "strategy": "data/strategies/kalshi_jump_reversion_v2.json"
  },
  "strategy_id": "kalshi_jump_reversion_v2",
- "trades_total": 72,
+ "trades_total": 75,
  "won": 3
 }
