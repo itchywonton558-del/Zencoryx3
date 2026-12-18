@@ -1,16 +1,16 @@
-# E6-3 (arena/e6a93597): credential-free demo-execution cycles + settlement polls.
+# E6-3 (arena/e6a93597): demo-execution cycles + resolution observation polls.
 #
-# Why this file exists instead of editing bd3765a1-relay.yml: that workflow's
-# commit step pushes to arena/bd3765a1-zencoryx3 (a dead session's branch);
-# this session's evidence must land on arena/e6a93597-zencoryx3. No credentials
-# here of any kind — the Supabase edge function holds the Kalshi key in XV3_*
-# secrets, and this workflow only hits the public function URL.
+# Security takeover (arena-39c0422e): execute uses authenticated POST through
+# tools/demo_relay_evidence.py. Every cycle first sends dry_run=1 in BOTH the
+# query (old deployed contract) and JSON body (hardened contract). A live POST is
+# attempted only when the deployed response proves token auth, the frozen strategy
+# hash, demo account/read gates, and a dry run without an order response. The old
+# GET-only deployment therefore fails closed to a local refusal, never a live order.
 #
-# Contract note: the DEPLOYED function (v16) is GET-only for execute
-# (bd3765a1-era code). The hardened source in supabase/functions/.../index.ts
-# requires POST — when REQ-E6-02 (redeploy of the rebuilt bundle.ts) lands,
-# switch the curl below to: -X POST -H 'content-type: application/json'
-# -d '{"dry_run":true}' (or {"dry_run":false} for live). The mode logic stays.
+# The Supabase function holds the Kalshi key in XV3_* secrets. This workflow receives
+# only RELAY_TOKEN from GitHub Actions secrets; the token is never logged or committed.
+# Public exchange results are recorded as context, not official-final settlement:
+# realized PnL remains blank until verified fills and official finals are supplied.
 name: e6a93597 relay execute
 
 on:
@@ -26,17 +26,18 @@ on:
         description: "max DK fetches for this cycle (1-3)"
         required: false
         default: "1"
+        type: choice
+        options: ["1", "2", "3"]
   schedule:
     # GitHub runs schedules on the default branch, so both crons fire only
     # after the integration PRs merge to main.
-    #  :23 hourly  -> settlement poll (read-only, never places orders).
-    #  :47 every 2h -> autonomous XVENUE_ML_v1 cycle (user mandate: fully
-    #    automated demo trading with no manual input). The deployed engine's
-    #    frozen gates decide: it places at most one sized order per cycle
-    #    only when the DK-vs-Kalshi edge clears the preregistered threshold
-    #    after devig+fees, and fail-closes (ordered:null) on any missing
-    #    signal, render failure, cap breach or balance error. Evidence is
-    #    committed verbatim every cycle either way.
+    #  :23 hourly  -> public resolution observation (read-only; official-final
+    #    settlement and realized PnL remain withheld until independently verified).
+    #  :47 every 2h -> autonomous, preflight-gated XVENUE_ML_v1 cycle. The deployed
+    #    engine places at most one sized order only when the DK-vs-Kalshi edge clears
+    #    the preregistered threshold after devig+fees and every deployment/account/
+    #    signal gate passes. Missing auth proof, signal, render, cap or balance evidence
+    #    fails closed. Evidence is committed every cycle either way.
     - cron: "23 * * * *"
     - cron: "47 */2 * * *"
 
@@ -182,34 +183,25 @@ jobs:
           print("wrote", path)
           PY
 
-      - name: Call relay execute (GET = deployed v16 contract; no credentials)
+      - name: Call relay execute (authenticated POST + dry preflight)
         if: steps.mode.outputs.mode != 'settle' && steps.mode.outputs.mode != 'probe_dk' && steps.mode.outputs.mode != 'probe_vercel'
         env:
           MODE: ${{ steps.mode.outputs.mode }}
           MAXF: ${{ inputs.max }}
+          RELAY_TOKEN: ${{ secrets.RELAY_TOKEN || secrets.DEMO_RELAY_TOKEN || secrets.XV3_RELAY_TOKEN }}
         run: |
-          set -uo pipefail
-          BASE="https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
-          if [ "$MODE" = "dry" ]; then
-            URL="${BASE}?action=execute&max=${MAXF}&dry_run=1"
-          else
-            # live: deployed contract places an order when every frozen gate passes
-            URL="${BASE}?action=execute&max=${MAXF}"
-          fi
-          echo "GET $URL"
-          CODE=$(curl -sS --max-time 240 -o relay_result.json -w '%{http_code}' "$URL" || echo 000)
-          echo "$CODE" > relay_http.txt
-          echo "http_code=$CODE"
-          head -c 4000 relay_result.json || true
-          echo ""
+          set -euo pipefail
+          python3 tools/demo_relay_evidence.py cycle \
+            --mode "$MODE" --max "${MAXF:-1}" --output-dir .
 
-      - name: Poll public market results + write evidence (verbatim, no inference)
+      - name: Observe public results + write fail-closed evidence (no inferred fills or settlement)
         env:
           MODE: ${{ steps.mode.outputs.mode }}
         run: |
           set -euo pipefail
           python3 - << 'PY'
           import glob, json, os, time, urllib.request
+          from tools.demo_relay_evidence import accepted_order, derive_gross_pnl
 
           MODE = os.environ["MODE"]
           BASE = "https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo"
@@ -223,6 +215,21 @@ jobs:
               "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "channel": "e6a93597-relay.yml",
           }
+          for field, filename in (
+              ("relay_preflight", "relay_preflight.json"),
+              ("execution_gate", "relay_gate.json"),
+              ("cycle_summary", "relay_cycle_summary.json"),
+          ):
+              try:
+                  with open(filename) as fh:
+                      out[field] = json.load(fh)
+              except FileNotFoundError:
+                  pass
+          try:
+              with open("relay_result_role.txt") as fh:
+                  out["relay_result_role"] = fh.read().strip()
+          except FileNotFoundError:
+              pass
 
           relay = None
           if MODE in ("dry", "live"):
@@ -238,56 +245,53 @@ jobs:
               except Exception as exc:  # transport failure: record, never invent
                   out["relay_result_error"] = str(exc)
 
-          # Every xv1 order this session has ever seen (this run + prior files).
+          # Count only accepted live orders with matching exchange echoes. Dry
+          # candidates, local refusals and rejected orders are not performance.
           orders = {}
           for path in sorted(glob.glob("data/demo_exec/e6a93597_dispatch_*.json")):
               try:
-                  doc = json.load(open(path))
+                  with open(path) as fh:
+                      doc = json.load(fh)
               except Exception:
                   continue
-              rr = doc.get("relay_result") or {}
-              o = rr.get("ordered")
-              if isinstance(o, dict) and o.get("ticker"):
-                  orders[o["ticker"]] = {
-                      "price": o.get("price"), "size": o.get("size"), "kind": o.get("kind"),
-                      "client_order_id": o.get("client_order_id"), "first_seen": path,
-                  }
+              entry = accepted_order(doc)
+              if entry:
+                  entry["first_seen"] = path
+                  orders.setdefault(entry["client_order_id"], entry)
           if isinstance(relay, dict):
-              o = relay.get("ordered")
-              if isinstance(o, dict) and o.get("ticker"):
-                  orders.setdefault(o["ticker"], {
-                      "price": o.get("price"), "size": o.get("size"), "kind": o.get("kind"),
-                      "client_order_id": o.get("client_order_id"), "first_seen": "this_run",
-                  })
+              entry = accepted_order({"mode": MODE, "relay_result": relay})
+              if entry:
+                  entry["first_seen"] = "this_run"
+                  orders.setdefault(entry["client_order_id"], entry)
 
           polls = []
-          for ticker, entry in orders.items():
+          for client_order_id, entry in orders.items():
               from urllib.parse import quote
+              ticker = entry["ticker"]
               url = f"{BASE}?action=market&ticker={quote(ticker)}"
-              rec = {"ticker": ticker, "entry": entry}
+              rec = {"ticker": ticker, "client_order_id": client_order_id, "entry": entry}
               try:
                   with urllib.request.urlopen(url, timeout=30) as resp:
                       rec["http"] = resp.status
                       rec["market"] = json.loads(resp.read().decode())
               except Exception as exc:
                   rec["error"] = str(exc)
-              m = rec.get("market") or {}
-              result = str(m.get("result") or "").lower()
-              rec["settled"] = result in ("yes", "no")
-              if rec["settled"]:
-                  try:
-                      price = float(entry["price"])
-                      size = float(entry["size"])
-                      win = (str(entry.get("kind")) == "YES" and result == "yes") or \
-                            (str(entry.get("kind")) == "NO" and result == "no")
-                      # gross of fees; derived from verbatim entry + result only
-                      rec["pnl_usd_gross_derived"] = round(size * ((1 - price) if win else -price), 4)
-                      rec["pnl_basis"] = "gross of fees; size*(1-price) on win else -size*price"
-                  except Exception as exc:
-                      rec["pnl_error"] = str(exc)
+              payload = rec.get("market") or {}
+              market = payload.get("market") if isinstance(payload, dict) else None
+              if not isinstance(market, dict):
+                  market = payload if isinstance(payload, dict) else {}
+              result = str(market.get("result") or "").lower()
+              rec["exchange_result"] = result or None
+              rec["exchange_resolved"] = result in ("yes", "no")
+              # Exchange resolution alone is not the requested official-final
+              # verification, and an accepted order is not a verified fill.
+              rec["settled"] = False
+              rec["settlement_status"] = "withheld_official_final_not_verified"
+              rec["pnl_evidence"] = derive_gross_pnl(entry, None)
               polls.append(rec)
           out["settlement_poll"] = polls
           out["orders_tracked"] = len(orders)
+          out["orders_tracking_basis"] = "accepted live orders only; not fills or realized PnL"
 
           write = MODE in ("dry", "live") or polls
           if not write:
@@ -299,8 +303,9 @@ jobs:
           with open(path, "w") as fh:
               json.dump(out, fh, indent=1)
               fh.write("\n")
-          print("wrote", path, "orders_tracked=", len(orders),
-                "settled=", sum(1 for p in polls if p.get("settled")))
+          print("wrote", path, "accepted_orders_tracked=", len(orders),
+                "exchange_resolved=", sum(1 for p in polls if p.get("exchange_resolved")),
+                "officially_settled=0 (verification required)")
           PY
 
       - name: Commit evidence [skip ci]
@@ -308,11 +313,11 @@ jobs:
           set -euo pipefail
           git config user.name "e6a93597-relay-bot"
           git config user.email "e6a93597@users.noreply.github.com"
-          git add data/demo_exec/ || true
+          git add data/demo_exec/
           if git diff --cached --quiet; then
             echo "no evidence changes to commit"
             exit 0
           fi
           git commit -m "data: e6a93597 relay cycle ${{ github.run_id }} (${{ steps.mode.outputs.mode }}) [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

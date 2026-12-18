@@ -1,0 +1,73 @@
+{
+  "definition": {
+    "official_manual_review_sources": {
+      "draftkings_sportsbook": "https://sportsbook.draftkings.com/",
+      "ncaa_men_scoreboard": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+      "ncaa_men_stats": "https://www.ncaa.com/stats/basketball-men/d1/current",
+      "ncaa_women_scoreboard": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+      "ncaa_women_stats": "https://www.ncaa.com/stats/basketball-women/d1/current"
+    },
+    "purpose": "Discovery-stage NCAA Division I men's and women's basketball spread estimator using player-level minutes and points. This revision addresses the v1 finding that its two score-only estimators produced essentially identical out-of-sample errors. No profitability or independent-error claim is made.",
+    "settlement": {
+      "final_marker": "status=FINAL; scoreboard, gamecenter and boxscore agree; home/away period scores sum to the final; player points aggregate to the official team final for any team-game used by estimator B.",
+      "rule": "For research, target margin is official final home points minus away points after overtime. Any eventual wager settles from the exact market's published settlement terms and official final score; push, void, postponement and cancellation handling follows the market rules, not a model approximation.",
+      "source": "NCAA official scoreboard, gamecenter and boxscore. Every player-log source URL/hash must match the game's verified boxscore record.",
+      "void_rule": "Reject non-final, unverified, mismatched-source or player-points-incomplete observations from model B. Keep the official score row separate and report rejects."
+    },
+    "signal": {
+      "estimator_a": "Carry forward ncaab_game_lines_v1's opponent-adjusted margin rating: subtract the fixed measured home offset from every prior margin; 40 Jacobi updates; five-equivalent-game zero prior.",
+      "estimator_b": "Player rotation production model: use each team's latest five clean, prior-date verified team boxscores; require at least three clean team games. For each player with at least three observed rows in that window, compute points-per-minute shrunk toward the team's combined points/minutes rate with 50 prior minutes. Project each player's recent mean minutes, normalize the eligible rotation to the mean total player minutes observed in those clean prior team boxscores, and sum projected minutes × shrunk points/minute. Rank the top eight players by recent minutes and report their share separately from the replacement pool. If a verified official OUT list is supplied, remove only those named players and reallocate their minutes proportionally over remaining eligible player minute shares; the projected team-minute target remains the prior-window observed mean. Do not infer OUT from a missing row. No injury/availability source is currently present, so no OUT scenario is applied and no current projection is published.",
+      "home_court": "Use the same prior-only measured home-win rate and robust logistic-scale mapping frozen in v1: p = prior home wins / prior final games; scale = median absolute deviation of prior home margins / ln(3); HCA points = scale × ln(p/(1-p)). No free HCA coefficient. Boundary rates or unavailable scale block a prediction.",
+      "market_prior": "No DraftKings prior until a licensed, timestamped quote source is available; any future prior weight must be fixed using training-only out-of-sample log-loss.",
+      "parlays": "No parlays until OOS joint probabilities, measured correlation and rho-based prices are available.",
+      "primary_confidence": "Absolute difference between A and B spread estimates in points, shown alongside measured OOS residual correlation. A small difference is agreement, not a calibrated probability. The two feature paths still share official game outcomes and are not assumed statistically independent.",
+      "spread_convention": "Home spread estimate is expected final home points minus final away points; positive means the home team is favored.",
+      "total": "A total may be estimated only as shared possessions × (home PPP + away PPP), with official provenance for possessions and both PPPs. This player-minute estimator does not create a total; do not convert player points-per-minute to an unverified possession rate or use a points-per-game fallback."
+    },
+    "thresholds": {
+      "bootstrap_replicates": 4000,
+      "estimator_iterations": 40,
+      "familywise_alpha": 0.05,
+      "familywise_comparisons": 4,
+      "luck_measurement_rule": "At least 80% of teams need five or more OOS residuals, otherwise the luck gate is not evaluable.",
+      "luck_outlier_rule": "Per-team signed OOS residual z-score uses a two-sided normal-reference p-value and Bonferroni correction over measurable teams; adjusted p < 0.05 blocks promotion.",
+      "max_positive_mae_improvement_share_by_single_team": 0.25,
+      "minimum_distinct_calendar_week_blocks": 20,
+      "minimum_out_of_sample_games_for_skill_gate": 500,
+      "minimum_player_rows_per_recent_window": 3,
+      "minimum_prior_clean_team_games": 3,
+      "minimum_prior_league_games": 100,
+      "minimum_share_of_teams_with_measurable_luck_z": 0.8,
+      "minimum_team_residual_games_for_luck_z": 5,
+      "player_minute_shrinkage_prior": 50,
+      "player_rotation_window_team_games": 5,
+      "prior_games_for_team_shrinkage": 5,
+      "profitability_rule": "Not evaluable until authorized DraftKings quotes, exact settlement rules, fees and executable prices are archived. No strategy may rank as profitable without that evidence.",
+      "skill_rule": "The familywise one-sided lower bound for MAE improvement over the pinned home-advantage-only baseline must exceed zero, both chronological halves must be nonnegative, no team may be an adjusted luck outlier, at least 80% of team z-scores must be measurable, no team may contribute more than 25% of positive improvement, and residual correlation must be reported rather than assumed away.",
+      "team_concentration_rule": "No single team may account for more than 25% of positive absolute-error improvement against the baseline.",
+      "team_minutes_target_method": "mean sum of player minutes in the clean prior team boxscores; no fixed 200-minute constant",
+      "top_rotation_players": 8
+    },
+    "universe": {
+      "competitions": "NCAA Division I finals with scoreboard, gamecenter and boxscore provenance; men's and women's data remain separate.",
+      "data_source": "Estimator A uses official final scores. Estimator B uses per-player points/minutes from NCAA boxscores only when player-row URL and SHA-256 match that game's verified boxscore and player points sum exactly to both official team finals.",
+      "future_games": "No future projection unless every schedule row has an official URL, row-level retrieval timestamp and payload SHA-256, plus a current availability source. Missing fields block publication.",
+      "prediction_cutoff": "Only official finals and player boxscore rows strictly earlier than the target game date may enter fitting. All games on a target date are held out together.",
+      "sports": [
+        "NCAAB-M",
+        "NCAAB-W"
+      ]
+    },
+    "validation": {
+      "baseline": "Prior-only home-advantage-only spread using the measured home-win-rate mapping.",
+      "data_class": "Historical official-results replay; no live quotes, no current slate picks, no account orders, no profitability statement.",
+      "evaluation": "Expanding-window walk-forward by date; no same-day leakage. Keep v1 results immutable as a separate discovery run; v2 is exploratory because it uses the same historical season archive after v1 was inspected.",
+      "ranking": "Research rank only after all preregistered skill gates pass. Profit/reward eligibility additionally requires authorized timestamped DraftKings quotes, fee-inclusive edge, correct settlement, and portfolio risk gates.",
+      "uncertainty": "Paired weekly-block bootstrap of absolute-error improvement with familywise correction over four league/model cells."
+    }
+  },
+  "frozen_at": "2026-12-18T22:39:09Z",
+  "revision": 0,
+  "sha256": "5863cbf946b1a8a085a8b49b4b2b9da694240c058ecab156f06244fa38ff1508",
+  "strategy_id": "ncaab_game_lines_v2"
+}

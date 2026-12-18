@@ -1,7 +1,7 @@
 name: Props board (9-of-10 evidence)
 
-# Rebuilds docs/data/props_board.json from the two observed inputs already committed
-# by their own collectors:
+# Rebuilds docs/data/props_board.json and its derived docs/data/live_console.json
+# from the observed inputs already committed by their own collectors:
 #   * docs/data/kalshi_sports.json  — LIVE Kalshi demo capture (strikes + books)
 #   * data/game_logs/<league>/*.jsonl — OBSERVED per-player logs from official box scores
 #
@@ -20,8 +20,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: props-board-${{ github.ref }}
-  cancel-in-progress: true
+  # Shared with kalshi_sports.yml: capture + props + console publish atomically.
+  group: derived-views-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -49,6 +50,14 @@ jobs:
       - name: Validate the board (fail closed)
         run: python scripts/build_props_board.py --check
 
+      - name: Verify committed board references the exact capture bytes
+        run: python scripts/build_props_board.py --check-committed
+
+      - name: Rebuild the live console with the same props snapshot
+        run: |
+          python scripts/build_live_console.py
+          python -m pytest tests/test_live_console.py -q
+
       - name: Independent row audit — every row sourced or flagged
         run: |
           python - <<'PY'
@@ -67,7 +76,7 @@ jobs:
         run: npm install --no-save --no-audit --no-fund jsdom
 
       - name: Pages render cleanly
-        run: node tools/smoke_pages.mjs props-board.html props.html
+        run: node tools/smoke_pages.mjs props-board.html props.html live-console.html
 
       - name: Summarise (job log + step summary)
         if: always()
@@ -92,7 +101,7 @@ jobs:
         run: |
           git config user.name "zencoryx-props-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/props_board.json
+          git add docs/data/props_board.json docs/data/live_console.json
           if git diff --cached --quiet; then
             echo "board identical to the committed document; nothing to do"
             exit 0
