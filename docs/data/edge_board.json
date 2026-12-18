@@ -2,7 +2,7 @@
  "schema": "edge-board/1",
  "version": "1.0.0",
  "data_class": "OBSERVED-LIVE",
- "generated_at": "2026-12-18T01:28:55Z",
+ "generated_at": "2026-12-18T01:32:34Z",
  "capture": {
   "path": "docs/data/kalshi_sports.json",
   "generated_at": "2026-12-18T01:26:27Z",
@@ -10,7 +10,7 @@
   "sha256": "b3a0482e270e67109818ea90852ce85700b8d5a2fcf7f99881cc97613995bc12",
   "freshness": {
    "generated_at": "2026-12-18T01:26:27Z",
-   "age_minutes": 2.47,
+   "age_minutes": 6.12,
    "limit_minutes": 90.0,
    "fresh": true,
    "verdict": "fresh"
@@ -32,28 +32,28 @@
   "data_class": "RECORDED-REPLAY",
   "k_strategies": 7,
   "inputs": {
-   "sha256": "95767c47ec97708584fb205fb64d21150a305a920b546b1666f9f7ce126c6768",
+   "sha256": "baeeae18ceb024f89af755091ad8cff6a1e1409863f10b2ec8348a0d7e666065",
    "parts": {
-    "data/site/kalshi/ticks.jsonl": "b0955ac28caeced165f4ecc8031a93c62c15e0375ff015372f78e7c8e7056cef",
-    "data/marketlab/resolutions.json": "4ef5877d44e63d6d436cb8876433a3c69d3f523686ddb9941091f92a8382d712",
+    "data/site/kalshi/ticks.jsonl": "456c0f2d2894a7d1b16ffe246225e17aadbba6e9dcbb4fc191de83cdad9ee845",
+    "data/marketlab/resolutions.json": "df5d9e0e7637e15fdfe71d8dffa43a7225758bd67f6894b8ad9e036929a4ebd5",
     "candles": {
-     "files": 308,
-     "names_sha256": "a09393add01539983a7589ee404f3c641d76f7412b4fe34de506d8d193cdd97a"
+     "files": 320,
+     "names_sha256": "491679254964da2636a3ca3eb551da0d1a8e32d0d580322395b05f7f369176f2"
     }
    }
   },
   "series_stats": {
-   "points_total": 11088,
-   "points_dropped_no_price": 4034,
-   "tickers": 3880,
-   "tickers_multi_point": 991,
+   "points_total": 12186,
+   "points_dropped_no_price": 4190,
+   "tickers": 4480,
+   "tickers_multi_point": 1309,
    "by_source": {
-    "snapshot_30m": 9139,
-    "candlestick_60m": 1949,
+    "snapshot_30m": 10204,
+    "candlestick_60m": 1982,
     "candlestick_1m": 0
    },
-   "resolved_tickers": 134,
-   "built_at": "2026-12-18T01:28:55Z"
+   "resolved_tickers": 135,
+   "built_at": "2026-12-18T01:32:34Z"
   },
   "expanded_topics": {
    "eb_jump_fade_sports_v1": [
@@ -476,12 +476,12 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 160,
+   "n_trades": 161,
    "n_graded": 63,
-   "n_open": 97,
-   "net_pnl_cents": -937.77,
-   "staked_cents": 2272.0,
-   "roi": -0.412751,
+   "n_open": 98,
+   "net_pnl_cents": -908.14,
+   "staked_cents": 2241.0,
+   "roi": -0.405239,
    "win_rate": 0.2222,
    "gates": {
     "G1_sample": {
@@ -490,26 +490,26 @@
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -937.77c <= 0 after fees"
+     "detail": "net -908.14c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1590.11c <= 0"
+     "detail": "95% CI lower bound -1552.61c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -329.6c, second -608.2c — one half negative"
+     "detail": "first -389.1c, second -519.1c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic ATPCHALLENGERMATCH carries 48% of positive PnL (<= 80%)"
+     "detail": "top topic ATPCHALLENGERMATCH carries 50% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1738.57
+    "bonferroni_lb": -1724.93
    },
    "expanded_topics": null
   },
@@ -527,40 +527,40 @@
     "longshot_ask_cents": 15.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 821,
-   "n_graded": 77,
-   "n_open": 744,
-   "net_pnl_cents": 197.78,
-   "staked_cents": 7274.9,
-   "roi": 0.027187,
-   "win_rate": 0.974,
+   "n_trades": 960,
+   "n_graded": 79,
+   "n_open": 881,
+   "net_pnl_cents": 204.31,
+   "staked_cents": 7467.9,
+   "roi": 0.027358,
+   "win_rate": 0.9747,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "77 graded >= 30"
+     "detail": "79 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "pass",
-     "detail": "net +197.78c > 0 after fees"
+     "detail": "net +204.31c > 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -105.21c <= 0"
+     "detail": "95% CI lower bound -101.31c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -35.4c, second +233.2c — one half negative"
+     "detail": "first -34.5c, second +238.8c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXINXU carries 25% of positive PnL (<= 80%)"
+     "detail": "top topic KXINXU carries 24% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -205.02
+    "bonferroni_lb": -197.71
    },
    "expanded_topics": null
   },
@@ -579,12 +579,12 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 128,
+   "n_trades": 129,
    "n_graded": 49,
-   "n_open": 79,
-   "net_pnl_cents": -689.24,
-   "staked_cents": 1737.0,
-   "roi": -0.396799,
+   "n_open": 80,
+   "net_pnl_cents": -659.61,
+   "staked_cents": 1706.0,
+   "roi": -0.386641,
    "win_rate": 0.2245,
    "gates": {
     "G1_sample": {
@@ -593,26 +593,26 @@
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -689.24c <= 0 after fees"
+     "detail": "net -659.61c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1284.22c <= 0"
+     "detail": "95% CI lower bound -1257.00c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -64.1c, second -625.2c — one half negative"
+     "detail": "first +13.1c, second -672.7c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic NBAPTS carries 73% of positive PnL (<= 80%)"
+     "detail": "top topic NBAPTS carries 74% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1425.76
+    "bonferroni_lb": -1411.76
    },
    "expanded_topics": null
   },
@@ -632,39 +632,39 @@
    },
    "post_hoc_variant_note": null,
    "n_trades": 207,
-   "n_graded": 74,
-   "n_open": 133,
-   "net_pnl_cents": -390.54,
-   "staked_cents": 5320.0,
-   "roi": -0.07341,
-   "win_rate": 0.6757,
+   "n_graded": 72,
+   "n_open": 135,
+   "net_pnl_cents": -348.59,
+   "staked_cents": 5181.0,
+   "roi": -0.067282,
+   "win_rate": 0.6806,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "74 graded >= 30"
+     "detail": "72 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -390.54c <= 0 after fees"
+     "detail": "net -348.59c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1167.28c <= 0"
+     "detail": "95% CI lower bound -1084.52c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -292.7c, second -97.8c — one half negative"
+     "detail": "first -208.5c, second -140.1c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXINXU carries 54% of positive PnL (<= 80%)"
+     "detail": "top topic KXINXU carries 59% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1348.02
+    "bonferroni_lb": -1266.98
    },
    "expanded_topics": null
   },
@@ -684,39 +684,39 @@
    },
    "post_hoc_variant_note": "Universe variant of marketlab/jump_fade_v1 chosen AFTER seeing v1's recorded results (-400.51c, topics split in both directions). Selection risk applies; Bonferroni k counts all 7 strategies.",
    "n_trades": 111,
-   "n_graded": 38,
-   "n_open": 73,
-   "net_pnl_cents": -185.6,
-   "staked_cents": 1342.0,
-   "roi": -0.138301,
-   "win_rate": 0.3158,
+   "n_graded": 37,
+   "n_open": 74,
+   "net_pnl_cents": -188.39,
+   "staked_cents": 1245.0,
+   "roi": -0.151317,
+   "win_rate": 0.2973,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "38 graded >= 30"
+     "detail": "37 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -185.60c <= 0 after fees"
+     "detail": "net -188.39c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -669.20c <= 0"
+     "detail": "95% CI lower bound -669.45c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first +107.0c, second -292.6c — one half negative"
+     "detail": "first +104.2c, second -292.6c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic ATPCHALLENGERMATCH carries 48% of positive PnL (<= 80%)"
+     "detail": "top topic ATPCHALLENGERMATCH carries 50% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -794.2
+    "bonferroni_lb": -782.52
    },
    "expanded_topics": [
     "ATPCHALLENGERMATCH",
@@ -829,9 +829,9 @@
     "longshot_ask_cents": 15.0
    },
    "post_hoc_variant_note": "Variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results (+60.14c raw, G3/G4 fail). Selection risk is real: this family's Bonferroni k counts all 7 strategies, and any positive result must still clear G3-G5 and accumulate out-of-sample data before promotion.",
-   "n_trades": 755,
+   "n_trades": 894,
    "n_graded": 54,
-   "n_open": 701,
+   "n_open": 840,
    "net_pnl_cents": 44.17,
    "staked_cents": 5139.0,
    "roi": 0.008595,
@@ -975,40 +975,40 @@
     "longshot_ask_cents": 10.0
    },
    "post_hoc_variant_note": "Threshold variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results. Selection risk applies; Bonferroni k counts all 7 strategies.",
-   "n_trades": 586,
-   "n_graded": 72,
-   "n_open": 514,
-   "net_pnl_cents": 51.12,
-   "staked_cents": 6930.9,
-   "roi": 0.007376,
-   "win_rate": 0.9722,
+   "n_trades": 683,
+   "n_graded": 74,
+   "n_open": 609,
+   "net_pnl_cents": 57.65,
+   "staked_cents": 7123.9,
+   "roi": 0.008092,
+   "win_rate": 0.973,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "72 graded >= 30"
+     "detail": "74 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "pass",
-     "detail": "net +51.12c > 0 after fees"
+     "detail": "net +57.65c > 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -252.53c <= 0"
+     "detail": "95% CI lower bound -247.99c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -107.7c, second +158.8c — one half negative"
+     "detail": "first -104.9c, second +162.6c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXINXU carries 26% of positive PnL (<= 80%)"
+     "detail": "top topic KXINXU carries 25% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -348.01
+    "bonferroni_lb": -347.94
    },
    "expanded_topics": null
   }
@@ -1156,17 +1156,17 @@
      "entry_side": "yes",
      "entry_ask_cents": 97.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 97.0,
-      "win_leg_cents": 2.922,
-      "lose_leg_cents": 2.522,
+      "win_leg_cents": 2.9241,
+      "lose_leg_cents": 2.4541,
       "fee_cents": 0.21,
-      "ev_cents": 0.19
+      "ev_cents": 0.26
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -1176,7 +1176,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -1187,7 +1187,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV +0.19c < 1.0c at ask 97c (pooled win rate 97%, n=77)"
+       "detail": "measured EV +0.26c < 1.0c at ask 97c (pooled win rate 97%, n=79)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -1206,17 +1206,17 @@
      "entry_side": "no",
      "entry_ask_cents": 14.0,
      "ev": {
-      "p_win": 0.6757,
+      "p_win": 0.6806,
       "entry_ask_cents": 14.0,
-      "win_leg_cents": 58.1102,
-      "lose_leg_cents": 4.5402,
+      "win_leg_cents": 58.5316,
+      "lose_leg_cents": 4.4716,
       "fee_cents": 0.85,
-      "ev_cents": 52.72
+      "ev_cents": 53.21
      },
      "measured": {
-      "n_graded": 74,
-      "net_pnl_cents": -390.54,
-      "win_rate": 0.6757,
+      "n_graded": 72,
+      "net_pnl_cents": -348.59,
+      "win_rate": 0.6806,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "fail",
@@ -1226,7 +1226,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -1348.02,
+      "bonferroni_lb": -1266.98,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -1440,17 +1440,17 @@
      "entry_side": "no",
      "entry_ask_cents": 89.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 89.0,
-      "win_leg_cents": 10.714,
-      "lose_leg_cents": 2.314,
+      "win_leg_cents": 10.7217,
+      "lose_leg_cents": 2.2517,
       "fee_cents": 0.69,
-      "ev_cents": 7.71
+      "ev_cents": 7.78
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -1460,7 +1460,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -1568,17 +1568,17 @@
      "entry_side": "yes",
      "entry_ask_cents": 89.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 89.0,
-      "win_leg_cents": 10.714,
-      "lose_leg_cents": 2.314,
+      "win_leg_cents": 10.7217,
+      "lose_leg_cents": 2.2517,
       "fee_cents": 0.69,
-      "ev_cents": 7.71
+      "ev_cents": 7.78
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -1588,7 +1588,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2029,17 +2029,17 @@
      "entry_side": "no",
      "entry_ask_cents": 88.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 88.0,
-      "win_leg_cents": 11.688,
-      "lose_leg_cents": 2.288,
+      "win_leg_cents": 11.6964,
+      "lose_leg_cents": 2.2264,
       "fee_cents": 0.74,
-      "ev_cents": 8.66
+      "ev_cents": 8.73
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2049,7 +2049,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2173,17 +2173,17 @@
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
-      "p_win": 0.9722,
+      "p_win": 0.973,
       "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.9444,
-      "lose_leg_cents": 2.7244,
+      "win_leg_cents": 1.946,
+      "lose_leg_cents": 2.646,
       "fee_cents": 0.14,
-      "ev_cents": -0.92
+      "ev_cents": -0.84
      },
      "measured": {
-      "n_graded": 72,
-      "net_pnl_cents": 51.12,
-      "win_rate": 0.9722,
+      "n_graded": 74,
+      "net_pnl_cents": 57.65,
+      "win_rate": 0.973,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2193,7 +2193,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -348.01,
+      "bonferroni_lb": -347.94,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2204,7 +2204,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.92c < 1.0c at ask 98c (pooled win rate 97%, n=72)"
+       "detail": "measured EV -0.84c < 1.0c at ask 98c (pooled win rate 97%, n=74)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2223,17 +2223,17 @@
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.948,
-      "lose_leg_cents": 2.548,
+      "win_leg_cents": 1.9494,
+      "lose_leg_cents": 2.4794,
       "fee_cents": 0.14,
-      "ev_cents": -0.74
+      "ev_cents": -0.67
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2243,7 +2243,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2254,7 +2254,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.74c < 1.0c at ask 98c (pooled win rate 97%, n=77)"
+       "detail": "measured EV -0.67c < 1.0c at ask 98c (pooled win rate 97%, n=79)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2371,17 +2371,17 @@
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
-      "p_win": 0.9722,
+      "p_win": 0.973,
       "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.9444,
-      "lose_leg_cents": 2.7244,
+      "win_leg_cents": 1.946,
+      "lose_leg_cents": 2.646,
       "fee_cents": 0.14,
-      "ev_cents": -0.92
+      "ev_cents": -0.84
      },
      "measured": {
-      "n_graded": 72,
-      "net_pnl_cents": 51.12,
-      "win_rate": 0.9722,
+      "n_graded": 74,
+      "net_pnl_cents": 57.65,
+      "win_rate": 0.973,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2391,7 +2391,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -348.01,
+      "bonferroni_lb": -347.94,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2402,7 +2402,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.92c < 1.0c at ask 98c (pooled win rate 97%, n=72)"
+       "detail": "measured EV -0.84c < 1.0c at ask 98c (pooled win rate 97%, n=74)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2421,17 +2421,17 @@
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.948,
-      "lose_leg_cents": 2.548,
+      "win_leg_cents": 1.9494,
+      "lose_leg_cents": 2.4794,
       "fee_cents": 0.14,
-      "ev_cents": -0.74
+      "ev_cents": -0.67
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2441,7 +2441,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2452,7 +2452,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.74c < 1.0c at ask 98c (pooled win rate 97%, n=77)"
+       "detail": "measured EV -0.67c < 1.0c at ask 98c (pooled win rate 97%, n=79)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2565,17 +2565,17 @@
      "entry_side": "no",
      "entry_ask_cents": 91.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 91.0,
-      "win_leg_cents": 8.766,
-      "lose_leg_cents": 2.366,
+      "win_leg_cents": 8.7723,
+      "lose_leg_cents": 2.3023,
       "fee_cents": 0.58,
-      "ev_cents": 5.82
+      "ev_cents": 5.89
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2585,7 +2585,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2705,17 +2705,17 @@
      "entry_side": "no",
      "entry_ask_cents": 93.0,
      "ev": {
-      "p_win": 0.9722,
+      "p_win": 0.973,
       "entry_ask_cents": 93.0,
-      "win_leg_cents": 6.8054,
-      "lose_leg_cents": 2.5854,
+      "win_leg_cents": 6.811,
+      "lose_leg_cents": 2.511,
       "fee_cents": 0.46,
-      "ev_cents": 3.76
+      "ev_cents": 3.84
      },
      "measured": {
-      "n_graded": 72,
-      "net_pnl_cents": 51.12,
-      "win_rate": 0.9722,
+      "n_graded": 74,
+      "net_pnl_cents": 57.65,
+      "win_rate": 0.973,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2725,7 +2725,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -348.01,
+      "bonferroni_lb": -347.94,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2751,17 +2751,17 @@
      "entry_side": "no",
      "entry_ask_cents": 93.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 93.0,
-      "win_leg_cents": 6.818,
-      "lose_leg_cents": 2.418,
+      "win_leg_cents": 6.8229,
+      "lose_leg_cents": 2.3529,
       "fee_cents": 0.46,
-      "ev_cents": 3.94
+      "ev_cents": 4.01
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2771,7 +2771,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2895,17 +2895,17 @@
      "entry_side": "no",
      "entry_ask_cents": 97.0,
      "ev": {
-      "p_win": 0.9722,
+      "p_win": 0.973,
       "entry_ask_cents": 97.0,
-      "win_leg_cents": 2.9166,
-      "lose_leg_cents": 2.6966,
+      "win_leg_cents": 2.919,
+      "lose_leg_cents": 2.619,
       "fee_cents": 0.21,
-      "ev_cents": 0.01
+      "ev_cents": 0.09
      },
      "measured": {
-      "n_graded": 72,
-      "net_pnl_cents": 51.12,
-      "win_rate": 0.9722,
+      "n_graded": 74,
+      "net_pnl_cents": 57.65,
+      "win_rate": 0.973,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2915,7 +2915,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -348.01,
+      "bonferroni_lb": -347.94,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2926,7 +2926,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV +0.01c < 1.0c at ask 97c (pooled win rate 97%, n=72)"
+       "detail": "measured EV +0.09c < 1.0c at ask 97c (pooled win rate 97%, n=74)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2945,17 +2945,17 @@
      "entry_side": "no",
      "entry_ask_cents": 97.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 97.0,
-      "win_leg_cents": 2.922,
-      "lose_leg_cents": 2.522,
+      "win_leg_cents": 2.9241,
+      "lose_leg_cents": 2.4541,
       "fee_cents": 0.21,
-      "ev_cents": 0.19
+      "ev_cents": 0.26
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -2965,7 +2965,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -2976,7 +2976,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV +0.19c < 1.0c at ask 97c (pooled win rate 97%, n=77)"
+       "detail": "measured EV +0.26c < 1.0c at ask 97c (pooled win rate 97%, n=79)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -3093,17 +3093,17 @@
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
-      "p_win": 0.9722,
+      "p_win": 0.973,
       "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.9444,
-      "lose_leg_cents": 2.7244,
+      "win_leg_cents": 1.946,
+      "lose_leg_cents": 2.646,
       "fee_cents": 0.14,
-      "ev_cents": -0.92
+      "ev_cents": -0.84
      },
      "measured": {
-      "n_graded": 72,
-      "net_pnl_cents": 51.12,
-      "win_rate": 0.9722,
+      "n_graded": 74,
+      "net_pnl_cents": 57.65,
+      "win_rate": 0.973,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -3113,7 +3113,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -348.01,
+      "bonferroni_lb": -347.94,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -3124,7 +3124,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.92c < 1.0c at ask 98c (pooled win rate 97%, n=72)"
+       "detail": "measured EV -0.84c < 1.0c at ask 98c (pooled win rate 97%, n=74)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -3143,17 +3143,17 @@
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
-      "p_win": 0.974,
+      "p_win": 0.9747,
       "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.948,
-      "lose_leg_cents": 2.548,
+      "win_leg_cents": 1.9494,
+      "lose_leg_cents": 2.4794,
       "fee_cents": 0.14,
-      "ev_cents": -0.74
+      "ev_cents": -0.67
      },
      "measured": {
-      "n_graded": 77,
-      "net_pnl_cents": 197.78,
-      "win_rate": 0.974,
+      "n_graded": 79,
+      "net_pnl_cents": 204.31,
+      "win_rate": 0.9747,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "pass",
@@ -3163,7 +3163,7 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -205.02,
+      "bonferroni_lb": -197.71,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
@@ -3174,7 +3174,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.74c < 1.0c at ask 98c (pooled win rate 97%, n=77)"
+       "detail": "measured EV -0.67c < 1.0c at ask 98c (pooled win rate 97%, n=79)"
       },
       {
        "code": "draftkings_price_unverified",
