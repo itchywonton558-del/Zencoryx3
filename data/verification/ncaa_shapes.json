@@ -1,0 +1,823 @@
+{
+ "captured_at": "2026-12-18T09:52:02Z",
+ "note": "Verbatim structure capture from official ncaa.com pages and the sdataprod.ncaa.com GraphQL endpoint. Raw payloads under data/verification/ncaa_raw/ are size-capped and used to write and test the parsers.",
+ "pages": [
+  {
+   "box_gql": {
+    "error": "",
+    "ok": true,
+    "parsed_summary": {
+     "contest_id": "6652630",
+     "player_rows": 12,
+     "sport_code": "MBB",
+     "status": "F",
+     "teams": [
+      "IU Indy",
+      "Judson (IL)"
+     ]
+    },
+    "sha256": "49bab27b939152d90d8d185af08a55bba4ea0ee431c68f956d1848585e20eb2c",
+    "url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652630%22%7D"
+   },
+   "bytes": 113307,
+   "dated": {
+    "bytes": 111476,
+    "error": "",
+    "island": {
+     "initial_games": 16,
+     "scoreboard_keys": [
+      "calendar",
+      "calendarYear",
+      "conferencesDataUrl",
+      "contestsDataUrl",
+      "currentDate",
+      "division",
+      "initialConferences",
+      "initialGames",
+      "scheduleDataUrl",
+      "seasonYear",
+      "sortByTop25",
+      "sportCode"
+     ],
+     "settings_keys": [
+      "activate",
+      "ajaxPageState",
+      "ajaxTrustedUrl",
+      "casablanca_analytics",
+      "casablanca_draco_dfp",
+      "cdx",
+      "core",
+      "countdown_time",
+      "dalton",
+      "daltonModal",
+      "datadogRum",
+      "json",
+      "liveSchedule",
+      "ncaaLegalBanner",
+      "path",
+      "pluralDelimiter",
+      "scoreboard",
+      "scoreboardWidget",
+      "subnav",
+      "suppressDeprecationErrors",
+      "user"
+     ],
+     "states": [
+      "F"
+     ]
+    },
+    "ok": true,
+    "raw_bytes": 111476,
+    "raw_capped": false,
+    "raw_file": "data/verification/ncaa_raw/ncaab_m_scoreboard_2026-12-14.html",
+    "raw_sha256": "f5ae5d41632c8b6e0a62a6602db5171ed58f0024b1be07d6b2e0bb97366290a0",
+    "sample_final": {
+     "__typename": "Contest",
+     "bracketId": null,
+     "broadcasterId": null,
+     "broadcasterName": null,
+     "championshipGame": null,
+     "championshipId": null,
+     "contestClock": "",
+     "contestId": 6653164,
+     "currentPeriod": "FINAL",
+     "finalMessage": "FINAL",
+     "gameState": "F",
+     "hasStartTime": true,
+     "isChampionship": false,
+     "liveVideos": [],
+     "roundDescription": "",
+     "roundNumber": null,
+     "source": "ORG-SPORTS",
+     "sportUrl": "basketball-men",
+     "stage": 1,
+     "startDate": "12/14/2026",
+     "startTime": "11:00",
+     "startTimeEpoch": 1797264000,
+     "statusCodeDisplay": "final",
+     "tba": false,
+     "teams": [
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "metro",
+       "isHome": true,
+       "isWinner": false,
+       "name10Char": "",
+       "name6Char": "SACHRT",
+       "name8Char": "",
+       "nameShort": "Sacred Heart",
+       "score": 85,
+       "seed": null,
+       "seoname": "sacred-heart",
+       "teamRank": null
+      },
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "asun",
+       "isHome": false,
+       "isWinner": true,
+       "name10Char": "",
+       "name6Char": "QUENNC",
+       "name8Char": "",
+       "nameShort": "Queens (NC)",
+       "score": 89,
+       "seed": null,
+       "seoname": "queens-nc",
+       "teamRank": null
+      }
+     ],
+     "url": "/game/6653164"
+    },
+    "sha256": "f5ae5d41632c8b6e0a62a6602db5171ed58f0024b1be07d6b2e0bb97366290a0",
+    "status": 200,
+    "url": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/14/all-conf"
+   },
+   "error": "",
+   "final_url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+   "game_gql": {
+    "error": "",
+    "ok": true,
+    "parsed": {
+     "away_score": 61,
+     "away_team": "Judson (IL)",
+     "contest_id": "6652630",
+     "final_message": "FINAL",
+     "home_score": 122,
+     "home_team": "IU Indy",
+     "is_final": true,
+     "linescores": [
+      {
+       "home": 61,
+       "period": "1",
+       "visit": 39
+      },
+      {
+       "home": 61,
+       "period": "2",
+       "visit": 22
+      }
+     ],
+     "sport_code": "MBB",
+     "start_epoch": 1797534000,
+     "state": "F"
+    },
+    "sha256": "acedea69f5ed261808efbb17343422bb0ffc50b6766f10d786bef9454f865cfb",
+    "url": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652630%22%7D"
+   },
+   "gql_config": {
+    "error": "",
+    "host": "https://sdataprod.ncaa.com",
+    "ok": true,
+    "sha_keys": [
+     "GetGamecenterEventById_web",
+     "GetGamecenterGameById_web",
+     "NCAA_GetGamecenterBoxscoreBaseballById_web",
+     "NCAA_GetGamecenterBoxscoreBasketballById_web",
+     "NCAA_GetGamecenterBoxscoreFieldhockeyById_web",
+     "NCAA_GetGamecenterBoxscoreFootballById_web",
+     "NCAA_GetGamecenterBoxscoreIcehockeyById_web",
+     "NCAA_GetGamecenterBoxscoreLacrosseById_web",
+     "NCAA_GetGamecenterBoxscoreSoccerById_web",
+     "NCAA_GetGamecenterBoxscoreSoftballById_web",
+     "NCAA_GetGamecenterBoxscoreVolleyballById_web",
+     "NCAA_GetGamecenterPbpBasketballById_web",
+     "NCAA_GetGamecenterPbpFootballById_web",
+     "NCAA_GetGamecenterPbpGenericById_web",
+     "NCAA_GetGamecenterScoringSummaryById_web",
+     "NCAA_GetGamecenterTeamStatsBaseballById_web",
+     "NCAA_GetGamecenterTeamStatsBasketballById_web",
+     "NCAA_GetGamecenterTeamStatsFieldhockeyById_web",
+     "NCAA_GetGamecenterTeamStatsFootballById_web",
+     "NCAA_GetGamecenterTeamStatsIcehockeyById_web",
+     "NCAA_GetGamecenterTeamStatsLacrosseById_web",
+     "NCAA_GetGamecenterTeamStatsSoccerById_web",
+     "NCAA_GetGamecenterTeamStatsSoftballById_web",
+     "NCAA_GetGamecenterTeamStatsVolleyballById_web"
+    ]
+   },
+   "island": {
+    "initial_games": 18,
+    "sample_contest": {
+     "__typename": "Contest",
+     "bracketId": null,
+     "broadcasterId": null,
+     "broadcasterName": null,
+     "championshipGame": null,
+     "championshipId": null,
+     "contestClock": "",
+     "contestId": 6652630,
+     "currentPeriod": "FINAL",
+     "finalMessage": "FINAL",
+     "gameState": "F",
+     "hasStartTime": true,
+     "isChampionship": false,
+     "liveVideos": [],
+     "roundDescription": "",
+     "roundNumber": null,
+     "source": "ORG-SPORTS",
+     "sportUrl": "basketball-men",
+     "stage": 1,
+     "startDate": "12/17/2026",
+     "startTime": "14:00",
+     "startTimeEpoch": 1797534000,
+     "statusCodeDisplay": "final",
+     "tba": false,
+     "teams": [
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "horizon",
+       "isHome": true,
+       "isWinner": true,
+       "name10Char": "",
+       "name6Char": "IUINDY",
+       "name8Char": "",
+       "nameShort": "IU Indy",
+       "score": 122,
+       "seed": null,
+       "seoname": "iu-indy",
+       "teamRank": null
+      },
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": null,
+       "isHome": false,
+       "isWinner": false,
+       "name10Char": "",
+       "name6Char": "",
+       "name8Char": "",
+       "nameShort": "Judson (IL)",
+       "score": 61,
+       "seed": null,
+       "seoname": "judson-il",
+       "teamRank": null
+      }
+     ],
+     "url": "/game/6652630"
+    },
+    "scoreboard_keys": [
+     "calendar",
+     "calendarYear",
+     "conferencesDataUrl",
+     "contestsDataUrl",
+     "currentDate",
+     "division",
+     "initialConferences",
+     "initialGames",
+     "scheduleDataUrl",
+     "seasonYear",
+     "sortByTop25",
+     "sportCode"
+    ],
+    "settings_keys": [
+     "activate",
+     "ajaxPageState",
+     "ajaxTrustedUrl",
+     "casablanca_analytics",
+     "casablanca_draco_dfp",
+     "cdx",
+     "core",
+     "countdown_time",
+     "dalton",
+     "daltonModal",
+     "datadogRum",
+     "json",
+     "liveSchedule",
+     "ncaaLegalBanner",
+     "path",
+     "pluralDelimiter",
+     "scoreboard",
+     "scoreboardWidget",
+     "subnav",
+     "suppressDeprecationErrors",
+     "user"
+    ],
+    "states": [
+     "F"
+    ]
+   },
+   "league": "ncaab_m",
+   "ok": true,
+   "raw_bytes": 8035,
+   "raw_capped": false,
+   "raw_file": "data/verification/ncaa_raw/ncaab_m_boxgql_6652630.json",
+   "raw_sha256": "471026ea3f59cc60d6d86d5ef35fe772894eff94c64923b2d37a6782bbc9b160",
+   "sha256": "a15909d5dc0b662066920d061f30906e23b4a7ff3ab1534758b5ecbdce45755e",
+   "status": 200,
+   "url": "https://www.ncaa.com/scoreboard/basketball-men/d1"
+  },
+  {
+   "box_gql": {
+    "error": "",
+    "ok": true,
+    "parsed_summary": {
+     "contest_id": "6648052",
+     "player_rows": 22,
+     "sport_code": "WBB",
+     "status": "F",
+     "teams": [
+      "Stony Brook",
+      "Delaware"
+     ]
+    },
+    "sha256": "57634073e522875542e0dcffe9be0c95a02b5ac6547a4f3ad699075bf4b64a5d",
+    "url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648052%22%7D"
+   },
+   "bytes": 130388,
+   "dated": {
+    "bytes": 113693,
+    "error": "",
+    "island": {
+     "initial_games": 18,
+     "scoreboard_keys": [
+      "calendar",
+      "calendarYear",
+      "conferencesDataUrl",
+      "contestsDataUrl",
+      "currentDate",
+      "division",
+      "initialConferences",
+      "initialGames",
+      "scheduleDataUrl",
+      "seasonYear",
+      "sortByTop25",
+      "sportCode"
+     ],
+     "settings_keys": [
+      "activate",
+      "ajaxPageState",
+      "ajaxTrustedUrl",
+      "casablanca_analytics",
+      "casablanca_draco_dfp",
+      "cdx",
+      "core",
+      "countdown_time",
+      "dalton",
+      "daltonModal",
+      "datadogRum",
+      "json",
+      "liveSchedule",
+      "ncaaLegalBanner",
+      "path",
+      "pluralDelimiter",
+      "scoreboard",
+      "scoreboardWidget",
+      "subnav",
+      "suppressDeprecationErrors",
+      "user"
+     ],
+     "states": [
+      "F"
+     ]
+    },
+    "ok": true,
+    "raw_bytes": 113693,
+    "raw_capped": false,
+    "raw_file": "data/verification/ncaa_raw/ncaab_w_scoreboard_2026-12-14.html",
+    "raw_sha256": "ac0448c9a37c2ffcfecebaad79e15d9c4d5e09e7ccbfda9da9f6da41f97e2567",
+    "sample_final": {
+     "__typename": "Contest",
+     "bracketId": null,
+     "broadcasterId": null,
+     "broadcasterName": null,
+     "championshipGame": null,
+     "championshipId": null,
+     "contestClock": "",
+     "contestId": 6650253,
+     "currentPeriod": "FINAL",
+     "finalMessage": "FINAL",
+     "gameState": "F",
+     "hasStartTime": true,
+     "isChampionship": false,
+     "liveVideos": [],
+     "roundDescription": "",
+     "roundNumber": null,
+     "source": "ORG-SPORTS",
+     "sportUrl": "basketball-women",
+     "stage": 1,
+     "startDate": "12/14/2026",
+     "startTime": "11:00",
+     "startTimeEpoch": 1797264000,
+     "statusCodeDisplay": "final",
+     "tba": false,
+     "teams": [
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "sec",
+       "isHome": true,
+       "isWinner": true,
+       "name10Char": "",
+       "name6Char": "UGA",
+       "name8Char": "",
+       "nameShort": "Georgia",
+       "score": 92,
+       "seed": null,
+       "seoname": "georgia",
+       "teamRank": null
+      },
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "meac",
+       "isHome": false,
+       "isWinner": false,
+       "name10Char": "",
+       "name6Char": "SC ST",
+       "name8Char": "",
+       "nameShort": "South Carolina St.",
+       "score": 46,
+       "seed": null,
+       "seoname": "south-carolina-st",
+       "teamRank": null
+      }
+     ],
+     "url": "/game/6650253"
+    },
+    "sha256": "ac0448c9a37c2ffcfecebaad79e15d9c4d5e09e7ccbfda9da9f6da41f97e2567",
+    "status": 200,
+    "url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/14/all-conf"
+   },
+   "error": "",
+   "final_url": "https://www.ncaa.com/scoreboard/basketball-women/d1",
+   "game_gql": {
+    "error": "",
+    "ok": true,
+    "parsed": {
+     "away_score": 51,
+     "away_team": "Delaware",
+     "contest_id": "6648052",
+     "final_message": "FINAL",
+     "home_score": 65,
+     "home_team": "Stony Brook",
+     "is_final": true,
+     "linescores": [
+      {
+       "home": 13,
+       "period": "1",
+       "visit": 11
+      },
+      {
+       "home": 26,
+       "period": "2",
+       "visit": 12
+      },
+      {
+       "home": 9,
+       "period": "3",
+       "visit": 14
+      },
+      {
+       "home": 17,
+       "period": "4",
+       "visit": 14
+      }
+     ],
+     "sport_code": "WBB",
+     "start_epoch": 1797523200,
+     "state": "F"
+    },
+    "sha256": "a5f06608c430345bb69cdbaa5041246dae28d844be15a8a76c1c168b3b8eec18",
+    "url": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648052%22%7D"
+   },
+   "gql_config": {
+    "error": "",
+    "host": "https://sdataprod.ncaa.com",
+    "ok": true,
+    "sha_keys": [
+     "GetGamecenterEventById_web",
+     "GetGamecenterGameById_web",
+     "NCAA_GetGamecenterBoxscoreBaseballById_web",
+     "NCAA_GetGamecenterBoxscoreBasketballById_web",
+     "NCAA_GetGamecenterBoxscoreFieldhockeyById_web",
+     "NCAA_GetGamecenterBoxscoreFootballById_web",
+     "NCAA_GetGamecenterBoxscoreIcehockeyById_web",
+     "NCAA_GetGamecenterBoxscoreLacrosseById_web",
+     "NCAA_GetGamecenterBoxscoreSoccerById_web",
+     "NCAA_GetGamecenterBoxscoreSoftballById_web",
+     "NCAA_GetGamecenterBoxscoreVolleyballById_web",
+     "NCAA_GetGamecenterPbpBasketballById_web",
+     "NCAA_GetGamecenterPbpFootballById_web",
+     "NCAA_GetGamecenterPbpGenericById_web",
+     "NCAA_GetGamecenterScoringSummaryById_web",
+     "NCAA_GetGamecenterTeamStatsBaseballById_web",
+     "NCAA_GetGamecenterTeamStatsBasketballById_web",
+     "NCAA_GetGamecenterTeamStatsFieldhockeyById_web",
+     "NCAA_GetGamecenterTeamStatsFootballById_web",
+     "NCAA_GetGamecenterTeamStatsIcehockeyById_web",
+     "NCAA_GetGamecenterTeamStatsLacrosseById_web",
+     "NCAA_GetGamecenterTeamStatsSoccerById_web",
+     "NCAA_GetGamecenterTeamStatsSoftballById_web",
+     "NCAA_GetGamecenterTeamStatsVolleyballById_web"
+    ]
+   },
+   "island": {
+    "initial_games": 35,
+    "sample_contest": {
+     "__typename": "Contest",
+     "bracketId": null,
+     "broadcasterId": null,
+     "broadcasterName": null,
+     "championshipGame": null,
+     "championshipId": null,
+     "contestClock": "",
+     "contestId": 6648052,
+     "currentPeriod": "FINAL",
+     "finalMessage": "FINAL",
+     "gameState": "F",
+     "hasStartTime": true,
+     "isChampionship": false,
+     "liveVideos": [],
+     "roundDescription": "",
+     "roundNumber": null,
+     "source": "ORG-SPORTS",
+     "sportUrl": "basketball-women",
+     "stage": 1,
+     "startDate": "12/17/2026",
+     "startTime": "11:00",
+     "startTimeEpoch": 1797523200,
+     "statusCodeDisplay": "final",
+     "tba": false,
+     "teams": [
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "caa",
+       "isHome": true,
+       "isWinner": true,
+       "name10Char": "",
+       "name6Char": "STONY",
+       "name8Char": "",
+       "nameShort": "Stony Brook",
+       "score": 65,
+       "seed": null,
+       "seoname": "stony-brook",
+       "teamRank": null
+      },
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "cusa",
+       "isHome": false,
+       "isWinner": false,
+       "name10Char": "",
+       "name6Char": "DEL",
+       "name8Char": "",
+       "nameShort": "Delaware",
+       "score": 51,
+       "seed": null,
+       "seoname": "delaware",
+       "teamRank": null
+      }
+     ],
+     "url": "/game/6648052"
+    },
+    "scoreboard_keys": [
+     "calendar",
+     "calendarYear",
+     "conferencesDataUrl",
+     "contestsDataUrl",
+     "currentDate",
+     "division",
+     "initialConferences",
+     "initialGames",
+     "scheduleDataUrl",
+     "seasonYear",
+     "sortByTop25",
+     "sportCode"
+    ],
+    "settings_keys": [
+     "activate",
+     "ajaxPageState",
+     "ajaxTrustedUrl",
+     "casablanca_analytics",
+     "casablanca_draco_dfp",
+     "cdx",
+     "core",
+     "countdown_time",
+     "dalton",
+     "daltonModal",
+     "datadogRum",
+     "json",
+     "liveSchedule",
+     "ncaaLegalBanner",
+     "path",
+     "pluralDelimiter",
+     "scoreboard",
+     "scoreboardWidget",
+     "subnav",
+     "suppressDeprecationErrors",
+     "user"
+    ],
+    "states": [
+     "F"
+    ]
+   },
+   "league": "ncaab_w",
+   "ok": true,
+   "raw_bytes": 12872,
+   "raw_capped": false,
+   "raw_file": "data/verification/ncaa_raw/ncaab_w_boxgql_6648052.json",
+   "raw_sha256": "98f8fe84d05d2d979225863b11c10a95b119671e901cf658a7d3a56506c1d5f6",
+   "sha256": "83a72dcff2c7782b76616a3d1cc86f6c04adf2ac843f8da3118146fd89677520",
+   "status": 200,
+   "url": "https://www.ncaa.com/scoreboard/basketball-women/d1"
+  },
+  {
+   "box_gql": {
+    "error": "",
+    "ok": true,
+    "parsed_summary": {
+     "contest_id": "6679716",
+     "player_rows": 27,
+     "sport_code": "MFB",
+     "status": "F",
+     "teams": [
+      "Tulsa",
+      "Kennesaw St."
+     ]
+    },
+    "sha256": "a3144e6911c9e43f1aea9cb2163113243d881c8508730a018af30cd67da4b996",
+    "url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreFootballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22babb939def47c602a6e81af7aa3f6b35197fb1f1b1a2f2b081f3a3e4924be82e%22%7D%7D&variables=%7B%22contestId%22%3A%226679716%22%7D"
+   },
+   "bytes": 136974,
+   "error": "",
+   "final_url": "https://www.ncaa.com/scoreboard/football/fbs",
+   "game_gql": {
+    "error": "",
+    "ok": true,
+    "parsed": {
+     "away_score": 23,
+     "away_team": "Kennesaw St.",
+     "contest_id": "6679716",
+     "final_message": "FINAL",
+     "home_score": 29,
+     "home_team": "Tulsa",
+     "is_final": true,
+     "linescores": [
+      {
+       "home": 7,
+       "period": "1",
+       "visit": 10
+      },
+      {
+       "home": 7,
+       "period": "2",
+       "visit": 7
+      },
+      {
+       "home": 7,
+       "period": "3",
+       "visit": 3
+      },
+      {
+       "home": 8,
+       "period": "4",
+       "visit": 3
+      }
+     ],
+     "sport_code": "MFB",
+     "start_epoch": 1797373800,
+     "state": "F"
+    },
+    "sha256": "1d52ffad88f099489f86d8033b73c7cbb2391d4c6eaf6f2e54addf7d08fe55ce",
+    "url": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226679716%22%7D"
+   },
+   "gql_config": {
+    "error": "",
+    "host": "https://sdataprod.ncaa.com",
+    "ok": true,
+    "sha_keys": [
+     "GetGamecenterEventById_web",
+     "GetGamecenterGameById_web",
+     "NCAA_GetGamecenterBoxscoreBaseballById_web",
+     "NCAA_GetGamecenterBoxscoreBasketballById_web",
+     "NCAA_GetGamecenterBoxscoreFieldhockeyById_web",
+     "NCAA_GetGamecenterBoxscoreFootballById_web",
+     "NCAA_GetGamecenterBoxscoreIcehockeyById_web",
+     "NCAA_GetGamecenterBoxscoreLacrosseById_web",
+     "NCAA_GetGamecenterBoxscoreSoccerById_web",
+     "NCAA_GetGamecenterBoxscoreSoftballById_web",
+     "NCAA_GetGamecenterBoxscoreVolleyballById_web",
+     "NCAA_GetGamecenterPbpBasketballById_web",
+     "NCAA_GetGamecenterPbpFootballById_web",
+     "NCAA_GetGamecenterPbpGenericById_web",
+     "NCAA_GetGamecenterScoringSummaryById_web",
+     "NCAA_GetGamecenterTeamStatsBaseballById_web",
+     "NCAA_GetGamecenterTeamStatsBasketballById_web",
+     "NCAA_GetGamecenterTeamStatsFieldhockeyById_web",
+     "NCAA_GetGamecenterTeamStatsFootballById_web",
+     "NCAA_GetGamecenterTeamStatsIcehockeyById_web",
+     "NCAA_GetGamecenterTeamStatsLacrosseById_web",
+     "NCAA_GetGamecenterTeamStatsSoccerById_web",
+     "NCAA_GetGamecenterTeamStatsSoftballById_web",
+     "NCAA_GetGamecenterTeamStatsVolleyballById_web"
+    ]
+   },
+   "island": {
+    "initial_games": 44,
+    "sample_contest": {
+     "__typename": "Contest",
+     "bracketId": null,
+     "broadcasterId": null,
+     "broadcasterName": null,
+     "championshipGame": null,
+     "championshipId": null,
+     "contestClock": "",
+     "contestId": 6679716,
+     "currentPeriod": "FINAL",
+     "finalMessage": "FINAL",
+     "gameState": "F",
+     "hasStartTime": true,
+     "isChampionship": false,
+     "liveVideos": [],
+     "roundDescription": "",
+     "roundNumber": null,
+     "source": "ORG-SPORTS",
+     "sportUrl": "football",
+     "stage": 1,
+     "startDate": "12/15/2026",
+     "startTime": "17:30",
+     "startTimeEpoch": 1797373800,
+     "statusCodeDisplay": "final",
+     "tba": false,
+     "teams": [
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "american",
+       "isHome": true,
+       "isWinner": true,
+       "name10Char": "",
+       "name6Char": "TULSA",
+       "name8Char": "",
+       "nameShort": "Tulsa",
+       "score": 29,
+       "seed": null,
+       "seoname": "tulsa",
+       "teamRank": null
+      },
+      {
+       "__typename": "ContestTeam",
+       "conferenceSeo": "cusa",
+       "isHome": false,
+       "isWinner": false,
+       "name10Char": "",
+       "name6Char": "KENSAW",
+       "name8Char": "",
+       "nameShort": "Kennesaw St.",
+       "score": 23,
+       "seed": null,
+       "seoname": "kennesaw-st",
+       "teamRank": null
+      }
+     ],
+     "url": "/game/6679716"
+    },
+    "scoreboard_keys": [
+     "calendar",
+     "conferencesDataUrl",
+     "contestsDataUrl",
+     "currentDate",
+     "division",
+     "initialConferences",
+     "initialGames",
+     "seasonYear",
+     "sortByTop25",
+     "sportCode"
+    ],
+    "settings_keys": [
+     "activate",
+     "ajaxPageState",
+     "ajaxTrustedUrl",
+     "casablanca_analytics",
+     "casablanca_draco_dfp",
+     "cdx",
+     "core",
+     "countdown_time",
+     "dalton",
+     "daltonModal",
+     "datadogRum",
+     "json",
+     "liveSchedule",
+     "ncaaLegalBanner",
+     "path",
+     "pluralDelimiter",
+     "scoreboard",
+     "scoreboardWidget",
+     "subnav",
+     "suppressDeprecationErrors",
+     "user"
+    ],
+    "states": [
+     "F",
+     "P"
+    ]
+   },
+   "league": "ncaaf",
+   "ok": true,
+   "raw_bytes": 25987,
+   "raw_capped": false,
+   "raw_file": "data/verification/ncaa_raw/ncaaf_boxgql_6679716.json",
+   "raw_sha256": "26fbadc877a155917822169ec8dbe4c0c12e2c711bcb43101d56883f37482ed3",
+   "sha256": "d2443f1db81ec539e1ad38f713f7113377860ddd42ac1e7fc8245cf9181aa133",
+   "status": 200,
+   "url": "https://www.ncaa.com/scoreboard/football/fbs"
+  }
+ ],
+ "schema": "ncaa_shapes/v3"
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collected feeds · Zencoryx3</title>
+<meta name="description" content="Three-source verified NCAA and NFL final scores with player game logs: every row carries its official source URL, payload SHA-256 and retrieval time. Unconfirmable games are flagged, never inferred.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Official collectors · 24596</p>
+    <h1>Collected feeds</h1>
+    <p class="lede">
+      Per-game finals and player game logs for NCAAB men, NCAAB women, NCAAF and NFL,
+      verified across independent official sources before publication. Each row links
+      the schedule source, the verifying source and the box payload with its SHA-256 —
+      nothing here is inferred.
+    </p>
+  </section>
+
+  <div id="feed-banner"></div>
+  <div class="grid cols-4" id="feed-stats" style="margin-bottom:16px"></div>
+
+  <section style="margin-bottom:24px">
+    <h2>Verified finals</h2>
+    <div class="pill-row" style="margin-bottom:12px">
+      <span class="small muted">League:</span>
+      <div class="seg" id="lg-filter"></div>
+      <input type="search" id="q" placeholder="Filter team or game id…"
+             style="margin-left:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line,#333);background:transparent;color:inherit;min-width:220px">
+      <span class="small muted" id="range"></span>
+    </div>
+    <div id="finals-table"></div>
+    <div class="pill-row" style="margin-top:10px">
+      <button type="button" id="prev">← Prev</button>
+      <button type="button" id="next">Next →</button>
+      <span class="small muted" id="pageinfo"></span>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px">
+    <h2>Upcoming (scheduled, not yet final)</h2>
+    <div id="upcoming-table"></div>
+  </section>
+
+  <section style="margin-bottom:24px">
+    <h2>Flags</h2>
+    <div id="flags-banner"></div>
+    <div id="flags-table"></div>
+  </section>
+
+  <section>
+    <h2>Provenance contract</h2>
+    <ul class="small">
+      <li>NCAA: ncaa.com scoreboard island + gamecenter GraphQL payload + linescore periods must agree (teams, score, FINAL, date); player lines come from the official box payload.</li>
+      <li>NFL: nfl.com schedule title + Game Book PDF (scores, quarter sums, player tables) + schedule flight (<code>phase: FINAL</code>, <code>END_OF_GAME</code>) must agree; player rows exclude halftime sections.</li>
+      <li>Rows missing a source URL, SHA-256 or retrieval time are dropped by the builder, never filled in. Unconfirmable games go to <a href="flagged.html">Flagged for review</a>.</li>
+      <li>Full source inventory: <a href="sources.html">Sources</a> · builder: <code>pipeline/build/build_feeds.py</code> · feeds: <code>data/results/{ncaa,nfl}_results_web.json</code>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(async function () {
+  const PAGE = 50;
+  let league = "all", query = "", page = 0, rows = [];
+  try {
+    const d = await Z.data("collected_feeds.json");
+    const ncaa = d.feeds.ncaa || {}, nfl = d.feeds.nfl || {};
+    Z.banner(Z.q("feed-banner"), {
+      tone: "ok",
+      title: d.rows_total + " verified finals · " + d.flag_count + " flags · " + d.dropped_incomplete + " dropped for missing provenance",
+      text: d.policy,
+    });
+    const logs = d.game_logs || {};
+    Z.stats(Z.q("feed-stats"), [
+      { label: "NCAA finals", value: (ncaa.rows || 0).toLocaleString(), sub: ncaa.date_range ? ncaa.date_range.join(" → ") : "", tone: "ok" },
+      { label: "NFL finals", value: (nfl.rows || 0).toLocaleString(), sub: nfl.date_range ? nfl.date_range.join(" → ") : "", tone: "ok" },
+      { label: "Player log rows", value: (logs.total || 0).toLocaleString(), sub: Object.keys(logs).filter(k => k !== "total").join(" · ") },
+      { label: "Upcoming", value: ((ncaa.upcoming || 0) + (nfl.upcoming || 0)).toLocaleString(), sub: "scheduled, not final" },
+    ]);
+
+    rows = d.rows || [];
+
+    function provLinks(r) {
+      const box = r.box_source_url || r.pdf_source_url || "";
+      const sha = (r.box_sha256 || r.pdf_sha256 || "").slice(0, 12);
+      const when = r.box_retrieved_at || r.pdf_retrieved_at || r.retrieved_at;
+      const frag = document.createDocumentFragment();
+      if (r.schedule_source) frag.appendChild(Z.link(r.schedule_source, "SCH"));
+      frag.appendChild(document.createTextNode(" "));
+      if (r.verified_source) frag.appendChild(Z.link(r.verified_source, "SRC"));
+      if (box) { frag.appendChild(document.createTextNode(" ")); frag.appendChild(Z.link(box, r.pdf_source_url ? "PDF" : "BOX")); }
+      frag.appendChild(el2("span", { class: "sub", text: " " + (sha || "no-sha") + " · " + (Z.fmt.ts(when)) }));
+      return frag;
+    }
+    function el2(tag, attrs) { const e = document.createElement(tag); Object.assign(e, attrs); return e; }
+
+    const columns = [
+      { label: "Date", key: "date", mono: true },
+      { label: "Lg", key: "league", render: r => Z.badge("verified", r.league) },
+      { label: "Matchup", render: r => r.away_team + " " + r.away_final + " @ " + r.home_team + " " + r.home_final + (r.ot ? " (OT)" : ""),
+        sub: r => (r.away_periods || []).join("-") + "  ·  " + (r.home_periods || []).join("-") },
+      { label: "Provenance", render: r => provLinks(r) },
+    ];
+
+    function filtered() {
+      const q = query.trim().toLowerCase();
+      return rows.filter(r => {
+        if (league !== "all" && r.league !== league) return false;
+        if (!q) return true;
+        return (r.game_id + " " + r.away_team + " " + r.home_team).toLowerCase().includes(q);
+      });
+    }
+
+    function render() {
+      const f = filtered();
+      const pages = Math.max(1, Math.ceil(f.length / PAGE));
+      if (page >= pages) page = pages - 1;
+      const slice = f.slice(page * PAGE, page * PAGE + PAGE);
+      Z.table(Z.q("finals-table"), {
+        columns, rows: slice,
+        empty: "No rows match this filter.",
+      });
+      Z.q("pageinfo").textContent = (f.length ? (page * PAGE + 1) + "–" + Math.min(f.length, (page + 1) * PAGE) : "0") + " of " + f.length.toLocaleString() + " rows";
+      Z.q("range").textContent = f.length.toLocaleString() + " matching";
+    }
+
+    const seg = Z.q("lg-filter");
+    ["all", "ncaab_m", "ncaab_w", "ncaaf", "nfl"].forEach(l => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = l;
+      if (l === league) b.classList.add("active");
+      b.addEventListener("click", () => {
+        league = l; page = 0;
+        seg.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render();
+      });
+      seg.appendChild(b);
+    });
+    Z.q("q").addEventListener("input", e => { query = e.target.value; page = 0; render(); });
+    Z.q("prev").addEventListener("click", () => { if (page > 0) { page--; render(); } });
+    Z.q("next").addEventListener("click", () => { page++; render(); });
+    render();
+
+    const up = [];
+    [ncaa, nfl].forEach(feed => (feed.upcoming_rows || []).forEach(u => up.push(Object.assign({ league: u.league }, u))));
+    up.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    Z.table(Z.q("upcoming-table"), {
+      columns: [
+        { label: "Date", key: "date", mono: true },
+        { label: "Lg", key: "league", render: r => Z.badge("unverified", r.league) },
+        { label: "Matchup", render: r => (r.away_team || "?") + " @ " + (r.home_team || "?") },
+        { label: "Status", key: "status_text", sub: r => r.game_id },
+        { label: "Source", render: r => r.source_url ? Z.link(r.source_url, "SCH") : "—" },
+      ],
+      rows: up,
+      empty: "No upcoming rows in the collected window.",
+    });
+
+    if (d.flag_count) {
+      Z.banner(Z.q("flags-banner"), {
+        tone: "blocked",
+        title: d.flag_count + " flagged · not published as rows",
+        text: "These games could not be confirmed across all required official sources. They stay out of the finals table until a run verifies them.",
+      });
+      Z.table(Z.q("flags-table"), {
+        columns: [
+          { label: "Kind", key: "kind" },
+          { label: "League", key: "league" },
+          { label: "Game", key: "game_id", mono: true },
+          { label: "Detail", render: r => r.error || r.reason || JSON.stringify(r).slice(0, 160) },
+          { label: "At", render: r => Z.fmt.ts(r.at || r.retrieved_at), mono: true },
+        ],
+        rows: d.flags,
+      });
+    } else {
+      Z.banner(Z.q("flags-banner"), {
+        tone: "ok",
+        title: "0 flags in the current run",
+        text: "Every game in the collected window verified across all required sources. Unconfirmable games would appear here and stay unpublished.",
+      });
+    }
+  } catch (err) {
+    Z.fail(Z.q("feed-banner"), err);
+  }
+})();
+</script>
+</body>
+</html>
