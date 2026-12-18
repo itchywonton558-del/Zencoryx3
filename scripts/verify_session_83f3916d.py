@@ -130,6 +130,15 @@ TS_PRICE_KEYS = ("ts", "t", "time", "price", "yes_bid", "yes_ask", "last", "p", 
 def classify_row(row: dict, jpath: str, inherited: bool) -> str:
     """Return 'sourced' | 'sourced-nonallowlist' | 'flagged' | 'flagged-inherited' | 'missing' | 'derived'."""
     raw = row.get("source_url") or row.get("source_link") or row.get("url") or ""
+    # Some published tables use the established ``source`` field for the URL
+    # itself (for example, injury-diff rows). Accept that form only when it is
+    # an HTTP(S) link; a label such as UNVERIFIED remains a flag, not a source.
+    if not str(raw).strip().startswith("http"):
+        source_field = row.get("source")
+        if isinstance(source_field, dict):
+            raw = source_field.get("url", "")
+        elif isinstance(source_field, str):
+            raw = source_field.strip()
     if isinstance(raw, dict):
         raw = raw.get("url", "")
     raw = str(raw).strip()
