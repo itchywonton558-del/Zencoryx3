@@ -76,9 +76,31 @@ jobs:
             [ -n "$LEAGUES" ] && ARGS="$ARGS --leagues $LEAGUES"
             python -m pipeline.collectors.ncaa_web $ARGS
           fi
+      # Shapes mode: commit the probe captures BEFORE the test gate so a parser
+      # test failure never destroys the observed structure we are iterating on.
+      # Collect mode: the test gate runs first (fail-closed for data).
+      - name: Commit shapes capture [skip ci]
+        if: ${{ (github.event.inputs.mode || 'shapes') == 'shapes' }}
+        run: |
+          git config user.name "zencoryx-collect"
+          git config user.email "collect@users.noreply.github.com"
+          git add data/verification/ncaa_shapes.json data/verification/ncaa_raw || true
+          if git diff --cached --quiet; then
+            echo "no shapes output"
+          else
+            git commit -m "probe: NCAA page shapes $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          fi
       - name: Unit tests
-        run: python -m pytest tests/test_ncaa_web.py -q
+        run: |
+          set -o pipefail
+          python -m pytest tests/test_ncaa_web.py -q 2>&1 | tee /tmp/pytest.out || {
+            echo "::error title=NCAA collector tests::$(tail -c 1800 /tmp/pytest.out | tr '\n' ' ')"
+            exit 1
+          }
       - name: Commit output [skip ci]
+        if: ${{ (github.event.inputs.mode || 'shapes') != 'shapes' }}
         run: |
           git config user.name "zencoryx-collect"
           git config user.email "collect@users.noreply.github.com"

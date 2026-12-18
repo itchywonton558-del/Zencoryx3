@@ -128,14 +128,28 @@ def test_scoreboard_fixture_yields_final_and_game_links():
 @pytest.mark.skipif(not BOXSCORE_FIXTURES,
                     reason="no verbatim boxscore capture yet (run --shapes on a runner)")
 def test_boxscore_fixture_parses_player_table():
-    html = BOXSCORE_FIXTURES[0].read_text(encoding="utf-8", errors="ignore")
-    tables = ncaa_web.extract_tables(html)
-    assert tables, "observed boxscore must contain tables"
-    rows = ncaa_web.parse_player_box(tables)
-    # The captured game page server-renders at least one player box table;
-    # if headers changed upstream this test fails loudly instead of guessing.
-    assert rows, "observed boxscore must expose a Name/MIN/PTS player table"
-    assert all(r.get("player") for r in rows)
+    # The first captured boxscore may be basketball (Name/MIN/PTS headers) or
+    # football (passing/rushing/receiving headers) depending on the slate;
+    # both are observed server-rendered table sets on ncaa.com game pages.
+    parsed_any = False
+    for fx in BOXSCORE_FIXTURES:
+        html = fx.read_text(encoding="utf-8", errors="ignore")
+        tables = ncaa_web.extract_tables(html)
+        assert tables, f"{fx.name}: observed boxscore must contain tables"
+        headers = [t["rows"][0] for t in tables if t.get("rows")]
+        joined = " ".join(" ".join(h).upper() for h in headers)
+        looks_basketball = "NAME" in joined and "PTS" in joined
+        looks_football = "NAME" in joined and ("YDS" in joined or "PASS" in joined
+                                               or "RUSH" in joined)
+        assert looks_basketball or looks_football, (
+            f"{fx.name}: no observed player-stat table header recognized; "
+            f"headers seen: {headers[:4]}"
+        )
+        rows = ncaa_web.parse_player_box(tables)
+        if rows:
+            parsed_any = True
+            assert all(r.get("player") for r in rows)
+    assert parsed_any, "at least one captured boxscore must yield player rows"
 
 
 @pytest.mark.skipif(not SHAPES.exists(), reason="shapes capture not committed yet")
