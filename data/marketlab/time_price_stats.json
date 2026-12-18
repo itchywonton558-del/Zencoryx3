@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T22:57:48Z",
+ "generated_at": "2026-12-18T23:38:23Z",
  "question": "relationship between time and price for event contracts and 15m rolling (perp-like) contracts",
  "method": {
   "price": "two-sided mid (0<yes_bid, yes_ask<100) or last trade; one-sided dust never priced",
@@ -12,12 +12,12 @@
   "candles": "data/marketlab/candles/*.jsonl (demo-api /markets/candlesticks, 60s periods)"
  },
  "counts": {
-  "tick_rows": 19106,
-  "tick_rows_dust_unpriced": 10375,
-  "candle_rows": 2564,
-  "candle_rows_priced": 1686,
-  "markets_analyzed": 1322,
-  "delta_obs": 4576
+  "tick_rows": 19728,
+  "tick_rows_dust_unpriced": 10838,
+  "candle_rows": 2580,
+  "candle_rows_priced": 1694,
+  "markets_analyzed": 1344,
+  "delta_obs": 4623
  },
  "vol_term_structure_by_time_to_close": {
   "0-15m": {
@@ -31,19 +31,19 @@
    "jump_rate_per_obs": 0.0
   },
   "1-6h": {
-   "obs": 27,
+   "obs": 29,
    "median_abs_delta_30m": 0.0704,
-   "jump_rate_per_obs": 0.5556
+   "jump_rate_per_obs": 0.5172
   },
   "6-24h": {
-   "obs": 365,
+   "obs": 367,
    "median_abs_delta_30m": 0.0038,
-   "jump_rate_per_obs": 0.1425
+   "jump_rate_per_obs": 0.1471
   },
   ">24h": {
-   "obs": 2912,
+   "obs": 2953,
    "median_abs_delta_30m": 0.0048,
-   "jump_rate_per_obs": 0.0333
+   "jump_rate_per_obs": 0.0345
   }
  },
  "jump_rate_by_hour_utc": {
@@ -69,13 +69,13 @@
   "19": 0,
   "20": 0,
   "21": 0,
-  "22": 2,
+  "22": 9,
   "23": 0
  },
  "post_jump_reversion_probe": {
-  "jumps_with_followup": 273,
-  "revert_share": 0.524,
-  "followup_intervals": 530,
+  "jumps_with_followup": 279,
+  "revert_share": 0.52,
+  "followup_intervals": 536,
   "note": "exploratory: share of jumps whose next<=3 deltas sum opposite to the jump. Not a strategy."
  },
  "family_summary": {
@@ -87,18 +87,18 @@
    "autocorr_lag1": -0.501
   },
   "football-event": {
-   "obs": 194,
+   "obs": 196,
    "median_abs_delta": 0.005,
-   "mean_delta": 0.0324,
-   "jump_rate": 0.1907,
-   "autocorr_lag1": -0.249
+   "mean_delta": 0.03196,
+   "jump_rate": 0.1888,
+   "autocorr_lag1": -0.248
   },
   "nba-event": {
-   "obs": 2844,
+   "obs": 2846,
    "median_abs_delta": 0.005,
-   "mean_delta": 0.00771,
-   "jump_rate": 0.0531,
-   "autocorr_lag1": -0.146
+   "mean_delta": 0.00786,
+   "jump_rate": 0.0534,
+   "autocorr_lag1": -0.141
   },
   "ncaab-event": {
    "obs": 117,
@@ -108,17 +108,17 @@
    "autocorr_lag1": 0.044
   },
   "other": {
-   "obs": 731,
+   "obs": 744,
    "median_abs_delta": 0.01,
-   "mean_delta": 0.01363,
-   "jump_rate": 0.1984,
-   "autocorr_lag1": -0.335
+   "mean_delta": 0.01242,
+   "jump_rate": 0.2043,
+   "autocorr_lag1": -0.328
   },
   "other-sports-event": {
-   "obs": 665,
+   "obs": 695,
    "median_abs_delta": 0.015,
-   "mean_delta": -0.00023,
-   "jump_rate": 0.0737,
+   "mean_delta": 5e-05,
+   "jump_rate": 0.0705,
    "autocorr_lag1": -0.263
   }
  },
