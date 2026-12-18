@@ -90,33 +90,27 @@
         "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
         "error": null,
         "recorded_markets": 150,
-        "recorded_sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590"
+        "recorded_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62"
       },
       "id": "fingerprint:docs/data/time_price_robustness.json:resolutions",
       "manual_review_links": [
         "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/docs/data/time_price_robustness.json",
         "https://github.com/itchywonton558-del/Zencoryx3/blob/arena/ea948123-zencoryx3/data/marketlab/resolutions.json"
       ],
-      "observation": "Declared resolutions fingerprint does not match the committed input.",
+      "observation": "Declared resolutions fingerprint matches the committed input.",
       "required_action": "REQ-EA-03: the owning/integration session must regenerate every affected study artifact atomically after the resolutions input changes; do not edit only a hash or infer a result.",
-      "status": "needs_review"
+      "status": "pass"
     },
     {
       "evidence": {
-        "changed_top_level_keys": [
-          "counts",
-          "family_summary",
-          "jump_rate_by_hour_utc",
-          "post_jump_reversion_probe",
-          "vol_term_structure_by_time_to_close"
-        ],
+        "changed_top_level_keys": [],
         "committed_counts": {
-          "candle_rows": 2564,
-          "candle_rows_priced": 1686,
-          "delta_obs": 4576,
-          "markets_analyzed": 1322,
-          "tick_rows": 19106,
-          "tick_rows_dust_unpriced": 10375
+          "candle_rows": 2580,
+          "candle_rows_priced": 1694,
+          "delta_obs": 4623,
+          "markets_analyzed": 1344,
+          "tick_rows": 19728,
+          "tick_rows_dust_unpriced": 10838
         },
         "fresh_counts": {
           "candle_rows": 2580,
@@ -126,10 +120,10 @@
           "tick_rows": 19728,
           "tick_rows_dust_unpriced": 10838
         },
-        "matches_excluding_generated_at": false,
+        "matches_excluding_generated_at": true,
         "note": "Fresh values are computed from committed inputs; no external value is inferred.",
         "raw_tick_rows": 19728,
-        "report_contains_committed_row_count": true,
+        "report_contains_committed_row_count": false,
         "report_contains_current_row_count": false,
         "report_error": null
       },
@@ -166,7 +160,7 @@
   ],
   "credential_values_read": false,
   "external_sources_fetched": false,
-  "generated_at": "2026-12-18T23:32:40Z",
+  "generated_at": "2026-12-18T23:44:48Z",
   "network_calls": 0,
   "official_references_not_fetched": [
     "https://external-api.demo.kalshi.co/trade-api/v2/markets",
