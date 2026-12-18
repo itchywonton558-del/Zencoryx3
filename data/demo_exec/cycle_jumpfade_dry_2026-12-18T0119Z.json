@@ -1,0 +1,21 @@
+{
+ "ledger": {
+  "entries": 143,
+  "head": "711015f5bc9e0832881eb941abbc8b1c17eb4275388fb64256a856250f4d71d6",
+  "verifies": true
+ },
+ "net_pnl_usd_settled": 0.14,
+ "run": {
+  "adopted_from_account": 0,
+  "dry_run": true,
+  "errors": [],
+  "observations": 1,
+  "orders_placed": 0,
+  "reconcile": {
+   "skipped": "no signer"
+  },
+  "settled_this_run": 0,
+  "signals": 0
+ },
+ "settled_total": 4
+}

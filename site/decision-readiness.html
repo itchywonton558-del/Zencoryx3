@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evidence-led sports prop and strategy decision readiness audit.">
+  <title>Decision readiness · Zencoryx</title>
+  <style>
+    :root { color-scheme: light; --ink:#15233a; --muted:#52627a; --line:#dbe3ee; --paper:#f4f7fb; --card:#fff; --blue:#175cd3; --red:#b42318; --green:#067647; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif }
+    main { max-width:1180px; padding:32px 22px 60px; margin:auto }
+    a { color:var(--blue); text-underline-offset:3px }
+    header { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:24px }
+    h1 { margin:0 0 6px; font-size:clamp(28px,4vw,40px); letter-spacing:-.04em }
+    h2 { margin:28px 0 12px; font-size:21px }
+    h3 { margin:0 0 8px; font-size:16px }
+    p { margin:8px 0 }
+    .muted { color:var(--muted) }
+    .pill { display:inline-flex; border-radius:999px; padding:5px 10px; color:var(--red); background:#fef3f2; font-weight:750; white-space:nowrap }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 28px }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px }
+    .card,.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:0 1px 2px #15233a0a }
+    .metric { font-size:24px; font-weight:760; letter-spacing:-.03em }
+    .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em }
+    .scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px }
+    table { border-collapse:collapse; width:100%; min-width:760px }
+    th,td { padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top }
+    th { font-size:12px; color:var(--muted); background:#f8fafc; text-transform:uppercase; letter-spacing:.04em }
+    tr:last-child td { border-bottom:0 }
+    .status { font-weight:750 }
+    .status.VERIFIED { color:var(--green) }
+    .status.UNVERIFIED,.status.SIMULATED { color:var(--red) }
+    .questions { display:grid; gap:12px }
+    footer { border-top:1px solid var(--line); margin-top:34px; padding-top:18px; color:var(--muted); font-size:13px }
+    .loading,.error { padding:18px }
+    @media(max-width:650px) { header { display:block } header .pill { margin-top:12px } main { padding:24px 14px 44px } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="label">Zencoryx · Evidence and risk</div>
+      <h1>Decision readiness</h1>
+      <p class="muted">A transparent snapshot of what is supported, what is missing, and what must stay blocked.</p>
+    </div>
+    <span id="decision" class="pill">Loading audit…</span>
+  </header>
+  <nav class="nav" aria-label="Project pages">
+    <a href="index.html">Home</a><a href="projection.html">Projection</a><a href="bets.html">Bets</a><a href="strategies.html">Strategies</a><a href="qa.html">Open questions</a><a href="suggestions.html">Suggestions</a><a href="flagged.html">Flagged for review</a>
+  </nav>
+  <p id="loading" class="loading muted">Loading the committed audit snapshot…</p>
+  <div id="content" hidden>
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">Executive summary</h2>
+      <div id="summary" class="cards"></div>
+      <div class="panel" style="margin-top:12px">
+        <h3>Decision rule</h3><p id="rule"></p>
+        <p id="scope-note" class="muted"></p>
+      </div>
+    </section>
+    <section aria-labelledby="strategy-title">
+      <h2 id="strategy-title">Recorded Kalshi strategy replay</h2>
+      <p class="muted">Replay output only. These are not DraftKings player props or a live account statement. Each row links to the exchange API source and names its local evidence file.</p>
+      <div class="scroll"><table><thead><tr><th>Strategy</th><th>Graded / open</th><th>Net P&amp;L</th><th>ROI</th><th>Bootstrap 95% CI</th><th>Bonferroni LB</th><th>Promising / robust</th><th>Source</th></tr></thead><tbody id="strategies"></tbody></table></div>
+    </section>
+    <section aria-labelledby="slate-title">
+      <h2 id="slate-title">Slate source gates</h2>
+      <p class="muted">The status below is copied from the local snapshot, not freshly verified during this audit. Unverified values are not promoted into picks.</p>
+      <div class="scroll"><table><thead><tr><th>Input</th><th>Status</th><th>Reason / status note</th><th>Evidence</th><th>Official manual-review source</th></tr></thead><tbody id="slate"></tbody></table></div>
+    </section>
+    <section aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions that block a reasonable decision</h2>
+      <div id="questions" class="questions"></div>
+    </section>
+    <section aria-labelledby="limitations-title">
+      <h2 id="limitations-title">Limitations and review flags</h2>
+      <ul id="limitations"></ul>
+      <div class="panel"><strong>Security:</strong> A private key was disclosed in the request and must be treated as compromised; rotate/revoke it. It was not used, copied, or stored in this project change.</div>
+    </section>
+  </div>
+  <footer>
+    <p>All displayed numbers come from the JSON audit snapshot and named repository artifacts. Official links are manual-review pointers; this page does not claim those remote pages were fetched or verified at render time.</p>
+    <p>Audit: <a href="decision-readiness-report.md">Markdown report</a> · <a href="decision-readiness.json">JSON evidence</a> · updated from committed snapshots only.</p>
+  </footer>
+</main>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const escape = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const link = (url, label) => url && /^https:\/\//.test(url) ? `<a href="${escape(url)}" rel="noopener noreferrer">${escape(label || url)}</a>` : '<span class="status UNVERIFIED">UNVERIFIED — no source URL</span>';
+  const value = (v) => v === null || v === undefined || v === '' ? '—' : escape(v);
+  try {
+    const response = await fetch('decision-readiness.json', {cache:'no-store'});
+    if (!response.ok) throw new Error(`Audit JSON unavailable (${response.status})`);
+    const d = await response.json();
+    const s = d.summary;
+    $('decision').textContent = d.decision.replaceAll('_',' ');
+    $('loading').hidden = true;
+    $('content').hidden = false;
+    const metrics = [
+      ['Published prop picks', `${value(s.sports_prop_picks_published)} · publishable=${value(s.bet_surface_publishable)}`, d.evidence.picks],
+      ['DraftKings comparison', value(s.draftkings_comparison_available), d.evidence.picks],
+      ['Kalshi replay', `${value(s.replay_trades)} total · ${value(s.replay_graded)} graded · ${value(s.replay_open)} open`, d.evidence.replay],
+      ['Replay net P&L', `${value(s.replay_net_pnl_cents)}¢ · ROI ${value(s.replay_roi)}`, d.evidence.replay],
+      ['Snapshot date match', `${value(s.latest_replay_snapshot)} · current=${value(s.replay_snapshot_current_for_as_of_date)}`, d.evidence.replay],
+      ['Injury timestamps', `revision ${value(s.injury_report_revision_time)} · retrieval ${value(s.injury_report_retrieval_time)}`, d.evidence.injuries]
+    ];
+    $('summary').innerHTML = metrics.map(([label, metric, artifact]) => `<article class="card"><div class="label">${escape(label)}</div><div class="metric">${metric}</div><small class="muted">Evidence: ${escape(artifact)}</small></article>`).join('');
+    $('rule').textContent = d.publication_rule;
+    $('scope-note').textContent = `Snapshot as of ${d.as_of_date}. Replay data class: ${s.kalshi_replay_data_class}. A non-empty replay is not player-prop evidence.`;
+    $('strategies').innerHTML = d.market_replay_strategies.map(r => `<tr><td>${value(r.strategy_id)}<br><small class="muted">${escape(r.artifact)}</small></td><td>${value(r.graded)} / ${value(r.open)}</td><td>${value(r.net_pnl_cents)}¢</td><td>${value(r.roi)}</td><td>[${value(r.bootstrap_95pct.lower_cents)}, ${value(r.bootstrap_95pct.upper_cents)}]¢</td><td>${value(r.bonferroni_lower_cents)}¢</td><td>${value(r.promising)} / ${value(r.robust_to_multiple_testing)}</td><td>${link(r.official_source_url,'Kalshi demo API')}</td></tr>`).join('');
+    $('slate').innerHTML = d.official_slate_source_status.map(r => `<tr><td>${value(r.dataset)}</td><td class="status ${escape(r.status)}">${value(r.status)}</td><td>${value(r.reason)}</td><td>${escape(r.artifact)}</td><td>${link(r.official_source_url)}</td></tr>`).join('');
+    $('questions').innerHTML = d.blocking_questions.map((q,i) => `<article class="panel"><h3>${i+1}. ${escape(q.question)}</h3><p><strong>Known:</strong> ${escape(q.known)}</p><p><strong>Needed:</strong> ${escape(q.needed)}</p><p><strong>Discovery:</strong> ${escape(q.discovery)}</p><p class="muted">Evidence: ${escape(q.artifact)} · ${link(q.source_url,'official manual-review link')}</p></article>`).join('');
+    $('limitations').innerHTML = d.limitations.map(x => `<li>${escape(x)}</li>`).join('');
+  } catch (error) {
+    $('loading').className = 'error';
+    $('loading').innerHTML = `${escape(error.message)}. See <a href="decision-readiness-report.md">the audit report</a>.`;
+  }
+})();
+</script>
+</body>
+</html>

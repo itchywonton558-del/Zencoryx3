@@ -1,0 +1,253 @@
+{
+  "report_id": "decision-readiness-2026-12-18",
+  "as_of_date": "2026-12-18",
+  "data_class": "LOCAL_EVIDENCE_AUDIT",
+  "decision": "NO_BET",
+  "publication_rule": "Do not publish or place a sports player-prop bet without fresh, verified official player/stat/injury data, an independently validated out-of-sample model, and a verified DraftKings market quote.",
+  "summary": {
+    "latest_replay_snapshot": "2026-12-18T01:28:36Z",
+    "replay_snapshot_current_for_as_of_date": true,
+    "sports_prop_picks_published": 0,
+    "sports_prop_artifact_snapshot": "2026-12-17T23:59:53Z",
+    "sports_prop_snapshot_current_for_as_of_date": false,
+    "bet_surface_publishable": false,
+    "draftkings_comparison_available": false,
+    "reason": "the request compares model numbers against DraftKings prices. No DraftKings feed is connected, so that comparison cannot be made here; Kalshi demo prices are the executable reference.",
+    "kalshi_replay_data_class": "RECORDED-REPLAY",
+    "replay_strategies": 4,
+    "replay_trades": 1457,
+    "replay_graded": 263,
+    "replay_open": 1194,
+    "replay_net_pnl_cents": -1712.03,
+    "replay_roi": -0.10316,
+    "promising_strategies": 0,
+    "robust_strategies": 0,
+    "slate_inputs_verified_in_snapshot": [
+      "game_results"
+    ],
+    "slate_inputs_unverified_in_snapshot": [
+      "schedule",
+      "standings",
+      "team_stats_traditional",
+      "team_stats_opponent",
+      "team_stats_advanced",
+      "injury_report",
+      "player_game_log"
+    ],
+    "injury_report_revision_time": "2026-12-17 12:45 PM ET",
+    "injury_report_retrieval_time": "2026-12-17T20:40:15Z"
+  },
+  "evidence": {
+    "replay": "data/marketlab/report.json",
+    "picks": "docs/data/picks.json",
+    "slate": "docs/data/slate.json",
+    "injuries": "docs/data/injuries.json"
+  },
+  "official_source_links": {
+    "kalshi_demo_market_api": "https://demo-api.kalshi.co/trade-api/v2",
+    "kalshi_fee_schedule": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "injury_report_pdf": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+    "injury_report_hub": "https://www.nba.com/players/injury-report"
+  },
+  "market_replay_strategies": [
+    {
+      "strategy_id": "jump_fade_v1",
+      "graded": 63,
+      "open": 98,
+      "net_pnl_cents": -908.14,
+      "roi": -0.405239,
+      "bootstrap_95pct": {
+        "lower_cents": -1552.61,
+        "upper_cents": -243.6
+      },
+      "bonferroni_lower_cents": -1651.71,
+      "gate_status": {
+        "G1_sample": "pass",
+        "G2_positive_pnl": "fail",
+        "G3_bootstrap_ci": "fail",
+        "G4_chrono_split": "fail",
+        "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust_to_multiple_testing": false,
+      "artifact": "data/marketlab/report.json",
+      "official_source_url": "https://demo-api.kalshi.co/trade-api/v2"
+    },
+    {
+      "strategy_id": "longshot_fade_v1",
+      "graded": 79,
+      "open": 881,
+      "net_pnl_cents": 204.31,
+      "roi": 0.027358,
+      "bootstrap_95pct": {
+        "lower_cents": -101.31,
+        "upper_cents": 425.86
+      },
+      "bonferroni_lower_cents": -152.18,
+      "gate_status": {
+        "G1_sample": "pass",
+        "G2_positive_pnl": "pass",
+        "G3_bootstrap_ci": "fail",
+        "G4_chrono_split": "fail",
+        "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust_to_multiple_testing": false,
+      "artifact": "data/marketlab/report.json",
+      "official_source_url": "https://demo-api.kalshi.co/trade-api/v2"
+    },
+    {
+      "strategy_id": "mean_reversion_v1",
+      "graded": 49,
+      "open": 80,
+      "net_pnl_cents": -659.61,
+      "roi": -0.386641,
+      "bootstrap_95pct": {
+        "lower_cents": -1257.0,
+        "upper_cents": -55.51
+      },
+      "bonferroni_lower_cents": -1343.8,
+      "gate_status": {
+        "G1_sample": "pass",
+        "G2_positive_pnl": "fail",
+        "G3_bootstrap_ci": "fail",
+        "G4_chrono_split": "fail",
+        "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust_to_multiple_testing": false,
+      "artifact": "data/marketlab/report.json",
+      "official_source_url": "https://demo-api.kalshi.co/trade-api/v2"
+    },
+    {
+      "strategy_id": "momentum_v1",
+      "graded": 72,
+      "open": 135,
+      "net_pnl_cents": -348.59,
+      "roi": -0.067282,
+      "bootstrap_95pct": {
+        "lower_cents": -1084.52,
+        "upper_cents": 363.24
+      },
+      "bonferroni_lower_cents": -1186.38,
+      "gate_status": {
+        "G1_sample": "pass",
+        "G2_positive_pnl": "fail",
+        "G3_bootstrap_ci": "fail",
+        "G4_chrono_split": "fail",
+        "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust_to_multiple_testing": false,
+      "artifact": "data/marketlab/report.json",
+      "official_source_url": "https://demo-api.kalshi.co/trade-api/v2"
+    }
+  ],
+  "official_slate_source_status": [
+    {
+      "dataset": "schedule",
+      "status": "UNVERIFIED",
+      "reason": "no payload parsed",
+      "official_source_url": "https://www.nba.com/schedule",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "standings",
+      "status": "UNVERIFIED",
+      "reason": "no payload parsed",
+      "official_source_url": "https://www.nba.com/standings",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "team_stats_traditional",
+      "status": "UNVERIFIED",
+      "reason": "no payload parsed",
+      "official_source_url": "https://www.nba.com/stats/teams/traditional",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "team_stats_opponent",
+      "status": "UNVERIFIED",
+      "reason": "source URL not validated: https://www.nba.com/stats/teams/opponent; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown",
+      "official_source_url": "https://www.nba.com/stats/teams/opponent",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "team_stats_advanced",
+      "status": "UNVERIFIED",
+      "reason": "source URL not validated: https://www.nba.com/stats/teams/advanced; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown",
+      "official_source_url": "https://www.nba.com/stats/teams/advanced",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "injury_report",
+      "status": "UNVERIFIED",
+      "reason": "source URL not validated: https://official.nba.com/; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown",
+      "official_source_url": "https://official.nba.com/",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "player_game_log",
+      "status": "UNVERIFIED",
+      "reason": "source URL not validated: https://www.nba.com/stats/players/boxscores; never retrieved in this run (retrieved_at is null); last HTTP status None (need 200); payload hash missing (nothing parsed); age unknown",
+      "official_source_url": "https://www.nba.com/stats/players/boxscores",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "dataset": "game_results",
+      "status": "VERIFIED",
+      "reason": "",
+      "official_source_url": "https://www.ncaa.com/scoreboard/basketball-men/d1",
+      "source_link_valid_format": true,
+      "artifact": "docs/data/slate.json"
+    }
+  ],
+  "blocking_questions": [
+    {
+      "question": "Can we obtain a permitted, timestamped DraftKings player-prop feed for each supported league?",
+      "known": "The committed BET artifact says the DraftKings comparison is unavailable.",
+      "needed": "A licensed/authorized feed, player/market identifiers, capture timestamp, price and settlement terms.",
+      "discovery": "Confirm feed access and terms, then archive raw quote snapshots with retrieval timestamps and hashes.",
+      "source_url": "https://sportsbook.draftkings.com/",
+      "artifact": "docs/data/picks.json"
+    },
+    {
+      "question": "Are all claimed schedule, statistics and injury inputs fresh and source-verified for the slate?",
+      "known": "7 slate input rows are not marked VERIFIED in the committed snapshot.",
+      "needed": "Successful retrieval, parsed payload hash, source timestamp, and official-source validation for each row.",
+      "discovery": "Repair the source adapters and require freshness plus provenance gates to pass before model execution.",
+      "source_url": "https://www.nba.com/stats/teams/traditional",
+      "artifact": "docs/data/slate.json"
+    },
+    {
+      "question": "Are model estimates independent and calibrated on chronological out-of-sample player-prop outcomes?",
+      "known": "The props engine labels its simple local estimators as correlated proxies and requires upstream validation before eligibility.",
+      "needed": "Frozen features/model versions, settled historical lines, market prices, calibration, walk-forward holdout and confidence intervals.",
+      "discovery": "Use purged chronological folds, retain all rejected/void/open observations, and compare against fee-inclusive market baselines.",
+      "source_url": "https://www.nba.com/stats/players/boxscores",
+      "artifact": "python/props_engine.py"
+    },
+    {
+      "question": "Can demo execution use a rotated credential safely and can order fills be reconciled without enabling live-money execution?",
+      "known": "A private key was disclosed in conversation; repository limitations mark it compromised and advise rotation. This session did not use it.",
+      "needed": "Owner-rotated demo-only key stored as a GitHub Actions secret, least privilege, kill switch, idempotency and order reconciliation tests.",
+      "discovery": "Rotate/revoke the exposed key outside chat; then use only the repository's secret-backed, demo-scoped workflow after paper gates pass.",
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2",
+      "artifact": "LIMITATIONS.md"
+    }
+  ],
+  "limitations": [
+    "This is a local-file audit; no external official page was fetched during this run.",
+    "Kalshi replay strategies are not NBA/NFL/NCAA player-prop strategies and do not establish DraftKings value.",
+    "Replay fills use simulated execution assumptions; this report is not a live account statement.",
+    "A source URL is a manual-review pointer, not proof that the linked page was reachable or that its contents match a snapshot.",
+    "No credentials or connector services were used; no orders were placed."
+  ]
+}

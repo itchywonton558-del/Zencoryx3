@@ -16,9 +16,10 @@
     <p class="kicker">Availability</p>
     <h1>Injury reports</h1>
     <p class="lede">
-      Every report PDF is stored with its own revision timestamp, our retrieval timestamp and a
-      SHA-256. Consecutive reports are diffed per player, so a status change is a recorded event with
-      two timestamps rather than a memory.
+      Every official report URL, revision timestamp, retrieval timestamp, SHA-256 and extracted
+      text is stored; binary PDFs are not committed to git. Consecutive stored reports are diffed
+      per player, so a status change is a recorded event with two revisions rather than a memory.
+      Completeness against every revision currently listed on the official hub is not asserted.
     </p>
   </section>
 
@@ -34,7 +35,7 @@
   <div id="reports-table"></div>
 
   <h2>Detected status changes</h2>
-  <p class="small muted">Diff of the latest stored revision against the one immediately before it, keyed on (matchup, team, player).</p>
+  <p class="small muted">Diff of the latest stored revision against the immediately preceding stored manifest revision, keyed on (matchup, team, player). The current official hub may list additional unfetched revisions.</p>
   <div id="changes-table"></div>
 
   <h2>Diff contract</h2>
@@ -52,10 +53,7 @@
       freshness window for injury data is <strong>6 hours</strong>, which is deliberately tighter than
       any other dataset.
     </p>
-    <p class="small muted">
-      In this environment neither timestamp exists, because no PDF was retrieved. Both cells are
-      blank — not zero, not "now".
-    </p>
+    <p class="small muted" id="timestamp-note"></p>
   </div>
 </main>
 
@@ -68,29 +66,25 @@
     const b = inj.banner;
 
     const hasReports = (inj.reports || []).length > 0;
-    Z.banner(Z.q("inj-banner"), hasReports
-      ? {
-          tone: "ok",
-          title: "Official NBA injury report stored — revision " + b.report_revision_time +
-                 ", retrieved " + b.retrieval_time,
-          text: b.reason + ". Display rule: " + b.display_rule + ".",
-          items: [
-            "report revision time: " + b.report_revision_time,
-            "our retrieval time: " + b.retrieval_time,
-            "report sha256: " + b.report_sha256,
-            b.pdf_url ? "official PDF: " + b.pdf_url : "official PDF: —",
-          ],
-        }
-      : {
-          tone: "blocked",
-          title: "No injury report stored — revision time and retrieval time are both unknown",
-          text: b.reason + ". Display rule: " + b.display_rule + ".",
-          items: [
-            "report revision time: " + (b.report_revision_time || "null"),
-            "retrieval time: " + (b.retrieval_time || "null"),
-            "report sha256: " + (b.report_sha256 || "null"),
-          ],
-        });
+    const verified = hasReports && b.status === "VERIFIED";
+    Z.banner(Z.q("inj-banner"), {
+      tone: verified ? "ok" : "blocked",
+      title: verified
+        ? "Official NBA injury report stored — revision " + b.report_revision_time +
+          ", retrieved " + b.retrieval_time
+        : hasReports
+          ? "Latest table / consecutive diff UNVERIFIED — report timeline retained"
+          : "No injury report stored — revision time and retrieval time are both unknown",
+      text: b.reason + ". Display rule: " + b.display_rule + ".",
+      items: [
+        "report revision time: " + (b.report_revision_time || "null"),
+        "our retrieval time: " + (b.retrieval_time || "null"),
+        "report sha256: " + (b.report_sha256 || "null"),
+        b.pdf_url ? "official PDF: " + b.pdf_url : "official PDF: —",
+        "newest manifest revision: " + ((inj.provenance || {}).latest_manifest_revision || "null"),
+        "immediate predecessor: " + ((inj.provenance || {}).previous_manifest_revision || "none"),
+      ],
+    });
 
     Z.stats(Z.q("inj-stats"), [
       { label: "Reports stored", value: inj.reports.length, tone: hasReports ? "ok" : "warn" },
@@ -112,15 +106,17 @@
       ],
     });
 
-    Z.q("latest-note").textContent = hasReports
+    Z.q("latest-note").textContent = verified
       ? "Parsed from " + b.pdf_url + " — revision " + b.report_revision_time +
-        ", retrieved " + b.retrieval_time + ". Every row carries its source; " +
+        ", retrieved " + b.retrieval_time + ". Every row links to that official PDF; " +
         "\"NOT YET SUBMITTED\" rows are teams that had not filed a report at this revision."
-      : "No report stored.";
+      : hasReports
+        ? "Latest table withheld: " + b.reason
+        : "No report stored.";
 
     Z.table(Z.q("latest-table"), {
       rows: inj.latest_rows || [],
-      empty: "No parsed injury rows — the official PDF was not retrieved.",
+      empty: "No parsed injury rows published — the official PDF was not retrieved or provenance did not pass.",
       columns: [
         { key: "game_date", label: "Game date" },
         { key: "game_time", label: "Time" },
@@ -129,18 +125,27 @@
         { key: "player", label: "Player" },
         { key: "status", label: "Status" },
         { key: "reason", label: "Reason" },
+        { key: "source_url", label: "Source", render: (r) => (r.source_url ? Z.link(r.source_url, "official PDF") : "UNVERIFIED") },
       ],
     });
 
     Z.table(Z.q("changes-table"), {
       rows: inj.status_changes,
-      empty: "No diffs yet: with no stored reports there is nothing to compare.",
+      empty: "No diffs published: no consecutive pair passed provenance, or the verified pair had no changes.",
       columns: [
         { key: "player", label: "Player" },
         { key: "previous_status", label: "Previous" },
         { key: "current_status", label: "Current" },
-        { key: "changed_at", label: "Changed at" },
-        { key: "source", label: "Source" },
+        { key: "previous_revision_time", label: "Previous revision" },
+        { key: "changed_at", label: "Current revision" },
+        { key: "source_url", label: "Official PDFs", render: (r) => {
+          if (!r.previous_source_url && !r.source_url) return "UNVERIFIED";
+          const box = Z.el("span");
+          if (r.previous_source_url) box.appendChild(Z.link(r.previous_source_url, "previous"));
+          box.appendChild(document.createTextNode(" → "));
+          if (r.source_url) box.appendChild(Z.link(r.source_url, "current"));
+          return box;
+        } },
       ],
     });
 
@@ -151,8 +156,16 @@
     });
 
     Z.q("coverage").textContent = inj.coverage_requirement + ". Currently " +
-      inj.players_with_logs + " of " + inj.players_needing_logs + " required logs exist, because no " +
-      "injury report was retrieved to define the set.";
+      inj.players_with_logs + " of " + inj.players_needing_logs + " named players have matching logs " +
+      "in the stored verified-final feed. Missing: " +
+      ((inj.players_missing_logs || []).join(", ") || "none") + ". " +
+      (verified ? "" : b.reason);
+    Z.q("timestamp-note").textContent = hasReports
+      ? "Latest stored revision: " + (b.report_revision_time || "UNVERIFIED") +
+        "; retrieval: " + (b.retrieval_time || "UNVERIFIED") +
+        ". Immediate predecessor: " + ((inj.provenance || {}).previous_manifest_revision || "none") +
+        ". Blank or withheld cells are not replaced with inferred values."
+      : "No official report is stored, so revision and retrieval cells remain blank — not zero or now.";
   } catch (e) {
     Z.fail(Z.q("inj-banner"), e);
   }

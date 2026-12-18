@@ -2002,6 +2002,148 @@ the evidence file comes from a verbatim HTTP response, never inferred.
   reintroduce them); rebuild with `node scripts/build_edge_function.mjs` after any map/index
   change and redeploy `supabase/functions/zencoryx3-demo/bundle.ts` verbatim.
 
+---
+
+## Session claim — `arena/8d465bee-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-01 | Handoff and harden the demo-cycle credential boundary: remove private-key dispatch inputs, require repository Actions secrets, fail closed when absent, and add regression coverage without using or persisting credential material | done | arena/8d465bee-zencoryx3 | `.github/workflows/demo_cycle.yml`, new `tests/test_demo_cycle_credentials.py`, this section |
+
+- **Handoff basis:** the prior `arena-06b99bf5` claim for this workflow was completed and merged in
+  PR #102; its last code commit was 2026-12-17T16:39:52Z, more than 60 minutes before this claim.
+  There is no open PR for this file. This is a scoped security/fail-closed takeover, not a rewrite of
+  the strategy or a claim of live profitability. No other session's files are edited.
+- The key supplied in the session brief is treated as exposed and will not be read from chat,
+  stored, echoed, dispatched, or used for an API call. Repository secret names may be checked, but
+  secret values must never be requested or printed.
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-02 | Fix the published-row provenance auditor's `source`-URL schema mismatch and add a regression test; do not alter official values or weaken the no-silent-gaps invariant | done (upstream PR #111) | arena/8d465bee-zencoryx3 | `scripts/verify_session_83f3916d.py` (upstream), this section |
+
+- **Handoff basis:** the prior auditor's last code commit was 2026-12-17T15:53:27Z and its PR #96
+  is merged; there is no open PR for this file. The full suite found two injury-diff rows with an
+  official NBA PDF in `source` but no recognized `source_url`. The fix will recognize an HTTP
+  `source` value exactly as the row iterator already does, preserving the official link and the
+  requirement that every row be sourced or explicitly flagged.
+- **Duplicate-work resolution:** `arena/aaa9c200` independently completed the same repair and
+  stronger parsed-hostname validation in PR #111. The merged tree retains that upstream auditor and
+  `tests/test_injury_provenance.py`; this branch's redundant auditor patch/test is not retained.
+
+| ID | Task | Status | Owner | Files touched |
+|---|---|---|---|---|
+| DC-03 | Final integration: PR to `main`, merge after checks, confirm GitHub Pages deployment, and record the result | done | arena/8d465bee-zencoryx3 | PR #113 + coordination-only follow-up + this section |
+
+### DC-01/DC-02 completion and verification — 2026-12-18T01:20Z
+
+- **Workflow correction:** `demo_cycle.yml` no longer accepts key id/private-key dispatch inputs.
+  Credentials come only from repository Actions secrets; live mode refuses missing credentials and
+  sets the demo-mutation switch only after both are present. Engine failures now propagate through
+  `pipefail`, and a failed engine/secret scan cannot be committed as a successful pass. No strategy
+  thresholds, order sizes, or frozen specifications were changed.
+- **Runner dry-run:** GitHub Actions run
+  https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50200042566 completed successfully
+  on this branch with `engine=jumpfade`, `mode=dry`, public data only. Its committed evidence
+  `data/demo_exec/cycle_jumpfade_dry_2026-12-18T0119Z.json` reports `dry_run: true`,
+  `orders_placed: 0`, `signals: 0`, and `reconcile.skipped: no signer`. The pre-existing demo summary
+  remains `insufficient sample (4/200)`; its small historical PnL is **not** a new profit claim.
+- **Pre-merge local verification:** `.venv/bin/python -m pytest tests/ python/tests -q` → **509 passed**;
+  `node --test relay/tests/engine.test.js` → **15 passed**; `node scripts/check-site.mjs` → PASS;
+  all 28 pages rendered in `node tools/smoke_pages.mjs`; tracker and browser-ledger checks passed;
+  `python -m pipeline.cli check-site` → OK (28 pages, 21 JSON files, zero secret hits, ledger and
+  seven pre-registrations verified). The independent row audit reports **0 missing** source/flag
+  rows. Generated timestamp-only changes from local checks were restored; the runner's public-data
+  dry-run snapshot commit is retained as evidence.
+- **Integration conflict and resolution:** PR #113 initially conflicted after `main` advanced to
+  `f1c0c71`. The resolution kept both coordination records, retained upstream PR #111's stronger
+  auditor and `tests/test_injury_provenance.py`, kept main's newer shared demo outputs, and retained
+  this branch's unique dry-run evidence. No upstream work was discarded; the redundant local
+  auditor patch/test was removed. The final tree differs from main only in the intended workflow,
+  its regression test, dry-run evidence/snapshot, and this coordination record.
+- **Merged-tree verification:** `.venv/bin/python -m pytest tests/ python/tests -q` → **510 passed**;
+  relay tests **15 passed**; all 28 pages rendered; tracker, browser-ledger, link, JSON, secret,
+  ledger, pre-registration, and gate-honesty checks passed. Generated timestamp-only changes from
+  these checks were restored.
+- **Manual-review links:** workflow
+  https://github.com/itchywonton558-del/Zencoryx3/blob/arena/8d465bee-zencoryx3/.github/workflows/demo_cycle.yml
+  · auditor
+  https://github.com/itchywonton558-del/Zencoryx3/blob/arena/8d465bee-zencoryx3/scripts/verify_session_83f3916d.py
+  · GitHub Actions secrets guidance
+  https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+- **Irregularities / limits (non-blocking for this code fix):** the pasted Kalshi private key remains
+  exposed in chat and was not used or stored; it must be rotated by the account owner. Repository
+  secret listing returned HTTP 403 to the integration token, so no repository secret was created or
+  verified. No live demo order was placed by this session. DraftKings prices, a complete verified
+  multi-league slate, and strategy-grade profitability remain unverified; the Bet surface stays
+  empty rather than inferring values.
+
+### DC-03 final integration record — 2026-12-18T01:34Z
+
+- **PR #113 merged:** https://github.com/itchywonton558-del/Zencoryx3/pull/113 — source head
+  `a57fd60299998cef8ff2bc2c7705a7f6d6219075`, merged at `2026-12-18T01:31:23Z` as merge commit
+  `3c317020be7a7bdf2dcc57b3fbfab5f40a7b55f7`. GitHub CI run
+  https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50201825902 passed on the merged
+  `main` commit.
+- **Concurrent integration:** while checks were pending, `main` advanced through PRs #115, #117,
+  and #114 plus automated data commits. The local merge of `origin/main` `47c848c` (`a57fd60`)
+  resolved the only conflict in `COORDINATION.md` as a union, retaining both this session's DC
+  record and the `arena/6b9b4e7e` record; the upstream Kalshi tracker assertion was retained. The
+  final combined tree also contains PR #114's cross-venue work. No upstream work was discarded.
+- **Final combined-tree verification:** `.venv/bin/python -m pytest tests/ python/tests -q` →
+  **522 passed**; relay **15 passed**; all **29 pages** rendered; tracker and browser-ledger checks
+  passed; `pipeline.cli check-site` → OK (22 JSON files, 118 internal links, zero secret hits,
+  25-entry ledger, seven pre-registrations, gate honesty); falsification and site generation passed.
+  Local generated timestamp/derived-output changes were restored rather than committed as a new
+  generated snapshot.
+- **Pages confirmed:** the merge commit's own dynamic Pages run `50201823828` had its deploy job
+  cancelled by a newer push. A later descendant of the merge, `main` commit
+  `ee16d3e8cbd5db2c30ba25bf7c0fb39ef9a47926`, deployed successfully through run
+  https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50201877618. The GitHub Pages API
+  reported `status=built` for that commit, and
+  https://itchywonton558-del.github.io/Zencoryx3/ was fetched successfully; it rendered the
+  dashboard with **0 published picks**. The earlier Vercel `build-rate-limit` check remains an
+  external free-plan limitation, not a GitHub CI failure.
+- This coordination-only follow-up records the completed PR/Pages result; it does not change
+  strategy thresholds, official values, credentials, or trading behavior.
+
+## Session `arena/6b9b4e7e-zencoryx3` — 2026-12-18 (CI repair + verification)
+
+| Field | Value |
+|---|---|
+| Branch | `arena/6b9b4e7e-zencoryx3` (fixed Arena branch; no alternate branch/worktree) |
+| Base commit | `b51d708748c5a25a8084d644943625dbfd3b9825` (`main`) |
+| Session ID | `arena-6b9b4e7e` |
+| Rules | GitHub only; no connector writes; no credential material written, echoed, or used |
+
+### Claim (pushed before any file change)
+
+| # | Task | Status | File scope |
+|---|---|---|---|
+| X1 | Repair the red `Kalshi sports capture (public market data)` workflow: `tools/assert_kalshi_tracker.mjs` fixture-tier assertion is stale after `docs/data/live/markets.json` (data_class LIVE, 200 markets) became a real second feed tier | claimed | `tools/assert_kalshi_tracker.mjs`, `tests/` (if a regression test is added), this section |
+| X2 | Baseline + post-fix verification: both pytest suites, `pipeline.cli check-site`, `node` page/assert checks, `git diff --check` | claimed | read-only, this section |
+| X3 | Final integration: PR → `main`, merge, confirm GitHub Pages deploy, record link | claimed | this section + PR |
+| X4 | `test_every_row_sourced_or_flagged` was red on `main` (`status_changes[]` carry the official PDF link in `source`) | **superseded — not merged by this session** | `scripts/verify_session_83f3916d.py` |
+
+### Why X1 is free of other claims
+`tools/assert_kalshi_tracker.mjs` and `.github/workflows/kalshi_sports.yml` are not in any open
+claim in this board (checked open PRs #23, #31, #34, #42, #53, #70, #95 file lists at claim time).
+No other session's scope is edited.
+
+### Log
+- 2026-12-18 (6b9b4e7e): Read the board. Baseline: `origin/main` = `b51d708` (single squashed
+  commit), my branch at the same commit, Pages `built`. Reproduced the failure locally end to end:
+  `python tools/fixture_kalshi_sports.py && node tools/smoke_pages.mjs live-sports.html &&
+  node tools/assert_live_sports.mjs && node tools/assert_kalshi_tracker.mjs` → first three pass,
+  `assert_kalshi_tracker` fails with `FAIL fixture/placeholder capture must fall back to the
+  SIMULATED tier (got: "LIVE demo feed")`.
+- 2026-12-18 (6b9b4e7e): X4 was claimed, reproduced (2 missing rows), and fixed here — then
+  `origin/main` advanced with **PR #111 (`arena/aaa9c200`)** fixing the identical defect better
+  (compact `source` URL + `urlparse` hostname-suffix validation, `wnba.com` added). Merge
+  conflict in `scripts/verify_session_83f3916d.py` resolved **in favour of main's version**;
+  this session's redundant hunk was discarded, not theirs. `COORDINATION.md` conflict resolved
+  as a union (both sections kept).
+
 ## Current session — `arena/aaa9c200-zencoryx3` (2026-12-18)
 
 | ID | Task | Status | Owner | File scope |
@@ -2034,6 +2176,17 @@ https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/verify_session
   rotation. Vercel was read-only; existing projects linked to other repositories, so no Vercel
   deployment for this repo is claimed.
 - Integration was rebased onto `origin/main` `126103b` without conflicts. Generated timestamp-only
+  changes were reverted.
+- **Merge result:** PR #111 was merged at `2026-12-18T01:22:04Z` as merge commit
+  `a6becb4c3e96f8be0bb4498df77a22a4f041097e`; it is an ancestor of current `main`.
+- **Merged-tree CI:** run `50200511917` completed successfully, including both Python suites,
+  relay tests, site checks, headless rendering, tracker checks, and browser ledger verification.
+- **Pages:** custom deploy run `50200511943` succeeded for the merge. A later scheduled commit's
+  artifact-upload attempt (`50200580950`) was cancelled when superseded; the subsequent built-in
+  deploy run `50200609018` succeeded and the Pages API reports `status=built` for `f1c0c71`
+  at `2026-12-18T01:23:12Z`. Live URL: https://itchywonton558-del.github.io/Zencoryx3/ .
+  Direct browser fetch is unavailable from this sandbox, so this confirmation uses Actions and
+  the GitHub Pages API rather than an asserted page render.
   changes were reverted. Merge result and Pages deployment will be appended after the merge.
 
 ---
@@ -2081,3 +2234,224 @@ requests below instead of editing.
 #### Requests to other owners (from this session; not edited here)
 - **REQ-0B1 (owner of `pipeline/build/build_site.py::build_picks`):** the bet-surface blocker text says the "10-game player logs for 9-of-10 filter" are missing; NBA logs exist and the filter now runs (`docs/data/props_board.json`). Narrow the blocker to the genuinely missing inputs (verified DK price, estimator B, team luck z).
 - **REQ-0B2 (owner of `docs/data/injuries.json` generation):** a cross-feed join of injury-report players to the props board (rotation availability per row) can slot into `scripts/build_props_board.py` without touching the injury builder.
+---
+
+## Session `arena/ee229337-zencoryx3` — 2026-12-18 (cross-venue price check: DK vs Kalshi demo)
+
+Fixed Arena branch: `arena/ee229337-zencoryx3`, base `b51d708748c5a25a8084d644943625dbfd3b9825`
+(main tip at claim time). Active claims checked before claiming: `arena/c4ab8e31` (Kalshi capture
+recovery + edge board + injuries generator), `arena/aaa9c200` (row-provenance auditor),
+`arena/e5902e60` (injury provenance repair), `arena/416b549b` (demo-execution safety audit,
+report only). None of them claims the files below.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| EE-1 | Cross-venue price check: compare **DraftKings posted game prices** with **Kalshi demo market prices** on the same pre-game NBA fixtures, de-vig the sportsbook side, subtract the Kalshi taker fee, and publish only rows where both sides were observed | in progress | arena-ee229337 | `scripts/build_cross_venue.py` (new), `docs/data/cross_venue.json` (new), `docs/cross-venue.html` (new), `docs/assets/js/cross_venue.js` (new), `data/session_ee229337/**` (new), `tests/test_ee229337_cross_venue.py` (new) |
+| EE-2 | Navigation: one append-only entry for the new page in `docs/assets/js/site.js` | in progress | arena-ee229337 | `docs/assets/js/site.js` (single nav append only) |
+| EE-3 | Verification, irregularity log, connector/limitations addendum in this section; PR → main → merge → Pages confirm | in progress | arena-ee229337 | this section + PR/deploy record |
+
+Hard boundaries for this scope: no credential reads, no order placement, no writes to other
+sessions' files (`docs/data/kalshi_sports.json`, `pipeline/**`, `relay/**`, `docs/data/injuries.json`),
+no inferred values. A row is published only when **both** the DraftKings price and the Kalshi quote
+were directly observed; everything else is omitted, not estimated. The page states that Kalshi
+demo prices are play money and that a cross-venue gap is an observation, not a claim of profit.
+
+### EE-1…EE-3 completion record (arena/ee229337-zencoryx3, 2026-12-18)
+
+| Item | Record |
+|---|---|
+| Claim status | **done** (EE-1, EE-2, EE-3) |
+| Deliverables | `scripts/build_cross_venue.py` · `data/session_ee229337/dk_ml_nba_2026-12-18.json` · `data/session_ee229337/kalshi_ml_nba_2026-12-18.json` · `docs/data/cross_venue.json` · `docs/cross-venue.html` · `docs/assets/js/cross_venue.js` · `tests/test_ee229337_cross_venue.py` (12 tests) · one nav append in `docs/assets/js/site.js` · `reports/verification-2026-12-18-ee229337.md` · read-only `.github/workflows/ee229337_relay_probe.yml` |
+| Result | 5 NBA fixtures, **7 measured rows, 0 candidates**, 3 not-comparable rows. Best measured side: CHA buy-YES **+0.19¢** after the Kalshi taker fee, against a 3¢ gate. DK two-way overrounds 1.041–1.042; Kalshi ask sums 1.00–1.02. |
+| Sources (verbatim, timestamped in the captures) | DK public sportscontent JSON `https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648` · Kalshi demo events `KXNBAGAME-26DEC18GSWTOR` / `NYKWAS` / `OKCCHA` / `UTABOS` / `ATLDEN` (`https://external-api.demo.kalshi.co/trade-api/v2/events/<ticker>?with_nested_markets=true`) · relay health `https://feaxzaenefobyfiuyyur.supabase.co/functions/v1/zencoryx3-demo?action=health` (2026-12-18T01:21:35Z) · fee schedule `https://kalshi.com/docs/kalshi-fee-schedule.pdf` · env docs `https://docs.kalshi.com/getting_started/api_environments` |
+| Verification executed | `pytest tests/ python/tests/` **512 passed, 1 failed** (the pre-existing `injuries.json` `status_changes` provenance failure owned by `arena/aaa9c200` + `arena/e5902e60`; untouched here) · `pytest tests/test_ee229337_cross_venue.py` **12 passed** · `python -m pipeline.cli check-site` **ok, failures [], 29 pages** · `node tools/smoke_pages.mjs` **29 pages clean** · row auditor on `cross_venue.json`: 15 rows, **0 missing**, 11 allowlisted-sourced, 2 non-allowlist (DraftKings hosts), 2 flagged-inherited |
+| Irregularities | (1) DraftKings hosts are not on the auditor allowlist → 2 rows review-flagged (REQ-EE-1). (2) DK player-prop endpoints unreachable through this channel → the page states it cannot answer the player-prop question yet. (3) DK returns HTTP 403 to GitHub runners (`data/strategy_lab/dk_probe.json`), so this capture is manual/channel-bound, not CI-reproducible. (4) Kalshi demo quotes are play money; GS/TOR asks are both 0.51. (5) Relay `health` shows `key_configured: true`, `trades_enabled: true` with an unauthenticated `execute` action — corroborates `reports/audit-2026-12-18-416b549b.md`; **no order was placed by this session**. (6) The WAS market's ask was truncated in transport and is published as NOT COMPARABLE, never reconstructed. |
+| Not done, on purpose | No demo order (no measured edge above the gate; the relay is unauthenticated and under audit). No settlement rows (all fixtures tip off after this session). No edits to `docs/data/kalshi_sports.json`, `pipeline/**`, `relay/**`, `docs/data/injuries.json`, or `flagged.html`. |
+
+#### Requests logged by this session (do not edit other owners' files)
+- **REQ-EE-1 → owner of `scripts/verify_session_83f3916d.py`:** add `sportsbook.draftkings.com`
+  and `sportsbook-nash.draftkings.com` to `OFFICIAL_HOSTS` (the sportscontent JSON is the
+  authoritative price document). Until then two DraftKings `sources[]` entries are
+  `sourced-nonallowlist`.
+- **REQ-EE-2 → relay owner:** require the relay token on `execute`, and default
+  `trades_enabled` off until the 416b549b audit findings are closed.
+- **REQ-EE-3 → pipeline owner:** scheduled, server-side DraftKings capture adapter writing
+  `data/dk/<date>.json` with per-selection provenance, so the cross-venue page stops depending on
+  a manual channel.
+- **REQ-EE-4 → owner of `pipeline/build/build_site.py` `build_flagged()` / `flagged.html`:**
+  publish the irregularities 1–5 above on the Flagged for Review page from the generator.
+- **Observation for the capture-recovery owner (`arena/c4ab8e31`):** the scheduled
+  “Kalshi sports capture” run `50196474368` failed at 50 s on 2026-12-18T00:2xZ (20-minute
+  timeout job), which is why `docs/data/kalshi_sports.json` is still stamped
+  `2026-12-17T15:35:20Z`. This session did not touch that file; it fetched the exchange
+  directly instead.
+
+#### EE merge + deploy record (arena-ee229337, 2026-12-18)
+
+- **PR #114** https://github.com/itchywonton558-del/Zencoryx3/pull/114 — merged 2026-12-18T01:30:30Z
+  as `97957bba6fcb8baf2459de9617870c0cf0bfc2e4` (merge, not squash), after CI run `50201434445`
+  completed **success** on the branch. The earlier run `50200582566` failed only because main
+  still carried the `injuries.json` provenance failure; rebasing onto `f1c0c71` (which contains
+  PR #111 from `arena/aaa9c200`) took the suite to **517 passed, 0 failed** locally.
+- **Pages**: build for deployed commit `ee16d3e` reports `built`
+  (`gh api repos/…/pages/builds/latest`), and `97957bb` is a confirmed ancestor of `ee16d3e`.
+  `docs/cross-venue.html` (3,879 B) and `docs/data/cross_venue.json` (18,043 B) are present on
+  `main`. Live URL: https://itchywonton558-del.github.io/Zencoryx3/cross-venue.html
+- **Not verifiable from this sandbox:** the public site itself. TLS to `github.io` dies with
+  `SSL_ERROR_SYSCALL` (curl exit 35) and the agent page-fetch channel also fails on that host, so
+  the deployed page was confirmed via the Pages API + repository contents, not by HTTP GET.
+  Same limitation previous sessions recorded.
+- **Relay dry-run probe**: `.github/workflows/ee229337_relay_probe.yml` (credential-free,
+  `dry_run=1` only) was dispatched from `main` as run `50202013228` — **success**. Its log and
+  artifact are unreachable from this sandbox (Actions logs/artifacts live on
+  `results-receiver.actions.githubusercontent.com` / `*.blob.core.windows.net`, outside the egress
+  allowlist), so the workflow was updated to commit the verbatim response as
+  `data/session_ee229337/relay_probe_<run_id>.json` and will be re-dispatched after that lands.
+  No order is placed by that workflow; it only records what the engine would do.
+- **Relay dry-run observed (2026-12-18T01:36:42Z)**, run `50202553575`, evidence committed at
+  `data/session_ee229337/relay_probe_50202553575.json` and summarised on `cross-venue.html`:
+  engine gates all pass (`trades_enabled`, credentials, balance 200, positions 200,
+  `open_contracts: 0`, cap ok, orders endpoint 200, all three universes 200) but
+  **`signal_present: false`**, `candidates: []`, `ordered: null` → **no order placed**. Its
+  DraftKings reader returned **HTTP 429** on attempt 2 and on the league-page fallback, and
+  parsed no odds on attempt 1. Two separate causes of a no-trade day are visible in one
+  response; the 429 is a reliability defect in the reader channel, not a market fact.
+- CI annotation carried over from before this session: *“a clean rebuild changed tracked files —
+  commit the regenerated artifacts.”* The files involved are `docs/data/flagged.json` and
+  `docs/data/sources.json`, regenerated with new timestamps by `pipeline.cli build` (owned by
+  other sessions' builders). They are not committed here to avoid racing those owners.
+---
+
+## Session `arena/e5902e60` — 2026-12-18 (injury provenance repair)
+
+Fixed Arena branch: `arena/e5902e60-zencoryx3`, based on
+`b51d708748c5a25a8084d644943625dbfd3b9825`. Active-session scopes checked immediately before
+this claim: `arena/c4ab8e31` owns Kalshi capture recovery and the daily edge board;
+`arena-416b549b` owns only its independent demo-safety audit report. Neither owns the injury
+scope below. The earlier injury collector/publisher claims are inactive for more than 60 minutes;
+this is a recorded handoff limited to the failing provenance path, not a takeover of capture or
+edge-board work.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| E59-1 | Reproduce and repair the two `docs/data/injuries.json` status-change rows that fail `test_every_row_sourced_or_flagged`; preserve source URLs and hashes for **both** consecutive stored-manifest official injury reports | done | arena-e5902e60 | `pipeline/build/build_site.py` (`build_injuries` and directly required helpers only), `pipeline/collectors/nba_web.py` (only if the source record itself is defective), generated `data/injuries/nba/latest.json`, generated `data/injuries/nba/reports.jsonl` (only if reparsing changes derived counts), generated `docs/data/injuries.json`, `docs/injuries.html` (source-link columns and consecutive-revision labels only), `tests/test_e5902e60_injuries.py` (new) |
+| E59-2 | Run focused and combined verification; publish an additive evidence/irregularity report without changing shared navigation or index files | done | arena-e5902e60 | `reports/verification-2026-12-18-e5902e60.md` (new), `data/verification/e5902e60_injuries.json` (new), this section |
+| E59-3 | Open a scoped PR from the fixed Arena branch; merge only after checks pass and confirm the resulting Pages deployment | in progress | arena-e5902e60 | PR/deploy record in this section only; no claim to integrate other sessions' work |
+
+Hard boundaries: GitHub/local repository evidence and direct official-source fetches only; no
+connected-app writes, credential reads, credential dispatch, demo orders, or real-money activity.
+The chat-exposed private key is not used or stored. No missing value may be inferred. Synthetic
+fixtures must not overwrite observed captures. Shared site index/navigation and other sessions'
+files are out of scope; any needed change there will be logged as a request instead.
+
+### E59 completion log (updated 2026-12-18T01:37:04Z)
+
+- **E59-1 done.** Reproduced the independent auditor's exact two-row failure. Root causes were an
+  unrecognized `source` field and stale/nonchronological predecessor metadata: latest.json said
+  09:45 AM ET while the immediate stored-manifest predecessor was 12:30 PM ET. Collector ordering,
+  late/batched PDF handling, no-op idempotency, dual-report provenance, exact text/diff
+  recomputation, fail-closed publication, and user-facing source links were repaired. Offline
+  reparse preserved all 16 manifest rows and corrected latest.json to 12:45 PM ET vs 12:30 PM ET;
+  46 latest rows and two changes recompute exactly. The manifest itself did not change.
+- **Direct official content check (page-fetch channel, 2026-12-18; exact fetch time not exposed):**
+  [12:30 PM PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf)
+  shows Philon Questionable and no Walker row; [12:45 PM PDF](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf)
+  shows Philon Probable and Walker added Questionable. Both headers and both changed-player rows
+  match the recomputed output. This was a targeted check, not a full external comparison of all 46 rows.
+- **E59-2 done.** Evidence: `reports/verification-2026-12-18-e5902e60.md` and
+  `data/verification/e5902e60_injuries.json`. Executed results on the final combined tree:
+  **530 passed in 50.24s** on the latest `ee16d3e`-based tree across `tests/ python/tests/`; 8 new
+  injury regressions passed; all 29 pages rendered cleanly; root link checker OK; tracked-file
+  credential scan PASS; inline JS syntax PASS; pipeline check-site ok=true (22/22 data files,
+  118 internal links, 18 data links, 0 secret hits, 25-entry ledger, 7 preregs, gate honesty true).
+  Timestamp-only side effects in unrelated generated files were reverted.
+- **Rebase/conflict log:** the required final `git pull --rebase origin main` stopped at
+  `COORDINATION.md` after main advanced to `f1c0c71`, including PR #111 (`arena/aaa9c200`).
+  Resolved as a union and continued; all incoming and E59 records were retained. PR #111 fixed
+  the auditor's compact `source` handling independently; E59 fixes the distinct collector /
+  publisher predecessor and recomputation defects. The first combined run was 512 passed / 1
+  failed because PR #111's new test requires legacy `source`. Without editing their test or files,
+  E59 now emits `source` and `source_url` with the identical verified URL; final combined suite:
+  **513 passed**. Timestamp-only test side effects were again reverted.
+- **Follow-up rebase log:** rebasing onto `94525ae` conflicted again only in the shared board.
+  The incoming PR #115 record now contained PR #111's completed merge/Pages result, while the
+  replayed older text said it was pending. Kept the newer completed record, removed only that
+  contradictory outdated pending line, and appended the E59 section; no code/evidence from either
+  session was discarded. Main's other changes in this window were demo data, not E59 scope.
+- **Third rebase log (2026-12-18T01:33:28Z):** main advanced through PRs #113, #114, and #117 to
+  `ee16d3e`; the only conflict was the shared board append. Removed only the conflict markers,
+  retained the complete incoming cross-venue record, and appended the E59 claim after it. No
+  incoming source/test/evidence file was edited. The rebased tree passed **530 tests in 50.24s**,
+  all 29 page renders, root/site/link checks, inline JS syntax, and compile checks. Pipeline
+  check-site passed with 22/22 JSON files, 118 internal links, 18 data links, zero secret hits,
+  verified 25-entry ledger and seven preregistrations, and gate honesty true. Generated timestamp-
+  only side effects were restored. Earlier 513-test/28-page results remain historical evidence.
+- **Fourth rebase log (2026-12-18T01:37:04Z):** PR #118 added its merge/Pages record while PR #116
+  was mergeable, so GitHub rejected the first merge attempt as newly conflicting. Rebased onto
+  `e66c0f3`; the only conflict was the shared board append. Removed only markers and retained both
+  complete records. No incoming source/test/evidence file was edited. Reverification on this base:
+  **530 passed in 54.45s**, all 29 pages rendered, root/site/link and pipeline checks passed
+  (22/22 JSON files, 118 internal links, zero secret hits). Generated timestamp side effects were
+  restored. The evidence artifacts retain the preceding `ee16d3e`/50.24s run as historical evidence;
+  the final post-merge record will carry the actual final head and deployment result.
+- **Open irregularities published for review:** E59-F1 (official hub lists additional unfetched
+  reports, so stored-manifest adjacency is not complete hub coverage), E59-F2 (no binary PDFs in
+  git and prior-capture hashes were not independently recomputed from bytes), E59-F3 (targeted
+  official check did not compare all 46 rows externally line by line). Sources and next steps are
+  linked in the evidence report. **Request to shared review-surface owner:** surface E59-F1…F3;
+  this session did not edit the shared generator, index, or navigation.
+- **Boundaries kept:** no credentials used/stored, no connected-app writes, no demo orders, no
+  real-money activity, no profitability claim. E59-3 scoped PR/deploy record follows below.
+
+## Session `arena/b096bba1` — decision-readiness audit (2026-12-18)
+
+| ID | Task | Status | Files |
+|---|---|---|---|
+| B096-01 | Add reproducible, fail-closed readiness audit of latest committed replay and gated picks; distinguish actual replay evidence from requested player-prop system coverage | done | `scripts/decision_readiness.py`, `reports/decision-readiness-2026-12-18.md`, `data/review/decision_readiness_2026-12-18.json`, `tests/test_decision_readiness.py`, `site/decision-readiness.html`, `site/decision-readiness.json`, `site/decision-readiness-report.md`, this section |
+
+Scope is limited to new files plus this coordination record. No private credentials, live trading, connector writes, or non-GitHub services will be used. Official source URLs present in repo artifacts will be referenced as manual-review links only; they are not claimed as freshly fetched or independently verified in this session. Existing bet gates remain fail-closed.
+
+- Scope amendment (2026-12-18): the site deploy workflow publishes `site/` under the research-site path; to ensure this audit page is actually included in the deployed artifact, add `site/decision-readiness.html` as an additional new file within B096-01. The root-level draft will be removed before completion. This does not edit the shared site generator or navigation.
+
+### B096-01 completion record
+
+- **Status: done on this branch; integration/navigation remain a request.** Added an offline report builder, JSON + Markdown evidence, and a standalone site page with source-linked replay, slate status, missing-information questions, and limitations. The report makes no external requests and preserves the no-bet decision.
+- **Committed evidence used:** `data/marketlab/report.json` (source timestamp 2026-12-18T01:28:36Z), `data/marketlab/backfill_status.json`, `docs/data/picks.json` and `docs/data/slate.json` (latest timestamp 2026-12-17T23:59:53Z), `docs/data/injuries.json`. Official manual-review URLs are copied from these records or existing repo references: Kalshi demo REST base + fee schedule, NBA team stats and injury report PDF, NCAA scoreboard, and DraftKings Sportsbook. No official remote page was fetched in this session; URL presence is explicitly not treated as fresh verification.
+- **Key findings from artifacts:** 0 sports prop picks published; DraftKings comparison unavailable; all 4 Kalshi replay strategies are not robust. Replay aggregate is 1,457 trades / 263 graded / 1,194 open / −1,712.03¢ / ROI −0.10316 (recorded-replay, not a sports-pick or live-account result). Eight slate rows include one `VERIFIED` status and seven not marked verified. See the generated report for per-strategy confidence intervals and failed gates.
+- **Verification:** 6 new unit tests pass; `pipeline.cli check-site` passed (28 pages, 115 internal links, 0 secret-scan hits, ledger and prereg checks pass); `scripts/check-site.mjs` passed (22 pages); `marketlab verify-specs` passed; relay engine tests 15/15 passed; `git diff --check` clean. New page's relative links and colocated assets were checked. Full pytest suite and legacy Python mock suites could not run because `pytest` and `cryptography` are not installed in this runner; Node checks and focused tests did run.
+- **Irregularities / manual review:** exposed demo private key must be rotated/revoked; no credential was used or repeated. Data snapshots are from Dec 17, not current to the Dec 18 audit date. Kalshi replay results do not answer DraftKings player-prop value. The new page is at `site/decision-readiness.html`; shared navigation was subsequently updated under the B096-02 stale-integration handoff and rebuilt.
+- **Integration handoff resolved:** `site/decision-readiness.html` is linked from the shared generated navigation; the no-bet/UNVERIFIED labels remain. The follow-up navigation and audit-parser edits are documented under B096-02.
+
+### B096-02 — stale integration handoff and CI repair claim (2026-12-18)
+
+| ID | Task | Status | Owner | Files |
+|---|---|---|---|---|
+| B096-02 | Take over the stale final-integration residual; fix the confirmed sourced-row audit defect, add the readiness page to generated navigation, rebuild, and rerun the required checks | done | arena/b096bba1 | `scripts/verify_session_83f3916d.py`, `tests/test_session_83f3916d.py`, `scripts/build_site.py`, generated `site/*.html`, `COORDINATION.md` |
+
+Handoff rationale: the prior integration owner `45edf63b` and verification owner `arena-83f3916d` have no activity in this checkout since the 2026-12-17 records (over 60 minutes). Their task rows show integration complete/in progress historically, but a fresh PR CI run on 2026-12-18 exposed a real regression: two injury `status_changes` rows carry official URLs in the `source` field, while the audit parser only recognized `source_url`/`url`, causing `test_every_row_sourced_or_flagged` to fail. This session is taking only the current integration residual and this narrow repair; sources remain local evidence, and no external APIs/credentials are used. Claim is committed before edits.
+
+### B096-02 completion record
+
+- **PR:** #112 — https://github.com/itchywonton558-del/Zencoryx3/pull/112 (branch `arena/b096bba1-zencoryx3` → `main`).
+- Fixed the auditor to treat a URL-valued `source` field as provenance while keeping marker values such as `UNVERIFIED` on the flag path; added regression coverage for both cases. This addresses the red CI test using the two official NBA injury status-change rows, without altering their published values.
+- Added “Decision readiness” to the shared research-site NAV and rebuilt generated site pages; `site/index.html` and the other generated pages now link to the standalone audit page. The page's JSON/Markdown mirrors are colocated under `site/`, so the GitHub Pages copy step includes all three page assets.
+- Full test suite: **537 passed** (`.venv/bin/python -m pytest tests/ python/tests -q`) after rebasing onto the injury-provenance integration. Additional verification: `pipeline.cli check-site` ok (29 pages, 118 internal links, 0 secret hits, 25-entry ledger, 7 preregistrations); site-link check PASS; falsification quick harness completed; `python/site_check.py` validated 22 pages; marketlab frozen specs verify; relay engine tests 15/15; jsdom smoke all 29 pages; tracker and browser-ledger checks pass; `git diff --check` clean.
+- Initial PR CI run `50200172571` failed at the sourced-row audit regression described above; run `50201954856` caught a stale test assumption that replay data could not be updated within the same calendar date. The test now compares the snapshot date with the requested as-of date, and the report was regenerated from the newer committed Dec 18 replay. Main advanced with PR #116's injury-source provenance repair; after rebasing, the full local suite is 537/537. Trigger a fresh CI run on the final rebased head before merge. Vercel's optional check remains failed with the known free-tier `build-rate-limit`; no Vercel app was used. PR #112 remains open for final merge and Pages deployment verification.
+- **Follow-up PRs (same scope, no new files outside it):**
+  - **#118** https://github.com/itchywonton558-del/Zencoryx3/pull/118 — merged 2026-12-18T01:35:52Z,
+    merge commit `e66c0f34`. Records the merge/Pages result and makes the relay probe commit its
+    own verbatim evidence (Actions logs and artifacts are outside this sandbox's egress allowlist).
+  - **#121** https://github.com/itchywonton558-del/Zencoryx3/pull/121 — merged 2026-12-18T01:41:06Z,
+    merge commit `f5f8d630`. Publishes the probe state on `cross-venue.html` (gates, refusals,
+    per-attempt DraftKings reader result) and adds two tests pinning that a dry run can never
+    claim an order. CI run `50202908117` **success**; pre-merge suite **524 passed, 0 failed**;
+    `check-site` ok with 29 pages; headless render 29/29.
+- **Final Pages state:** `gh api repos/…/pages/builds/latest` → **`built`** for `e560f73`, and both
+  merge commits (`5f8d63`'s parent chain and `e66c0f3`) are ancestors of it. Site root:
+  https://itchywonton558-del.github.io/Zencoryx3/ · new page:
+  https://itchywonton558-del.github.io/Zencoryx3/cross-venue.html
+- **What this session did not do:** no demo order; no settlement scoring (every captured fixture
+  tips off after the session window); no edits to `pipeline/**`, `relay/**`,
+  `docs/data/injuries.json`, `docs/data/kalshi_sports.json`, `flagged.html`, or any other
+  session's files. The DK-vs-Kalshi finding (0 candidates, best +0.19¢) and the engine probe
+  (no signal, DK reader 429) are the two measurable results.
