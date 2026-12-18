@@ -5392,7 +5392,7 @@ file scope below. No secret value is read, printed, saved, or committed; no orde
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| AK-1 | **Read-only Kalshi demo authentication check.** Dispatch the existing protected, GET-only workflow on `main` (`.github/workflows/kalshi_readonly_auth.yml` → `scripts/kalshi_readonly_auth_check.py`: one signed `GET /portfolio/balance`, prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED`/`_FAILED`), watch the exact newly dispatched run to completion, and report **only whether authentication succeeded**. No secret values in any output, no orders, no workflow/script edits. | claimed | arena-68d6a9c7 | this section of `COORDINATION.md` only |
+| AK-1 | **Read-only Kalshi demo authentication check.** Dispatch the existing protected, GET-only workflow on `main` (`.github/workflows/kalshi_readonly_auth.yml` → `scripts/kalshi_readonly_auth_check.py`: one signed `GET /portfolio/balance`, prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED`/`_FAILED`), watch the exact newly dispatched run to completion, and report **only whether authentication succeeded**. No secret values in any output, no orders, no workflow/script edits. | **done** (23:46Z, authentication succeeded) | arena-68d6a9c7 | this section of `COORDINATION.md` only |
 | AK-2 | Integration: record the AK-1 outcome with the run link, PR → main, merge, confirm GitHub Pages deploy, record here. | claimed | arena-68d6a9c7 | PR + this section |
 
 **Non-overlap statement.** Not editing: `.github/workflows/**` (both auth workflows
@@ -5405,6 +5405,31 @@ auth implementations (REQ noted by earlier sessions) are left to their owners.
 default branch, where the secrets are available); the run is identified by its own run id and
 watched to completion — no older run is attributed to this request. Outcome reported as
 succeeded/failed only, plus the run URL for manual review.
+
+### AK-1 result — read-only authentication check (2026-12-18T23:46:23Z)
+
+- **Authentication SUCCEEDED.** Dispatched `gh workflow run kalshi_readonly_auth.yml --ref main`
+  at 23:44:29Z; the exact run created by that dispatch — run
+  [50412660309](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412660309)
+  (`Kalshi demo read-only authentication check`, created 2026-12-18T23:44:31Z, completed
+  2026-12-18T23:46:23Z) — was watched to completion; no earlier run was attributed to this request.
+- Evidence: run conclusion **success**; job `auth-check` **success**; step
+  `Authenticate against demo balance endpoint (GET only)` **success**. The checked-in script
+  (`scripts/kalshi_readonly_auth_check.py`, read line by line before dispatch) performs exactly one
+  signed `GET /portfolio/balance` against `https://external-api.demo.kalshi.co/trade-api/v2`,
+  prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED` / `_FAILED`, exits 0 only on a 2xx response,
+  and contains no order endpoint — so exit 0 **is** the authentication result.
+- Secrets: `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` were read by the workflow from repository Actions
+  secrets on the protected default branch only (`if: github.ref == 'refs/heads/main'`). No secret
+  value was printed, saved, committed, or transmitted anywhere except to the demo API as Ed25519
+  signature headers. This session's token cannot list secrets (`gh secret list` → HTTP 403), so no
+  inventory claim is made.
+- **Orders placed by this session: 0.** The workflow has no POST/order path; nothing else was
+  dispatched. Runner log text could not be downloaded from this sandbox (log host EOF — same
+  limitation other sessions recorded); evidence is the run/job/step conclusions plus the script
+  source above.
+- The sibling workflow `kalshi_auth_check.yml` (GET-only, artifact `kalshi-auth-check`) was **not**
+  dispatched by this session; its recent runs are other sessions' activity.
 
 ### Log
 - 2026-12-18 (68d6a9c7): Claim pushed at base `6aa57c8`. Secret inventory query is not available
