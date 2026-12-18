@@ -42,6 +42,11 @@ MAIN_GUARD_RE = re.compile(
 )
 MUTABLE_REF_RE = re.compile(r"ref\s*:\s*\$\{\{\s*github\.ref_name\s*\}\}")
 TRIGGER_RE = re.compile(r"^\s*(schedule|workflow_dispatch|pull_request_target|pull_request|push)\s*:", re.M)
+SESSION_OUTPUT_PATHS = frozenset({
+    "docs/review-daa00cc7.html",
+    "docs/data/review_daa00cc7.json",
+    "data/review/daa00cc7/audit.json",
+})
 INPUT_PATHS = (
     "README.md",
     "artifacts/site_check.json",
@@ -134,6 +139,30 @@ def repo_url(path: str, commit: str | None) -> str:
         kind = "tree" if path.endswith("/") else "blob"
         return f"{REPO}/{kind}/{commit}/{encoded}"
     return f"{REPO}/blob/{quote(BRANCH, safe='/')}/{encoded}"
+
+
+def documentation_counts(root: Path) -> dict[str, Any]:
+    """Count the shared site universe, excluding this session's own outputs.
+
+    Excluding only DAA outputs prevents the audit page/payload from changing the
+    measurements they publish. Every other session's standalone page remains included.
+    """
+    root = root.resolve()
+    pages = []
+    data_files = []
+    for path in (root / "docs").glob("*.html"):
+        relative = path.relative_to(root).as_posix()
+        if relative not in SESSION_OUTPUT_PATHS:
+            pages.append(relative)
+    for path in (root / "docs" / "data").glob("*.json"):
+        relative = path.relative_to(root).as_posix()
+        if relative not in SESSION_OUTPUT_PATHS:
+            data_files.append(relative)
+    return {
+        "pages": len(pages), "data_files": len(data_files),
+        "excluded_session_outputs": sorted(SESSION_OUTPUT_PATHS),
+        "scope": "shared docs universe; only arena-daa00cc7 outputs excluded to prevent self-reference",
+    }
 
 
 def http_calls(text: str) -> tuple[list[dict[str, Any]], str | None]:
@@ -294,10 +323,11 @@ def audit_readme(a: Audit, manifest_paths: set[str]) -> None:
         ("README.md", "data/demo/summary.json", "data/demo/trades.jsonl"),
     )
 
-    docs_dir = a.root / "docs"
     try:
-        actual_pages = len(list(docs_dir.glob("*.html")))
+        counts = documentation_counts(a.root)
+        actual_pages = counts["pages"]
     except OSError:
+        counts = {"excluded_session_outputs": sorted(SESSION_OUTPUT_PATHS), "scope": "unavailable"}
         actual_pages = None
     match = re.search(r"\b(twenty|\d+)\s+pages\s+under\s+`docs/`", text or "", re.I)
     stated = None
@@ -308,7 +338,8 @@ def audit_readme(a: Audit, manifest_paths: set[str]) -> None:
         "DAA-README-PAGES", "README published-page count",
         "fail" if mismatch else ("pass" if match and actual_pages is not None else "review"),
         "medium" if mismatch else "info",
-        {"stated_pages": stated, "actual_top_level_docs_html": actual_pages, "claim_found": bool(match)},
+        {"stated_pages": stated, "actual_top_level_docs_html": actual_pages, "claim_found": bool(match),
+         "count_scope": counts.get("scope"), "excluded_session_outputs": counts.get("excluded_session_outputs")},
         "A current count claim must equal the number of top-level docs/*.html files or be explicitly historical/scoped.",
         "Replace hard-coded counts with generated status or label the count as a historical scaffold.",
         ("README.md", "docs/"),
@@ -319,9 +350,11 @@ def audit_readme(a: Audit, manifest_paths: set[str]) -> None:
 def audit_site_check(a: Audit, manifest_paths: set[str]) -> None:
     report = a.json("artifacts/site_check.json")
     try:
-        pages = len(list((a.root / "docs").glob("*.html")))
-        data_files = len(list((a.root / "docs" / "data").glob("*.json")))
+        counts = documentation_counts(a.root)
+        pages = counts["pages"]
+        data_files = counts["data_files"]
     except OSError:
+        counts = {"excluded_session_outputs": sorted(SESSION_OUTPUT_PATHS), "scope": "unavailable"}
         pages = data_files = None
     checks = report.get("checks", {}) if isinstance(report, dict) else {}
     if not isinstance(checks, dict):
@@ -333,6 +366,7 @@ def audit_site_check(a: Audit, manifest_paths: set[str]) -> None:
         "actual_pages": pages,
         "artifact_data_files": checks.get("data_files") if isinstance(checks, dict) else None,
         "actual_data_files": data_files,
+        "count_scope": counts.get("scope"), "excluded_session_outputs": counts.get("excluded_session_outputs"),
     }
     comparable = isinstance(report, dict) and pages is not None and data_files is not None
     mismatch = comparable and (
@@ -909,6 +943,10 @@ def build_report(root: Path, commit: str | None, generated_at: str) -> dict[str,
         "decision": "NO_BET_NO_NEW_ORDER",
         "ok": summary["publication_integrity_ok"],
         "note": "LOCAL OFFLINE AUDIT over committed bytes. GATED review only; no current account claim, no pick and no new order. Missing values remain null and flagged.",
+        "audit_scope": {
+            "excluded_session_outputs": sorted(SESSION_OUTPUT_PATHS),
+            "reason": "Only DAA-generated outputs are excluded from shared page/data counts to prevent self-reference; all other sessions' pages remain included.",
+        },
         "network_requests_made_by_auditor": 0,
         "orders_placed_by_auditor": 0,
         "summary": summary,
