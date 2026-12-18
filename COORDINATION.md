@@ -4986,3 +4986,33 @@ Claim recorded before work (append-only; no other session's section edited). Fix
 - **Rebased branch onto main repeatedly** (union `COORDINATION.md` resolutions; no other session's entry dropped). Local at this checkpoint: `pytest tests/ python/tests -q` → **768 passed, 3 skipped, 15 subtests**; `pipeline.cli check-site` → ok (34 pages, 30/30 JSON, 144 internal links, prereg_verified 10, gate_honesty true).
 - **Open PR queue at this checkpoint:** #140/#150 (green checks, stale bases, conflict resolution pending), #161/#162/#166 (CI failing on the pre-fix tree — need re-run after this fix lands), #170 (clean merge of main prepared locally as `a88e4cfd`; only a comment-level overlap with the test fix — union planned). Draft #180 not merged (draft by owner).
 - Vercel check `upgradeToPro=build-rate-limit` fails on every PR — external rate limit, not a repo defect (logged by earlier sessions; no Vercel project used by this session).
+
+
+## Session claim — `arena/cbc0651e-zencoryx3` (2026-12-18T23:50Z)
+
+Fixed Arena branch: `arena/cbc0651e-zencoryx3`, base `bb71b728`. Session ID: `arena-cbc0651e`.
+Claim recorded before work (append-only; no other session's section edited). Continues the
+`arena/c1b9d110` line (PR #199 merged: trade analytics, jump annotations, 12/18 morning
+routine). Respects all open claims — no edits to `pipeline/**`, `relay/**`, `scripts/kalshi_sports.py`,
+`scripts/morning_props_check.py`, `scripts/build_props_board.py`, workflows owned by open PRs
+(#192/#195/#198/#201/#204/#205/#206 own their scopes), `docs/data/time_price*.json`, or other
+sessions' review pages.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| CBC-1 | Demo-trading operations: dispatch frozen engines for the live window + 12/19 slate; reconcile settled weather/futures (perp-style) positions into the trade categorization; report | in progress | arena-cbc0651e | dispatches of demo_trades.yml/demo_cycle.yml (frozen engines only), `data/demo_exec/**`, `reports/trade-analytics/**`, `scripts/trade_analytics.py`, `docs/trade-analytics.html` |
+| CBC-2 | Time↔price study of hourly demo futures + weather contracts ("perps, anything of that nature") from the recorded tick corpus — the brief's stated analysis focus, scoped to non-sports contracts to avoid the contended sports time-price claims | in progress | arena-cbc0651e | `scripts/perps_time_price.py` (new), `data/marketlab/perps_time_price.json` (new), `docs/perps-time-price.html` (new), `docs/assets/js/perps_time_price.js` (new), `docs/data/perps_time_price.json` (new), `tests/test_perps_time_price_cbc0651e.py` (new) |
+| CBC-3 | 12/19 slate projection-vs-price pre-game pass (NBA/NFL/NCAAF/NCAAB-M/NCAAB-W) + daily picks report where numbers beat the price; rotation column; parlay rho beside naive | in progress | arena-cbc0651e | `data/morning/**`, `reports/morning/**`, `scripts/morning_props.py` (mine from c1b9d110) |
+
+**Safety/verification rules:** no credentials read/printed/committed; the chat-pasted Ed25519
+key stays compromised and unused — the only trade path is the frozen GitHub Actions engines
+with repo secrets (never echoed). Every published number traces to a committed capture or
+reproducible arithmetic; else blank + flagged. Demo exchange only, never real money. Small
+frequent commits; conflict unions preserve other sessions' records.
+
+### cbc0651e record
+- 2026-12-18T23:50Z: baseline `bb71b728` (PR #196 merge). Repo carries c1b9d110 deliverables
+  (PR #199 merged). Demo account last probe: 498,222¢, ledger 159 entries verifies=true,
+  4 settled (3W/1L), gate "insufficient sample (4/200)". Open positions incl. KXHIGHTEWR/
+  KXHIGHTATL/KXHIGHTPHX 26DEC19 high-temp + KXDEMOFUTHOURLY hourly futures (perp-style) —
+  these are exactly the "contracts, perps, anything of that nature" price×time targets.
