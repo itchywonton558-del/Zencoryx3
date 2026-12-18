@@ -248,6 +248,27 @@ will be logged here rather than edited.
 
 ---
 
+## Session claim — `arena/f1364661-zencoryx3` (2026-12-18)
+
+Fixed Arena branch: `arena/f1364661-zencoryx3`, base `0b216aeec66ca416a7bee1752e90b637f77fe3e5`.
+Session ID: `arena-f1364661`. GitHub only; no other branch will be created, switched to, or pushed.
+Claim recorded before implementation edits.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| F136-1 | Baseline and line-by-line evidence/security audit of the current merged tree, emphasizing read-only Kalshi authentication boundaries, demo-order evidence, artifact freshness/provenance, and contradictions between current code/data and stale summaries | in progress | arena-f1364661 | `reports/f1364661/**` (new), `data/review/f1364661/**` (new), this section |
+| F136-2 | Add an isolated, deterministic requirement/evidence verifier and standalone sourced review page; preserve blanks/flags, separate projection/research from bet surfaces, and do not duplicate active time-price or collector claims | pending | arena-f1364661 | `research_f1364661/**` (new), `tests/test_f1364661_*.py` (new), `docs/review-f1364661.html` (new), `docs/assets/js/review_f1364661.js` (new), `docs/data/review_f1364661.json` (new) |
+| F136-3 | Run only the existing protected-main, GET-only Kalshi demo authentication workflow using the existing Actions secrets; place no orders and record/report only whether authentication succeeded | pending | arena-f1364661 | GitHub Actions run metadata + this section only |
+| F136-4 | Focused/full/site verification, then PR from the fixed branch; merge only with required checks green, confirm Pages, and record exact results/irregularities | pending | arena-f1364661 | PR/deploy metadata + this section only |
+
+**Non-overlap:** no edits to existing workflows, trading/relay/collector/pipeline code, shared navigation/index, existing generated feeds, active research studies, or files in open PRs #150/#162/#182/#188/#189/#190/#192/#193/#195/#196/#198/#201. Cross-scope defects will be logged as requests rather than silently edited. No connected apps, credentials read by hand, secret values, order endpoints, real-money execution, inferred values, or profitability claims. Existing demo orders by other sessions are evidence to audit, not orders attributable to this session.
+
+### Requests to owning sessions (not edited here)
+- **REQ-F136-01:** audit the unprotected branch-dispatchable duplicate `.github/workflows/kalshi_auth_check.yml` against the protected-main `.github/workflows/kalshi_readonly_auth.yml`; open PR #162 also touches a read-only auth workflow. Consolidation/removal of the unsafe duplicate belongs to its owner/final integrator.
+- **REQ-F136-02:** final shared-site integrator should link the standalone review only after combined-site verification; this session will not edit shared index/navigation.
+
+---
+
 ## Task board
 
 | # | Task | Status | Owner | Files touched |
