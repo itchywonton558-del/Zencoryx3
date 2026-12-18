@@ -2,15 +2,15 @@
  "schema": "edge-board/1",
  "version": "1.0.0",
  "data_class": "OBSERVED-LIVE",
- "generated_at": "2026-12-18T03:02:41Z",
+ "generated_at": "2026-12-18T03:04:53Z",
  "capture": {
   "path": "docs/data/kalshi_sports.json",
-  "generated_at": "2026-12-18T02:59:55Z",
+  "generated_at": "2026-12-18T03:03:39Z",
   "data_class": "LIVE",
-  "sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018",
+  "sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4",
   "freshness": {
-   "generated_at": "2026-12-18T02:59:55Z",
-   "age_minutes": 2.78,
+   "generated_at": "2026-12-18T03:03:39Z",
+   "age_minutes": 1.24,
    "limit_minutes": 90.0,
    "fresh": true,
    "verdict": "fresh"
@@ -18,8 +18,8 @@
   "provenance": {
    "requests": 107,
    "requests_ok": 102,
-   "retrieved_at_first": "2026-12-18T02:59:55Z",
-   "retrieved_at_last": "2026-12-18T03:00:24Z"
+   "retrieved_at_first": "2026-12-18T03:03:39Z",
+   "retrieved_at_last": "2026-12-18T03:04:06Z"
   },
   "exchange": {
    "http_status": 200,
@@ -53,7 +53,7 @@
     "candlestick_1m": 0
    },
    "resolved_tickers": 136,
-   "built_at": "2026-12-18T03:02:41Z"
+   "built_at": "2026-12-18T03:04:53Z"
   },
   "expanded_topics": {
    "eb_jump_fade_sports_v1": [
@@ -286,9 +286,9 @@
    "league": "nba",
    "label": "NBA",
    "capture_markets": 856,
-   "selected_markets": 0,
-   "games": 0,
-   "player_props": 0,
+   "selected_markets": 2,
+   "games": 1,
+   "player_props": 1,
    "published_rows": 0,
    "series": [
     {
@@ -322,22 +322,19 @@
      "http_status": 404
     }
    ],
-   "source_url": null,
-   "verified": false,
-   "status": "UNVERIFIED",
-   "coverage_shortfalls": [
-    "game",
-    "player_prop"
-   ],
-   "flag": "NO_VERIFIED_MARKET_ROWS_IN_LATEST_CAPTURE"
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN",
+   "verified": true,
+   "status": "OBSERVED",
+   "coverage_shortfalls": [],
+   "flag": null
   },
   {
    "league": "nfl",
    "label": "NFL",
    "capture_markets": 742,
-   "selected_markets": 14,
-   "games": 6,
-   "player_props": 8,
+   "selected_markets": 12,
+   "games": 5,
+   "player_props": 7,
    "published_rows": 0,
    "series": [
     {
@@ -459,10 +456,10 @@
   "player_props_evaluated": 8,
   "player_props_published": 0,
   "required_leagues": 5,
-  "leagues_with_sourced_markets": 2,
-  "leagues_with_complete_selected_coverage": 1,
+  "leagues_with_sourced_markets": 3,
+  "leagues_with_complete_selected_coverage": 2,
   "leagues_partial": 1,
-  "leagues_unverified": 3,
+  "leagues_unverified": 2,
   "signals_fired": 15,
   "published_rows": 0,
   "candidate_rows": 0,
@@ -1034,6 +1031,100 @@
  ],
  "rows": [
   {
+   "ticker": "KXNBAGAME-26DEC18LALMIN-MIN",
+   "event_ticker": "KXNBAGAME-26DEC18LALMIN",
+   "league": "nba",
+   "kind": "game",
+   "title": "Minnesota wins",
+   "yes_sub_title": "Minnesota",
+   "status": "active",
+   "close_time": "2026-12-21T01:00:00Z",
+   "occurrence_datetime": "2026-12-19T04:00:00Z",
+   "quote": {
+    "yes_bid": 0.54,
+    "yes_ask": 0.55,
+    "no_bid": 0.45,
+    "no_ask": 0.46,
+    "yes_bid_size": 415.78,
+    "yes_ask_size": 363.97,
+    "spread": 0.01,
+    "mid": 0.545,
+    "last_price": 0.55,
+    "volume_24h": 183643.07,
+    "open_interest": 2675.15,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.54,
+    "best_ask": 0.55,
+    "spread": 0.01,
+    "depth_yes": 1153.06,
+    "depth_no": 1085.42,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 238,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18LALMIN",
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC17PORIND-INDIZUBAC40-15",
+   "event_ticker": "KXNBAPTS-26DEC17PORIND",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Ivica Zubac: 15+ points",
+   "yes_sub_title": "Ivica Zubac: 15+",
+   "status": "active",
+   "close_time": "2026-12-20T00:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.77,
+    "yes_ask": 0.82,
+    "no_bid": 0.18,
+    "no_ask": 0.23,
+    "yes_bid_size": 320.97,
+    "yes_ask_size": 320.97,
+    "spread": 0.05,
+    "mid": 0.795,
+    "last_price": 0.41,
+    "volume_24h": 165.0,
+    "open_interest": 165.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.77,
+    "best_ask": 0.82,
+    "spread": 0.05,
+    "depth_yes": 962.91,
+    "depth_no": 962.91,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 97,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC17PORIND-INDIZUBAC40-15",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC17PORIND-INDIZUBAC40-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC17PORIND",
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
+   }
+  },
+  {
    "ticker": "KXNCAAFGAME-26DEC18INDBYU-BYU",
    "event_ticker": "KXNCAAFGAME-26DEC18INDBYU",
    "league": "ncaaf",
@@ -1048,21 +1139,21 @@
     "yes_ask": 0.48,
     "no_bid": 0.52,
     "no_ask": 0.53,
-    "yes_bid_size": 422.06,
-    "yes_ask_size": 144.09,
+    "yes_bid_size": 489.0,
+    "yes_ask_size": 481.23,
     "spread": 0.01,
     "mid": 0.475,
-    "last_price": 0.48,
-    "volume_24h": 699486.15,
-    "open_interest": 24937.36,
+    "last_price": 0.47,
+    "volume_24h": 701179.85,
+    "open_interest": 24768.12,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.47,
     "best_ask": 0.48,
     "spread": 0.01,
-    "depth_yes": 1282.42,
-    "depth_no": 1115.11,
+    "depth_yes": 1462.02,
+    "depth_no": 1449.25,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1076,8 +1167,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18INDBYU",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1095,21 +1186,21 @@
     "yes_ask": 0.53,
     "no_bid": 0.47,
     "no_ask": 0.48,
-    "yes_bid_size": 161.61,
-    "yes_ask_size": 130.74,
+    "yes_bid_size": 278.04,
+    "yes_ask_size": 262.0,
     "spread": 0.01,
     "mid": 0.525,
     "last_price": 0.53,
-    "volume_24h": 688601.76,
-    "open_interest": 28863.86,
+    "volume_24h": 690041.35,
+    "open_interest": 28672.61,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.52,
     "best_ask": 0.53,
     "spread": 0.01,
-    "depth_yes": 738.61,
-    "depth_no": 611.74,
+    "depth_yes": 855.04,
+    "depth_no": 838.05,
     "levels": {
      "yes": 4,
      "no": 3
@@ -1123,8 +1214,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18INDBYU",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1142,21 +1233,21 @@
     "yes_ask": 0.12,
     "no_bid": 0.88,
     "no_ask": 0.89,
-    "yes_bid_size": 527.21,
-    "yes_ask_size": 360.27,
+    "yes_bid_size": 628.59,
+    "yes_ask_size": 384.41,
     "spread": 0.01,
     "mid": 0.115,
     "last_price": 0.12,
-    "volume_24h": 348142.73,
-    "open_interest": 16486.95,
+    "volume_24h": 348170.5,
+    "open_interest": 16731.13,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.11,
     "best_ask": 0.12,
     "spread": 0.01,
-    "depth_yes": 1746.31,
-    "depth_no": 1665.37,
+    "depth_yes": 1917.37,
+    "depth_no": 1689.51,
     "levels": {
      "yes": 4,
      "no": 3
@@ -1255,8 +1346,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19BSUTEX",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1274,21 +1365,21 @@
     "yes_ask": 0.89,
     "no_bid": 0.11,
     "no_ask": 0.12,
-    "yes_bid_size": 548.93,
-    "yes_ask_size": 571.16,
+    "yes_bid_size": 536.54,
+    "yes_ask_size": 543.27,
     "spread": 0.01,
     "mid": 0.885,
     "last_price": 0.89,
-    "volume_24h": 348785.17,
-    "open_interest": 17544.94,
+    "volume_24h": 348098.16,
+    "open_interest": 17685.79,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.88,
     "best_ask": 0.89,
     "spread": 0.01,
-    "depth_yes": 1562.71,
-    "depth_no": 1645.78,
+    "depth_yes": 1611.16,
+    "depth_no": 1617.89,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1379,8 +1470,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19BSUTEX",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1398,21 +1489,21 @@
     "yes_ask": 0.74,
     "no_bid": 0.26,
     "no_ask": 0.27,
-    "yes_bid_size": 587.34,
-    "yes_ask_size": 590.73,
+    "yes_bid_size": 121.77,
+    "yes_ask_size": 105.65,
     "spread": 0.01,
     "mid": 0.735,
-    "last_price": 0.74,
-    "volume_24h": 263155.49,
-    "open_interest": 20105.2,
+    "last_price": 0.73,
+    "volume_24h": 262765.45,
+    "open_interest": 20125.8,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.73,
     "best_ask": 0.74,
     "spread": 0.01,
-    "depth_yes": 1862.26,
-    "depth_no": 1844.39,
+    "depth_yes": 1396.69,
+    "depth_no": 1373.71,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1426,8 +1517,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19TTUMIA",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1445,21 +1536,21 @@
     "yes_ask": 0.27,
     "no_bid": 0.73,
     "no_ask": 0.75,
-    "yes_bid_size": 86.24,
-    "yes_ask_size": 59.77,
+    "yes_bid_size": 195.26,
+    "yes_ask_size": 201.77,
     "spread": 0.02,
     "mid": 0.26,
-    "last_price": 0.27,
-    "volume_24h": 275455.05,
-    "open_interest": 20998.47,
+    "last_price": 0.25,
+    "volume_24h": 275995.27,
+    "open_interest": 20845.49,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.25,
     "best_ask": 0.27,
     "spread": 0.02,
-    "depth_yes": 733.6,
-    "depth_no": 712.15,
+    "depth_yes": 843.52,
+    "depth_no": 854.15,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1473,8 +1564,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19TTUMIA",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1492,21 +1583,21 @@
     "yes_ask": 0.6,
     "no_bid": 0.4,
     "no_ask": 0.41,
-    "yes_bid_size": 184.77,
-    "yes_ask_size": 278.28,
+    "yes_bid_size": 289.6,
+    "yes_ask_size": 284.6,
     "spread": 0.01,
     "mid": 0.595,
     "last_price": 0.6,
-    "volume_24h": 278405.24,
-    "open_interest": 33048.02,
+    "volume_24h": 278662.59,
+    "open_interest": 33260.03,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.59,
     "best_ask": 0.6,
     "spread": 0.01,
-    "depth_yes": 758.37,
-    "depth_no": 916.11,
+    "depth_yes": 847.54,
+    "depth_no": 960.11,
     "levels": {
      "yes": 3,
      "no": 4
@@ -1520,8 +1611,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1539,21 +1630,21 @@
     "yes_ask": 0.41,
     "no_bid": 0.59,
     "no_ask": 0.6,
-    "yes_bid_size": 329.43,
-    "yes_ask_size": 218.17,
+    "yes_bid_size": 448.5,
+    "yes_ask_size": 482.75,
     "spread": 0.01,
     "mid": 0.405,
-    "last_price": 0.41,
-    "volume_24h": 285712.65,
-    "open_interest": 34746.55,
+    "last_price": 0.4,
+    "volume_24h": 285657.8,
+    "open_interest": 34713.88,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.4,
     "best_ask": 0.41,
     "spread": 0.01,
-    "depth_yes": 1168.12,
-    "depth_no": 1179.24,
+    "depth_yes": 1344.71,
+    "depth_no": 1429.39,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1567,8 +1658,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-CHI",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1587,12 +1678,12 @@
     "no_bid": 0.84,
     "no_ask": 0.85,
     "yes_bid_size": 618.96,
-    "yes_ask_size": 544.96,
+    "yes_ask_size": 542.96,
     "spread": 0.01,
     "mid": 0.155,
-    "last_price": 0.17,
+    "last_price": 0.16,
     "volume_24h": 234954.0,
-    "open_interest": 3409.43,
+    "open_interest": 3411.43,
     "missing_fields": []
    },
    "liquidity": {
@@ -1600,69 +1691,22 @@
     "best_ask": 0.16,
     "spread": 0.01,
     "depth_yes": 1708.88,
-    "depth_no": 1635.88,
+    "depth_no": 1633.88,
     "levels": {
      "yes": 3,
      "no": 4
     },
     "source": "orderbook"
    },
-   "history_points": 89,
+   "history_points": 92,
    "signals": [],
    "verdict": "blocked",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-PHI",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-PHI",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19SEAPHI",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
-   }
-  },
-  {
-   "ticker": "KXNFLGAME-26DEC19SEAPHI-SEA",
-   "event_ticker": "KXNFLGAME-26DEC19SEAPHI",
-   "league": "nfl",
-   "kind": "game",
-   "title": "Seattle wins",
-   "yes_sub_title": "Seattle",
-   "status": "active",
-   "close_time": "2026-12-21T22:00:00Z",
-   "occurrence_datetime": "2026-12-20T01:00:00Z",
-   "quote": {
-    "yes_bid": 0.84,
-    "yes_ask": 0.85,
-    "no_bid": 0.15,
-    "no_ask": 0.16,
-    "yes_bid_size": 186.72,
-    "yes_ask_size": 81.21,
-    "spread": 0.01,
-    "mid": 0.845,
-    "last_price": 0.85,
-    "volume_24h": 234805.61,
-    "open_interest": 2162.33,
-    "missing_fields": []
-   },
-   "liquidity": {
-    "best_bid": 0.84,
-    "best_ask": 0.85,
-    "spread": 0.01,
-    "depth_yes": 760.5,
-    "depth_no": 653.99,
-    "levels": {
-     "yes": 4,
-     "no": 3
-    },
-    "source": "orderbook"
-   },
-   "history_points": 88,
-   "signals": [],
-   "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-SEA",
-   "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-SEA",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19SEAPHI",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1680,21 +1724,21 @@
     "yes_ask": 0.62,
     "no_bid": 0.38,
     "no_ask": 0.4,
-    "yes_bid_size": 194.51,
-    "yes_ask_size": 284.23,
+    "yes_bid_size": 354.89,
+    "yes_ask_size": 393.43,
     "spread": 0.02,
     "mid": 0.61,
-    "last_price": 0.6,
-    "volume_24h": 642687.17,
-    "open_interest": 45668.42,
+    "last_price": 0.62,
+    "volume_24h": 640555.61,
+    "open_interest": 45703.89,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.6,
     "best_ask": 0.62,
     "spread": 0.02,
-    "depth_yes": 1330.17,
-    "depth_no": 1453.96,
+    "depth_yes": 1490.55,
+    "depth_no": 1579.16,
     "levels": {
      "yes": 3,
      "no": 4
@@ -1708,8 +1752,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1727,21 +1771,21 @@
     "yes_ask": 0.4,
     "no_bid": 0.6,
     "no_ask": 0.62,
-    "yes_bid_size": 217.8,
-    "yes_ask_size": 262.87,
+    "yes_bid_size": 508.29,
+    "yes_ask_size": 446.55,
     "spread": 0.02,
     "mid": 0.39,
     "last_price": 0.38,
-    "volume_24h": 658852.97,
-    "open_interest": 41647.01,
+    "volume_24h": 657106.83,
+    "open_interest": 41649.36,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.38,
     "best_ask": 0.4,
     "spread": 0.02,
-    "depth_yes": 1299.04,
-    "depth_no": 1344.11,
+    "depth_yes": 1511.72,
+    "depth_no": 1497.44,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1755,8 +1799,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-JAC",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1770,40 +1814,40 @@
    "close_time": "2026-12-20T01:15:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.55,
-    "yes_ask": 0.56,
-    "no_bid": 0.44,
-    "no_ask": 0.45,
-    "yes_bid_size": 185.15,
-    "yes_ask_size": 267.51,
+    "yes_bid": 0.54,
+    "yes_ask": 0.55,
+    "no_bid": 0.45,
+    "no_ask": 0.46,
+    "yes_bid_size": 346.46,
+    "yes_ask_size": 347.46,
     "spread": 0.01,
-    "mid": 0.555,
-    "last_price": 0.56,
-    "volume_24h": 59355.2,
-    "open_interest": 10394.04,
+    "mid": 0.545,
+    "last_price": 0.54,
+    "volume_24h": 60335.64,
+    "open_interest": 10834.43,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.54,
     "best_ask": 0.55,
     "spread": 0.01,
-    "depth_yes": 1021.4,
-    "depth_no": 875.25,
+    "depth_yes": 799.44,
+    "depth_no": 1042.38,
     "levels": {
      "yes": 3,
      "no": 3
     },
     "source": "orderbook"
    },
-   "history_points": 207,
+   "history_points": 212,
    "signals": [],
    "verdict": "blocked",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-30",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1817,40 +1861,40 @@
    "close_time": "2026-12-20T01:15:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.28,
-    "yes_ask": 0.29,
-    "no_bid": 0.71,
-    "no_ask": 0.72,
-    "yes_bid_size": 226.89,
-    "yes_ask_size": 245.57,
+    "yes_bid": 0.27,
+    "yes_ask": 0.28,
+    "no_bid": 0.72,
+    "no_ask": 0.73,
+    "yes_bid_size": 469.82,
+    "yes_ask_size": 472.14,
     "spread": 0.01,
-    "mid": 0.285,
+    "mid": 0.275,
     "last_price": 0.28,
-    "volume_24h": 67156.24,
-    "open_interest": 9238.49,
+    "volume_24h": 68643.49,
+    "open_interest": 9207.88,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.28,
-    "best_ask": 0.29,
+    "best_bid": 0.27,
+    "best_ask": 0.28,
     "spread": 0.01,
-    "depth_yes": 956.27,
-    "depth_no": 1169.64,
+    "depth_yes": 1422.1,
+    "depth_no": 1424.41,
     "levels": {
      "yes": 3,
      "no": 3
     },
     "source": "orderbook"
    },
-   "history_points": 210,
+   "history_points": 215,
    "signals": [],
    "verdict": "blocked",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-40",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -1864,46 +1908,46 @@
    "close_time": "2026-12-20T01:15:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.13,
-    "yes_ask": 0.14,
-    "no_bid": 0.86,
-    "no_ask": 0.87,
-    "yes_bid_size": 84.79,
-    "yes_ask_size": 251.34,
+    "yes_bid": 0.11,
+    "yes_ask": 0.12,
+    "no_bid": 0.88,
+    "no_ask": 0.89,
+    "yes_bid_size": 390.08,
+    "yes_ask_size": 96.93,
     "spread": 0.01,
-    "mid": 0.135,
-    "last_price": 0.13,
-    "volume_24h": 68790.48,
-    "open_interest": 8143.47,
+    "mid": 0.115,
+    "last_price": 0.12,
+    "volume_24h": 70196.58,
+    "open_interest": 8240.6,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.13,
-    "best_ask": 0.14,
+    "best_bid": 0.11,
+    "best_ask": 0.12,
     "spread": 0.01,
-    "depth_yes": 957.92,
-    "depth_no": 1157.69,
+    "depth_yes": 1308.2,
+    "depth_no": 920.08,
     "levels": {
      "yes": 3,
      "no": 3
     },
     "source": "orderbook"
    },
-   "history_points": 206,
+   "history_points": 211,
    "signals": [
     {
      "spec_id": "eb_longshot_sports_v1",
      "fired": true,
-     "reason": "YES longshot ask 14.0c <= 15.0c",
+     "reason": "YES longshot ask 12.0c <= 15.0c",
      "entry_side": "no",
-     "entry_ask_cents": 87.0,
+     "entry_ask_cents": 89.0,
      "ev": {
       "p_win": 0.963,
-      "entry_ask_cents": 87.0,
-      "win_leg_cents": 12.519,
-      "lose_leg_cents": 3.219,
-      "fee_cents": 0.8,
-      "ev_cents": 8.5
+      "entry_ask_cents": 89.0,
+      "win_leg_cents": 10.593,
+      "lose_leg_cents": 3.293,
+      "fee_cents": 0.69,
+      "ev_cents": 6.61
      },
      "measured": {
       "n_graded": 54,
@@ -1940,16 +1984,16 @@
     {
      "spec_id": "longshot_fade_v1",
      "fired": true,
-     "reason": "YES longshot ask 14.0c <= 15.0c",
+     "reason": "YES longshot ask 12.0c <= 15.0c",
      "entry_side": "no",
-     "entry_ask_cents": 87.0,
+     "entry_ask_cents": 89.0,
      "ev": {
       "p_win": 0.9747,
-      "entry_ask_cents": 87.0,
-      "win_leg_cents": 12.6711,
-      "lose_leg_cents": 2.2011,
-      "fee_cents": 0.8,
-      "ev_cents": 9.67
+      "entry_ask_cents": 89.0,
+      "win_leg_cents": 10.7217,
+      "lose_leg_cents": 2.2517,
+      "fee_cents": 0.69,
+      "ev_cents": 7.78
      },
      "measured": {
       "n_graded": 79,
@@ -1989,55 +2033,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-50",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
-   }
-  },
-  {
-   "ticker": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-15",
-   "event_ticker": "KXNFLRECYDS-26DEC17SFLAC",
-   "league": "nfl",
-   "kind": "prop",
-   "title": "Oronde Gadsden: 15+ receiving yards",
-   "yes_sub_title": "Oronde Gadsden: 15+",
-   "status": "active",
-   "close_time": "2026-12-20T01:15:00Z",
-   "occurrence_datetime": null,
-   "quote": {
-    "yes_bid": 0.3,
-    "yes_ask": 0.33,
-    "no_bid": 0.67,
-    "no_ask": 0.7,
-    "yes_bid_size": 249.04,
-    "yes_ask_size": 311.58,
-    "spread": 0.03,
-    "mid": 0.315,
-    "last_price": 0.3,
-    "volume_24h": 57958.45,
-    "open_interest": 9507.07,
-    "missing_fields": []
-   },
-   "liquidity": {
-    "best_bid": 0.28,
-    "best_ask": 0.3,
-    "spread": 0.02,
-    "depth_yes": 819.85,
-    "depth_no": 929.47,
-    "levels": {
-     "yes": 3,
-     "no": 3
-    },
-    "source": "orderbook"
-   },
-   "history_points": 186,
-   "signals": [],
-   "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-15",
-   "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-15",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -2055,20 +2052,20 @@
     "yes_ask": 0.16,
     "no_bid": 0.84,
     "no_ask": 0.85,
-    "yes_bid_size": 132.27,
-    "yes_ask_size": 227.17,
+    "yes_bid_size": 139.77,
+    "yes_ask_size": 267.77,
     "spread": 0.01,
     "mid": 0.155,
     "last_price": 0.15,
-    "volume_24h": 62720.11,
-    "open_interest": 10179.25,
+    "volume_24h": 64788.82,
+    "open_interest": 10379.71,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.15,
+    "best_bid": 0.14,
     "best_ask": 0.16,
-    "spread": 0.01,
-    "depth_yes": 809.69,
+    "spread": 0.02,
+    "depth_yes": 818.31,
     "depth_no": 818.31,
     "levels": {
      "yes": 3,
@@ -2076,15 +2073,15 @@
     },
     "source": "orderbook"
    },
-   "history_points": 204,
+   "history_points": 209,
    "signals": [],
    "verdict": "blocked",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25",
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -2102,28 +2099,28 @@
     "yes_ask": 0.1,
     "no_bid": 0.9,
     "no_ask": 0.91,
-    "yes_bid_size": 298.67,
-    "yes_ask_size": 207.72,
+    "yes_bid_size": 409.76,
+    "yes_ask_size": 389.39,
     "spread": 0.01,
     "mid": 0.095,
     "last_price": 0.09,
-    "volume_24h": 63999.76,
-    "open_interest": 8615.06,
+    "volume_24h": 65716.41,
+    "open_interest": 8594.57,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.09,
     "best_ask": 0.1,
     "spread": 0.01,
-    "depth_yes": 1181.84,
-    "depth_no": 1084.22,
+    "depth_yes": 1278.73,
+    "depth_no": 1238.9,
     "levels": {
      "yes": 3,
      "no": 3
     },
     "source": "orderbook"
    },
-   "history_points": 205,
+   "history_points": 210,
    "signals": [
     {
      "spec_id": "eb_longshot_sports_v1",
@@ -2269,8 +2266,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -2284,46 +2281,46 @@
    "close_time": "2026-12-20T01:15:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.02,
-    "yes_ask": 0.07,
-    "no_bid": 0.93,
-    "no_ask": 0.98,
-    "yes_bid_size": 153.12,
-    "yes_ask_size": 196.05,
-    "spread": 0.05,
+    "yes_bid": 0.03,
+    "yes_ask": 0.06,
+    "no_bid": 0.94,
+    "no_ask": 0.97,
+    "yes_bid_size": 310.98,
+    "yes_ask_size": 295.46,
+    "spread": 0.03,
     "mid": 0.045,
-    "last_price": 0.02,
-    "volume_24h": 69960.65,
-    "open_interest": 10375.88,
+    "last_price": 0.03,
+    "volume_24h": 71540.89,
+    "open_interest": 10495.45,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.03,
+    "best_bid": 0.02,
     "best_ask": 0.06,
-    "spread": 0.03,
-    "depth_yes": 950.94,
-    "depth_no": 931.67,
+    "spread": 0.04,
+    "depth_yes": 622.44,
+    "depth_no": 867.42,
     "levels": {
-     "yes": 3,
+     "yes": 2,
      "no": 3
     },
     "source": "orderbook"
    },
-   "history_points": 210,
+   "history_points": 215,
    "signals": [
     {
      "spec_id": "eb_longshot_sports_v1",
      "fired": true,
-     "reason": "YES longshot ask 7.0c <= 15.0c",
+     "reason": "YES longshot ask 6.0c <= 15.0c",
      "entry_side": "no",
-     "entry_ask_cents": 98.0,
+     "entry_ask_cents": 97.0,
      "ev": {
       "p_win": 0.963,
-      "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.926,
-      "lose_leg_cents": 3.626,
-      "fee_cents": 0.14,
-      "ev_cents": -1.84
+      "entry_ask_cents": 97.0,
+      "win_leg_cents": 2.889,
+      "lose_leg_cents": 3.589,
+      "fee_cents": 0.21,
+      "ev_cents": -0.91
      },
      "measured": {
       "n_graded": 54,
@@ -2349,7 +2346,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -1.84c < 1.0c at ask 98c (pooled win rate 96%, n=54)"
+       "detail": "measured EV -0.91c < 1.0c at ask 97c (pooled win rate 96%, n=54)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2364,16 +2361,16 @@
     {
      "spec_id": "eb_longshot_strong_v1",
      "fired": true,
-     "reason": "YES longshot ask 7.0c <= 10.0c",
+     "reason": "YES longshot ask 6.0c <= 10.0c",
      "entry_side": "no",
-     "entry_ask_cents": 98.0,
+     "entry_ask_cents": 97.0,
      "ev": {
       "p_win": 0.973,
-      "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.946,
-      "lose_leg_cents": 2.646,
-      "fee_cents": 0.14,
-      "ev_cents": -0.84
+      "entry_ask_cents": 97.0,
+      "win_leg_cents": 2.919,
+      "lose_leg_cents": 2.619,
+      "fee_cents": 0.21,
+      "ev_cents": 0.09
      },
      "measured": {
       "n_graded": 74,
@@ -2399,7 +2396,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.84c < 1.0c at ask 98c (pooled win rate 97%, n=74)"
+       "detail": "measured EV +0.09c < 1.0c at ask 97c (pooled win rate 97%, n=74)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2414,16 +2411,16 @@
     {
      "spec_id": "longshot_fade_v1",
      "fired": true,
-     "reason": "YES longshot ask 7.0c <= 15.0c",
+     "reason": "YES longshot ask 6.0c <= 15.0c",
      "entry_side": "no",
-     "entry_ask_cents": 98.0,
+     "entry_ask_cents": 97.0,
      "ev": {
       "p_win": 0.9747,
-      "entry_ask_cents": 98.0,
-      "win_leg_cents": 1.9494,
-      "lose_leg_cents": 2.4794,
-      "fee_cents": 0.14,
-      "ev_cents": -0.67
+      "entry_ask_cents": 97.0,
+      "win_leg_cents": 2.9241,
+      "lose_leg_cents": 2.4541,
+      "fee_cents": 0.21,
+      "ev_cents": 0.26
      },
      "measured": {
       "n_graded": 79,
@@ -2449,7 +2446,7 @@
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -0.67c < 1.0c at ask 98c (pooled win rate 97%, n=79)"
+       "detail": "measured EV +0.26c < 1.0c at ask 97c (pooled win rate 97%, n=79)"
       },
       {
        "code": "draftkings_price_unverified",
@@ -2467,8 +2464,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   },
   {
@@ -2483,36 +2480,36 @@
    "occurrence_datetime": null,
    "quote": {
     "yes_bid": 0.02,
-    "yes_ask": 0.04,
-    "no_bid": 0.96,
+    "yes_ask": 0.06,
+    "no_bid": 0.94,
     "no_ask": 0.98,
-    "yes_bid_size": 333.83,
-    "yes_ask_size": 330.65,
-    "spread": 0.02,
-    "mid": 0.03,
-    "last_price": 0.04,
-    "volume_24h": 63707.14,
-    "open_interest": 9476.59,
+    "yes_bid_size": 334.07,
+    "yes_ask_size": 334.07,
+    "spread": 0.04,
+    "mid": 0.04,
+    "last_price": 0.05,
+    "volume_24h": 65024.71,
+    "open_interest": 9158.15,
     "missing_fields": []
    },
    "liquidity": {
     "best_bid": 0.02,
     "best_ask": 0.05,
     "spread": 0.03,
-    "depth_yes": 668.14,
-    "depth_no": 1002.21,
+    "depth_yes": 662.36,
+    "depth_no": 965.9,
     "levels": {
      "yes": 2,
      "no": 3
     },
     "source": "orderbook"
    },
-   "history_points": 210,
+   "history_points": 215,
    "signals": [
     {
      "spec_id": "eb_longshot_sports_v1",
      "fired": true,
-     "reason": "YES longshot ask 4.0c <= 15.0c",
+     "reason": "YES longshot ask 6.0c <= 15.0c",
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
@@ -2562,7 +2559,7 @@
     {
      "spec_id": "eb_longshot_strong_v1",
      "fired": true,
-     "reason": "YES longshot ask 4.0c <= 10.0c",
+     "reason": "YES longshot ask 6.0c <= 10.0c",
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
@@ -2612,7 +2609,7 @@
     {
      "spec_id": "longshot_fade_v1",
      "fired": true,
-     "reason": "YES longshot ask 4.0c <= 15.0c",
+     "reason": "YES longshot ask 6.0c <= 15.0c",
      "entry_side": "no",
      "entry_ask_cents": 98.0,
      "ev": {
@@ -2665,8 +2662,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC17SFLAC",
-    "capture_generated_at": "2026-12-18T02:59:55Z",
-    "capture_sha256": "6d28a9b61b539980f4860ac41c2da8919058e3fd12eec9edf20fd96305209018"
+    "capture_generated_at": "2026-12-18T03:03:39Z",
+    "capture_sha256": "209f1ccdd70c148d2d23c62e80f0d97050f45edf285b17b029d27ad60cb14bc4"
    }
   }
  ],
