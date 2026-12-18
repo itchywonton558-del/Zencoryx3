@@ -27,10 +27,18 @@ on:
         required: false
         default: "1"
   schedule:
-    # Settlement poll only. GitHub runs schedules on the default branch, so
-    # this fires after the integration PR merges to main; it never places
-    # orders (mode is forced to settle on schedule runs).
+    # GitHub runs schedules on the default branch, so both crons fire only
+    # after the integration PRs merge to main.
+    #  :23 hourly  -> settlement poll (read-only, never places orders).
+    #  :47 every 2h -> autonomous XVENUE_ML_v1 cycle (user mandate: fully
+    #    automated demo trading with no manual input). The deployed engine's
+    #    frozen gates decide: it places at most one sized order per cycle
+    #    only when the DK-vs-Kalshi edge clears the preregistered threshold
+    #    after devig+fees, and fail-closes (ordered:null) on any missing
+    #    signal, render failure, cap breach or balance error. Evidence is
+    #    committed verbatim every cycle either way.
     - cron: "23 * * * *"
+    - cron: "47 */2 * * *"
 
 concurrency:
   group: e6a93597-relay-${{ github.ref }}
@@ -50,7 +58,13 @@ jobs:
         id: mode
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "mode=settle" >> "$GITHUB_OUTPUT"
+            # github.event.schedule carries the cron that fired; only the
+            # :47 every-2h cron contains "47" -> live XVENUE cycle, the
+            # :23 hourly cron -> settlement poll.
+            case "${{ github.event.schedule }}" in
+              *47*) echo "mode=live" >> "$GITHUB_OUTPUT" ;;
+              *)    echo "mode=settle" >> "$GITHUB_OUTPUT" ;;
+            esac
           else
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
           fi

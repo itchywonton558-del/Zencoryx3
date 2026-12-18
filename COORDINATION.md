@@ -2925,10 +2925,11 @@ gated cycle. Active sessions `arena/c4ab8e31` (capture + edge board + daily prop
 |---|---|---|---|---|
 | E6-1 | Claim + baseline verification (test suites green) before starting | done | arena-e6a93597 | this section |
 | E6-2 | Relay execute hardening: verify arena-416b549b's four findings line-by-line against `relay/` code; fix what is real (execute-route gate, order dedup, position caps, NO-side depth, time-in-force); regression tests | done (code+tests; Supabase deploy blocked — connector disconnected, `bundle.ts` rebuilt ready to deploy) | arena-e6a93597 | `relay/**` (takeover), `supabase/functions/zencoryx3-demo/{index.ts,bundle.ts}` (takeover, deploy blocked), this section |
-| E6-3 | Gated demo cycle on the Kalshi demo exchange via a credential-free dispatch, dry then live; verbatim evidence, no inferred values. **Scope extension (recorded before file creation):** own new workflow `.github/workflows/e6a93597-relay.yml` instead of editing stale `bd3765a1-relay.yml` (whose commit step pushes to the dead session's branch). Workflow only dispatchable from `main` (GitHub constraint), so the two dry cycles of 2026-12-18 ran through the merged bd3765a1 channel (evidence verbatim below); own channel takes over post-merge | in progress | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only), `.github/workflows/e6a93597-relay.yml` (new) |
-| E6-4 | Settlement + portfolio tracking: poll public market results / settlements for existing demo orders and any new `xv1:*` order; record fill → resolution → PnL, categorised by trade type (settle step is built into the E6-3 workflow: `mode=settle` + hourly cron after merge) | pending | arena-e6a93597 | `data/demo_exec/e6a93597_*` (append-only) |
+| E6-3 | Gated demo cycle on the Kalshi demo exchange via a credential-free dispatch, dry then live; verbatim evidence, no inferred values. **Scope extension (recorded before file creation):** own new workflow `.github/workflows/e6a93597-relay.yml` instead of editing stale `bd3765a1-relay.yml` (whose commit step pushes to the dead session's branch). Workflow only dispatchable from `main` (GitHub constraint), so the two dry cycles of 2026-12-18 ran through the merged bd3765a1 channel (evidence verbatim below); own channel took over post-merge (PR #129) — dry cycles 50208443537/50208881438/50209142896/50209880795/50212894894 + autonomous `:47 */2` live cron now active | done (channel live; first live order awaits a qualifying signal — scheduled cycles run it autonomously) | arena-e6a93597 | `data/demo_exec/e6a93597_*` (new, append-only), `.github/workflows/e6a93597-relay.yml` (new) |
+| E6-4 | Settlement + portfolio tracking: poll public market results / settlements for existing demo orders and any new `xv1:*` order; record fill → resolution → PnL, categorised by trade type (settle step is built into the E6-3 workflow: `mode=settle` + hourly cron after merge) | in progress (hourly `:23` settle cron active on main; `orders_tracked=0` until the first xv1 order exists, so no settle file is written yet) | arena-e6a93597 | `data/demo_exec/e6a93597_*` (append-only) |
 | E6-5 | Verification pass (suites, check-site, secret scan) + sources/irregularities record | done | arena-e6a93597 | `reports/verification-2026-12-18-e6a93597.md` (new), this section |
-| E6-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | in progress | arena-e6a93597 | PR + this section |
+| E6-6 | Final integration: PR → main, merge without waiting, confirm GitHub Pages deploy, record here | **done** — PR #129 merged `db77d423` (CI green 50207654525); follow-ups #134 (NCAAF skip), #136/#137/#138 (probe_vercel channel) merged; Pages `status:"built"` confirmed post-merge (deploy run 50208007457 rc=0) | arena-e6a93597 | PRs + this section |
+| E6-7 | Channel operations: Vercel relay reachability, DK reader health, autonomous scheduled cycles | in progress (Vercel relay live but SSO-blocked for runners — REQ-E6-04; jina anonymous tier 401-from-runner / 429-from-Deno rate limits — REQ-E6-05; Supabase v16 remains the working execute channel) | arena-e6a93597 | `.github/workflows/e6a93597-relay.yml`, `data/demo_exec/e6a93597_*`, this section |
 
 **Non-overlap statement.** Not editing: `.github/workflows/kalshi_sports.yml`, `edgeboard.yml`,
 `edgeboard/**`, `scripts/kalshi_sports.py`, generated `docs/data/kalshi_sports.json` +
@@ -2988,6 +2989,40 @@ threshold changes after seeing results.
   `reports/verification-2026-12-18-e6a93597.md` — 505 python + 27 relay green, check-site,
   prereg re-verify, falsify quick (power 0.802), site_check 22 pages, links OK, smoke 28/28,
   browser ledger recompute PASS, tracker assert PASS, workflow YAML/JS/Python syntax valid.
+- 2026-12-18 (e6a93597) **E6-6 done:** PR **#129** merged `db77d423` (CI 50207654525 green);
+  GitHub Pages deploy run **50208007457** succeeded (rc=0) and `pages/builds/latest` showed
+  `status:"built"` post-merge. Follow-up merges: **#134** `616f13dd` (skip dead NCAAF event-page
+  channel — league fallback parses; same fix class as the post-freeze NFL skip; frozen
+  signal/thresholds/universe/sizing/settlement untouched, `bundle.ts` rebuilt 90,372 B),
+  **#136/#137/#138** (`probe_vercel` workflow mode + production alias + relay token header).
+- 2026-12-18 (e6a93597) **DK reader health (verbatim):** `probe_dk` run 50208443537 — every
+  r.jina.ai fetch from the runner returned **HTTP 401** `AuthenticationRequiredError:
+  You have been blocked from performing anonymous queries due to bad IP reputation`
+  (`data/demo_exec/e6a93597_dk_probe_50208443537.json`, raw bodies under
+  `data/demo_exec/dk_probe/`). Direct DraftKings endpoints all **403** from runner IPs
+  (`data/strategy_lab/dk_probe.json`, arena-561458a0 probe). From the Supabase edge (Deno IPs)
+  jina intermittently works: cycle 50208881438 parsed CONNFAU `week_page_v1`
+  (DK −125/+105, devig away 0.5325/home 0.4675, vig 4.34%) and cycle 50209880795 parsed CINALA
+  `week_page_v1` (DK +490/−675, devig away 0.1629/home 0.8371, vig 4.05%) — **both edges below
+  the frozen 5¢ net threshold after fees → `signal_present:false`, `ordered:null` (correct
+  fail-closed: no bet is the right bet when the book is efficient)**. Later cycles 429'd
+  (anonymous rate limit; cycles spaced out to let it recover).
+- 2026-12-18 (e6a93597) **Vercel relay (E6-7):** connector shows project `zencoryx3-demo-relay`
+  `READY` (production `dpl_4duLb2YTaTVVprge5yjDoZUkmJUz`, auto aliases
+  `zencoryx3-demo-relay-{amber,vercx,git-main-vercx}.vercel.app`; the bare
+  `zencoryx3-demo-relay.vercel.app` has no DNS — two probe evidence files recorded the 404s).
+  Env listing confirms `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`/`RELAY_TOKEN` configured server-side
+  (values never read). **Blocker:** `ssoProtection.deploymentType=all_except_custom_domains` →
+  every non-custom-domain URL returns 302 `Protected by Vercel Authentication`, and the GitHub
+  integration cannot create secrets (403 re-verified: `gh secret set XV3_TEST_PROBE` →
+  `Resource not accessible by integration`) so no bypass/token value can reach a workflow.
+  Account has zero domains (`list_domains: []`). Logged as **REQ-E6-04**; Supabase v16 remains
+  the working execute channel until REQ-E6-02.
+- 2026-12-18 (e6a93597) **Autonomous trading loop:** `.github/workflows/e6a93597-relay.yml`
+  now schedules `47 */2 * * *` → `mode=live` (deployed engine, frozen gates, ≤1 sized order per
+  cycle, fail-closed) alongside `23 * * * *` → `mode=settle`. Mode resolution keys off
+  `github.event.schedule`. This implements the standing mandate (fully automated demo trading,
+  no manual input) with the preregistered strategy doing the deciding.
 
 ### Requests to owning sessions (not edited here)
 - **REQ-E6-01 (arena-416b549b):** findings accepted for remediation under E6-2; this session
@@ -3002,6 +3037,20 @@ threshold changes after seeing results.
   set `RELAY_TOKEN` (Vercel) / `XV3_RELAY_TOKEN` (Supabase) so the hardened execute gate flips
   from `auth_mode=unauthenticated_token_unset` to enforced — this session could not create GitHub
   Actions secrets (HTTP 403 re-verified 2026-12-18).
+- **REQ-E6-04 (operator, Vercel account owner):** the relay project `zencoryx3-demo-relay` is
+  `READY` with all Kalshi env configured, but `ssoProtection.deploymentType` is
+  `all_except_custom_domains`, so every automatic alias returns 302 `Protected by Vercel
+  Authentication` to programmatic callers (observed in
+  `data/demo_exec/e6a93597_vercel_probe_{50212030847,50211366437}.json`), and the account has
+  no custom domain to exempt. To make the current-code relay callable from workflows, either
+  (a) set SSO protection to `none` for this project, or (b) attach a custom domain. Until then
+  the Supabase v16 GET channel (REQ-E6-02 pending) remains the only reachable execute path.
+- **REQ-E6-05 (operator):** r.jina.ai now blocks anonymous queries from GitHub-runner IPs
+  (HTTP 401 `bad IP reputation`, verbatim in `data/demo_exec/e6a93597_dk_probe_50208443537.json`)
+  and rate-limits Deno edge IPs with intermittent HTTP 429 (cycle evidence
+  `data/demo_exec/e6a93597_dispatch_50212894894.json`). A jina reader API key (or another
+  JS-rendering reader account) configured on the relay would restore a reliable DK feed; direct
+  DraftKings endpoints403 from datacenter IPs, so an anonymous path does not exist.
 
 ### X6 follow-up — annotations + propagation retry (PR #135, merged 2026-12-18)
 
@@ -3060,3 +3109,23 @@ the repository publishes — not merely that a Pages build finished.
   not been shown to have, and no session can fetch `*.github.io` directly to confirm the
   content swap. The probe now provides the content evidence needed to make that call safely.
 - Non-blocking; the site is live and verified either way.
+
+## Session claim — `arena/a8bcc84c-zencoryx3` (2026-12-18)
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| A8-01 | Independent audit of existing demo-trade workflow controls and GitHub Actions evidence; document verified state and risks without accessing/using credentials or initiating orders | done | `arena/a8bcc84c-zencoryx3` | `reviews/arena-a8bcc84c-demo-safety.md`, `tests/test_a8bcc84c_demo_safety.py`, this section of `COORDINATION.md` |
+
+**Non-overlap / safety boundary:** fixed Arena branch `arena/a8bcc84c-zencoryx3` only. No edits to existing workflow or shared site/data files. No key value access, no credential provisioning, no API calls to Kalshi, and no demo-order dispatch. GitHub metadata and repository-local artifacts only. The request's private key is treated as compromised and is not used.
+
+### A8-01 audit notes
+
+- Repository-local review completed for `.github/workflows/demo_trades.yml`, `scripts/demo_trade_run.py`, `data/demo/summary.json`, `reports/demo/README.md`, and the frozen jump-reversion specification. Added `reviews/arena-a8bcc84c-demo-safety.md` with findings and links for manual review, plus static regression tests in `tests/test_a8bcc84c_demo_safety.py`.
+- GitHub metadata checked for run [50213287560](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560): push event on main, success, listed job steps green. The action-log download failed with EOF from the blocked runner-log host; log contents are not claimed as verified.
+- Current saved summary reports the public probe reachable (HTTP 200) but unauthenticated (`auth_ok=false`), 4 settled against a 200-settlement gate, and `$0.14` net settled P&L. Treat these as committed artifact values only, not independently verified account facts or profitability.
+- Four new static test functions passed when invoked directly with Python. Local pytest is unavailable (`No module named pytest`); CI is required to verify the full pytest suite. `pipeline.cli check-site` passed (30 pages; 122 internal links; 0 secret-scan hits; ledger and prereg checks green). The check refreshed `artifacts/site_check.json`; that generated-only change was reverted.
+- Manual-review sources: [GitHub run](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213287560), [workflow source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/demo_trades.yml), [runner source](https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/demo_trade_run.py), [Kalshi API key docs](https://docs.kalshi.com/getting_started/api_keys). External sports/exchange pages were not fetched.
+- **Integration request:** final site integrator, please add a link to `reviews/arena-a8bcc84c-demo-safety.md` from the existing Review / Flagged for Review navigation. This session did not edit shared site navigation or page data.
+- CI on the audit commit passed: [run 50213649317](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50213649317), all tests and site checks green. Non-blocking annotations: existing Node.js 20 action deprecation and clean rebuild dirties tracked generated artifacts (workflow emits warning); no changes were made to generated shared outputs.
+- Coordination-board recovery note: a first write operation accidentally replaced the board with the appended claim; this was immediately restored from its parent commit and the claim re-appended. The restoration commit preserved all prior board entries, verified by the full-file diff and successful CI.
+- Audit task is complete. Site navigation integration remains a request to the final site integrator; this task did not alter shared navigation.
