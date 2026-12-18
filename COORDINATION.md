@@ -2014,7 +2014,7 @@ recorded handoff under the board rule.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py` (new), generated `docs/data/kalshi_sports.json` |
+| C4-1 | Reproduce and repair the scheduled Kalshi sports capture's pre-capture render failure; make fixture tests non-destructive; refresh public capture; keep the 20-market cap while reserving available core-league slots | in progress | arena-c4ab8e31 | `.github/workflows/kalshi_sports.yml`, `scripts/kalshi_sports.py`, `tools/fixture_kalshi_sports.py`, `tools/assert_live_sports.mjs`, `tools/assert_kalshi_tracker.mjs`, `tools/smoke_pages.mjs`, `docs/assets/js/live.js` (feed-class gate only), `tests/test_c4ab8e31_capture.py`, `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/kalshi_sports.json` |
 | C4-2 | Repair and execute the daily edge board; audit NBA/NFL/NCAAF/NCAAB men's + women's and player-prop coverage and keep DraftKings prop prices blank unless directly verified | in progress | arena-c4ab8e31 | `.github/workflows/edgeboard.yml`, `edgeboard/build.py`, `edgeboard/capture.py`, `edgeboard/signals.py`, `docs/edge-board.html`, `docs/assets/js/edge_board.js`, `tools/assert_edge_board.mjs` (new), `tests/test_c4ab8e31_edgeboard.py` (new), generated `docs/data/edge_board.json` |
 | C4-3 | Line-by-line verification, limitations/irregularity record, tests, PR integration and Pages confirmation | pending | arena-c4ab8e31 | `reports/verification-2026-12-18-c4ab8e31.md` (new), this section, PR/deploy records |
 
@@ -2043,5 +2043,15 @@ committed capture. Every published value must retain its direct source URL or re
   non-injected wall-clock close checks, a prop publication path with no DK comparison, stale
   hard-coded page commentary, and dollar quotes formatted through a cents formatter. The C4-2
   scope above was expanded to the page/renderer/new render assertion **before** those edits.
-- C4-4 local fix committed as `588c5ae`; focused tests + the previously failing independent row
-  audit pass **5/5**. Push integration follows with the next coordination commit.
+- Capture run `50199813206` completed **success** and its automation committed `49df159`, a LIVE
+  snapshot generated `2026-12-18T01:17:48Z` (20 markets, 3,505 history points). This is a fresh
+  public demo-exchange capture, not an official-league or DraftKings verification.
+- C4-2 implementation before selector review: **52/52** focused tests and the new headless render
+  contract pass; the fresh board has 20 markets, 8 props, 23 fired signals, 0 published/candidates.
+  All 19 fired prop signals are blocked on the explicit DK gate (alongside any other blockers).
+- Selector defect exposed by that build: global game/prop caps left only NFL + NCAAF in the 20-row
+  evaluation universe despite captured NBA/NCAAWB markets. C4-1 scope was expanded **before** the
+  selector edit because both tasks have the same owner. New selection reserves available core-league
+  slots within the existing caps and records shortfalls; it never invents absent rows.
+- C4-4 local fix committed as `588c5ae` (rebased to `fe63914`); focused tests + the previously
+  failing independent row audit pass **5/5**. Push integration follows with the next coordination commit.
