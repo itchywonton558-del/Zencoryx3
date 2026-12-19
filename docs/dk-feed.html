@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftKings price feed · Zencoryx3</title>
+<meta name="description" content="DraftKings' own public sportscontent prices for the NBA, NFL, NCAAF and NCAAB men's and women's slates, captured with a timestamp and a source link on every row. Projection surface: what the book is posting, never a pick.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">DraftKings price feed · projection surface</p>
+    <h1>What DraftKings is posting — verbatim, with the clock on it</h1>
+    <p class="lede">
+      Every row below was read from DraftKings' own public sportscontent document — the same
+      JSON their logged-out web app loads — for one of five leagues: NBA, NFL, NCAA football,
+      and NCAA men's and women's basketball. The price is copied exactly as published
+      (<code>trueOdds</code>, <code>displayOdds.american</code>, the line), each row carries the
+      source URL, the retrieval time and the SHA-256 of the bytes it came from, and a value the
+      document did not state is left out rather than filled in.
+    </p>
+    <p class="small muted">
+      Projection surface, research only: this page shows what one sportsbook is offering at one
+      instant. It is not a pick, not a model line, and not an edge by itself. Lines are the
+      US-Virginia (dkusva) experience and can differ by state; prices move the moment they are
+      captured.
+    </p>
+  </section>
+
+  <div id="dk-banner"></div>
+  <div class="grid cols-4" id="dk-stats" style="margin-bottom:18px"></div>
+
+  <h2>Current board</h2>
+  <p class="small muted">
+    Moneyline, spread and total for every event in the latest capture. Use the league filter to
+    keep one slate in view. American odds are derived from the book's own display string (the
+    verbatim string stays in the row); <em>true odds</em> is the unrounded decimal price
+    DraftKings published.
+  </p>
+  <div id="dk-filter" style="margin-bottom:10px"></div>
+  <div id="dk-rows"></div>
+
+  <h2>Price moves, stamped in time</h2>
+  <p class="small muted">
+    The capture repeats on a schedule and appends a line only when a price or a line actually
+    changed. That change log is the time axis of this project's DraftKings data: each move below
+    carries the observation time, the previous price and the delta, so a ten-cent jump can be
+    measured instead of remembered.
+  </p>
+  <div id="dk-history"></div>
+
+  <h2>Leagues observed</h2>
+  <p class="small muted">
+    Capture-level provenance: the exact endpoint, the retrieval time, and the hash of the
+    document those rows came from.
+  </p>
+  <div id="dk-leagues"></div>
+
+  <h2>Not observed</h2>
+  <p class="small muted">
+    A league with no committed capture appears here with its reason. Its rows are absent on
+    purpose — blank means "not measured", never zero.
+  </p>
+  <div id="dk-unobserved"></div>
+
+  <h2>Sources</h2>
+  <div id="dk-sources"></div>
+
+  <h2>Limitations of this feed</h2>
+  <ul class="prose" id="dk-limits"></ul>
+
+  <div class="grid cols-2" style="margin-bottom:22px">
+    <div class="card">
+      <h3>How a row gets here</h3>
+      <ol class="prose">
+        <li><code>pipeline/collectors/dk_sportscontent.py</code> fetches the league document over
+        HTTPS with a browser user-agent. No credentials, no cookies, no orders.</li>
+        <li>It refuses to publish unless the document names the league it asked for, with the
+        exact expected name — a mismatch fails the run instead of mislabelling prices.</li>
+        <li>Selections are joined to markets and events by id. An orphan or a price-less
+        selection is counted and dropped.</li>
+        <li><code>scripts/build_dk_feed.py</code> publishes this page's data; the independent row
+        auditor must find zero unsourced rows before a commit is made.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>How to reproduce</h3>
+      <p class="prose">
+        The captures live in <code>data/dk/</code>, the change log in
+        <code>data/dk/history/</code>, and the verbatim fetch records (including every 403) in
+        <code>data/verification/</code>. Re-run
+        <code>python -m pipeline.collectors.dk_sportscontent --mode capture</code> and
+        <code>python scripts/build_dk_feed.py</code>; the tests recompute the joins from
+        fixtures, so a hand-edited price fails the suite.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/dk_feed.js"></script>
+</body>
+</html>

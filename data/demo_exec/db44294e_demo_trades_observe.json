@@ -1,0 +1,15 @@
+{
+  "schema": "demo_exec_record/1",
+  "session": "arena/db44294e",
+  "workflow": "demo_trades.yml",
+  "workflow_dispatch_inputs": {"mode": "observe"},
+  "run_id": 50409999203,
+  "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50409999203",
+  "dispatched_at": "2026-12-18T23:24:40Z",
+  "conclusion": "success",
+  "verbatim_result": "- mode=observe { \"observed_at\": \"2026-12-18T23:25:42Z\", \"rows\": 2023, \"changed\": 37, \"truncated\": true}",
+  "result_commit": "5d08842",
+  "result_commit_subject": "demo trades: 2026-12-18T23:26Z pass [skip ci]",
+  "keyless": true,
+  "notes": "Keyless public observe pass by design; no secrets read, no orders placed."
+}

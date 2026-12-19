@@ -1,0 +1,71 @@
+{
+ "schema": "1242aca9/dk-sportscontent/1/probe",
+ "data_class": "OBSERVED",
+ "kind": "reachability_probe",
+ "site": "dkusva",
+ "host": "sportsbook-nash.draftkings.com",
+ "probed_at": "2026-12-18T22:59:01Z",
+ "results": [
+  {
+   "league": "nba",
+   "league_id": "42648",
+   "expected_name": "NBA",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+   "retrieved_at": "2026-12-18T22:59:01Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  },
+  {
+   "league": "nfl",
+   "league_id": "88808",
+   "expected_name": "NFL",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/88808",
+   "retrieved_at": "2026-12-18T22:59:01Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  },
+  {
+   "league": "ncaaf",
+   "league_id": "87637",
+   "expected_name": "College Football",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/87637",
+   "retrieved_at": "2026-12-18T22:59:01Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  },
+  {
+   "league": "ncaab_m",
+   "league_id": "92483",
+   "expected_name": "College Basketball (M)",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/92483",
+   "retrieved_at": "2026-12-18T22:59:01Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  },
+  {
+   "league": "ncaab_w",
+   "league_id": "36647",
+   "expected_name": "College Basketball (W)",
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/36647",
+   "retrieved_at": "2026-12-18T22:59:01Z",
+   "ok": false,
+   "http_status": 403,
+   "bytes": 0,
+   "sha256": null,
+   "error": "HTTP 403: <HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;sportsbook&#45;nash&#46;draftkings&#46;com&#47;api&#47;sportsco"
+  }
+ ],
+ "all_ok": false
+}

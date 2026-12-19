@@ -45,17 +45,33 @@ def test_every_relative_flag_link_exists():
     assert not missing, "flagged rows link to missing files: " + ", ".join(missing)
 
 
-def test_xv3_rows_survive_a_rebuild():
+def test_xv3_rows_survive_a_rebuild(tmp_path, monkeypatch):
     ids = {item.get("id") for item in _flagged_items()}
     for want in ("F-XV3-1", "F-XV3-2", "F-XV3-3", "F-XV3-4"):
         assert want in ids, f"{want} missing from flagged.json (generator dropped it?)"
     # The generator is the only writer of flagged.json: a rebuild must not
     # silently drop hand-added rows (REQ-M3, reproduced 2026-12-17: 34 -> 30).
+    # These builders also write their output, so redirect that side effect to
+    # tmp_path. A read-only regression test must never dirty published data.
     import sys
     sys.path.insert(0, ROOT)
-    from pipeline.build.build_site import build_flagged, build_sources
-    generated = {i["id"] for i in build_flagged(build_sources())["items"]}
+    import pipeline.build.build_site as build_site
+
+    published = {
+        name: open(os.path.join(DOCS, "data", name), "rb").read()
+        for name in ("sources.json", "flagged.json")
+    }
+    monkeypatch.setattr(build_site, "DATA_DIR", str(tmp_path))
+    generated = {
+        i["id"]
+        for i in build_site.build_flagged(build_site.build_sources())["items"]
+    }
     assert {"F-XV3-1", "F-XV3-2", "F-XV3-3", "F-XV3-4"} <= generated
+    assert (tmp_path / "sources.json").is_file()
+    assert (tmp_path / "flagged.json").is_file()
+    for name, before in published.items():
+        with open(os.path.join(DOCS, "data", name), "rb") as fh:
+            assert fh.read() == before, f"read-only test rewrote published {name}"
 
 
 def test_the_audit_is_reachable_from_the_review_queue():

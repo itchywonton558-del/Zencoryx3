@@ -1312,6 +1312,49 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                       "workflow to artifact uploads.",
          "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
          "blocks_merge": False},
+        # F-DB44294E-1..4 (session arena/db44294e, 2026-12-18): time-price
+        # study irregularities — published here so `pipeline.cli build` keeps
+        # them (hand-edits to docs/data/flagged.json are dropped on rebuild).
+        {"id": "F-DB44294E-1", "severity": "medium", "area": "data",
+         "item": "data/demo/trades.jsonl marks 53 no_fill rows settled:true with pnl 0",
+         "detail": "Reading the `settled` flag alone overstates fills 14x (10 rejected rows "
+                   "also carry pnl 0). The time-price study reports the full status taxonomy "
+                   "(53 no_fill / 10 rejected / 5 resting / 4 settled) instead. No file was "
+                   "edited — the demo runner is owned by another session.",
+         "next_step": "Fix the runner's settled flag for non-settled statuses, or make every "
+                      "consumer branch on status rather than settled; then re-run the study "
+                      "taxonomy check.",
+         "link": "timeprice.html", "blocks_merge": False},
+        {"id": "F-DB44294E-2", "severity": "low", "area": "data",
+         "item": "Time-price report F6 by-hour jump rates were never re-verified against the final JSON",
+         "detail": "The by-hour table in reports/timeprice-2026-12-18-db44294e.md (17Z 21.9%, "
+                   "18Z 10.3%, 05Z 8.6%, 04Z 7.0%) was computed before the final artifact "
+                   "regeneration and is marked suspect in the report itself. The headline "
+                   "time-to-close findings were all re-verified against docs/data/timeprice.json.",
+         "next_step": "Recompute the by-hour table from the committed JSON and amend the report, "
+                      "or drop F6 until recomputed.",
+         "link": "timeprice.html", "blocks_merge": False},
+        {"id": "F-DB44294E-3", "severity": "medium", "area": "ci",
+         "item": "demo_cycle jumpfade-dry dispatch fails closed at 'Commit outputs' under push contention",
+         "detail": "Run 50410002878 (2026-12-18T23:24Z): the dry computation completed but the "
+                   "commit step hit a rebase conflict against main (~1 commit/min across parallel "
+                   "sessions) and pushed nothing — 'local outputs preserved, nothing pushed'. "
+                   "Infrastructure failure, not a strategy signal; the failure record is kept at "
+                   "data/demo_exec/db44294e_demo_cycle_jumpfade_dry.json.",
+         "next_step": "Retry the dispatch when contention is lower; longer-term, give the workflow "
+                      "a rebase-with-retry loop (workflow edit is out of this session's scope — "
+                      "request logged in COORDINATION.md).",
+         "link": "coordination.html", "blocks_merge": False},
+        {"id": "F-DB44294E-4", "severity": "low", "area": "infra",
+         "item": "Supabase realtime service reports db_connected=false",
+         "detail": "Health check 2026-12-18 (project zencoryx-kalshi-demo): db/rest/auth/storage "
+                   "ACTIVE_HEALTHY, realtime healthy but db_connected=false and "
+                   "replication_connected=false — no replication slot is active. Informational "
+                   "today; any future feature that relies on realtime change events would fail "
+                   "silently.",
+         "next_step": "Confirm no realtime feature is pending; if one lands, enable replication "
+                      "and re-run get_project_health.",
+         "link": "limitations.html", "blocks_merge": False},
         # F-XV3-1..4 (session arena-561458a0, 2026-12-17): these rows were
         # hand-added to docs/data/flagged.json but missing from this generator,
         # so every `pipeline.cli build` silently dropped them (34 -> 30 items,
@@ -1331,6 +1374,22 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
          "detail": "Verified 2026-12-17 ~05:45Z: Kalshi KXNBAGAME open events start at Dec 18 (GSW@TOR, NYK@WAS) while DK league/event pages show no posted prices for those games (third-party line trackers also show zero book prices); Dec 16 games have started and are excluded by the pre-game gate. Live execute runs completed with all gates HTTP 200 and the correct refusal no_qualifying_signal.",
          "next_step": "When DK posts Dec 18 lines (or an NFL render carries odds), re-run GET ?action=execute&max=1; the engine places at most one idempotent xv1:* order per event per day after the same gates pass.",
          "link": "coordination.html", "blocks_merge": False},
+        # arena/cbc0651e-zencoryx3 (2026-12-18): perps x time study + deep-window pass.
+        {"id": "F-PP-1", "severity": "medium", "area": "market-data",
+         "item": "Tick corpus records result=null on all 19,728 rows: perp convergence-to-outcome is NOT measured",
+         "detail": "docs/perps-time-price.html reports quote behavior by time-to-close only (depth 3,022->10 lots, |dprice| 0.004->0.26/hr). How prices converge to the actual outcome cannot be computed until the settlement pipeline writes results back into captured snapshots.",
+         "next_step": "Have the settle engine stamp result into ticks/candles as each perp expires, then re-run scripts/perps_time_price.py.",
+         "link": "perps-time-price.html", "blocks_merge": False},
+        {"id": "F-PP-2", "severity": "low", "area": "market-data",
+         "item": "Perp-family data coverage is uneven: FX at-hour rows 74/3,259 usable, crypto-15m 0/212",
+         "detail": "Extreme-strike dust rows carry no trade and no two-sided mid; they are counted per family and excluded from every statistic, never filled (F-PP-3 on the page).",
+         "next_step": "Extend candle fetches to FX/weather families; capture full order-book depth, not just top-of-book.",
+         "link": "perps-time-price.html", "blocks_merge": False},
+        {"id": "F-XREF-1", "severity": "low", "area": "data",
+         "item": "Manual nba.com capture and game_logs archive disagree on 2 of 141 shared rows (REB only)",
+         "detail": "Okoro 2026-11-18 REB 3 (archive) vs 0 (manual); Claxton 2026-11-28 REB 2 (archive) vs 1 (manual). Both values retained with status=unverified; points/assists agree everywhere and PTS-parity passes 141/141.",
+         "next_step": "Re-fetch both box scores from the NBA official source and stamp a winner with sha256.",
+         "link": "morning-props.html", "blocks_merge": False},
         {"id": "F-XV3-4", "severity": "low", "area": "demo-trading",
          "item": "The Kalshi demo account is shared across sessions - other sessions' orders and fills interleave with this relay's reads",
          "detail": "Orders read-back on 2026-12-17 showed zen-* and DB8-* client_order_ids from other sessions (and a moving balance, 4988.62 -> 4992.62 dollars) alongside this relay's xv1:* namespace. Balance/positions gates therefore measure the combined account, and one session's fill can change another's available balance.",

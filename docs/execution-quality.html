@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution quality · Zencoryx3</title>
+<meta name="description" content="Why the demo account's orders do and do not fill: status partition of every recorded candidate order, fill rate with Wilson intervals, the two distinct rejection classes verbatim, what unfilled orders would have paid directionally, P&L decomposition with fee drag and a leave-one-out test, and the instrumentation gap that blocks the thin-book question.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research · execution quality</p>
+    <h1>We can place orders. Why do so few of them fill?</h1>
+    <p class="lede">
+      The project has spent weeks asking whether a signal exists. This page asks the question that
+      decides whether a signal could ever be monetised: <strong>once the exchange accepts an order,
+      what happens to it?</strong> Everything below is computed from the committed demo trade log —
+      the orders the scheduled runner actually sent to the Kalshi <strong>demo</strong> exchange, the
+      exchange's own responses, and the results it later published. No network call, no credential,
+      no order is issued by this page or by the script that builds it.
+    </p>
+    <p class="small muted">
+      An independent pass over the same file, published as
+      <a href="trade-analytics.html">trade analytics</a> from
+      <code>data/demo_exec/trade_analytics.json</code>, reports the same partition and the same
+      verified outcomes; where the two pages overlap they agree, and where this one adds
+      something (fill-rate intervals, the two rejection classes, the counterfactual direction) it
+      is because that pass did not cut it.
+    </p>
+    <p class="small muted">
+      Sample: <span id="window-line">—</span>. Data class <strong>OBSERVED</strong> (demo money, not
+      real-money evidence). Reproduce with <code>python3 scripts/build_execution_report.py</code>.
+      Nothing here is a pick, a signal, or an expected profit.
+    </p>
+  </section>
+
+  <div id="eq-banner"></div>
+  <div class="grid cols-4" id="eq-stats" style="margin-bottom:18px"></div>
+
+  <h2>1 · What happened to every order</h2>
+  <p class="prose">
+    Each row of the log is one candidate the runner acted on. Exactly one class is assigned per row
+    and the counts sum to the file length, so nothing can be double-counted or quietly dropped.
+    <strong>Filled</strong> means the venue reported a non-zero <code>fill_count</code>;
+    <strong>resting</strong> means the order was live and unfilled when the row was written — that is
+    not a fill; <strong>no_fill</strong> means the venue accepted the order and then reported zero
+    fill; the two rejection classes never reached the venue's book at all, so they are kept out of
+    every fill-rate denominator.
+  </p>
+  <div class="card">
+    <div id="funnel"></div>
+    <p class="small muted" id="funnel-note"></p>
+  </div>
+  <div id="tbl-status"></div>
+
+  <h2>2 · Fill rate, and what the denominator is</h2>
+  <p class="prose">
+    The denominator is <em>submitted</em> orders: rows that came back with an order object, i.e. a
+    submission the venue accepted. Counting rejections as failures would blame the market for an
+    account problem. Every rate carries a Wilson 95% interval, because a fill rate of
+    <span id="rate-inline">—</span> on this sample must not be quoted as a point estimate.
+  </p>
+  <div id="tbl-fill-topic"></div>
+
+  <h2>3 · The two rejection classes are different problems</h2>
+  <p class="prose">
+    The <code>error</code> field on rejected rows contains two unrelated failures, and reading them
+    as one number would misdirect the fix. One is our own runner refusing to mutate the account
+    because it was started without order permission; the other is the venue refusing because the
+    account holds nothing on the market's exchange shard. The messages are reproduced verbatim below.
+  </p>
+  <div id="rejections"></div>
+
+  <h2>4 · What the orders we did not fill would have paid</h2>
+  <p class="prose">
+    A no-fill row still records how the market resolved, so the log can answer a sharper question
+    than the fill rate: <em>were the orders we failed to fill pointing at winners or at losers?</em>
+    This is a direction count with an interval — unfilled rows carry no limit price, so it cannot be
+    turned into money and no return is computed from it.
+  </p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Filled vs unfilled, resolved rows only</h3>
+      <dl class="kv" id="cf-kv"></dl>
+      <p class="small muted" id="cf-reading"></p>
+    </div>
+    <div class="card">
+      <h3>Unfilled orders by topic</h3>
+      <div id="tbl-cf-topic"></div>
+    </div>
+  </div>
+
+  <h2>5 · Settled P&amp;L, fees, and the one trade holding it up</h2>
+  <p class="prose">
+    Only settled rows count as money. <code>gross</code> = net + fees, so the fee drag is visible
+    rather than implied; the leave-one-out line removes the single best winner, because a positive
+    total that disappears without one trade is a warning about the sample, not a result.
+  </p>
+  <div class="grid cols-2">
+    <div class="card"><h3>Decomposition</h3><dl class="kv" id="pnl-kv"></dl></div>
+    <div class="card"><h3>Settled trades, one row each</h3><div id="tbl-settled"></div></div>
+  </div>
+
+  <h2>6 · The instrumentation gap that blocks the next question</h2>
+  <p class="prose">
+    The natural next question is whether thin books fail to fill and whether acting later after the
+    jump helps. Both need depth and delay recorded on the orders that <em>did not</em> fill. The log
+    does not carry them there, and rather than compute a fill rate conditioned on having filled, this
+    page states the coverage and the fix.
+  </p>
+  <div class="card">
+    <div id="tbl-coverage"></div>
+    <p class="small muted" id="coverage-reason"></p>
+  </div>
+  <div id="tbl-depth"></div>
+
+  <h2>7 · The read-only authentication check</h2>
+  <p class="prose" id="auth-prose">
+    This session was asked to confirm demo-API authentication before anything else. The check is a
+    signed single <code>GET /portfolio/balance</code> with no order endpoints, run with the Actions
+    secrets on a GitHub runner, and it accepts PEM or base64 DER Ed25519 material without printing,
+    saving or committing it. <strong>Result: authentication succeeded.</strong> The dispatch was
+    refused four times by GitHub's API rate limiter before it went through, and the run then
+    completed with every step green; the script exits non-zero when the balance call does not
+    authenticate, so a green run is the pass signal. No order was placed at any point.
+  </p>
+  <div class="card">
+    <ul class="prose small" id="auth-items"></ul>
+  </div>
+  <p class="small muted">
+    Sources for this section:
+    <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/scripts/kalshi_auth_check.py">scripts/kalshi_auth_check.py</a> ·
+    <a href="https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/kalshi_auth_check.yml">the workflow</a> ·
+    <a href="https://docs.kalshi.com/api-reference/portfolio/get-balance">Get Balance</a> (the only route it calls) ·
+    the parallel read-only check in
+    <a href="https://github.com/itchywonton558-del/Zencoryx3/pull/188">PR #188</a>.
+    The order-level record behind sections 1–6 is the
+    <a href="../demo-trades.html">demo trades surface</a>.
+  </p>
+
+  <h2>8 · Verdict and what would change it</h2>
+  <div id="verdict-banner"></div>
+  <p class="prose" id="falsify"></p>
+
+  <h2>9 · Provenance</h2>
+  <p class="prose">
+    Every figure is derived from the two files below, whose SHA-256 fingerprints are recorded inside
+    the published JSON, so a reader can confirm the numbers came from the bytes in the repository.
+    The endpoints that produced them are the demo venue's public market and portfolio routes; the
+    order rows carry their own per-row source URL.
+  </p>
+  <div id="tbl-provenance"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/execution_quality.js"></script>
+</body>
+</html>
