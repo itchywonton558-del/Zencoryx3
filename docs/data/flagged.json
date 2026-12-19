@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T23:36:01Z",
+ "generated_at": "2026-12-19T00:02:13Z",
  "data_class": "FLAGGED",
  "items": [
   {
@@ -331,13 +331,43 @@
    "next_step": "Fetch, confirm content, record sha256 + timestamp.",
    "link": "https://pro.kalshi.com/canvas",
    "blocks_merge": false
+  },
+  {
+   "id": "F-PP-1",
+   "severity": "medium",
+   "area": "market-data",
+   "item": "Tick corpus records result=null on all 19,728 rows: perp convergence-to-outcome is NOT measured",
+   "detail": "docs/perps-time-price.html reports quote behavior by time-to-close only (depth 3,022->10 lots, |dprice| 0.004->0.26/hr). How prices converge to the actual outcome cannot be computed until the settlement pipeline writes results back into captured snapshots.",
+   "next_step": "Have the settle engine stamp result into ticks/candles as each perp expires, then re-run scripts/perps_time_price.py.",
+   "link": "perps-time-price.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-PP-2",
+   "severity": "low",
+   "area": "market-data",
+   "item": "Perp-family data coverage is uneven: FX at-hour rows 74/3,259 usable, crypto-15m 0/212",
+   "detail": "Extreme-strike dust rows carry no trade and no two-sided mid; they are counted per family and excluded from every statistic, never filled (F-PP-3 on the page).",
+   "next_step": "Extend candle fetches to FX/weather families; capture full order-book depth, not just top-of-book.",
+   "link": "perps-time-price.html",
+   "blocks_merge": false
+  },
+  {
+   "id": "F-XREF-1",
+   "severity": "low",
+   "area": "data",
+   "item": "Manual nba.com capture and game_logs archive disagree on 2 of 141 shared rows (REB only)",
+   "detail": "Okoro 2026-11-18 REB 3 (archive) vs 0 (manual); Claxton 2026-11-28 REB 2 (archive) vs 1 (manual). Both values retained with status=unverified; points/assists agree everywhere and PTS-parity passes 141/141.",
+   "next_step": "Re-fetch both box scores from the NBA official source and stamp a winner with sha256.",
+   "link": "morning.html",
+   "blocks_merge": false
   }
  ],
- "count": 33,
+ "count": 36,
  "by_severity": {
   "high": 4,
-  "medium": 23,
-  "low": 6
+  "medium": 24,
+  "low": 8
  },
  "policy": "nothing on this page blocks publication of the site. It blocks only the claim that a number is real."
 }
