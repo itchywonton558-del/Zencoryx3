@@ -1,19 +1,11 @@
 {
-<<<<<<< HEAD
-  "checked_at": "2026-12-19T00:03:41Z",
+  "checked_at": "2026-12-19T00:05:37Z",
   "checks": {
-    "data_files": 36,
-    "data_files_parsed": 36,
-    "data_links": 21,
-=======
-  "checked_at": "2026-12-18T23:45:42Z",
-  "checks": {
-    "data_files": 30,
-    "data_files_parsed": 30,
-    "data_links": 22,
->>>>>>> origin/main
+    "data_files": 38,
+    "data_files_parsed": 38,
+    "data_links": 25,
     "gate_honesty": true,
-    "internal_links": 176,
+    "internal_links": 179,
     "ledger": {
       "entries": 23,
       "head": "d61719966ac0176f",
@@ -24,5 +16,5 @@
   },
   "failures": [],
   "ok": true,
-  "pages": 41
+  "pages": 42
 }

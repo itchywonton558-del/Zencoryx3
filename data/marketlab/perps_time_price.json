@@ -1,13 +1,13 @@
 {
  "schema": "perps_time_price/1",
- "generated_at": "2026-12-19T00:03:41Z",
+ "generated_at": "2026-12-19T00:05:37Z",
  "data_class": "OBSERVED (recorded public Kalshi demo snapshots; descriptive research)",
  "note": "Time x price behavior of perp-style contracts (index/FX-at-hour/crypto/hourly demo futures/weather/gas). Nothing is imputed; missing stays missing. Not a track record and not betting advice.",
  "inputs": {
   "ticks": {
    "path": "data/site/kalshi/ticks.jsonl",
-   "rows_read": 19728,
-   "rows_used_perp_families": 1841
+   "rows_read": 20066,
+   "rows_used_perp_families": 1887
   },
   "candles": {
    "path": "data/marketlab/candles/",
@@ -16,15 +16,15 @@
  },
  "families": {
   "crypto_15m_lead": {
-   "rows_total": 212,
-   "rows_usable": 0,
-   "n_tickers": 0,
+   "rows_total": 248,
+   "rows_usable": 1,
+   "n_tickers": 1,
    "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
   },
   "demo_btc_hourly": {
-   "rows_total": 25,
-   "rows_usable": 25,
-   "n_tickers": 19,
+   "rows_total": 26,
+   "rows_usable": 26,
+   "n_tickers": 20,
    "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
   },
   "fx_at_hour": {
@@ -40,9 +40,9 @@
    "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
   },
   "index_sp_at_hour": {
-   "rows_total": 2360,
-   "rows_usable": 1625,
-   "n_tickers": 839,
+   "rows_total": 2404,
+   "rows_usable": 1669,
+   "n_tickers": 846,
    "transparency_note": "usable = has a price point (two-sided mid or last trade) AND a close_time; unusable rows are counted, never filled"
   },
   "weather_daily_high": {
@@ -60,8 +60,8 @@
  },
  "q1_spread_by_time_to_close": {
   "0-15m": {
-   "n_obs": 15,
-   "value": 0.79
+   "n_obs": 16,
+   "value": 0.78
   },
   "15m-1h": {
    "n_obs": 47,
@@ -72,11 +72,11 @@
    "value": 0.96
   },
   "6h-24h": {
-   "n_obs": 732,
+   "n_obs": 733,
    "value": 0.97
   },
   "24h-72h": {
-   "n_obs": 183,
+   "n_obs": 227,
    "value": 0.96
   },
   "72h+": {
@@ -86,7 +86,7 @@
  },
  "q1_depth_by_time_to_close": {
   "0-15m": {
-   "n_obs": 20,
+   "n_obs": 21,
    "value": 10.0
   },
   "15m-1h": {
@@ -98,12 +98,12 @@
    "value": 734.615
   },
   "6h-24h": {
-   "n_obs": 758,
+   "n_obs": 759,
    "value": 3022.0
   },
   "24h-72h": {
-   "n_obs": 195,
-   "value": 88.0
+   "n_obs": 239,
+   "value": 2500.0
   },
   "72h+": {
    "n_obs": 687,
@@ -128,8 +128,8 @@
    "mean_abs_diff_per_hour": 0.06022
   },
   "24h-72h": {
-   "n_pairs": 18,
-   "mean_abs_diff_per_hour": 0.00443
+   "n_pairs": 55,
+   "mean_abs_diff_per_hour": 0.01031
   },
   "72h+": {
    "n_pairs": 269,
@@ -158,9 +158,9 @@
    "n_pairs": 453
   },
   "24h-72h": {
-   "up": 1,
+   "up": 2,
    "down": 0,
-   "n_pairs": 18
+   "n_pairs": 55
   },
   "72h+": {
    "up": 20,
@@ -185,8 +185,8 @@
    "status": "descriptive; no edge claim (see falsification criteria)"
   },
   "index_sp_at_hour": {
-   "n_deltas": 768,
-   "rho": 0.1357,
+   "n_deltas": 805,
+   "rho": 0.1352,
    "status": "descriptive; no edge claim (see falsification criteria)"
   },
   "weather_daily_high": {
@@ -870,10 +870,10 @@
    },
    {
     "hour_utc": 23,
-    "n_pairs": 0,
-    "jumps_up": 0,
+    "n_pairs": 37,
+    "jumps_up": 1,
     "jumps_down": 0,
-    "jump_rate": null
+    "jump_rate": 0.027
    }
   ],
   "weather_daily_high": [
@@ -1156,12 +1156,21 @@
   },
   {
    "ticker": "KXDEMOFUTHOURLY-26DEC19H00-UP",
+   "title": null,
    "family": "demo_btc_hourly",
-   "status": "no observed ticks in corpus",
+   "side": "yes",
    "entry_price_cents": null,
    "entry_ts": "2026-12-18T23:05:01.695155Z",
-   "last_marked_mid_cents": null,
-   "mark_status": "unverified \u2014 not recorded in the corpus; never inferred"
+   "n_observed_points": 1,
+   "last_marked_mid_cents": 39.5,
+   "last_mark_ts": "2026-12-18T23:46:40Z",
+   "mark_note": "mark-to-market at last observed public quote \u2014 NOT a settlement",
+   "path": [
+    {
+     "ts": "2026-12-18T23:46:40Z",
+     "mid": 0.395
+    }
+   ]
   },
   {
    "ticker": "KXHIGHTPHX-26DEC19-B72.5",
