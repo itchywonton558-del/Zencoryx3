@@ -2,24 +2,24 @@
  "schema": "edge-board/1",
  "version": "1.0.0",
  "data_class": "OBSERVED-LIVE",
- "generated_at": "2026-12-18T18:02:34Z",
+ "generated_at": "2026-12-19T17:31:42Z",
  "capture": {
   "path": "docs/data/kalshi_sports.json",
-  "generated_at": "2026-12-18T13:11:18Z",
+  "generated_at": "2026-12-19T17:28:11Z",
   "data_class": "LIVE",
-  "sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016",
+  "sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468",
   "freshness": {
-   "generated_at": "2026-12-18T13:11:18Z",
-   "age_minutes": 291.28,
+   "generated_at": "2026-12-19T17:28:11Z",
+   "age_minutes": 3.52,
    "limit_minutes": 90.0,
-   "fresh": false,
-   "verdict": "stale"
+   "fresh": true,
+   "verdict": "fresh"
   },
   "provenance": {
-   "requests": 109,
-   "requests_ok": 104,
-   "retrieved_at_first": "2026-12-18T13:11:18Z",
-   "retrieved_at_last": "2026-12-18T13:11:35Z"
+   "requests": 189,
+   "requests_ok": 184,
+   "retrieved_at_first": "2026-12-19T17:28:11Z",
+   "retrieved_at_last": "2026-12-19T17:28:43Z"
   },
   "exchange": {
    "http_status": 200,
@@ -32,28 +32,28 @@
   "data_class": "RECORDED-REPLAY",
   "k_strategies": 7,
   "inputs": {
-   "sha256": "adae7059616d4b4adee8a336fb51955e111038c2244d0466a915ee6562b5c429",
+   "sha256": "21cc9303783fcaf1b0f3380209010f5655f8da8addb9bfacb64f9d8550dc735f",
    "parts": {
-    "data/site/kalshi/ticks.jsonl": "0dd0c30208a6938a5cfdc890ac99f3834b21fa030ce3d62f924ab81a76326d4c",
-    "data/marketlab/resolutions.json": "b334ade409d0f98c07db6ac8eaf8d128e261465c10cdbfa2cb2ac07a8c51ff2f",
+    "data/site/kalshi/ticks.jsonl": "812ef32c86d025acc7b7a1ea710811337623f539c83a56249f4cf52b693ef9b9",
+    "data/marketlab/resolutions.json": "357899d97671f6fd16a3604886340568e8915c84c6528061ef368d27ee21a252",
     "candles": {
-     "files": 362,
-     "names_sha256": "a2d9b48a7e579c18136af989c540536ec6d2d63a00a8cb76cb747795f2d36fd2"
+     "files": 401,
+     "names_sha256": "554a2c0c07f68c4ec9910d2c125403f8a8635abe8d57e79f7b43fbd7d331b7d9"
     }
    }
   },
   "series_stats": {
-   "points_total": 18808,
-   "points_dropped_no_price": 5741,
-   "tickers": 6770,
-   "tickers_multi_point": 2468,
+   "points_total": 28436,
+   "points_dropped_no_price": 10841,
+   "tickers": 9680,
+   "tickers_multi_point": 3407,
    "by_source": {
-    "snapshot_30m": 16681,
-    "candlestick_60m": 2127,
+    "snapshot_30m": 26140,
+    "candlestick_60m": 2296,
     "candlestick_1m": 0
    },
-   "resolved_tickers": 147,
-   "built_at": "2026-12-18T18:02:35Z"
+   "resolved_tickers": 148,
+   "built_at": "2026-12-19T17:31:42Z"
   },
   "expanded_topics": {
    "eb_jump_fade_sports_v1": [
@@ -62,23 +62,34 @@
     "BUNDESLIGA1HSCORE",
     "BUNDESLIGA1HSPREAD",
     "BUNDESLIGA1HTOTAL",
+    "BUNDESLIGA2SPREAD",
     "BUNDESLIGASCORE",
     "EPLSPREAD",
     "ITFMATCH",
     "ITFWMATCH",
     "KXATPCHALLENGERDOUBLES",
     "KXATPCHALLENGERMATCH",
+    "KXATPCHALLENGERSETWINNER",
     "KXBUNDESLIGA1H",
     "KXBUNDESLIGA1HSCORE",
     "KXBUNDESLIGA1HSPREAD",
     "KXBUNDESLIGA1HTOTAL",
+    "KXBUNDESLIGA2SPREAD",
+    "KXBUNDESLIGA2TOTAL",
     "KXBUNDESLIGASCORE",
+    "KXBUNDESLIGAWSPREAD",
+    "KXBUNDESLIGAWTOTAL",
     "KXEPL1H",
     "KXEPL1HSCORE",
     "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLAST",
+    "KXEPLFIRSTGOAL",
+    "KXEPLGOAL",
     "KXEPLSCORE",
     "KXEPLSPREAD",
+    "KXEPLTEAMTOTAL",
+    "KXEPLTOTAL",
     "KXESOCCERGAME",
     "KXITFMATCH",
     "KXITFSETWINNER",
@@ -89,24 +100,52 @@
     "KXLALIGA1HSCORE",
     "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGAGAME",
     "KXLALIGASCORE",
     "KXLALIGASPREAD",
+    "KXLALIGATEAMTOTAL",
+    "KXLALIGATOTAL",
+    "KXNBA1HSPREAD",
+    "KXNBA1HTEAMTOTAL",
+    "KXNBA1HTOTAL",
     "KXNBA2D",
+    "KXNBA2DPROT",
+    "KXNBA2HSPREAD",
+    "KXNBA2HTOTAL",
+    "KXNBA2QSPREAD",
+    "KXNBA2QTOTAL",
+    "KXNBA3D",
+    "KXNBA3DPROT",
     "KXNBA3PT",
+    "KXNBA3PTPROT",
+    "KXNBA3QSPREAD",
+    "KXNBA3QTOTAL",
+    "KXNBA4QSPREAD",
+    "KXNBA4QTOTAL",
     "KXNBAAST",
+    "KXNBAASTPROT",
     "KXNBABLK",
     "KXNBAGAME",
     "KXNBAJERSEYEXACT",
     "KXNBAJOINCONF",
     "KXNBAPRA",
+    "KXNBAPRAPROT",
     "KXNBAPTS",
+    "KXNBAPTSLEADER",
+    "KXNBAPTSPROT",
     "KXNBAREB",
+    "KXNBAREBPROT",
     "KXNBASPREAD",
     "KXNBASTL",
     "KXNBASTOCK",
     "KXNBATEAMTOTAL",
     "KXNBATOTAL",
+    "KXNCAAF1H",
+    "KXNCAAFGAME",
+    "KXNCAAFNEXTCOACH",
+    "KXNCAAFSPREAD",
     "KXNCAAFTOTAL",
+    "KXNCAAMB1HSPREAD",
     "KXNCAAMBCONF1SEED",
     "KXNCAAMBSPREAD",
     "KXNCAAMBTOTAL",
@@ -114,6 +153,7 @@
     "KXNCAAWBTOTAL",
     "KXNFLFIRSTTD",
     "KXNFLMOSTRECYDS",
+    "KXNFLMOSTRSHYDS",
     "KXNFLREC",
     "KXNFLRECYDS",
     "KXNFLRECYDSPROT",
@@ -123,18 +163,27 @@
     "KXNFLTD",
     "KXNFLTEAMTOTAL",
     "KXNFLTOTAL",
+    "KXNHL2PTOTAL",
+    "KXNHL3PSPREAD",
+    "KXNHL3PTOTAL",
     "KXNHLAST",
+    "KXNHLFIRSTGOAL",
     "KXNHLGOAL",
     "KXNHLPTS",
+    "KXNHLSAVE",
     "KXNHLSPREAD",
     "KXNHLTOTAL",
     "KXSERIEA1H",
     "KXSERIEA1HSCORE",
     "KXSERIEA1HSPREAD",
     "KXSERIEA1HTOTAL",
+    "KXSERIEAGAME",
     "KXSERIEASCORE",
     "KXSERIEASPREAD",
+    "KXSERIEATEAMTOTAL",
+    "KXSERIEATOTAL",
     "KXWTACHALLENGERMATCH",
+    "KXWTACHALLENGERSETWINNER",
     "LALIGASPREAD",
     "NBA2D",
     "NBA3PT",
@@ -144,6 +193,8 @@
     "NBAREB",
     "NBASPREAD",
     "NBATOTAL",
+    "NCAAFSPREAD",
+    "NCAAFTOTAL",
     "NCAAMBSPREAD",
     "NCAAMBTOTAL",
     "NCAAWBSPREAD",
@@ -161,7 +212,8 @@
     "SERIEA1HSCORE",
     "SERIEA1HSPREAD",
     "SERIEA1HTOTAL",
-    "SERIEASCORE"
+    "SERIEASCORE",
+    "SERIEATOTAL"
    ],
    "eb_longshot_sports_v1": [
     "ATPCHALLENGERMATCH",
@@ -169,23 +221,34 @@
     "BUNDESLIGA1HSCORE",
     "BUNDESLIGA1HSPREAD",
     "BUNDESLIGA1HTOTAL",
+    "BUNDESLIGA2SPREAD",
     "BUNDESLIGASCORE",
     "EPLSPREAD",
     "ITFMATCH",
     "ITFWMATCH",
     "KXATPCHALLENGERDOUBLES",
     "KXATPCHALLENGERMATCH",
+    "KXATPCHALLENGERSETWINNER",
     "KXBUNDESLIGA1H",
     "KXBUNDESLIGA1HSCORE",
     "KXBUNDESLIGA1HSPREAD",
     "KXBUNDESLIGA1HTOTAL",
+    "KXBUNDESLIGA2SPREAD",
+    "KXBUNDESLIGA2TOTAL",
     "KXBUNDESLIGASCORE",
+    "KXBUNDESLIGAWSPREAD",
+    "KXBUNDESLIGAWTOTAL",
     "KXEPL1H",
     "KXEPL1HSCORE",
     "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLAST",
+    "KXEPLFIRSTGOAL",
+    "KXEPLGOAL",
     "KXEPLSCORE",
     "KXEPLSPREAD",
+    "KXEPLTEAMTOTAL",
+    "KXEPLTOTAL",
     "KXESOCCERGAME",
     "KXITFMATCH",
     "KXITFSETWINNER",
@@ -196,24 +259,52 @@
     "KXLALIGA1HSCORE",
     "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGAGAME",
     "KXLALIGASCORE",
     "KXLALIGASPREAD",
+    "KXLALIGATEAMTOTAL",
+    "KXLALIGATOTAL",
+    "KXNBA1HSPREAD",
+    "KXNBA1HTEAMTOTAL",
+    "KXNBA1HTOTAL",
     "KXNBA2D",
+    "KXNBA2DPROT",
+    "KXNBA2HSPREAD",
+    "KXNBA2HTOTAL",
+    "KXNBA2QSPREAD",
+    "KXNBA2QTOTAL",
+    "KXNBA3D",
+    "KXNBA3DPROT",
     "KXNBA3PT",
+    "KXNBA3PTPROT",
+    "KXNBA3QSPREAD",
+    "KXNBA3QTOTAL",
+    "KXNBA4QSPREAD",
+    "KXNBA4QTOTAL",
     "KXNBAAST",
+    "KXNBAASTPROT",
     "KXNBABLK",
     "KXNBAGAME",
     "KXNBAJERSEYEXACT",
     "KXNBAJOINCONF",
     "KXNBAPRA",
+    "KXNBAPRAPROT",
     "KXNBAPTS",
+    "KXNBAPTSLEADER",
+    "KXNBAPTSPROT",
     "KXNBAREB",
+    "KXNBAREBPROT",
     "KXNBASPREAD",
     "KXNBASTL",
     "KXNBASTOCK",
     "KXNBATEAMTOTAL",
     "KXNBATOTAL",
+    "KXNCAAF1H",
+    "KXNCAAFGAME",
+    "KXNCAAFNEXTCOACH",
+    "KXNCAAFSPREAD",
     "KXNCAAFTOTAL",
+    "KXNCAAMB1HSPREAD",
     "KXNCAAMBCONF1SEED",
     "KXNCAAMBSPREAD",
     "KXNCAAMBTOTAL",
@@ -221,6 +312,7 @@
     "KXNCAAWBTOTAL",
     "KXNFLFIRSTTD",
     "KXNFLMOSTRECYDS",
+    "KXNFLMOSTRSHYDS",
     "KXNFLREC",
     "KXNFLRECYDS",
     "KXNFLRECYDSPROT",
@@ -230,18 +322,27 @@
     "KXNFLTD",
     "KXNFLTEAMTOTAL",
     "KXNFLTOTAL",
+    "KXNHL2PTOTAL",
+    "KXNHL3PSPREAD",
+    "KXNHL3PTOTAL",
     "KXNHLAST",
+    "KXNHLFIRSTGOAL",
     "KXNHLGOAL",
     "KXNHLPTS",
+    "KXNHLSAVE",
     "KXNHLSPREAD",
     "KXNHLTOTAL",
     "KXSERIEA1H",
     "KXSERIEA1HSCORE",
     "KXSERIEA1HSPREAD",
     "KXSERIEA1HTOTAL",
+    "KXSERIEAGAME",
     "KXSERIEASCORE",
     "KXSERIEASPREAD",
+    "KXSERIEATEAMTOTAL",
+    "KXSERIEATOTAL",
     "KXWTACHALLENGERMATCH",
+    "KXWTACHALLENGERSETWINNER",
     "LALIGASPREAD",
     "NBA2D",
     "NBA3PT",
@@ -251,6 +352,8 @@
     "NBAREB",
     "NBASPREAD",
     "NBATOTAL",
+    "NCAAFSPREAD",
+    "NCAAFTOTAL",
     "NCAAMBSPREAD",
     "NCAAMBTOTAL",
     "NCAAWBSPREAD",
@@ -268,7 +371,8 @@
     "SERIEA1HSCORE",
     "SERIEA1HSPREAD",
     "SERIEA1HTOTAL",
-    "SERIEASCORE"
+    "SERIEASCORE",
+    "SERIEATOTAL"
    ]
   }
  },
@@ -299,10 +403,10 @@
   {
    "league": "nba",
    "label": "NBA",
-   "capture_markets": 1674,
-   "selected_markets": 6,
+   "capture_markets": 716,
+   "selected_markets": 11,
    "games": 2,
-   "player_props": 4,
+   "player_props": 9,
    "published_rows": 0,
    "series": [
     {
@@ -336,7 +440,7 @@
      "http_status": 404
     }
    ],
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18CHISAS-CHIMBUZELIS14-4",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN",
    "verified": true,
    "status": "OBSERVED",
    "coverage_shortfalls": [],
@@ -345,10 +449,10 @@
   {
    "league": "nfl",
    "label": "NFL",
-   "capture_markets": 724,
-   "selected_markets": 4,
-   "games": 4,
-   "player_props": 0,
+   "capture_markets": 734,
+   "selected_markets": 31,
+   "games": 8,
+   "player_props": 23,
    "published_rows": 0,
    "series": [
     {
@@ -378,19 +482,17 @@
     }
    ],
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF",
-   "verified": false,
-   "status": "PARTIAL",
-   "coverage_shortfalls": [
-    "player_prop"
-   ],
-   "flag": "INCOMPLETE_SELECTED_COVERAGE:player_prop"
+   "verified": true,
+   "status": "OBSERVED",
+   "coverage_shortfalls": [],
+   "flag": null
   },
   {
    "league": "ncaaf",
    "label": "NCAA football",
-   "capture_markets": 78,
-   "selected_markets": 10,
-   "games": 10,
+   "capture_markets": 74,
+   "selected_markets": 6,
+   "games": 6,
    "player_props": 0,
    "published_rows": 0,
    "series": [
@@ -400,7 +502,7 @@
      "http_status": 200
     }
    ],
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-ALA",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU",
    "verified": false,
    "status": "PARTIAL",
    "coverage_shortfalls": [
@@ -468,18 +570,18 @@
   }
  ],
  "totals": {
-  "markets_evaluated": 20,
-  "player_props_evaluated": 4,
+  "markets_evaluated": 48,
+  "player_props_evaluated": 32,
   "player_props_published": 0,
   "required_leagues": 5,
   "leagues_with_sourced_markets": 3,
-  "leagues_with_complete_selected_coverage": 1,
-  "leagues_partial": 2,
+  "leagues_with_complete_selected_coverage": 2,
+  "leagues_partial": 1,
   "leagues_unverified": 2,
-  "signals_fired": 9,
+  "signals_fired": 21,
   "published_rows": 0,
   "candidate_rows": 0,
-  "rows_without_signal": 15,
+  "rows_without_signal": 38,
   "strategies": 7,
   "strategies_promising": 0,
   "strategies_robust": 0
@@ -500,40 +602,40 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 266,
-   "n_graded": 65,
-   "n_open": 201,
-   "net_pnl_cents": -841.47,
-   "staked_cents": 3075.0,
-   "roi": -0.273649,
-   "win_rate": 0.3538,
+   "n_trades": 333,
+   "n_graded": 68,
+   "n_open": 265,
+   "net_pnl_cents": -507.09,
+   "staked_cents": 2836.0,
+   "roi": -0.178805,
+   "win_rate": 0.3529,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "65 graded >= 30"
+     "detail": "68 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -841.47c <= 0 after fees"
+     "detail": "net -507.09c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1601.52c <= 0"
+     "detail": "95% CI lower bound -1234.93c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -265.1c, second -576.4c — one half negative"
+     "detail": "first -365.2c, second -141.9c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic ATPCHALLENGERMATCH carries 43% of positive PnL (<= 80%)"
+     "detail": "top topic NCAAFSPREAD carries 55% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1780.15
+    "bonferroni_lb": -1398.2
    },
    "expanded_topics": null
   },
@@ -551,40 +653,40 @@
     "longshot_ask_cents": 15.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 1178,
-   "n_graded": 86,
-   "n_open": 1092,
-   "net_pnl_cents": -491.1,
-   "staked_cents": 8162.9,
-   "roi": -0.060162,
-   "win_rate": 0.8953,
+   "n_trades": 1597,
+   "n_graded": 100,
+   "n_open": 1497,
+   "net_pnl_cents": -510.57,
+   "staked_cents": 9476.9,
+   "roi": -0.053875,
+   "win_rate": 0.9,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "86 graded >= 30"
+     "detail": "100 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -491.10c <= 0 after fees"
+     "detail": "net -510.57c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1072.54c <= 0"
+     "detail": "95% CI lower bound -1106.83c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -4.4c, second -486.7c — one half negative"
+     "detail": "first +35.9c, second -546.4c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXNBAPTS carries 16% of positive PnL (<= 80%)"
+     "detail": "top topic ITFWMATCH carries 23% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1219.53
+    "bonferroni_lb": -1267.51
    },
    "expanded_topics": null
   },
@@ -603,40 +705,40 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 222,
-   "n_graded": 48,
-   "n_open": 174,
-   "net_pnl_cents": -657.23,
-   "staked_cents": 2307.0,
-   "roi": -0.284885,
-   "win_rate": 0.3542,
+   "n_trades": 284,
+   "n_graded": 53,
+   "n_open": 231,
+   "net_pnl_cents": -471.72,
+   "staked_cents": 2215.0,
+   "roi": -0.212966,
+   "win_rate": 0.3396,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "48 graded >= 30"
+     "detail": "53 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -657.23c <= 0 after fees"
+     "detail": "net -471.72c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1337.80c <= 0"
+     "detail": "95% CI lower bound -1154.98c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -104.5c, second -552.7c — one half negative"
+     "detail": "first -58.4c, second -413.4c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic NBAPTS carries 70% of positive PnL (<= 80%)"
+     "detail": "top topic NBAPTS carries 48% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1499.71
+    "bonferroni_lb": -1317.53
    },
    "expanded_topics": null
   },
@@ -655,40 +757,40 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": null,
-   "n_trades": 340,
-   "n_graded": 79,
-   "n_open": 261,
-   "net_pnl_cents": -625.19,
-   "staked_cents": 5353.0,
-   "roi": -0.116792,
-   "win_rate": 0.6076,
+   "n_trades": 432,
+   "n_graded": 86,
+   "n_open": 346,
+   "net_pnl_cents": -684.95,
+   "staked_cents": 6008.0,
+   "roi": -0.114006,
+   "win_rate": 0.6279,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "79 graded >= 30"
+     "detail": "86 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -625.19c <= 0 after fees"
+     "detail": "net -684.95c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1379.73c <= 0"
+     "detail": "95% CI lower bound -1454.94c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -368.9c, second -256.3c — one half negative"
+     "detail": "first -268.0c, second -416.9c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXNFLRSHYDS carries 26% of positive PnL (<= 80%)"
+     "detail": "top topic ITFWMATCH carries 26% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1574.34
+    "bonferroni_lb": -1669.68
    },
    "expanded_topics": null
   },
@@ -707,40 +809,40 @@
     "max_gap_min": 120.0
    },
    "post_hoc_variant_note": "Universe variant of marketlab/jump_fade_v1 chosen AFTER seeing v1's recorded results (-400.51c, topics split in both directions). Selection risk applies; Bonferroni k counts all 7 strategies.",
-   "n_trades": 174,
-   "n_graded": 52,
-   "n_open": 122,
-   "net_pnl_cents": -267.22,
-   "staked_cents": 2308.0,
-   "roi": -0.11578,
-   "win_rate": 0.4038,
+   "n_trades": 203,
+   "n_graded": 63,
+   "n_open": 140,
+   "net_pnl_cents": -299.09,
+   "staked_cents": 2529.0,
+   "roi": -0.118264,
+   "win_rate": 0.3651,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "52 graded >= 30"
+     "detail": "63 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -267.22c <= 0 after fees"
+     "detail": "net -299.09c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -897.52c <= 0"
+     "detail": "95% CI lower bound -985.45c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -123.3c, second -143.9c — one half negative"
+     "detail": "first -254.4c, second -44.7c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic ATPCHALLENGERMATCH carries 43% of positive PnL (<= 80%)"
+     "detail": "top topic NCAAFSPREAD carries 55% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1039.87
+    "bonferroni_lb": -1133.14
    },
    "expanded_topics": [
     "ATPCHALLENGERMATCH",
@@ -748,23 +850,34 @@
     "BUNDESLIGA1HSCORE",
     "BUNDESLIGA1HSPREAD",
     "BUNDESLIGA1HTOTAL",
+    "BUNDESLIGA2SPREAD",
     "BUNDESLIGASCORE",
     "EPLSPREAD",
     "ITFMATCH",
     "ITFWMATCH",
     "KXATPCHALLENGERDOUBLES",
     "KXATPCHALLENGERMATCH",
+    "KXATPCHALLENGERSETWINNER",
     "KXBUNDESLIGA1H",
     "KXBUNDESLIGA1HSCORE",
     "KXBUNDESLIGA1HSPREAD",
     "KXBUNDESLIGA1HTOTAL",
+    "KXBUNDESLIGA2SPREAD",
+    "KXBUNDESLIGA2TOTAL",
     "KXBUNDESLIGASCORE",
+    "KXBUNDESLIGAWSPREAD",
+    "KXBUNDESLIGAWTOTAL",
     "KXEPL1H",
     "KXEPL1HSCORE",
     "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLAST",
+    "KXEPLFIRSTGOAL",
+    "KXEPLGOAL",
     "KXEPLSCORE",
     "KXEPLSPREAD",
+    "KXEPLTEAMTOTAL",
+    "KXEPLTOTAL",
     "KXESOCCERGAME",
     "KXITFMATCH",
     "KXITFSETWINNER",
@@ -775,24 +888,52 @@
     "KXLALIGA1HSCORE",
     "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGAGAME",
     "KXLALIGASCORE",
     "KXLALIGASPREAD",
+    "KXLALIGATEAMTOTAL",
+    "KXLALIGATOTAL",
+    "KXNBA1HSPREAD",
+    "KXNBA1HTEAMTOTAL",
+    "KXNBA1HTOTAL",
     "KXNBA2D",
+    "KXNBA2DPROT",
+    "KXNBA2HSPREAD",
+    "KXNBA2HTOTAL",
+    "KXNBA2QSPREAD",
+    "KXNBA2QTOTAL",
+    "KXNBA3D",
+    "KXNBA3DPROT",
     "KXNBA3PT",
+    "KXNBA3PTPROT",
+    "KXNBA3QSPREAD",
+    "KXNBA3QTOTAL",
+    "KXNBA4QSPREAD",
+    "KXNBA4QTOTAL",
     "KXNBAAST",
+    "KXNBAASTPROT",
     "KXNBABLK",
     "KXNBAGAME",
     "KXNBAJERSEYEXACT",
     "KXNBAJOINCONF",
     "KXNBAPRA",
+    "KXNBAPRAPROT",
     "KXNBAPTS",
+    "KXNBAPTSLEADER",
+    "KXNBAPTSPROT",
     "KXNBAREB",
+    "KXNBAREBPROT",
     "KXNBASPREAD",
     "KXNBASTL",
     "KXNBASTOCK",
     "KXNBATEAMTOTAL",
     "KXNBATOTAL",
+    "KXNCAAF1H",
+    "KXNCAAFGAME",
+    "KXNCAAFNEXTCOACH",
+    "KXNCAAFSPREAD",
     "KXNCAAFTOTAL",
+    "KXNCAAMB1HSPREAD",
     "KXNCAAMBCONF1SEED",
     "KXNCAAMBSPREAD",
     "KXNCAAMBTOTAL",
@@ -800,6 +941,7 @@
     "KXNCAAWBTOTAL",
     "KXNFLFIRSTTD",
     "KXNFLMOSTRECYDS",
+    "KXNFLMOSTRSHYDS",
     "KXNFLREC",
     "KXNFLRECYDS",
     "KXNFLRECYDSPROT",
@@ -809,18 +951,27 @@
     "KXNFLTD",
     "KXNFLTEAMTOTAL",
     "KXNFLTOTAL",
+    "KXNHL2PTOTAL",
+    "KXNHL3PSPREAD",
+    "KXNHL3PTOTAL",
     "KXNHLAST",
+    "KXNHLFIRSTGOAL",
     "KXNHLGOAL",
     "KXNHLPTS",
+    "KXNHLSAVE",
     "KXNHLSPREAD",
     "KXNHLTOTAL",
     "KXSERIEA1H",
     "KXSERIEA1HSCORE",
     "KXSERIEA1HSPREAD",
     "KXSERIEA1HTOTAL",
+    "KXSERIEAGAME",
     "KXSERIEASCORE",
     "KXSERIEASPREAD",
+    "KXSERIEATEAMTOTAL",
+    "KXSERIEATOTAL",
     "KXWTACHALLENGERMATCH",
+    "KXWTACHALLENGERSETWINNER",
     "LALIGASPREAD",
     "NBA2D",
     "NBA3PT",
@@ -830,6 +981,8 @@
     "NBAREB",
     "NBASPREAD",
     "NBATOTAL",
+    "NCAAFSPREAD",
+    "NCAAFTOTAL",
     "NCAAMBSPREAD",
     "NCAAMBTOTAL",
     "NCAAWBSPREAD",
@@ -847,7 +1000,8 @@
     "SERIEA1HSCORE",
     "SERIEA1HSPREAD",
     "SERIEA1HTOTAL",
-    "SERIEASCORE"
+    "SERIEASCORE",
+    "SERIEATOTAL"
    ]
   },
   {
@@ -864,40 +1018,40 @@
     "longshot_ask_cents": 15.0
    },
    "post_hoc_variant_note": "Variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results (+60.14c raw, G3/G4 fail). Selection risk is real: this family's Bonferroni k counts all 7 strategies, and any positive result must still clear G3-G5 and accumulate out-of-sample data before promotion.",
-   "n_trades": 1061,
-   "n_graded": 74,
-   "n_open": 987,
-   "net_pnl_cents": -547.3,
-   "staked_cents": 7023.0,
-   "roi": -0.07793,
-   "win_rate": 0.8784,
+   "n_trades": 1457,
+   "n_graded": 94,
+   "n_open": 1363,
+   "net_pnl_cents": -532.16,
+   "staked_cents": 8900.0,
+   "roi": -0.059793,
+   "win_rate": 0.8936,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "74 graded >= 30"
+     "detail": "94 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -547.30c <= 0 after fees"
+     "detail": "net -532.16c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -1110.78c <= 0"
+     "detail": "95% CI lower bound -1128.09c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -46.6c, second -500.7c — one half negative"
+     "detail": "first -76.4c, second -455.8c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXNBAPTS carries 21% of positive PnL (<= 80%)"
+     "detail": "top topic ITFWMATCH carries 25% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1284.33
+    "bonferroni_lb": -1297.47
    },
    "expanded_topics": [
     "ATPCHALLENGERMATCH",
@@ -905,23 +1059,34 @@
     "BUNDESLIGA1HSCORE",
     "BUNDESLIGA1HSPREAD",
     "BUNDESLIGA1HTOTAL",
+    "BUNDESLIGA2SPREAD",
     "BUNDESLIGASCORE",
     "EPLSPREAD",
     "ITFMATCH",
     "ITFWMATCH",
     "KXATPCHALLENGERDOUBLES",
     "KXATPCHALLENGERMATCH",
+    "KXATPCHALLENGERSETWINNER",
     "KXBUNDESLIGA1H",
     "KXBUNDESLIGA1HSCORE",
     "KXBUNDESLIGA1HSPREAD",
     "KXBUNDESLIGA1HTOTAL",
+    "KXBUNDESLIGA2SPREAD",
+    "KXBUNDESLIGA2TOTAL",
     "KXBUNDESLIGASCORE",
+    "KXBUNDESLIGAWSPREAD",
+    "KXBUNDESLIGAWTOTAL",
     "KXEPL1H",
     "KXEPL1HSCORE",
     "KXEPL1HSPREAD",
     "KXEPL1HTOTAL",
+    "KXEPLAST",
+    "KXEPLFIRSTGOAL",
+    "KXEPLGOAL",
     "KXEPLSCORE",
     "KXEPLSPREAD",
+    "KXEPLTEAMTOTAL",
+    "KXEPLTOTAL",
     "KXESOCCERGAME",
     "KXITFMATCH",
     "KXITFSETWINNER",
@@ -932,24 +1097,52 @@
     "KXLALIGA1HSCORE",
     "KXLALIGA1HSPREAD",
     "KXLALIGA1HTOTAL",
+    "KXLALIGAGAME",
     "KXLALIGASCORE",
     "KXLALIGASPREAD",
+    "KXLALIGATEAMTOTAL",
+    "KXLALIGATOTAL",
+    "KXNBA1HSPREAD",
+    "KXNBA1HTEAMTOTAL",
+    "KXNBA1HTOTAL",
     "KXNBA2D",
+    "KXNBA2DPROT",
+    "KXNBA2HSPREAD",
+    "KXNBA2HTOTAL",
+    "KXNBA2QSPREAD",
+    "KXNBA2QTOTAL",
+    "KXNBA3D",
+    "KXNBA3DPROT",
     "KXNBA3PT",
+    "KXNBA3PTPROT",
+    "KXNBA3QSPREAD",
+    "KXNBA3QTOTAL",
+    "KXNBA4QSPREAD",
+    "KXNBA4QTOTAL",
     "KXNBAAST",
+    "KXNBAASTPROT",
     "KXNBABLK",
     "KXNBAGAME",
     "KXNBAJERSEYEXACT",
     "KXNBAJOINCONF",
     "KXNBAPRA",
+    "KXNBAPRAPROT",
     "KXNBAPTS",
+    "KXNBAPTSLEADER",
+    "KXNBAPTSPROT",
     "KXNBAREB",
+    "KXNBAREBPROT",
     "KXNBASPREAD",
     "KXNBASTL",
     "KXNBASTOCK",
     "KXNBATEAMTOTAL",
     "KXNBATOTAL",
+    "KXNCAAF1H",
+    "KXNCAAFGAME",
+    "KXNCAAFNEXTCOACH",
+    "KXNCAAFSPREAD",
     "KXNCAAFTOTAL",
+    "KXNCAAMB1HSPREAD",
     "KXNCAAMBCONF1SEED",
     "KXNCAAMBSPREAD",
     "KXNCAAMBTOTAL",
@@ -957,6 +1150,7 @@
     "KXNCAAWBTOTAL",
     "KXNFLFIRSTTD",
     "KXNFLMOSTRECYDS",
+    "KXNFLMOSTRSHYDS",
     "KXNFLREC",
     "KXNFLRECYDS",
     "KXNFLRECYDSPROT",
@@ -966,18 +1160,27 @@
     "KXNFLTD",
     "KXNFLTEAMTOTAL",
     "KXNFLTOTAL",
+    "KXNHL2PTOTAL",
+    "KXNHL3PSPREAD",
+    "KXNHL3PTOTAL",
     "KXNHLAST",
+    "KXNHLFIRSTGOAL",
     "KXNHLGOAL",
     "KXNHLPTS",
+    "KXNHLSAVE",
     "KXNHLSPREAD",
     "KXNHLTOTAL",
     "KXSERIEA1H",
     "KXSERIEA1HSCORE",
     "KXSERIEA1HSPREAD",
     "KXSERIEA1HTOTAL",
+    "KXSERIEAGAME",
     "KXSERIEASCORE",
     "KXSERIEASPREAD",
+    "KXSERIEATEAMTOTAL",
+    "KXSERIEATOTAL",
     "KXWTACHALLENGERMATCH",
+    "KXWTACHALLENGERSETWINNER",
     "LALIGASPREAD",
     "NBA2D",
     "NBA3PT",
@@ -987,6 +1190,8 @@
     "NBAREB",
     "NBASPREAD",
     "NBATOTAL",
+    "NCAAFSPREAD",
+    "NCAAFTOTAL",
     "NCAAMBSPREAD",
     "NCAAMBTOTAL",
     "NCAAWBSPREAD",
@@ -1004,7 +1209,8 @@
     "SERIEA1HSCORE",
     "SERIEA1HSPREAD",
     "SERIEA1HTOTAL",
-    "SERIEASCORE"
+    "SERIEASCORE",
+    "SERIEATOTAL"
    ]
   },
   {
@@ -1021,369 +1227,214 @@
     "longshot_ask_cents": 10.0
    },
    "post_hoc_variant_note": "Threshold variant of marketlab/longshot_fade_v1 chosen AFTER seeing v1's recorded results. Selection risk applies; Bonferroni k counts all 7 strategies.",
-   "n_trades": 843,
-   "n_graded": 78,
-   "n_open": 765,
-   "net_pnl_cents": -451.78,
-   "staked_cents": 7533.9,
-   "roi": -0.059966,
-   "win_rate": 0.9103,
+   "n_trades": 1098,
+   "n_graded": 91,
+   "n_open": 1007,
+   "net_pnl_cents": -421.03,
+   "staked_cents": 8800.9,
+   "roi": -0.047839,
+   "win_rate": 0.9231,
    "gates": {
     "G1_sample": {
      "status": "pass",
-     "detail": "78 graded >= 30"
+     "detail": "91 graded >= 30"
     },
     "G2_positive_pnl": {
      "status": "fail",
-     "detail": "net -451.78c <= 0 after fees"
+     "detail": "net -421.03c <= 0 after fees"
     },
     "G3_bootstrap_ci": {
      "status": "fail",
-     "detail": "95% CI lower bound -966.78c <= 0"
+     "detail": "95% CI lower bound -936.70c <= 0"
     },
     "G4_chrono_split": {
      "status": "fail",
-     "detail": "first -99.3c, second -352.4c — one half negative"
+     "detail": "first -68.4c, second -352.6c — one half negative"
     },
     "G5_topic_concentration": {
      "status": "pass",
-     "detail": "top topic KXNBAPTS carries 20% of positive PnL (<= 80%)"
+     "detail": "top topic ITFWMATCH carries 17% of positive PnL (<= 80%)"
     }
    },
    "promotion": {
     "promising": false,
     "robust_to_multiple_testing": false,
     "bonferroni_k": 7,
-    "bonferroni_lb": -1135.89
+    "bonferroni_lb": -1102.44
    },
    "expanded_topics": null
   }
  ],
  "rows": [
   {
-   "ticker": "KXNBAAST-26DEC18CHISAS-CHIMBUZELIS14-4",
-   "event_ticker": "KXNBAAST-26DEC18CHISAS",
+   "ticker": "KXNBAGAME-26DEC19LALDEN-DEN",
+   "event_ticker": "KXNBAGAME-26DEC19LALDEN",
    "league": "nba",
-   "kind": "prop",
-   "title": "Matas Buzelis: 4+ assists",
-   "yes_sub_title": "Matas Buzelis: 4+",
+   "kind": "game",
+   "title": "Denver wins",
+   "yes_sub_title": "Denver",
    "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
-   "occurrence_datetime": null,
+   "close_time": "2026-12-22T02:00:00Z",
+   "occurrence_datetime": "2026-12-20T05:00:00Z",
    "quote": {
-    "yes_bid": 0.19,
-    "yes_ask": 0.2,
-    "no_bid": 0.8,
-    "no_ask": 0.81,
-    "yes_bid_size": 36.0,
-    "yes_ask_size": 10.0,
+    "yes_bid": 0.65,
+    "yes_ask": 0.66,
+    "no_bid": 0.34,
+    "no_ask": 0.35,
+    "yes_bid_size": 653.12,
+    "yes_ask_size": 653.66,
     "spread": 0.01,
-    "mid": 0.195,
-    "last_price": 0.09,
-    "volume_24h": 10.0,
-    "open_interest": 10.0,
+    "mid": 0.655,
+    "last_price": 0.66,
+    "volume_24h": 385896.24,
+    "open_interest": 17645.91,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.19,
-    "best_ask": 0.2,
+    "best_bid": 0.65,
+    "best_ask": 0.66,
     "spread": 0.01,
-    "depth_yes": 36.0,
-    "depth_no": 10.0,
+    "depth_yes": 1951.06,
+    "depth_no": 1752.07,
     "levels": {
-     "yes": 1,
-     "no": 1
+     "yes": 7,
+     "no": 7
     },
     "source": "orderbook"
    },
-   "history_points": 8,
-   "signals": [
-    {
-     "spec_id": "eb_jump_fade_sports_v1",
-     "fired": true,
-     "reason": "jump_fade +10.5c >= 10.0c",
-     "entry_side": "no",
-     "entry_ask_cents": 81.0,
-     "ev": {
-      "p_win": 0.4038,
-      "entry_ask_cents": 81.0,
-      "win_leg_cents": 7.6722,
-      "lose_leg_cents": 48.2922,
-      "fee_cents": 1.08,
-      "ev_cents": -41.7
-     },
-     "measured": {
-      "n_graded": 52,
-      "net_pnl_cents": -267.22,
-      "win_rate": 0.4038,
-      "gates": {
-       "G1_sample": "pass",
-       "G2_positive_pnl": "fail",
-       "G3_bootstrap_ci": "fail",
-       "G4_chrono_split": "fail",
-       "G5_topic_concentration": "pass"
-      },
-      "promising": false,
-      "robust": false,
-      "bonferroni_lb": -1039.87,
-      "bonferroni_k": 7
-     },
-     "verdict": "blocked",
-     "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
-       "code": "ask_size_unverified",
-       "detail": "no recorded depth for the entry side"
-      },
-      {
-       "code": "does_not_beat_price",
-       "detail": "measured EV -41.70c < 1.0c at ask 81c (pooled win rate 40%, n=52)"
-      },
-      {
-       "code": "draftkings_price_unverified",
-       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
-      },
-      {
-       "code": "strategy_gates_failed",
-       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
-      }
-     ]
-    },
-    {
-     "spec_id": "jump_fade_v1",
-     "fired": true,
-     "reason": "jump_fade +10.5c >= 10.0c",
-     "entry_side": "no",
-     "entry_ask_cents": 81.0,
-     "ev": {
-      "p_win": 0.3538,
-      "entry_ask_cents": 81.0,
-      "win_leg_cents": 6.7222,
-      "lose_leg_cents": 52.3422,
-      "fee_cents": 1.08,
-      "ev_cents": -46.7
-     },
-     "measured": {
-      "n_graded": 65,
-      "net_pnl_cents": -841.47,
-      "win_rate": 0.3538,
-      "gates": {
-       "G1_sample": "pass",
-       "G2_positive_pnl": "fail",
-       "G3_bootstrap_ci": "fail",
-       "G4_chrono_split": "fail",
-       "G5_topic_concentration": "pass"
-      },
-      "promising": false,
-      "robust": false,
-      "bonferroni_lb": -1780.15,
-      "bonferroni_k": 7
-     },
-     "verdict": "blocked",
-     "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
-       "code": "ask_size_unverified",
-       "detail": "no recorded depth for the entry side"
-      },
-      {
-       "code": "does_not_beat_price",
-       "detail": "measured EV -46.70c < 1.0c at ask 81c (pooled win rate 35%, n=65)"
-      },
-      {
-       "code": "draftkings_price_unverified",
-       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
-      },
-      {
-       "code": "strategy_gates_failed",
-       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
-      }
-     ]
-    },
-    {
-     "spec_id": "momentum_v1",
-     "fired": true,
-     "reason": "momentum +10.5c >= 5.0c",
-     "entry_side": "yes",
-     "entry_ask_cents": 20.0,
-     "ev": {
-      "p_win": 0.6076,
-      "entry_ask_cents": 20.0,
-      "win_leg_cents": 48.608,
-      "lose_leg_cents": 7.848,
-      "fee_cents": 1.12,
-      "ev_cents": 39.64
-     },
-     "measured": {
-      "n_graded": 79,
-      "net_pnl_cents": -625.19,
-      "win_rate": 0.6076,
-      "gates": {
-       "G1_sample": "pass",
-       "G2_positive_pnl": "fail",
-       "G3_bootstrap_ci": "fail",
-       "G4_chrono_split": "fail",
-       "G5_topic_concentration": "pass"
-      },
-      "promising": false,
-      "robust": false,
-      "bonferroni_lb": -1574.34,
-      "bonferroni_k": 7
-     },
-     "verdict": "blocked",
-     "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
-       "code": "draftkings_price_unverified",
-       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
-      },
-      {
-       "code": "strategy_gates_failed",
-       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
-      }
-     ]
-    }
-   ],
+   "history_points": 236,
+   "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18CHISAS-CHIMBUZELIS14-4",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAAST-26DEC18CHISAS-CHIMBUZELIS14-4",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAAST-26DEC18CHISAS",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC19LALDEN",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
-   "event_ticker": "KXNBAGAME-26DEC18LALMIN",
+   "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+   "event_ticker": "KXNBAGAME-26DEC19LALDEN",
    "league": "nba",
    "kind": "game",
    "title": "Los Angeles L wins",
    "yes_sub_title": "Los Angeles L",
    "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
-   "occurrence_datetime": "2026-12-19T04:00:00Z",
+   "close_time": "2026-12-22T02:00:00Z",
+   "occurrence_datetime": "2026-12-20T05:00:00Z",
    "quote": {
-    "yes_bid": 0.44,
-    "yes_ask": 0.45,
-    "no_bid": 0.55,
-    "no_ask": 0.56,
-    "yes_bid_size": 353.18,
-    "yes_ask_size": 336.78,
+    "yes_bid": 0.34,
+    "yes_ask": 0.35,
+    "no_bid": 0.65,
+    "no_ask": 0.66,
+    "yes_bid_size": 548.77,
+    "yes_ask_size": 414.93,
     "spread": 0.01,
-    "mid": 0.445,
-    "last_price": 0.44,
-    "volume_24h": 241589.99,
-    "open_interest": 1535.33,
+    "mid": 0.345,
+    "last_price": 0.35,
+    "volume_24h": 401004.52,
+    "open_interest": 19730.8,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.44,
-    "best_ask": 0.45,
+    "best_bid": 0.34,
+    "best_ask": 0.35,
     "spread": 0.01,
-    "depth_yes": 1051.91,
-    "depth_no": 1084.22,
+    "depth_yes": 1321.85,
+    "depth_no": 1270.52,
     "levels": {
-     "yes": 3,
-     "no": 3
+     "yes": 7,
+     "no": 7
     },
     "source": "orderbook"
    },
-   "history_points": 575,
+   "history_points": 535,
    "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18LALMIN",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC19LALDEN",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNBAGAME-26DEC18LALMIN-MIN",
-   "event_ticker": "KXNBAGAME-26DEC18LALMIN",
-   "league": "nba",
-   "kind": "game",
-   "title": "Minnesota wins",
-   "yes_sub_title": "Minnesota",
-   "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
-   "occurrence_datetime": "2026-12-19T04:00:00Z",
-   "quote": {
-    "yes_bid": 0.55,
-    "yes_ask": 0.56,
-    "no_bid": 0.44,
-    "no_ask": 0.45,
-    "yes_bid_size": 341.3,
-    "yes_ask_size": 129.05,
-    "spread": 0.01,
-    "mid": 0.555,
-    "last_price": 0.55,
-    "volume_24h": 236348.91,
-    "open_interest": 3267.23,
-    "missing_fields": []
-   },
-   "liquidity": {
-    "best_bid": 0.55,
-    "best_ask": 0.56,
-    "spread": 0.01,
-    "depth_yes": 1285.92,
-    "depth_no": 1328.11,
-    "levels": {
-     "yes": 3,
-     "no": 6
-    },
-    "source": "orderbook"
-   },
-   "history_points": 615,
-   "signals": [],
-   "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN",
-   "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18LALMIN",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
-   }
-  },
-  {
-   "ticker": "KXNBAPRA-26DEC18OKCCHA-CHABMILLER24-30",
-   "event_ticker": "KXNBAPRA-26DEC18OKCCHA",
+   "ticker": "KXNBAPRA-26DEC19ORLATL-ORLTDASILVA23-20",
+   "event_ticker": "KXNBAPRA-26DEC19ORLATL",
    "league": "nba",
    "kind": "prop",
-   "title": "Brandon Miller: 30+ combined points, rebounds, and assists",
-   "yes_sub_title": "Brandon Miller: 30+",
+   "title": "Tristan da Silva: 20+ combined points, rebounds, and assists",
+   "yes_sub_title": "Tristan da Silva: 20+",
    "status": "active",
-   "close_time": "2026-12-21T00:00:00Z",
+   "close_time": "2026-12-22T00:00:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.46,
+    "yes_bid": 0.04,
     "yes_ask": 0.95,
     "no_bid": 0.05,
-    "no_ask": 0.54,
-    "yes_bid_size": 5.0,
+    "no_ask": 0.96,
+    "yes_bid_size": 10.0,
     "yes_ask_size": 5.0,
-    "spread": 0.49,
-    "mid": 0.705,
-    "last_price": 0.0,
-    "volume_24h": 0.0,
-    "open_interest": 0.0,
+    "spread": 0.91,
+    "mid": 0.495,
+    "last_price": 0.06,
+    "volume_24h": 22.0,
+    "open_interest": 22.0,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.46,
+    "best_bid": 0.04,
     "best_ask": 0.95,
-    "spread": 0.49,
+    "spread": 0.91,
+    "depth_yes": 10.0,
+    "depth_no": 15.0,
+    "levels": {
+     "yes": 1,
+     "no": 2
+    },
+    "source": "orderbook"
+   },
+   "history_points": 70,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC19ORLATL-ORLTDASILVA23-20",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC19ORLATL-ORLTDASILVA23-20",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPRA-26DEC19ORLATL",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNBAPRA-26DEC19PORCHA-PORDCLINGAN23-25",
+   "event_ticker": "KXNBAPRA-26DEC19PORCHA",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Donovan Clingan: 25+ combined points, rebounds, and assists",
+   "yes_sub_title": "Donovan Clingan: 25+",
+   "status": "active",
+   "close_time": "2026-12-21T23:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.05,
+    "yes_ask": 0.95,
+    "no_bid": 0.05,
+    "no_ask": 0.95,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.9,
+    "mid": 0.5,
+    "last_price": 0.06,
+    "volume_24h": 1.0,
+    "open_interest": 1.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.05,
+    "best_ask": 0.95,
+    "spread": 0.9,
     "depth_yes": 15.0,
     "depth_no": 15.0,
     "levels": {
@@ -1392,501 +1443,344 @@
     },
     "source": "orderbook"
    },
-   "history_points": 32,
+   "history_points": 68,
    "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18OKCCHA-CHABMILLER24-30",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC19PORCHA-PORDCLINGAN23-25",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC18OKCCHA-CHABMILLER24-30",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPRA-26DEC18OKCCHA",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC19PORCHA-PORDCLINGAN23-25",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPRA-26DEC19PORCHA",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNBAREB-26DEC18CHISAS-CHIIOKORO35-2",
-   "event_ticker": "KXNBAREB-26DEC18CHISAS",
+   "ticker": "KXNBAPRA-26DEC19PORCHA-PORJMORANT1-30",
+   "event_ticker": "KXNBAPRA-26DEC19PORCHA",
    "league": "nba",
    "kind": "prop",
-   "title": "Isaac Okoro: 2+ rebounds",
-   "yes_sub_title": "Isaac Okoro: 2+",
+   "title": "Ja Morant: 30+ combined points, rebounds, and assists",
+   "yes_sub_title": "Ja Morant: 30+",
    "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
+   "close_time": "2026-12-21T23:00:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.62,
-    "yes_ask": 0.76,
-    "no_bid": 0.24,
-    "no_ask": 0.38,
-    "yes_bid_size": 10.0,
-    "yes_ask_size": 10.0,
-    "spread": 0.14,
+    "yes_bid": 0.43,
+    "yes_ask": 0.96,
+    "no_bid": 0.04,
+    "no_ask": 0.57,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.53,
+    "mid": 0.695,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.43,
+    "best_ask": 0.96,
+    "spread": 0.53,
+    "depth_yes": 5.0,
+    "depth_no": 5.0,
+    "levels": {
+     "yes": 1,
+     "no": 1
+    },
+    "source": "orderbook"
+   },
+   "history_points": 50,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC19PORCHA-PORJMORANT1-30",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPRA-26DEC19PORCHA-PORJMORANT1-30",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPRA-26DEC19PORCHA",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-15",
+   "event_ticker": "KXNBAPTS-26DEC19CHIDAL",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Daniel Gafford: 15+ points",
+   "yes_sub_title": "Daniel Gafford: 15+",
+   "status": "active",
+   "close_time": "2026-12-22T01:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.42,
+    "yes_ask": 0.96,
+    "no_bid": 0.04,
+    "no_ask": 0.58,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.54,
     "mid": 0.69,
-    "last_price": 0.75,
-    "volume_24h": 200.0,
-    "open_interest": 15.0,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.62,
-    "best_ask": 0.76,
-    "spread": 0.14,
-    "depth_yes": 10.0,
-    "depth_no": 10.0,
+    "best_bid": 0.42,
+    "best_ask": 0.96,
+    "spread": 0.54,
+    "depth_yes": 5.0,
+    "depth_no": 5.0,
     "levels": {
      "yes": 1,
      "no": 1
     },
     "source": "orderbook"
    },
-   "history_points": 18,
-   "signals": [
-    {
-     "spec_id": "momentum_v1",
-     "fired": true,
-     "reason": "momentum +6.0c >= 5.0c",
-     "entry_side": "yes",
-     "entry_ask_cents": 76.0,
-     "ev": {
-      "p_win": 0.6076,
-      "entry_ask_cents": 76.0,
-      "win_leg_cents": 14.5824,
-      "lose_leg_cents": 29.8224,
-      "fee_cents": 1.28,
-      "ev_cents": -16.52
-     },
-     "measured": {
-      "n_graded": 79,
-      "net_pnl_cents": -625.19,
-      "win_rate": 0.6076,
-      "gates": {
-       "G1_sample": "pass",
-       "G2_positive_pnl": "fail",
-       "G3_bootstrap_ci": "fail",
-       "G4_chrono_split": "fail",
-       "G5_topic_concentration": "pass"
-      },
-      "promising": false,
-      "robust": false,
-      "bonferroni_lb": -1574.34,
-      "bonferroni_k": 7
-     },
-     "verdict": "blocked",
-     "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
-       "code": "spread_too_wide",
-       "detail": "spread 14.0c > 5.0c"
-      },
-      {
-       "code": "does_not_beat_price",
-       "detail": "measured EV -16.52c < 1.0c at ask 76c (pooled win rate 61%, n=79)"
-      },
-      {
-       "code": "draftkings_price_unverified",
-       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
-      },
-      {
-       "code": "strategy_gates_failed",
-       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
-      }
-     ]
-    }
-   ],
+   "history_points": 52,
+   "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18CHISAS-CHIIOKORO35-2",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-15",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18CHISAS-CHIIOKORO35-2",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC18CHISAS",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC19CHIDAL-DALDGAFFORD21-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC19CHIDAL",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNBAREB-26DEC18CHISAS-CHIJSMITH25-6",
-   "event_ticker": "KXNBAREB-26DEC18CHISAS",
+   "ticker": "KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15",
+   "event_ticker": "KXNBAPTS-26DEC19ORLATL",
    "league": "nba",
    "kind": "prop",
-   "title": "Jalen Smith: 6+ rebounds",
-   "yes_sub_title": "Jalen Smith: 6+",
+   "title": "Onyeka Okongwu: 15+ points",
+   "yes_sub_title": "Onyeka Okongwu: 15+",
    "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
+   "close_time": "2026-12-22T00:00:00Z",
    "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.56,
-    "yes_ask": 0.73,
-    "no_bid": 0.27,
-    "no_ask": 0.44,
-    "yes_bid_size": 10.0,
-    "yes_ask_size": 10.0,
-    "spread": 0.17,
-    "mid": 0.645,
-    "last_price": 0.57,
-    "volume_24h": 51.0,
-    "open_interest": 60.0,
+    "yes_bid": 0.05,
+    "yes_ask": 0.56,
+    "no_bid": 0.44,
+    "no_ask": 0.95,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.51,
+    "mid": 0.305,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.56,
-    "best_ask": 0.73,
-    "spread": 0.17,
-    "depth_yes": 10.0,
-    "depth_no": 10.0,
+    "best_bid": 0.05,
+    "best_ask": 0.56,
+    "spread": 0.51,
+    "depth_yes": 15.0,
+    "depth_no": 15.0,
+    "levels": {
+     "yes": 2,
+     "no": 2
+    },
+    "source": "orderbook"
+   },
+   "history_points": 63,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC19ORLATL-ATLOOKONGWU17-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPTS-26DEC19ORLATL",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26DEC19ORLATL-ATLCKISPERT24-4",
+   "event_ticker": "KXNBAREB-26DEC19ORLATL",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Corey Kispert: 4+ rebounds",
+   "yes_sub_title": "Corey Kispert: 4+",
+   "status": "active",
+   "close_time": "2026-12-22T00:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.04,
+    "yes_ask": 0.96,
+    "no_bid": 0.04,
+    "no_ask": 0.96,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.92,
+    "mid": 0.5,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.04,
+    "best_ask": 0.96,
+    "spread": 0.92,
+    "depth_yes": 5.0,
+    "depth_no": 5.0,
     "levels": {
      "yes": 1,
      "no": 1
     },
     "source": "orderbook"
    },
-   "history_points": 12,
-   "signals": [
-    {
-     "spec_id": "momentum_v1",
-     "fired": true,
-     "reason": "momentum -7.5c >= 5.0c",
-     "entry_side": "no",
-     "entry_ask_cents": 44.0,
-     "ev": {
-      "p_win": 0.6076,
-      "entry_ask_cents": 44.0,
-      "win_leg_cents": 34.0256,
-      "lose_leg_cents": 17.2656,
-      "fee_cents": 1.73,
-      "ev_cents": 15.03
-     },
-     "measured": {
-      "n_graded": 79,
-      "net_pnl_cents": -625.19,
-      "win_rate": 0.6076,
-      "gates": {
-       "G1_sample": "pass",
-       "G2_positive_pnl": "fail",
-       "G3_bootstrap_ci": "fail",
-       "G4_chrono_split": "fail",
-       "G5_topic_concentration": "pass"
-      },
-      "promising": false,
-      "robust": false,
-      "bonferroni_lb": -1574.34,
-      "bonferroni_k": 7
-     },
-     "verdict": "blocked",
-     "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
-       "code": "spread_too_wide",
-       "detail": "spread 17.0c > 5.0c"
-      },
-      {
-       "code": "ask_size_unverified",
-       "detail": "no recorded depth for the entry side"
-      },
-      {
-       "code": "draftkings_price_unverified",
-       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
-      },
-      {
-       "code": "strategy_gates_failed",
-       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
-      }
-     ]
-    }
-   ],
+   "history_points": 63,
+   "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18CHISAS-CHIJSMITH25-6",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19ORLATL-ATLCKISPERT24-4",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC18CHISAS-CHIJSMITH25-6",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC18CHISAS",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19ORLATL-ATLCKISPERT24-4",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC19ORLATL",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNCAAFGAME-26DEC18CINALA-ALA",
-   "event_ticker": "KXNCAAFGAME-26DEC18CINALA",
-   "league": "ncaaf",
-   "kind": "game",
-   "title": "Alabama wins",
-   "yes_sub_title": "Alabama",
+   "ticker": "KXNBAREB-26DEC19ORLATL-ATLLDORT0-4",
+   "event_ticker": "KXNBAREB-26DEC19ORLATL",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Luguentz Dort: 4+ rebounds",
+   "yes_sub_title": "Luguentz Dort: 4+",
    "status": "active",
-   "close_time": "2026-12-20T19:30:00Z",
-   "occurrence_datetime": "2026-12-18T22:30:00Z",
+   "close_time": "2026-12-22T00:00:00Z",
+   "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.84,
-    "yes_ask": 0.85,
-    "no_bid": 0.15,
-    "no_ask": 0.16,
-    "yes_bid_size": 257.94,
-    "yes_ask_size": 449.54,
-    "spread": 0.01,
-    "mid": 0.845,
-    "last_price": 0.84,
-    "volume_24h": 255832.61,
-    "open_interest": 2391.57,
+    "yes_bid": 0.05,
+    "yes_ask": 0.96,
+    "no_bid": 0.04,
+    "no_ask": 0.95,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.91,
+    "mid": 0.505,
+    "last_price": 0.94,
+    "volume_24h": 74.0,
+    "open_interest": 6.0,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.84,
-    "best_ask": 0.85,
-    "spread": 0.01,
-    "depth_yes": 910.63,
-    "depth_no": 1171.48,
+    "best_bid": 0.05,
+    "best_ask": 0.96,
+    "spread": 0.91,
+    "depth_yes": 15.0,
+    "depth_no": 5.0,
     "levels": {
-     "yes": 3,
-     "no": 3
+     "yes": 2,
+     "no": 1
     },
     "source": "orderbook"
    },
-   "history_points": 207,
+   "history_points": 69,
    "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-ALA",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19ORLATL-ATLLDORT0-4",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-ALA",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18CINALA",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19ORLATL-ATLLDORT0-4",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC19ORLATL",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNCAAFGAME-26DEC18CINALA-CIN",
-   "event_ticker": "KXNCAAFGAME-26DEC18CINALA",
-   "league": "ncaaf",
-   "kind": "game",
-   "title": "Cincinnati wins",
-   "yes_sub_title": "Cincinnati",
+   "ticker": "KXNBAREB-26DEC19PORCHA-PORDAVDIJA8-8",
+   "event_ticker": "KXNBAREB-26DEC19PORCHA",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Deni Avdija: 8+ rebounds",
+   "yes_sub_title": "Deni Avdija: 8+",
    "status": "active",
-   "close_time": "2026-12-20T19:30:00Z",
-   "occurrence_datetime": "2026-12-18T22:30:00Z",
+   "close_time": "2026-12-21T23:00:00Z",
+   "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.15,
-    "yes_ask": 0.16,
-    "no_bid": 0.84,
-    "no_ask": 0.85,
-    "yes_bid_size": 327.08,
-    "yes_ask_size": 275.53,
-    "spread": 0.01,
-    "mid": 0.155,
-    "last_price": 0.15,
-    "volume_24h": 278781.88,
-    "open_interest": 2173.09,
+    "yes_bid": 0.4,
+    "yes_ask": 0.95,
+    "no_bid": 0.05,
+    "no_ask": 0.6,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.55,
+    "mid": 0.675,
+    "last_price": 0.41,
+    "volume_24h": 18.0,
+    "open_interest": 18.0,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.15,
-    "best_ask": 0.16,
-    "spread": 0.01,
-    "depth_yes": 1338.8,
-    "depth_no": 1225.99,
+    "best_bid": 0.4,
+    "best_ask": 0.95,
+    "spread": 0.55,
+    "depth_yes": 15.0,
+    "depth_no": 15.0,
     "levels": {
-     "yes": 3,
-     "no": 3
+     "yes": 2,
+     "no": 2
     },
     "source": "orderbook"
    },
-   "history_points": 525,
+   "history_points": 84,
    "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-CIN",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19PORCHA-PORDAVDIJA8-8",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-CIN",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18CINALA",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19PORCHA-PORDAVDIJA8-8",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC19PORCHA",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
-   "ticker": "KXNCAAFGAME-26DEC18CONNFAU-CONN",
-   "event_ticker": "KXNCAAFGAME-26DEC18CONNFAU",
-   "league": "ncaaf",
-   "kind": "game",
-   "title": "UConn wins",
-   "yes_sub_title": "UConn",
+   "ticker": "KXNBAREB-26DEC19PORCHA-PORJMORANT1-4",
+   "event_ticker": "KXNBAREB-26DEC19PORCHA",
+   "league": "nba",
+   "kind": "prop",
+   "title": "Ja Morant: 4+ rebounds",
+   "yes_sub_title": "Ja Morant: 4+",
    "status": "active",
-   "close_time": "2026-12-20T16:00:00Z",
-   "occurrence_datetime": "2026-12-18T19:00:00Z",
+   "close_time": "2026-12-21T23:00:00Z",
+   "occurrence_datetime": null,
    "quote": {
-    "yes_bid": 0.52,
-    "yes_ask": 0.53,
-    "no_bid": 0.47,
-    "no_ask": 0.48,
-    "yes_bid_size": 213.18,
-    "yes_ask_size": 50.32,
-    "spread": 0.01,
-    "mid": 0.525,
-    "last_price": 0.53,
-    "volume_24h": 299928.17,
-    "open_interest": 15911.54,
+    "yes_bid": 0.4,
+    "yes_ask": 0.95,
+    "no_bid": 0.05,
+    "no_ask": 0.6,
+    "yes_bid_size": 5.0,
+    "yes_ask_size": 5.0,
+    "spread": 0.55,
+    "mid": 0.675,
+    "last_price": 0.97,
+    "volume_24h": 1.0,
+    "open_interest": 1.0,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.52,
-    "best_ask": 0.54,
-    "spread": 0.02,
-    "depth_yes": 811.36,
-    "depth_no": 526.49,
+    "best_bid": 0.4,
+    "best_ask": 0.95,
+    "spread": 0.55,
+    "depth_yes": 15.0,
+    "depth_no": 15.0,
     "levels": {
-     "yes": 3,
-     "no": 3
+     "yes": 2,
+     "no": 2
     },
     "source": "orderbook"
    },
-   "history_points": 201,
+   "history_points": 103,
    "signals": [],
    "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CONNFAU-CONN",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19PORCHA-PORJMORANT1-4",
    "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CONNFAU-CONN",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18CONNFAU",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
-   }
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC18CONNFAU-FAU",
-   "event_ticker": "KXNCAAFGAME-26DEC18CONNFAU",
-   "league": "ncaaf",
-   "kind": "game",
-   "title": "Florida Atlantic wins",
-   "yes_sub_title": "Florida Atlantic",
-   "status": "active",
-   "close_time": "2026-12-20T16:00:00Z",
-   "occurrence_datetime": "2026-12-18T19:00:00Z",
-   "quote": {
-    "yes_bid": 0.47,
-    "yes_ask": 0.48,
-    "no_bid": 0.52,
-    "no_ask": 0.53,
-    "yes_bid_size": 5.32,
-    "yes_ask_size": 88.97,
-    "spread": 0.01,
-    "mid": 0.475,
-    "last_price": 0.47,
-    "volume_24h": 304973.72,
-    "open_interest": 15718.34,
-    "missing_fields": []
-   },
-   "liquidity": {
-    "best_bid": 0.47,
-    "best_ask": 0.48,
-    "spread": 0.01,
-    "depth_yes": 1546.63,
-    "depth_no": 1619.29,
-    "levels": {
-     "yes": 3,
-     "no": 3
-    },
-    "source": "orderbook"
-   },
-   "history_points": 199,
-   "signals": [],
-   "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CONNFAU-FAU",
-   "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CONNFAU-FAU",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18CONNFAU",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
-   }
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC18INDBYU-BYU",
-   "event_ticker": "KXNCAAFGAME-26DEC18INDBYU",
-   "league": "ncaaf",
-   "kind": "game",
-   "title": "BYU wins",
-   "yes_sub_title": "BYU",
-   "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
-   "occurrence_datetime": "2026-12-19T04:00:00Z",
-   "quote": {
-    "yes_bid": 0.47,
-    "yes_ask": 0.48,
-    "no_bid": 0.52,
-    "no_ask": 0.53,
-    "yes_bid_size": 154.95,
-    "yes_ask_size": 206.52,
-    "spread": 0.01,
-    "mid": 0.475,
-    "last_price": 0.48,
-    "volume_24h": 768889.96,
-    "open_interest": 32832.88,
-    "missing_fields": []
-   },
-   "liquidity": {
-    "best_bid": 0.47,
-    "best_ask": 0.48,
-    "spread": 0.01,
-    "depth_yes": 1048.21,
-    "depth_no": 1117.84,
-    "levels": {
-     "yes": 3,
-     "no": 3
-    },
-    "source": "orderbook"
-   },
-   "history_points": 800,
-   "signals": [],
-   "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU",
-   "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-BYU",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18INDBYU",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
-   }
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC18INDBYU-IND",
-   "event_ticker": "KXNCAAFGAME-26DEC18INDBYU",
-   "league": "ncaaf",
-   "kind": "game",
-   "title": "Indiana wins",
-   "yes_sub_title": "Indiana",
-   "status": "active",
-   "close_time": "2026-12-21T01:00:00Z",
-   "occurrence_datetime": "2026-12-19T04:00:00Z",
-   "quote": {
-    "yes_bid": 0.53,
-    "yes_ask": 0.54,
-    "no_bid": 0.46,
-    "no_ask": 0.47,
-    "yes_bid_size": 308.87,
-    "yes_ask_size": 222.89,
-    "spread": 0.01,
-    "mid": 0.535,
-    "last_price": 0.53,
-    "volume_24h": 767816.52,
-    "open_interest": 35180.4,
-    "missing_fields": []
-   },
-   "liquidity": {
-    "best_bid": 0.53,
-    "best_ask": 0.54,
-    "spread": 0.01,
-    "depth_yes": 986.0,
-    "depth_no": 900.01,
-    "levels": {
-     "yes": 4,
-     "no": 3
-    },
-    "source": "orderbook"
-   },
-   "history_points": 800,
-   "signals": [],
-   "verdict": "blocked",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND",
-   "source": {
-    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18INDBYU-IND",
-    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC18INDBYU",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC19PORCHA-PORJMORANT1-4",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAREB-26DEC19PORCHA",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -1900,25 +1794,25 @@
    "close_time": "2026-12-21T20:30:00Z",
    "occurrence_datetime": "2026-12-19T23:30:00Z",
    "quote": {
-    "yes_bid": 0.11,
-    "yes_ask": 0.12,
-    "no_bid": 0.88,
-    "no_ask": 0.89,
-    "yes_bid_size": 489.06,
-    "yes_ask_size": 310.41,
+    "yes_bid": 0.12,
+    "yes_ask": 0.13,
+    "no_bid": 0.87,
+    "no_ask": 0.88,
+    "yes_bid_size": 748.27,
+    "yes_ask_size": 496.68,
     "spread": 0.01,
-    "mid": 0.115,
+    "mid": 0.125,
     "last_price": 0.12,
-    "volume_24h": 569584.07,
-    "open_interest": 20178.57,
+    "volume_24h": 810007.95,
+    "open_interest": 34196.29,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.11,
-    "best_ask": 0.12,
+    "best_bid": 0.12,
+    "best_ask": 0.13,
     "spread": 0.01,
-    "depth_yes": 1411.71,
-    "depth_no": 1544.49,
+    "depth_yes": 1944.68,
+    "depth_no": 1730.81,
     "levels": {
      "yes": 3,
      "no": 3
@@ -1930,21 +1824,21 @@
     {
      "spec_id": "eb_longshot_sports_v1",
      "fired": true,
-     "reason": "YES longshot ask 12.0c <= 15.0c",
+     "reason": "YES longshot ask 13.0c <= 15.0c",
      "entry_side": "no",
-     "entry_ask_cents": 89.0,
+     "entry_ask_cents": 88.0,
      "ev": {
-      "p_win": 0.8784,
-      "entry_ask_cents": 89.0,
-      "win_leg_cents": 9.6624,
-      "lose_leg_cents": 10.8224,
-      "fee_cents": 0.69,
-      "ev_cents": -1.85
+      "p_win": 0.8936,
+      "entry_ask_cents": 88.0,
+      "win_leg_cents": 10.7232,
+      "lose_leg_cents": 9.3632,
+      "fee_cents": 0.74,
+      "ev_cents": 0.62
      },
      "measured": {
-      "n_graded": 74,
-      "net_pnl_cents": -547.3,
-      "win_rate": 0.8784,
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "fail",
@@ -1954,22 +1848,18 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -1284.33,
+      "bonferroni_lb": -1297.47,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
      "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
       {
        "code": "ask_size_unverified",
        "detail": "no recorded depth for the entry side"
       },
       {
        "code": "does_not_beat_price",
-       "detail": "measured EV -1.85c < 1.0c at ask 89c (pooled win rate 88%, n=74)"
+       "detail": "measured EV +0.62c < 1.0c at ask 88c (pooled win rate 89%, n=94)"
       },
       {
        "code": "strategy_gates_failed",
@@ -1980,21 +1870,21 @@
     {
      "spec_id": "longshot_fade_v1",
      "fired": true,
-     "reason": "YES longshot ask 12.0c <= 15.0c",
+     "reason": "YES longshot ask 13.0c <= 15.0c",
      "entry_side": "no",
-     "entry_ask_cents": 89.0,
+     "entry_ask_cents": 88.0,
      "ev": {
-      "p_win": 0.8953,
-      "entry_ask_cents": 89.0,
-      "win_leg_cents": 9.8483,
-      "lose_leg_cents": 9.3183,
-      "fee_cents": 0.69,
-      "ev_cents": -0.16
+      "p_win": 0.9,
+      "entry_ask_cents": 88.0,
+      "win_leg_cents": 10.8,
+      "lose_leg_cents": 8.8,
+      "fee_cents": 0.74,
+      "ev_cents": 1.26
      },
      "measured": {
-      "n_graded": 86,
-      "net_pnl_cents": -491.1,
-      "win_rate": 0.8953,
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "fail",
@@ -2004,22 +1894,14 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -1219.53,
+      "bonferroni_lb": -1267.51,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
      "blockers": [
       {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
        "code": "ask_size_unverified",
        "detail": "no recorded depth for the entry side"
-      },
-      {
-       "code": "does_not_beat_price",
-       "detail": "measured EV -0.16c < 1.0c at ask 89c (pooled win rate 90%, n=86)"
       },
       {
        "code": "strategy_gates_failed",
@@ -2033,8 +1915,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-BSU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19BSUTEX",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2048,25 +1930,25 @@
    "close_time": "2026-12-21T20:30:00Z",
    "occurrence_datetime": "2026-12-19T23:30:00Z",
    "quote": {
-    "yes_bid": 0.88,
-    "yes_ask": 0.89,
-    "no_bid": 0.11,
-    "no_ask": 0.12,
-    "yes_bid_size": 199.21,
-    "yes_ask_size": 119.46,
+    "yes_bid": 0.87,
+    "yes_ask": 0.88,
+    "no_bid": 0.12,
+    "no_ask": 0.13,
+    "yes_bid_size": 548.17,
+    "yes_ask_size": 631.09,
     "spread": 0.01,
-    "mid": 0.885,
-    "last_price": 0.88,
-    "volume_24h": 569172.12,
-    "open_interest": 20682.81,
+    "mid": 0.875,
+    "last_price": 0.87,
+    "volume_24h": 821617.03,
+    "open_interest": 37513.08,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.88,
-    "best_ask": 0.89,
+    "best_bid": 0.87,
+    "best_ask": 0.88,
     "spread": 0.01,
-    "depth_yes": 1722.9,
-    "depth_no": 1431.98,
+    "depth_yes": 1540.21,
+    "depth_no": 1659.81,
     "levels": {
      "yes": 3,
      "no": 3
@@ -2078,21 +1960,21 @@
     {
      "spec_id": "eb_longshot_sports_v1",
      "fired": true,
-     "reason": "NO longshot ask 12.0c <= 15.0c",
+     "reason": "NO longshot ask 13.0c <= 15.0c",
      "entry_side": "yes",
-     "entry_ask_cents": 89.0,
+     "entry_ask_cents": 88.0,
      "ev": {
-      "p_win": 0.8784,
-      "entry_ask_cents": 89.0,
-      "win_leg_cents": 9.6624,
-      "lose_leg_cents": 10.8224,
-      "fee_cents": 0.69,
-      "ev_cents": -1.85
+      "p_win": 0.8936,
+      "entry_ask_cents": 88.0,
+      "win_leg_cents": 10.7232,
+      "lose_leg_cents": 9.3632,
+      "fee_cents": 0.74,
+      "ev_cents": 0.62
      },
      "measured": {
-      "n_graded": 74,
-      "net_pnl_cents": -547.3,
-      "win_rate": 0.8784,
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "fail",
@@ -2102,18 +1984,14 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -1284.33,
+      "bonferroni_lb": -1297.47,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
      "blockers": [
       {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
        "code": "does_not_beat_price",
-       "detail": "measured EV -1.85c < 1.0c at ask 89c (pooled win rate 88%, n=74)"
+       "detail": "measured EV +0.62c < 1.0c at ask 88c (pooled win rate 89%, n=94)"
       },
       {
        "code": "strategy_gates_failed",
@@ -2124,21 +2002,21 @@
     {
      "spec_id": "longshot_fade_v1",
      "fired": true,
-     "reason": "NO longshot ask 12.0c <= 15.0c",
+     "reason": "NO longshot ask 13.0c <= 15.0c",
      "entry_side": "yes",
-     "entry_ask_cents": 89.0,
+     "entry_ask_cents": 88.0,
      "ev": {
-      "p_win": 0.8953,
-      "entry_ask_cents": 89.0,
-      "win_leg_cents": 9.8483,
-      "lose_leg_cents": 9.3183,
-      "fee_cents": 0.69,
-      "ev_cents": -0.16
+      "p_win": 0.9,
+      "entry_ask_cents": 88.0,
+      "win_leg_cents": 10.8,
+      "lose_leg_cents": 8.8,
+      "fee_cents": 0.74,
+      "ev_cents": 1.26
      },
      "measured": {
-      "n_graded": 86,
-      "net_pnl_cents": -491.1,
-      "win_rate": 0.8953,
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
       "gates": {
        "G1_sample": "pass",
        "G2_positive_pnl": "fail",
@@ -2148,19 +2026,11 @@
       },
       "promising": false,
       "robust": false,
-      "bonferroni_lb": -1219.53,
+      "bonferroni_lb": -1267.51,
       "bonferroni_k": 7
      },
      "verdict": "blocked",
      "blockers": [
-      {
-       "code": "capture_stale",
-       "detail": "capture age 291.28m > 90.0m — fail closed"
-      },
-      {
-       "code": "does_not_beat_price",
-       "detail": "measured EV -0.16c < 1.0c at ask 89c (pooled win rate 90%, n=86)"
-      },
       {
        "code": "strategy_gates_failed",
        "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
@@ -2173,8 +2043,102 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19BSUTEX-TEX",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19BSUTEX",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNCAAFGAME-26DEC19IOWATENN-IOWA",
+   "event_ticker": "KXNCAAFGAME-26DEC19IOWATENN",
+   "league": "ncaaf",
+   "kind": "game",
+   "title": "Iowa wins",
+   "yes_sub_title": "Iowa",
+   "status": "active",
+   "close_time": "2026-12-21T17:00:00Z",
+   "occurrence_datetime": "2026-12-19T20:00:00Z",
+   "quote": {
+    "yes_bid": 0.34,
+    "yes_ask": 0.35,
+    "no_bid": 0.65,
+    "no_ask": 0.66,
+    "yes_bid_size": 437.75,
+    "yes_ask_size": 97.23,
+    "spread": 0.01,
+    "mid": 0.345,
+    "last_price": 0.34,
+    "volume_24h": 569511.2,
+    "open_interest": 22779.87,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.34,
+    "best_ask": 0.36,
+    "spread": 0.02,
+    "depth_yes": 1320.59,
+    "depth_no": 891.06,
+    "levels": {
+     "yes": 4,
+     "no": 2
+    },
+    "source": "orderbook"
+   },
+   "history_points": 573,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-IOWA",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19IOWATENN",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNCAAFGAME-26DEC19IOWATENN-TENN",
+   "event_ticker": "KXNCAAFGAME-26DEC19IOWATENN",
+   "league": "ncaaf",
+   "kind": "game",
+   "title": "Tennessee wins",
+   "yes_sub_title": "Tennessee",
+   "status": "active",
+   "close_time": "2026-12-21T17:00:00Z",
+   "occurrence_datetime": "2026-12-19T20:00:00Z",
+   "quote": {
+    "yes_bid": 0.65,
+    "yes_ask": 0.66,
+    "no_bid": 0.34,
+    "no_ask": 0.35,
+    "yes_bid_size": 257.26,
+    "yes_ask_size": 153.99,
+    "spread": 0.01,
+    "mid": 0.655,
+    "last_price": 0.66,
+    "volume_24h": 558911.64,
+    "open_interest": 22966.13,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.65,
+    "best_ask": 0.66,
+    "spread": 0.01,
+    "depth_yes": 800.32,
+    "depth_no": 778.83,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 573,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19IOWATENN-TENN",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19IOWATENN",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2188,28 +2152,28 @@
    "close_time": "2026-12-22T00:30:00Z",
    "occurrence_datetime": "2026-12-20T03:30:00Z",
    "quote": {
-    "yes_bid": 0.7,
-    "yes_ask": 0.71,
-    "no_bid": 0.29,
-    "no_ask": 0.3,
-    "yes_bid_size": 559.09,
-    "yes_ask_size": 581.37,
+    "yes_bid": 0.73,
+    "yes_ask": 0.74,
+    "no_bid": 0.26,
+    "no_ask": 0.27,
+    "yes_bid_size": 328.34,
+    "yes_ask_size": 537.88,
     "spread": 0.01,
-    "mid": 0.705,
-    "last_price": 0.71,
-    "volume_24h": 452461.28,
-    "open_interest": 24322.91,
+    "mid": 0.735,
+    "last_price": 0.73,
+    "volume_24h": 591009.35,
+    "open_interest": 31371.94,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.7,
-    "best_ask": 0.71,
+    "best_bid": 0.73,
+    "best_ask": 0.74,
     "spread": 0.01,
-    "depth_yes": 1423.93,
-    "depth_no": 1594.32,
+    "depth_yes": 1422.6,
+    "depth_no": 1861.78,
     "levels": {
      "yes": 3,
-     "no": 3
+     "no": 4
     },
     "source": "orderbook"
    },
@@ -2220,8 +2184,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-MIA",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19TTUMIA",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2235,25 +2199,25 @@
    "close_time": "2026-12-22T00:30:00Z",
    "occurrence_datetime": "2026-12-20T03:30:00Z",
    "quote": {
-    "yes_bid": 0.28,
-    "yes_ask": 0.31,
-    "no_bid": 0.69,
-    "no_ask": 0.72,
-    "yes_bid_size": 129.95,
-    "yes_ask_size": 69.11,
-    "spread": 0.03,
-    "mid": 0.295,
-    "last_price": 0.31,
-    "volume_24h": 449295.24,
-    "open_interest": 26297.65,
+    "yes_bid": 0.26,
+    "yes_ask": 0.27,
+    "no_bid": 0.73,
+    "no_ask": 0.74,
+    "yes_bid_size": 368.82,
+    "yes_ask_size": 417.87,
+    "spread": 0.01,
+    "mid": 0.265,
+    "last_price": 0.26,
+    "volume_24h": 602253.71,
+    "open_interest": 32661.9,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.28,
-    "best_ask": 0.31,
-    "spread": 0.03,
-    "depth_yes": 1090.88,
-    "depth_no": 1173.76,
+    "best_bid": 0.26,
+    "best_ask": 0.27,
+    "spread": 0.01,
+    "depth_yes": 961.37,
+    "depth_no": 821.95,
     "levels": {
      "yes": 3,
      "no": 3
@@ -2267,8 +2231,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC19TTUMIA-TTU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNCAAFGAME-26DEC19TTUMIA",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2282,28 +2246,28 @@
    "close_time": "2026-12-22T01:20:00Z",
    "occurrence_datetime": "2026-12-20T04:20:00Z",
    "quote": {
-    "yes_bid": 0.6,
-    "yes_ask": 0.61,
-    "no_bid": 0.39,
-    "no_ask": 0.4,
-    "yes_bid_size": 338.07,
-    "yes_ask_size": 338.29,
+    "yes_bid": 0.62,
+    "yes_ask": 0.63,
+    "no_bid": 0.37,
+    "no_ask": 0.38,
+    "yes_bid_size": 237.1,
+    "yes_ask_size": 39.94,
     "spread": 0.01,
-    "mid": 0.605,
-    "last_price": 0.6,
-    "volume_24h": 453690.94,
-    "open_interest": 36287.83,
+    "mid": 0.625,
+    "last_price": 0.63,
+    "volume_24h": 714008.34,
+    "open_interest": 45021.88,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.6,
-    "best_ask": 0.61,
+    "best_bid": 0.62,
+    "best_ask": 0.63,
     "spread": 0.01,
-    "depth_yes": 953.41,
-    "depth_no": 1327.32,
+    "depth_yes": 977.8,
+    "depth_no": 1429.07,
     "levels": {
      "yes": 3,
-     "no": 5
+     "no": 7
     },
     "source": "orderbook"
    },
@@ -2314,8 +2278,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-BUF",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2329,25 +2293,25 @@
    "close_time": "2026-12-22T01:20:00Z",
    "occurrence_datetime": "2026-12-20T04:20:00Z",
    "quote": {
-    "yes_bid": 0.39,
-    "yes_ask": 0.4,
-    "no_bid": 0.6,
-    "no_ask": 0.61,
-    "yes_bid_size": 296.41,
-    "yes_ask_size": 269.94,
+    "yes_bid": 0.37,
+    "yes_ask": 0.38,
+    "no_bid": 0.62,
+    "no_ask": 0.63,
+    "yes_bid_size": 371.14,
+    "yes_ask_size": 104.38,
     "spread": 0.01,
-    "mid": 0.395,
-    "last_price": 0.39,
-    "volume_24h": 467894.52,
-    "open_interest": 34141.3,
+    "mid": 0.375,
+    "last_price": 0.38,
+    "volume_24h": 739227.58,
+    "open_interest": 45127.39,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.39,
-    "best_ask": 0.4,
+    "best_bid": 0.37,
+    "best_ask": 0.38,
     "spread": 0.01,
-    "depth_yes": 1435.67,
-    "depth_no": 1393.73,
+    "depth_yes": 1569.25,
+    "depth_no": 1541.59,
     "levels": {
      "yes": 3,
      "no": 3
@@ -2361,8 +2325,102 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19CHIBUF-CHI",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19CHIBUF",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC19SEAPHI-PHI",
+   "event_ticker": "KXNFLGAME-26DEC19SEAPHI",
+   "league": "nfl",
+   "kind": "game",
+   "title": "Philadelphia wins",
+   "yes_sub_title": "Philadelphia",
+   "status": "active",
+   "close_time": "2026-12-21T22:00:00Z",
+   "occurrence_datetime": "2026-12-20T01:00:00Z",
+   "quote": {
+    "yes_bid": 0.15,
+    "yes_ask": 0.16,
+    "no_bid": 0.84,
+    "no_ask": 0.85,
+    "yes_bid_size": 180.31,
+    "yes_ask_size": 150.22,
+    "spread": 0.01,
+    "mid": 0.155,
+    "last_price": 0.16,
+    "volume_24h": 694516.12,
+    "open_interest": 22837.17,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.15,
+    "best_ask": 0.16,
+    "spread": 0.01,
+    "depth_yes": 1270.23,
+    "depth_no": 1209.56,
+    "levels": {
+     "yes": 3,
+     "no": 4
+    },
+    "source": "orderbook"
+   },
+   "history_points": 769,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-PHI",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-PHI",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19SEAPHI",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC19SEAPHI-SEA",
+   "event_ticker": "KXNFLGAME-26DEC19SEAPHI",
+   "league": "nfl",
+   "kind": "game",
+   "title": "Seattle wins",
+   "yes_sub_title": "Seattle",
+   "status": "active",
+   "close_time": "2026-12-21T22:00:00Z",
+   "occurrence_datetime": "2026-12-20T01:00:00Z",
+   "quote": {
+    "yes_bid": 0.84,
+    "yes_ask": 0.85,
+    "no_bid": 0.15,
+    "no_ask": 0.16,
+    "yes_bid_size": 394.75,
+    "yes_ask_size": 341.69,
+    "spread": 0.01,
+    "mid": 0.845,
+    "last_price": 0.85,
+    "volume_24h": 685750.14,
+    "open_interest": 18222.93,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.84,
+    "best_ask": 0.85,
+    "spread": 0.01,
+    "depth_yes": 967.53,
+    "depth_no": 1264.4,
+    "levels": {
+     "yes": 3,
+     "no": 4
+    },
+    "source": "orderbook"
+   },
+   "history_points": 772,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-SEA",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC19SEAPHI-SEA",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC19SEAPHI",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2376,25 +2434,25 @@
    "close_time": "2026-12-22T18:00:00Z",
    "occurrence_datetime": "2026-12-20T21:00:00Z",
    "quote": {
-    "yes_bid": 0.6,
-    "yes_ask": 0.61,
-    "no_bid": 0.39,
-    "no_ask": 0.4,
-    "yes_bid_size": 561.64,
-    "yes_ask_size": 410.71,
+    "yes_bid": 0.64,
+    "yes_ask": 0.65,
+    "no_bid": 0.35,
+    "no_ask": 0.36,
+    "yes_bid_size": 644.36,
+    "yes_ask_size": 578.71,
     "spread": 0.01,
-    "mid": 0.605,
-    "last_price": 0.61,
-    "volume_24h": 559768.08,
-    "open_interest": 46394.42,
+    "mid": 0.645,
+    "last_price": 0.65,
+    "volume_24h": 585950.71,
+    "open_interest": 55655.43,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.6,
-    "best_ask": 0.61,
+    "best_bid": 0.64,
+    "best_ask": 0.65,
     "spread": 0.01,
-    "depth_yes": 1390.71,
-    "depth_no": 1491.12,
+    "depth_yes": 1780.02,
+    "depth_no": 1864.52,
     "levels": {
      "yes": 3,
      "no": 4
@@ -2408,8 +2466,8 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-HOU",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   },
   {
@@ -2423,25 +2481,25 @@
    "close_time": "2026-12-22T18:00:00Z",
    "occurrence_datetime": "2026-12-20T21:00:00Z",
    "quote": {
-    "yes_bid": 0.39,
-    "yes_ask": 0.4,
-    "no_bid": 0.6,
-    "no_ask": 0.61,
-    "yes_bid_size": 646.47,
-    "yes_ask_size": 582.8,
+    "yes_bid": 0.35,
+    "yes_ask": 0.36,
+    "no_bid": 0.64,
+    "no_ask": 0.65,
+    "yes_bid_size": 273.41,
+    "yes_ask_size": 240.84,
     "spread": 0.01,
-    "mid": 0.395,
-    "last_price": 0.39,
-    "volume_24h": 577217.85,
-    "open_interest": 39984.79,
+    "mid": 0.355,
+    "last_price": 0.35,
+    "volume_24h": 617589.69,
+    "open_interest": 40390.92,
     "missing_fields": []
    },
    "liquidity": {
-    "best_bid": 0.39,
-    "best_ask": 0.4,
+    "best_bid": 0.35,
+    "best_ask": 0.36,
     "spread": 0.01,
-    "depth_yes": 1635.35,
-    "depth_no": 1569.66,
+    "depth_yes": 1354.65,
+    "depth_no": 1322.08,
     "levels": {
      "yes": 3,
      "no": 3
@@ -2455,8 +2513,2057 @@
    "source": {
     "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20JACHOU-JAC",
     "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20JACHOU",
-    "capture_generated_at": "2026-12-18T13:11:18Z",
-    "capture_sha256": "3450fd2f3bc2ab52b44b112a7c1c1e7a1eb7c69f5d2e93676ceae686829ca016"
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC20MIAGB-GB",
+   "event_ticker": "KXNFLGAME-26DEC20MIAGB",
+   "league": "nfl",
+   "kind": "game",
+   "title": "Green Bay wins",
+   "yes_sub_title": "Green Bay",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": "2026-12-20T21:00:00Z",
+   "quote": {
+    "yes_bid": 0.89,
+    "yes_ask": 0.9,
+    "no_bid": 0.1,
+    "no_ask": 0.11,
+    "yes_bid_size": 419.45,
+    "yes_ask_size": 476.07,
+    "spread": 0.01,
+    "mid": 0.895,
+    "last_price": 0.89,
+    "volume_24h": 334459.02,
+    "open_interest": 636.07,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.89,
+    "best_ask": 0.9,
+    "spread": 0.01,
+    "depth_yes": 1301.81,
+    "depth_no": 1288.88,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 544,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "NO longshot ask 11.0c <= 15.0c",
+     "entry_side": "yes",
+     "entry_ask_cents": 90.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 90.0,
+      "win_leg_cents": 8.936,
+      "lose_leg_cents": 9.576,
+      "fee_cents": 0.63,
+      "ev_cents": -1.27
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -1.27c < 1.0c at ask 90c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "NO longshot ask 11.0c <= 15.0c",
+     "entry_side": "yes",
+     "entry_ask_cents": 90.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 90.0,
+      "win_leg_cents": 9.0,
+      "lose_leg_cents": 9.0,
+      "fee_cents": 0.63,
+      "ev_cents": -0.63
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -0.63c < 1.0c at ask 90c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20MIAGB-GB",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20MIAGB-GB",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20MIAGB",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC20MIAGB-MIA",
+   "event_ticker": "KXNFLGAME-26DEC20MIAGB",
+   "league": "nfl",
+   "kind": "game",
+   "title": "Miami wins",
+   "yes_sub_title": "Miami",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": "2026-12-20T21:00:00Z",
+   "quote": {
+    "yes_bid": 0.11,
+    "yes_ask": 0.12,
+    "no_bid": 0.88,
+    "no_ask": 0.89,
+    "yes_bid_size": 291.99,
+    "yes_ask_size": 302.54,
+    "spread": 0.01,
+    "mid": 0.115,
+    "last_price": 0.12,
+    "volume_24h": 343950.19,
+    "open_interest": 796.58,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.11,
+    "best_ask": 0.12,
+    "spread": 0.01,
+    "depth_yes": 1376.45,
+    "depth_no": 1305.24,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 549,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 12.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 89.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 89.0,
+      "win_leg_cents": 9.8296,
+      "lose_leg_cents": 9.4696,
+      "fee_cents": 0.69,
+      "ev_cents": -0.33
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -0.33c < 1.0c at ask 89c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 12.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 89.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 89.0,
+      "win_leg_cents": 9.9,
+      "lose_leg_cents": 8.9,
+      "fee_cents": 0.69,
+      "ev_cents": 0.31
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV +0.31c < 1.0c at ask 89c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20MIAGB-MIA",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLGAME-26DEC20MIAGB-MIA",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLGAME-26DEC20MIAGB",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-10",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Josh Cuevas: 10+ receiving yards",
+   "yes_sub_title": "Josh Cuevas: 10+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.53,
+    "yes_ask": 0.57,
+    "no_bid": 0.43,
+    "no_ask": 0.47,
+    "yes_bid_size": 280.32,
+    "yes_ask_size": 280.32,
+    "spread": 0.04,
+    "mid": 0.55,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.53,
+    "best_ask": 0.57,
+    "spread": 0.04,
+    "depth_yes": 840.96,
+    "depth_no": 840.96,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 9,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-10",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-10",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-15",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Josh Cuevas: 15+ receiving yards",
+   "yes_sub_title": "Josh Cuevas: 15+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.39,
+    "yes_ask": 0.44,
+    "no_bid": 0.56,
+    "no_ask": 0.61,
+    "yes_bid_size": 433.04,
+    "yes_ask_size": 433.04,
+    "spread": 0.05,
+    "mid": 0.415,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.39,
+    "best_ask": 0.44,
+    "spread": 0.05,
+    "depth_yes": 1299.12,
+    "depth_no": 1299.12,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 8,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-15",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-20",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Josh Cuevas: 20+ receiving yards",
+   "yes_sub_title": "Josh Cuevas: 20+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.28,
+    "yes_ask": 0.34,
+    "no_bid": 0.66,
+    "no_ask": 0.72,
+    "yes_bid_size": 345.99,
+    "yes_ask_size": 345.99,
+    "spread": 0.06,
+    "mid": 0.31,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.28,
+    "best_ask": 0.34,
+    "spread": 0.06,
+    "depth_yes": 1037.97,
+    "depth_no": 1037.97,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 5,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-20",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-20",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-25",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Josh Cuevas: 25+ receiving yards",
+   "yes_sub_title": "Josh Cuevas: 25+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.21,
+    "yes_ask": 0.25,
+    "no_bid": 0.75,
+    "no_ask": 0.79,
+    "yes_bid_size": 376.73,
+    "yes_ask_size": 376.73,
+    "spread": 0.04,
+    "mid": 0.23,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.21,
+    "best_ask": 0.25,
+    "spread": 0.04,
+    "depth_yes": 1130.19,
+    "depth_no": 1130.19,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 8,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-25",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-25",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-30",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Josh Cuevas: 30+ receiving yards",
+   "yes_sub_title": "Josh Cuevas: 30+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.13,
+    "yes_ask": 0.19,
+    "no_bid": 0.81,
+    "no_ask": 0.87,
+    "yes_bid_size": 303.99,
+    "yes_ask_size": 303.99,
+    "spread": 0.06,
+    "mid": 0.16,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.13,
+    "best_ask": 0.19,
+    "spread": 0.06,
+    "depth_yes": 911.97,
+    "depth_no": 911.97,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 19,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-30",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-30",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-40",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Josh Cuevas: 40+ receiving yards",
+   "yes_sub_title": "Josh Cuevas: 40+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.05,
+    "yes_ask": 0.11,
+    "no_bid": 0.89,
+    "no_ask": 0.95,
+    "yes_bid_size": 458.66,
+    "yes_ask_size": 458.66,
+    "spread": 0.06,
+    "mid": 0.08,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.05,
+    "best_ask": 0.11,
+    "spread": 0.06,
+    "depth_yes": 1375.98,
+    "depth_no": 1375.98,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 42,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 11.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 95.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 95.0,
+      "win_leg_cents": 4.468,
+      "lose_leg_cents": 10.108,
+      "fee_cents": 0.34,
+      "ev_cents": -5.98
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 6.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -5.98c < 1.0c at ask 95c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 11.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 95.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 95.0,
+      "win_leg_cents": 4.5,
+      "lose_leg_cents": 9.5,
+      "fee_cents": 0.34,
+      "ev_cents": -5.34
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 6.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -5.34c < 1.0c at ask 95c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-40",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALJCUEVAS85-40",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-10",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Matt Hibner: 10+ receiving yards",
+   "yes_sub_title": "Matt Hibner: 10+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.51,
+    "yes_ask": 0.54,
+    "no_bid": 0.46,
+    "no_ask": 0.49,
+    "yes_bid_size": 497.79,
+    "yes_ask_size": 497.79,
+    "spread": 0.03,
+    "mid": 0.525,
+    "last_price": 0.51,
+    "volume_24h": 4.0,
+    "open_interest": 4.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.51,
+    "best_ask": 0.54,
+    "spread": 0.03,
+    "depth_yes": 1493.37,
+    "depth_no": 1493.37,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 31,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-10",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-10",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-15",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Matt Hibner: 15+ receiving yards",
+   "yes_sub_title": "Matt Hibner: 15+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.37,
+    "yes_ask": 0.4,
+    "no_bid": 0.6,
+    "no_ask": 0.63,
+    "yes_bid_size": 273.87,
+    "yes_ask_size": 273.87,
+    "spread": 0.03,
+    "mid": 0.385,
+    "last_price": 0.37,
+    "volume_24h": 12.0,
+    "open_interest": 8.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.37,
+    "best_ask": 0.4,
+    "spread": 0.03,
+    "depth_yes": 821.61,
+    "depth_no": 821.61,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 43,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-15",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-20",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Matt Hibner: 20+ receiving yards",
+   "yes_sub_title": "Matt Hibner: 20+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.27,
+    "yes_ask": 0.29,
+    "no_bid": 0.71,
+    "no_ask": 0.73,
+    "yes_bid_size": 400.93,
+    "yes_ask_size": 400.93,
+    "spread": 0.02,
+    "mid": 0.28,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.27,
+    "best_ask": 0.29,
+    "spread": 0.02,
+    "depth_yes": 1202.79,
+    "depth_no": 1202.79,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 18,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-20",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-20",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-25",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Matt Hibner: 25+ receiving yards",
+   "yes_sub_title": "Matt Hibner: 25+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.18,
+    "yes_ask": 0.21,
+    "no_bid": 0.79,
+    "no_ask": 0.82,
+    "yes_bid_size": 309.21,
+    "yes_ask_size": 309.21,
+    "spread": 0.03,
+    "mid": 0.195,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.18,
+    "best_ask": 0.21,
+    "spread": 0.03,
+    "depth_yes": 927.63,
+    "depth_no": 927.63,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 7,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-25",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-25",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-30",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Matt Hibner: 30+ receiving yards",
+   "yes_sub_title": "Matt Hibner: 30+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.12,
+    "yes_ask": 0.15,
+    "no_bid": 0.85,
+    "no_ask": 0.88,
+    "yes_bid_size": 386.72,
+    "yes_ask_size": 386.72,
+    "spread": 0.03,
+    "mid": 0.135,
+    "last_price": 0.13,
+    "volume_24h": 16.0,
+    "open_interest": 16.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.12,
+    "best_ask": 0.15,
+    "spread": 0.03,
+    "depth_yes": 1160.16,
+    "depth_no": 1160.16,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 23,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 15.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 88.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 88.0,
+      "win_leg_cents": 10.7232,
+      "lose_leg_cents": 9.3632,
+      "fee_cents": 0.74,
+      "ev_cents": 0.62
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV +0.62c < 1.0c at ask 88c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 15.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 88.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 88.0,
+      "win_leg_cents": 10.8,
+      "lose_leg_cents": 8.8,
+      "fee_cents": 0.74,
+      "ev_cents": 1.26
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-30",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-30",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-40",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Matt Hibner: 40+ receiving yards",
+   "yes_sub_title": "Matt Hibner: 40+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.04,
+    "yes_ask": 0.13,
+    "no_bid": 0.87,
+    "no_ask": 0.96,
+    "yes_bid_size": 253.98,
+    "yes_ask_size": 253.98,
+    "spread": 0.09,
+    "mid": 0.085,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.04,
+    "best_ask": 0.13,
+    "spread": 0.09,
+    "depth_yes": 761.94,
+    "depth_no": 761.94,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 20,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 13.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 96.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 96.0,
+      "win_leg_cents": 3.5744,
+      "lose_leg_cents": 10.2144,
+      "fee_cents": 0.27,
+      "ev_cents": -6.91
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 9.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -6.91c < 1.0c at ask 96c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 13.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 96.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 96.0,
+      "win_leg_cents": 3.6,
+      "lose_leg_cents": 9.6,
+      "fee_cents": 0.27,
+      "ev_cents": -6.27
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 9.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -6.27c < 1.0c at ask 96c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-40",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-BALMHIBNER88-40",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-15",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Michael Pittman Jr.: 15+ receiving yards",
+   "yes_sub_title": "Michael Pittman Jr.: 15+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.38,
+    "yes_ask": 0.41,
+    "no_bid": 0.59,
+    "no_ask": 0.62,
+    "yes_bid_size": 727.18,
+    "yes_ask_size": 727.18,
+    "spread": 0.03,
+    "mid": 0.395,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.38,
+    "best_ask": 0.41,
+    "spread": 0.03,
+    "depth_yes": 2181.54,
+    "depth_no": 2181.54,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 23,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-15",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-20",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Michael Pittman Jr.: 20+ receiving yards",
+   "yes_sub_title": "Michael Pittman Jr.: 20+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.28,
+    "yes_ask": 0.32,
+    "no_bid": 0.68,
+    "no_ask": 0.72,
+    "yes_bid_size": 541.45,
+    "yes_ask_size": 541.45,
+    "spread": 0.04,
+    "mid": 0.3,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.28,
+    "best_ask": 0.32,
+    "spread": 0.04,
+    "depth_yes": 1624.35,
+    "depth_no": 1624.35,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 20,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-20",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-20",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-25",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Michael Pittman Jr.: 25+ receiving yards",
+   "yes_sub_title": "Michael Pittman Jr.: 25+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.18,
+    "yes_ask": 0.25,
+    "no_bid": 0.75,
+    "no_ask": 0.82,
+    "yes_bid_size": 640.6,
+    "yes_ask_size": 640.6,
+    "spread": 0.07,
+    "mid": 0.215,
+    "last_price": 0.23,
+    "volume_24h": 15.0,
+    "open_interest": 15.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.18,
+    "best_ask": 0.25,
+    "spread": 0.07,
+    "depth_yes": 1921.8,
+    "depth_no": 1921.8,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 56,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-25",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-25",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-30",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Michael Pittman Jr.: 30+ receiving yards",
+   "yes_sub_title": "Michael Pittman Jr.: 30+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.15,
+    "yes_ask": 0.18,
+    "no_bid": 0.82,
+    "no_ask": 0.85,
+    "yes_bid_size": 548.82,
+    "yes_ask_size": 548.82,
+    "spread": 0.03,
+    "mid": 0.165,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.15,
+    "best_ask": 0.18,
+    "spread": 0.03,
+    "depth_yes": 1646.46,
+    "depth_no": 1646.46,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 9,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-30",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-30",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-40",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Michael Pittman Jr.: 40+ receiving yards",
+   "yes_sub_title": "Michael Pittman Jr.: 40+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.04,
+    "yes_ask": 0.11,
+    "no_bid": 0.89,
+    "no_ask": 0.96,
+    "yes_bid_size": 786.96,
+    "yes_ask_size": 786.96,
+    "spread": 0.07,
+    "mid": 0.075,
+    "last_price": 0.05,
+    "volume_24h": 2.0,
+    "open_interest": 2.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.04,
+    "best_ask": 0.12,
+    "spread": 0.08,
+    "depth_yes": 2360.88,
+    "depth_no": 2360.88,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 47,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 11.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 96.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 96.0,
+      "win_leg_cents": 3.5744,
+      "lose_leg_cents": 10.2144,
+      "fee_cents": 0.27,
+      "ev_cents": -6.91
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 7.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -6.91c < 1.0c at ask 96c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 11.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 96.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 96.0,
+      "win_leg_cents": 3.6,
+      "lose_leg_cents": 9.6,
+      "fee_cents": 0.27,
+      "ev_cents": -6.27
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 7.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -6.27c < 1.0c at ask 96c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-40",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITMPITTMAN11-40",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-10",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Rico Dowdle: 10+ receiving yards",
+   "yes_sub_title": "Rico Dowdle: 10+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.46,
+    "yes_ask": 0.48,
+    "no_bid": 0.52,
+    "no_ask": 0.54,
+    "yes_bid_size": 276.38,
+    "yes_ask_size": 276.38,
+    "spread": 0.02,
+    "mid": 0.47,
+    "last_price": 0.47,
+    "volume_24h": 9.0,
+    "open_interest": 9.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.46,
+    "best_ask": 0.48,
+    "spread": 0.02,
+    "depth_yes": 829.14,
+    "depth_no": 829.14,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 11,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-10",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-10",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-15",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Rico Dowdle: 15+ receiving yards",
+   "yes_sub_title": "Rico Dowdle: 15+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.32,
+    "yes_ask": 0.34,
+    "no_bid": 0.66,
+    "no_ask": 0.68,
+    "yes_bid_size": 427.61,
+    "yes_ask_size": 427.61,
+    "spread": 0.02,
+    "mid": 0.33,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.32,
+    "best_ask": 0.34,
+    "spread": 0.02,
+    "depth_yes": 1282.83,
+    "depth_no": 1282.83,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 5,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-15",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-15",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-20",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Rico Dowdle: 20+ receiving yards",
+   "yes_sub_title": "Rico Dowdle: 20+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.21,
+    "yes_ask": 0.25,
+    "no_bid": 0.75,
+    "no_ask": 0.79,
+    "yes_bid_size": 348.8,
+    "yes_ask_size": 348.8,
+    "spread": 0.04,
+    "mid": 0.23,
+    "last_price": 0.22,
+    "volume_24h": 11.0,
+    "open_interest": 11.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.21,
+    "best_ask": 0.25,
+    "spread": 0.04,
+    "depth_yes": 1046.4,
+    "depth_no": 1046.4,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 12,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-20",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-20",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-25",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Rico Dowdle: 25+ receiving yards",
+   "yes_sub_title": "Rico Dowdle: 25+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.14,
+    "yes_ask": 0.18,
+    "no_bid": 0.82,
+    "no_ask": 0.86,
+    "yes_bid_size": 379.79,
+    "yes_ask_size": 379.79,
+    "spread": 0.04,
+    "mid": 0.16,
+    "last_price": 0.17,
+    "volume_24h": 19.0,
+    "open_interest": 13.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.14,
+    "best_ask": 0.18,
+    "spread": 0.04,
+    "depth_yes": 1139.37,
+    "depth_no": 1139.37,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 12,
+   "signals": [],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-25",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-25",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-30",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Rico Dowdle: 30+ receiving yards",
+   "yes_sub_title": "Rico Dowdle: 30+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.08,
+    "yes_ask": 0.14,
+    "no_bid": 0.86,
+    "no_ask": 0.92,
+    "yes_bid_size": 306.55,
+    "yes_ask_size": 306.55,
+    "spread": 0.06,
+    "mid": 0.11,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.08,
+    "best_ask": 0.14,
+    "spread": 0.06,
+    "depth_yes": 919.65,
+    "depth_no": 919.65,
+    "levels": {
+     "yes": 3,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 48,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 14.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 92.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 92.0,
+      "win_leg_cents": 7.1488,
+      "lose_leg_cents": 9.7888,
+      "fee_cents": 0.52,
+      "ev_cents": -3.16
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 6.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -3.16c < 1.0c at ask 92c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 14.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 92.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 92.0,
+      "win_leg_cents": 7.2,
+      "lose_leg_cents": 9.2,
+      "fee_cents": 0.52,
+      "ev_cents": -2.52
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 6.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -2.52c < 1.0c at ask 92c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-30",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-30",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
+   }
+  },
+  {
+   "ticker": "KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-40",
+   "event_ticker": "KXNFLRECYDS-26DEC20BALPIT",
+   "league": "nfl",
+   "kind": "prop",
+   "title": "Rico Dowdle: 40+ receiving yards",
+   "yes_sub_title": "Rico Dowdle: 40+",
+   "status": "active",
+   "close_time": "2026-12-22T18:00:00Z",
+   "occurrence_datetime": null,
+   "quote": {
+    "yes_bid": 0.02,
+    "yes_ask": 0.09,
+    "no_bid": 0.91,
+    "no_ask": 0.98,
+    "yes_bid_size": 452.59,
+    "yes_ask_size": 452.59,
+    "spread": 0.07,
+    "mid": 0.055,
+    "last_price": 0.0,
+    "volume_24h": 0.0,
+    "open_interest": 0.0,
+    "missing_fields": []
+   },
+   "liquidity": {
+    "best_bid": 0.02,
+    "best_ask": 0.09,
+    "spread": 0.07,
+    "depth_yes": 905.18,
+    "depth_no": 1357.77,
+    "levels": {
+     "yes": 2,
+     "no": 3
+    },
+    "source": "orderbook"
+   },
+   "history_points": 11,
+   "signals": [
+    {
+     "spec_id": "eb_longshot_sports_v1",
+     "fired": true,
+     "reason": "YES longshot ask 9.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 98.0,
+     "ev": {
+      "p_win": 0.8936,
+      "entry_ask_cents": 98.0,
+      "win_leg_cents": 1.7872,
+      "lose_leg_cents": 10.4272,
+      "fee_cents": 0.14,
+      "ev_cents": -8.78
+     },
+     "measured": {
+      "n_graded": 94,
+      "net_pnl_cents": -532.16,
+      "win_rate": 0.8936,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1297.47,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 7.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -8.78c < 1.0c at ask 98c (pooled win rate 89%, n=94)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "eb_longshot_strong_v1",
+     "fired": true,
+     "reason": "YES longshot ask 9.0c <= 10.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 98.0,
+     "ev": {
+      "p_win": 0.9231,
+      "entry_ask_cents": 98.0,
+      "win_leg_cents": 1.8462,
+      "lose_leg_cents": 7.5362,
+      "fee_cents": 0.14,
+      "ev_cents": -5.83
+     },
+     "measured": {
+      "n_graded": 91,
+      "net_pnl_cents": -421.03,
+      "win_rate": 0.9231,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1102.44,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 7.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -5.83c < 1.0c at ask 98c (pooled win rate 92%, n=91)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    },
+    {
+     "spec_id": "longshot_fade_v1",
+     "fired": true,
+     "reason": "YES longshot ask 9.0c <= 15.0c",
+     "entry_side": "no",
+     "entry_ask_cents": 98.0,
+     "ev": {
+      "p_win": 0.9,
+      "entry_ask_cents": 98.0,
+      "win_leg_cents": 1.8,
+      "lose_leg_cents": 9.8,
+      "fee_cents": 0.14,
+      "ev_cents": -8.14
+     },
+     "measured": {
+      "n_graded": 100,
+      "net_pnl_cents": -510.57,
+      "win_rate": 0.9,
+      "gates": {
+       "G1_sample": "pass",
+       "G2_positive_pnl": "fail",
+       "G3_bootstrap_ci": "fail",
+       "G4_chrono_split": "fail",
+       "G5_topic_concentration": "pass"
+      },
+      "promising": false,
+      "robust": false,
+      "bonferroni_lb": -1267.51,
+      "bonferroni_k": 7
+     },
+     "verdict": "blocked",
+     "blockers": [
+      {
+       "code": "spread_too_wide",
+       "detail": "spread 7.0c > 5.0c"
+      },
+      {
+       "code": "ask_size_unverified",
+       "detail": "no recorded depth for the entry side"
+      },
+      {
+       "code": "does_not_beat_price",
+       "detail": "measured EV -8.14c < 1.0c at ask 98c (pooled win rate 90%, n=100)"
+      },
+      {
+       "code": "draftkings_price_unverified",
+       "detail": "no verified DraftKings price matched to this exact player, stat, line and side; Kalshi-ask EV is not a DK bet"
+      },
+      {
+       "code": "strategy_gates_failed",
+       "detail": "failed gates: G2_positive_pnl, G3_bootstrap_ci, G4_chrono_split"
+      }
+     ]
+    }
+   ],
+   "verdict": "blocked",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-40",
+   "source": {
+    "api_market_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLRECYDS-26DEC20BALPIT-PITRDOWDLE13-40",
+    "api_event_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNFLRECYDS-26DEC20BALPIT",
+    "capture_generated_at": "2026-12-19T17:28:11Z",
+    "capture_sha256": "48dbdfeca851bf940e475ef4e298609b7d2f4e4621a1d79e9a35394c6f9f1468"
    }
   }
  ],
