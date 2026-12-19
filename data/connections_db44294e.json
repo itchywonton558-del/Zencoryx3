@@ -1,0 +1,71 @@
+{
+  "schema": "connections_inventory/1",
+  "session": "arena/db44294e",
+  "generated_at": "2026-12-18T23:20:00Z",
+  "note": "Verified connector inventory for DB-04. Read-only evidence plus explicitly listed publish artifacts. No credential material is stored in this file or anywhere in the repo (standing rule L-02).",
+  "connectors": [
+    {
+      "id": "github",
+      "status": "verified",
+      "evidence": "git/gh used throughout session: claim commit 9061a0b, DB-02 commit 6ed3be55, DB-03 commit 1b6f75b all pushed to origin/arena/db44294e-zencoryx3; git pull --rebase clean.",
+      "artifacts": ["https://github.com/itchywonton558-del/Zencoryx3/tree/arena/db44294e-zencoryx3"],
+      "limitations": ["Integration PR to main is deferred to the DB-06 integration session per COORDINATION scope split."]
+    },
+    {
+      "id": "vercel",
+      "status": "verified",
+      "evidence": "list_projects: zencoryx2-demo-relay (prj_rlndvtoANjIkOchofNxzmHgcrZko, READY, production, hobby, team_1PO690pd8KUEuhobrcjm5wTG) and zencoryx-kalshi-api (prj_AjIfiW8neVxWwgKSBxqpcm34EXyR, READY, production).",
+      "artifacts": ["https://zencoryx2-demo-relay.vercel.app"],
+      "limitations": ["Read-only this session: no deployment, env-var, or domain changes. Env-var values were not read or recorded. Relay deploys from main via GitHub Actions.", "Site publish (GitHub Pages) is DB-06 scope, not a Vercel deploy."]
+    },
+    {
+      "id": "supabase",
+      "status": "verified",
+      "evidence": "list_projects: zencoryx-kalshi-demo ref feaxzaenefobyfiuyyur, status ACTIVE_HEALTHY, Postgres 17.12, region us-east-1. get_project_health: db/rest/auth/realtime/storage all ACTIVE_HEALTHY.",
+      "artifacts": [],
+      "limitations": ["Read-only this session: no migrations, no SQL writes, no secrets listed or read.", "Realtime reports db_connected=false (no active replication slots) — informational only; no relay change made this cycle."]
+    },
+    {
+      "id": "linear",
+      "status": "verified",
+      "evidence": "get_teams: team X24 (5d26d68c-5df6-40f8-98f9-c9831176fc76). create_issue: X24-45 with the full DB-02/DB-03 summary.",
+      "artifacts": ["https://linear.app/x2412/issue/X24-45/time-price-study-db-02db-03-jump-rate-structure-found-frozen-jump-fade"],
+      "limitations": ["Issue left in Backlog (default state); state transitions are a manual-review item.", "Issue description mirrors the repo report at time of writing; re-sync is manual if the report changes."]
+    },
+    {
+      "id": "notion",
+      "status": "verified",
+      "evidence": "search found parent page 'Zencoryx — Kalshi Demo' (436f5ba3-4326-81a4-9b35-ddd5879de044); create_page child with DB-02/DB-03 findings, verdict callout and sources.",
+      "artifacts": ["https://app.notion.com/p/Zencoryx3-Time-price-study-DB-02-DB-03-session-db44294e-2026-12-18-43af5ba34326812eb8b8ee71497f0eb5"],
+      "limitations": ["Page content is a point-in-time mirror of reports/timeprice-2026-12-18-db44294e.md; drift possible, re-sync manual."]
+    },
+    {
+      "id": "google_docs",
+      "status": "verified",
+      "evidence": "create_document + append_text: full study summary appended (document_id 1cD9F1oB6Ju10-MpFz_63udpnkh_KBf8vLsIYJon_Yoo).",
+      "artifacts": ["https://docs.google.com/document/d/1cD9F1oB6Ju10-MpFz_63udpnkh_KBf8vLsIYJon_Yoo"],
+      "limitations": ["Point-in-time mirror; manual re-sync if the repo report changes."]
+    },
+    {
+      "id": "google_sheets",
+      "status": "verified",
+      "evidence": "create_spreadsheet (1yZyDtYWIjZbUawa87Ht7RRkvvXeTD-n71ImW9hkfMVY) + batch_update_values: 2 sheets ('Explore aggregates' 25x4, 'Holdout eval gates' 8x3), 124 cells written.",
+      "artifacts": ["https://docs.google.com/spreadsheets/d/1yZyDtYWIjZbUawa87Ht7RRkvvXeTD-n71ImW9hkfMVY/edit"],
+      "limitations": ["Static snapshot of explore-half numbers; not a live query and not refreshed automatically.", "Holdout tab carries the REJECTED verdict verbatim — do not treat the sheet as an approval signal."]
+    },
+    {
+      "id": "google_drive",
+      "status": "verified",
+      "evidence": "search_files confirms both new files: spreadsheet 1yZyDtYWIjZbUawa87Ht7RRkvvXeTD-n71ImW9hkfMVY and document 1cD9F1oB6Ju10-MpFz_63udpnkh_KBf8vLsIYJon_Yoo.",
+      "artifacts": [],
+      "limitations": ["Files live in My Drive root (no folder organization this cycle — manual tidy item)."]
+    }
+  ],
+  "manual_review_queue": [
+    "DB-06 integration: PR to main, GitHub Pages publish, nav link for timeprice.html.",
+    "Linear X24-45 state transition once the cycle closes.",
+    "Re-sync Notion/Docs/Sheets mirrors if the repo report is amended.",
+    "Supabase realtime db_connected=false — confirm intentional before any relay feature relies on it.",
+    "Vercel relay env vars: values untouched this session; rotation ownership remains with the relay session."
+  ]
+}

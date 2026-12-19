@@ -1,0 +1,109 @@
+name: Player receipts page (S14)
+
+# Rebuilds docs/data/players.json — the player-level receipts document — from inputs
+# already committed by their own collectors:
+#   * data/game_logs/<league>/*.jsonl         OBSERVED official box scores
+#   * data/injuries/nba/reports.jsonl (+PDFs) OBSERVED official NBA injury-report revisions
+#   * docs/data/props_9of10.json              the live prop markets + published PROJECTION columns
+#   * docs/data/kalshi_sports.json            the LIVE demo capture (history, depth, jumps)
+#
+# Read-only with respect to the exchange: no credentials, no orders, no account access,
+# no network fetch of market data. Every row stays linked to its official source or blank
+# with a reason; no DraftKings price exists in this document (F-02 stays open).
+#
+# The data commit carries [skip ci]; the deploy is requested explicitly at the end and
+# pages.yml runs the full test suite before building, so a red tree cannot publish.
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"   # just after the twice-hourly capture + props board cadence
+  workflow_dispatch:
+
+concurrency:
+  group: player-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # to dispatch the Pages deploy after a data commit
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pytest + base requirements (the builder itself is stdlib)
+        run: python -m pip install --quiet "pytest>=8.0" -r requirements.txt
+
+      - name: Offline unit tests for the player receipts builder
+        run: python -m pytest tests/test_player_page.py -q
+
+      - name: Build the player receipts document from committed observations
+        run: python scripts/build_player_pages.py
+
+      - name: Validate the document (fail closed)
+        run: python scripts/build_player_pages.py --check
+
+      - name: Verify the committed document matches its recorded inputs
+        run: python scripts/build_player_pages.py --check-committed
+
+      - name: Install the headless browser harness
+        run: npm install --no-save --no-audit --no-fund jsdom
+
+      - name: The player page renders the fresh document cleanly
+        run: node tools/smoke_pages.mjs player.html
+
+      - name: Summarise (job log + step summary)
+        if: always()
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("docs/data/players.json")
+          if not p.exists():
+              print("no player receipts document written"); raise SystemExit(0)
+          d = json.loads(p.read_text())
+          c = d.get("counts", {})
+          print(f"### Player receipts — {d.get('generated_at')} ({d.get('data_class')})")
+          print()
+          print(f"- players: {c.get('players')} · on the prop slate: {c.get('players_on_slate')} · on the latest NBA injury report: {c.get('players_on_injury_report')}")
+          print(f"- game-log rows: {c.get('game_rows')} ({c.get('game_rows_played')} played · {c.get('dnp_rows')} DNP) · games referenced: {c.get('games_referenced')}")
+          print(f"- prop markets: {c.get('prop_markets')} · recorded price points: {c.get('prop_price_points')} · recorded jumps: {c.get('prop_jumps')}")
+          print(f"- injury-report revisions read: {c.get('nba_injury_report_revisions')} · timeline entries: {c.get('injury_timeline_entries')}")
+          PY
+
+      - name: Commit the document (only when it actually changed)
+        run: |
+          git config user.name "zencoryx-player-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/players.json
+          if git diff --cached --quiet; then
+            echo "player receipts document identical to the committed one; nothing to do"
+            exit 0
+          fi
+          git commit -m "data: player receipts rebuild $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} lost a race; retrying after rebase"
+            sleep $((attempt * 10))
+          done
+          echo "could not push after 3 attempts" >&2
+          exit 1
+
+      - name: Redeploy the site so the fresh document is what visitors see
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME}" && echo "dispatched pages.yml on ${GITHUB_REF_NAME}"
