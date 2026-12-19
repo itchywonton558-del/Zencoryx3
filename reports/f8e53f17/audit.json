@@ -1,0 +1,232 @@
+{
+  "base_commit": "b3ea8dd38e8225bb1ca9e73e65f345c48ac2515c",
+  "caveats": [
+    "game_log_aggregate_contract: empty lined surface is contract-consistent, but predates the current capture.",
+    "preregistration_inventory: seven lab definitions versus eight frozen files; S7 is separate and all hashes pass.",
+    "parallel_audit: PR #147 contains a separate read-only readiness audit; reconcile during final integration.",
+    "upstream_refresh: final rebased tree includes the 2026-12-18T03:03:39Z Kalshi capture; earlier capture read-backs are historical."
+  ],
+  "checks": {
+    "bet_surface_empty_and_gated": {
+      "detail": {
+        "picks": 0,
+        "publishable": false
+      },
+      "ok": true
+    },
+    "current_capture_league_coverage": {
+      "detail": {
+        "by_league": {
+          "nba": 2,
+          "ncaab-m": 0,
+          "ncaab-w": 0,
+          "ncaaf": 6,
+          "nfl": 12
+        },
+        "data_class": "LIVE",
+        "generated_at": "2026-12-18T03:03:39Z",
+        "markets": 20,
+        "note": "Committed artifact read-back only; no fresh external fetch by this session."
+      },
+      "ok": true
+    },
+    "game_log_aggregate_contract": {
+      "detail": {
+        "aggregate_games_rows": 0,
+        "aggregate_generated_at": "2026-12-18T02:07:00Z",
+        "aggregate_players": 0,
+        "caveat": "Empty lined surface is not missing raw logs; regenerate through the owning pipeline for current market coverage.",
+        "contract": "per-player and per-line rows for parsed player-prop markets; unmatched leagues are skipped",
+        "current_capture_generated_at": "2026-12-18T03:03:39Z",
+        "raw_rows": 10109
+      },
+      "ok": true
+    },
+    "no_robust_strategy_promoted": {
+      "detail": {
+        "strategies": 4,
+        "totals": {
+          "graded": 263,
+          "net_pnl_cents": -1712.03,
+          "open": 1415,
+          "promising": 0,
+          "robust": 0,
+          "roi": -0.10316,
+          "staked_cents": 16595.9,
+          "strategies": 4,
+          "trades": 1678
+        }
+      },
+      "ok": true
+    },
+    "paper_is_simulated": {
+      "detail": "SIMULATED",
+      "ok": true
+    },
+    "paper_roi_caveat_present": {
+      "detail": {
+        "graded_trades": 0,
+        "open_trades": 17,
+        "roi": -1.0
+      },
+      "ok": false
+    },
+    "preregistration_file_hashes": {
+      "detail": {
+        "cli_lab_definitions": 7,
+        "cli_lab_ids": [
+          "S0_null_control",
+          "S1_nine_of_ten",
+          "S2_minutes_redistribution",
+          "S3_b2b_road_fade",
+          "S4_rho_parlay_2leg",
+          "S5_disagreement_veto",
+          "S6_market_anchor_prior"
+        ],
+        "files": 8,
+        "note": "The CLI and site checker count different inventories; all eight frozen file hashes verify.",
+        "passed": 8,
+        "separate_morning_props_registration": "S7_props_two_estimator"
+      },
+      "ok": true
+    },
+    "props_dk_fields_blank_without_feed": {
+      "detail": {
+        "dk_price": [],
+        "edge": []
+      },
+      "ok": true
+    },
+    "props_rows_have_sources": {
+      "detail": {
+        "missing": []
+      },
+      "ok": true
+    },
+    "publishable_gates_have_provenance_and_value": {
+      "detail": {
+        "bad": []
+      },
+      "ok": true
+    },
+    "raw_nba_logs_have_official_source_and_hash": {
+      "detail": {
+        "bad": [],
+        "bad_count": 0,
+        "files": 57,
+        "note": "Every row has an NBA box-score source_url and a 64-character source_sha256; this is a local schema/provenance check, not a fresh fetch.",
+        "provenance_field": "source_sha256",
+        "rows": 10109
+      },
+      "ok": true
+    },
+    "result_rows_have_official_source_and_finals": {
+      "detail": {
+        "bad": [],
+        "rows": 390
+      },
+      "ok": true
+    },
+    "source_registry_count": {
+      "detail": {
+        "declared": 23,
+        "sources": 23
+      },
+      "ok": true
+    },
+    "source_validated_count": {
+      "detail": {
+        "computed": 12,
+        "declared": 12
+      },
+      "ok": true
+    },
+    "status_source_counts": {
+      "detail": {
+        "datasets_gated": 8,
+        "datasets_publishable": 1,
+        "injury_reports_stored": 20,
+        "lab_rows_simulated": 7,
+        "ledger_entries": 23,
+        "paper_trades": 17,
+        "picks_published": 0,
+        "projections_published": 0,
+        "sources_registered": 23,
+        "sources_validated": 12,
+        "strategies_preregistered": 8
+      },
+      "ok": true
+    },
+    "unverified_props_have_flags": {
+      "detail": {
+        "missing": []
+      },
+      "ok": true
+    },
+    "validated_sources_have_http_timestamp_hash": {
+      "detail": {
+        "missing": []
+      },
+      "ok": true
+    }
+  },
+  "decision": "NO_BET",
+  "errors": [
+    "paper_roi_caveat_present"
+  ],
+  "finding_ids": [
+    "F8-F04"
+  ],
+  "generated_at": "2026-12-18T03:16:51Z",
+  "note": "The paper_roi_caveat_present check is an intentional finding: zero graded trades with roi=-1.0 is not decision-safe. All other checks in this file passed; caveats are documented separately.",
+  "session": "arena-f8e53f17",
+  "status": "completed_with_findings",
+  "summary": {
+    "capture_leagues": {
+      "nba": 2,
+      "ncaab-m": 0,
+      "ncaab-w": 0,
+      "ncaaf": 6,
+      "nfl": 12
+    },
+    "capture_markets": 20,
+    "cli_lab_preregistrations": 7,
+    "paper graded_trades": 0,
+    "paper open_trades": 17,
+    "paper roi": -1.0,
+    "preregistration_files_passed": 8,
+    "props_rows": 8,
+    "raw_nba_log_files": 57,
+    "raw_nba_log_rows": 10109,
+    "result_rows": 390,
+    "sources": 23,
+    "validated_sources": 12
+  },
+  "verification": {
+    "check_site": {
+      "data_files": 27,
+      "data_links": 18,
+      "internal_links": 130,
+      "ledger_entries": 23,
+      "pages": 31,
+      "prereg_verified": 8,
+      "secret_scan_hits": 0
+    },
+    "focused_flagged_links": "4 passed",
+    "pages_observation": {
+      "api_status": "built",
+      "build_type": "legacy",
+      "checked_at": "2026-12-18T03:16:29Z",
+      "latest_build_commit": "b3ea8dd38e8225bb1ca9e73e65f345c48ac2515c",
+      "latest_build_status": "built",
+      "latest_probe_conclusion": "failure",
+      "latest_probe_run": 50215700164,
+      "note": "Build success is not content verification. The settings write remains denied; no Pages setting or workflow was changed."
+    },
+    "pages_probe_note": "Earlier green probe for b98b5a1; latest probe 50215700164 for b3ea8dd failed.",
+    "pages_probe_run": 50214932978,
+    "python": "651 passed + 15 subtests",
+    "relay": "27 passed",
+    "site_smoke": "31 pages passed"
+  }
+}
