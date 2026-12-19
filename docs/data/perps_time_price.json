@@ -1,6 +1,6 @@
 {
  "schema": "perps_time_price/1",
- "generated_at": "2026-12-18T23:54:55Z",
+ "generated_at": "2026-12-19T00:03:41Z",
  "data_class": "OBSERVED (recorded public Kalshi demo snapshots; descriptive research)",
  "note": "Time x price behavior of perp-style contracts (index/FX-at-hour/crypto/hourly demo futures/weather/gas). Nothing is imputed; missing stays missing. Not a track record and not betting advice.",
  "inputs": {

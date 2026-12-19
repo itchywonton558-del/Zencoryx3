@@ -1346,7 +1346,7 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
          "item": "Manual nba.com capture and game_logs archive disagree on 2 of 141 shared rows (REB only)",
          "detail": "Okoro 2026-11-18 REB 3 (archive) vs 0 (manual); Claxton 2026-11-28 REB 2 (archive) vs 1 (manual). Both values retained with status=unverified; points/assists agree everywhere and PTS-parity passes 141/141.",
          "next_step": "Re-fetch both box scores from the NBA official source and stamp a winner with sha256.",
-         "link": "morning.html", "blocks_merge": False},
+         "link": "morning-props.html", "blocks_merge": False},
         {"id": "F-XV3-4", "severity": "low", "area": "demo-trading",
          "item": "The Kalshi demo account is shared across sessions - other sessions' orders and fills interleave with this relay's reads",
          "detail": "Orders read-back on 2026-12-17 showed zen-* and DB8-* client_order_ids from other sessions (and a moving balance, 4988.62 -> 4992.62 dollars) alongside this relay's xv1:* namespace. Balance/positions gates therefore measure the combined account, and one session's fill can change another's available balance.",
