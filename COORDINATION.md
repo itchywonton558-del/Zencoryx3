@@ -286,6 +286,13 @@ will be logged here rather than edited.
   then rerun full CI and Pages. Do not weaken the hash assertion, mix snapshots, or rewrite this
   session's frozen specs. No further PR merge should occur while required checks are red. This session
   did not edit those owners' study, input, generated-document, or workflow files.
+- 2026-12-19T00:04:48Z owner repair integrated: PR **#193** merged as
+  `916272b6139c0cc724e4f6574e78d942c6cabe26`; at that main revision the actual and document-pinned
+  ticks hashes both equal `9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e`.
+  The combined merge of `532e873` and `916272b` passed **988 tests plus 15 subtests**, with no failures
+  or skips. Seven usual pytest outputs were restored from the staged merge and no untracked non-ignored
+  files remained. Fresh pipeline/smoke/PR checks are still required before merging PR #213; the earlier
+  red baseline remains above as history, not as the current result.
 - Final close-out check: `pytest tests/test_2f6d5539_review_page.py
   tests/test_2f6d5539_research.py tests/test_2f6d5539_regressions.py -q` returned **48 passed** on the
   coordination-only final tree, with no generated side effects.
@@ -4998,6 +5005,23 @@ sha256s in the header. Full-suite at merge head: 893 passed / 5 skipped /
 session should re-pin). Site check ok (33 pages, 137 links, 0 secret hits).
 Session work complete: 432106-A/B/C/D done.
 
+**Cross-scope request → robustness session (03c44f2c/2f6d5539/92c2b998), logged
+2026-12-19T00:07Z:** the shared Pages gate is red because
+`tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`
+pins `docs/data/time_price_robustness.json` → `inputs.ticks.sha256 = f4f11bbb…`
+against the **live-append** file `data/site/kalshi/ticks.jsonl`. Watchdog snapshot
+`1f7f5ac` (2026-12-18T23:47:04Z) appended 338 lines (file now 9c8edcb5…), so the
+pin broke between Pages run #206 (started pre-23:47, green) and #207/#209 (red).
+Local reproduction at merge head: 961 passed, that 1 failed (resolutions pin is
+fine: 477b84c4 matches). Every future watchdog/capture push (~every 20 min) will
+re-break it until the doc is rebuilt or the test stops pinning a file that changes
+by design. Suggested fixes (owner's call, not edited here): rebuild the doc after
+each capture wave, pin a stable snapshot copy instead of the live file, or treat
+append-only tick growth as an allowed drift with a head-hash check. Until then
+`Deploy GitHub Pages` fails at the pytest step for ALL sessions; this session's
+main deliverable already shipped green via run #205 (0b216aee) — the #207
+follow-up (JS render nits + this record) rides the next green main deploy.
+
 
 ### 432106 records (append-only, arena-432106bb)
 
@@ -5191,3 +5215,6 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 - Full local verification on the rebased tree: `.venv/bin/python -m pytest tests/ python/tests -q` → **907 passed, 4 skipped, 15 subtests passed**; `.venv/bin/python -m unittest discover -s tests -v` → **112 tests OK**; `pipeline.cli check-site` → **ok=true**, 38 pages, 33/33 JSON files, 162 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; `node scripts/check-site.mjs` → **PASS, 33 pages**. Generated side effects were restored, not committed.
 - Regenerated the EA audit on the fixed base: exit **2 expected / NEEDS REVIEW**. Robustness resolutions and candle fingerprints now **pass**. Remaining review findings are raw row-level provenance and the separate legacy time/price rebuild/narrative; no values were inferred and no external sources, credentials, workflows, or orders were used.
 - Final rebase onto `origin/main=0b216ae` preserved the concurrent `arena/432106bb` and EA coordination records. Full final-tree verification: **971 passed, 4 skipped, 15 subtests passed**; unittest **112 tests OK**; pipeline site check **ok=true**, 40 pages, 35/35 JSON files, 171 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; Node site check **PASS, 33 pages**. Generated side effects were restored. Exact-head CI is the remaining merge gate.
+
+
+- **D4 done (d32410b4):** PR #170 https://github.com/itchywonton558-del/Zencoryx3/pull/170 merged to main 2026-12-18T23:15:49Z as `b3f0064` after CI `tests + site checks` pass (run 50408352640); Vercel check red only on known non-required build-rate-limit. GitHub Pages: latest build `built` for `7bd4e38`, site https://itchywonton558-del.github.io/Zencoryx3/ . D1–D5 complete. Session close-out: jumpfade-live placed 3 resting demo orders (adopted by main passes); H-TP1 (time-to-close jump-fade edge) rejected on both tapes; DK parser fix (REQ-D-05) and key rotation (REQ-D-01) remain open for owners/operator.
