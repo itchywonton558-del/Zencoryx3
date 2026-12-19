@@ -1,0 +1,12 @@
+{
+  "schema": "daa00cc7/auth-result/v1",
+  "authentication_succeeded": true,
+  "run_id": 50412827304,
+  "workflow": "kalshi_readonly_auth.yml",
+  "ref": "main",
+  "observed_at": "2026-12-18T23:52:43Z",
+  "evidence": "The exact dispatched run was watched with gh run watch --exit-status; the watcher exited 0 after the GET-only authentication step and job succeeded. The workflow script returns zero only for a 2xx response.",
+  "source_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412827304",
+  "secret_values_included": false,
+  "account_fields_included": false
+}
