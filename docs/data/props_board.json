@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T01:30:32Z",
+ "generated_at": "2026-12-19T02:01:23Z",
  "surface": "projection",
  "publishable_as_bet": false,
  "note": "Projection surface only. The bet surface (docs/data/picks.json) stays gated: this board never mixes the two.",

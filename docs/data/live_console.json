@@ -1,6 +1,6 @@
 {
  "schema": "live_console/1",
- "generated_at": "2026-12-19T01:30:40Z",
+ "generated_at": "2026-12-19T02:01:25Z",
  "capture_generated_at": "2026-12-19T01:29:57Z",
  "capture_data_class": "LIVE",
  "capture_environment": "demo",
@@ -28,7 +28,7 @@
   {
    "label": "props_board",
    "file": "docs/data/props_board.json",
-   "sha256": "0ea4ecb79bc56cdae00a852ab33697515fcf178a6b6cc27cb60c5b503643e72e",
+   "sha256": "ddd8430dd2e7d120e5d2c7a56bab8c9727b710be038a8302ef30616eef6d22bd",
    "present": true
   }
  ],
@@ -106164,7 +106164,7 @@
   "trade_rows_total": 88
  },
  "props_gate": {
-  "generated_at": "2026-12-19T01:30:32Z",
+  "generated_at": "2026-12-19T02:01:23Z",
   "publishable_as_bet": false,
   "counts": {
    "prop_markets": 32,
