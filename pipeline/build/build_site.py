@@ -1312,6 +1312,49 @@ def build_flagged(sources_reg: dict[str, Any]) -> dict[str, Any]:
                       "workflow to artifact uploads.",
          "link": "https://github.com/itchywonton558-del/Zencoryx3/blob/main/.github/workflows/refresh.yml",
          "blocks_merge": False},
+        # F-DB44294E-1..4 (session arena/db44294e, 2026-12-18): time-price
+        # study irregularities — published here so `pipeline.cli build` keeps
+        # them (hand-edits to docs/data/flagged.json are dropped on rebuild).
+        {"id": "F-DB44294E-1", "severity": "medium", "area": "data",
+         "item": "data/demo/trades.jsonl marks 53 no_fill rows settled:true with pnl 0",
+         "detail": "Reading the `settled` flag alone overstates fills 14x (10 rejected rows "
+                   "also carry pnl 0). The time-price study reports the full status taxonomy "
+                   "(53 no_fill / 10 rejected / 5 resting / 4 settled) instead. No file was "
+                   "edited — the demo runner is owned by another session.",
+         "next_step": "Fix the runner's settled flag for non-settled statuses, or make every "
+                      "consumer branch on status rather than settled; then re-run the study "
+                      "taxonomy check.",
+         "link": "timeprice.html", "blocks_merge": False},
+        {"id": "F-DB44294E-2", "severity": "low", "area": "data",
+         "item": "Time-price report F6 by-hour jump rates were never re-verified against the final JSON",
+         "detail": "The by-hour table in reports/timeprice-2026-12-18-db44294e.md (17Z 21.9%, "
+                   "18Z 10.3%, 05Z 8.6%, 04Z 7.0%) was computed before the final artifact "
+                   "regeneration and is marked suspect in the report itself. The headline "
+                   "time-to-close findings were all re-verified against docs/data/timeprice.json.",
+         "next_step": "Recompute the by-hour table from the committed JSON and amend the report, "
+                      "or drop F6 until recomputed.",
+         "link": "timeprice.html", "blocks_merge": False},
+        {"id": "F-DB44294E-3", "severity": "medium", "area": "ci",
+         "item": "demo_cycle jumpfade-dry dispatch fails closed at 'Commit outputs' under push contention",
+         "detail": "Run 50410002878 (2026-12-18T23:24Z): the dry computation completed but the "
+                   "commit step hit a rebase conflict against main (~1 commit/min across parallel "
+                   "sessions) and pushed nothing — 'local outputs preserved, nothing pushed'. "
+                   "Infrastructure failure, not a strategy signal; the failure record is kept at "
+                   "data/demo_exec/db44294e_demo_cycle_jumpfade_dry.json.",
+         "next_step": "Retry the dispatch when contention is lower; longer-term, give the workflow "
+                      "a rebase-with-retry loop (workflow edit is out of this session's scope — "
+                      "request logged in COORDINATION.md).",
+         "link": "coordination.html", "blocks_merge": False},
+        {"id": "F-DB44294E-4", "severity": "low", "area": "infra",
+         "item": "Supabase realtime service reports db_connected=false",
+         "detail": "Health check 2026-12-18 (project zencoryx-kalshi-demo): db/rest/auth/storage "
+                   "ACTIVE_HEALTHY, realtime healthy but db_connected=false and "
+                   "replication_connected=false — no replication slot is active. Informational "
+                   "today; any future feature that relies on realtime change events would fail "
+                   "silently.",
+         "next_step": "Confirm no realtime feature is pending; if one lands, enable replication "
+                      "and re-run get_project_health.",
+         "link": "limitations.html", "blocks_merge": False},
         # F-XV3-1..4 (session arena-561458a0, 2026-12-17): these rows were
         # hand-added to docs/data/flagged.json but missing from this generator,
         # so every `pipeline.cli build` silently dropped them (34 -> 30 items,
