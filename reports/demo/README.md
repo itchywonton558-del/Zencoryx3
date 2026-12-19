@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-19T00:10:15Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-19T00:12:05Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -9,7 +9,7 @@ Generated: 2026-12-19T00:10:15Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
 | Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
 | Balance | 4981.9658 (498196¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | 1291¢ | same |
+| Portfolio value | 1314¢ | same |
 
 ## Trades
 
