@@ -92,6 +92,11 @@ was still queued at claim time and is not preclaimed.
   DAA review 8 tables/96 rows; relay 15/15, tracker and ledger 23/23 passed. Audit remains **8/5/2**, 13
   static findings across 38 workflows. Nine full-suite + 18 final-site generated side effects restored by
   status sets; focused lineage repassed. Hosted exact-final-head CI/merge/Pages still pending observation.
+- 2026-12-19T00:19:56Z: final pre-push `git pull --rebase origin arena/daa00cc7-zencoryx3` attempted to
+  linearize/replay 55 main-side non-merge commits because remote Arena `1a04692` predates the new merge
+  commits; it stopped on `COORDINATION.md` at `3987f0c`, already an ancestor of HEAD. Rebase aborted with
+  HEAD `805aebb` unchanged and both sides preserved. Remote `1a04692` was verified as an ancestor; resolution
+  is a fast-forward push without replay/discard, not a conflict takeover. Hosted CI after that push is pending.
 
 ## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
 
