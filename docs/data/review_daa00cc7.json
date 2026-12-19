@@ -2,8 +2,8 @@
   "schema": "zencoryx.daa00cc7.audit/v1",
   "session": "arena-daa00cc7",
   "branch": "arena/daa00cc7-zencoryx3",
-  "generated_at": "2026-12-18T23:59:10Z",
-  "source_commit": "da218cbbe1d2d4a0db31624f3e00f5edc93c1899",
+  "generated_at": "2026-12-19T00:08:45Z",
+  "source_commit": "75810798cc32a13f2f165e0abaf92897de93c662",
   "data_class": "OBSERVED",
   "mode": "GATED",
   "publishable": false,
@@ -46,33 +46,33 @@
       "publishable": false,
       "rows": 0,
       "generated_at": "2026-12-18T02:06:59Z",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/projections.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/projections.json"
     },
     "morning_research": {
       "bets": 0,
       "conditional": 1,
       "parlays": 5,
       "generated_at": "2026-12-18T23:36:09Z",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/morning_props.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/morning_props.json"
     },
     "bet": {
       "publishable": false,
       "rows": 0,
       "generated_at": "2026-12-18T02:06:59Z",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/picks.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/picks.json"
     }
   },
   "demo_artifact": {
-    "generated_at": "2026-12-18T23:42:32Z",
+    "generated_at": "2026-12-18T23:56:56Z",
     "data_class": "OBSERVED",
-    "trades_total": 84,
-    "settled_total": 4,
+    "trades_total": 88,
+    "settled_total": 6,
     "gate_min_settled": 200,
-    "gate_status": "insufficient sample (4/200)",
-    "open_total": 2,
-    "resting_rows": 13,
+    "gate_status": "insufficient sample (6/200)",
+    "open_total": 4,
+    "resting_rows": 11,
     "account_verified": false,
-    "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
+    "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
     "note": "Committed historical artifact; not refreshed account state and not profitability evidence."
   },
   "test_evidence": {
@@ -92,7 +92,7 @@
         "actual_sha256": "9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e"
       }
     ],
-    "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/tests/test_time_price_robustness.py",
+    "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/tests/test_time_price_robustness.py",
     "note": "Executed local baseline on the recorded commit; generated side effects were restored. Not a GitHub Actions result."
   },
   "checks": [
@@ -103,19 +103,19 @@
       "severity": "high",
       "observed": {
         "unqualified_no_demo_orders_claim_found": true,
-        "committed_trade_rows": 84,
-        "committed_rows_with_order_id": 72,
-        "summary_trades_total": 84,
-        "summary_generated_at": "2026-12-18T23:42:32Z",
+        "committed_trade_rows": 88,
+        "committed_rows_with_order_id": 76,
+        "summary_trades_total": 88,
+        "summary_generated_at": "2026-12-18T23:56:56Z",
         "summary_data_class": "OBSERVED"
       },
       "expected": "Operational documentation must be scoped by tree/date and must not deny recorded order IDs.",
       "recommendation": "Update or qualify the README through its owner; preserve the historical artifact and do not infer current account state.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/README.md",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/README.md",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/README.md",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/trades.jsonl"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/README.md",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/trades.jsonl"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -126,7 +126,7 @@
       "severity": "medium",
       "observed": {
         "stated_pages": 20,
-        "actual_top_level_docs_html": 40,
+        "actual_top_level_docs_html": 41,
         "claim_found": true,
         "count_scope": "shared docs universe; only arena-daa00cc7 outputs excluded to prevent self-reference",
         "excluded_session_outputs": [
@@ -137,10 +137,10 @@
       },
       "expected": "A current count claim must equal the number of top-level docs/*.html files or be explicitly historical/scoped.",
       "recommendation": "Replace hard-coded counts with generated status or label the count as a historical scaffold.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/README.md",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/README.md",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/README.md",
-        "https://github.com/itchywonton558-del/Zencoryx3/tree/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/README.md",
+        "https://github.com/itchywonton558-del/Zencoryx3/tree/75810798cc32a13f2f165e0abaf92897de93c662/docs/"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -150,12 +150,12 @@
       "status": "fail",
       "severity": "high",
       "observed": {
-        "artifact_checked_at": "2026-12-18T23:13:38Z",
+        "artifact_checked_at": "2026-12-18T23:45:42Z",
         "artifact_ok": true,
         "artifact_pages": 33,
-        "actual_pages": 40,
-        "artifact_data_files": 29,
-        "actual_data_files": 35,
+        "actual_pages": 41,
+        "artifact_data_files": 30,
+        "actual_data_files": 37,
         "count_scope": "shared docs universe; only arena-daa00cc7 outputs excluded to prevent self-reference",
         "excluded_session_outputs": [
           "data/review/daa00cc7/audit.json",
@@ -165,11 +165,11 @@
       },
       "expected": "A saved ok artifact must describe the same page/data universe or be labeled as an older snapshot.",
       "recommendation": "Regenerate and atomically commit the site-check artifact after integrating new pages/data; historical ok is not current proof.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/artifacts/site_check.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/artifacts/site_check.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/artifacts/site_check.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/tree/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/",
-        "https://github.com/itchywonton558-del/Zencoryx3/tree/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/artifacts/site_check.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/tree/75810798cc32a13f2f165e0abaf92897de93c662/docs/",
+        "https://github.com/itchywonton558-del/Zencoryx3/tree/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -180,12 +180,12 @@
       "severity": "high",
       "observed": {
         "prior_snapshot": "2026-12-18T01:28:36Z",
-        "current_generated_at": "2026-12-18T23:28:21Z",
+        "current_generated_at": "2026-12-18T23:48:46Z",
         "differences": [
           {
             "field": "replay_trades",
             "prior": 1457,
-            "current": 2245
+            "current": 2358
           },
           {
             "field": "replay_graded",
@@ -195,7 +195,7 @@
           {
             "field": "replay_open",
             "prior": 1194,
-            "current": 1971
+            "current": 2084
           },
           {
             "field": "replay_net_pnl_cents",
@@ -214,10 +214,10 @@
       },
       "expected": "Historical snapshots must be labeled; current decisions must use the latest pinned input fingerprint.",
       "recommendation": "Keep the earlier report as history and regenerate decision-readiness from current pinned inputs before reuse; do not rewrite frozen strategies after seeing outcomes.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/decision_readiness_2026-12-18.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/decision_readiness_2026-12-18.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/decision_readiness_2026-12-18.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/marketlab/report.json"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/decision_readiness_2026-12-18.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/marketlab/report.json"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -259,10 +259,10 @@
       },
       "expected": "Derived console must identify the exact capture and preserve its published counts.",
       "recommendation": "Rebuild the console atomically from the current capture; do not mix captures or silently carry forward derived demo fields.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/kalshi_sports.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/kalshi_sports.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/kalshi_sports.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/live_console.json"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/kalshi_sports.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/live_console.json"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -281,7 +281,7 @@
             "expected_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
             "actual_sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
             "match": true,
-            "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/marketlab/resolutions.json"
+            "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/marketlab/resolutions.json"
           },
           {
             "name": "ticks",
@@ -289,15 +289,15 @@
             "expected_sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
             "actual_sha256": "9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e",
             "match": false,
-            "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/site/kalshi/ticks.jsonl"
+            "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/site/kalshi/ticks.jsonl"
           }
         ]
       },
       "expected": "Every declared input SHA-256 must match the bytes used for the published document.",
       "recommendation": "Preserve the original raw inputs or regenerate through the owning study with a new frozen preflight; never rewrite thresholds after outcomes.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/time_price_robustness.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/time_price_robustness.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/time_price_robustness.json"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/time_price_robustness.json"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -307,30 +307,30 @@
       "status": "pass",
       "severity": "info",
       "observed": {
-        "row_count": 84,
-        "summary_trades_total": 84,
+        "row_count": 88,
+        "summary_trades_total": 88,
         "status_counts": {
-          "filled": 2,
-          "no_fill": 53,
+          "filled": 4,
+          "no_fill": 55,
           "rejected": 12,
-          "resting": 13,
-          "settled": 4
+          "resting": 11,
+          "settled": 6
         },
-        "settled_rows": 4,
-        "summary_settled_total": 4,
-        "computed_settled_pnl_usd": "0.14",
-        "summary_net_pnl_usd_settled": "0.14",
-        "computed_positive_pnl_rows": 3,
-        "summary_won": 3,
+        "settled_rows": 6,
+        "summary_settled_total": 6,
+        "computed_settled_pnl_usd": "0.39",
+        "summary_net_pnl_usd_settled": "0.39",
+        "computed_positive_pnl_rows": 4,
+        "summary_won": 4,
         "account_verified": false,
         "note": "Local arithmetic over a committed historical artifact only; not a current account statement or profitability proof."
       },
       "expected": "Row count, settled count, net and win count must reconcile exactly; account verification remains separate.",
       "recommendation": "Reconcile order/fill/settlement IDs to fresh read-only account endpoints before using performance for promotion.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/trades.jsonl",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/trades.jsonl",
         "https://external-api.demo.kalshi.co/trade-api/v2"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
@@ -341,18 +341,18 @@
       "status": "review",
       "severity": "high",
       "observed": {
-        "summary_open_total": 2,
-        "filled_rows": 2,
-        "resting_rows": 13,
+        "summary_open_total": 4,
+        "filled_rows": 4,
+        "resting_rows": 11,
         "filled_plus_resting": 15,
-        "summary_filled_or_open": 6
+        "summary_filled_or_open": 10
       },
       "expected": "The canonical open-order definition must state whether resting orders are included and reconcile to the account.",
       "recommendation": "Document the field semantics and reconcile resting orders independently; do not silently treat requested/resting size as filled size.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/trades.jsonl"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/trades.jsonl"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -362,18 +362,18 @@
       "status": "pass",
       "severity": "info",
       "observed": {
-        "settled_total": 4,
+        "settled_total": 6,
         "gate_min_settled": 200,
-        "gate_status": "insufficient sample (4/200)",
+        "gate_status": "insufficient sample (6/200)",
         "strategy_id": "kalshi_jump_reversion_v2",
-        "generated_at": "2026-12-18T23:42:32Z",
+        "generated_at": "2026-12-18T23:56:56Z",
         "data_class": "OBSERVED"
       },
       "expected": "A small or unreconciled sample must not be promoted as a robust profitable strategy.",
       "recommendation": "Place no new order from this audit; require the frozen sample, robustness, cost, fill and reconciliation gates first.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -400,9 +400,9 @@
       },
       "expected": "Credentialed workflows must use protected refs, immutable checkouts, minimal secret scope and explicit order gates.",
       "recommendation": "Route each finding to its workflow owner; verify GitHub branch/environment protection and deployed runtime before changing execution.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/tree/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/tree/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/tree/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/",
+        "https://github.com/itchywonton558-del/Zencoryx3/tree/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/",
         "https://docs.github.com/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
@@ -425,10 +425,10 @@
       },
       "expected": "Main-only, contents:read, one signed GET, timeout, redirects disabled, and no order path.",
       "recommendation": "Preserve this boundary; consolidate duplicate auth workflows only after equivalent tests and protected-ref review.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_readonly_auth.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_readonly_auth.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_readonly_auth.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_readonly_auth_check.py",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_readonly_auth.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_readonly_auth_check.py",
         "https://docs.kalshi.com/getting_started/api_keys"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
@@ -460,10 +460,10 @@
       },
       "expected": "Signed demo requests must refuse redirects so custom authentication headers cannot be replayed by client redirect handling.",
       "recommendation": "Set allow_redirects=False on every signed request, reject 3xx explicitly, and consolidate duplicate auth clients through the owning session.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_auth_check.py",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_auth_check.py",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_auth_check.py",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_auth_check.py",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml",
         "https://docs.kalshi.com/getting_started/api_keys"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
@@ -486,10 +486,10 @@
       },
       "expected": "Report only whether authentication succeeded, linked to the exact run; never include secret or account values.",
       "recommendation": "Preserve the run link and success/failure only; authentication does not establish key rotation, strategy edge or profitability.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/daa00cc7/auth_result.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/daa00cc7/auth_result.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/daa00cc7/auth_result.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_readonly_auth.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/daa00cc7/auth_result.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_readonly_auth.yml"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -503,29 +503,29 @@
           "publishable": false,
           "rows": 0,
           "generated_at": "2026-12-18T02:06:59Z",
-          "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/projections.json"
+          "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/projections.json"
         },
         "morning_research": {
           "bets": 0,
           "conditional": 1,
           "parlays": 5,
           "generated_at": "2026-12-18T23:36:09Z",
-          "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/morning_props.json"
+          "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/morning_props.json"
         },
         "bet": {
           "publishable": false,
           "rows": 0,
           "generated_at": "2026-12-18T02:06:59Z",
-          "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/picks.json"
+          "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/picks.json"
         }
       },
       "expected": "Projection/research output and bet output stay separate; this audit publishes no bet.",
       "recommendation": "Keep the bet surface gated until fresh official inputs, verified prices, frozen validation and settlement evidence all pass.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/projections.json",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/projections.json",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/projections.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/morning_props.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/picks.json"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/projections.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/morning_props.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/picks.json"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     },
@@ -542,63 +542,63 @@
       },
       "expected": "Every required input must be available, parseable and hashed from the same bytes used by the audit.",
       "recommendation": "Leave affected values blank and flagged; restore or recapture the exact input rather than inferring it.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/432106bb_timeprice.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/432106bb_timeprice.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/432106bb_timeprice.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_discover.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_pdf_layout.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_shapes.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_srcprobe.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/bd3765a1-relay.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/capture_dependents_audit.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/ci.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/daily-preflight.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/daily.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/data_refresh.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_cycle.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_live.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/dk_date_probe.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/dk_probe.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/e6a93597-relay.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/edgeboard.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/ee229337_relay_probe.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_readonly_auth.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_sports.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/legacy-validate.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/marketlab.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/multi_web_collect.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/nba_web_collect.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/ncaab_line_research.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/pages.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/pages_probe.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/props_board.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/props_morning.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/refresh.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/relay_capture.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/snapshot_watchdog.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/time_price.yml",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/README.md",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/artifacts/site_check.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/trades.jsonl",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/marketlab/report.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/marketlab/resolutions.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/daa00cc7/auth_result.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/daa00cc7/baseline_tests.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/decision_readiness_2026-12-18.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/site/kalshi/ticks.jsonl",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/kalshi_sports.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/live_console.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/morning_props.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/picks.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/projections.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/time_price_robustness.json",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/audit_daa00cc7.py",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_auth_check.py",
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_readonly_auth_check.py"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/432106bb_timeprice.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_discover.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_pdf_layout.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_shapes.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_srcprobe.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/bd3765a1-relay.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/capture_dependents_audit.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/ci.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/daily-preflight.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/daily.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/data_refresh.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_cycle.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_live.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/dk_date_probe.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/dk_probe.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/e6a93597-relay.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/edgeboard.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/ee229337_relay_probe.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_readonly_auth.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_sports.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/legacy-validate.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/marketlab.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/multi_web_collect.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/nba_web_collect.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/ncaab_line_research.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/pages.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/pages_probe.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/props_board.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/props_morning.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/refresh.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/relay_capture.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/snapshot_watchdog.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/time_price.yml",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/README.md",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/artifacts/site_check.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/trades.jsonl",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/marketlab/report.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/marketlab/resolutions.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/daa00cc7/auth_result.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/daa00cc7/baseline_tests.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/decision_readiness_2026-12-18.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/site/kalshi/ticks.jsonl",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/kalshi_sports.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/live_console.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/morning_props.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/picks.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/projections.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/time_price_robustness.json",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/audit_daa00cc7.py",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_auth_check.py",
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_readonly_auth_check.py"
       ],
       "value_origin": "committed bytes + reproducible local arithmetic"
     }
@@ -629,9 +629,9 @@
       },
       "expected": "Credentialed manual dispatch must be restricted to a protected ref or environment.",
       "recommendation": "Add an explicit protected-main/environment guard and pin checkout to the reviewed commit; verify branch protection externally.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml"
       ]
     },
     {
@@ -659,9 +659,9 @@
       },
       "expected": "Secrets should be scoped only to steps that require them.",
       "recommendation": "Move secret env blocks from job level to the minimal authenticated step; keep tests/builds credential-free.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml"
       ]
     },
     {
@@ -689,9 +689,9 @@
       },
       "expected": "Automated order-capable credentialed workflows need explicit frozen gates, kill switch, idempotency and fill reconciliation.",
       "recommendation": "Keep demo-only scope; prove strategy gates and account reconciliation before automation and retain a credential-free kill switch.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml"
       ]
     },
     {
@@ -719,9 +719,9 @@
       },
       "expected": "Credentialed manual dispatch must be restricted to a protected ref or environment.",
       "recommendation": "Add an explicit protected-main/environment guard and pin checkout to the reviewed commit; verify branch protection externally.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_cycle.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_cycle.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_cycle.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_cycle.yml"
       ]
     },
     {
@@ -749,9 +749,9 @@
       },
       "expected": "Credentialed execution must check out the reviewed immutable SHA, not a movable branch name.",
       "recommendation": "Pin actions/checkout to github.sha or a reviewed full commit SHA and prevent branch-tip substitution before secret use.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_cycle.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_cycle.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_cycle.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_cycle.yml"
       ]
     },
     {
@@ -781,9 +781,9 @@
       },
       "expected": "Credentialed manual dispatch must be restricted to a protected ref or environment.",
       "recommendation": "Add an explicit protected-main/environment guard and pin checkout to the reviewed commit; verify branch protection externally.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml"
       ]
     },
     {
@@ -813,9 +813,9 @@
       },
       "expected": "Credentialed execution must check out the reviewed immutable SHA, not a movable branch name.",
       "recommendation": "Pin actions/checkout to github.sha or a reviewed full commit SHA and prevent branch-tip substitution before secret use.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml"
       ]
     },
     {
@@ -845,9 +845,9 @@
       },
       "expected": "Automated order-capable credentialed workflows need explicit frozen gates, kill switch, idempotency and fill reconciliation.",
       "recommendation": "Keep demo-only scope; prove strategy gates and account reconciliation before automation and retain a credential-free kill switch.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml"
       ]
     },
     {
@@ -876,9 +876,9 @@
       },
       "expected": "Credentialed manual dispatch must be restricted to a protected ref or environment.",
       "recommendation": "Add an explicit protected-main/environment guard and pin checkout to the reviewed commit; verify branch protection externally.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/e6a93597-relay.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/e6a93597-relay.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/e6a93597-relay.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/e6a93597-relay.yml"
       ]
     },
     {
@@ -905,9 +905,9 @@
       },
       "expected": "Credentialed manual dispatch must be restricted to a protected ref or environment.",
       "recommendation": "Add an explicit protected-main/environment guard and pin checkout to the reviewed commit; verify branch protection externally.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml"
       ]
     },
     {
@@ -934,9 +934,9 @@
       },
       "expected": "Secrets should be scoped only to steps that require them.",
       "recommendation": "Move secret env blocks from job level to the minimal authenticated step; keep tests/builds credential-free.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml"
       ]
     },
     {
@@ -964,9 +964,9 @@
       },
       "expected": "Credentialed manual dispatch must be restricted to a protected ref or environment.",
       "recommendation": "Add an explicit protected-main/environment guard and pin checkout to the reviewed commit; verify branch protection externally.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/refresh.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/refresh.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/refresh.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/refresh.yml"
       ]
     },
     {
@@ -994,9 +994,9 @@
       },
       "expected": "Secrets should be scoped only to steps that require them.",
       "recommendation": "Move secret env blocks from job level to the minimal authenticated step; keep tests/builds credential-free.",
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/refresh.yml",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/refresh.yml",
       "source_urls": [
-        "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/refresh.yml"
+        "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/refresh.yml"
       ]
     }
   ],
@@ -1006,385 +1006,385 @@
       "sha256": "094420241896175dc80517668b468476391070b32d669d3b7d940547b3abd287",
       "bytes": 1703,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/432106bb_timeprice.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/432106bb_timeprice.yml"
     },
     {
       "path": ".github/workflows/arena_discover.yml",
       "sha256": "e3d83b1745fc71628c4e8d4fecd7dd18843c9eb9243679ddbc8c8941212942dd",
       "bytes": 1534,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_discover.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_discover.yml"
     },
     {
       "path": ".github/workflows/arena_pdf_layout.yml",
       "sha256": "40e025e353e694fd4d8b8137cd56fa031ad1de10de51672dd443bc1f23d3edd2",
       "bytes": 1110,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_pdf_layout.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_pdf_layout.yml"
     },
     {
       "path": ".github/workflows/arena_shapes.yml",
       "sha256": "a196009fe7c247a1c1eb48de41a8a2316a1e3eed54c51d108c9d5acdf180f8c2",
       "bytes": 1396,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_shapes.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_shapes.yml"
     },
     {
       "path": ".github/workflows/arena_srcprobe.yml",
       "sha256": "295f10b03a2061cb90684becdf90512436e9a3a427c01fdc5065d57d0a4427ed",
       "bytes": 2973,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/arena_srcprobe.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/arena_srcprobe.yml"
     },
     {
       "path": ".github/workflows/bd3765a1-relay.yml",
       "sha256": "6ad193e9dc166637cf1a2ed6771e8e5f9b40d1ad70b5e2d1d26491553182d67d",
       "bytes": 2477,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/bd3765a1-relay.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/bd3765a1-relay.yml"
     },
     {
       "path": ".github/workflows/capture_dependents_audit.yml",
       "sha256": "a1edbbd4767e9b867fe3e62e0edd7da231fb4b19154049bd5bf512cd90dc9452",
       "bytes": 865,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/capture_dependents_audit.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/capture_dependents_audit.yml"
     },
     {
       "path": ".github/workflows/ci.yml",
       "sha256": "c1d289fa98553a7e618b18ee448fdf58723dc1c3c76881b885da7f5f365fe9ff",
       "bytes": 3316,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/ci.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/ci.yml"
     },
     {
       "path": ".github/workflows/daily-preflight.yml",
       "sha256": "2cf2f95086d18b4622621a7275602fd282a5e770f6f02533ffb6eb6dad3362a8",
       "bytes": 551,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/daily-preflight.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/daily-preflight.yml"
     },
     {
       "path": ".github/workflows/daily.yml",
       "sha256": "ee360ed8fca790c367c5a03f99e624cd6b425c7f9f92a549fb57553dd168bfe1",
       "bytes": 1546,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/daily.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/daily.yml"
     },
     {
       "path": ".github/workflows/data_refresh.yml",
       "sha256": "a0c08810a3bd5724c745a9824ec13153c79a2e800d36639199975f110ed76eaf",
       "bytes": 1899,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/data_refresh.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/data_refresh.yml"
     },
     {
       "path": ".github/workflows/demo-paper.yml",
       "sha256": "cd67bc141aae65dd0888d970abdd0ba054d68ba9622fc541c1f83b83204fdf93",
       "bytes": 4415,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo-paper.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo-paper.yml"
     },
     {
       "path": ".github/workflows/demo_cycle.yml",
       "sha256": "a17ef5d7ea4ee48cff88e4e8f2e9bbfb2041c1edfd81cf74c5a1083decbf9b5f",
       "bytes": 6735,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_cycle.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_cycle.yml"
     },
     {
       "path": ".github/workflows/demo_live.yml",
       "sha256": "c9162329417a4be0dd8dac57731676357b27cf9e591c48b9beccfe8fab904394",
       "bytes": 1617,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_live.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_live.yml"
     },
     {
       "path": ".github/workflows/demo_trades.yml",
       "sha256": "553e781c99a0c40c9c4264129464c41b6b540362ca15e93a64f931fd12353e70",
       "bytes": 6700,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/demo_trades.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/demo_trades.yml"
     },
     {
       "path": ".github/workflows/dk_date_probe.yml",
       "sha256": "abffff751d2ab9dcedc63c4751d073e82b99affa8c58373f555dce236d1be087",
       "bytes": 3301,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/dk_date_probe.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/dk_date_probe.yml"
     },
     {
       "path": ".github/workflows/dk_probe.yml",
       "sha256": "bb5b7db8617c386861638301d61b36c05301a79cfb0b6aa8b18b7cfd6d99b4e4",
       "bytes": 3805,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/dk_probe.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/dk_probe.yml"
     },
     {
       "path": ".github/workflows/e6a93597-relay.yml",
       "sha256": "b7fbb78a0a8ecf4692b891eb5a1dfecc893c6106d1f834cb0552b865e308297f",
       "bytes": 16165,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/e6a93597-relay.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/e6a93597-relay.yml"
     },
     {
       "path": ".github/workflows/edgeboard.yml",
       "sha256": "85ab829a109a41031a27e3526cb189cd483ee23386cea8d6f1f617cac5f55458",
       "bytes": 3559,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/edgeboard.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/edgeboard.yml"
     },
     {
       "path": ".github/workflows/ee229337_relay_probe.yml",
       "sha256": "96da70868cc93b43237d570630139cb99d01104b11f220963c7166e0a6b4c80e",
       "bytes": 3993,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/ee229337_relay_probe.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/ee229337_relay_probe.yml"
     },
     {
       "path": ".github/workflows/kalshi_auth_check.yml",
       "sha256": "6f49021fe1a7b0f6f13054952ca56caeaba35e95aba57ccc0ef1d2b3ceea9c37",
       "bytes": 1179,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_auth_check.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_auth_check.yml"
     },
     {
       "path": ".github/workflows/kalshi_readonly_auth.yml",
       "sha256": "3b433a5d5aa4828ab20cbc4aeadd02c42e1859de28962dd6615cf8bd606d883b",
       "bytes": 1005,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_readonly_auth.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_readonly_auth.yml"
     },
     {
       "path": ".github/workflows/kalshi_sports.yml",
       "sha256": "0a9dad9970903d22afd5cbe054d492e30cb016fb41a7df8dbb45463b82c8cfd0",
       "bytes": 7288,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/kalshi_sports.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/kalshi_sports.yml"
     },
     {
       "path": ".github/workflows/legacy-validate.yml",
       "sha256": "ed921f49a311fc8cf5ecaa51482ab04c7b4f2672700e6faf5c9785f89bc47e60",
       "bytes": 1073,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/legacy-validate.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/legacy-validate.yml"
     },
     {
       "path": ".github/workflows/marketlab.yml",
       "sha256": "f11d164fd47c92a5bc8fb2249534bdcb38f3b9034d4ca93a6cb91f135f48093b",
       "bytes": 2822,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/marketlab.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/marketlab.yml"
     },
     {
       "path": ".github/workflows/multi_web_collect.yml",
       "sha256": "d377b9b3f7362a42d595c24a3d2da49ac0a7227ca558ac96f8063b0ce077a977",
       "bytes": 9363,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/multi_web_collect.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/multi_web_collect.yml"
     },
     {
       "path": ".github/workflows/nba_web_collect.yml",
       "sha256": "f9d15b3ef2e9197182f12944b6046dde1a834faab4a584e738fc277a10dd4a91",
       "bytes": 3464,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/nba_web_collect.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/nba_web_collect.yml"
     },
     {
       "path": ".github/workflows/ncaab_line_research.yml",
       "sha256": "a81c60da4693f7b1bccecfe52602be474aaa82b1205080b76263b89a622e9c8b",
       "bytes": 1944,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/ncaab_line_research.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/ncaab_line_research.yml"
     },
     {
       "path": ".github/workflows/pages.yml",
       "sha256": "efa28c1fbffd523adf6865d9f9dbd6a8ca549f8bba3a77cb03b2e5b0e55d938d",
       "bytes": 3283,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/pages.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/pages.yml"
     },
     {
       "path": ".github/workflows/pages_probe.yml",
       "sha256": "39c1a5eac9698b645deb1af4fee3f4ef95f68346e8161af4a249ca836cb0f2dc",
       "bytes": 3604,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/pages_probe.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/pages_probe.yml"
     },
     {
       "path": ".github/workflows/props_board.yml",
       "sha256": "d7fe0ebedfb1a8bb84332a8709b389fa3db19703998df994a9074092e0aee892",
       "bytes": 5115,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/props_board.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/props_board.yml"
     },
     {
       "path": ".github/workflows/props_morning.yml",
       "sha256": "e8658b486bf8117e74b0e580d10557ec4662fb2c83476342d789dc9416d5308e",
       "bytes": 7991,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/props_morning.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/props_morning.yml"
     },
     {
       "path": ".github/workflows/refresh.yml",
       "sha256": "f5682af6482b37c1d6f1dfec99443e813b8581eda3f1e46471ea384d6ac9c3d7",
       "bytes": 3805,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/refresh.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/refresh.yml"
     },
     {
       "path": ".github/workflows/relay_capture.yml",
       "sha256": "0de7acd8e9a703b905201f1e80bd1e2773bf692aaebec8a8eeb497f1bdc85527",
       "bytes": 3984,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/relay_capture.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/relay_capture.yml"
     },
     {
       "path": ".github/workflows/snapshot_watchdog.yml",
       "sha256": "36cd3585e32bf72f219918992185476fb0e4d7fb6efa19d1a571b82bde7ea205",
       "bytes": 3168,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/snapshot_watchdog.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/snapshot_watchdog.yml"
     },
     {
       "path": ".github/workflows/time_price.yml",
       "sha256": "aaa9cc9d4ea32fb8960f22dc0a96d07d22e3c45f2019c8767888519d3a67f724",
       "bytes": 2503,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/.github/workflows/time_price.yml"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/.github/workflows/time_price.yml"
     },
     {
       "path": "README.md",
       "sha256": "ae30b7682738d20e8036f7a51bc3235c78a857622653116f80bc7eee33dbd7d0",
       "bytes": 12536,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/README.md"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/README.md"
     },
     {
       "path": "artifacts/site_check.json",
-      "sha256": "cc30248e76cde00f89ff8772bdda16268fccb84593162b2bf287cb07b04810a4",
+      "sha256": "3066c694b53ef3aa82c6c05d772052572f5c58d7b03837791b4febeae0c99142",
       "bytes": 382,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/artifacts/site_check.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/artifacts/site_check.json"
     },
     {
       "path": "data/demo/summary.json",
-      "sha256": "4e18f7fba48ae7b7ff0b91fb56558e3ad1ed27d36fe6470570d539a73dde2aab",
-      "bytes": 7039,
+      "sha256": "140995c87ac03bd3812839269c955445b53f6a56a5640f75de624fa610a8a08e",
+      "bytes": 8587,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/summary.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/summary.json"
     },
     {
       "path": "data/demo/trades.jsonl",
-      "sha256": "731b28f0e83284541bfa7341647297307752dcee5ddf9a7283ef80a5193d07da",
-      "bytes": 66991,
+      "sha256": "63857fe5596c3e90076a298146dec83349b1f73e0ab0a30319c0d48e784b4f5e",
+      "bytes": 70796,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/demo/trades.jsonl"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/demo/trades.jsonl"
     },
     {
       "path": "data/marketlab/report.json",
-      "sha256": "f829799955e02f172bdbe2f515c0e47f995348261f6485c7b4ece97fbd83aca3",
-      "bytes": 381489,
+      "sha256": "15a82a318595af2ff3d77c68edac6b3cb1100e2731f12f8a3ba994fd26476b7f",
+      "bytes": 379914,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/marketlab/report.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/marketlab/report.json"
     },
     {
       "path": "data/marketlab/resolutions.json",
       "sha256": "477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62",
       "bytes": 44771,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/marketlab/resolutions.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/marketlab/resolutions.json"
     },
     {
       "path": "data/review/daa00cc7/auth_result.json",
       "sha256": "5266aca219c6131382c5485b8400659a2837f886ad48160e97ec075c8fd49e36",
       "bytes": 590,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/daa00cc7/auth_result.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/daa00cc7/auth_result.json"
     },
     {
       "path": "data/review/daa00cc7/baseline_tests.json",
       "sha256": "29429af7fc05bff8e1ad3ac3f858d309714c17c065e7ccc64782c871658f444c",
       "bytes": 1216,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/daa00cc7/baseline_tests.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/daa00cc7/baseline_tests.json"
     },
     {
       "path": "data/review/decision_readiness_2026-12-18.json",
       "sha256": "f02ac7c55e1cb2fa04d7252f980e9861ded498f89409306d7c26d77fbe87b157",
       "bytes": 10954,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/review/decision_readiness_2026-12-18.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/review/decision_readiness_2026-12-18.json"
     },
     {
       "path": "data/site/kalshi/ticks.jsonl",
       "sha256": "9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e",
       "bytes": 8751127,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/data/site/kalshi/ticks.jsonl"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/data/site/kalshi/ticks.jsonl"
     },
     {
       "path": "docs/data/kalshi_sports.json",
       "sha256": "77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35",
       "bytes": 1883115,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/kalshi_sports.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/kalshi_sports.json"
     },
     {
       "path": "docs/data/live_console.json",
       "sha256": "37f5160218693f31c827c70e46fa9df5351cfb1e27f0e3f97c765ebf3c84926a",
       "bytes": 2227324,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/live_console.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/live_console.json"
     },
     {
       "path": "docs/data/morning_props.json",
       "sha256": "c9b3912999be4b554c68c1680dfe097542994a3c8ff92b7a84843e1c67935344",
       "bytes": 35006,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/morning_props.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/morning_props.json"
     },
     {
       "path": "docs/data/picks.json",
       "sha256": "201e32fe0818577798e58c1a951d505ed84709d56d5efd4551273d5b78bba030",
       "bytes": 3435,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/picks.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/picks.json"
     },
     {
       "path": "docs/data/projections.json",
       "sha256": "96b4c6ece31e1516901e68841762bc9d14b0a4e349bae4ad362346f442d6f5ed",
       "bytes": 635,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/projections.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/projections.json"
     },
     {
       "path": "docs/data/time_price_robustness.json",
       "sha256": "22fda59591c402cffb747059aad265fe57a72ef88e046174c74c5eba778690d7",
       "bytes": 37733,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/docs/data/time_price_robustness.json"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/docs/data/time_price_robustness.json"
     },
     {
       "path": "scripts/audit_daa00cc7.py",
       "sha256": "9bf8764e265ebaa29d394570c02cd6ac06b8e6fda67ae9a9366a866a92fbc57c",
       "bytes": 53064,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/audit_daa00cc7.py"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/audit_daa00cc7.py"
     },
     {
       "path": "scripts/kalshi_auth_check.py",
       "sha256": "78ef359163ee3a0f09eb0098a7014a687c32ee7281f74349893b49be3d361531",
       "bytes": 4733,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_auth_check.py"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_auth_check.py"
     },
     {
       "path": "scripts/kalshi_readonly_auth_check.py",
       "sha256": "903d3a5e95207ebeec2724142e709edf5ddc398873f43395e043e7470d3b3efe",
       "bytes": 1902,
       "available": true,
-      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/da218cbbe1d2d4a0db31624f3e00f5edc93c1899/scripts/kalshi_readonly_auth_check.py"
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx3/blob/75810798cc32a13f2f165e0abaf92897de93c662/scripts/kalshi_readonly_auth_check.py"
     }
   ],
   "questions": [

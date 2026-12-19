@@ -24,10 +24,10 @@ no other branch or worktree will be created, switched to, or pushed.
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| DAA-1 | Run the existing protected GET-only Kalshi demo authentication check and record only its success/failure plus run linkage; audit credential/output boundaries without reading secret values | in progress | arena-daa00cc7 | `reports/verification-2026-12-18-daa00cc7.md` (new), `data/review/daa00cc7/**` (new), this section |
-| DAA-2 | Build an offline, reproducible current-state auditor for operational README claims, evidence labels, workflow credential/order boundaries and generated-artifact drift; publish discrepancies rather than inferring missing facts | claimed | arena-daa00cc7 | `scripts/audit_daa00cc7.py` (new), `tests/test_daa00cc7_*.py` (new), `data/review/daa00cc7/**` (new), `reports/verification-2026-12-18-daa00cc7.md` (new) |
-| DAA-3 | Publish a standalone sourced decision-readiness review with separate projection/bet status, limitations, missing-information Q&A and manual-review links; do not edit shared navigation or generated feeds | claimed | arena-daa00cc7 | `docs/review-daa00cc7.html` (new), `docs/assets/js/review_daa00cc7.js` (new), `docs/data/review_daa00cc7.json` (new), `tests/test_daa00cc7_*.py` (new) |
-| DAA-4 | Run scoped/full/site verification, open a PR from this fixed branch, merge only with fresh required-check evidence, confirm Pages, and record exact results | claimed | arena-daa00cc7 | this section + PR/deploy metadata only |
+| DAA-1 | Run the existing protected GET-only Kalshi demo authentication check and record only its success/failure plus run linkage; audit credential/output boundaries without reading secret values | done — auth only; boundary findings published | arena-daa00cc7 | `reports/verification-2026-12-18-daa00cc7.md` (new), `data/review/daa00cc7/**` (new), this section |
+| DAA-2 | Build an offline, reproducible current-state auditor for operational README claims, evidence labels, workflow credential/order boundaries and generated-artifact drift; publish discrepancies rather than inferring missing facts | done — report remains gated | arena-daa00cc7 | `scripts/audit_daa00cc7.py` (new), `tests/test_daa00cc7_*.py` (new), `data/review/daa00cc7/**` (new), `reports/verification-2026-12-18-daa00cc7.md` (new) |
+| DAA-3 | Publish a standalone sourced decision-readiness review with separate projection/bet status, limitations, missing-information Q&A and manual-review links; do not edit shared navigation or generated feeds | done on branch — shared nav reserved | arena-daa00cc7 | `docs/review-daa00cc7.html` (new), `docs/assets/js/review_daa00cc7.js` (new), `docs/data/review_daa00cc7.json` (new), `tests/test_daa00cc7_*.py` (new) |
+| DAA-4 | Run scoped/full/site verification, open a PR from this fixed branch, merge only with fresh required-check evidence, confirm Pages, and record exact results | blocked — PR #214 open; required CI red; Pages unconfirmed | arena-daa00cc7 | this section + PR/deploy metadata only |
 
 Non-overlap: open PRs #150, #162, #182, #188–#193, #195, #196, #198 and #201 were inspected at
 claim time. Their implementation files, all existing workflows, existing strategy/preregistration
@@ -47,6 +47,28 @@ was still queued at claim time and is not preclaimed.
   activity; this is a publication-consistency lead to test mechanically, not a fact to rewrite by
   inference. The audit will preserve source hashes and distinguish executed local checks, committed
   historical evidence, and live GitHub-hosted results.
+- 2026-12-19T00:10:41Z: implementation commits `ef90427`, `da218cb`, and `ec120d0` pushed; clean merge
+  of `origin/main=eb4eae8` produced `7581079` and was fast-forward pushed after ancestor verification.
+  A literal pull-rebase then tried to replay 35 already-merged commits and conflicted in this shared
+  file at `fed94d0`; it was aborted without changing HEAD or discarding either side. Exact incident and
+  evidence: `reports/verification-2026-12-18-daa00cc7.md`.
+- 2026-12-19T00:10:41Z: final regenerated payload is pinned to `7581079` / `2026-12-19T00:08:45Z`.
+  Focused DAA tests **33 passed**; integrated full suites **1,019 passed, 1 skipped, 15 subtests passed,
+  1 failed**; all **42 pages** rendered cleanly; relay **27/27**, tracker assertions, browser ledger
+  **23/23**, static-site checks, local links/official-data consistency, and **7/7** preregistrations passed.
+  Only the seven known generated side-effect files were restored; the three intentional DAA edits were
+  present in the pre-run status snapshot and preserved.
+- 2026-12-19T00:10:41Z: PR **#214** opened. Exact-head CI run **50415041082** failed at the unit-test
+  step; push replay run **50415026390** succeeded on `7581079`. The sole local/full-suite failure remains
+  `test_document_declares_its_data_class_and_inputs`: robustness document ticks pin `f4f11bbb…c27` versus
+  actual `9c8edcb5…b6e`; resolutions `477b84c4…c62` matches. Owners notified on PRs **#193/#198**; their
+  files were not edited. **REQ-DAA-01:** owner rebuild/re-pin and align stale-input behavior, then rerun
+  exact-head CI. PR #214 remains **unmerged** and Pages **unconfirmed** while required CI is red.
+- 2026-12-19T00:10:41Z: PR #214 also reports Vercel `build-rate-limit`. Standing GitHub-only instruction
+  was followed: no Vercel/other connector was called or reconfigured. GitHub API log/metadata requests
+  hit HTTP 403 rate limits; public run pages established the states above and no unseen logs are inferred.
+  Final integration still owns shared nav/generated site-check refresh, green-merge decision, and Pages
+  verification. Decision remains **NO_BET_NO_NEW_ORDER**; no profit/current-account/pick claim.
 
 ## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
 
