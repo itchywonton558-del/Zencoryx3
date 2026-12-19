@@ -1,0 +1,64 @@
+{
+  "strategy_id": "timeprice_jumpfade_far_v1",
+  "title": "Fade a >=10c jump when more than 24h remain to close (explore-derived, holdout-evaluated)",
+  "status": "frozen_before_holdout",
+  "frozen_at": "2026-12-18T23:06:00Z",
+  "frozen_by": "arena/db44294e-zencoryx3",
+  "derived_from": {
+    "study": "reports/timeprice-2026-12-18-db44294e.md",
+    "finding": "F4: explore-half jump reversion was 63.3% (19/30) for jumps with t2c > 24h vs 33.3% (6/18) within 4h of close; unconditional reversion was 50% (28/56) and the unconditional marketlab jump_fade lost -19% ROI on the full record. The hypothesis is the TIME CONDITION, not the jump.",
+    "exploration_split_only": true,
+    "holdout_was_sealed_when_frozen": true
+  },
+  "signal": {
+    "rule": "jumpfade_far",
+    "text": "Walk each holdout-split ticker's recorded quote series in time order (gap between consecutive points <= 90 minutes). A jump event is a pair (prev, cur) with abs(cur.mid - prev.mid) >= jump_cents AND cur.t2c_min > far_t2c_min. Take the FIRST qualifying event per ticker only. Fade the move: if mid rose, buy NO; if mid fell, buy YES. Entry is taken at the cur-point book: buy YES at yes_ask (cur.bid..cur.ask ask side), buy NO at no_ask = 100 - yes_bid (complementary book, cents). Skip the event when the entry price is outside [entry_min_c, entry_max_c] or the quote fails the study's quote filter (0 < yes_bid < yes_ask < 100). One contract per event. Hold to official settlement."
+  },
+  "thresholds": {
+    "jump_cents": 10.0,
+    "far_t2c_min": 1440.0,
+    "max_gap_min": 90.0,
+    "entry_min_c": 5.0,
+    "entry_max_c": 95.0,
+    "contracts_per_event": 1,
+    "one_event_per_ticker": "first qualifying only"
+  },
+  "universe": {
+    "split_seed": "zencoryx3-timeprice-v1",
+    "split_rule": "sha256(seed + ticker) first byte % 2 == 0 -> explore; ODD -> HOLDOUT (this strategy evaluates HOLDOUT only)",
+    "price_source": "data/site/kalshi/ticks.jsonl (scheduled 30-min public snapshots, cents) + data/marketlab/candles/*.jsonl (hourly, cents, joined only to official close_time)",
+    "grading_source": "data/marketlab/resolutions.json — official status/result from GET /markets/{ticker} per row; only result in {yes,no} grades an event",
+    "holdout_aggregates_must_not_exist_before_freeze": "enforced by scripts/timeprice_analysis.py validate()"
+  },
+  "settlement_rule": "Hold to official settlement. Winner pays 100c; entry price and taker fee are sunk. pnl_cents = (100 if result == side else 0) - entry_c - fee_c, via marketlab.fees.settlement_pnl_cents. Open/ungraded events are reported but NEVER counted as P&L. Grading uses only results recorded in resolutions.json at evaluation time.",
+  "fees": {
+    "model": "marketlab.fees.taker_fee_cents — official taker fee 0.07 * C * P * (1 - P), P in dollars, rounded up to the centicent",
+    "schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  },
+  "gates": {
+    "G1_power_floor": "n_graded >= 10, else verdict = INCONCLUSIVE (strategy is NOT approved for betting; no threshold may be relaxed to rescue it)",
+    "G2_positive_net": "net_pnl_cents_after_fees > 0",
+    "G3_bootstrap": "one-sided bootstrap over graded events: 10000 resamples, seed 20261218, statistic = mean pnl_cents per event; the 90% two-sided CI lower bound must be > 0",
+    "G4_time_consistency": "net pnl > 0 in BOTH chronological halves of the graded events (first half vs second half by event time)",
+    "G5_roi_floor": "roi = net_pnl_cents / staked_cents >= 0.05",
+    "verdict_rule": "APPROVED only if G1..G5 all pass; REJECTED if G1 passes and any other gate fails; INCONCLUSIVE if G1 fails. Approval permits paper/demo use only — never a live-money claim."
+  },
+  "multiple_testing": {
+    "k": 1,
+    "declared": "Exactly ONE rule is evaluated against the holdout in this cycle. The <=4h continuation/momentum observation from F4 is logged as a FUTURE candidate and must get its own frozen pre-registration before any evaluation; it is not tested here.",
+    "threshold_changes_after_results": "prohibited — any change voids this registration and requires a new strategy_id"
+  },
+  "sources": {
+    "study_report": "reports/timeprice-2026-12-18-db44294e.md",
+    "builder": "scripts/timeprice_analysis.py",
+    "evaluator": "scripts/timeprice_eval.py",
+    "kalshi_demo_api": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+    "kalshi_fees": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys"
+  },
+  "caveats": [
+    "Demo exchange (play-money books) — structure may not transfer to the real exchange.",
+    "Two days of recorded history; grading pool is limited to tickers with official results at evaluation time.",
+    "This file freezes the rule BEFORE the holdout is opened; the evaluation output records this file's sha256."
+  ]
+}

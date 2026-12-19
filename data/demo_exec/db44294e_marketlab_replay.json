@@ -1,0 +1,20 @@
+{
+  "schema": "demo_exec_record/1",
+  "session": "arena/db44294e",
+  "workflow": "marketlab.yml",
+  "workflow_dispatch_inputs": {},
+  "run_id": 50410006743,
+  "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410006743",
+  "dispatched_at": "2026-12-18T23:24:43Z",
+  "conclusion": "success",
+  "verbatim_steps": [
+    "Frozen specs still verify (tamper check)",
+    "Testbed tests (offline, synthetic fixtures)",
+    "Backfill public history + replay + report (read-only GETs)",
+    "Commit refreshed report (no loops, no credentials)"
+  ],
+  "result_commit": "9c190dc",
+  "result_commit_subject": "data: marketlab replay 2026-12-18T23:26Z [skip ci]",
+  "keyless": true,
+  "notes": "Read-only public Kalshi demo GETs on the runner; no credentials passed, no orders placed."
+}

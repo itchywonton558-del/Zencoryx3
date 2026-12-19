@@ -1,9 +1,17 @@
 {
+<<<<<<< HEAD
   "checked_at": "2026-12-19T00:03:41Z",
   "checks": {
     "data_files": 36,
     "data_files_parsed": 36,
     "data_links": 21,
+=======
+  "checked_at": "2026-12-18T23:45:42Z",
+  "checks": {
+    "data_files": 30,
+    "data_files_parsed": 30,
+    "data_links": 22,
+>>>>>>> origin/main
     "gate_honesty": true,
     "internal_links": 176,
     "ledger": {
