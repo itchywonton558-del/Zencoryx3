@@ -32,7 +32,7 @@
  "filled_or_open": 10,
  "gate_min_settled": 200,
  "gate_status": "insufficient sample (6/200)",
- "generated_at": "2026-12-19T00:08:50Z",
+ "generated_at": "2026-12-19T00:10:15Z",
  "ledger": {
   "entries": 172,
   "head": "0ba3a50bbecea9093124ca782226d6e7527038bc9fbff36dfc17380327df6b86",
@@ -43,7 +43,7 @@
  "portfolio": {
   "balance_cents": 498196,
   "balance_dollars": "4981.9658",
-  "portfolio_value_cents": 1279,
+  "portfolio_value_cents": 1291,
   "positions": [
    {
     "exchange_index": 0,
@@ -202,8 +202,8 @@
   ],
   "positions_error": null,
   "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
-  "ts": "2026-12-19T00:08:50Z",
-  "updated_ts": 1797638930
+  "ts": "2026-12-19T00:10:15Z",
+  "updated_ts": 1797639014
  },
  "probe": {
   "auth_error": null,
@@ -215,7 +215,7 @@
   "http_status": 200,
   "note": "ok",
   "reachable": true,
-  "ts": "2026-12-19T00:08:48Z"
+  "ts": "2026-12-19T00:10:09Z"
  },
  "rejected": 12,
  "run": {
