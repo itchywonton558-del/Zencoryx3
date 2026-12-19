@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perps × time · Zencoryx3</title>
+<meta name="description" content="Time and price behavior of perp-style contracts — S&P at-hour, FX at-hour, hourly demo futures, weather, gas: spread/depth, jump rate and momentum by time-to-close, marked position paths. Descriptive research only.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Markets · time × price</p>
+    <h1>Perp-style contracts — the time × price relationship</h1>
+    <p class="lede">
+      The brief asks how <em>time</em> relates to <em>price</em> for “contracts, perps, anything
+      of that nature.” This page answers that for the non-sports perpetual-style contracts in the
+      recorded corpus: S&amp;P <strong>at-hour strikes</strong>, <strong>FX at-hour strikes</strong>,
+      <strong>hourly demo BTC futures</strong>, <strong>weather highs</strong>, <strong>gas</strong>.
+      Every number is computed from recorded public snapshots (sample sizes shown); nothing is
+      imputed, and no outcome or profit is claimed.
+    </p>
+  </section>
+
+  <div id="pp-banner"></div>
+  <div class="grid cols-4" id="pp-stats" style="margin-bottom:16px"></div>
+
+  <h2>Q1 · Liquidity as expiry approaches</h2>
+  <p class="prose">Median quoted spread and median top-of-book size, bucketed by time left to
+    market close. This is “how many contracts are available at a given price,” as the brief asks.</p>
+  <div id="pp-q1"></div>
+
+  <h2>Q2 · Price motion accelerates near expiry</h2>
+  <p class="prose">Mean absolute mid-price change per hour between consecutive observations
+    (gap ≤ 6 h), and counts of ≥ 10¢ jumps, bucketed by time left to close.</p>
+  <div id="pp-q2"></div>
+
+  <h2>Q3 · Momentum vs mean reversion (lag-1 autocorrelation of Δprice)</h2>
+  <p class="prose">Positive ρ = price moves tend to continue; negative = tend to reverse. The
+    headline confidence signal is the sample size and the sign — no edge is claimed and none is
+    publishable without the frozen robustness gates (see
+    <a href="time-price-robustness.html">time-price robustness</a> and
+    <a href="falsification.html">falsification</a>).</p>
+  <div id="pp-q3"></div>
+
+  <h2>Q4 · When do ≥ 10¢ jumps happen? (hour of day, UTC)</h2>
+  <div id="pp-q4"></div>
+
+  <h2>Q5 · Actively traded perp-style positions — observed price paths</h2>
+  <p class="prose">Marked at the last observed public quote. <strong>Not settlements and not
+    P&amp;L</strong> — the account is unverified and outcomes stay open until an official result
+    is recorded.</p>
+  <div id="pp-q5"></div>
+
+  <h2>Annotated ≥ 10¢ jumps (perp-style families)</h2>
+  <p class="prose">Event causes are blank until a verified event source is attached — never
+    inferred (F-JA-1). Full table in the JSON.</p>
+  <div id="pp-jumps"></div>
+
+  <h2>Flags for review</h2>
+  <div id="pp-flags"></div>
+
+  <h2>Q&amp;A</h2>
+  <div class="prose">
+    <p><strong>What is known:</strong> perp-style quotes in this corpus thin out dramatically
+    near expiry (median depth 3,022 lots at 6–24 h → 10 lots inside 1 h); price motion
+    accelerates ~60× into the final 15 minutes; S&amp;P at-hour deltas carry positive
+    autocorrelation (+0.14, n=768) where sports markets showed negative.</p>
+    <p><strong>What is not known:</strong> how prices converge to the actual outcome
+    (the corpus records no resolutions — F-PP-1); true tick-by-tick paths for families without
+    candle files (F-PP-2); FX strikes beyond the 74 usable rows (F-PP-3).</p>
+    <p><strong>Suggestions to discover the missing information:</strong> capture resolutions via
+    the settlement pipeline as each perp expires (turns F-PP-1 into a convergence study);
+    extend candle fetches to the FX and weather families; record full order-book depth (not just
+    top-of-book) to price “how many contracts at a given price” precisely.</p>
+  </div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/perps_time_price.js"></script>
+</body>
+</html>

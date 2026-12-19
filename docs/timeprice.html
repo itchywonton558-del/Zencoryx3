@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time–price lab · Zencoryx3</title>
+<meta name="description" content="How price, volatility, spread and ≥$0.10 jumps relate to time on the Kalshi demo exchange: time-to-expiry buckets, jump reversion, calibration over time, live jump list and depth. Explore-half only; holdout sealed.">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  /* Page-local chips (shared site.css has no .chip rule; kept here so no
+     shared stylesheet is touched by this session). */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { border: 1px solid var(--line, #e3e6ea); background: #fff; border-radius: 14px;
+          padding: 5px 12px; font-size: 12.5px; cursor: pointer; color: #334; }
+  .chip:hover { border-color: #2b6cb0; }
+  .chip.active { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+  #tp-chart svg { background: #fff; border: 1px solid var(--line, #e3e6ea);
+                  border-radius: 8px; padding: 6px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Research · recorded demo data · explore half only</p>
+    <h1>Time–price lab</h1>
+    <p class="lede">
+      The project brief asks for the relationship between <strong>time and price</strong> on
+      contracts. This page publishes exactly that, from recorded Kalshi <strong>demo</strong>
+      snapshots and backfilled candlesticks: how often contracts jump ≥$0.10 as expiry
+      approaches, how volatile and how wide the book is at each distance from close, whether
+      jumps revert, and how well prices calibrate to final settlement over time.
+    </p>
+  </section>
+
+  <div id="tp-stats"></div>
+  <div id="tp-protocol"></div>
+
+  <h2>Jump rate by time to close</h2>
+  <p class="prose">
+    Share of consecutive snapshot pairs (gap ≤ 90 min) whose mid moved <strong>≥ 10¢</strong>.
+    Explore split only — this is the structure that motivates the frozen hypothesis in
+    <code>data/strategies/</code>, not a validated edge.
+  </p>
+  <div id="tp-jumps"></div>
+
+  <h2>Volatility and spread by time to close</h2>
+  <p class="prose">
+    Median absolute price change per hour between consecutive points, and median quoted
+    spread (ask − bid) at each distance from expiry. Spread by price bucket is shown
+    alongside because wide books cluster at listing, not only at expiry.
+  </p>
+  <div id="tp-vol"></div>
+  <div id="tp-spread"></div>
+  <div id="tp-spread-price"></div>
+
+  <h2>Do jumps revert? (time-conditioned)</h2>
+  <p class="prose">
+    After a ≥10¢ move, does the next snapshot pair move back? The unconditional rate is a
+    coin flip — the structure, if any, lives in the time condition. Small n per bucket;
+    this table is the pre-registered hypothesis source, not its validation.
+  </p>
+  <div id="tp-reversion-note"></div>
+  <div id="tp-reversion"></div>
+
+  <h2>Calibration over time (resolved markets)</h2>
+  <p class="prose">
+    On markets with an official result: how far the mid sat from the settlement value, and
+    how often the favorite (mid &gt; 50¢) was the winning side, at each distance from close.
+  </p>
+  <div id="tp-convergence"></div>
+
+  <h2>Price paths (explore-half samples)</h2>
+  <p class="prose">
+    Mid price over time for the explore-half tickers with the most recorded points.
+    X axis is time (UTC), Y axis is contract price in cents. Use the window selector to
+    zoom the trailing hours; every point is a recorded quote, never an interpolation.
+  </p>
+  <div class="chip-row" id="tp-series-picker"></div>
+  <div class="chip-row" id="tp-window-picker"></div>
+  <div id="tp-chart"></div>
+  <div id="tp-chart-note"></div>
+
+  <h2>Live cross-section: ≥$0.10 jumps and depth</h2>
+  <p class="prose">
+    From the latest sports capture: recorded moves of ≥ $0.10 in either direction with
+    direct exchange links, and order-book depth within ±5¢ of mid.
+  </p>
+  <div id="tp-live-stats"></div>
+  <div id="tp-live-jumps"></div>
+  <div id="tp-depth"></div>
+
+  <h2>Recorded demo-trade outcomes</h2>
+  <p class="prose">
+    Status taxonomy straight from the runner. Only <code>settled</code> rows (filled and
+    graded) count toward P&amp;L; <code>no_fill</code> rows are accepted orders that never
+    filled and carry zero P&amp;L by construction.
+  </p>
+  <div id="tp-trades"></div>
+
+  <h2>Holdout evaluation — frozen rule, sealed until freeze</h2>
+  <p class="prose">
+    The exploration above produced exactly one hypothesis. Its rule, thresholds, universe
+    and gates were frozen in a pre-registration (SHA-256 sidecar) <strong>before</strong>
+    the holdout split was opened, then evaluated once by
+    <code>scripts/timeprice_eval.py</code>. Results below are printed as evaluated —
+    a rejected strategy is published the same way as an approved one.
+  </p>
+  <div id="tp-eval-banner"></div>
+  <div id="tp-eval-stats"></div>
+  <div id="tp-eval-gates"></div>
+  <div id="tp-eval-events"></div>
+
+  <h2>Sources &amp; provenance</h2>
+  <div id="tp-sources"></div>
+
+  <h2>What this page is not</h2>
+  <div id="tp-limits"></div>
+</main>
+
+<footer id="page-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/timeprice.js"></script>
+</body>
+</html>

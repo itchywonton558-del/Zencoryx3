@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-18T23:46:40Z",
+ "generated_at": "2026-12-19T00:32:41Z",
  "strategy_id": "kalshi_jump_reversion_v2",
- "markets_seen": 1542,
+ "markets_seen": 1729,
  "entries_total": 16,
- "settled_total": 15,
- "open_total": 1,
- "net_pnl_cents_settled": -216.25,
+ "settled_total": 16,
+ "open_total": 0,
+ "net_pnl_cents_settled": -222.65,
  "open_mtm_cents_vs_bid": 0.0,
  "by_topic": {
   "KXNHLSPREAD": {
@@ -45,10 +45,10 @@
   },
   "KXCS2GAME": {
    "entries": 1,
-   "settled": 0,
+   "settled": 1,
    "wins": 0,
-   "net_pnl_cents": 0.0,
-   "open": 1
+   "net_pnl_cents": -6.4,
+   "open": 0
   }
  },
  "gates": {
@@ -60,5 +60,5 @@
  "snapshot_truncated": true,
  "universe_raw_markets": 20000,
  "new_entries": 0,
- "settled_this_run": 0
+ "settled_this_run": 1
 }

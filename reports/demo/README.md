@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-18T23:42:32Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-19T00:32:57Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -8,8 +8,8 @@ Generated: 2026-12-18T23:42:32Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
 | Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
-| Balance | 4982.2201 (498222¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | 1187¢ | same |
+| Balance | 4982.9658 (498296¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Portfolio value | 1229¢ | same |
 
 ## Trades
 
@@ -87,20 +87,24 @@ Generated: 2026-12-18T23:42:32Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 70 | 2026-12-15T07:16:03.340809Z | KXBTCY | `KXBTCY-27JAN0100-B37500` | None¢/Nonemin | yes | None¢ | 01a2788e-ef38-7122-8c46-a06f70b1fa2f | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCY-27JAN0100-B37500) |
 | 71 | 2026-12-15T07:16:03.27273Z | KXBTCY | `KXBTCY-27JAN0100-B32500` | None¢/Nonemin | yes | None¢ | 01a2788e-ef38-73d0-b88e-2b7e39f19950 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCY-27JAN0100-B32500) |
 | 72 | 2026-12-14T23:38:33.482496Z | KXBTCY | `KXBTCY-27JAN0100-B42500` | None¢/Nonemin | yes | None¢ | 01a276ec-14a8-77cf-9665-2446a8748ed0 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCY-27JAN0100-B42500) |
-| 73 | 2026-12-18T22:41:07.923385Z | KXCS2GAME | `KXCS2GAME-26DEC181400HOTUBBL-BBL` | None¢/Nonemin | yes | None¢ | 01a28b50-efb8-7685-b190-6a856cf72492 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXCS2GAME-26DEC181400HOTUBBL-BBL) |
+| 73 | 2026-12-18T22:41:07.923385Z | KXCS2GAME | `KXCS2GAME-26DEC181400HOTUBBL-BBL` | None¢/Nonemin | yes | None¢ | 01a28b50-efb8-7685-b190-6a856cf72492 | no_fill | no | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXCS2GAME-26DEC181400HOTUBBL-BBL) |
 | 74 | 2026-12-18T22:39:48.385931Z | KXBTCD | `KXBTCD-26DEC1917-T46249.99` | None¢/Nonemin | yes | None¢ | 01a28b4f-bb20-7cee-8c9b-6865cc2d0b25 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1917-T46249.99) |
 | 75 | 2026-12-18T22:39:48.28553Z | KXBTCD | `KXBTCD-26DEC1917-T46499.99` | None¢/Nonemin | yes | None¢ | 01a28b4f-bb20-7f0b-9072-58a668fe571b | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1917-T46499.99) |
-| 76 | 2026-12-18T22:54:35.688191Z | KXNCAAMBTOTAL | `KXNCAAMBTOTAL-26DEC18CSUNEV-177` | None¢/Nonemin | yes | None¢ | 01a28b5d-43f8-701e-871a-3d8ea6432884 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-177) |
+| 76 | 2026-12-18T22:54:35.688191Z | KXNCAAMBTOTAL | `KXNCAAMBTOTAL-26DEC18CSUNEV-177` | None¢/Nonemin | yes | None¢ | 01a28b5d-43f8-701e-871a-3d8ea6432884 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-177) |
 | 77 | 2026-12-18T23:06:16Z | KXITFWMATCH | `KXITFWMATCH-26DEC18GARCAN-CAN` | -13.0¢/3.42min | yes | 78.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC18GARCAN-CAN) |
 | 78 | 2026-12-18T23:06:16Z | KXHIGHTATL | `KXHIGHTATL-26DEC19-B49.5` | -11.0¢/3.42min | yes | 56.0¢ | 01a28b67-f640-7a1d-a59c-578d7a183d71 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTATL-26DEC19-B49.5) |
 | 79 | 2026-12-18T23:09:41Z | KXITFWMATCH | `KXITFWMATCH-26DEC18GARCAN-GAR` | -15.0¢/3.4min | yes | 9.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC18GARCAN-GAR) |
 | 80 | 2026-12-18T23:13:05Z | KXHIGHTEWR | `KXHIGHTEWR-26DEC19-B42.5` | -14.0¢/3.42min | yes | 78.0¢ | 01a28b6e-33e8-75e2-8e29-7917a8cc04cf | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTEWR-26DEC19-B42.5) |
 | 81 | 2026-12-18T23:05:01.959053Z | KXHIGHTATL | `KXHIGHTATL-26DEC19-B49.5` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-7ce6-8b2a-7589598f17e9 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTATL-26DEC19-B49.5) |
-| 82 | 2026-12-18T23:05:01.695155Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC19H00-UP` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-797d-a134-23507c8d0619 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC19H00-UP) |
+| 82 | 2026-12-18T23:05:01.695155Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC19H00-UP` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-797d-a134-23507c8d0619 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC19H00-UP) |
 | 83 | 2026-12-18T23:01:32.880658Z | KXHIGHTPHX | `KXHIGHTPHX-26DEC19-B72.5` | None¢/Nonemin | yes | None¢ | 01a28b63-a0e0-796b-9e82-a16fd57a6752 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTPHX-26DEC19-B72.5) |
 | 84 | 2026-12-18T23:01:32.729312Z | KXHIGHTPHX | `KXHIGHTPHX-26DEC19-B74.5` | None¢/Nonemin | yes | None¢ | 01a28b63-a0e0-79fc-8776-91c860d0d3f2 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTPHX-26DEC19-B74.5) |
+| 85 | 2026-12-18T23:43:52Z | KXNCAAMBTOTAL | `KXNCAAMBTOTAL-26DEC18CSUNEV-192` | -12.0¢/17.95min | yes | 2.0¢ | 01a28b8a-62c0-7591-bc42-d2f7eec72b35 | settled | no | -0.03 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192) |
+| 86 | 2026-12-18T23:47:26Z | KXQUICKSETTLE | `KXQUICKSETTLE-18DEC26H1850-2` | -40.0¢/3.55min | yes | 70.0¢ | 01a28b8d-a6b0-74d6-af34-d5ab44456e00 | settled | yes | 0.28 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXQUICKSETTLE-18DEC26H1850-2) |
+| 87 | 2026-12-18T23:50:59Z | KXNFLTOTAL | `KXNFLTOTAL-26DEC25GBCHI-53` | -21.0¢/3.57min | yes | 51.0¢ | 01a28b90-e6b8-7ebe-9027-f2654108f112 | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-53) |
+| 88 | 2026-12-18T23:50:59Z | KXNFLTOTAL | `KXNFLTOTAL-26DEC25GBCHI-29` | -15.0¢/3.57min | yes | 99.0¢ | 01a28b90-eaa0-7b9d-8a5c-79ff74cd452e | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNFLTOTAL-26DEC25GBCHI-29) |
 
-Settled: 4 · won: 3 · net PnL: **$0.14** · fees: $0.1 · open: 2 · rejected: 12
+Settled: 6 · won: 4 · net PnL: **$0.39** · fees: $0.16 · open: 4 · rejected: 12
 
 ### By topic
 
@@ -109,15 +113,17 @@ Settled: 4 · won: 3 · net PnL: **$0.14** · fees: $0.1 · open: 2 · rejected:
 | KXDEMOFUTHOURLY | 1 | 1 | 0.04 |
 | KXINXU | 1 | 1 | 0.54 |
 | KXNBAPTS | 2 | 1 | -0.44 |
+| KXNCAAMBTOTAL | 1 | 0 | -0.03 |
+| KXQUICKSETTLE | 1 | 1 | 0.28 |
 
 ## Tamper-evident ledger
 
-- entries: 159 · head `d2e5687c17d83d77e16093b392e2792fe1fe6dadd56f2f9ab7c8394938467afc` · recomputed locally: **VERIFIED**
+- entries: 172 · head `0ba3a50bbecea9093124ca782226d6e7527038bc9fbff36dfc17380327df6b86` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
 
-- `insufficient sample (4/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
+- `insufficient sample (6/200)` (min 200 settled bets — sample-size gate only; statistical significance is NOT established at small n)
 - This report does not claim profitability; see [Flagged for review](../../flagged.html) for open items.
 
 ## Sources

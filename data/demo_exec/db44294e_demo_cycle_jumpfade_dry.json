@@ -1,0 +1,15 @@
+{
+  "schema": "demo_exec_record/1",
+  "session": "arena/db44294e",
+  "workflow": "demo_cycle.yml",
+  "workflow_dispatch_inputs": {"engine": "jumpfade", "mode": "dry"},
+  "run_id": 50410002878,
+  "run_url": "https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50410002878",
+  "dispatched_at": "2026-12-18T23:24:42Z",
+  "conclusion": "failure",
+  "failing_step": "8: Commit outputs",
+  "verbatim_result": "X Process completed with exit code 1.\nX rebase conflict; local outputs preserved, nothing pushed",
+  "result_commit": null,
+  "keyless": true,
+  "notes": "Fail-closed: dry computation completed, push blocked by rebase conflict under parallel-session push contention; nothing pushed, nothing corrupted. Infrastructure failure, NOT a strategy signal. Retry pending (do not overwrite this record)."
+}

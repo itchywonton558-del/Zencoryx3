@@ -1,0 +1,1565 @@
+{
+ "chart_samples_explore": [
+  {
+   "points": [
+    {
+     "mid_cents": 28.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1221.68,
+     "ts": "2026-12-16T14:00:00Z"
+    },
+    {
+     "mid_cents": 30.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1161.68,
+     "ts": "2026-12-16T15:00:00Z"
+    },
+    {
+     "mid_cents": 32.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1101.68,
+     "ts": "2026-12-16T16:00:00Z"
+    },
+    {
+     "mid_cents": 29.0,
+     "spread_cents": 2.0,
+     "t2c_min": 1041.68,
+     "ts": "2026-12-16T17:00:00Z"
+    },
+    {
+     "mid_cents": 29.0,
+     "spread_cents": 2.0,
+     "t2c_min": 981.68,
+     "ts": "2026-12-16T18:00:00Z"
+    },
+    {
+     "mid_cents": 29.0,
+     "spread_cents": 2.0,
+     "t2c_min": 921.68,
+     "ts": "2026-12-16T19:00:00Z"
+    },
+    {
+     "mid_cents": 29.0,
+     "spread_cents": 2.0,
+     "t2c_min": 861.68,
+     "ts": "2026-12-16T20:00:00Z"
+    },
+    {
+     "mid_cents": 30.5,
+     "spread_cents": 1.0,
+     "t2c_min": 801.68,
+     "ts": "2026-12-16T21:00:00Z"
+    },
+    {
+     "mid_cents": 31.5,
+     "spread_cents": 1.0,
+     "t2c_min": 741.68,
+     "ts": "2026-12-16T22:00:00Z"
+    },
+    {
+     "mid_cents": 28.5,
+     "spread_cents": 1.0,
+     "t2c_min": 681.68,
+     "ts": "2026-12-16T23:00:00Z"
+    },
+    {
+     "mid_cents": 26.5,
+     "spread_cents": 1.0,
+     "t2c_min": 621.68,
+     "ts": "2026-12-17T00:00:00Z"
+    },
+    {
+     "mid_cents": 26.5,
+     "spread_cents": 1.0,
+     "t2c_min": 9322.4,
+     "ts": "2026-12-17T00:25:08Z"
+    },
+    {
+     "mid_cents": 26.5,
+     "spread_cents": 1.0,
+     "t2c_min": 561.68,
+     "ts": "2026-12-17T01:00:00Z"
+    },
+    {
+     "mid_cents": 25.5,
+     "spread_cents": 1.0,
+     "t2c_min": 501.68,
+     "ts": "2026-12-17T02:00:00Z"
+    },
+    {
+     "mid_cents": 24.5,
+     "spread_cents": 1.0,
+     "t2c_min": 441.68,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 25.5,
+     "spread_cents": 1.0,
+     "t2c_min": 381.68,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 25.0,
+     "spread_cents": 2.0,
+     "t2c_min": 321.68,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 26.5,
+     "spread_cents": 1.0,
+     "t2c_min": 261.68,
+     "ts": "2026-12-17T06:00:00Z"
+    },
+    {
+     "mid_cents": 28.5,
+     "spread_cents": 1.0,
+     "t2c_min": 201.68,
+     "ts": "2026-12-17T07:00:00Z"
+    },
+    {
+     "mid_cents": 27.0,
+     "spread_cents": 2.0,
+     "t2c_min": 141.68,
+     "ts": "2026-12-17T08:00:00Z"
+    },
+    {
+     "mid_cents": 12.0,
+     "spread_cents": 18.0,
+     "t2c_min": 81.68,
+     "ts": "2026-12-17T09:00:00Z"
+    },
+    {
+     "mid_cents": 17.5,
+     "spread_cents": 7.0,
+     "t2c_min": 21.68,
+     "ts": "2026-12-17T10:00:00Z"
+    }
+   ],
+   "ticker": "KXITFWMATCH-26DEC16POPCIR-CIR"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 70.0,
+     "spread_cents": 2.0,
+     "t2c_min": 4440.0,
+     "ts": "2026-12-18T06:00:00Z"
+    },
+    {
+     "mid_cents": 44.0,
+     "spread_cents": 8.0,
+     "t2c_min": 4380.0,
+     "ts": "2026-12-18T07:00:00Z"
+    },
+    {
+     "mid_cents": 30.0,
+     "spread_cents": 4.0,
+     "t2c_min": 4337.03,
+     "ts": "2026-12-18T07:42:58Z"
+    },
+    {
+     "mid_cents": 34.5,
+     "spread_cents": 5.0,
+     "t2c_min": 4320.0,
+     "ts": "2026-12-18T08:00:00Z"
+    },
+    {
+     "mid_cents": 21.5,
+     "spread_cents": 3.0,
+     "t2c_min": 4260.0,
+     "ts": "2026-12-18T09:00:00Z"
+    },
+    {
+     "mid_cents": 22.5,
+     "spread_cents": 3.0,
+     "t2c_min": 4200.0,
+     "ts": "2026-12-18T10:00:00Z"
+    },
+    {
+     "mid_cents": 62.0,
+     "spread_cents": 4.0,
+     "t2c_min": 4140.0,
+     "ts": "2026-12-18T11:00:00Z"
+    },
+    {
+     "mid_cents": 68.0,
+     "spread_cents": 4.0,
+     "t2c_min": 4080.0,
+     "ts": "2026-12-18T12:00:00Z"
+    },
+    {
+     "mid_cents": 78.0,
+     "spread_cents": 4.0,
+     "t2c_min": 4020.0,
+     "ts": "2026-12-18T13:00:00Z"
+    },
+    {
+     "mid_cents": 77.5,
+     "spread_cents": 3.0,
+     "t2c_min": 3960.0,
+     "ts": "2026-12-18T14:00:00Z"
+    },
+    {
+     "mid_cents": 76.5,
+     "spread_cents": 3.0,
+     "t2c_min": 3900.0,
+     "ts": "2026-12-18T15:00:00Z"
+    },
+    {
+     "mid_cents": 81.0,
+     "spread_cents": 2.0,
+     "t2c_min": 3840.0,
+     "ts": "2026-12-18T16:00:00Z"
+    },
+    {
+     "mid_cents": 73.5,
+     "spread_cents": 3.0,
+     "t2c_min": 3780.0,
+     "ts": "2026-12-18T17:00:00Z"
+    },
+    {
+     "mid_cents": 75.5,
+     "spread_cents": 3.0,
+     "t2c_min": 3720.0,
+     "ts": "2026-12-18T18:00:00Z"
+    },
+    {
+     "mid_cents": 75.5,
+     "spread_cents": 3.0,
+     "t2c_min": 3660.0,
+     "ts": "2026-12-18T19:00:00Z"
+    },
+    {
+     "mid_cents": 69.0,
+     "spread_cents": 4.0,
+     "t2c_min": 3600.0,
+     "ts": "2026-12-18T20:00:00Z"
+    },
+    {
+     "mid_cents": 68.0,
+     "spread_cents": 4.0,
+     "t2c_min": 3540.0,
+     "ts": "2026-12-18T21:00:00Z"
+    },
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 6.0,
+     "t2c_min": 3480.0,
+     "ts": "2026-12-18T22:00:00Z"
+    }
+   ],
+   "ticker": "KXDOTA2MAP-26DEC190300RGTT-2-TT"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1591.1,
+     "ts": "2026-12-17T00:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 4369.87,
+     "ts": "2026-12-17T00:25:08Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1531.1,
+     "ts": "2026-12-17T01:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1471.1,
+     "ts": "2026-12-17T02:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1411.1,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1351.1,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1291.1,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1231.1,
+     "ts": "2026-12-17T06:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 4014.72,
+     "ts": "2026-12-17T06:20:17Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1171.1,
+     "ts": "2026-12-17T07:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1111.1,
+     "ts": "2026-12-17T08:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 1051.1,
+     "ts": "2026-12-17T09:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 991.1,
+     "ts": "2026-12-17T10:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 931.1,
+     "ts": "2026-12-17T11:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 751.1,
+     "ts": "2026-12-17T14:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 691.1,
+     "ts": "2026-12-17T15:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 631.1,
+     "ts": "2026-12-17T16:00:00Z"
+    },
+    {
+     "mid_cents": 1.5,
+     "spread_cents": 1.0,
+     "t2c_min": 571.1,
+     "ts": "2026-12-17T17:00:00Z"
+    }
+   ],
+   "ticker": "KXNFLFIRSTTD-26DEC17SFLAC-SFJCOWING4"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 10.0,
+     "t2c_min": 740.48,
+     "ts": "2026-12-16T19:00:00Z"
+    },
+    {
+     "mid_cents": 75.5,
+     "spread_cents": 9.0,
+     "t2c_min": 680.48,
+     "ts": "2026-12-16T20:00:00Z"
+    },
+    {
+     "mid_cents": 75.5,
+     "spread_cents": 9.0,
+     "t2c_min": 620.48,
+     "ts": "2026-12-16T21:00:00Z"
+    },
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 8.0,
+     "t2c_min": 560.48,
+     "ts": "2026-12-16T22:00:00Z"
+    },
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 8.0,
+     "t2c_min": 500.48,
+     "ts": "2026-12-16T23:00:00Z"
+    },
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 8.0,
+     "t2c_min": 10294.87,
+     "ts": "2026-12-17T00:25:08Z"
+    },
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 8.0,
+     "t2c_min": 380.48,
+     "ts": "2026-12-17T01:00:00Z"
+    },
+    {
+     "mid_cents": 75.0,
+     "spread_cents": 8.0,
+     "t2c_min": 320.48,
+     "ts": "2026-12-17T02:00:00Z"
+    },
+    {
+     "mid_cents": 63.5,
+     "spread_cents": 1.0,
+     "t2c_min": 140.48,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 61.5,
+     "spread_cents": 1.0,
+     "t2c_min": 10018.63,
+     "ts": "2026-12-17T05:01:22Z"
+    },
+    {
+     "mid_cents": 44.5,
+     "spread_cents": 1.0,
+     "t2c_min": 9960.8,
+     "ts": "2026-12-17T05:59:12Z"
+    },
+    {
+     "mid_cents": 45.5,
+     "spread_cents": 1.0,
+     "t2c_min": 80.48,
+     "ts": "2026-12-17T06:00:00Z"
+    }
+   ],
+   "ticker": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 52.0,
+     "spread_cents": 4.0,
+     "t2c_min": 441.68,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 52.0,
+     "spread_cents": 4.0,
+     "t2c_min": 10170.9,
+     "ts": "2026-12-17T03:39:06Z"
+    },
+    {
+     "mid_cents": 52.0,
+     "spread_cents": 4.0,
+     "t2c_min": 381.68,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 53.5,
+     "spread_cents": 1.0,
+     "t2c_min": 321.68,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 53.5,
+     "spread_cents": 1.0,
+     "t2c_min": 10088.63,
+     "ts": "2026-12-17T05:01:22Z"
+    },
+    {
+     "mid_cents": 81.5,
+     "spread_cents": 1.0,
+     "t2c_min": 10030.8,
+     "ts": "2026-12-17T05:59:12Z"
+    },
+    {
+     "mid_cents": 81.5,
+     "spread_cents": 1.0,
+     "t2c_min": 261.68,
+     "ts": "2026-12-17T06:00:00Z"
+    },
+    {
+     "mid_cents": 81.5,
+     "spread_cents": 1.0,
+     "t2c_min": 10009.72,
+     "ts": "2026-12-17T06:20:17Z"
+    },
+    {
+     "mid_cents": 53.0,
+     "spread_cents": 2.0,
+     "t2c_min": 201.68,
+     "ts": "2026-12-17T07:00:00Z"
+    },
+    {
+     "mid_cents": 29.0,
+     "spread_cents": 2.0,
+     "t2c_min": 141.68,
+     "ts": "2026-12-17T08:00:00Z"
+    },
+    {
+     "mid_cents": 27.0,
+     "spread_cents": 42.0,
+     "t2c_min": 81.68,
+     "ts": "2026-12-17T09:00:00Z"
+    },
+    {
+     "mid_cents": 27.0,
+     "spread_cents": 42.0,
+     "t2c_min": 21.68,
+     "ts": "2026-12-17T10:00:00Z"
+    }
+   ],
+   "ticker": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 9.0,
+     "spread_cents": 2.0,
+     "t2c_min": 201.47,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 5.5,
+     "spread_cents": 7.0,
+     "t2c_min": 2840.9,
+     "ts": "2026-12-17T03:39:06Z"
+    },
+    {
+     "mid_cents": 6.0,
+     "spread_cents": 4.0,
+     "t2c_min": 141.47,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 6.0,
+     "spread_cents": 4.0,
+     "t2c_min": 2815.63,
+     "ts": "2026-12-17T04:04:22Z"
+    },
+    {
+     "mid_cents": 4.5,
+     "spread_cents": 5.0,
+     "t2c_min": 2788.18,
+     "ts": "2026-12-17T04:31:49Z"
+    },
+    {
+     "mid_cents": 4.0,
+     "spread_cents": 6.0,
+     "t2c_min": 2786.27,
+     "ts": "2026-12-17T04:33:44Z"
+    },
+    {
+     "mid_cents": 3.0,
+     "spread_cents": 4.0,
+     "t2c_min": 2779.82,
+     "ts": "2026-12-17T04:40:11Z"
+    },
+    {
+     "mid_cents": 3.5,
+     "spread_cents": 5.0,
+     "t2c_min": 81.47,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 3.5,
+     "spread_cents": 5.0,
+     "t2c_min": 2758.63,
+     "ts": "2026-12-17T05:01:22Z"
+    },
+    {
+     "mid_cents": 6.0,
+     "spread_cents": 10.0,
+     "t2c_min": 2700.8,
+     "ts": "2026-12-17T05:59:12Z"
+    },
+    {
+     "mid_cents": 6.0,
+     "spread_cents": 10.0,
+     "t2c_min": 21.47,
+     "ts": "2026-12-17T06:00:00Z"
+    },
+    {
+     "mid_cents": 6.0,
+     "spread_cents": 10.0,
+     "t2c_min": 2679.72,
+     "ts": "2026-12-17T06:20:17Z"
+    }
+   ],
+   "ticker": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 19.5,
+     "spread_cents": 5.0,
+     "t2c_min": 143.85,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 2.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2810.9,
+     "ts": "2026-12-17T03:39:06Z"
+    },
+    {
+     "mid_cents": 3.0,
+     "spread_cents": 2.0,
+     "t2c_min": 83.85,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 2.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2785.63,
+     "ts": "2026-12-17T04:04:22Z"
+    },
+    {
+     "mid_cents": 2.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2758.18,
+     "ts": "2026-12-17T04:31:49Z"
+    },
+    {
+     "mid_cents": 2.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2756.27,
+     "ts": "2026-12-17T04:33:44Z"
+    },
+    {
+     "mid_cents": 4.0,
+     "spread_cents": 2.0,
+     "t2c_min": 2749.82,
+     "ts": "2026-12-17T04:40:11Z"
+    },
+    {
+     "mid_cents": 7.5,
+     "spread_cents": 1.0,
+     "t2c_min": 23.85,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 27.0,
+     "spread_cents": 6.0,
+     "t2c_min": 2728.63,
+     "ts": "2026-12-17T05:01:22Z"
+    }
+   ],
+   "ticker": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 89.0,
+     "spread_cents": 12.0,
+     "t2c_min": 143.85,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 55.0,
+     "spread_cents": 2.0,
+     "t2c_min": 2810.9,
+     "ts": "2026-12-17T03:39:06Z"
+    },
+    {
+     "mid_cents": 46.5,
+     "spread_cents": 1.0,
+     "t2c_min": 83.85,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 45.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2785.63,
+     "ts": "2026-12-17T04:04:22Z"
+    },
+    {
+     "mid_cents": 57.0,
+     "spread_cents": 4.0,
+     "t2c_min": 2758.18,
+     "ts": "2026-12-17T04:31:49Z"
+    },
+    {
+     "mid_cents": 53.5,
+     "spread_cents": 3.0,
+     "t2c_min": 2756.27,
+     "ts": "2026-12-17T04:33:44Z"
+    },
+    {
+     "mid_cents": 53.0,
+     "spread_cents": 8.0,
+     "t2c_min": 2749.82,
+     "ts": "2026-12-17T04:40:11Z"
+    },
+    {
+     "mid_cents": 53.0,
+     "spread_cents": 8.0,
+     "t2c_min": 23.85,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 53.0,
+     "spread_cents": 8.0,
+     "t2c_min": 2728.63,
+     "ts": "2026-12-17T05:01:22Z"
+    }
+   ],
+   "ticker": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 41.0,
+     "spread_cents": 6.0,
+     "t2c_min": 143.85,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 54.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2810.9,
+     "ts": "2026-12-17T03:39:06Z"
+    },
+    {
+     "mid_cents": 47.5,
+     "spread_cents": 1.0,
+     "t2c_min": 83.85,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 47.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2785.63,
+     "ts": "2026-12-17T04:04:22Z"
+    },
+    {
+     "mid_cents": 30.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2758.18,
+     "ts": "2026-12-17T04:31:49Z"
+    },
+    {
+     "mid_cents": 54.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2756.27,
+     "ts": "2026-12-17T04:33:44Z"
+    },
+    {
+     "mid_cents": 56.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2749.82,
+     "ts": "2026-12-17T04:40:11Z"
+    },
+    {
+     "mid_cents": 56.5,
+     "spread_cents": 1.0,
+     "t2c_min": 23.85,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 56.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2728.63,
+     "ts": "2026-12-17T05:01:22Z"
+    }
+   ],
+   "ticker": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10"
+  },
+  {
+   "points": [
+    {
+     "mid_cents": 15.5,
+     "spread_cents": 5.0,
+     "t2c_min": 143.85,
+     "ts": "2026-12-17T03:00:00Z"
+    },
+    {
+     "mid_cents": 14.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2810.9,
+     "ts": "2026-12-17T03:39:06Z"
+    },
+    {
+     "mid_cents": 11.5,
+     "spread_cents": 1.0,
+     "t2c_min": 83.85,
+     "ts": "2026-12-17T04:00:00Z"
+    },
+    {
+     "mid_cents": 11.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2785.63,
+     "ts": "2026-12-17T04:04:22Z"
+    },
+    {
+     "mid_cents": 6.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2758.18,
+     "ts": "2026-12-17T04:31:49Z"
+    },
+    {
+     "mid_cents": 9.5,
+     "spread_cents": 1.0,
+     "t2c_min": 2756.27,
+     "ts": "2026-12-17T04:33:44Z"
+    },
+    {
+     "mid_cents": 48.0,
+     "spread_cents": 12.0,
+     "t2c_min": 2749.82,
+     "ts": "2026-12-17T04:40:11Z"
+    },
+    {
+     "mid_cents": 52.0,
+     "spread_cents": 8.0,
+     "t2c_min": 23.85,
+     "ts": "2026-12-17T05:00:00Z"
+    },
+    {
+     "mid_cents": 52.0,
+     "spread_cents": 8.0,
+     "t2c_min": 2728.63,
+     "ts": "2026-12-17T05:01:22Z"
+    }
+   ],
+   "ticker": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15"
+  }
+ ],
+ "convergence_explore": {
+  "by_t2c": [
+   {
+    "bucket": "<=15m",
+    "favorite_hit_rate": 1.0,
+    "median_abs_error_cents": 3.75,
+    "n_points": 1
+   },
+   {
+    "bucket": "<=60m",
+    "favorite_hit_rate": 0.8095,
+    "median_abs_error_cents": 32.5,
+    "n_points": 25
+   },
+   {
+    "bucket": "<=4h",
+    "favorite_hit_rate": 0.7745,
+    "median_abs_error_cents": 12.5,
+    "n_points": 102
+   },
+   {
+    "bucket": "<=24h",
+    "favorite_hit_rate": 0.6071,
+    "median_abs_error_cents": 30.5,
+    "n_points": 28
+   },
+   {
+    "bucket": ">24h",
+    "favorite_hit_rate": 0.7372,
+    "median_abs_error_cents": 10.5,
+    "n_points": 156
+   }
+  ],
+  "n_resolved_tickers_with_series": 71,
+  "note": "abs error = |mid - settlement value| in cents; favorite = mid > 50 predicting the settled side. Descriptive calibration over time, not a trading rule.",
+  "split": "explore"
+ },
+ "data_class": "RECORDED-OBSERVED",
+ "demo_trades": {
+  "by_hour_utc": {
+   "01": 10,
+   "02": 12,
+   "03": 5,
+   "04": 13,
+   "05": 17,
+   "07": 3,
+   "15": 2,
+   "16": 3,
+   "17": 5,
+   "21": 1,
+   "23": 1
+  },
+  "by_status": {
+   "no_fill": 53,
+   "rejected": 10,
+   "resting": 5,
+   "settled": 4
+  },
+  "by_topic": {
+   "KXAAAGASW": {
+    "filled_settled": 0,
+    "n": 1,
+    "pnl_usd": 0.0
+   },
+   "KXBTC1M": {
+    "filled_settled": 0,
+    "n": 3,
+    "pnl_usd": 0.0
+   },
+   "KXBTCY": {
+    "filled_settled": 0,
+    "n": 3,
+    "pnl_usd": 0.0
+   },
+   "KXDEMOFUTHOURLY": {
+    "filled_settled": 1,
+    "n": 3,
+    "pnl_usd": 0.04
+   },
+   "KXINDSLTOTAL": {
+    "filled_settled": 0,
+    "n": 2,
+    "pnl_usd": 0.0
+   },
+   "KXINXU": {
+    "filled_settled": 1,
+    "n": 1,
+    "pnl_usd": 0.54
+   },
+   "KXITFMATCH": {
+    "filled_settled": 0,
+    "n": 2,
+    "pnl_usd": 0.0
+   },
+   "KXITFWMATCH": {
+    "filled_settled": 0,
+    "n": 1,
+    "pnl_usd": 0.0
+   },
+   "KXNBAGAME": {
+    "filled_settled": 0,
+    "n": 32,
+    "pnl_usd": 0.0
+   },
+   "KXNBAPTS": {
+    "filled_settled": 2,
+    "n": 16,
+    "pnl_usd": -0.44
+   },
+   "KXNBATOTAL": {
+    "filled_settled": 0,
+    "n": 1,
+    "pnl_usd": 0.0
+   },
+   "KXNHLGOAL": {
+    "filled_settled": 0,
+    "n": 5,
+    "pnl_usd": 0.0
+   },
+   "KXNHLSPREAD": {
+    "filled_settled": 0,
+    "n": 1,
+    "pnl_usd": 0.0
+   },
+   "KXQUICKSETTLE": {
+    "filled_settled": 0,
+    "n": 1,
+    "pnl_usd": 0.0
+   }
+  },
+  "gap_min": {
+   "median": 3.11,
+   "p25": 3.1,
+   "p75": 3.65
+  },
+  "jump_delta_c": {
+   "median": -13.5,
+   "p25": -30.0,
+   "p75": -12.0
+  },
+  "n_filled_settled": 4,
+  "n_lost": 1,
+  "n_recorded": 72,
+  "n_won": 3,
+  "net_pnl_usd_settled": 0.14,
+  "note": "Status taxonomy straight from the runner: `settled` = filled and graded; `resting` = open order; `no_fill` = accepted but never filled (pnl 0, not a fill); `rejected` = refused (no signer / mutations disabled). Only `settled` rows count toward P&L. Small sample \u2014 not evidence of profitability.",
+  "source_path": "data/demo/trades.jsonl",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+ },
+ "explore_aggregates": {
+  "abs_delta_cents_per_hour_by_t2c": [
+   {
+    "bucket": "<=15m",
+    "jump_rate": null,
+    "median": 19.1106,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 4,
+    "p25": 7.1946,
+    "p75": 31.0267
+   },
+   {
+    "bucket": "<=60m",
+    "jump_rate": null,
+    "median": 1.6275,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 23,
+    "p25": 0.0,
+    "p75": 33.871
+   },
+   {
+    "bucket": "<=4h",
+    "jump_rate": null,
+    "median": 6.1591,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 104,
+    "p25": 1.6275,
+    "p75": 21.0
+   },
+   {
+    "bucket": "<=24h",
+    "jump_rate": null,
+    "median": 0.5743,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 159,
+    "p25": 0.0,
+    "p75": 1.5
+   },
+   {
+    "bucket": ">24h",
+    "jump_rate": null,
+    "median": 1.1356,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 1171,
+    "p25": 0.5743,
+    "p75": 2.8324
+   }
+  ],
+  "cadence_gap_min": {
+   "median": 46.38,
+   "n_pairs": 1461,
+   "p25": 26.2,
+   "p75": 52.23
+  },
+  "jump_rate_by_hour_utc": [
+   {
+    "hour_utc": "00",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 4
+   },
+   {
+    "hour_utc": "01",
+    "jump_rate": 0.0688,
+    "n_jumps_ge10c": 15,
+    "n_pairs": 218
+   },
+   {
+    "hour_utc": "02",
+    "jump_rate": 0.0314,
+    "n_jumps_ge10c": 7,
+    "n_pairs": 223
+   },
+   {
+    "hour_utc": "03",
+    "jump_rate": 0.0906,
+    "n_jumps_ge10c": 27,
+    "n_pairs": 298
+   },
+   {
+    "hour_utc": "04",
+    "jump_rate": 0.0946,
+    "n_jumps_ge10c": 30,
+    "n_pairs": 317
+   },
+   {
+    "hour_utc": "05",
+    "jump_rate": 0.0741,
+    "n_jumps_ge10c": 12,
+    "n_pairs": 162
+   },
+   {
+    "hour_utc": "06",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 71
+   },
+   {
+    "hour_utc": "07",
+    "jump_rate": 0.6,
+    "n_jumps_ge10c": 3,
+    "n_pairs": 5
+   },
+   {
+    "hour_utc": "08",
+    "jump_rate": 0.25,
+    "n_jumps_ge10c": 1,
+    "n_pairs": 4
+   },
+   {
+    "hour_utc": "09",
+    "jump_rate": 0.5,
+    "n_jumps_ge10c": 2,
+    "n_pairs": 4
+   },
+   {
+    "hour_utc": "10",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 4
+   },
+   {
+    "hour_utc": "11",
+    "jump_rate": 0.5,
+    "n_jumps_ge10c": 1,
+    "n_pairs": 2
+   },
+   {
+    "hour_utc": "12",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 1
+   },
+   {
+    "hour_utc": "13",
+    "jump_rate": 1.0,
+    "n_jumps_ge10c": 1,
+    "n_pairs": 1
+   },
+   {
+    "hour_utc": "14",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 1
+   },
+   {
+    "hour_utc": "15",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 3
+   },
+   {
+    "hour_utc": "16",
+    "jump_rate": 0.0909,
+    "n_jumps_ge10c": 2,
+    "n_pairs": 22
+   },
+   {
+    "hour_utc": "17",
+    "jump_rate": 0.1944,
+    "n_jumps_ge10c": 7,
+    "n_pairs": 36
+   },
+   {
+    "hour_utc": "18",
+    "jump_rate": 0.1148,
+    "n_jumps_ge10c": 7,
+    "n_pairs": 61
+   },
+   {
+    "hour_utc": "19",
+    "jump_rate": 0.2857,
+    "n_jumps_ge10c": 2,
+    "n_pairs": 7
+   },
+   {
+    "hour_utc": "20",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 7
+   },
+   {
+    "hour_utc": "21",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 3
+   },
+   {
+    "hour_utc": "22",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 3
+   },
+   {
+    "hour_utc": "23",
+    "jump_rate": 0.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 4
+   }
+  ],
+  "jump_rate_by_t2c": [
+   {
+    "bucket": "<=15m",
+    "jump_rate": 0.5,
+    "n_jumps_ge10c": 2,
+    "n_pairs": 4
+   },
+   {
+    "bucket": "<=60m",
+    "jump_rate": 0.2609,
+    "n_jumps_ge10c": 6,
+    "n_pairs": 23
+   },
+   {
+    "bucket": "<=4h",
+    "jump_rate": 0.3269,
+    "n_jumps_ge10c": 34,
+    "n_pairs": 104
+   },
+   {
+    "bucket": "<=24h",
+    "jump_rate": 0.044,
+    "n_jumps_ge10c": 7,
+    "n_pairs": 159
+   },
+   {
+    "bucket": ">24h",
+    "jump_rate": 0.0581,
+    "n_jumps_ge10c": 68,
+    "n_pairs": 1171
+   }
+  ],
+  "jump_rate_by_t2c_gap180": [
+   {
+    "bucket": "<=15m",
+    "jump_rate": 0.5,
+    "n_jumps_ge10c": 2,
+    "n_pairs": 4
+   },
+   {
+    "bucket": "<=60m",
+    "jump_rate": 0.25,
+    "n_jumps_ge10c": 6,
+    "n_pairs": 24
+   },
+   {
+    "bucket": "<=4h",
+    "jump_rate": 0.3333,
+    "n_jumps_ge10c": 35,
+    "n_pairs": 105
+   },
+   {
+    "bucket": "<=24h",
+    "jump_rate": 0.0518,
+    "n_jumps_ge10c": 13,
+    "n_pairs": 251
+   },
+   {
+    "bucket": ">24h",
+    "jump_rate": 0.057,
+    "n_jumps_ge10c": 92,
+    "n_pairs": 1613
+   }
+  ],
+  "jump_reversion": {
+   "by_t2c": [
+    {
+     "bucket": "<=15m",
+     "n_jumps": 0,
+     "n_reverts": 0,
+     "revert_rate": null
+    },
+    {
+     "bucket": "<=60m",
+     "n_jumps": 3,
+     "n_reverts": 1,
+     "revert_rate": 0.3333
+    },
+    {
+     "bucket": "<=4h",
+     "n_jumps": 18,
+     "n_reverts": 6,
+     "revert_rate": 0.3333
+    },
+    {
+     "bucket": "<=24h",
+     "n_jumps": 5,
+     "n_reverts": 2,
+     "revert_rate": 0.4
+    },
+    {
+     "bucket": ">24h",
+     "n_jumps": 30,
+     "n_reverts": 19,
+     "revert_rate": 0.6333
+    }
+   ],
+   "definition": "after a pair with |d_mid| >= 10c (gap <= 90m), the next pair (gap <= 180m) moves opposite -> revert",
+   "n_continues": 26,
+   "n_flat": 2,
+   "n_jumps": 56,
+   "n_reverts": 28,
+   "revert_rate": 0.5
+  },
+  "multi_point_tickers": 1102,
+  "points": 4171,
+  "split": "explore",
+  "spread_cents_by_price": [
+   {
+    "bucket": "0-10c",
+    "median": 2.0,
+    "n_values": 836,
+    "p25": 2.0,
+    "p75": 5.0
+   },
+   {
+    "bucket": "10-25c",
+    "median": 2.0,
+    "n_values": 660,
+    "p25": 2.0,
+    "p75": 5.0
+   },
+   {
+    "bucket": "25-50c",
+    "median": 40.0,
+    "n_values": 1551,
+    "p25": 2.0,
+    "p75": 96.0
+   },
+   {
+    "bucket": "50-75c",
+    "median": 3.0,
+    "n_values": 632,
+    "p25": 2.0,
+    "p75": 58.0
+   },
+   {
+    "bucket": "75-100c",
+    "median": 2.0,
+    "n_values": 492,
+    "p25": 1.0,
+    "p75": 5.0
+   }
+  ],
+  "spread_cents_by_t2c": [
+   {
+    "bucket": "<=15m",
+    "jump_rate": null,
+    "median": 40.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 32,
+    "p25": 40.0,
+    "p75": 40.0
+   },
+   {
+    "bucket": "<=60m",
+    "jump_rate": null,
+    "median": 57.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 52,
+    "p25": 2.0,
+    "p75": 90.0
+   },
+   {
+    "bucket": "<=4h",
+    "jump_rate": null,
+    "median": 2.5,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 158,
+    "p25": 1.0,
+    "p75": 25.0
+   },
+   {
+    "bucket": "<=24h",
+    "jump_rate": null,
+    "median": 96.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 443,
+    "p25": 89.0,
+    "p75": 97.0
+   },
+   {
+    "bucket": ">24h",
+    "jump_rate": null,
+    "median": 3.0,
+    "n_jumps_ge10c": 0,
+    "n_pairs": 0,
+    "n_values": 3486,
+    "p25": 2.0,
+    "p75": 7.0
+   }
+  ],
+  "tickers": 1858
+ },
+ "generated_at": "2026-12-18T22:58:52Z",
+ "live_cross_section": {
+  "available": true,
+  "capture_data_class": "LIVE",
+  "capture_generated_at": "2026-12-18T22:17:37Z",
+  "depth": {
+   "median_yes_depth_within_5c": 1334.38,
+   "n_markets_with_book": 48,
+   "p25": 1034.64,
+   "p75": 1665.67,
+   "units": "contracts"
+  },
+  "jumps_ge_10c": {
+   "by_league": {
+    "nba": 17,
+    "ncaaf": 2
+   },
+   "examples": [
+    {
+     "delta_dollars": -0.46,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-15",
+     "to": 0.04,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIPWILLIAMS44-15"
+    },
+    {
+     "delta_dollars": -0.44,
+     "from": 0.5,
+     "t": 1797623040,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-SASDHARPER2-30",
+     "to": 0.06,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASDHARPER2-30"
+    },
+    {
+     "delta_dollars": -0.435,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-15",
+     "to": 0.065,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHINCLAXTON9-15"
+    },
+    {
+     "delta_dollars": -0.42,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-CHITJONES30-20",
+     "to": 0.08,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHITJONES30-20"
+    },
+    {
+     "delta_dollars": -0.415,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-20",
+     "to": 0.085,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJSMITH25-20"
+    },
+    {
+     "delta_dollars": -0.415,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-CHIJGIDDEY3-20",
+     "to": 0.085,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-CHIJGIDDEY3-20"
+    },
+    {
+     "delta_dollars": -0.365,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-SASDVASSELL24-20",
+     "to": 0.135,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASDVASSELL24-20"
+    },
+    {
+     "delta_dollars": -0.36,
+     "from": 0.5,
+     "t": 1797505200,
+     "ticker": "KXNCAAFGAME-26DEC18CINALA-CIN",
+     "to": 0.14,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-CIN"
+    },
+    {
+     "delta_dollars": 0.355,
+     "from": 0.145,
+     "t": 1797501600,
+     "ticker": "KXNCAAFGAME-26DEC18CINALA-CIN",
+     "to": 0.5,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAFGAME-26DEC18CINALA-CIN"
+    },
+    {
+     "delta_dollars": -0.315,
+     "from": 0.5,
+     "t": 1797629760,
+     "ticker": "KXNBAPTS-26DEC18CHISAS-SASSCASTLE5-25",
+     "to": 0.185,
+     "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAPTS-26DEC18CHISAS-SASSCASTLE5-25"
+    }
+   ],
+   "n": 19,
+   "n_all_recorded": 19
+  },
+  "note": "Cross-section from the latest capture; jump list is the capture's own >=$0.10 detector (mid-based, dollars).",
+  "source_path": "docs/data/kalshi_sports.json",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+ },
+ "note": "Time\u2013price relationship study over recorded Kalshi demo data. Rule-informing aggregates are computed on the `explore` split only; holdout counts are universe facts, never aggregates. Descriptive \u2014 not a pick, not betting advice.",
+ "protocol": {
+  "holdout_opened_by": "scripts/timeprice_eval.py after prereg freeze",
+  "jump_definition": "|d_mid| >= 10 cents between consecutive snapshots",
+  "max_gap_min": 90.0,
+  "sensitivity_gap_min": 180.0,
+  "split_rule": "sha256(seed + ticker) first byte % 2 == 0 -> explore",
+  "split_seed": "zencoryx3-timeprice-v1"
+ },
+ "schema": "timeprice/1",
+ "sources": [
+  {
+   "bytes": 7767639,
+   "path": "data/site/kalshi/ticks.jsonl",
+   "rows": 17836,
+   "sha256": "b4c9de03cb6e88c00bbe8e78bd9a070745d20470b996263e1b6ef6ffa7da1341"
+  },
+  {
+   "bytes": 44805,
+   "path": "data/marketlab/resolutions.json",
+   "rows": 150,
+   "sha256": "2abf4ebc270d926fe536f5fe76d75de78b699e262773be5b5d5cffe30c25b590"
+  },
+  {
+   "bytes": 939328,
+   "files": 150,
+   "manifest_sha256": "dd3f0393a9097ce890a7b48e7a8862b5d3103f3d7ae670ca2ab56f48f166bf2c",
+   "path": "data/marketlab/candles/*.jsonl",
+   "rows": 350
+  },
+  {
+   "bytes": 418054,
+   "path": "data/demo/ticks.jsonl",
+   "rows": 921,
+   "sha256": "de9b7a0773059bf39c66ef5c47f5198b29919e0bb4425ed8c835158597d412c0"
+  },
+  {
+   "bytes": 1883115,
+   "path": "docs/data/kalshi_sports.json",
+   "sha256": "77a6aaa16e49408e13276360b0017dedae3c407c7744804d07eaa19200850b35"
+  },
+  {
+   "bytes": 57443,
+   "path": "data/demo/trades.jsonl",
+   "rows": 72,
+   "sha256": "9637ca59aec59f6a3c427b9d6c9dbb0d249bfe7bd49ed6a3df8ae084f24671dd"
+  }
+ ],
+ "units": {
+  "candles": "cents (stored by backfiller)",
+  "depth": "contracts",
+  "kalshi_sports": "dollars (converted)",
+  "ticks": "cents"
+ },
+ "universe": {
+  "holdout_points": 3832,
+  "holdout_tickers": 1699,
+  "points": 8003,
+  "resolved_tickers": 147,
+  "rows_dropped": {
+   "dropped_bad_ts": 0,
+   "dropped_negative_t2c": 4,
+   "dropped_no_close": 0,
+   "dropped_no_quote": 10179,
+   "rows_total": 18186
+  },
+  "rows_in": 18186,
+  "span": {
+   "end": "2026-12-18T22:00:00Z",
+   "start": "2026-12-16T14:00:00Z"
+  },
+  "tickers_with_series": 3557
+ }
+}
