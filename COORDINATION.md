@@ -5181,5 +5181,48 @@ Non-overlap: no existing workflow, `pipeline/**`, `src/**`, `scripts/**`, `relay
 - Regenerated the EA audit on the fixed base: exit **2 expected / NEEDS REVIEW**. Robustness resolutions and candle fingerprints now **pass**. Remaining review findings are raw row-level provenance and the separate legacy time/price rebuild/narrative; no values were inferred and no external sources, credentials, workflows, or orders were used.
 - Final rebase onto `origin/main=0b216ae` preserved the concurrent `arena/432106bb` and EA coordination records. Full final-tree verification: **971 passed, 4 skipped, 15 subtests passed**; unittest **112 tests OK**; pipeline site check **ok=true**, 40 pages, 35/35 JSON files, 171 internal links, 0 secret hits, 23 ledger entries, 10 preregistrations; Node site check **PASS, 33 pages**. Generated side effects were restored. Exact-head CI is the remaining merge gate.
 
+## Session claim — `arena/cbc0651e-zencoryx3` (2026-12-18T23:50Z)
+
+Fixed Arena branch: `arena/cbc0651e-zencoryx3`, base `bb71b728`. Session ID: `arena-cbc0651e`.
+Claim recorded before work (append-only; no other session's section edited). Continues the
+`arena/c1b9d110` line (PR #199 merged: trade analytics, jump annotations, 12/18 morning
+routine). Respects all open claims — no edits to `pipeline/**`, `relay/**`, `scripts/kalshi_sports.py`,
+`scripts/morning_props_check.py`, `scripts/build_props_board.py`, workflows owned by open PRs
+(#192/#195/#198/#201/#204/#205/#206 own their scopes), `docs/data/time_price*.json`, or other
+sessions' review pages.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| CBC-1 | Demo-trading operations: dispatch frozen engines for the live window + 12/19 slate; reconcile settled weather/futures (perp-style) positions into the trade categorization; report | in progress | arena-cbc0651e | dispatches of demo_trades.yml/demo_cycle.yml (frozen engines only), `data/demo_exec/**`, `reports/trade-analytics/**`, `scripts/trade_analytics.py`, `docs/trade-analytics.html` |
+| CBC-2 | Time↔price study of hourly demo futures + weather contracts ("perps, anything of that nature") from the recorded tick corpus — the brief's stated analysis focus, scoped to non-sports contracts to avoid the contended sports time-price claims | in progress | arena-cbc0651e | `scripts/perps_time_price.py` (new), `data/marketlab/perps_time_price.json` (new), `docs/perps-time-price.html` (new), `docs/assets/js/perps_time_price.js` (new), `docs/data/perps_time_price.json` (new), `tests/test_perps_time_price_cbc0651e.py` (new) |
+| CBC-3 | 12/19 slate projection-vs-price pre-game pass (NBA/NFL/NCAAF/NCAAB-M/NCAAB-W) + daily picks report where numbers beat the price; rotation column; parlay rho beside naive | in progress | arena-cbc0651e | `data/morning/**`, `reports/morning/**`, `scripts/morning_props.py` (mine from c1b9d110) |
+
+**Safety/verification rules:** no credentials read/printed/committed; the chat-pasted Ed25519
+key stays compromised and unused — the only trade path is the frozen GitHub Actions engines
+with repo secrets (never echoed). Every published number traces to a committed capture or
+reproducible arithmetic; else blank + flagged. Demo exchange only, never real money. Small
+frequent commits; conflict unions preserve other sessions' records.
+
+### cbc0651e record
+- 2026-12-18T23:50Z: baseline `bb71b728` (PR #196 merge). Repo carries c1b9d110 deliverables
+  (PR #199 merged). Demo account last probe: 498,222¢, ledger 159 entries verifies=true,
+  4 settled (3W/1L), gate "insufficient sample (4/200)". Open positions incl. KXHIGHTEWR/
+  KXHIGHTATL/KXHIGHTPHX 26DEC19 high-temp + KXDEMOFUTHOURLY hourly futures (perp-style) —
+  these are exactly the "contracts, perps, anything of that nature" price×time targets.
+
+- 2026-12-19T00:03:00Z status: **CBC-2 DONE** — `scripts/perps_time_price.py` + `docs/perps-time-price.html`
+  (Research nav) + `docs/data/perps_time_price.json` + `tests/test_perps_time_price_cbc0651e.py`
+  (4/4): quoted depth collapses 3,022→10 lots near expiry; |Δprice| 0.004→0.26/hr into the final
+  15m; index at-hour momentum ρ=+0.136 (n=768) vs sports' negative. **CBC-3 DONE (deep-window
+  12/18 pass)** — season game-log archive windows (141 rows, PTS-parity 0 failures) unlock
+  luck-z: **0 bets posted**; Tre Jones 5+ (10/10 streak) REFUSED as luck (z=−4.03, outside the
+  noise band); 3 9-of-10 parlay candidates under rho-insufficiency discipline; 12/19–20 board
+  inventory (NFL TD props, CFP games, CHI@BUF) in `reports/morning/2026-12-18-deep-window.md`.
+  2/141 cross-source REB discrepancies kept double-valued + flagged (F-XREF-1). Flags F-PP-1/2
+  + F-XREF-1 published to `docs/data/flagged.json` AND its generator (`pipeline/build/build_site.py`
+  list append only — REQ-M3 lesson) so rebuilds keep them. One nav link added in
+  `docs/assets/js/site.js` (logged here per the shared-surface rule). **CBC-1**: cycle run
+  dispatched 23:53Z (mode=cycle, base=demo-alt); 159-entry ledger verifies; settle reconcile
+  next dispatch. PR → merge → Pages follows this entry.
 
 - **D4 done (d32410b4):** PR #170 https://github.com/itchywonton558-del/Zencoryx3/pull/170 merged to main 2026-12-18T23:15:49Z as `b3f0064` after CI `tests + site checks` pass (run 50408352640); Vercel check red only on known non-required build-rate-limit. GitHub Pages: latest build `built` for `7bd4e38`, site https://itchywonton558-del.github.io/Zencoryx3/ . D1–D5 complete. Session close-out: jumpfade-live placed 3 resting demo orders (adopted by main passes); H-TP1 (time-to-close jump-fade edge) rejected on both tapes; DK parser fix (REQ-D-05) and key rotation (REQ-D-01) remain open for owners/operator.

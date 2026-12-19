@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-18T23:45:42Z",
+  "checked_at": "2026-12-19T00:05:37Z",
   "checks": {
-    "data_files": 30,
-    "data_files_parsed": 30,
-    "data_links": 22,
+    "data_files": 38,
+    "data_files_parsed": 38,
+    "data_links": 25,
     "gate_honesty": true,
-    "internal_links": 137,
+    "internal_links": 179,
     "ledger": {
       "entries": 23,
       "head": "d61719966ac0176f",
       "ok": true
     },
-    "prereg_verified": 8,
+    "prereg_verified": 10,
     "secret_scan_hits": 0
   },
   "failures": [],
   "ok": true,
-  "pages": 33
+  "pages": 42
 }
