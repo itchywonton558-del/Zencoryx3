@@ -15,8 +15,8 @@ PAGE = ROOT / "docs/review-daa00cc7.html"
 SCRIPT = ROOT / "docs/assets/js/review_daa00cc7.js"
 PAYLOAD = ROOT / "docs/data/review_daa00cc7.json"
 AUDITOR = ROOT / "scripts/audit_daa00cc7.py"
-EXPECTED_COMMIT = "a229cbe66f154ad67de1c601833789959caec73b"
-EXPECTED_STAMP = "2026-12-19T00:16:42Z"
+EXPECTED_COMMIT = "e8e044f41f6cf20cef1e1efbb9d01c6304aa7bde"
+EXPECTED_STAMP = "2026-12-19T00:26:56Z"
 
 SPEC = importlib.util.spec_from_file_location("audit_daa00cc7_page", AUDITOR)
 assert SPEC and SPEC.loader
