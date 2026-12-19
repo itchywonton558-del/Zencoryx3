@@ -19,3 +19,4 @@
 {"at": "2026-12-18T14:38:44Z", "game_id": "*", "reason": "run failed: fetch failed https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json: HTTP 403"}
 {"at": "2026-12-18T19:27:48Z", "game_id": "*", "reason": "run failed: fetch failed https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json: HTTP 403"}
 {"at": "2026-12-18T22:59:17Z", "game_id": "*", "reason": "run failed: fetch failed https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json: HTTP 403"}
+{"at": "2026-12-19T01:57:49Z", "game_id": "*", "reason": "run failed: fetch failed https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json: HTTP 403"}
