@@ -1,6 +1,6 @@
 {
  "schema": "live_console/1",
- "generated_at": "2026-12-19T12:57:31Z",
+ "generated_at": "2026-12-19T14:03:32Z",
  "capture_generated_at": "2026-12-19T12:56:21Z",
  "capture_data_class": "LIVE",
  "capture_environment": "demo",
@@ -16,7 +16,7 @@
   {
    "label": "demo_summary",
    "file": "data/demo/summary.json",
-   "sha256": "1863226a9c9dfe5fc58bf30dbc99434bf51c2f7573fb258808abc25c1371408f",
+   "sha256": "aeb52f46025a7ba30fadd101e063c1bfc00db3e715b9e0be8e7e4fbd4038569f",
    "present": true
   },
   {
@@ -28,7 +28,7 @@
   {
    "label": "props_board",
    "file": "docs/data/props_board.json",
-   "sha256": "1321ec5e980e2ac4313fc53bb2a34b705c4ce5754054385e3e4601138ecfb5ec",
+   "sha256": "404fe45f900e4d0015ddec48e8f558758c0017175baf9e6068cbb7eabfb9d84c",
    "present": true
   }
  ],
@@ -87566,7 +87566,7 @@
  ],
  "demo": {
   "data_class": "OBSERVED",
-  "generated_at": "2026-12-19T06:59:26Z",
+  "generated_at": "2026-12-19T13:36:58Z",
   "net_pnl_usd_settled": 0.39,
   "fees_usd": 0.16,
   "settled_total": 6,
@@ -87646,7 +87646,7 @@
   "trade_rows_total": 88
  },
  "props_gate": {
-  "generated_at": "2026-12-19T12:57:23Z",
+  "generated_at": "2026-12-19T14:03:30Z",
   "publishable_as_bet": false,
   "counts": {
    "prop_markets": 32,
