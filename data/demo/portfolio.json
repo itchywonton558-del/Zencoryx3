@@ -1,7 +1,7 @@
 {
- "balance_cents": 498196,
- "balance_dollars": "4981.9658",
- "portfolio_value_cents": 1302,
+ "balance_cents": 498296,
+ "balance_dollars": "4982.9658",
+ "portfolio_value_cents": 1223,
  "positions": [
   {
    "exchange_index": 0,
@@ -24,17 +24,6 @@
    "realized_pnl_dollars": "0.000000",
    "ticker": "KXNFLTOTAL-26DEC25GBCHI-53",
    "total_traded_dollars": "0.510000"
-  },
-  {
-   "exchange_index": 0,
-   "fees_paid_dollars": "0.014700",
-   "last_updated_ts": "2026-12-18T23:47:26.342877Z",
-   "market_exposure_dollars": "0.700000",
-   "netting_enabled": false,
-   "position_fp": "1.00",
-   "realized_pnl_dollars": "0.000000",
-   "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
-   "total_traded_dollars": "0.700000"
   },
   {
    "exchange_index": 0,
@@ -160,6 +149,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-19T00:19:58Z",
- "updated_ts": 1797639598
+ "ts": "2026-12-19T00:27:26Z",
+ "updated_ts": 1797640046
 }
