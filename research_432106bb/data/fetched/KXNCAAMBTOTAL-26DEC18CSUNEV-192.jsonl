@@ -1,0 +1,2 @@
+{"_meta": true, "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192", "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks", "fetched_at": "2026-12-19T10:45:28Z", "spec_evidence": "https://github.com/Foxnet-Lab/kalshi/blob/main/specs/openapi.yaml", "note": "amendment A1-U2 fetch; dollars, provenance per row"}
+{"end_period_ts":1797634800,"yes_bid_close":0.04,"yes_ask_close":0.05,"trade_close":0.06,"volume":"20.00","period_interval_min":60,"source_url":"https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks","fetched_at":"2026-12-19T10:45:28Z"}
