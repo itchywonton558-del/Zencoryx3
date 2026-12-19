@@ -5487,7 +5487,7 @@ file scope below. No secret value is read, printed, saved, or committed; no orde
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
 | AK-1 | **Read-only Kalshi demo authentication check.** Dispatch the existing protected, GET-only workflow on `main` (`.github/workflows/kalshi_readonly_auth.yml` → `scripts/kalshi_readonly_auth_check.py`: one signed `GET /portfolio/balance`, prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED`/`_FAILED`), watch the exact newly dispatched run to completion, and report **only whether authentication succeeded**. No secret values in any output, no orders, no workflow/script edits. | **done** (23:46Z, authentication succeeded) | arena-68d6a9c7 | this section of `COORDINATION.md` only |
-| AK-2 | Integration: record the AK-1 outcome with the run link, PR → main, merge, confirm GitHub Pages deploy, record here. | claimed | arena-68d6a9c7 | PR + this section |
+| AK-2 | Integration: record the AK-1 outcome with the run link, PR → main, merge, confirm GitHub Pages deploy, record here. | done | arena-68d6a9c7 | PR #208 + section below |
 
 **Non-overlap statement.** Not editing: `.github/workflows/**` (both auth workflows
 `kalshi_readonly_auth.yml` (owner arena-f27e5815) and `kalshi_auth_check.yml` are dispatched
@@ -5538,3 +5538,29 @@ succeeded/failed only, plus the run URL for manual review.
 - Verification at head: `scripts/build_player_pages.py --check` ok; `--check-committed` matches fresh build; `pytest tests/test_player_page.py -q` 16 passed; `node tools/smoke_pages.mjs` 42/42 pages clean; `pipeline.cli check-site` ok — 42 pages, 38 data files, 179 internal links, 0 secret hits. Full suite: 1002 passed, 1 skipped, 1 failed — the single failure is the pre-existing `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` (resolutions hash drift, fails identically on main; not touched here).
 - Rules kept: reference surface only (`publishable_as_bet: false`), no DraftKings cell (F-02 / IRR-DK-ODDS open), every row source-linked or blank with a reason, jump causes stay `unverified` (S10 open), no credentials/orders/exchange calls/non-GitHub connectors. L-02 demo key still not in any file and must be rotated.
 - Task 0E-1 → **done**. No further work is claimed by this session.
+## AK-2 result — PR #208 merged, main CI green, Pages live (session `arena-68d6a9c7`)
+
+| field | value |
+|---|---|
+| PR | [#208](https://github.com/itchywonton558-del/Zencoryx3/pull/208) |
+| merge | `gh pr merge 208 --merge` → merged as `9d4778a` (2026-12-19T00:27:01Z) |
+| PR CI (head `32d015b`) | `tests + site checks` **SUCCESS**; `Verify preregistration and offline replays` **SUCCESS**; `Vercel` FAILURE (pre-existing, non-required) |
+| main CI (`9d4778a`) | `ci` workflow **completed/success** |
+| GitHub Pages | `Deploy GitHub Pages` workflow **completed/success**; `pages/builds/latest` = `built`, no error; live probe run [50418480282](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50418480282) **success** — `checked 224 files, 224 served correctly, 2/2 content markers` |
+| orders / secrets | 0 orders; no secret value printed/saved/committed (AK-1 above) |
+
+- **Scope merged:** `COORDINATION.md` (this session's section only, rebased with union conflict
+  resolutions against concurrent sessions' records) and `tests/test_time_price_robustness.py`.
+  No workflow, script, data, or site file was changed; no other session's record was discarded.
+- **CI fix included:** after the watchdog snapshot `1f7f5ac` (2026-12-18T23:47Z) appended to
+  `data/site/kalshi/ticks.jsonl`, `test_document_declares_its_data_class_and_inputs` went red on
+  main — it hard-asserted sha256 equality against a file the capture jobs legitimately rewrite
+  every 30–60 min. The merged version keeps the declaration contract checked unconditionally,
+  pins fingerprint shape, asserts the append-only bound (a stale snapshot may lag the live input,
+  never lead it — recorded `rows` must not exceed current lines), and skips with the exact re-run
+  command when inputs have advanced, matching `tests/test_time_price.py` policy. It unions the
+  concurrent fix `19180a9` (skip-on-drift) with this session's shape/rows checks; local suite after
+  the union: 1017 passed, 5 skipped, 15 subtests.
+- Attribution discipline: only runs created after this session's own dispatch commands were
+  claimed (auth run 50412660309; probe 50418480282); earlier runs listed in the probe queue
+  (50418300947, 50418084414) belong to other sessions.
