@@ -2,18 +2,18 @@
  "collector": "pipeline/collectors/ncaa_web.py",
  "counts": {
   "agreement_failures": 0,
-  "final_candidates": 73,
+  "final_candidates": 80,
   "flags_this_run": 0,
   "games_seen": 280,
   "gql_config_failures": 0,
-  "new_verified_this_run": 51,
-  "player_log_rows": 1573,
-  "rows_total": 4582,
+  "new_verified_this_run": 7,
+  "player_log_rows": 1716,
+  "rows_total": 4589,
   "scoreboard_failures": 0,
   "scoreboards_fetched": 5,
   "upcoming": 0
  },
- "generated_at": "2026-12-19T14:31:25Z",
+ "generated_at": "2026-12-19T19:57:14Z",
  "league": "NCAA",
  "rows": [
   {
@@ -162922,7 +162922,7 @@
     9
    ],
    "away_team": "Howard",
-   "box_retrieved_at": "2026-12-19T14:31:09Z",
+   "box_retrieved_at": "2026-12-19T19:56:55Z",
    "box_sha256": "6506bdcf05cf8deb026ccb9552765571af90cb7babbae72ee2fe052663bcefb6",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226645451%22%7D",
    "date": "2026-12-18",
@@ -162944,10 +162944,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:09Z",
+   "retrieved_at": "2026-12-19T19:56:55Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226645451%22%7D"
@@ -162961,7 +162961,7 @@
     6
    ],
    "away_team": "Coppin St.",
-   "box_retrieved_at": "2026-12-19T14:31:17Z",
+   "box_retrieved_at": "2026-12-19T19:57:01Z",
    "box_sha256": "40d648aa11d11e595fe1cb23bc9915a5459c75ca14bc57b700e9dcc7e18f3bc7",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226645542%22%7D",
    "date": "2026-12-18",
@@ -162983,10 +162983,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:16Z",
+   "retrieved_at": "2026-12-19T19:57:01Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226645542%22%7D"
@@ -163000,7 +163000,7 @@
     15
    ],
    "away_team": "George Washington",
-   "box_retrieved_at": "2026-12-19T14:31:07Z",
+   "box_retrieved_at": "2026-12-19T19:56:52Z",
    "box_sha256": "9e6e52ed1fd1cc116937f9255f2e24938044dd1301561bd15303f0dba8e6cc44",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226645718%22%7D",
    "date": "2026-12-18",
@@ -163022,10 +163022,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:07Z",
+   "retrieved_at": "2026-12-19T19:56:52Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226645718%22%7D"
@@ -163039,7 +163039,7 @@
     17
    ],
    "away_team": "UC Irvine",
-   "box_retrieved_at": "2026-12-19T14:31:20Z",
+   "box_retrieved_at": "2026-12-19T19:57:05Z",
    "box_sha256": "64805f82e6814ad6e99bebd86b9b522a1732223635d41d7a41eced6e25b1e276",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226646119%22%7D",
    "date": "2026-12-18",
@@ -163061,10 +163061,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:20Z",
+   "retrieved_at": "2026-12-19T19:57:05Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226646119%22%7D"
@@ -163078,7 +163078,7 @@
     20
    ],
    "away_team": "Belmont",
-   "box_retrieved_at": "2026-12-19T14:31:18Z",
+   "box_retrieved_at": "2026-12-19T19:57:03Z",
    "box_sha256": "d5747a5d9062ca204b8a5e92e910f22ec6dce5a024ff80a179fc65c25b295154",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226646155%22%7D",
    "date": "2026-12-18",
@@ -163100,10 +163100,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:18Z",
+   "retrieved_at": "2026-12-19T19:57:03Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226646155%22%7D"
@@ -163117,7 +163117,7 @@
     13
    ],
    "away_team": "Air Force",
-   "box_retrieved_at": "2026-12-19T14:31:20Z",
+   "box_retrieved_at": "2026-12-19T19:57:05Z",
    "box_sha256": "1e2a60f6037e910c686a114f276150b7d74985307c080c48262e67d95fdaae27",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226646255%22%7D",
    "date": "2026-12-18",
@@ -163139,10 +163139,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:20Z",
+   "retrieved_at": "2026-12-19T19:57:05Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226646255%22%7D"
@@ -163156,7 +163156,7 @@
     19
    ],
    "away_team": "Tennessee St.",
-   "box_retrieved_at": "2026-12-19T14:31:10Z",
+   "box_retrieved_at": "2026-12-19T19:56:55Z",
    "box_sha256": "8240b753904f1a112393131000197829a5840341a1749c6d6f32d316f4c18937",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226646588%22%7D",
    "date": "2026-12-18",
@@ -163178,10 +163178,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:09Z",
+   "retrieved_at": "2026-12-19T19:56:55Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226646588%22%7D"
@@ -163195,7 +163195,7 @@
     9
    ],
    "away_team": "UMBC",
-   "box_retrieved_at": "2026-12-19T14:31:04Z",
+   "box_retrieved_at": "2026-12-19T19:56:48Z",
    "box_sha256": "71fc8ad0fb00ec3070bed1fe6427600736a8bfa0127fa666f4940dbfd6c21a29",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226647204%22%7D",
    "date": "2026-12-18",
@@ -163217,10 +163217,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:04Z",
+   "retrieved_at": "2026-12-19T19:56:47Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226647204%22%7D"
@@ -163234,7 +163234,7 @@
     15
    ],
    "away_team": "William & Mary",
-   "box_retrieved_at": "2026-12-19T14:31:05Z",
+   "box_retrieved_at": "2026-12-19T19:56:48Z",
    "box_sha256": "d8f23c3df9c9c826f8a9a31e5ca3f2a5a40f3009d486b2aae9969c8c7420821d",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226647369%22%7D",
    "date": "2026-12-18",
@@ -163256,10 +163256,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:05Z",
+   "retrieved_at": "2026-12-19T19:56:48Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226647369%22%7D"
@@ -163273,7 +163273,7 @@
     24
    ],
    "away_team": "Baylor",
-   "box_retrieved_at": "2026-12-19T14:31:11Z",
+   "box_retrieved_at": "2026-12-19T19:56:56Z",
    "box_sha256": "78d1f0801a5915ae242fe58a00fccb4d056c2cd67ef6c50e43a8d8100b22755d",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226647762%22%7D",
    "date": "2026-12-18",
@@ -163295,10 +163295,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:10Z",
+   "retrieved_at": "2026-12-19T19:56:56Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226647762%22%7D"
@@ -163312,7 +163312,7 @@
     6
    ],
    "away_team": "Evansville",
-   "box_retrieved_at": "2026-12-19T14:31:13Z",
+   "box_retrieved_at": "2026-12-19T19:56:58Z",
    "box_sha256": "6f65a17332c82839c5e009030230d15403ac1355b0343abcebf89229a68ecb2d",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648042%22%7D",
    "date": "2026-12-18",
@@ -163334,10 +163334,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:12Z",
+   "retrieved_at": "2026-12-19T19:56:57Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648042%22%7D"
@@ -163351,7 +163351,7 @@
     9
    ],
    "away_team": "Western Ill.",
-   "box_retrieved_at": "2026-12-19T14:31:13Z",
+   "box_retrieved_at": "2026-12-19T19:56:58Z",
    "box_sha256": "3c8118a125b31ae7aa29feea3e3658a118ebc8ec87f44b8fccb86d37df131f59",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648114%22%7D",
    "date": "2026-12-18",
@@ -163373,10 +163373,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:13Z",
+   "retrieved_at": "2026-12-19T19:56:58Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648114%22%7D"
@@ -163390,7 +163390,7 @@
     20
    ],
    "away_team": "Eastern Mich.",
-   "box_retrieved_at": "2026-12-19T14:31:14Z",
+   "box_retrieved_at": "2026-12-19T19:56:59Z",
    "box_sha256": "f7655465f4af2046bf0e363a59bb067e4fc875a3aafffa4d14c3035fc6d6f3ca",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648354%22%7D",
    "date": "2026-12-18",
@@ -163412,10 +163412,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:14Z",
+   "retrieved_at": "2026-12-19T19:56:59Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648354%22%7D"
@@ -163429,7 +163429,7 @@
     29
    ],
    "away_team": "Murray St.",
-   "box_retrieved_at": "2026-12-19T14:31:11Z",
+   "box_retrieved_at": "2026-12-19T19:56:57Z",
    "box_sha256": "7b579c539e22fcb8f86b9ea9c8655faffa36e36bc40b4e3281010536d7f9e8d6",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648566%22%7D",
    "date": "2026-12-18",
@@ -163451,10 +163451,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:11Z",
+   "retrieved_at": "2026-12-19T19:56:56Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648566%22%7D"
@@ -163468,7 +163468,7 @@
     24
    ],
    "away_team": "Cal St. Fullerton",
-   "box_retrieved_at": "2026-12-19T14:31:19Z",
+   "box_retrieved_at": "2026-12-19T19:57:04Z",
    "box_sha256": "9a7dd7f628311438ca9a4d9377f1032507b37f314c0ca92232e9b1abc9cdcf85",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648731%22%7D",
    "date": "2026-12-18",
@@ -163490,10 +163490,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:19Z",
+   "retrieved_at": "2026-12-19T19:57:04Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648731%22%7D"
@@ -163507,7 +163507,7 @@
     11
    ],
    "away_team": "Nevada",
-   "box_retrieved_at": "2026-12-19T14:31:18Z",
+   "box_retrieved_at": "2026-12-19T19:57:03Z",
    "box_sha256": "e279886fa9d5e86135542ed13bbc0227bd91d4949648351ed4077c279e5e0c75",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226648926%22%7D",
    "date": "2026-12-18",
@@ -163529,10 +163529,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:18Z",
+   "retrieved_at": "2026-12-19T19:57:02Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226648926%22%7D"
@@ -163544,7 +163544,7 @@
     29
    ],
    "away_team": "FDU",
-   "box_retrieved_at": "2026-12-19T14:30:43Z",
+   "box_retrieved_at": "2026-12-19T19:56:23Z",
    "box_sha256": "66df79e38717590bec54d3787ad35edbdde38446f841d835f0419d06dc27eb1c",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649041%22%7D",
    "date": "2026-12-18",
@@ -163562,10 +163562,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:42Z",
+   "retrieved_at": "2026-12-19T19:56:23Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649041%22%7D"
@@ -163578,7 +163578,7 @@
     15
    ],
    "away_team": "Campbell",
-   "box_retrieved_at": "2026-12-19T14:30:43Z",
+   "box_retrieved_at": "2026-12-19T19:56:24Z",
    "box_sha256": "fa086e1513637a8297ffaec612a69165f92cabd3478d824765ebf32d0973d785",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649396%22%7D",
    "date": "2026-12-18",
@@ -163598,10 +163598,10 @@
     "2",
     "OT"
    ],
-   "retrieved_at": "2026-12-19T14:30:43Z",
+   "retrieved_at": "2026-12-19T19:56:23Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649396%22%7D"
@@ -163615,7 +163615,7 @@
     15
    ],
    "away_team": "Morgan St.",
-   "box_retrieved_at": "2026-12-19T14:31:07Z",
+   "box_retrieved_at": "2026-12-19T19:56:50Z",
    "box_sha256": "89b7a8ebcebc492fbbd825fe660b7af3dff572dca3eff32c127d3bf4ffd8e9bb",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649491%22%7D",
    "date": "2026-12-18",
@@ -163637,10 +163637,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:06Z",
+   "retrieved_at": "2026-12-19T19:56:50Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649491%22%7D"
@@ -163652,7 +163652,7 @@
     33
    ],
    "away_team": "Toccoa Falls",
-   "box_retrieved_at": "2026-12-19T14:30:40Z",
+   "box_retrieved_at": "2026-12-19T19:56:20Z",
    "box_sha256": "76e9b74765402ea7d55d9b9c2bd421eeeee0d854d0add500d5dd1351e1f2fbe1",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649526%22%7D",
    "date": "2026-12-18",
@@ -163670,10 +163670,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:40Z",
+   "retrieved_at": "2026-12-19T19:56:20Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649526%22%7D"
@@ -163687,7 +163687,7 @@
     7
    ],
    "away_team": "Marist",
-   "box_retrieved_at": "2026-12-19T14:31:14Z",
+   "box_retrieved_at": "2026-12-19T19:57:00Z",
    "box_sha256": "e6cf1c9e90a08aef6813c7199603d1e83078a8cdb8d02910bfb5e963cdd25c1e",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649599%22%7D",
    "date": "2026-12-18",
@@ -163709,10 +163709,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:14Z",
+   "retrieved_at": "2026-12-19T19:57:00Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649599%22%7D"
@@ -163724,7 +163724,7 @@
     23
    ],
    "away_team": "Immaculata",
-   "box_retrieved_at": "2026-12-19T14:30:44Z",
+   "box_retrieved_at": "2026-12-19T19:56:24Z",
    "box_sha256": "4595bb71abead53a0074ae5025a0aa3a93bfcafa99557a428733e0b9b62c87d8",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649674%22%7D",
    "date": "2026-12-18",
@@ -163742,10 +163742,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:44Z",
+   "retrieved_at": "2026-12-19T19:56:24Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649674%22%7D"
@@ -163759,7 +163759,7 @@
     28
    ],
    "away_team": "Tarleton St.",
-   "box_retrieved_at": "2026-12-19T14:31:08Z",
+   "box_retrieved_at": "2026-12-19T19:56:54Z",
    "box_sha256": "14b6ce88e19f27cca2310aeaabf75428971f490e247d843495335a8c285c46c4",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649953%22%7D",
    "date": "2026-12-18",
@@ -163781,10 +163781,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:07Z",
+   "retrieved_at": "2026-12-19T19:56:53Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649953%22%7D"
@@ -163798,7 +163798,7 @@
     21
    ],
    "away_team": "Portland St.",
-   "box_retrieved_at": "2026-12-19T14:31:21Z",
+   "box_retrieved_at": "2026-12-19T19:57:06Z",
    "box_sha256": "a61418f8a686d05d30912255004d54ef5c84cfa68e89db69f6319ab2df5c4f60",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650085%22%7D",
    "date": "2026-12-18",
@@ -163820,10 +163820,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:21Z",
+   "retrieved_at": "2026-12-19T19:57:06Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650085%22%7D"
@@ -163835,8 +163835,8 @@
     49
    ],
    "away_team": "Grand Canyon",
-   "box_retrieved_at": "2026-12-19T14:30:40Z",
-   "box_sha256": "70793295a8a40bd1e0c0c5acce92035b638c94de82c003fc5e9de31f0924a8d9",
+   "box_retrieved_at": "2026-12-19T19:56:21Z",
+   "box_sha256": "656342c0e1fcde633e78ad6665c6742e64554d4777118a121f6bee2bbf23d5a7",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650462%22%7D",
    "date": "2026-12-18",
    "game_gql_sha256": "31bb68e5b7ebf72cc34e547808d9039a338da8e6ea8744fa5195d1052e1e89a0",
@@ -163853,10 +163853,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:40Z",
+   "retrieved_at": "2026-12-19T19:56:21Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650462%22%7D"
@@ -163870,7 +163870,7 @@
     14
    ],
    "away_team": "Chicago St.",
-   "box_retrieved_at": "2026-12-19T14:31:03Z",
+   "box_retrieved_at": "2026-12-19T19:56:47Z",
    "box_sha256": "4a92abe68fd46a782a38231eb86e3ec12ee2415e94497accbb7b5ae1208cfcac",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650522%22%7D",
    "date": "2026-12-18",
@@ -163892,10 +163892,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:03Z",
+   "retrieved_at": "2026-12-19T19:56:47Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650522%22%7D"
@@ -163907,7 +163907,7 @@
     35
    ],
    "away_team": "Alabama St.",
-   "box_retrieved_at": "2026-12-19T14:30:56Z",
+   "box_retrieved_at": "2026-12-19T19:56:37Z",
    "box_sha256": "075e4b612ad0b03eaf69bdb1804a095afcaa548ebadf350e7414f93a806d45a4",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650577%22%7D",
    "date": "2026-12-18",
@@ -163925,10 +163925,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:56Z",
+   "retrieved_at": "2026-12-19T19:56:36Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650577%22%7D"
@@ -163942,7 +163942,7 @@
     16
    ],
    "away_team": "Bucknell",
-   "box_retrieved_at": "2026-12-19T14:31:04Z",
+   "box_retrieved_at": "2026-12-19T19:56:47Z",
    "box_sha256": "d0738ea37ea39fae351e68574c361065752d5861b65208c17e5db44a9696cbf6",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650586%22%7D",
    "date": "2026-12-18",
@@ -163964,10 +163964,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:03Z",
+   "retrieved_at": "2026-12-19T19:56:47Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650586%22%7D"
@@ -163979,7 +163979,7 @@
     37
    ],
    "away_team": "Missouri",
-   "box_retrieved_at": "2026-12-19T14:30:39Z",
+   "box_retrieved_at": "2026-12-19T19:56:20Z",
    "box_sha256": "37eadec8ba8ffa7b0b78084ee2cdbee0d4cd17bff99d064b2af9334174453b5b",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650709%22%7D",
    "date": "2026-12-18",
@@ -163997,10 +163997,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:39Z",
+   "retrieved_at": "2026-12-19T19:56:19Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650709%22%7D"
@@ -164012,7 +164012,7 @@
     23
    ],
    "away_team": "Great Lake Christian",
-   "box_retrieved_at": "2026-12-19T14:30:45Z",
+   "box_retrieved_at": "2026-12-19T19:56:25Z",
    "box_sha256": "2a4fb0ed90054cef2e678fec20d69b2fd4ff71b4d22c7bdc67d900c9ad9c5680",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650775%22%7D",
    "date": "2026-12-18",
@@ -164030,10 +164030,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:44Z",
+   "retrieved_at": "2026-12-19T19:56:24Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650775%22%7D"
@@ -164045,7 +164045,7 @@
     35
    ],
    "away_team": "High Point",
-   "box_retrieved_at": "2026-12-19T14:30:53Z",
+   "box_retrieved_at": "2026-12-19T19:56:34Z",
    "box_sha256": "ff02b20cb782feeb51ae4be95f2a9b2270c07cd258e58bdab5aa9a16791d4970",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650833%22%7D",
    "date": "2026-12-18",
@@ -164063,10 +164063,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:52Z",
+   "retrieved_at": "2026-12-19T19:56:33Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650833%22%7D"
@@ -164079,7 +164079,7 @@
     17
    ],
    "away_team": "Le Moyne",
-   "box_retrieved_at": "2026-12-19T14:30:45Z",
+   "box_retrieved_at": "2026-12-19T19:56:25Z",
    "box_sha256": "03dddeef349ba7377234e3ff0a4409e3a490d9e4953f8d42b81fda323489b17c",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226650969%22%7D",
    "date": "2026-12-18",
@@ -164099,10 +164099,10 @@
     "2",
     "OT"
    ],
-   "retrieved_at": "2026-12-19T14:30:45Z",
+   "retrieved_at": "2026-12-19T19:56:25Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226650969%22%7D"
@@ -164116,7 +164116,7 @@
     15
    ],
    "away_team": "Southern Ark.",
-   "box_retrieved_at": "2026-12-19T14:31:15Z",
+   "box_retrieved_at": "2026-12-19T19:57:01Z",
    "box_sha256": "97586314eb3f65c168ddd10da2fa6340478b630a883208f975ca8afe8ef9e230",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226651096%22%7D",
    "date": "2026-12-18",
@@ -164138,10 +164138,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:15Z",
+   "retrieved_at": "2026-12-19T19:57:00Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226651096%22%7D"
@@ -164153,7 +164153,7 @@
     50
    ],
    "away_team": "Colorado St.",
-   "box_retrieved_at": "2026-12-19T14:30:38Z",
+   "box_retrieved_at": "2026-12-19T19:56:19Z",
    "box_sha256": "1ac5e4dcfbb2b6bc84eb8a59ad841830b557176eba6f77dab7b61b7be640d3f2",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226651219%22%7D",
    "date": "2026-12-18",
@@ -164171,10 +164171,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:38Z",
+   "retrieved_at": "2026-12-19T19:56:18Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226651219%22%7D"
@@ -164186,7 +164186,7 @@
     42
    ],
    "away_team": "South Carolina St.",
-   "box_retrieved_at": "2026-12-19T14:30:51Z",
+   "box_retrieved_at": "2026-12-19T19:56:31Z",
    "box_sha256": "30a0c3ac6b7d7ec11dc9be53e5cff500e41004109f8bdb541003f43bb3c1040b",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226651624%22%7D",
    "date": "2026-12-18",
@@ -164204,10 +164204,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:51Z",
+   "retrieved_at": "2026-12-19T19:56:31Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226651624%22%7D"
@@ -164221,7 +164221,7 @@
     19
    ],
    "away_team": "Oregon St.",
-   "box_retrieved_at": "2026-12-19T14:31:21Z",
+   "box_retrieved_at": "2026-12-19T19:57:07Z",
    "box_sha256": "31c7818393d905cfdd715b63912a01b0c72d1e86f34e3912791bb2223100e6e0",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226651647%22%7D",
    "date": "2026-12-18",
@@ -164243,10 +164243,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:21Z",
+   "retrieved_at": "2026-12-19T19:57:07Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226651647%22%7D"
@@ -164258,7 +164258,7 @@
     30
    ],
    "away_team": "South Dakota St.",
-   "box_retrieved_at": "2026-12-19T14:30:46Z",
+   "box_retrieved_at": "2026-12-19T19:56:26Z",
    "box_sha256": "9b5a075a9f0e3b21193d398ca3c54afdbb09516e574a8969a011b69b9dcc6d6c",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226651960%22%7D",
    "date": "2026-12-18",
@@ -164276,10 +164276,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:46Z",
+   "retrieved_at": "2026-12-19T19:56:25Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226651960%22%7D"
@@ -164291,7 +164291,7 @@
     29
    ],
    "away_team": "New Haven",
-   "box_retrieved_at": "2026-12-19T14:30:42Z",
+   "box_retrieved_at": "2026-12-19T19:56:22Z",
    "box_sha256": "c5b8fc978a7f635b56f3282cdf834244cfdaad647feb9474a6801e668793ec55",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652024%22%7D",
    "date": "2026-12-18",
@@ -164309,10 +164309,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:41Z",
+   "retrieved_at": "2026-12-19T19:56:22Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652024%22%7D"
@@ -164326,7 +164326,7 @@
     17
    ],
    "away_team": "Alcorn",
-   "box_retrieved_at": "2026-12-19T14:31:17Z",
+   "box_retrieved_at": "2026-12-19T19:57:02Z",
    "box_sha256": "e85838a9deba1588d4f4ecb841097889e6ca7c66227e94dcf07bf4df52fc0802",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652095%22%7D",
    "date": "2026-12-18",
@@ -164348,10 +164348,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:17Z",
+   "retrieved_at": "2026-12-19T19:57:02Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652095%22%7D"
@@ -164365,7 +164365,7 @@
     9
    ],
    "away_team": "Dartmouth",
-   "box_retrieved_at": "2026-12-19T14:31:12Z",
+   "box_retrieved_at": "2026-12-19T19:56:57Z",
    "box_sha256": "460bd3ae6df0b5c651daef1ae695bece1b0abeb4328ef45ff4990243d41f6196",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652145%22%7D",
    "date": "2026-12-18",
@@ -164387,10 +164387,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:11Z",
+   "retrieved_at": "2026-12-19T19:56:57Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652145%22%7D"
@@ -164402,7 +164402,7 @@
     40
    ],
    "away_team": "Belmont",
-   "box_retrieved_at": "2026-12-19T14:30:53Z",
+   "box_retrieved_at": "2026-12-19T19:56:34Z",
    "box_sha256": "eeef9bec452434635d753c2f303cdc2b0024af0208ecdf7dabd8c261567bfdf1",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652276%22%7D",
    "date": "2026-12-18",
@@ -164420,10 +164420,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:53Z",
+   "retrieved_at": "2026-12-19T19:56:34Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652276%22%7D"
@@ -164435,7 +164435,7 @@
     33
    ],
    "away_team": "UNI",
-   "box_retrieved_at": "2026-12-19T14:30:54Z",
+   "box_retrieved_at": "2026-12-19T19:56:35Z",
    "box_sha256": "1f20bce461caca203dc34dec3eb82daaecd6ef3d3a6384b8a54a0d91012882d5",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652305%22%7D",
    "date": "2026-12-18",
@@ -164453,10 +164453,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:54Z",
+   "retrieved_at": "2026-12-19T19:56:35Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652305%22%7D"
@@ -164468,7 +164468,7 @@
     37
    ],
    "away_team": "SIUE",
-   "box_retrieved_at": "2026-12-19T14:30:47Z",
+   "box_retrieved_at": "2026-12-19T19:56:27Z",
    "box_sha256": "174766f18506f7c631cb64e33312ccd57110636aca70baf08aeda41d1b58aaa5",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652545%22%7D",
    "date": "2026-12-18",
@@ -164486,10 +164486,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:47Z",
+   "retrieved_at": "2026-12-19T19:56:27Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652545%22%7D"
@@ -164501,7 +164501,7 @@
     34
    ],
    "away_team": "Virginia-Lynchburg",
-   "box_retrieved_at": "2026-12-19T14:30:48Z",
+   "box_retrieved_at": "2026-12-19T19:56:27Z",
    "box_sha256": "201514fb0b06d869cd607c9aba7ef9ad73c68c4fb79f0500a5222693e3239f64",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652786%22%7D",
    "date": "2026-12-18",
@@ -164519,10 +164519,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:47Z",
+   "retrieved_at": "2026-12-19T19:56:27Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652786%22%7D"
@@ -164534,7 +164534,7 @@
     47
    ],
    "away_team": "Loyola Chicago",
-   "box_retrieved_at": "2026-12-19T14:30:37Z",
+   "box_retrieved_at": "2026-12-19T19:56:17Z",
    "box_sha256": "8d4ba22612836c96d829603e259c223c291a788345e3002bb409863a0a0f0634",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226652909%22%7D",
    "date": "2026-12-18",
@@ -164552,10 +164552,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:36Z",
+   "retrieved_at": "2026-12-19T19:56:17Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226652909%22%7D"
@@ -164567,7 +164567,7 @@
     35
    ],
    "away_team": "Davidson",
-   "box_retrieved_at": "2026-12-19T14:30:48Z",
+   "box_retrieved_at": "2026-12-19T19:56:28Z",
    "box_sha256": "600dea6a5f06e1f5d309018c85f5fdacba44c333b94c899771c25f9daf0aabda",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653024%22%7D",
    "date": "2026-12-18",
@@ -164585,10 +164585,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:48Z",
+   "retrieved_at": "2026-12-19T19:56:28Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653024%22%7D"
@@ -164600,7 +164600,7 @@
     38
    ],
    "away_team": "Georgia St.",
-   "box_retrieved_at": "2026-12-19T14:30:49Z",
+   "box_retrieved_at": "2026-12-19T19:56:28Z",
    "box_sha256": "2bdfdc55113a5fc794286959e6ca2efeb006c9e2315cc5b46b3a31f07fdcc544",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653371%22%7D",
    "date": "2026-12-18",
@@ -164618,10 +164618,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:49Z",
+   "retrieved_at": "2026-12-19T19:56:28Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653371%22%7D"
@@ -164633,7 +164633,7 @@
     33
    ],
    "away_team": "Iona",
-   "box_retrieved_at": "2026-12-19T14:31:00Z",
+   "box_retrieved_at": "2026-12-19T19:56:41Z",
    "box_sha256": "48363d02ae39db97094c2a7bb2f1109dbf0cfcd11afc54ba7408ae34e74b8d63",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653472%22%7D",
    "date": "2026-12-18",
@@ -164651,10 +164651,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:31:00Z",
+   "retrieved_at": "2026-12-19T19:56:40Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653472%22%7D"
@@ -164666,7 +164666,7 @@
     46
    ],
    "away_team": "Little Rock",
-   "box_retrieved_at": "2026-12-19T14:30:55Z",
+   "box_retrieved_at": "2026-12-19T19:56:36Z",
    "box_sha256": "70b863dc0ca22aaea1998ecb1299c181776c89bbbd1298e6498b9f3f8296c8da",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653622%22%7D",
    "date": "2026-12-18",
@@ -164684,10 +164684,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:54Z",
+   "retrieved_at": "2026-12-19T19:56:35Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653622%22%7D"
@@ -164699,7 +164699,7 @@
     38
    ],
    "away_team": "Weber St.",
-   "box_retrieved_at": "2026-12-19T14:30:57Z",
+   "box_retrieved_at": "2026-12-19T19:56:37Z",
    "box_sha256": "40c3d3194f0475a0ff9010aab2ccd02fd4e5456fc6513512069a12a832e11a53",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653720%22%7D",
    "date": "2026-12-18",
@@ -164717,10 +164717,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:56Z",
+   "retrieved_at": "2026-12-19T19:56:37Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653720%22%7D"
@@ -164732,7 +164732,7 @@
     32
    ],
    "away_team": "Penn St.-Shenango",
-   "box_retrieved_at": "2026-12-19T14:30:35Z",
+   "box_retrieved_at": "2026-12-19T19:56:16Z",
    "box_sha256": "89aac9f94a96dc2ebab96a54b75568d8ce98f9d36f728c7de442299f3fe4ac0d",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653837%22%7D",
    "date": "2026-12-18",
@@ -164750,10 +164750,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:34Z",
+   "retrieved_at": "2026-12-19T19:56:15Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653837%22%7D"
@@ -164765,7 +164765,7 @@
     38
    ],
    "away_team": "Binghamton",
-   "box_retrieved_at": "2026-12-19T14:30:41Z",
+   "box_retrieved_at": "2026-12-19T19:56:22Z",
    "box_sha256": "318cf07013b229ee75ef19e9042e7a68d0f2b39cdc994b85683ee724da86e43f",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226653997%22%7D",
    "date": "2026-12-18",
@@ -164783,10 +164783,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:41Z",
+   "retrieved_at": "2026-12-19T19:56:21Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226653997%22%7D"
@@ -164799,7 +164799,7 @@
     20
    ],
    "away_team": "William & Mary",
-   "box_retrieved_at": "2026-12-19T14:30:49Z",
+   "box_retrieved_at": "2026-12-19T19:56:29Z",
    "box_sha256": "0301401f344d2e1bf522e427a3184446f15365748fe9bd5a6c2c7f7fa18087c6",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654053%22%7D",
    "date": "2026-12-18",
@@ -164819,10 +164819,10 @@
     "2",
     "OT"
    ],
-   "retrieved_at": "2026-12-19T14:30:49Z",
+   "retrieved_at": "2026-12-19T19:56:29Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654053%22%7D"
@@ -164834,7 +164834,7 @@
     46
    ],
    "away_team": "Southern Ind.",
-   "box_retrieved_at": "2026-12-19T14:30:39Z",
+   "box_retrieved_at": "2026-12-19T19:56:19Z",
    "box_sha256": "6ad9de7db9abbe04931df39be68bd651a23a574add04db8ea4a34b9f47fc9ddd",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654129%22%7D",
    "date": "2026-12-18",
@@ -164852,10 +164852,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:38Z",
+   "retrieved_at": "2026-12-19T19:56:19Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654129%22%7D"
@@ -164867,7 +164867,7 @@
     52
    ],
    "away_team": "Northern Colo.",
-   "box_retrieved_at": "2026-12-19T14:30:50Z",
+   "box_retrieved_at": "2026-12-19T19:56:30Z",
    "box_sha256": "485dee50b4113a3ebc53ff51a5a50f87841e0f78069c0f19543231c65430b032",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654141%22%7D",
    "date": "2026-12-18",
@@ -164885,10 +164885,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:50Z",
+   "retrieved_at": "2026-12-19T19:56:30Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654141%22%7D"
@@ -164900,7 +164900,7 @@
     30
    ],
    "away_team": "Mississippi Val.",
-   "box_retrieved_at": "2026-12-19T14:30:52Z",
+   "box_retrieved_at": "2026-12-19T19:56:33Z",
    "box_sha256": "290c93a26738debca98f931c7f67e4cdce108b7c4b774755e024499b40e55d96",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654157%22%7D",
    "date": "2026-12-18",
@@ -164918,10 +164918,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:52Z",
+   "retrieved_at": "2026-12-19T19:56:32Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654157%22%7D"
@@ -164933,7 +164933,7 @@
     34
    ],
    "away_team": "Delaware Valley",
-   "box_retrieved_at": "2026-12-19T14:30:51Z",
+   "box_retrieved_at": "2026-12-19T19:56:31Z",
    "box_sha256": "b0fd0ff9fce7955658b566221fe3fb3e255ca7ab4d3638dbc70674130befdb06",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654393%22%7D",
    "date": "2026-12-18",
@@ -164951,10 +164951,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:50Z",
+   "retrieved_at": "2026-12-19T19:56:30Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654393%22%7D"
@@ -164967,7 +164967,7 @@
     17
    ],
    "away_team": "Utah Tech",
-   "box_retrieved_at": "2026-12-19T14:30:55Z",
+   "box_retrieved_at": "2026-12-19T19:56:36Z",
    "box_sha256": "369199bcbd2f2dec4694153bd2463b61c61f49f4928467cca7213d1544c8d51e",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654402%22%7D",
    "date": "2026-12-18",
@@ -164987,10 +164987,10 @@
     "2",
     "OT"
    ],
-   "retrieved_at": "2026-12-19T14:30:55Z",
+   "retrieved_at": "2026-12-19T19:56:36Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654402%22%7D"
@@ -165002,7 +165002,7 @@
     42
    ],
    "away_team": "Southern U.",
-   "box_retrieved_at": "2026-12-19T14:31:02Z",
+   "box_retrieved_at": "2026-12-19T19:56:46Z",
    "box_sha256": "451c7ca526f15f900e959ac87eea76c4a931089fee53d7416898eb7571119c79",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654750%22%7D",
    "date": "2026-12-18",
@@ -165020,10 +165020,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:31:02Z",
+   "retrieved_at": "2026-12-19T19:56:45Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654750%22%7D"
@@ -165035,7 +165035,7 @@
     29
    ],
    "away_team": "Piedmont",
-   "box_retrieved_at": "2026-12-19T14:30:37Z",
+   "box_retrieved_at": "2026-12-19T19:56:18Z",
    "box_sha256": "2d16bf8532c5929c2b5ac577d7c145708c6ab9c6fef5156954e2912c68826cb6",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226654766%22%7D",
    "date": "2026-12-18",
@@ -165053,10 +165053,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:37Z",
+   "retrieved_at": "2026-12-19T19:56:18Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226654766%22%7D"
@@ -165068,7 +165068,7 @@
     24
    ],
    "away_team": "San Jose St.",
-   "box_retrieved_at": "2026-12-19T14:31:01Z",
+   "box_retrieved_at": "2026-12-19T19:56:41Z",
    "box_sha256": "ec9e94a31cd4f1c0c6319aaf0d13d3737dbe292abcca0d4a591e07ca2377708a",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226655308%22%7D",
    "date": "2026-12-18",
@@ -165086,10 +165086,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:31:01Z",
+   "retrieved_at": "2026-12-19T19:56:41Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226655308%22%7D"
@@ -165101,7 +165101,7 @@
     23
    ],
    "away_team": "Missouri St.",
-   "box_retrieved_at": "2026-12-19T14:30:59Z",
+   "box_retrieved_at": "2026-12-19T19:56:40Z",
    "box_sha256": "1b072124aad65a21812b7e321e436be5fb00019c85ae9366a5dc886829eeda4d",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226655374%22%7D",
    "date": "2026-12-18",
@@ -165119,10 +165119,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:59Z",
+   "retrieved_at": "2026-12-19T19:56:39Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226655374%22%7D"
@@ -165134,7 +165134,7 @@
     46
    ],
    "away_team": "Charlotte",
-   "box_retrieved_at": "2026-12-19T14:30:35Z",
+   "box_retrieved_at": "2026-12-19T19:56:16Z",
    "box_sha256": "2304904c7c115c865a61470acd763482991fb2ca8849533de3a9fe5732bd4229",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226655682%22%7D",
    "date": "2026-12-18",
@@ -165152,10 +165152,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:35Z",
+   "retrieved_at": "2026-12-19T19:56:16Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226655682%22%7D"
@@ -165167,7 +165167,7 @@
     39
    ],
    "away_team": "Pepperdine",
-   "box_retrieved_at": "2026-12-19T14:30:57Z",
+   "box_retrieved_at": "2026-12-19T19:56:38Z",
    "box_sha256": "d2baed1afb38aad9e28aa5660210110ad457ef0612e7cf1f5ed05f5727deeefe",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226655941%22%7D",
    "date": "2026-12-18",
@@ -165185,10 +165185,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:57Z",
+   "retrieved_at": "2026-12-19T19:56:38Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226655941%22%7D"
@@ -165200,7 +165200,7 @@
     31
    ],
    "away_team": "Northwest Indian",
-   "box_retrieved_at": "2026-12-19T14:30:58Z",
+   "box_retrieved_at": "2026-12-19T19:56:39Z",
    "box_sha256": "c8a30964fa2629f66a3c37a89aa8ee818c66246be613cb62080365b0ba700390",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226656086%22%7D",
    "date": "2026-12-18",
@@ -165218,10 +165218,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:58Z",
+   "retrieved_at": "2026-12-19T19:56:38Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226656086%22%7D"
@@ -165233,7 +165233,7 @@
     33
    ],
    "away_team": "Champion Chris.",
-   "box_retrieved_at": "2026-12-19T14:30:36Z",
+   "box_retrieved_at": "2026-12-19T19:56:17Z",
    "box_sha256": "3116c1866ed033d06aadbced0bb9a6affb5976870c2bb3b3081c6ccb9bb7d689",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226656362%22%7D",
    "date": "2026-12-18",
@@ -165251,10 +165251,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:30:36Z",
+   "retrieved_at": "2026-12-19T19:56:16Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226656362%22%7D"
@@ -165268,7 +165268,7 @@
     23
    ],
    "away_team": "Omaha",
-   "box_retrieved_at": "2026-12-19T14:31:16Z",
+   "box_retrieved_at": "2026-12-19T19:57:01Z",
    "box_sha256": "16f9922279f5bbed73c76b2935d114ca23d8ce291a82bdf21f3a0591906dda52",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226660763%22%7D",
    "date": "2026-12-18",
@@ -165290,10 +165290,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:16Z",
+   "retrieved_at": "2026-12-19T19:57:01Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226660763%22%7D"
@@ -165305,7 +165305,7 @@
     51
    ],
    "away_team": "New Mexico",
-   "box_retrieved_at": "2026-12-19T14:31:02Z",
+   "box_retrieved_at": "2026-12-19T19:56:44Z",
    "box_sha256": "b172c3d9cd7ce62a3fff4e4629f2e5f0e8fb6b99cad17686257e443bafc2e4b6",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226663037%22%7D",
    "date": "2026-12-18",
@@ -165323,10 +165323,10 @@
     "1",
     "2"
    ],
-   "retrieved_at": "2026-12-19T14:31:01Z",
+   "retrieved_at": "2026-12-19T19:56:43Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:30:34Z",
-   "scoreboard_sha256": "3e1ef30761b3246e97d1cce6e91f2ea08dab571540a5d3b3fe24c260d93e72ec",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:15Z",
+   "scoreboard_sha256": "57c2aafb1f91fe098c152569cd2b97e382e511994385d7852117a1c1435ec2d8",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226663037%22%7D"
@@ -165340,7 +165340,7 @@
     19
    ],
    "away_team": "N.C. Central",
-   "box_retrieved_at": "2026-12-19T14:31:08Z",
+   "box_retrieved_at": "2026-12-19T19:56:54Z",
    "box_sha256": "32585c4f711d9217093d11d66643ed1eea4df904b38216bec403bad2581eb3bd",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226664147%22%7D",
    "date": "2026-12-18",
@@ -165362,10 +165362,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:08Z",
+   "retrieved_at": "2026-12-19T19:56:54Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/18/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:03Z",
-   "scoreboard_sha256": "1de58ea5823c2f1a7b7d45333251b5cc9572ecb12a70097f63a36ddcbdaba1bb",
+   "scoreboard_retrieved_at": "2026-12-19T19:56:46Z",
+   "scoreboard_sha256": "dc5ebd4016e31f02a00fa3f9c079d62647df755aa4af176031cc04f442e39aad",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226664147%22%7D"
@@ -165379,7 +165379,7 @@
     0
    ],
    "away_team": "Indiana",
-   "box_retrieved_at": "2026-12-19T14:31:24Z",
+   "box_retrieved_at": "2026-12-19T19:57:14Z",
    "box_sha256": "213267a5d03c537fac7eb39534ce9ba8ab9fb68ee12bff397883c17d97bc9014",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreFootballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22babb939def47c602a6e81af7aa3f6b35197fb1f1b1a2f2b081f3a3e4924be82e%22%7D%7D&variables=%7B%22contestId%22%3A%226677591%22%7D",
    "date": "2026-12-18",
@@ -165401,10 +165401,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:24Z",
+   "retrieved_at": "2026-12-19T19:57:14Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/football/fbs",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:23Z",
-   "scoreboard_sha256": "13184112847f883889f0961b8d79eb12eb33612e00504beaf0331b5f035a4447",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:12Z",
+   "scoreboard_sha256": "8c9cbfa1d84edfe05a3a20b38a64c04e107c5db55ea8abb9a66c76025457a642",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226677591%22%7D"
@@ -165418,7 +165418,7 @@
     7
    ],
    "away_team": "UConn",
-   "box_retrieved_at": "2026-12-19T14:31:24Z",
+   "box_retrieved_at": "2026-12-19T19:57:12Z",
    "box_sha256": "d6995cc468a1291b8524bdebdf9e9d9f9ae8a28fac3aa8df1610d3334a42cea3",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreFootballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22babb939def47c602a6e81af7aa3f6b35197fb1f1b1a2f2b081f3a3e4924be82e%22%7D%7D&variables=%7B%22contestId%22%3A%226679718%22%7D",
    "date": "2026-12-18",
@@ -165440,10 +165440,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:23Z",
+   "retrieved_at": "2026-12-19T19:57:12Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/football/fbs",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:23Z",
-   "scoreboard_sha256": "13184112847f883889f0961b8d79eb12eb33612e00504beaf0331b5f035a4447",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:12Z",
+   "scoreboard_sha256": "8c9cbfa1d84edfe05a3a20b38a64c04e107c5db55ea8abb9a66c76025457a642",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226679718%22%7D"
@@ -165457,7 +165457,7 @@
     10
    ],
    "away_team": "Cincinnati",
-   "box_retrieved_at": "2026-12-19T14:31:24Z",
+   "box_retrieved_at": "2026-12-19T19:57:13Z",
    "box_sha256": "73416955bf04fab7f91839d0cba6f97ca7cd7a801b2c524a86dfb9ead202664b",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreFootballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22babb939def47c602a6e81af7aa3f6b35197fb1f1b1a2f2b081f3a3e4924be82e%22%7D%7D&variables=%7B%22contestId%22%3A%226679719%22%7D",
    "date": "2026-12-18",
@@ -165479,13 +165479,286 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:24Z",
+   "retrieved_at": "2026-12-19T19:57:13Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/football/fbs",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:23Z",
-   "scoreboard_sha256": "13184112847f883889f0961b8d79eb12eb33612e00504beaf0331b5f035a4447",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:12Z",
+   "scoreboard_sha256": "8c9cbfa1d84edfe05a3a20b38a64c04e107c5db55ea8abb9a66c76025457a642",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226679719%22%7D"
+  },
+  {
+   "away_final": 47,
+   "away_periods": [
+    7,
+    11,
+    14,
+    15
+   ],
+   "away_team": "Gardner-Webb",
+   "box_retrieved_at": "2026-12-19T19:57:10Z",
+   "box_sha256": "ce579a0af9411533531f6ff001d4b69eb95412cdbbc15859b3d8c83d47b5cd53",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226646451%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "d59eaa3b650be55934db8f05d2793b66f75791b9dbde6fb50c6373e126e1d6d1",
+   "game_id": "6646451",
+   "home_final": 62,
+   "home_periods": [
+    19,
+    12,
+    15,
+    16
+   ],
+   "home_team": "Wofford",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:09Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226646451%22%7D"
+  },
+  {
+   "away_final": 67,
+   "away_periods": [
+    16,
+    7,
+    25,
+    19
+   ],
+   "away_team": "SIUE",
+   "box_retrieved_at": "2026-12-19T19:57:10Z",
+   "box_sha256": "c210fa25f2dd9ef2caaa83e37bd1a04815f328587144417bf290b8b706005e62",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226646986%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "9bf84f45af92d074b9cef318e04ae097e1b04ad7a049ee6120272aa9dc13135e",
+   "game_id": "6646986",
+   "home_final": 65,
+   "home_periods": [
+    24,
+    13,
+    11,
+    17
+   ],
+   "home_team": "Kent St.",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:10Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226646986%22%7D"
+  },
+  {
+   "away_final": 58,
+   "away_periods": [
+    10,
+    18,
+    18,
+    12
+   ],
+   "away_team": "Wright St.",
+   "box_retrieved_at": "2026-12-19T19:57:11Z",
+   "box_sha256": "a5afa48b76323676fd49ec0c11e18105f020ee068e780f7009d5d0ea75ebd865",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226647196%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "861a4cf664beeff86f5a1872a5b6d7ae6017afcd2cd9d72d71bc38a00de022e0",
+   "game_id": "6647196",
+   "home_final": 97,
+   "home_periods": [
+    30,
+    16,
+    29,
+    22
+   ],
+   "home_team": "Butler",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:11Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226647196%22%7D"
+  },
+  {
+   "away_final": 65,
+   "away_periods": [
+    10,
+    22,
+    18,
+    15
+   ],
+   "away_team": "Cleveland St.",
+   "box_retrieved_at": "2026-12-19T19:57:08Z",
+   "box_sha256": "3fe5819ecdb956e2e0cbffd93de0cb30c1fe9e68755bffafe896955db920eaae",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649243%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "210361276a1cfb8ca743962e6d3f02b7694a564f56c46d8b3821258907c37989",
+   "game_id": "6649243",
+   "home_final": 58,
+   "home_periods": [
+    25,
+    11,
+    8,
+    14
+   ],
+   "home_team": "Chicago St.",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:08Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649243%22%7D"
+  },
+  {
+   "away_final": 44,
+   "away_periods": [
+    2,
+    17,
+    14,
+    11
+   ],
+   "away_team": "N.C. Central",
+   "box_retrieved_at": "2026-12-19T19:57:09Z",
+   "box_sha256": "a0ef97167d7e732ff0b5c8997687cd95aa5ceb1aedb19b11af606f1b7d0e6077",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226649493%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "c63c7a9fc6cd2f25ed2499d74a3e42ffc7aa961daebd54dea55dd41ca7bb1d64",
+   "game_id": "6649493",
+   "home_final": 64,
+   "home_periods": [
+    20,
+    11,
+    22,
+    11
+   ],
+   "home_team": "FIU",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:09Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226649493%22%7D"
+  },
+  {
+   "away_final": 68,
+   "away_periods": [
+    19,
+    16,
+    14,
+    19
+   ],
+   "away_team": "South Dakota St.",
+   "box_retrieved_at": "2026-12-19T19:57:09Z",
+   "box_sha256": "36f565da8d4722c35526330644a2a86f3d7327ac88ce52524139f542d5ed479b",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226660650%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "612816e9a679e8671337dc44ea7afd2044aa84358b3b5f4cfc3d025f7811f6a5",
+   "game_id": "6660650",
+   "home_final": 60,
+   "home_periods": [
+    9,
+    19,
+    14,
+    18
+   ],
+   "home_team": "IU Indy",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:09Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226660650%22%7D"
+  },
+  {
+   "away_final": 62,
+   "away_periods": [
+    14,
+    16,
+    17,
+    15
+   ],
+   "away_team": "USC Upstate",
+   "box_retrieved_at": "2026-12-19T19:57:11Z",
+   "box_sha256": "280b710b890d93c2ef43e97667363e55a5f6913c0997d69965544ae200fcb423",
+   "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226660753%22%7D",
+   "date": "2026-12-19",
+   "game_gql_sha256": "5836f7e51f83ba2aa35a31955bb8f18f03bb43714893bafb1425ea27a8d53520",
+   "game_id": "6660753",
+   "home_final": 44,
+   "home_periods": [
+    10,
+    11,
+    14,
+    9
+   ],
+   "home_team": "Campbell",
+   "league": "ncaab_w",
+   "ot": null,
+   "period_labels": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "retrieved_at": "2026-12-19T19:57:11Z",
+   "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
+   "status": "FINAL",
+   "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
+   "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226660753%22%7D"
   },
   {
    "away_final": 76,
@@ -165496,7 +165769,7 @@
     24
    ],
    "away_team": "San Francisco",
-   "box_retrieved_at": "2026-12-19T14:31:23Z",
+   "box_retrieved_at": "2026-12-19T19:57:08Z",
    "box_sha256": "c8fe82240662138647974f6b9ff6796efba2eadc9aa76e82c8b9e3e8df428f33",
    "box_source_url": "https://sdataprod.ncaa.com?meta=NCAA_GetGamecenterBoxscoreBasketballById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%226661038%22%7D",
    "date": "2026-12-19",
@@ -165518,10 +165791,10 @@
     "3",
     "4"
    ],
-   "retrieved_at": "2026-12-19T14:31:22Z",
+   "retrieved_at": "2026-12-19T19:57:07Z",
    "schedule_source": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "scoreboard_retrieved_at": "2026-12-19T14:31:22Z",
-   "scoreboard_sha256": "1cd5029adf70fc473352d8b6cfc44b40ac47cb6fa0051e9d8b8e8bbca3beb1e9",
+   "scoreboard_retrieved_at": "2026-12-19T19:57:07Z",
+   "scoreboard_sha256": "632bfdc463fd5fa7b1abff9d7c1891d292f69bdc9cd25bebb6aa9f7e36781fc6",
    "status": "FINAL",
    "verification": "three-source verified (scoreboard island + gamecenter agree; linescores sum to final; boxscore state F and team ids match)",
    "verified_source": "https://sdataprod.ncaa.com?meta=GetGamecenterGameById_web&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%222c2e7edcfaa2d5b13f0f52b5bb0cd33e4d5c851f43f16042a521c09ce49f04b6%22%7D%7D&variables=%7B%22id%22%3A%226661038%22%7D"
@@ -165776,15 +166049,6 @@
    "status_text": "pre"
   },
   {
-   "away_team": "Gardner-Webb",
-   "date": "2026-12-19",
-   "game_id": "6646451",
-   "home_team": "Wofford",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
    "away_team": "San Diego",
    "date": "2026-12-19",
    "game_id": "6646634",
@@ -165839,15 +166103,6 @@
    "status_text": "pre"
   },
   {
-   "away_team": "SIUE",
-   "date": "2026-12-19",
-   "game_id": "6646986",
-   "home_team": "Kent St.",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
    "away_team": "Niagara",
    "date": "2026-12-19",
    "game_id": "6647008",
@@ -165861,15 +166116,6 @@
    "date": "2026-12-19",
    "game_id": "6647148",
    "home_team": "Seton Hall",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
-   "away_team": "Wright St.",
-   "date": "2026-12-19",
-   "game_id": "6647196",
-   "home_team": "Butler",
    "league": "ncaab_w",
    "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
    "status_text": "pre"
@@ -166118,15 +166364,6 @@
    "status_text": "pre"
   },
   {
-   "away_team": "Cleveland St.",
-   "date": "2026-12-19",
-   "game_id": "6649243",
-   "home_team": "Chicago St.",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
    "away_team": "Georgia Tech",
    "date": "2026-12-19",
    "game_id": "6649292",
@@ -166149,15 +166386,6 @@
    "date": "2026-12-19",
    "game_id": "6649425",
    "home_team": "Quinnipiac",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
-   "away_team": "N.C. Central",
-   "date": "2026-12-19",
-   "game_id": "6649493",
-   "home_team": "FIU",
    "league": "ncaab_w",
    "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
    "status_text": "pre"
@@ -167024,24 +167252,6 @@
    "home_team": "Texas St.",
    "league": "ncaab_m",
    "source_url": "https://www.ncaa.com/scoreboard/basketball-men/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
-   "away_team": "South Dakota St.",
-   "date": "2026-12-19",
-   "game_id": "6660650",
-   "home_team": "IU Indy",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
-   "status_text": "pre"
-  },
-  {
-   "away_team": "USC Upstate",
-   "date": "2026-12-19",
-   "game_id": "6660753",
-   "home_team": "Campbell",
-   "league": "ncaab_w",
-   "source_url": "https://www.ncaa.com/scoreboard/basketball-women/d1/2026/12/19/all-conf",
    "status_text": "pre"
   },
   {
