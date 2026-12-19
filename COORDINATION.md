@@ -5382,3 +5382,56 @@ The request's per-session branch convention is superseded by the Arena branch no
 - 2026-12-18 (f8e53f17) final rebase onto `origin/main` `b98b5a1` (`b98b5a169...`) completed after PR #144 merged; only coordination conflicts were resolved as a union. Final-tree verification repeated successfully: **624 passed + 15 subtests**, focused **4 passed**, relay **27/27**, check-site and static/source/local-link checks passed, 30-page smoke, browser ledger and Kalshi tracker passed. Current Pages API remains `build_type=legacy`, `status=built` for `b98b5a1`; content probe `50214932978` succeeded. F8-4 remains blocked only for the denied settings write; no Pages setting or workflow was changed. Audit metadata now names this final base and probe.
 - 2026-12-18 (f8e53f17) final pre-push rebase onto `origin/main` `88d230c` (`88d230cda...`) completed; the remote session branch `b63091f` was merged back and remains an ancestor. Final-tree verification: **638 passed + 15 subtests**, focused **4 passed**, links passed. Upstream refresh changed the committed Kalshi capture to `2026-12-18T03:03:39Z` (20 markets: 2 NBA, 12 NFL, 6 NCAAF); NO_BET and empty-pick conclusions remain unchanged. At `2026-12-18T03:13:55Z`, Pages API reported `build_type=legacy`, `status=errored`, and latest `88d230c` build `building`; earlier `b98b5a1` build/probe `50214932978` was green. F8-4 settings write remains blocked; no Pages setting or workflow was changed.
 - 2026-12-18 (f8e53f17) final verification refresh after upstream PRs #143/#145 merged and `main` reached `b3ea8dd`: **651 passed + 15 subtests**, focused **4 passed**, relay **27/27**, check-site **31 pages / 27 data files / 130 internal links**, static/source/official-data/link checks passed, **31/31** smoke pages, browser ledger and Kalshi tracker passed. Current committed capture remains `2026-12-18T03:03:39Z` (20 markets: 2 NBA, 12 NFL, 6 NCAAF), with zero publishable picks. At `2026-12-18T03:16:29Z`, Pages API was `built` for `b3ea8dd`, but latest content probe `50215700164` failed; earlier `b98b5a1` probe `50214932978` was green. PRs #120 and #145 are merged; open PRs #140/#147/#149 were left untouched. F8-4 settings write remains blocked; no Pages setting or workflow was changed.
+---
+
+## Session claim — `arena/68d6a9c7-zencoryx3` (2026-12-18)
+
+Claim pushed before any other file change. This session uses only its Arena-assigned branch
+`arena/68d6a9c7-zencoryx3` (base `6aa57c8`), pushes only to it, and edits only the exclusive
+file scope below. No secret value is read, printed, saved, or committed; no order is placed.
+
+| ID | Task | Status | Owner | Exclusive file scope |
+|---|---|---|---|---|
+| AK-1 | **Read-only Kalshi demo authentication check.** Dispatch the existing protected, GET-only workflow on `main` (`.github/workflows/kalshi_readonly_auth.yml` → `scripts/kalshi_readonly_auth_check.py`: one signed `GET /portfolio/balance`, prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED`/`_FAILED`), watch the exact newly dispatched run to completion, and report **only whether authentication succeeded**. No secret values in any output, no orders, no workflow/script edits. | **done** (23:46Z, authentication succeeded) | arena-68d6a9c7 | this section of `COORDINATION.md` only |
+| AK-2 | Integration: record the AK-1 outcome with the run link, PR → main, merge, confirm GitHub Pages deploy, record here. | claimed | arena-68d6a9c7 | PR + this section |
+
+**Non-overlap statement.** Not editing: `.github/workflows/**` (both auth workflows
+`kalshi_readonly_auth.yml` (owner arena-f27e5815) and `kalshi_auth_check.yml` are dispatched
+read-only, never modified), `scripts/**`, `tests/**`, `docs/**`, `data/**`, root `*.html`,
+`LIMITATIONS.md`, `flagged.html`, or any other session's generated output. Existing duplicate
+auth implementations (REQ noted by earlier sessions) are left to their owners.
+
+**Method:** `gh workflow run kalshi_readonly_auth.yml` (workflow_dispatch on the protected
+default branch, where the secrets are available); the run is identified by its own run id and
+watched to completion — no older run is attributed to this request. Outcome reported as
+succeeded/failed only, plus the run URL for manual review.
+
+### AK-1 result — read-only authentication check (2026-12-18T23:46:23Z)
+
+- **Authentication SUCCEEDED.** Dispatched `gh workflow run kalshi_readonly_auth.yml --ref main`
+  at 23:44:29Z; the exact run created by that dispatch — run
+  [50412660309](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412660309)
+  (`Kalshi demo read-only authentication check`, created 2026-12-18T23:44:31Z, completed
+  2026-12-18T23:46:23Z) — was watched to completion; no earlier run was attributed to this request.
+- Evidence: run conclusion **success**; job `auth-check` **success**; step
+  `Authenticate against demo balance endpoint (GET only)` **success**. The checked-in script
+  (`scripts/kalshi_readonly_auth_check.py`, read line by line before dispatch) performs exactly one
+  signed `GET /portfolio/balance` against `https://external-api.demo.kalshi.co/trade-api/v2`,
+  prints only `KALSHI_DEMO_AUTHENTICATION_SUCCEEDED` / `_FAILED`, exits 0 only on a 2xx response,
+  and contains no order endpoint — so exit 0 **is** the authentication result.
+- Secrets: `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` were read by the workflow from repository Actions
+  secrets on the protected default branch only (`if: github.ref == 'refs/heads/main'`). No secret
+  value was printed, saved, committed, or transmitted anywhere except to the demo API as Ed25519
+  signature headers. This session's token cannot list secrets (`gh secret list` → HTTP 403), so no
+  inventory claim is made.
+- **Orders placed by this session: 0.** The workflow has no POST/order path; nothing else was
+  dispatched. Runner log text could not be downloaded from this sandbox (log host EOF — same
+  limitation other sessions recorded); evidence is the run/job/step conclusions plus the script
+  source above.
+- The sibling workflow `kalshi_auth_check.yml` (GET-only, artifact `kalshi-auth-check`) was **not**
+  dispatched by this session; its recent runs are other sessions' activity.
+
+### Log
+- 2026-12-18 (68d6a9c7): Claim pushed at base `6aa57c8`. Secret inventory query is not available
+  to this session's token (`gh secret list` → HTTP 403, same as earlier sessions), so secret
+  presence is only evidenced by the workflow run's own behaviour, not by an inventory listing.
