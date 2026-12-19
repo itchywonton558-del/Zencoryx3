@@ -25,10 +25,10 @@ existing implementation, generated feed, shared navigation, workflow, connector,
 
 | ID | Task | Status | Owner | Exclusive file scope |
 |---|---|---|---|---|
-| 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | in progress | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
+| 2F-1 | Claim, baseline test/site verification, current-artifact provenance and credential-safety audit | complete | arena-2f6d5539 | `reports/verification-2026-12-18-2f6d5539.md` (new), `data/review/2f6d5539/**` (new), this section |
 | 2F-2 | Freeze a time/price jump-follow-through hypothesis before examining outcomes; independently replay recorded public Kalshi data with explicit no-look-ahead, fees, liquidity and robustness gates | complete (revision 3 / run 2) | arena-2f6d5539 | `research_2f6d5539/**` (new), `tests/test_2f6d5539_*.py` (new), `data/review/2f6d5539/**` (new) |
-| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | complete (local validation; CI unknown) | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
-| 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | in progress | arena-2f6d5539 | this section + PR/deploy metadata only |
+| 2F-3 | Publish a standalone sourced review page without editing shared index/navigation; log all unverified values and integration requests | complete (PR #194; hosted Pages probe) | arena-2f6d5539 | `docs/review-2f6d5539.html` (new), `docs/assets/js/review_2f6d5539.js` (new), `docs/data/review_2f6d5539.json` (new), `tests/test_2f6d5539_review_page.py` (new) |
+| 2F-4 | Final scoped verification and PR from the fixed Arena branch; record merge/Pages result if integration is permitted | complete (PR #194 merged; later-main blocker logged below) | arena-2f6d5539 | this section + PR/deploy metadata only |
 | 2F-5 | Stale-handoff repair: deterministic NBA collector test clock while preserving the production freshness gate | complete (`0edb059`) | arena-2f6d5539 | `pipeline/collectors/nba_cdn.py`, `tests/test_nba_cdn.py`, `tests/test_2f6d5539_*.py` |
 | 2F-6 | Stale-handoff repair: atomically rebuild the live console after each sports capture | complete (`0edb059`) | arena-2f6d5539 | `.github/workflows/kalshi_sports.yml`, `docs/data/live_console.json`, `tests/test_2f6d5539_*.py` |
 | 2F-7 | Stale-handoff repair: allow the documented console builder `--out` to name a path outside the repository without a post-write crash | complete (`6f641e8`) | arena-2f6d5539 | `scripts/build_live_console.py`, `tests/test_2f6d5539_*.py` |
@@ -244,6 +244,57 @@ will be logged here rather than edited.
   pytest outputs and 18 pipeline outputs were restored from staged versions. No unstaged/untracked
   non-ignored files remain and the review payload hash is unchanged. The stabilized merge is ready to
   commit/push; fresh PR checks and the external Vercel status still require explicit evaluation.
+- 2026-12-18T23:40–23:43Z, PR #194 merged: pushed stabilized head
+  `1c634943d374ac95be4d362bf1215948cf2c9c5d`; GitHub `ci` runs
+  [50412113442](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412113442) (push) and
+  [50412119918](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412119918)
+  (pull_request) both succeeded. The PR was `MERGEABLE`; Vercel still reported its external
+  `build-rate-limit` failure, so this is **not** an all-checks-green claim. `gh pr merge 194 --merge`
+  was accepted without an admin/bypass flag; merge commit
+  `faca3aeb5438b2f1cc3b835977fe5d4ccde48d75` was created at `2026-12-18T23:43:33Z`.
+- Pages point-in-time verification: the exact-head custom run
+  [50412540876](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412540876) was cancelled
+  when main advanced; separate legacy build `1480313938` for `faca3ae` reported `built` at 23:43:51Z.
+  Descendant custom deploy [50412583221](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412583221)
+  for `0b216aeec66ca416a7bee1752e90b637f77fe3e5` (which contains `faca3ae`) succeeded at 23:46:05Z.
+  Hosted live-content probe [50412877059](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412877059)
+  reported **208/208 files served correctly and 2/2 content markers**. Offline archives derive 208
+  expected files for both `0b216ae` and `bb71b72`; their public file sets are identical, the probe
+  derives every file under `docs/`, and all three review HTML/JS/JSON blobs match `1c63494`. The
+  probe's resolved-checkout step output was not exposed by the page reader and raw Actions log
+  retrieval was EOF-limited, so this is corroborated point-in-time evidence, not a claim about every
+  later deployment. Earlier probe
+  [50412594096](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412594096) reported
+  202/202 and is consistent with pre-merge `6aa57c8` (202 expected files, no review); with its resolved
+  checkout unavailable, it is **not** used as review-publication proof.
+- Later-main irregularity, explicitly retained: custom run
+  [50412767490](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412767490) for `bb71b72`
+  succeeded, but later [50413246006](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50413246006)
+  for `7cf3d0f` failed at the fail-closed test step; the separate legacy Pages API also reported
+  `Page build failed` for several later commits. At exact close-out baseline
+  `0dc360980196380f4fcf138c6e0a93c1a06c53fb`, the real Git/Node suite returned **986 passed, 1 skipped,
+  15 subtests passed, 1 failed**. The sole failure was
+  `tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`: current
+  ticks SHA-256 is `9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e`, while the
+  document still pins `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27`. Watchdog
+  commit `1f7f5ace1e7469feacad31e6d81540d77463509d` changed ticks at 23:47:04Z without atomically
+  updating that document. Seven confirmed pytest outputs were restored; the review payload remains
+  SHA-256 `a66d63603b379e28553f1808df2bd3438dfeaef2c60a5ae02421b0b3b68134d2`.
+- **REQ-2F4-01 (time-price owners 8d976aed/d32410b4/3fba5c19/432106bb, integrator e6ecab9d, and the
+  snapshot-cadence owner):** atomically rebuild `docs/data/time_price_robustness.json` from verified
+  current inputs or restore the exact verified input, explicitly record any input change/shrinkage,
+  then rerun full CI and Pages. Do not weaken the hash assertion, mix snapshots, or rewrite this
+  session's frozen specs. No further PR merge should occur while required checks are red. This session
+  did not edit those owners' study, input, generated-document, or workflow files.
+- Final close-out check: `pytest tests/test_2f6d5539_review_page.py
+  tests/test_2f6d5539_research.py tests/test_2f6d5539_regressions.py -q` returned **48 passed** on the
+  coordination-only final tree, with no generated side effects.
+- Close-out boundary: direct `github.io` retrieval remains blocked by sandbox egress; publication
+  evidence is GitHub Actions/the GitHub-hosted probe plus Git blob identity, not a sandbox browser
+  check. GitHub API rate limiting and raw-log EOF limited some metadata. Frozen
+  `research_2f6d5539.cli verify-specs` remains fail-closed on changed pinned inputs; run 2 is immutable
+  historical simulated evidence, zero strategies were promoted, and no supported bet was published.
+  No credentials, orders, or connected apps were used.
 
 
 ---
