@@ -1,7 +1,7 @@
 {
  "balance_cents": 498296,
  "balance_dollars": "4982.9658",
- "portfolio_value_cents": 1268,
+ "portfolio_value_cents": 1269,
  "positions": [
   {
    "exchange_index": 0,
@@ -149,6 +149,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-19T00:38:25Z",
- "updated_ts": 1797640705
+ "ts": "2026-12-19T00:39:11Z",
+ "updated_ts": 1797640750
 }
