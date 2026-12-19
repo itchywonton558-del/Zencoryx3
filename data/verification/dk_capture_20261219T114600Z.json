@@ -1,0 +1,145 @@
+{
+ "schema": "1242aca9/dk-sportscontent/1/record",
+ "data_class": "OBSERVED",
+ "kind": "capture_record",
+ "captured_at": "2026-12-19T11:46:00Z",
+ "site": "dkusva",
+ "channels_used": [
+  "node-fetch-chrome156"
+ ],
+ "daily_file": "data/dk/dk_2026-12-19.json",
+ "history": {
+  "nba": {
+   "appended": 10,
+   "new": 4,
+   "unchanged": 10,
+   "file": "nba.jsonl"
+  },
+  "nfl": {
+   "appended": 26,
+   "new": 2,
+   "unchanged": 158,
+   "file": "nfl.jsonl"
+  },
+  "ncaaf": {
+   "appended": 14,
+   "new": 6,
+   "unchanged": 220,
+   "file": "ncaaf.jsonl"
+  },
+  "ncaab_m": {
+   "appended": 70,
+   "new": 30,
+   "unchanged": 342,
+   "file": "ncaab_m.jsonl"
+  },
+  "ncaab_w": {
+   "appended": 0,
+   "new": 18,
+   "unchanged": 0,
+   "file": "ncaab_w.jsonl"
+  }
+ },
+ "leagues": {
+  "nba": {
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/42648",
+   "retrieved_at": "2026-12-19T11:46:03Z",
+   "doc_sha256": "a5af8a15ff8a5641794aa5296bb41ebd1f47e9241784f54c9dbb58a57f254ff4",
+   "http_status": 200,
+   "channel": "node-fetch-chrome156",
+   "counts": {
+    "events": 4,
+    "markets": 12,
+    "selections": 24,
+    "rows": 24,
+    "dropped": {
+     "orphan_market": 0,
+     "orphan_event": 0,
+     "missing_price": 0,
+     "malformed": 0,
+     "duplicate_pair": 0
+    }
+   }
+  },
+  "nfl": {
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/88808",
+   "retrieved_at": "2026-12-19T11:46:03Z",
+   "doc_sha256": "ce95ac18e5fd4301eb40aa340384f65380cdebc575bc734720aeea1dac51f3b7",
+   "http_status": 200,
+   "channel": "node-fetch-chrome156",
+   "counts": {
+    "events": 31,
+    "markets": 93,
+    "selections": 186,
+    "rows": 186,
+    "dropped": {
+     "orphan_market": 0,
+     "orphan_event": 0,
+     "missing_price": 0,
+     "malformed": 0,
+     "duplicate_pair": 0
+    }
+   }
+  },
+  "ncaaf": {
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/87637",
+   "retrieved_at": "2026-12-19T11:46:03Z",
+   "doc_sha256": "7795377c2ec1aaeda12d3de32efb5cd07cea52f4a1eb344b10d1142673cc4d04",
+   "http_status": 200,
+   "channel": "node-fetch-chrome156",
+   "counts": {
+    "events": 40,
+    "markets": 120,
+    "selections": 240,
+    "rows": 240,
+    "dropped": {
+     "orphan_market": 0,
+     "orphan_event": 0,
+     "missing_price": 0,
+     "malformed": 0,
+     "duplicate_pair": 0
+    }
+   }
+  },
+  "ncaab_m": {
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/92483",
+   "retrieved_at": "2026-12-19T11:46:03Z",
+   "doc_sha256": "b86a42f0b358864bf9018b5538d2782b3ba4452da5c09605e032fab7c5cc680d",
+   "http_status": 200,
+   "channel": "node-fetch-chrome156",
+   "counts": {
+    "events": 75,
+    "markets": 221,
+    "selections": 442,
+    "rows": 442,
+    "dropped": {
+     "orphan_market": 0,
+     "orphan_event": 0,
+     "missing_price": 0,
+     "malformed": 0,
+     "duplicate_pair": 0
+    }
+   }
+  },
+  "ncaab_w": {
+   "source_url": "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusva/v1/leagues/36647",
+   "retrieved_at": "2026-12-19T11:46:04Z",
+   "doc_sha256": "dfb9bc86da35265fbf875d163a13326c046c6912670215d5591f681de3e42fce",
+   "http_status": 200,
+   "channel": "node-fetch-chrome156",
+   "counts": {
+    "events": 3,
+    "markets": 9,
+    "selections": 18,
+    "rows": 18,
+    "dropped": {
+     "orphan_market": 0,
+     "orphan_event": 0,
+     "missing_price": 0,
+     "malformed": 0,
+     "duplicate_pair": 0
+    }
+   }
+  }
+ }
+}
