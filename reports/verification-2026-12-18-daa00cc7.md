@@ -1,104 +1,126 @@
-# arena-daa00cc7 verification and close-out
+# arena-daa00cc7 verification and integration candidate
 
-- Recorded: 2026-12-19T00:10:41Z
+- Recorded: 2026-12-19T00:16:02Z
 - Branch: `arena/daa00cc7-zencoryx3`
-- Integrated source commit: `75810798cc32a13f2f165e0abaf92897de93c662`
-- Integrated `origin/main` snapshot: `eb4eae8aa0c57181d1f8d58de6fdaede86fe05d9`
+- Auditor/source commit: `4baf70190c8415bdd77a8ea96063fe21fef55eab`
+- Integrated `origin/main` snapshot: `0ab7134a9f50e05606750765208bca8a57a0f660`
 - Pull request: [#214](https://github.com/itchywonton558-del/Zencoryx3/pull/214)
 
-## Status and decision
+## Current status
 
-**Implementation and standalone review are complete on the Arena branch. Final merge and Pages confirmation are blocked, not claimed.**
+**The combined local Python suite and site/browser gates are green. Hosted CI on the final report commit, merge, and Pages confirmation are pending until observed.** This report does not preclaim those results; a follow-up close-out must record the exact hosted head and deployment.
 
-The regenerated offline report is pinned to source commit `7581079` and timestamp `2026-12-19T00:08:45Z`. Its decision remains **`NO_BET_NO_NEW_ORDER`**, with `publishable:false` and `publication_integrity_ok:false`: 15 checks (7 pass, 6 fail, 2 review), plus 13 static workflow-review findings. These findings are review leads, not proof of exploitation, current account state, or profitability.
+The decision remains **`NO_BET_NO_NEW_ORDER`**. The regenerated offline audit is pinned to `4baf701` at `2026-12-19T00:14:35Z`, with `publishable:false`, `publication_integrity_ok:false`, and 15 checks: **8 pass, 5 fail, 2 review**. It also records 13 static workflow-review findings across 37 workflows. These are publication/review findings, not proof of exploitation, current account state, or profitability.
 
 No new order was placed by this session. No current pick, verified account balance, key rotation, profit claim, merge, or Pages deployment is asserted.
 
-## Delivered changes
+## Delivered implementation
 
-- `ef90427f4e9d786d66c49ecf7cd10d529dce4200`: stdlib-only offline auditor, authentication/baseline evidence, and focused auditor tests.
-- `da218cbbe1d2d4a0db31624f3e00f5edc93c1899`: made documentation counts non-self-referential by excluding only DAA-generated outputs; other sessions' pages remain counted.
+- `ef90427f4e9d786d66c49ecf7cd10d529dce4200`: stdlib-only offline auditor, authentication/baseline evidence, and focused tests.
 - `ec120d024e48e65a0e56770c208da4c02fcc3ea9`: standalone gated review HTML/JavaScript/payload and corruption/lineage tests.
-- `75810798cc32a13f2f165e0abaf92897de93c662`: clean merge of `origin/main` at `eb4eae8`; no conflict markers and exactly one DAA coordination section.
-- Final uncommitted-at-record-time refresh: repository audit, browser payload, exact-rebuild test pin, this report, and the DAA coordination log.
+- `75810798cc32a13f2f165e0abaf92897de93c662`: first clean integration of then-current `main`.
+- `229e8d0829d1dfc4fd59baeef88fe29851c45f42`: clean integration of `main` at `0ab7134`, including the robustness-owner repair and other sessions' completed DraftKings/perps work.
+- `4baf70190c8415bdd77a8ea96063fe21fef55eab`: final auditor count correction and stronger determinism test.
+- Final report refresh: repository audit, browser payload, exact-rebuild pin, this report, and the DAA coordination log.
 
-The review keeps projection and bet surfaces separate, publishes source/manual-review links, preserves null/blank unverified values, and documents limitations and missing-information Q&A. Shared navigation and shared generated outputs were not edited; those remain final-integration scope.
+The earlier `da218cb` count change excluded DAA outputs. Comparison with the shared site-check artifact exposed a like-for-like problem: that artifact includes every page, so exclusion caused a permanent one-page/one-file mismatch. `4baf701` now counts the complete published universe consistently. Rewriting existing report bytes does not change counts, adding a page does, and the exact-rebuild test rejects a report pinned before the reviewed page/payload existed. No assertion was weakened.
+
+The review keeps projection and bet surfaces separate, publishes source/manual-review links, preserves null/blank unverified values, and documents limitations and missing-information Q&A. Shared navigation and unrelated generated outputs were not edited.
 
 ## Local execution evidence
 
 | Check | Exact result | Scope/qualification |
 |---|---|---|
-| Focused DAA tests after final payload regeneration | **33 passed** in 0.92s | Auditor plus standalone page, exact rebuild, sensitive-field exclusion, JavaScript validation, and corruption cases |
-| Full Python suites on integrated tree | **1,019 passed, 1 skipped, 15 subtests passed, 1 failed** in 86.61s | Sole failure is the inherited robustness input-pin assertion below; no assertion weakened |
-| Browser smoke, integrated tree | **all 42 pages rendered cleanly** | Includes `review-daa00cc7.html` at 8 tables/94 rows and merged `timeprice.html` at 12 tables/107 rows |
-| Review smoke after final payload regeneration | **8 tables / 94 rows, clean** | Confirms the final payload still renders |
-| Relay tests on integrated tree | **27/27 passed** | Includes fail-closed execution and authentication tests; no live order placed by this local run |
-| Kalshi tracker assertions | **passed** | Feed-tier, null/zero, derived-value, basis, and order-book integrity checks |
-| Browser ledger verification | **23/23 entries matched** | Independent SHA-256 and chain-link recomputation passed |
-| Static site checker | **passed** | 11 covered pages, source IDs/requirement links, preregistration hashes, secret-marker scan |
-| Preregistration verification | **7/7 current entries OK** | Local `pipeline.cli prereg` result |
-| Local links and official-data consistency | **passed** | `scripts/check_links.py` and `scripts/verify_official_data.py`; external URLs were not fetched |
-| Earlier shared `pipeline.cli check-site` | **passed** | Pre-merge snapshot: 41 pages, 36 data files, 179 internal links, 0 secret hits; not represented as a final integrated artifact |
+| Focused DAA tests after final cleanup | **33 passed** in 0.86s | Auditor, standalone page, exact rebuild, sensitive-field exclusion, JavaScript validation, and corruption cases |
+| Full Python suites | **1,098 passed, 1 skipped, 15 subtests passed** in 87.47s | Run on integrated merge `229e8d0`; subsequent `4baf701` changed only the auditor/count test and was covered by the focused runs above |
+| Robustness-owner tests after integrating the fix | **21 passed** | The former ticks/resolutions pin blocker is cleared; no assertion weakened |
+| Pipeline build | **passed** | 39 data outputs listed; zero publishable datasets/picks/projections; ledger OK; gate honesty preserved |
+| Pipeline `check-site` | **passed** | 45 pages, 41/41 JSON files parsed, 195 internal links, 25 data links, zero secret hits, 23 ledger entries, 10 preregistrations verified |
+| Relay engine CI command | **15/15 passed** | Exact `node --test relay/tests/engine.test.js` command; a broader earlier run also passed 27/27 |
+| Quick falsification harness | **exit 0** | SIMULATED, non-publishable controls; not sports evidence or a track record |
+| Signal Desk unittest discovery | **112/112 passed** | Exact CI discovery command |
+| Compilation, Python ledger, static-site checks | **passed** | Exact CI commands; external URLs remain unfetched |
+| Signal Desk build and smoke | **30 files built; all 11 pages clean** | Used the required ignored `_site/` output directory |
+| Earlier public-artifact staging | **33 pages validated** | `python/site_check.py` passed |
+| Every research page smoke | **all 45 pages clean** | DAA review: 8 tables/95 rows; newly merged DraftKings, execution-quality, and perps pages also rendered |
+| Tracker and browser ledger | **passed; 23/23 entries matched** | Feed-tier/null/zero/basis integrity and independent SHA-256 chain recomputation |
+| Research site generator | **11 pages built** | `scripts/build_site.py` passed |
+| Local links and official-data consistency | **passed** | `scripts/check_links.py` and `scripts/verify_official_data.py`; this does not prove external reachability |
 
-The full suite rewrote the same seven generated files observed at baseline: `data/demo_exec/trade_analytics.json`, `data/marketlab/time_price_stats.json`, `data/morning/report-2026-12-17.json`, `docs/data/flagged.json`, `docs/data/morning_props.json`, `docs/data/sources.json`, and `docs/data/trade_analytics.json`. Exactly those seven were restored. A pre-run status snapshot confirmed that the three intentional DAA report/test edits were already present and were preserved; the broad run did not newly modify them.
+Two local invocation errors were corrected without changing repository code: the falsification harness must use the prepared `.venv` Python with NumPy, and `tools/build_site.py` requires `_site/` rather than `/tmp`. The subsequent exact commands passed.
 
-## GitHub-hosted evidence
+### Generated-file isolation
 
-- Read-only authentication run [#50412827304](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412827304): the earlier watcher exited 0 after the protected signed demo-balance GET. This establishes authentication success only, not profitability, positions, strategy validity, or account reconciliation. No secret value was read, printed, saved, or committed; no order was placed.
+The full suite produced nine generated side effects: the original seven plus `data/marketlab/perps_time_price.json` and `docs/data/perps_time_price.json`. The build/CI commands produced 29 additional tracked generated changes, including `artifacts/*`, `docs/data/*`, and `site/*.html`.
+
+Before/after status sets were compared mechanically. Only newly appeared generated paths were restored; the status returned exactly to the pre-run intentional set. The intentional DAA audit/payload/test diff was also preserved byte-for-byte. No unrelated generated churn is included in the candidate commit.
+
+## Current audit findings
+
+Passing checks include console lineage, robustness input hashes, demo arithmetic, promotion gate, read-only authentication boundary, authentication evidence, projection/bet surface separation, and input manifest.
+
+Remaining failures are explicit review leads:
+
+- README demo-order wording versus recorded order IDs.
+- README historical page count versus the current 45-page universe.
+- Saved site-check artifact coverage versus current files; the local fresh `check-site` passed, but its generated artifact was restored rather than committed outside DAA scope.
+- Static workflow credential/order boundaries.
+- Legacy `scripts/kalshi_auth_check.py` redirect handling.
+
+Replay-snapshot drift and the demo `open_total` definition remain review items. None is silently rewritten or treated as verified current account state.
+
+## GitHub-hosted history and limitations
+
+- Read-only authentication run [#50412827304](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50412827304): the earlier watcher exited 0 after the protected signed demo-balance GET. This establishes authentication only. No secret value was read, printed, saved, or committed; no order was placed.
 - PR [#214](https://github.com/itchywonton558-del/Zencoryx3/pull/214) was opened from the fixed Arena branch.
-- CI run [#50415041082](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50415041082), explicitly titled at commit `7581079`: **Failure**, unit-test step exit 1. The public run page confirms the failed step; local execution reproduces the same hash assertion. API log retrieval was rate-limited, so no unseen log content is inferred.
-- Push-triggered preregistration/offline-replay run [#50415026390](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50415026390), explicitly at commit `7581079`: **Success** when re-read from the public Actions page, duration 5m22s. Its only listed annotation was the Node.js 20 deprecation warning.
-- The PR also reports a **Vercel** check failure with `build-rate-limit`. Under the standing “Use only github for these sessions” instruction, no Vercel connector, configuration, or deployment was called or changed. This is recorded as an external limitation for manual review, not as a successful deployment.
-- GitHub API metadata/log requests encountered HTTP 403 rate limiting at 2026-12-19T00:08:02Z and 00:08:06Z. Public run/PR pages and the still-working PR status endpoint were used instead; no refreshed API metadata is claimed.
+- Earlier CI run [#50415041082](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50415041082) failed at commit `7581079` on the robustness ticks-pin assertion. That result is historical and superseded as a current-code diagnosis by the owner fix now integrated at `229e8d0`; it is not represented as a final-head run.
+- Earlier push replay run [#50415026390](https://github.com/itchywonton558-del/Zencoryx3/actions/runs/50415026390) succeeded at `7581079`.
+- The robustness owner repaired the document/input pins on `main` at `0ab7134`. After merging, both ticks and resolutions hashes match and all 21 robustness tests pass. Owner notifications were posted on PRs #193/#198; their files were not edited by DAA.
+- A Vercel `build-rate-limit` check was observed on an earlier head. Under the standing “Use only github for these sessions” instruction, no Vercel connector, configuration, or deployment was called or changed. Current final-head status must be read before merge; this limitation is not a deployment success.
+- GitHub API metadata/log requests previously encountered HTTP 403 rate limiting. Public run/PR pages were used for the states above; no unseen log content or refreshed API metadata is inferred.
 
-## Remaining required-test blocker and ownership
+## Integration and push incidents
 
-`tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs` still fails on integrated commit `7581079` and on the fetched `main` snapshot `eb4eae8`:
+The first clean merge produced `7581079`. A literal `git pull --rebase` then attempted to replay 35 already-merged commits and stopped on a coordination conflict at `fed94d0`; it was aborted without changing HEAD or discarding either side. After ancestor verification, the branch pushed as a fast-forward. A later explicit `git pull --rebase origin arena/daa00cc7-zencoryx3` avoided that replay and pushed `1a04692` cleanly.
 
-- Document: `docs/data/time_price_robustness.json`
-- Input: `data/site/kalshi/ticks.jsonl`
-- Document SHA-256: `f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27`
-- Actual input SHA-256: `9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e`
-- Resolutions document/input SHA-256 both match: `477b84c4bd88ce7eb487bbd2356aa9ecf6df37b99425c01a96a080f744382c62`
-
-The robustness document/test owners were notified with these exact values on PRs [#193](https://github.com/itchywonton558-del/Zencoryx3/pull/193) and [#198](https://github.com/itchywonton558-del/Zencoryx3/pull/198). Their files were not edited or taken over. The correct repair is an owner-controlled rebuild/re-pin and alignment of stale-input behavior, followed by exact-head CI; hiding the mismatch or weakening the test is not acceptable.
-
-Other audit failures remain publication/consistency leads: README demo-order wording versus recorded order IDs, historical page counts, stale saved site-check counts, static workflow credential/order boundaries, and the legacy authentication script's missing `allow_redirects=False`. The demo `open_total` definition also remains a review item. None is silently rewritten by this session.
-
-## Integration and push incident
-
-A clean merge of `origin/main` preserved both sides and produced `7581079`. A subsequent literal `git pull --rebase` attempted to replay 35 commits already contained through that merge and stopped on a `COORDINATION.md` conflict while applying `fed94d0`. The rebase was aborted; HEAD remained `7581079`. After fetching the Arena branch, Git confirmed remote `ec120d0` was an ancestor of HEAD, and the push succeeded as a fast-forward to `7581079`. No commit or other session's coordination section was discarded.
+The second clean merge, `229e8d0`, integrated `main` at `0ab7134` and preserved the DAA coordination section. No conflict markers or duplicate DAA section are accepted.
 
 ## Explicit missing-information answers
 
-- **Is there a verified current account state?** No. Saved artifacts are historical and explicitly labeled.
-- **Is profitability verified?** No. Current replay evidence remains negative and no robust/promising strategy is established.
-- **Are there publishable bets or projections?** No. The gated surfaces contain zero publishable rows; morning research records zero bets, one conditional item, and five parlays, not approved recommendations.
-- **Were all external official pages independently fetched and verified?** No. The auditor is offline; official URLs are manual-review pointers unless a fetch is explicitly recorded. Local link checks do not prove external reachability or authority.
-- **Are workflow findings proven exploits?** No. They are static review triggers requiring owner review.
+- **Is there a verified current account state?** No. Saved artifacts are historical and labeled.
+- **Is profitability verified?** No. No robust/promising strategy or verified profit is established.
+- **Are there publishable bets or projections?** No. Gated surfaces contain zero publishable rows; research conditionals/parlays are not approved recommendations.
+- **Were all external official pages independently fetched?** No. Official URLs are manual-review pointers unless a fetch is explicitly recorded. Local link checks do not prove external authority or reachability.
+- **Are workflow findings proven exploits?** No. They are static review triggers.
 - **Is the demo open-order count canonical?** No. Filled, resting, and summary-open definitions still require owner reconciliation.
-- **Was the standalone review added to shared navigation?** No. Shared navigation/generated outputs belong to final integration.
-- **Was the PR merged or Pages deployment confirmed?** No. The required CI check is red and the external Vercel check is rate-limited; merging and deployment success are therefore not claimed.
+- **Was shared navigation updated?** No. Shared navigation/generated outputs remain final-integration scope.
+- **Is the final PR merged or Pages confirmed?** Not at this record time. Hosted exact-final-head results must be observed first and recorded in a follow-up close-out.
 
-## Required next actions
+## Required final-integration steps
 
-1. Robustness owner rebuilds/re-pins the living input and aligns fail-closed tests; DAA preserves the assertion.
-2. Re-run the complete exact-head CI battery after that owner fix and after the final report/coordination commit.
-3. Final integration refreshes shared navigation and generated site-check artifacts atomically, then revalidates combined data and links.
-4. Merge PR #214 only when required checks are genuinely green; confirm the GitHub Pages deployment from the merged commit and record its URL/status here.
-5. Manually review the Vercel rate-limit limitation without violating the GitHub-only session constraint.
+1. Push the clean candidate and watch every required check on its exact head; do not rely on the superseded red run or local results alone.
+2. If GitHub requirements are green, merge PR #214 normally without `--auto`; do not bypass a required external check. Record any Vercel/GitHub-only blockage explicitly.
+3. Confirm GitHub Pages from the merged commit and record the actual deployment URL/status.
+4. Open a follow-up close-out from this same fixed branch to record hosted CI, merge, and Pages results in `COORDINATION.md` and this report; a commit cannot truthfully contain the result of a CI run on that same not-yet-created commit.
+5. Keep the decision gated unless separate verified evidence satisfies the frozen promotion specification.
 
 ## Reproduction commands
 
 ```bash
 .venv/bin/python -m pytest tests/test_daa00cc7_audit.py tests/test_daa00cc7_review_page.py -q
-.venv/bin/python -m pytest tests/ python/tests -q  # known generated-file side effects; restore only after status review
+.venv/bin/python -m pytest tests/ python/tests -q  # generated side effects: compare/restore by status
+.venv/bin/python -m pytest tests/test_time_price_robustness.py -q
+node --test relay/tests/engine.test.js
+.venv/bin/python -m pipeline.cli prereg
+.venv/bin/python -m pipeline.cli build
+.venv/bin/python -m pipeline.cli check-site
+.venv/bin/python tools/falsify.py --quick --out /tmp/falsification_ci.json
+.venv/bin/python -m unittest discover -s tests -v
+node tools/smoke_signal_desk.mjs
 node tools/smoke_pages.mjs
-node --test relay/tests/*.test.js
 node tools/assert_kalshi_tracker.mjs
 node tools/verify_ledger_browser.mjs
 .venv/bin/python scripts/check_links.py
 .venv/bin/python scripts/verify_official_data.py
-.venv/bin/python tools/check_site.py
-.venv/bin/python scripts/audit_daa00cc7.py --commit 75810798cc32a13f2f165e0abaf92897de93c662 --generated-at 2026-12-19T00:08:45Z
+.venv/bin/python scripts/audit_daa00cc7.py --commit 4baf70190c8415bdd77a8ea96063fe21fef55eab --generated-at 2026-12-19T00:14:35Z
 ```

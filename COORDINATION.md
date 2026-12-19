@@ -27,7 +27,7 @@ no other branch or worktree will be created, switched to, or pushed.
 | DAA-1 | Run the existing protected GET-only Kalshi demo authentication check and record only its success/failure plus run linkage; audit credential/output boundaries without reading secret values | done — auth only; boundary findings published | arena-daa00cc7 | `reports/verification-2026-12-18-daa00cc7.md` (new), `data/review/daa00cc7/**` (new), this section |
 | DAA-2 | Build an offline, reproducible current-state auditor for operational README claims, evidence labels, workflow credential/order boundaries and generated-artifact drift; publish discrepancies rather than inferring missing facts | done — report remains gated | arena-daa00cc7 | `scripts/audit_daa00cc7.py` (new), `tests/test_daa00cc7_*.py` (new), `data/review/daa00cc7/**` (new), `reports/verification-2026-12-18-daa00cc7.md` (new) |
 | DAA-3 | Publish a standalone sourced decision-readiness review with separate projection/bet status, limitations, missing-information Q&A and manual-review links; do not edit shared navigation or generated feeds | done on branch — shared nav reserved | arena-daa00cc7 | `docs/review-daa00cc7.html` (new), `docs/assets/js/review_daa00cc7.js` (new), `docs/data/review_daa00cc7.json` (new), `tests/test_daa00cc7_*.py` (new) |
-| DAA-4 | Run scoped/full/site verification, open a PR from this fixed branch, merge only with fresh required-check evidence, confirm Pages, and record exact results | blocked — PR #214 open; required CI red; Pages unconfirmed | arena-daa00cc7 | this section + PR/deploy metadata only |
+| DAA-4 | Run scoped/full/site verification, open a PR from this fixed branch, merge only with fresh required-check evidence, confirm Pages, and record exact results | local green — PR #214 final-head CI/merge/Pages pending | arena-daa00cc7 | this section + PR/deploy metadata only |
 
 Non-overlap: open PRs #150, #162, #182, #188–#193, #195, #196, #198 and #201 were inspected at
 claim time. Their implementation files, all existing workflows, existing strategy/preregistration
@@ -69,6 +69,21 @@ was still queued at claim time and is not preclaimed.
   hit HTTP 403 rate limits; public run pages established the states above and no unseen logs are inferred.
   Final integration still owns shared nav/generated site-check refresh, green-merge decision, and Pages
   verification. Decision remains **NO_BET_NO_NEW_ORDER**; no profit/current-account/pick claim.
+- 2026-12-19T00:16:02Z: **REQ-DAA-01 resolved by the owner on main**, not by DAA. Integrated
+  `origin/main=0ab7134` in clean merge `229e8d0`; robustness tests **21 passed**, and the combined full
+  suites are **1,098 passed, 1 skipped, 15 subtests passed**. Earlier red run 50415041082 is historical,
+  not a final-head result. Auditor correction `4baf701` now uses the same complete page/data universe as
+  the shared site checker; rewriting report bytes is deterministic, file creation changes counts, and the
+  exact-rebuild lineage assertion remains. Regenerated report pin: `4baf701` / `2026-12-19T00:14:35Z`;
+  audit **8 pass/5 fail/2 review**, still gated.
+- 2026-12-19T00:16:02Z: final local candidate gates passed: focused **33**, relay engine **15/15**, quick
+  falsification, signal unittests **112/112**, pipeline build/check-site (**45 pages, 41 JSON, 195 internal
+  links, 0 secret hits**), all **45 pages** clean (DAA 8 tables/95 rows), tracker, browser ledger **23/23**,
+  public staging, research build, links and official-data consistency. Two invocation-only errors (system
+  Python without NumPy; `/tmp` instead of required `_site`) were corrected and rerun without code edits.
+  Nine full-suite and 29 build generated side effects were selectively restored by before/after status;
+  intentional DAA bytes were preserved. **PR #214 final-head hosted CI, merge and Pages remain pending**;
+  actual results require a follow-up close-out. Decision remains **NO_BET_NO_NEW_ORDER**.
 
 ## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
 
