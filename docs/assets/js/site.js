@@ -20,6 +20,7 @@
       ["slate.html", "Slate & results"],
       ["verified-slate.html", "Verified slate (live)"],
       ["injuries.html", "Injuries"],
+      ["player.html", "Player receipts"],
       ["rotations.html", "Rotations"],
     ]},
     { label: "Markets", links: [
