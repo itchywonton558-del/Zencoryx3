@@ -84,6 +84,14 @@ was still queued at claim time and is not preclaimed.
   Nine full-suite and 29 build generated side effects were selectively restored by before/after status;
   intentional DAA bytes were preserved. **PR #214 final-head hosted CI, merge and Pages remain pending**;
   actual results require a follow-up close-out. Decision remains **NO_BET_NO_NEW_ORDER**.
+- 2026-12-19T00:19:07Z: final integration snapshot advanced to `origin/main=e6b0afe` (player receipts +
+  newer recorded snapshots) and merged cleanly as `a229cbe`; no further feature integration will be chased.
+  Report regenerated at `a229cbe` / `2026-12-19T00:16:42Z`. Combined focused tests **70 passed** (DAA 33,
+  robustness 21, player 16); full suites **1,114 passed, 1 skipped, 15 subtests passed**. Fresh build/
+  check-site passed **46 pages, 42/42 JSON, 200 internal links, 0 secret hits**; all **46 pages** rendered,
+  DAA review 8 tables/96 rows; relay 15/15, tracker and ledger 23/23 passed. Audit remains **8/5/2**, 13
+  static findings across 38 workflows. Nine full-suite + 18 final-site generated side effects restored by
+  status sets; focused lineage repassed. Hosted exact-final-head CI/merge/Pages still pending observation.
 
 ## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
 

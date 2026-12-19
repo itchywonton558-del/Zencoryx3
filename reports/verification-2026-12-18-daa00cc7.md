@@ -1,16 +1,16 @@
 # arena-daa00cc7 verification and integration candidate
 
-- Recorded: 2026-12-19T00:16:02Z
+- Recorded: 2026-12-19T00:19:07Z
 - Branch: `arena/daa00cc7-zencoryx3`
-- Auditor/source commit: `4baf70190c8415bdd77a8ea96063fe21fef55eab`
-- Integrated `origin/main` snapshot: `0ab7134a9f50e05606750765208bca8a57a0f660`
+- Auditor/source commit: `a229cbe66f154ad67de1c601833789959caec73b`
+- Integrated `origin/main` snapshot: `e6b0afefcfe2812abfba71ea82a1c54c4fb52f1a`
 - Pull request: [#214](https://github.com/itchywonton558-del/Zencoryx3/pull/214)
 
 ## Current status
 
 **The combined local Python suite and site/browser gates are green. Hosted CI on the final report commit, merge, and Pages confirmation are pending until observed.** This report does not preclaim those results; a follow-up close-out must record the exact hosted head and deployment.
 
-The decision remains **`NO_BET_NO_NEW_ORDER`**. The regenerated offline audit is pinned to `4baf701` at `2026-12-19T00:14:35Z`, with `publishable:false`, `publication_integrity_ok:false`, and 15 checks: **8 pass, 5 fail, 2 review**. It also records 13 static workflow-review findings across 37 workflows. These are publication/review findings, not proof of exploitation, current account state, or profitability.
+The decision remains **`NO_BET_NO_NEW_ORDER`**. The regenerated offline audit is pinned to `a229cbe` at `2026-12-19T00:16:42Z`, with `publishable:false`, `publication_integrity_ok:false`, and 15 checks: **8 pass, 5 fail, 2 review**. It also records 13 static workflow-review findings across 38 workflows. These are publication/review findings, not proof of exploitation, current account state, or profitability.
 
 No new order was placed by this session. No current pick, verified account balance, key rotation, profit claim, merge, or Pages deployment is asserted.
 
@@ -21,6 +21,7 @@ No new order was placed by this session. No current pick, verified account balan
 - `75810798cc32a13f2f165e0abaf92897de93c662`: first clean integration of then-current `main`.
 - `229e8d0829d1dfc4fd59baeef88fe29851c45f42`: clean integration of `main` at `0ab7134`, including the robustness-owner repair and other sessions' completed DraftKings/perps work.
 - `4baf70190c8415bdd77a8ea96063fe21fef55eab`: final auditor count correction and stronger determinism test.
+- `a229cbe66f154ad67de1c601833789959caec73b`: final clean integration of `main` at `e6b0afe`, including player receipts and the latest recorded snapshots.
 - Final report refresh: repository audit, browser payload, exact-rebuild pin, this report, and the DAA coordination log.
 
 The earlier `da218cb` count change excluded DAA outputs. Comparison with the shared site-check artifact exposed a like-for-like problem: that artifact includes every page, so exclusion caused a permanent one-page/one-file mismatch. `4baf701` now counts the complete published universe consistently. Rewriting existing report bytes does not change counts, adding a page does, and the exact-rebuild test rejects a report pinned before the reviewed page/payload existed. No assertion was weakened.
@@ -31,18 +32,18 @@ The review keeps projection and bet surfaces separate, publishes source/manual-r
 
 | Check | Exact result | Scope/qualification |
 |---|---|---|
-| Focused DAA tests after final cleanup | **33 passed** in 0.86s | Auditor, standalone page, exact rebuild, sensitive-field exclusion, JavaScript validation, and corruption cases |
-| Full Python suites | **1,098 passed, 1 skipped, 15 subtests passed** in 87.47s | Run on integrated merge `229e8d0`; subsequent `4baf701` changed only the auditor/count test and was covered by the focused runs above |
+| Focused DAA tests after final cleanup | **33 passed** in 0.82s | Auditor, standalone page, exact rebuild, sensitive-field exclusion, JavaScript validation, and corruption cases |
+| Full Python suites | **1,114 passed, 1 skipped, 15 subtests passed** in 93.82s | Run on integrated candidate `a229cbe` with the regenerated DAA payload/test; later edits are documentation-only |
 | Robustness-owner tests after integrating the fix | **21 passed** | The former ticks/resolutions pin blocker is cleared; no assertion weakened |
 | Pipeline build | **passed** | 39 data outputs listed; zero publishable datasets/picks/projections; ledger OK; gate honesty preserved |
-| Pipeline `check-site` | **passed** | 45 pages, 41/41 JSON files parsed, 195 internal links, 25 data links, zero secret hits, 23 ledger entries, 10 preregistrations verified |
+| Pipeline `check-site` | **passed** | 46 pages, 42/42 JSON files parsed, 200 internal links, 25 data links, zero secret hits, 23 ledger entries, 10 preregistrations verified |
 | Relay engine CI command | **15/15 passed** | Exact `node --test relay/tests/engine.test.js` command; a broader earlier run also passed 27/27 |
 | Quick falsification harness | **exit 0** | SIMULATED, non-publishable controls; not sports evidence or a track record |
 | Signal Desk unittest discovery | **112/112 passed** | Exact CI discovery command |
 | Compilation, Python ledger, static-site checks | **passed** | Exact CI commands; external URLs remain unfetched |
 | Signal Desk build and smoke | **30 files built; all 11 pages clean** | Used the required ignored `_site/` output directory |
 | Earlier public-artifact staging | **33 pages validated** | `python/site_check.py` passed |
-| Every research page smoke | **all 45 pages clean** | DAA review: 8 tables/95 rows; newly merged DraftKings, execution-quality, and perps pages also rendered |
+| Every research page smoke | **all 46 pages clean** | DAA review: 8 tables/96 rows; DraftKings, execution-quality, perps, and player pages also rendered |
 | Tracker and browser ledger | **passed; 23/23 entries matched** | Feed-tier/null/zero/basis integrity and independent SHA-256 chain recomputation |
 | Research site generator | **11 pages built** | `scripts/build_site.py` passed |
 | Local links and official-data consistency | **passed** | `scripts/check_links.py` and `scripts/verify_official_data.py`; this does not prove external reachability |
@@ -51,7 +52,7 @@ Two local invocation errors were corrected without changing repository code: the
 
 ### Generated-file isolation
 
-The full suite produced nine generated side effects: the original seven plus `data/marketlab/perps_time_price.json` and `docs/data/perps_time_price.json`. The build/CI commands produced 29 additional tracked generated changes, including `artifacts/*`, `docs/data/*`, and `site/*.html`.
+The full suite produced nine generated side effects: the original seven plus `data/marketlab/perps_time_price.json` and `docs/data/perps_time_price.json`. The earlier build/CI battery produced 29 tracked generated changes and the final site rerun produced 18, including `artifacts/*`, `docs/data/*`, and `site/*.html`.
 
 Before/after status sets were compared mechanically. Only newly appeared generated paths were restored; the status returned exactly to the pre-run intentional set. The intentional DAA audit/payload/test diff was also preserved byte-for-byte. No unrelated generated churn is included in the candidate commit.
 
@@ -62,7 +63,7 @@ Passing checks include console lineage, robustness input hashes, demo arithmetic
 Remaining failures are explicit review leads:
 
 - README demo-order wording versus recorded order IDs.
-- README historical page count versus the current 45-page universe.
+- README historical page count versus the current 46-page universe.
 - Saved site-check artifact coverage versus current files; the local fresh `check-site` passed, but its generated artifact was restored rather than committed outside DAA scope.
 - Static workflow credential/order boundaries.
 - Legacy `scripts/kalshi_auth_check.py` redirect handling.
@@ -83,7 +84,7 @@ Replay-snapshot drift and the demo `open_total` definition remain review items. 
 
 The first clean merge produced `7581079`. A literal `git pull --rebase` then attempted to replay 35 already-merged commits and stopped on a coordination conflict at `fed94d0`; it was aborted without changing HEAD or discarding either side. After ancestor verification, the branch pushed as a fast-forward. A later explicit `git pull --rebase origin arena/daa00cc7-zencoryx3` avoided that replay and pushed `1a04692` cleanly.
 
-The second clean merge, `229e8d0`, integrated `main` at `0ab7134` and preserved the DAA coordination section. No conflict markers or duplicate DAA section are accepted.
+The second clean merge, `229e8d0`, integrated `main` at `0ab7134` and preserved the DAA coordination section. The final clean merge, `a229cbe`, integrated `main` at `e6b0afe` with player receipts and newer recorded snapshots. No conflict markers or duplicate DAA section are accepted.
 
 ## Explicit missing-information answers
 
@@ -122,5 +123,5 @@ node tools/assert_kalshi_tracker.mjs
 node tools/verify_ledger_browser.mjs
 .venv/bin/python scripts/check_links.py
 .venv/bin/python scripts/verify_official_data.py
-.venv/bin/python scripts/audit_daa00cc7.py --commit 4baf70190c8415bdd77a8ea96063fe21fef55eab --generated-at 2026-12-19T00:14:35Z
+.venv/bin/python scripts/audit_daa00cc7.py --commit a229cbe66f154ad67de1c601833789959caec73b --generated-at 2026-12-19T00:16:42Z
 ```
