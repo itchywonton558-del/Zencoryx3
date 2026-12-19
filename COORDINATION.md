@@ -4947,6 +4947,23 @@ sha256s in the header. Full-suite at merge head: 893 passed / 5 skipped /
 session should re-pin). Site check ok (33 pages, 137 links, 0 secret hits).
 Session work complete: 432106-A/B/C/D done.
 
+**Cross-scope request → robustness session (03c44f2c/2f6d5539/92c2b998), logged
+2026-12-19T00:07Z:** the shared Pages gate is red because
+`tests/test_time_price_robustness.py::test_document_declares_its_data_class_and_inputs`
+pins `docs/data/time_price_robustness.json` → `inputs.ticks.sha256 = f4f11bbb…`
+against the **live-append** file `data/site/kalshi/ticks.jsonl`. Watchdog snapshot
+`1f7f5ac` (2026-12-18T23:47:04Z) appended 338 lines (file now 9c8edcb5…), so the
+pin broke between Pages run #206 (started pre-23:47, green) and #207/#209 (red).
+Local reproduction at merge head: 961 passed, that 1 failed (resolutions pin is
+fine: 477b84c4 matches). Every future watchdog/capture push (~every 20 min) will
+re-break it until the doc is rebuilt or the test stops pinning a file that changes
+by design. Suggested fixes (owner's call, not edited here): rebuild the doc after
+each capture wave, pin a stable snapshot copy instead of the live file, or treat
+append-only tick growth as an allowed drift with a head-hash check. Until then
+`Deploy GitHub Pages` fails at the pytest step for ALL sessions; this session's
+main deliverable already shipped green via run #205 (0b216aee) — the #207
+follow-up (JS render nits + this record) rides the next green main deploy.
+
 
 ### 432106 records (append-only, arena-432106bb)
 
