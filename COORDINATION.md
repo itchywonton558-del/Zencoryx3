@@ -97,6 +97,15 @@ was still queued at claim time and is not preclaimed.
   commits; it stopped on `COORDINATION.md` at `3987f0c`, already an ancestor of HEAD. Rebase aborted with
   HEAD `805aebb` unchanged and both sides preserved. Remote `1a04692` was verified as an ancestor; resolution
   is a fast-forward push without replay/discard, not a conflict takeover. Hosted CI after that push is pending.
+- 2026-12-19T00:29:35Z: hosted CI **50417235245** at `6dcf41f` failed in unit tests although that exact head
+  passed **1,114** locally. A temporary virtual PR merge reproduced **1 failed/21 passed**, solely because newer
+  main `data/demo/summary.json` changed the exact payload rebuild. Fixed without skipping equality: `e8e044f`
+  adds deterministic, hash-verified frozen inputs and safe extraction; `4e24120` commits the **865,741-byte,
+  139-file** archive (SHA-256 `b9bd7db042fbbf170e7368edff7aaf11d67f2a1163f6a07af4e7edf1e3eed0ee`). Repeat
+  generation was byte-identical; the same virtual merge now passes **25/25 review tests**. Focused **39 passed**;
+  full suites **1,120 passed, 1 skipped, 15 subtests passed**. Fresh site gates remain **46 pages/42 JSON/200
+  links/0 secret hits**, all pages/tracker/ledger clean; nine + 18 generated side effects restored. New candidate
+  is ready for required rebase/push and hosted observation; merge/Pages remain unclaimed.
 
 ## Session `arena/2f6d5539-zencoryx3` — 2026-12-18 (isolated evidence audit + frozen time/price study)
 
