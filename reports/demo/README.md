@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-19T00:54:26Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-19T06:59:26Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -8,8 +8,8 @@ Generated: 2026-12-19T00:54:26Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
 | Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
-| Balance | 4982.9658 (498296¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | 1256¢ | same |
+| Balance | 4992.9658 (499296¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Portfolio value | 790¢ | same |
 
 ## Trades
 
@@ -60,7 +60,7 @@ Generated: 2026-12-19T00:54:26Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 43 | 2026-12-17T03:19:50.113543Z | KXNBAGAME | `KXNBAGAME-26DEC16MIAMEM-MEM` | None¢/Nonemin | yes | None¢ | 01a28203-63f0-7dcf-9cb3-546da81637a0 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MEM) |
 | 44 | 2026-12-17T02:50:25.09416Z | KXNBAGAME | `KXNBAGAME-26DEC16WASBOS-WAS` | None¢/Nonemin | yes | None¢ | 01a281e8-7568-7a91-8742-61ea66daea06 | no_fill | no | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS) |
 | 45 | 2026-12-17T02:50:24.636547Z | KXNBAGAME | `KXNBAGAME-26DEC16WASBOS-BOS` | None¢/Nonemin | yes | None¢ | 01a281e8-7180-797f-9c4f-9665c2eb5864 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS) |
-| 46 | 2026-12-17T02:44:00.250286Z | KXNBAGAME | `KXNBAGAME-26DEC18LALMIN-LAL` | None¢/Nonemin | yes | None¢ | 01a281e2-9580-7eff-bb4b-d8a8ee5d6bc3 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL) |
+| 46 | 2026-12-17T02:44:00.250286Z | KXNBAGAME | `KXNBAGAME-26DEC18LALMIN-LAL` | None¢/Nonemin | yes | None¢ | 01a281e2-9580-7eff-bb4b-d8a8ee5d6bc3 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL) |
 | 47 | 2026-12-17T02:43:59.79101Z | KXNBAGAME | `KXNBAGAME-26DEC16WASBOS-BOS` | None¢/Nonemin | yes | None¢ | 01a281e2-9198-7acb-adff-04a41fdf91cd | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS) |
 | 48 | 2026-12-17T02:37:35.701538Z | KXNBAGAME | `KXNBAGAME-26DEC16DALBKN-DAL` | None¢/Nonemin | yes | None¢ | 01a281dc-b598-76d8-9547-c09010fd5ef2 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-DAL) |
 | 49 | 2026-12-17T02:37:35.219356Z | KXNBAGAME | `KXNBAGAME-26DEC16DALBKN-BKN` | None¢/Nonemin | yes | None¢ | 01a281dc-b598-70c1-a8eb-7d5b9769e5df | no_fill | no | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-BKN) |
@@ -118,7 +118,7 @@ Settled: 6 · won: 4 · net PnL: **$0.39** · fees: $0.16 · open: 4 · rejected
 
 ## Tamper-evident ledger
 
-- entries: 172 · head `0ba3a50bbecea9093124ca782226d6e7527038bc9fbff36dfc17380327df6b86` · recomputed locally: **VERIFIED**
+- entries: 173 · head `ee1534ec6c97ddc8d8381e0298bdc4ba883e39a75d107206d4aa92ae90d2a853` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate

@@ -1,7 +1,7 @@
 {
- "balance_cents": 498296,
- "balance_dollars": "4982.9658",
- "portfolio_value_cents": 1256,
+ "balance_cents": 499296,
+ "balance_dollars": "4992.9658",
+ "portfolio_value_cents": 790,
  "positions": [
   {
    "exchange_index": 0,
@@ -93,17 +93,6 @@
   },
   {
    "exchange_index": 0,
-   "fees_paid_dollars": "0.035000",
-   "last_updated_ts": "2026-12-17T08:10:21.124916Z",
-   "market_exposure_dollars": "5.100000",
-   "netting_enabled": false,
-   "position_fp": "10.00",
-   "realized_pnl_dollars": "0.000000",
-   "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
-   "total_traded_dollars": "5.100000"
-  },
-  {
-   "exchange_index": 0,
    "fees_paid_dollars": "0.016200",
    "last_updated_ts": "2026-12-17T07:14:08.970749Z",
    "market_exposure_dollars": "0.360000",
@@ -149,6 +138,6 @@
  ],
  "positions_error": null,
  "source": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
- "ts": "2026-12-19T00:54:26Z",
- "updated_ts": 1797641666
+ "ts": "2026-12-19T06:59:26Z",
+ "updated_ts": 1797663566
 }
