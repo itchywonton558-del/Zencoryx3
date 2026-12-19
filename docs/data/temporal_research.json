@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T01:29:57Z",
+  "generated_at": "2026-12-19T06:53:10Z",
   "strategy_id": "S4_kalshi_preclose_momentum_60m",
   "preregistration": "PRE_REGISTRATIONS/S4-kalshi-preclose-momentum.md",
   "status": "BLOCKED",
@@ -9,8 +9,8 @@
     "path": "docs/data/kalshi_sports.json",
     "data_class": "LIVE",
     "environment": "demo",
-    "source_generated_at": "2026-12-19T01:29:57Z",
-    "sha256": "4c2ad01ff5a60d44a40ca1378873b9a5a130e280567352d1986afcb137404c9b"
+    "source_generated_at": "2026-12-19T06:53:10Z",
+    "sha256": "c3ae355e12dcda38801f5dababdca61fe2a0e9e5368c453f8af2855564a5ce26"
   },
   "protocol": {
     "signal": "At T-60m, compare recorded YES midpoint with T-120m; momentum >= +$0.05 buys YES at ask, <= -$0.05 buys NO at 1-YES-bid; quote staleness <=300s; entry price <=$0.80.",
