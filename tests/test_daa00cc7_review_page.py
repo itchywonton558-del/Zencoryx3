@@ -63,6 +63,11 @@ def test_payload_lineage_counts_and_sources() -> None:
     assert payload["decision"] == "NO_BET_NO_NEW_ORDER"
     assert payload["network_requests_made_by_auditor"] == 0
     assert payload["orders_placed_by_auditor"] == 0
+    snapshot = payload["input_snapshot"]
+    assert set(snapshot) == {"format", "path", "sha256", "bytes", "files"}
+    assert snapshot["format"] == "zencoryx.daa00cc7.input-snapshot/v1"
+    assert snapshot["path"] == "data/review/daa00cc7/input_snapshot.zip"
+    assert len(snapshot["sha256"]) == 64 and snapshot["bytes"] > 0 and snapshot["files"] > 0
     assert payload["authentication"]["authentication_succeeded"] is True
     assert payload["authentication"]["run_id"] == 50412827304
     assert payload["surfaces"]["bet"]["publishable"] is False
@@ -84,7 +89,11 @@ def test_payload_lineage_counts_and_sources() -> None:
 
 def test_committed_payload_rebuilds_exactly_from_pinned_inputs() -> None:
     payload = doc()
-    rebuilt = m.build_report(ROOT, payload["source_commit"], payload["generated_at"])
+    metadata = payload["input_snapshot"]
+    snapshot = (ROOT / metadata["path"]).read_bytes()
+    rebuilt = m.rebuild_from_input_snapshot(
+        snapshot, metadata, payload["source_commit"], payload["generated_at"],
+    )
     assert rebuilt == payload
 
 
@@ -159,6 +168,7 @@ def test_actual_javascript_accepts_valid_payload_and_preserves_null_zero() -> No
     "data_class", "mode", "publishable", "decision", "summary_count", "commit",
     "check_source", "input_hash", "bet_open", "account_verified", "auth_balance",
     "auth_run", "checks_array", "baseline", "network", "private_marker",
+    "snapshot_missing", "snapshot_hash", "snapshot_path",
 ])
 def test_actual_javascript_rejects_corrupt_payload(mutation: str) -> None:
     payload = copy.deepcopy(doc())
@@ -194,6 +204,12 @@ def test_actual_javascript_rejects_corrupt_payload(mutation: str) -> None:
         payload["network_requests_made_by_auditor"] = 1
     elif mutation == "private_marker":
         payload["limitations"].append("BEGIN " + "PRIVATE KEY")
+    elif mutation == "snapshot_missing":
+        payload["input_snapshot"] = None
+    elif mutation == "snapshot_hash":
+        payload["input_snapshot"]["sha256"] = "bad"
+    elif mutation == "snapshot_path":
+        payload["input_snapshot"]["path"] = "../escape.zip"
     else:  # pragma: no cover - protects parametrization typos
         raise AssertionError(mutation)
     result = run_js(payload)

@@ -4,6 +4,8 @@
   "use strict";
 
   const SCHEMA = "zencoryx.daa00cc7.audit/v1";
+  const SNAPSHOT_FORMAT = "zencoryx.daa00cc7.input-snapshot/v1";
+  const SNAPSHOT_PATH = "data/review/daa00cc7/input_snapshot.zip";
   const STATUSES = new Set(["pass", "fail", "review", "unverified"]);
   const AUTH_KEYS = new Set([
     "authentication_succeeded", "run_id", "workflow", "ref", "observed_at",
@@ -104,6 +106,16 @@
     if (doc.session !== "arena-daa00cc7") problems.push("unexpected session");
     if (typeof doc.source_commit !== "string" || !/^[0-9a-f]{40}$/i.test(doc.source_commit)) problems.push("source commit is not a full SHA");
     if (typeof doc.generated_at !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(doc.generated_at)) problems.push("invalid generated_at");
+    const snapshot = doc.input_snapshot;
+    if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) {
+      problems.push("frozen input snapshot metadata missing");
+    } else {
+      const expectedKeys = ["bytes", "files", "format", "path", "sha256"];
+      if (Object.keys(snapshot).sort().join(",") !== expectedKeys.join(",")) problems.push("unexpected snapshot metadata fields");
+      if (snapshot.format !== SNAPSHOT_FORMAT || snapshot.path !== SNAPSHOT_PATH) problems.push("snapshot format/path mismatch");
+      if (typeof snapshot.sha256 !== "string" || !/^[0-9a-f]{64}$/i.test(snapshot.sha256)) problems.push("invalid snapshot SHA-256");
+      if (!Number.isSafeInteger(snapshot.bytes) || snapshot.bytes <= 0 || !Number.isSafeInteger(snapshot.files) || snapshot.files <= 0) problems.push("invalid snapshot byte/file count");
+    }
     if (doc.data_class !== "OBSERVED" || doc.mode !== "GATED" || doc.publishable !== false) problems.push("audit envelope is not OBSERVED/GATED/closed");
     if (doc.decision !== "NO_BET_NO_NEW_ORDER") problems.push("unexpected decision");
     if (doc.network_requests_made_by_auditor !== 0 || doc.orders_placed_by_auditor !== 0) problems.push("offline/no-order invariant failed");
@@ -175,7 +187,8 @@
   function renderSummary() {
     const doc = state.doc, summary = doc.summary, auth = doc.authentication;
     el("audit-meta").textContent = "Generated " + doc.generated_at + " · auditor/input commit " + doc.source_commit +
-      " · " + doc.inputs.length + " hashed inputs · offline network requests " + doc.network_requests_made_by_auditor;
+      " · " + doc.inputs.length + " hashed inputs · frozen snapshot " + doc.input_snapshot.files + " files / " +
+      doc.input_snapshot.sha256.slice(0, 16) + "… · offline network requests " + doc.network_requests_made_by_auditor;
     el("auth-value").textContent = auth.authentication_succeeded ? "SUCCEEDED" : "FAILED / UNVERIFIED";
     el("auth-note").textContent = "Run " + auth.run_id + " · " + auth.evidence_type + " · no balance, position, key or signature fields.";
     const authLink = el("auth-note");

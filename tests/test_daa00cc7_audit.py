@@ -9,6 +9,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+import zipfile
 
 import pytest
 
@@ -21,6 +22,14 @@ sys.modules[SPEC.name] = m
 SPEC.loader.exec_module(m)
 COMMIT = "d3099771a402ecb62cc7933e1d075ea8c29fa01e"
 STAMP = "2026-12-18T23:52:43Z"
+
+
+@pytest.fixture(scope="module")
+def frozen_snapshot():
+    preliminary = m.build_report(ROOT, COMMIT, STAMP)
+    snapshot, metadata = m.make_input_snapshot(ROOT, preliminary)
+    expected = m.build_report(ROOT, COMMIT, STAMP, metadata)
+    return snapshot, metadata, expected
 
 
 def audit_at(root: Path) -> m.Audit:
@@ -260,6 +269,48 @@ def test_full_report_is_deterministic_and_every_table_row_has_a_source() -> None
     assert "BEGIN PRIVATE KEY" not in json.dumps(first)
 
 
+def test_frozen_snapshot_is_deterministic_and_rebuilds_exactly(frozen_snapshot) -> None:
+    snapshot, metadata, expected = frozen_snapshot
+    preliminary = m.build_report(ROOT, COMMIT, STAMP)
+    repeated, repeated_metadata = m.make_input_snapshot(ROOT, preliminary)
+    assert repeated == snapshot
+    assert repeated_metadata == metadata
+    assert m.rebuild_from_input_snapshot(snapshot, metadata, COMMIT, STAMP) == expected
+    assert metadata["format"] == m.SNAPSHOT_FORMAT
+    assert metadata["path"] == m.SNAPSHOT_PATH
+    assert metadata["files"] > 0 and metadata["bytes"] == len(snapshot)
+
+
+def test_frozen_snapshot_rejects_corruption_and_traversal(frozen_snapshot) -> None:
+    snapshot, metadata, _ = frozen_snapshot
+    bad_hash = dict(metadata, sha256="0" * 64)
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        m.rebuild_from_input_snapshot(snapshot, bad_hash, COMMIT, STAMP)
+
+    changed = bytearray(snapshot)
+    changed[len(changed) // 2] ^= 1
+    changed_bytes = bytes(changed)
+    changed_metadata = dict(metadata, sha256=hashlib.sha256(changed_bytes).hexdigest(),
+                            bytes=len(changed_bytes))
+    with pytest.raises((ValueError, zipfile.BadZipFile, json.JSONDecodeError)):
+        m.rebuild_from_input_snapshot(changed_bytes, changed_metadata, COMMIT, STAMP)
+
+    for unsafe in ("../escape", "/absolute", "a/../../escape", "a\\escape"):
+        with pytest.raises(ValueError, match="unsafe snapshot path"):
+            m.snapshot_relative(unsafe)
+
+
+def test_frozen_rebuild_uses_no_network_or_git_subprocess(monkeypatch, frozen_snapshot) -> None:
+    snapshot, metadata, expected = frozen_snapshot
+    def forbidden(*args, **kwargs):
+        raise AssertionError("network/subprocess access is forbidden in this test")
+
+    monkeypatch.setattr(socket, "socket", forbidden)
+    monkeypatch.setattr(socket, "create_connection", forbidden)
+    monkeypatch.setattr(subprocess, "run", forbidden)
+    assert m.rebuild_from_input_snapshot(snapshot, metadata, COMMIT, STAMP) == expected
+
+
 def test_report_generation_uses_no_network_or_git_subprocess(monkeypatch) -> None:
     def forbidden(*args, **kwargs):
         raise AssertionError("network/subprocess access is forbidden in this test")
@@ -277,7 +328,7 @@ def test_cli_honors_root_defaults_and_strict_exit(monkeypatch, tmp_path) -> None
         "schema": m.SCHEMA, "ok": False,
         "summary": {"fail": 1, "unverified": 0, "decision": "NO_BET_NO_NEW_ORDER"},
     }
-    monkeypatch.setattr(m, "build_report", lambda root, commit, stamp: fake)
+    monkeypatch.setattr(m, "generate_report", lambda root, commit, stamp: fake)
     rc = m.main(["--root", str(tmp_path), "--commit", COMMIT, "--generated-at", STAMP])
     assert rc == 0
     out = tmp_path / "data/review/daa00cc7/audit.json"
