@@ -25,6 +25,7 @@
     { label: "Markets", links: [
       ["live-sports.html", "Live sports board"],
       ["cross-venue.html", "Cross-venue check (DK vs Kalshi)"],
+      ["dk-feed.html", "DK price feed (official)"],
       ["edge-board.html", "Daily edge board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
