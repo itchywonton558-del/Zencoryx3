@@ -33,7 +33,7 @@
  "kalshi_markets": {
   "source": "data/site/kalshi/state.json (recorded public Kalshi demo snapshots)",
   "snapshot_ts": "2026-12-18T22:59:17Z",
-  "capture_note": "quoted player props: KXNBA*26DEC18* with yes_ask<100 and yes_ask_size>0; asks are market-anchored priors ONLY (35\u00a2 floor pricing rule lives in the runner)",
+  "capture_note": "quoted player props: KXNBA*26DEC18* with yes_ask<100 and yes_ask_size>0; asks are market-anchored priors ONLY (35\u00a2 floor pricing rule lives in the runner); 23:59Z deep-window pass added 1 missed quoted row (Champagnie 5+) from the same snapshot.",
   "quoted_player_props_observed_at_capture": [
    {
     "ticker": "KXNBAPTS-26DEC18CHISAS-CHIIOKORO35-10",

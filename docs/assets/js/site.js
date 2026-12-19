@@ -25,6 +25,7 @@
     { label: "Markets", links: [
       ["live-sports.html", "Live sports board"],
       ["cross-venue.html", "Cross-venue check (DK vs Kalshi)"],
+      ["dk-feed.html", "DK price feed (official)"],
       ["edge-board.html", "Daily edge board"],
       ["kalshi.html", "Live tracker"],
       ["events.html", "Events & settlement"],
@@ -39,6 +40,8 @@
       ["timeprice.html", "Time-price study"],
       ["time-price.html", "Time × price study"],
       ["time-price-robustness.html", "Time–price robustness"],
+      ["execution-quality.html", "Execution quality"],
+      ["perps-time-price.html", "Perps × time (index/FX/futures/weather)"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],
