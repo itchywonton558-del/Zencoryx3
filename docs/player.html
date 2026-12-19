@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player receipts · Zencoryx3</title>
+<meta name="description" content="Player-level receipts: verified game log with the official box score behind every row, observed minutes trend, the official NBA injury-report timeline, and the recorded prop price history with book depth and ≥ $0.10 jumps.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Reference · receipts behind a player &amp; prop</p>
+    <h1>Player receipts: game log, minutes, injury timeline, prop history</h1>
+    <p class="lede">
+      When a prop appears you need the receipts fast: the observed games with the
+      <strong>official box score behind every row</strong>, the minutes trend, every entry on the
+      official NBA injury report with the <strong>PDF revision it was parsed from</strong>, and the
+      recorded prop price history with book depth and any move of <strong>≥&nbsp;$0.10</strong>.
+    </p>
+    <p class="small muted">
+      A reference surface, not a bet surface: nothing here is a pick and no DraftKings price is
+      shown (that feed is still unverified, flag F-02). The price columns are the recorded Kalshi
+      demo capture, labelled as such. Blank cells are unverified, not zero.
+    </p>
+  </section>
+
+  <div id="player-banner"></div>
+  <div class="grid cols-4" id="player-stats" style="margin:16px 0"></div>
+
+  <h2>Find a player</h2>
+  <p class="small muted" id="universe-rule"></p>
+  <div class="chart-toolbar">
+    <input id="player-search" type="search" placeholder="Search player or team…" aria-label="Search player or team"
+           style="min-width:min(320px,100%);background:var(--bg-3);color:var(--text);border:1px solid var(--line-2);border-radius:7px;padding:6px 8px;font:inherit">
+  </div>
+  <div class="pill-row" id="league-chips" style="margin-bottom:10px"></div>
+  <div id="player-list" style="margin-bottom:18px"></div>
+
+  <div id="player-head"></div>
+
+  <h2>Minutes trend</h2>
+  <p class="prose">
+    Mean observed minutes over the last five played games, next to the five before them. Did-not-play
+    rows carry no minutes and are counted separately — they are never treated as a zero.
+  </p>
+  <div class="grid cols-4" id="minutes-card" style="margin-bottom:12px"></div>
+  <div class="card">
+    <canvas id="minutes-chart" data-height="190" aria-label="Observed minutes by game"></canvas>
+  </div>
+
+  <h2>Official injury-report timeline</h2>
+  <p class="prose">
+    Each run is a span of identical status across the stored official NBA injury-report revisions.
+    Every entry links the official PDF it was parsed from; a player absent from the report has no
+    status recorded here, and no status is borrowed from another league.
+  </p>
+  <div id="injury-timeline"></div>
+
+  <h2>Verified game log</h2>
+  <p class="prose">
+    Observed per-game rows from the official box score, newest first. Every row links the official
+    box score (or the NFL gamebook PDF) it was taken from; a DNP row shows <code>DNP</code> and no
+    minutes because none were recorded.
+  </p>
+  <div id="game-log"></div>
+
+  <h2>Live prop markets and recorded price history</h2>
+  <p class="prose">
+    The live prop markets on the current Kalshi demo capture, with the published projection columns
+    beside them. The chart plots the recorded points only — X axis is time (choose a window), Y axis
+    is the contract price in dollars — and the jump list holds every recorded move of ≥&nbsp;$0.10
+    with a link to the exchange market record. No point is interpolated and no jump cause is guessed.
+  </p>
+  <div class="pill-row" id="market-picker" style="margin-bottom:10px"></div>
+  <div id="market-table"></div>
+
+  <h3 style="margin-top:18px">Recorded price history for the selected market</h3>
+  <p class="small muted" id="market-chart-info"></p>
+  <div class="card">
+    <div class="chart-toolbar">
+      <div class="seg" id="tf-buttons" role="group" aria-label="Chart window"></div>
+    </div>
+    <canvas id="price-chart" data-height="260" aria-label="Recorded contract price over time"></canvas>
+    <div class="chart-legend">
+      <span><i style="background:#38bdf8"></i>recorded price point</span>
+      <span><i style="background:#fbbf24"></i>jump up ≥ $0.10</span>
+      <span><i style="background:#f87171"></i>jump down ≥ $0.10</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">Recorded jumps on the selected market</h3>
+  <div id="jump-list"></div>
+
+  <h3 style="margin-top:18px">Every published column for the selected market</h3>
+  <div class="grid cols-2">
+    <div id="market-fields"></div>
+    <div class="card">
+      <h3>Why this row is blank (gate reasons, verbatim)</h3>
+      <ul class="prose" id="market-reasons"></ul>
+    </div>
+  </div>
+
+  <h2>What this page is not</h2>
+  <ul class="prose" id="player-notes"></ul>
+
+  <footer id="page-footer"></footer>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/player.js"></script>
+</body>
+</html>

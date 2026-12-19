@@ -1,6 +1,6 @@
 # Demo trading report — Kalshi demo exchange
 
-Generated: 2026-12-18T23:56:56Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
+Generated: 2026-12-19T00:17:26Z · strategy `kalshi_jump_reversion_v2` ([frozen spec](data/strategies/kalshi_jump_reversion_v2.json)) · data class: **OBSERVED** (live exchange snapshots only)
 
 ## Account & connectivity
 
@@ -8,8 +8,8 @@ Generated: 2026-12-18T23:56:56Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 |---|---|---|
 | Demo API reachable | True (HTTP 200) | [exchange status](https://external-api.demo.kalshi.co/trade-api/v2/exchange/status) |
 | Auth (signed balance) | True | [API keys docs](https://docs.kalshi.com/getting_started/api_keys) |
-| Balance | 4979.9658 (497996¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
-| Portfolio value | 1395¢ | same |
+| Balance | 4981.9658 (498196¢) | [GET /portfolio/balance](https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance) |
+| Portfolio value | 1315¢ | same |
 
 ## Trades
 
@@ -96,7 +96,7 @@ Generated: 2026-12-18T23:56:56Z · strategy `kalshi_jump_reversion_v2` ([frozen 
 | 79 | 2026-12-18T23:09:41Z | KXITFWMATCH | `KXITFWMATCH-26DEC18GARCAN-GAR` | -15.0¢/3.4min | yes | 9.0¢ | — | rejected | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXITFWMATCH-26DEC18GARCAN-GAR) |
 | 80 | 2026-12-18T23:13:05Z | KXHIGHTEWR | `KXHIGHTEWR-26DEC19-B42.5` | -14.0¢/3.42min | yes | 78.0¢ | 01a28b6e-33e8-75e2-8e29-7917a8cc04cf | filled | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTEWR-26DEC19-B42.5) |
 | 81 | 2026-12-18T23:05:01.959053Z | KXHIGHTATL | `KXHIGHTATL-26DEC19-B49.5` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-7ce6-8b2a-7589598f17e9 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTATL-26DEC19-B49.5) |
-| 82 | 2026-12-18T23:05:01.695155Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC19H00-UP` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-797d-a134-23507c8d0619 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC19H00-UP) |
+| 82 | 2026-12-18T23:05:01.695155Z | KXDEMOFUTHOURLY | `KXDEMOFUTHOURLY-26DEC19H00-UP` | None¢/Nonemin | yes | None¢ | 01a28b66-d148-797d-a134-23507c8d0619 | no_fill | yes | 0.0 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXDEMOFUTHOURLY-26DEC19H00-UP) |
 | 83 | 2026-12-18T23:01:32.880658Z | KXHIGHTPHX | `KXHIGHTPHX-26DEC19-B72.5` | None¢/Nonemin | yes | None¢ | 01a28b63-a0e0-796b-9e82-a16fd57a6752 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTPHX-26DEC19-B72.5) |
 | 84 | 2026-12-18T23:01:32.729312Z | KXHIGHTPHX | `KXHIGHTPHX-26DEC19-B74.5` | None¢/Nonemin | yes | None¢ | 01a28b63-a0e0-79fc-8776-91c860d0d3f2 | resting | — | — | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXHIGHTPHX-26DEC19-B74.5) |
 | 85 | 2026-12-18T23:43:52Z | KXNCAAMBTOTAL | `KXNCAAMBTOTAL-26DEC18CSUNEV-192` | -12.0¢/17.95min | yes | 2.0¢ | 01a28b8a-62c0-7591-bc42-d2f7eec72b35 | settled | no | -0.03 | [market](https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192) |
@@ -118,7 +118,7 @@ Settled: 6 · won: 4 · net PnL: **$0.39** · fees: $0.16 · open: 4 · rejected
 
 ## Tamper-evident ledger
 
-- entries: 171 · head `2643eaeb40523d39c51b6f4f27977f55dbd9330049d815b1b38a0845677207f7` · recomputed locally: **VERIFIED**
+- entries: 172 · head `0ba3a50bbecea9093124ca782226d6e7527038bc9fbff36dfc17380327df6b86` · recomputed locally: **VERIFIED**
 - pick published before order, settlement stamped after result (chain: `data/demo/ledger.jsonl`)
 
 ## Validation gate
