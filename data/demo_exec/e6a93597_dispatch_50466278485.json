@@ -1,0 +1,38 @@
+{
+ "session": "arena/e6a93597",
+ "branch": "main",
+ "mode": "live",
+ "run_id": "50466278485",
+ "ts": "2026-12-19T08:38:26Z",
+ "channel": "e6a93597-relay.yml",
+ "execution_gate": {
+  "allowed": false,
+  "reasons": [
+   "relay_token_not_configured"
+  ]
+ },
+ "cycle_summary": {
+  "mode": "live",
+  "result_role": "local_refusal",
+  "preflight_allowed": false,
+  "preflight_reasons": [
+   "relay_token_not_configured"
+  ],
+  "live_attempted": false,
+  "calls": []
+ },
+ "relay_result_role": "local_refusal",
+ "relay_http": "not_attempted",
+ "relay_result": {
+  "ok": false,
+  "mode": "local-refusal",
+  "dry_run": true,
+  "ordered": null,
+  "refusals": [
+   "relay_token_not_configured"
+  ]
+ },
+ "settlement_poll": [],
+ "orders_tracked": 0,
+ "orders_tracking_basis": "accepted live orders only; not fills or realized PnL"
+}
