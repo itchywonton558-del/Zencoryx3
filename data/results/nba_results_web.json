@@ -7,31 +7,31 @@
   "rows_total": 405,
   "upcoming": 4
  },
- "generated_at": "2026-12-19T14:21:56Z",
+ "generated_at": "2026-12-19T19:53:45Z",
  "league": "NBA",
  "pages": {
   "https://www.nba.com/games": {
-   "bytes": 672221,
+   "bytes": 350418,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-19T14:21:56Z",
-   "sha256": "73145fa8e9888f5492f278a46fc78e3f92f6839ca78e514b39ccdee4c6820b5e",
+   "retrieved_at": "2026-12-19T19:53:45Z",
+   "sha256": "517bc21f3f75f5a15d0390c5645aedb23ef77e75b8a491b48cb66301c724ac82",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-18": {
-   "bytes": 674305,
+   "bytes": 673213,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-19T14:21:57Z",
-   "sha256": "3d12571f8c2b762a7ad64d23155b4cb68ca29274a30ca35fe6d30a76642c69df",
+   "retrieved_at": "2026-12-19T19:53:45Z",
+   "sha256": "c4dc8912b2bd2e6b03ca1bfcc9568a0bb99f476c894b678e46e28a999aacd032",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-19": {
-   "bytes": 297910,
+   "bytes": 350431,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-19T14:21:56Z",
-   "sha256": "2b0d24a0dfa22aea2253e43d7909b94527b9bf173b30effd4556d434e3b34fee",
+   "retrieved_at": "2026-12-19T19:53:45Z",
+   "sha256": "a2180ad72e3acddff2263d0e30d433914a4252889de98d3e150cd17c54ec2a94",
    "status": 200
   }
  },

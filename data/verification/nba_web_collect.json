@@ -1,45 +1,45 @@
 {
- "generated_at": "2026-12-19T14:21:57Z",
+ "generated_at": "2026-12-19T19:53:46Z",
  "injuries": {
   "changes_vs_prev": 0,
   "errors": [],
-  "generated_at": "2026-12-19T14:21:57Z",
+  "generated_at": "2026-12-19T19:53:45Z",
   "hub_ok": true,
-  "hub_sha256": "db4b05530e5f99c6654a476e6fd45b335f18c3b067f67213e1829adbffdb485d",
-  "latest_revision": "2026-12-19 09:15 AM ET",
-  "pdfs_seen": 38,
-  "previous_revision": "2026-12-19 09:00 AM ET",
-  "rows_latest": 50,
+  "hub_sha256": "7cdd5d07e732f36f2a2e7a9cdff5b3e56534bafe6d1b744c8272f12ae132a313",
+  "latest_revision": "2026-12-19 02:45 PM ET",
+  "pdfs_seen": 60,
+  "previous_revision": "2026-12-19 02:30 PM ET",
+  "rows_latest": 73,
   "stored_this_run": 4
  },
  "results": {
   "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "generated_at": "2026-12-19T14:21:56Z",
+  "generated_at": "2026-12-19T19:53:45Z",
   "new_verified_this_run": 0,
   "pages": {
    "https://www.nba.com/games": {
-    "bytes": 672221,
+    "bytes": 350418,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-19T14:21:56Z",
-    "sha256": "73145fa8e9888f5492f278a46fc78e3f92f6839ca78e514b39ccdee4c6820b5e",
+    "retrieved_at": "2026-12-19T19:53:45Z",
+    "sha256": "517bc21f3f75f5a15d0390c5645aedb23ef77e75b8a491b48cb66301c724ac82",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-18": {
-    "bytes": 674305,
+    "bytes": 673213,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-19T14:21:57Z",
-    "sha256": "3d12571f8c2b762a7ad64d23155b4cb68ca29274a30ca35fe6d30a76642c69df",
+    "retrieved_at": "2026-12-19T19:53:45Z",
+    "sha256": "c4dc8912b2bd2e6b03ca1bfcc9568a0bb99f476c894b678e46e28a999aacd032",
     "status": 200
    },
    "https://www.nba.com/games?date=2026-12-19": {
-    "bytes": 297910,
+    "bytes": 350431,
     "error": "",
     "ok": true,
-    "retrieved_at": "2026-12-19T14:21:56Z",
-    "sha256": "2b0d24a0dfa22aea2253e43d7909b94527b9bf173b30effd4556d434e3b34fee",
+    "retrieved_at": "2026-12-19T19:53:45Z",
+    "sha256": "a2180ad72e3acddff2263d0e30d433914a4252889de98d3e150cd17c54ec2a94",
     "status": 200
    }
   },
