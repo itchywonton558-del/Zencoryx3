@@ -1,37 +1,37 @@
 {
  "collector": "pipeline/collectors/nba_web.py",
  "counts": {
-  "finals_checked_this_run": 12,
+  "finals_checked_this_run": 0,
   "flags_this_run": 0,
-  "new_verified_this_run": 12,
+  "new_verified_this_run": 0,
   "rows_total": 405,
   "upcoming": 4
  },
- "generated_at": "2026-12-19T05:28:20Z",
+ "generated_at": "2026-12-19T14:21:56Z",
  "league": "NBA",
  "pages": {
   "https://www.nba.com/games": {
-   "bytes": 667937,
+   "bytes": 672221,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-19T05:28:20Z",
-   "sha256": "da2c1a3efc2201b708c2808e1ccd7d0b6af5e5a23fbfedd024d26e5013a3c043",
+   "retrieved_at": "2026-12-19T14:21:56Z",
+   "sha256": "73145fa8e9888f5492f278a46fc78e3f92f6839ca78e514b39ccdee4c6820b5e",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-18": {
-   "bytes": 670263,
+   "bytes": 674305,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-19T05:28:20Z",
-   "sha256": "7625d08b6c6d3c04a82281520737875782a4bb461269dc1c39428c541fdff408",
+   "retrieved_at": "2026-12-19T14:21:57Z",
+   "sha256": "3d12571f8c2b762a7ad64d23155b4cb68ca29274a30ca35fe6d30a76642c69df",
    "status": 200
   },
   "https://www.nba.com/games?date=2026-12-19": {
-   "bytes": 298129,
+   "bytes": 297910,
    "error": "",
    "ok": true,
-   "retrieved_at": "2026-12-19T05:28:20Z",
-   "sha256": "eeb7234ff2b0ff1cc4d64aed7f3c8ddebf05908aa017c69d08d98ea936340af8",
+   "retrieved_at": "2026-12-19T14:21:56Z",
+   "sha256": "2b0d24a0dfa22aea2253e43d7909b94527b9bf173b30effd4556d434e3b34fee",
    "status": 200
   }
  },
