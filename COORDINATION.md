@@ -293,6 +293,14 @@ will be logged here rather than edited.
   or skips. Seven usual pytest outputs were restored from the staged merge and no untracked non-ignored
   files remained. Fresh pipeline/smoke/PR checks are still required before merging PR #213; the earlier
   red baseline remains above as history, not as the current result.
+- 2026-12-19T00:08Z, committed merge `43c66e1bbaf1220ecd5dc99b4d48375961679cda` local build/smoke:
+  the three focused 2F files passed **48 tests**; pipeline build and check-site returned `ok=true` with
+  **41 pages, 174 internal links, 37 parsed data files, 22 data links**, zero secret-scan hits, ledger
+  OK/23 entries, 10 preregistrations verified and gate honesty true. All **41 docs pages** and **11
+  Signal Desk pages** rendered cleanly; this review rendered 9 tables/118 rows. Build still reported
+  zero publishable datasets/picks/projections and `fails_closed_underpowered`, so no edge is claimed.
+  Eighteen confirmed build outputs were restored, the review payload hash stayed unchanged, and the
+  worktree was clean. Fresh full PR CI and mergeability are still required before any PR #213 merge.
 - Final close-out check: `pytest tests/test_2f6d5539_review_page.py
   tests/test_2f6d5539_research.py tests/test_2f6d5539_regressions.py -q` returned **48 passed** on the
   coordination-only final tree, with no generated side effects.
