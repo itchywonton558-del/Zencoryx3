@@ -5226,3 +5226,14 @@ frequent commits; conflict unions preserve other sessions' records.
   next dispatch. PR → merge → Pages follows this entry.
 
 - **D4 done (d32410b4):** PR #170 https://github.com/itchywonton558-del/Zencoryx3/pull/170 merged to main 2026-12-18T23:15:49Z as `b3f0064` after CI `tests + site checks` pass (run 50408352640); Vercel check red only on known non-required build-rate-limit. GitHub Pages: latest build `built` for `7bd4e38`, site https://itchywonton558-del.github.io/Zencoryx3/ . D1–D5 complete. Session close-out: jumpfade-live placed 3 resting demo orders (adopted by main passes); H-TP1 (time-to-close jump-fade edge) rejected on both tapes; DK parser fix (REQ-D-05) and key rotation (REQ-D-01) remain open for owners/operator.
+
+- 2026-12-19T00:07:08Z **CLOSE-OUT: PR #216 MERGED** to main 2026-12-19T00:06:49Z (`ec18427`) after
+  two churn-race merges from main (union policy: flagged.json 40 items, sources.json current,
+  site.js nav kept both links; COORDINATION theirs-then-ours). Delivered: perps x time study
+  (CBC-2) + deep-window 12/18 pass with the luck-z refusal (CBC-3) + flags F-PP-1/2, F-XREF-1.
+  Pages verification pending API quota reset (Pages builds on merge automatically); site URL
+  https://itchywonton558-del.github.io/Zencoryx3/ (perps page: docs/perps-time-price.html).
+  CBC-1 follow-up: the 00:05Z demo pass (e0d6a18) landed the cycle-run outputs on main —
+  next session's settle/verify should reconcile that batch's settled rows into the trade
+  categorization (docs/trade-analytics.html) and keep the S-54 promotion gate closed until
+  verified settled n>=200.
