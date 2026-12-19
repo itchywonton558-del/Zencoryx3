@@ -114,18 +114,26 @@ def test_repo_url_rejects_traversal_and_preserves_fixed_branch_slash() -> None:
     assert "/blob/arena/daa00cc7-zencoryx3/" in fallback
 
 
-def test_documentation_counts_exclude_only_daa_outputs(tmp_path) -> None:
+def test_documentation_counts_include_all_outputs_and_track_file_creation(tmp_path) -> None:
     (tmp_path / "docs/data").mkdir(parents=True)
     (tmp_path / "docs/shared.html").write_text("shared", encoding="utf-8")
-    (tmp_path / "docs/review-daa00cc7.html").write_text("own", encoding="utf-8")
+    own_page = tmp_path / "docs/review-daa00cc7.html"
+    own_page.write_text("own", encoding="utf-8")
     (tmp_path / "docs/review-other-session.html").write_text("other", encoding="utf-8")
     (tmp_path / "docs/data/shared.json").write_text("{}", encoding="utf-8")
-    (tmp_path / "docs/data/review_daa00cc7.json").write_text("{}", encoding="utf-8")
+    own_payload = tmp_path / "docs/data/review_daa00cc7.json"
+    own_payload.write_text("{}", encoding="utf-8")
     counts = m.documentation_counts(tmp_path)
-    assert counts["pages"] == 2  # shared + the other session; only our page is excluded
-    assert counts["data_files"] == 1
-    assert "docs/review-daa00cc7.html" in counts["excluded_session_outputs"]
-    assert "docs/review-other-session.html" not in counts["excluded_session_outputs"]
+    assert counts["pages"] == 3  # shared + DAA + the other session: same universe as site check
+    assert counts["data_files"] == 2
+    assert counts["scope"].startswith("all top-level")
+
+    # Rewriting existing report bytes is deterministic; creating a page is not ignored.
+    own_page.write_text("rewritten with a different length", encoding="utf-8")
+    own_payload.write_text('{"rewritten": true}', encoding="utf-8")
+    assert m.documentation_counts(tmp_path) == counts
+    (tmp_path / "docs/new-session.html").write_text("new", encoding="utf-8")
+    assert m.documentation_counts(tmp_path)["pages"] == 4
 
 
 def test_time_price_hash_mismatch_fails_then_exact_pin_passes(tmp_path) -> None:
