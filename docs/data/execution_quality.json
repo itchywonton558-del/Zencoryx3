@@ -1,21 +1,21 @@
 {
  "schema": "execution_quality/1",
  "data_class": "OBSERVED",
- "generated_at": "2026-12-18T23:55:34Z",
+ "generated_at": "2026-12-19T00:28:47Z",
  "note": "Computed only from the committed demo trade log and the runner's own summary. No network, no credentials, no orders. Amounts are demo money in USD; fill rates are descriptive and the sample is small.",
  "inputs": {
   "trades_path": "data/demo/trades.jsonl",
-  "trades_sha256": "f1c07c0e3cd2c968118b6409dc3abb7e88e435897c2557368d3ab092efa5b3d9",
+  "trades_sha256": "f31f5f1f382602840637ac9d1884a43ae9a8c671db3f76cbdcdd5f41e093c544",
   "trades_rows": 88,
   "summary_path": "data/demo/summary.json",
-  "summary_sha256": "3d882e2ddf35e7594ea0e914bfbbf30a2b0d3f1c1df738305e340a9854aafed6",
-  "summary_generated_at": "2026-12-18T23:54:38Z",
+  "summary_sha256": "68b0a08201eba35f9a58ba568b565f8996691167d485ba7817718d15fc63ccf4",
+  "summary_generated_at": "2026-12-19T00:27:26Z",
   "summary_trades_total": 88,
-  "summary_settled_total": 5,
-  "summary_gate_status": "insufficient sample (5/200)",
+  "summary_settled_total": 6,
+  "summary_gate_status": "insufficient sample (6/200)",
   "summary_auth_ok": true,
   "summary_http_status": 200,
-  "summary_balance_cents": 498222
+  "summary_balance_cents": 498296
  },
  "window": {
   "first_ts": "2026-12-14T23:38:33.482496Z",
@@ -23,16 +23,16 @@
   "rows": 88
  },
  "status_counts": {
-  "filled": 5,
-  "no_fill": 53,
+  "filled": 4,
+  "no_fill": 56,
   "rejected": 12,
-  "resting": 13,
-  "settled": 5
+  "resting": 10,
+  "settled": 6
  },
  "class_counts": {
   "filled": 10,
-  "resting": 13,
-  "no_fill": 53,
+  "resting": 10,
+  "no_fill": 56,
   "environment_gate": 6,
   "account_gate": 6,
   "rejected_other": 0,
@@ -110,8 +110,8 @@
     0.0615,
     0.7923
    ],
-   "resting": 1,
-   "no_fill": 1,
+   "resting": 0,
+   "no_fill": 2,
    "rejected": 1,
    "settled": 1,
    "won": 1,
@@ -272,13 +272,13 @@
     0.0945,
     0.9055
    ],
-   "resting": 1,
-   "no_fill": 0,
+   "resting": 0,
+   "no_fill": 1,
    "rejected": 0,
-   "settled": 0,
+   "settled": 1,
    "won": 0,
-   "net_usd": 0.0,
-   "fees_usd": 0.0
+   "net_usd": -0.03,
+   "fees_usd": 0.01
   },
   {
    "topic": "KXNFLTOTAL",
@@ -344,8 +344,8 @@
     0.0,
     0.7935
    ],
-   "resting": 1,
-   "no_fill": 0,
+   "resting": 0,
+   "no_fill": 1,
    "rejected": 0,
    "settled": 0,
    "won": 0,
@@ -467,13 +467,13 @@
     "recorded": 10,
     "share": 0.1316,
     "recorded_by_status": {
-     "filled": 5,
-     "settled": 5
+     "filled": 4,
+     "settled": 6
     },
     "missing_by_status": {
      "filled": 0,
-     "no_fill": 53,
-     "resting": 13,
+     "no_fill": 56,
+     "resting": 10,
      "settled": 0
     }
    },
@@ -483,13 +483,13 @@
     "recorded": 10,
     "share": 0.1316,
     "recorded_by_status": {
-     "filled": 5,
-     "settled": 5
+     "filled": 4,
+     "settled": 6
     },
     "missing_by_status": {
      "filled": 0,
-     "no_fill": 53,
-     "resting": 13,
+     "no_fill": 56,
+     "resting": 10,
      "settled": 0
     }
    },
@@ -499,13 +499,13 @@
     "recorded": 10,
     "share": 0.1316,
     "recorded_by_status": {
-     "filled": 5,
-     "settled": 5
+     "filled": 4,
+     "settled": 6
     },
     "missing_by_status": {
      "filled": 0,
-     "no_fill": 53,
-     "resting": 13,
+     "no_fill": 56,
+     "resting": 10,
      "settled": 0
     }
    },
@@ -515,13 +515,13 @@
     "recorded": 10,
     "share": 0.1316,
     "recorded_by_status": {
-     "filled": 5,
-     "settled": 5
+     "filled": 4,
+     "settled": 6
     },
     "missing_by_status": {
      "filled": 0,
-     "no_fill": 53,
-     "resting": 13,
+     "no_fill": 56,
+     "resting": 10,
      "settled": 0
     }
    },
@@ -531,19 +531,19 @@
     "recorded": 10,
     "share": 0.1316,
     "recorded_by_status": {
-     "filled": 5,
-     "settled": 5
+     "filled": 4,
+     "settled": 6
     },
     "missing_by_status": {
      "filled": 0,
-     "no_fill": 53,
-     "resting": 13,
+     "no_fill": 56,
+     "resting": 10,
      "settled": 0
     }
    }
   ],
   "analyzable": false,
-  "reason": "Depth is recorded on only 10 of 76 submitted orders and delay on only 10, and every recorded row is either a fill or a pre-submission rejection \u2014 the 53 no-fill and 13 resting rows carry neither. So the sample that would answer \"do thin books fail to fill?\" is empty: any rate computed here is conditioned on having filled, and is reported as descriptive only. Fix: record size_at_ask, gap_min and the limit price on every candidate at order time, whether or not it fills."
+  "reason": "Depth is recorded on only 10 of 76 submitted orders and delay on only 10, and every recorded row is either a fill or a pre-submission rejection \u2014 the 56 no-fill and 10 resting rows carry neither. So the sample that would answer \"do thin books fail to fill?\" is empty: any rate computed here is conditioned on having filled, and is reported as descriptive only. Fix: record size_at_ask, gap_min and the limit price on every candidate at order time, whether or not it fills."
  },
  "depth_at_entry": {
   "median_size_at_ask": 285.81,
@@ -671,28 +671,28 @@
   "question": "Of the orders we did not get filled, how often was the side we wanted the winning side?",
   "filled": {
    "rows": 10,
-   "resolved": 5,
+   "resolved": 6,
    "side_correct": 4,
-   "rate": 0.8,
+   "rate": 0.6667,
    "ci": [
-    0.3755,
-    0.9638
+    0.3,
+    0.9032
    ],
    "priced": false
   },
   "unfilled": {
-   "rows": 53,
-   "resolved": 53,
-   "side_correct": 19,
-   "rate": 0.3585,
+   "rows": 56,
+   "resolved": 56,
+   "side_correct": 21,
+   "rate": 0.375,
    "ci": [
-    0.243,
-    0.4931
+    0.2601,
+    0.5059
    ],
    "priced": false
   },
   "resting": {
-   "rows": 13,
+   "rows": 10,
    "resolved": 0,
    "side_correct": 0,
    "rate": null,
@@ -705,10 +705,16 @@
   "no_price_caveat": "Unfilled rows carry no limit price, so this is a direction count, not a return. It says whether fill failure filtered winners or losers; it cannot size the money left on the table and no ROI is computed from it.",
   "by_topic_unfilled": [
    {
-    "topic": "KXDEMOFUTHOURLY",
+    "topic": "KXCS2GAME",
     "rows": 1,
     "resolved": 1,
     "side_correct": 0
+   },
+   {
+    "topic": "KXDEMOFUTHOURLY",
+    "rows": 2,
+    "resolved": 2,
+    "side_correct": 1
    },
    {
     "topic": "KXINDSLTOTAL",
@@ -735,6 +741,12 @@
     "side_correct": 0
    },
    {
+    "topic": "KXNCAAMBTOTAL",
+    "rows": 1,
+    "resolved": 1,
+    "side_correct": 1
+   },
+   {
     "topic": "KXNHLGOAL",
     "rows": 5,
     "resolved": 5,
@@ -747,7 +759,7 @@
     "side_correct": 1
    }
   ],
-  "reading": "Filled orders were on the winning side 4 of 5; unfilled ones would have been on the winning side 19 of 53 (35.9%). Fill failure mostly kept us out of losing positions, so the fill rate is not the thing that lost money \u2014 the selection is."
+  "reading": "Filled orders were on the winning side 4 of 6; unfilled ones would have been on the winning side 21 of 56 (37.5%). Fill failure mostly kept us out of losing positions, so the fill rate is not the thing that lost money \u2014 the selection is."
  },
  "settled_rows": [
   {
@@ -803,6 +815,19 @@
    "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXINXU-26DEC17H1600-T7169.9999"
   },
   {
+   "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-192",
+   "topic": "KXNCAAMBTOTAL",
+   "side": "yes",
+   "count": 1,
+   "price_cents": 2.0,
+   "fee_usd": 0.01,
+   "pnl_usd": -0.03,
+   "result": "no",
+   "settled_at": "2026-12-18T23:56:55Z",
+   "ts": "2026-12-18T23:43:52Z",
+   "source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNCAAMBTOTAL-26DEC18CSUNEV-192"
+  },
+  {
    "ticker": "KXQUICKSETTLE-18DEC26H1850-2",
    "topic": "KXQUICKSETTLE",
    "side": "yes",
@@ -817,24 +842,24 @@
   }
  ],
  "pnl": {
-  "settled_rows": 5,
+  "settled_rows": 6,
   "wins": 4,
-  "win_rate": 0.8,
+  "win_rate": 0.6667,
   "win_rate_ci": [
-   0.3755,
-   0.9638
+   0.3,
+   0.9032
   ],
-  "fees_usd": 0.08,
-  "gross_pnl_usd": 0.5,
-  "net_pnl_usd": 0.42,
-  "fee_drag_share_of_gross": 0.16,
+  "fees_usd": 0.09,
+  "gross_pnl_usd": 0.48,
+  "net_pnl_usd": 0.39,
+  "fee_drag_share_of_gross": 0.1875,
   "best_trade": {
    "ticker": "KXINXU-26DEC17H1600-T7169.9999",
    "net_usd": 0.54,
    "topic": "KXINXU",
    "ts": "2026-12-17T17:16:55Z"
   },
-  "net_pnl_excluding_best_usd": -0.12,
+  "net_pnl_excluding_best_usd": -0.15,
   "best_trade_flips_sign": true
  },
  "verdict": {
@@ -850,7 +875,7 @@
   "environment_gate_rejections": 6,
   "sample_gate_says_insufficient": true,
   "promotable": false,
-  "statement": "10 of 76 submitted orders filled (13.2%, Wilson 95% [7.3%, 22.6%]); 53 never filled and 13 are still resting. The venue refused 6 order(s) on shard balance and the runner refused 6 because it had no order permission. Settled P&L is +0.42 USD on 5 trade(s), and it turns negative (-0.12 USD) without the single best trade. Filled orders were on the winning side 4 of 5; unfilled ones would have been on the winning side 19 of 53 (35.9%). Fill failure mostly kept us out of losing positions, so the fill rate is not the thing that lost money \u2014 the selection is. Nothing here is promotable and no profitability is claimed."
+  "statement": "10 of 76 submitted orders filled (13.2%, Wilson 95% [7.3%, 22.6%]); 56 never filled and 10 are still resting. The venue refused 6 order(s) on shard balance and the runner refused 6 because it had no order permission. Settled P&L is +0.39 USD on 6 trade(s), and it turns negative (-0.15 USD) without the single best trade. Filled orders were on the winning side 4 of 6; unfilled ones would have been on the winning side 21 of 56 (37.5%). Fill failure mostly kept us out of losing positions, so the fill rate is not the thing that lost money \u2014 the selection is. Nothing here is promotable and no profitability is claimed."
  },
  "notes": [
   "Denominator of every fill rate is the set of rows where the exchange returned an order object \u2014 a submission the venue accepted. Rows refused before that point are counted as rejections, never as no-fills.",
