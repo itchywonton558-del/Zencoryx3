@@ -5016,3 +5016,18 @@ frequent commits; conflict unions preserve other sessions' records.
   4 settled (3W/1L), gate "insufficient sample (4/200)". Open positions incl. KXHIGHTEWR/
   KXHIGHTATL/KXHIGHTPHX 26DEC19 high-temp + KXDEMOFUTHOURLY hourly futures (perp-style) —
   these are exactly the "contracts, perps, anything of that nature" price×time targets.
+
+- 2026-12-19T00:03:00Z status: **CBC-2 DONE** — `scripts/perps_time_price.py` + `docs/perps-time-price.html`
+  (Research nav) + `docs/data/perps_time_price.json` + `tests/test_perps_time_price_cbc0651e.py`
+  (4/4): quoted depth collapses 3,022→10 lots near expiry; |Δprice| 0.004→0.26/hr into the final
+  15m; index at-hour momentum ρ=+0.136 (n=768) vs sports' negative. **CBC-3 DONE (deep-window
+  12/18 pass)** — season game-log archive windows (141 rows, PTS-parity 0 failures) unlock
+  luck-z: **0 bets posted**; Tre Jones 5+ (10/10 streak) REFUSED as luck (z=−4.03, outside the
+  noise band); 3 9-of-10 parlay candidates under rho-insufficiency discipline; 12/19–20 board
+  inventory (NFL TD props, CFP games, CHI@BUF) in `reports/morning/2026-12-18-deep-window.md`.
+  2/141 cross-source REB discrepancies kept double-valued + flagged (F-XREF-1). Flags F-PP-1/2
+  + F-XREF-1 published to `docs/data/flagged.json` AND its generator (`pipeline/build/build_site.py`
+  list append only — REQ-M3 lesson) so rebuilds keep them. One nav link added in
+  `docs/assets/js/site.js` (logged here per the shared-surface rule). **CBC-1**: cycle run
+  dispatched 23:53Z (mode=cycle, base=demo-alt); 159-entry ledger verifies; settle reconcile
+  next dispatch. PR → merge → Pages follows this entry.
