@@ -37,8 +37,11 @@
     { label: "Research", links: [
       ["strategies.html", "Strategy leaderboard"],
       ["market-lab.html", "Market lab (replays)"],
+      ["timeprice.html", "Time-price study"],
       ["time-price.html", "Time × price study"],
       ["time-price-robustness.html", "Time–price robustness"],
+      ["execution-quality.html", "Execution quality"],
+      ["perps-time-price.html", "Perps × time (index/FX/futures/weather)"],
       ["validation.html", "Validation & robustness"],
       ["falsification.html", "Falsification audit"],
       ["verification.html", "Verification audit"],

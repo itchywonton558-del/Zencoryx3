@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T23:34:33Z",
+ "generated_at": "2026-12-18T23:51:04Z",
  "endpoint": "https://demo-api.kalshi.co/trade-api/v2/markets/candlesticks",
  "spec_evidence": "https://github.com/Foxnet-Lab/kalshi/blob/main/specs/openapi.yaml",
  "universe_size": 379,
@@ -12,1831 +12,1831 @@
    "file": "KXATPCHALLENGERMATCH-26DEC16MATPUR-MAT.jsonl",
    "bytes": 41487,
    "rows": 169,
-   "sha256": "467ef0df5db089fb02b156f4f31122fdb232a42a7becd6ad5fd948efda7f7364"
+   "sha256": "b43423755891268684780073a54f06ca48401707513cd5cc06061c707eafdf55"
   },
   {
    "file": "KXATPCHALLENGERMATCH-26DEC16MATPUR-PUR.jsonl",
    "bytes": 47027,
    "rows": 192,
-   "sha256": "36d81babfbe53796b2ee3d883df46017ad693112377fe4299738cbf1aaf8131e"
+   "sha256": "04aa9db0d9997a84c99abdb933381cb0e73f12e48bb0620f5fb96ad28bc2e2ec"
   },
   {
    "file": "KXATPCHALLENGERMATCH-26DEC16MORDEV-DEV.jsonl",
    "bytes": 27230,
    "rows": 111,
-   "sha256": "d18b905390c9a5e88ba5b45795db7838da26c4f972cdd6f7483563bd833416f6"
+   "sha256": "495e9186498d18ccfcbf01ad6af509d9d7bb77d6b914457d6c18ee4e83e4f409"
   },
   {
    "file": "KXATPCHALLENGERMATCH-26DEC17HARMIL-HAR.jsonl",
    "bytes": 80875,
    "rows": 331,
-   "sha256": "c3a3e23077cea0d56bff437797b1a13181b1cc38d43dd2d7e0d2475a9cae00d0"
+   "sha256": "ecdaa7521c500608c984e040cfd00b4564d99cdd0f586cd09ea44e48d131034d"
   },
   {
    "file": "KXATPCHALLENGERMATCH-26DEC17HARMIL-MIL.jsonl",
    "bytes": 79446,
    "rows": 325,
-   "sha256": "3bcb88164cad84340cd67b62929a8eb70f50d53c1e0db37ad26cefeef37db78b"
+   "sha256": "8eda095fe3ec7a82bee62a99e33744ac20efc8f2aaa87622c63b8e498f44b2e0"
   },
   {
    "file": "KXBTC15M-26DEC170100-00.jsonl",
    "bytes": 805,
    "rows": 2,
-   "sha256": "de022f55ae26def8c7875ff6ce3b86c88ba3e6a8f173209ac66ff4999f5e53c3"
+   "sha256": "2c08848c969daa4442e57135ffea432b2e44af86e4f214d8e01924b5e3ac8d69"
   },
   {
    "file": "KXBUNDESLIGA2SPREAD-26DEC18FCNOSN-FCN4.jsonl",
    "bytes": 578,
    "rows": 1,
-   "sha256": "f39a5528fcafc59ab4cd64e359c6ab8911d1aa677b09672f75b4f3b983cab510"
+   "sha256": "6e826783dbd1ea18e98a280c36ff25abc733b843408b2fb1b63a8f570e65f117"
   },
   {
    "file": "KXCOUPEDEFRANCETOTAL-26DEC18NICTFC-7.jsonl",
    "bytes": 576,
    "rows": 1,
-   "sha256": "02b9b5e15ec4dc1e462dbacba34d0b17c32906206753145297d220919554aa14"
+   "sha256": "0cc0e5db7a7e1767a2739e2bb5b54985953204aceb94928a7f2465331b79da62"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H04-UP.jsonl",
    "bytes": 568,
    "rows": 1,
-   "sha256": "301287b7d22d3cee718a18b7a7295162072263bb1c0e499c63bd2fa0699f1720"
+   "sha256": "8f6f619124028801cae5acebafa6d7ca9735b9ff2a2917ec353f69e411a1fedc"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H05-UP.jsonl",
    "bytes": 568,
    "rows": 1,
-   "sha256": "1f8be65adf8e01b92886ad6a1d659cce8484e26cbe0cd6f6f361720af73600a1"
+   "sha256": "4bce21fbeba1ba222990d16fc1e007c2b7ecb7e6fa9cb34d19d96bfedaf27018"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H06-UP.jsonl",
    "bytes": 811,
    "rows": 2,
-   "sha256": "cd368478e1c8bb34b79e5f7b948a9355164522a586b122e379f0579693d5655f"
+   "sha256": "f3fc51d7448721cd7cb2266c6625aa38603f7a927bdfeaba2cc633d835722191"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H14-UP.jsonl",
    "bytes": 568,
    "rows": 1,
-   "sha256": "78517e2c4b8c2fa4c1f668597479c5f68b7dbfbf1777e606344a053ac0710622"
+   "sha256": "97c89f2e0b90f47476420f5e5ec8bbdd58244fd2f2b866838f68b92a708c2f2c"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H16-UP.jsonl",
    "bytes": 810,
    "rows": 2,
-   "sha256": "cba6cb4b68b4e026c7a58965652d142a7421be69fd29f57deba183232af52f24"
+   "sha256": "dba27b8efdb451cfbaf931314dbe0d0ab4bf9cb0a28c6d771195b15893a53118"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H18-UP.jsonl",
    "bytes": 568,
    "rows": 1,
-   "sha256": "5d23524ccdad4c6ace2e23a15510f9014730cda1302d67f94beb619d494386c4"
+   "sha256": "97bb1df94372d8b3b3482c9b43899affb80b80374af49e5ac111e551d6660b98"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H19-UP.jsonl",
    "bytes": 810,
    "rows": 2,
-   "sha256": "24b0281a3e5df5aa4c1db26b2fc5a1e2a44ba2faae62a0259abb881c4459b8f2"
+   "sha256": "8949e6d21559d5202973dba5fb576ae95b6c6730e738db2bd2abf894c67e49d4"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC17H23-UP.jsonl",
    "bytes": 14413,
    "rows": 58,
-   "sha256": "7eac2fc773690239dce9bcf94221a88b1d0412f76ab0ab62c7821ee05ee9af65"
+   "sha256": "332ea8fb3e35143815b74e1c34675a69f77c8f9be18416d620258bb504a74cd9"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H02-UP.jsonl",
    "bytes": 14939,
    "rows": 60,
-   "sha256": "4e82663cc0aa93d961b600b4d6b10bad5325197f0f4c8b95133978403c73fa5e"
+   "sha256": "85be7924948d4e54910ca412948698b4ac0b31da4d2c237f55e483019e82d627"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H03-UP.jsonl",
    "bytes": 15380,
    "rows": 62,
-   "sha256": "1d4b8096e6388ab512414d8fe828abf28497357b14b6f4d8d1537c9c607ae149"
+   "sha256": "4365fb4f1d4c54e1c84df16f8b55ea9a060a8220ec361fd2dc927054a1520625"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H04-UP.jsonl",
    "bytes": 15414,
    "rows": 62,
-   "sha256": "c5a70b1a597095515c16bcf90c4ccf12dd38c3c06ec708a4ae97153b3ae500cb"
+   "sha256": "2555fdffb04bb41efba3cb4c66b7c2d9e2fcb02c2a54ad5859c1a870b8d7587a"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H08-UP.jsonl",
    "bytes": 15177,
    "rows": 61,
-   "sha256": "e110cc875de0212f6232499e70b768cd8a6550e5dcde8e20b9a09d10451d8b4d"
+   "sha256": "6ccaf6902f0e89aee7641dfd59da0ff4da2f7f9054dd738b21a8da39732a9c34"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H15-UP.jsonl",
    "bytes": 568,
    "rows": 1,
-   "sha256": "8393da1c5b906e1ff84705b4db0184682f08ba4c88a1daaa352f292abb66b02a"
+   "sha256": "a7d3cde484d0ac8dcf0c16ce7c43956f8c60421eddf2f41c29095461322ed711"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H20-UP.jsonl",
    "bytes": 810,
    "rows": 2,
-   "sha256": "e072cdc7ea4179254231ebd1037db2711b477fa0fc8fd3aefc5f3c394470e61b"
+   "sha256": "bb98774cb01c688f7cfc7c867514246410f3ac2eb46bd7219e67ccb6fd01d399"
   },
   {
    "file": "KXDEMOFUTHOURLY-26DEC18H23-UP.jsonl",
    "bytes": 568,
    "rows": 1,
-   "sha256": "48ad643b3fb3a7a7b82d1e6f03cd15fdefb360f678c7f31ee982e588a9525aa6"
+   "sha256": "efdedb3f3bb88bfeff902e6d623704c56be42fcf920cd238a49d99f25185b59f"
   },
   {
    "file": "KXINDSLTOTAL-26DEC17BFCEB-7.jsonl",
    "bytes": 814,
    "rows": 2,
-   "sha256": "de12b8b4c7e7b5014702a6d42e714e254f2b8b1dcc01bd4b421c564ddfae4122"
+   "sha256": "9302c6717f478f0924856fc71d75134c9752bb0fd12f850fa2b8c5e00401e7d4"
   },
   {
    "file": "KXINDSLTOTAL-26DEC17BFCEB-8.jsonl",
    "bytes": 814,
    "rows": 2,
-   "sha256": "1bfa11caa9a76882082865b3c949b1f2404fa83c6c376929eaa183985f317ea2"
+   "sha256": "eb3a9b860052e5bfcda7017ebb3e4e3b48a3c20ded9c13ba9bed4ae195a26078"
   },
   {
    "file": "KXITFMATCH-26DEC16STESAT-SAT.jsonl",
    "bytes": 21449,
    "rows": 87,
-   "sha256": "99a14b3f86e23f2ae17ebbe588aabd7a4cf5787fc8849af10b11bc4452ec90ad"
+   "sha256": "13002f3fcea90119bbaa776bc4f65b2086572f5db58e18e596f3c823f8e9cf0f"
   },
   {
    "file": "KXITFMATCH-26DEC16STESAT-STE.jsonl",
    "bytes": 19044,
    "rows": 77,
-   "sha256": "501027637f3e7fe85aeebb56f3caacb3ceea0ac7bfb4d88aba5d61eca5f2acb9"
+   "sha256": "cb58710e769cc086c6b158bfc0e9706b567cc5d6ed50537c77d64d3f34d873d9"
   },
   {
    "file": "KXITFWMATCH-26DEC16KARBOE-BOE.jsonl",
    "bytes": 92408,
    "rows": 379,
-   "sha256": "a83bca9e41097a22a13f1158566b124250dfaa87bc6e6fb758fa2bf4394d5165"
+   "sha256": "7bf03eb5ba0b83866219413050a76ca300dbb0506140fd96a487ed9bce2341ed"
   },
   {
    "file": "KXITFWMATCH-26DEC16KARBOE-KAR.jsonl",
    "bytes": 145393,
    "rows": 598,
-   "sha256": "7d0fc8f5f767e87622e19b359204842be716526a430c5b294470f94753f5e4f1"
+   "sha256": "68648696f89d9379f8a1fb9c50bab3f94d1da36b5b7233325e054db2fac0186a"
   },
   {
    "file": "KXITFWMATCH-26DEC16POPCIR-CIR.jsonl",
    "bytes": 314453,
    "rows": 1288,
-   "sha256": "41ea9228e1e3f4768447f1f3e606183e136c5d74dc175f3701d7c416c3fe7665"
+   "sha256": "3c7be5c6c22d10ef7b33d68be1ddb25e4914fb367fa8bc321c3e5081bf32e32c"
   },
   {
    "file": "KXITFWMATCH-26DEC16POPCIR-POP.jsonl",
    "bytes": 5751,
    "rows": 22,
-   "sha256": "1bcaf4c55ac93e8c4a6e1d18064cbf69a0934cf6cdd30c0d67727da722465868"
+   "sha256": "910dc011293810d6cb525ffba7155949af0ad1a2d75494f149d276ffd4c3f0e9"
   },
   {
    "file": "KXITFWMATCH-26DEC17EIGPRI-EIG.jsonl",
    "bytes": 1054,
    "rows": 3,
-   "sha256": "dd831a9a234b0308dbb47f255563b4840a9dd43010b5ee1420c6ad574432633b"
+   "sha256": "5388e151bf66647929bef6e126fddd108ca035c7c0f7109681860df28fbbc965"
   },
   {
    "file": "KXITFWMATCH-26DEC17EIGPRI-PRI.jsonl",
    "bytes": 1054,
    "rows": 3,
-   "sha256": "e2d66fa518687ae8e90a2d2ea7df5e1c827d7db2955b72053609a8f1993bcaca"
+   "sha256": "185c61cc359270b9b5e571e0726f78205c10f614b9a3fb2fc767d18d54413a71"
   },
   {
    "file": "KXITFWMATCH-26DEC18TONMED-MED.jsonl",
    "bytes": 1550,
    "rows": 5,
-   "sha256": "6011d5e9968dd1c6ab7ab7f286defba60561ab1e9f48fc72551a777a9e7169fa"
+   "sha256": "2ada2e2a293ac58f7b0f79a214eccbeb490d6eba597f905f42853b5c2a209fb1"
   },
   {
    "file": "KXITFWMATCH-26DEC18TONMED-TON.jsonl",
    "bytes": 1548,
    "rows": 5,
-   "sha256": "94561d72dce3ec90021cca2ac14863944718e53d0ae0a47c2e623c16b43582b1"
+   "sha256": "6c390b880e1693f8d00d7fbe29ea53ab815a66250e4daf4f8779b3c81758dec9"
   },
   {
    "file": "KXNBAAST-26DEC16CLEORL-CLEPWATSON8-6.jsonl",
    "bytes": 2021,
    "rows": 7,
-   "sha256": "46a236b76f76aab5ea9a3a5b417cd2d8bedb701db313e279f5d7e8c74bd18c6f"
+   "sha256": "119288a3fc8adb8801cd19a5807190d5dbcecaafc5d86c6862ad84b8e58b5826"
   },
   {
    "file": "KXNBAAST-26DEC16CLEORL-ORLJSUGGS4-10.jsonl",
    "bytes": 5151,
    "rows": 20,
-   "sha256": "0335f5f4ddf65accd4ded2fe79e964ac2bbded4e914f72205bc85752f9e60290"
+   "sha256": "e9d279c6052851539d9cacc5df62c864e94f7f48fab26103b815e004a364429b"
   },
   {
    "file": "KXNBAAST-26DEC16GSWIND-GSWCBASSEY28-2.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "09ee1574a1d381c97d56998752dccd06c410ec361061b31e61717445fb8d003a"
+   "sha256": "067f617dd28e82df29d807e40403ee750c27c2a5f20e5a9f7118db6ffeade338"
   },
   {
    "file": "KXNBAAST-26DEC16GSWIND-GSWCBASSEY28-4.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "c3c1a58c68475eef0b7681f5f71cf48757aae686c8cec163b821f6f833d8dd5e"
+   "sha256": "b402e1c0c2c3b7c93a5545e1c38428d09474a505c389a04fe3fc7e7573bb3d1e"
   },
   {
    "file": "KXNBAAST-26DEC16GSWIND-GSWCBASSEY28-6.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "4b3cce9a94a582d667ff34152fd3f2c19ba10b4aebd97e748645aa23fbed039a"
+   "sha256": "5d1286648645bc7427b5c3aaa3419530ccbbc1a6f740b9170b8a6d2f76e2fd8a"
   },
   {
    "file": "KXNBAAST-26DEC16GSWIND-INDOTOPPIN1-2.jsonl",
    "bytes": 8773,
    "rows": 35,
-   "sha256": "f9c191d72502629e589f018cdebb64eef8bc8baee007c373704a11e53a5b48b8"
+   "sha256": "7ecda32426d5cc6fd00afc043bfae9afcade8724de99432dea5088a56baca264"
   },
   {
    "file": "KXNBAAST-26DEC16GSWIND-INDOTOPPIN1-6.jsonl",
    "bytes": 6125,
    "rows": 24,
-   "sha256": "4d20d6a55016528b2d92833c840a308324d6f913ef1ce5a6c7b8c1c47d8f56d0"
+   "sha256": "3d3ea66d32edd6f13532781629bb67b15ffa70e85d1942d7ae03b0dd10141ff7"
   },
   {
    "file": "KXNBAAST-26DEC16GSWIND-INDTMCCONNELL9-8.jsonl",
    "bytes": 2023,
    "rows": 7,
-   "sha256": "13be9098cbf5bdeefa59f66c1b860ccef0d68122064baa09c1f7c84baf27ccfb"
+   "sha256": "c49c0d5211c376215eb754f5435d40bcf85b40c439207812d28a4ba80f3b14ee"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-CHAGALLEN8-8.jsonl",
    "bytes": 4187,
    "rows": 16,
-   "sha256": "3d850fa08955ac261b209519d66e958ee59acf9bdc72cc9311173ea0ba9ba6cd"
+   "sha256": "4083c0d65562bfbfb995445f5d39b3649470d407cc3c400b96d98fc8188f2d18"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACBLOPEZ11-2.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "7a26ff040f7bb5fa7b5e8b20234f2695c6f6e96e9a06f3c2deabf490262ca4e4"
+   "sha256": "746a5be2c323f974caac1e08906b1c61f8507dfdcfbae373be18b6c55b63bd6a"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACBLOPEZ11-4.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "bf487beb5b385c2264630b040b085db11c0655089dce947449ec6ac423391acb"
+   "sha256": "867d6292ec921ac7b5c6e7b29c5edd5e733c27bd0de772ea5ffb07a1716a9c60"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACBLOPEZ11-6.jsonl",
    "bytes": 7100,
    "rows": 28,
-   "sha256": "a5676031e8ab962a854722967eb0bdb4c2cdacebc152c87432e9eac9a91b0e9a"
+   "sha256": "266a4fb59b02c2c0bb853e070c06bc55d57cadaa440d25797d0026a6055d742c"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACDGARLAND10-12.jsonl",
    "bytes": 4191,
    "rows": 16,
-   "sha256": "75b4c841d49d8d0f01f342f5aa5229ce32a88898a516453ce2652c12c48a32e4"
+   "sha256": "5c1a49d873cd03ed31becb889b95ad9335d5e3d8da9a9e6a1d2e76537d01ad85"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACRHACHIMURA28-2.jsonl",
    "bytes": 7084,
    "rows": 28,
-   "sha256": "cca985daf16fbd1f210fcb4a4f71596050b8f0bebbfc5ec4e4d265e436971738"
+   "sha256": "01a7c1d9e4ff83d14c8b1876a323e190cb05d2f5cb309af10896e9123f8e498e"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACRHACHIMURA28-4.jsonl",
    "bytes": 7084,
    "rows": 28,
-   "sha256": "b80c359f24f59b4a8d46c37f3280489a4d894b592f7f0f64c9341ec643727402"
+   "sha256": "fd7f433559374b8d50863363d8cb6fe4fd934ba71f4822c443fae196ccbd4d12"
   },
   {
    "file": "KXNBAAST-26DEC16LACCHA-LACRHACHIMURA28-6.jsonl",
    "bytes": 7106,
    "rows": 28,
-   "sha256": "05149173a048697e304461cd50ecd8b8b6e5f5b36d3aede59a433515e4591ece"
+   "sha256": "b329f883871ce7cab4b9d207b1ce6ce161da2611f188362172a1de66c9d78b5e"
   },
   {
    "file": "KXNBAAST-26DEC16LALMIN-LALZWILLIAMS11-2.jsonl",
    "bytes": 28389,
    "rows": 116,
-   "sha256": "97f1af3a5da572be63c722aca99cf590880c2aacdd09a819513847bda5697397"
+   "sha256": "fdad39ff618c61ea33d8bf6d046acb37bc68662a5ebc689cb902d95f95999ad8"
   },
   {
    "file": "KXNBAAST-26DEC16LALMIN-LALZWILLIAMS11-4.jsonl",
    "bytes": 39997,
    "rows": 164,
-   "sha256": "884fa71636fedd459afce0ea466b6da4f827f621c2f8111957432c08f1847ee2"
+   "sha256": "d6b3d85de5d60f76205d33e94b4e7f58cdcf2868d947c4afe155e56b67695422"
   },
   {
    "file": "KXNBAAST-26DEC16PHXDET-DETATHOMPSON9-10.jsonl",
    "bytes": 818,
    "rows": 2,
-   "sha256": "3334d5fb81ec340dfd9daef0d4dac105e47f1deaab77b8bae19005ce3e29ba4d"
+   "sha256": "9f999bb13f6b5f95c9c72397c9b64ca0231fc723312295a1cc074f0059bce26c"
   },
   {
    "file": "KXNBAAST-26DEC16PHXDET-PHXJGOODWIN23-8.jsonl",
    "bytes": 817,
    "rows": 2,
-   "sha256": "2f8a0b7fb85c95872be4a6864a4d650cc06e9d8d42855f8ced27bb8e764b2018"
+   "sha256": "a7fc4a29f99b4c08e94e0416dc0efb5e28a855bc616e53053ffa6697290b1dbc"
   },
   {
    "file": "KXNBAAST-26DEC17ATLDEN-ATLLDORT0-6.jsonl",
    "bytes": 1299,
    "rows": 4,
-   "sha256": "137a00572bdb397614e4cf7fb66a00d824631815a217004bcba8519e578500d0"
+   "sha256": "72616935fd04f81e13771f5182f452f1dfc047ddb65d215b5c37d7cb65dd2b7c"
   },
   {
    "file": "KXNBAAST-26DEC17ATLDEN-DENJMURRAY27-10.jsonl",
    "bytes": 819,
    "rows": 2,
-   "sha256": "8070036e86b715aa24aeff522d2b901b3a7f6a4e83d8c56d793e941b1041f604"
+   "sha256": "a1ab89556f9985820bd75f269923bc4cedd997906d575326a38fc271b9eb895d"
   },
   {
    "file": "KXNBAAST-26DEC17ATLDEN-DENJMURRAY27-12.jsonl",
    "bytes": 20168,
    "rows": 82,
-   "sha256": "3a1cbf7c4efb18e895cf9b44c7d3537dae5a8c2d78996ffd954a7843dab796a9"
+   "sha256": "9ea51d90b5882a50c1cd8ac45892f79c3e250fe7454397ca7d4bdbaebfea9fe4"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-DALCFLAGG32-10.jsonl",
    "bytes": 22334,
    "rows": 91,
-   "sha256": "73e469c714c9aaebd3f386f861787f7ab17dc813f6c69a3d16d9244f41e37772"
+   "sha256": "c885498ff984c4d613b81eade63c44ebc2e5c7cd2bf92c2abed7214fe6d6426f"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-DALCFLAGG32-6.jsonl",
    "bytes": 11221,
    "rows": 45,
-   "sha256": "08f9cf64b0773f5f3cc00e2e6900d582c4b196cc6f1f19be652b1d5185b11646"
+   "sha256": "8ada425d182689af18bd99c14123c92c1ed3fda4f81a1962d7b994da8cc882bb"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-DALCFLAGG32-8.jsonl",
    "bytes": 58465,
    "rows": 241,
-   "sha256": "1d52eaa9d2c32f16a5d73bc7f09cb2cfceb86db60db91a461a9e0374103ebc69"
+   "sha256": "d9109a21d64314e401988db4c9c58350ec54771d7323bd0338186a12779a444a"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-PHILJAMES23-2.jsonl",
    "bytes": 6859,
    "rows": 27,
-   "sha256": "837d2921c13324fa27f3ab8a8ca4666a013492fe4ef09cfd22b4ecb451c14663"
+   "sha256": "655c59570ab54ceb216c939b7ff8e780360701cec55c4778c07f0ecbfdec978d"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-PHILJAMES23-4.jsonl",
    "bytes": 18713,
    "rows": 76,
-   "sha256": "d98ed4930d87674798bf0e839129223bbf9279f57047086b44c97154ceca0556"
+   "sha256": "19fba4b9ce19d669c9a5f408b406db1cc85d0613beacec174db5715a398fbf33"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-PHITMAXEY0-2.jsonl",
    "bytes": 6130,
    "rows": 24,
-   "sha256": "e8000793ab36ad170714ef0540ec5f566753d687ee9e3755a407b4f695073853"
+   "sha256": "c8c823c4985abb3df8b0ab9a7acf8a84905e774e5f6902bd3be26a939019341e"
   },
   {
    "file": "KXNBAAST-26DEC17DALPHI-PHIVEDGECOMBE77-2.jsonl",
    "bytes": 13397,
    "rows": 54,
-   "sha256": "eeb8550f0b845c45b335899db092bf40fbf823a1ae1cfa8fd611228afb4de1de"
+   "sha256": "b591430b3bc71b9f7cc260058ed4e13bfed09c2e5bbf2f3ad09cfe8ef0ff2b6a"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-INDANEMBHARD2-4.jsonl",
    "bytes": 5170,
    "rows": 20,
-   "sha256": "58de48860342d9a9c350dba317010ec4be5439f6dc7fa34b7d921d3e08b3fa08"
+   "sha256": "00ff9e61a9de2904ef59550afea54da537383d86e85bf3be216855b28d0fce67"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-INDANEMBHARD2-6.jsonl",
    "bytes": 29080,
    "rows": 119,
-   "sha256": "94c1f4e0e7239ebc5dd41f641197da57951980eb20dba1acaa329ec7b8bde550"
+   "sha256": "415c8e437dd509b743c8944333b436aaa6fc7e53e6569894d1d0083104b358f4"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-PORDAVDIJA8-4.jsonl",
    "bytes": 14116,
    "rows": 57,
-   "sha256": "5931610eab503a5ff99edced7d9dff4bb52aaee3c5fecb058eab1b6c07c67365"
+   "sha256": "86f3cef76faa6d370e268b0acbbb9ee6adc3c510072562f11380d6f80196ba50"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-PORJMORANT1-10.jsonl",
    "bytes": 13151,
    "rows": 53,
-   "sha256": "e11348373ef2e80a0d0a82d327e0dc43850c333847994cba52c00a2478c295a4"
+   "sha256": "ebff3575f0e80fb9f7cbb763b466dac5fe6cfc969f8451def445e595476eccac"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-PORJMORANT1-6.jsonl",
    "bytes": 3720,
    "rows": 14,
-   "sha256": "badac1579e1286c29045bd8c4e58264e0c9e0233c5bc8fc9d77dc8218a2b0c36"
+   "sha256": "b21e6fef65d17f6b114fbda794639b9ec9428eaff70fecc3b42c8b2c4b520a60"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-PORJMORANT1-8.jsonl",
    "bytes": 3963,
    "rows": 15,
-   "sha256": "eaee8aa8707a665e13410ac48638418b959d59d34640a098f8d97d5443921b5a"
+   "sha256": "19289adcbfc5d239085c1777b9b2fdc05962cf35d38f1043811ddaff86861a50"
   },
   {
    "file": "KXNBAAST-26DEC17PORIND-PORSHENDERSON00-2.jsonl",
    "bytes": 3241,
    "rows": 12,
-   "sha256": "0aabc29d8fc0c26e5a5ae546844c7525d81ffef0eb92a3334590c2d456effa6d"
+   "sha256": "ea0071480aa8d8e83d1bcd7f1589dffe62b6a9a3ed8a41b07a3db938d5607000"
   },
   {
    "file": "KXNBAGAME-26DEC16LALMIN-LAL.jsonl",
    "bytes": 8866,
    "rows": 35,
-   "sha256": "497430ef4cf1c24f47eb0f8e5781b496ba67c51836d1b81eca5c67202eff8c10"
+   "sha256": "b777815dd25aafcde72a2473c5bd60dfeb914b6118fcef15fc7fe5d267d1a233"
   },
   {
    "file": "KXNBAGAME-26DEC16LALMIN-MIN.jsonl",
    "bytes": 8863,
    "rows": 35,
-   "sha256": "565a969a59477996c88967d275ca10e67a21bd7de7beb48cfb83153ae833ba98"
+   "sha256": "159dd1fa80f449f4874bc2b51e82b2ac083f9d8693396ce55c82f482386e987a"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-GSWCBASSEY28-15.jsonl",
    "bytes": 7082,
    "rows": 28,
-   "sha256": "229096032fb681fd4d6a61399987ab0542e4b0bfa37ec38a0448c777933cfbe3"
+   "sha256": "98357d50feaae5b2c680e0ea502655e6e265c8a37846bc83cf3d1c873f9a0edc"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-GSWCBASSEY28-20.jsonl",
    "bytes": 7082,
    "rows": 28,
-   "sha256": "e4ee2cd38f459ede4c5fbb251be4c3d578bbecf8d45762f3ea852175e3ca193e"
+   "sha256": "cba6f40b9d313b7ce8e9aa0e7944bd0f7ce03912b5fa4c3915250a30f4cf79ed"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-GSWCBASSEY28-25.jsonl",
    "bytes": 7082,
    "rows": 28,
-   "sha256": "f59dfbe816834c4580c5491150108b097adf4de7ec26ab48a8e793a63f265319"
+   "sha256": "8bcc92a36444fbfe1f2e4a7fc1071961f5c04fb85ddab4d6da0bd1ce0dd01237"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-GSWGSANTOS15-25.jsonl",
    "bytes": 8528,
    "rows": 34,
-   "sha256": "bf17e4e627264e460d371da856df0ba77e09210fba328740004f479dfafb91ec"
+   "sha256": "2c3c2888a60470abd99abf1b31d1423fd2c024540a32e3dc460d13a7d77b86c2"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-GSWYLENDEBORG1-40.jsonl",
    "bytes": 8772,
    "rows": 35,
-   "sha256": "1ae53f60a7811bc244f8b19bc41a57346d306cee2823525d05b6485134fccca3"
+   "sha256": "735e89abbf1ec55621c169ecfec5ead30c7fa9de8ec22c1d200a4ff851e5c7b3"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-INDANEMBHARD2-15.jsonl",
    "bytes": 7084,
    "rows": 28,
-   "sha256": "daa1aaccc4b1d1c72fcd0122499614d7880cb40decfdd223ce56565d0324e587"
+   "sha256": "6b198f6ce6e90b096c7b3acdb941f1a7546e20bb2198cd92716a98e8375d3158"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-INDOTOPPIN1-15.jsonl",
    "bytes": 2263,
    "rows": 8,
-   "sha256": "10ba9463fa46f2ade9baba5e6d53aade586a211f6bd3e6472d727b9f16707e8e"
+   "sha256": "99a54b55a9f70046875bb6292d50d07092ca6b3b0f581efa4341707f72b61502"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-INDTMCCONNELL9-15.jsonl",
    "bytes": 5398,
    "rows": 21,
-   "sha256": "d85a087542b3dfb3816e3751e4987afb0328e585f847ae567d2cfe17453dab39"
+   "sha256": "69c83dec6def2a48152955690e490df06555aa01aa04e653c8b49a88b9489eac"
   },
   {
    "file": "KXNBAPRA-26DEC16GSWIND-INDTMCCONNELL9-25.jsonl",
    "bytes": 2747,
    "rows": 10,
-   "sha256": "1516b1ef41735bff1afba702a182a1e5c69fecbc00527c415b8894e666bdb497"
+   "sha256": "ca878ce16de4e7e23108f2badb6a9389bf2913bfd7b0f4a300dd279cdb52290e"
   },
   {
    "file": "KXNBAPRA-26DEC16LACCHA-LACBLOPEZ11-10.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "728eb872572c4a272cbb01afb466f81d41c7c6b98c6f3ae2fa8b7b24ba3a68bd"
+   "sha256": "b87ddcf7733a402333dcf0920d3ff7fa529ce91c6468aea7c46a98ecc4615a19"
   },
   {
    "file": "KXNBAPRA-26DEC16LACCHA-LACBLOPEZ11-15.jsonl",
    "bytes": 7081,
    "rows": 28,
-   "sha256": "18595d5b428d958688bed5bd7d7e74c519103d2f89199c562da92bf0b19e3c57"
+   "sha256": "38fb721ba07b61e4a56d58bfdf84986ea191f507f3b0498cdaa02b8c9876cdb4"
   },
   {
    "file": "KXNBAPRA-26DEC16LACCHA-LACBLOPEZ11-20.jsonl",
    "bytes": 7324,
    "rows": 29,
-   "sha256": "3c8ec63a6a14bb3fea3d84af99e32725b743f73a28b2d16daee205d7331981e4"
+   "sha256": "2f4e0f25d9055c00aae5dcb4976da0c0b4f13ccf2b5bce9f08b29fa8b49e85c8"
   },
   {
    "file": "KXNBAPRA-26DEC16LACCHA-LACRHACHIMURA28-15.jsonl",
    "bytes": 7085,
    "rows": 28,
-   "sha256": "e54f8270f1f2cbab663959b7a6ff4490cb3408e3bc8d14ac33180f22e53ee6dd"
+   "sha256": "a96e694b911fe8184b6e8dbadb59e233bb57d3be181c5962bb2c0ab36a6b04ef"
   },
   {
    "file": "KXNBAPRA-26DEC16LACCHA-LACRHACHIMURA28-20.jsonl",
    "bytes": 6847,
    "rows": 27,
-   "sha256": "4febbc7c1f4d8b3b619e0c317d3049aef5f026386f5d61184024f18df3b46804"
+   "sha256": "4bddffdb6f5360306ea91774f3710218bc0396d726c29b8832747bc9eb45373a"
   },
   {
    "file": "KXNBAPRA-26DEC16LACCHA-LACRHACHIMURA28-25.jsonl",
    "bytes": 7085,
    "rows": 28,
-   "sha256": "6c4185004fe51c1ff7da8a38f2d68b28ab79bdac866557a79254c30cf0bf14cc"
+   "sha256": "38f974907ece2992bef99cae759c65a1a4dada2f61e9c669a532a7efec3242ca"
   },
   {
    "file": "KXNBAPRA-26DEC16LALMIN-LALJLARAVIA12-15.jsonl",
    "bytes": 1298,
    "rows": 4,
-   "sha256": "bbc38579c6c003e6b6c84e3af5fa97f913e56cefb14f1df71d855d6775a3586b"
+   "sha256": "080c9d8db59a92460fdb8e16ec3b2ab55672e2bed4cb75d33715bd89782af166"
   },
   {
    "file": "KXNBAPRA-26DEC16LALMIN-LALQGRIMES5-15.jsonl",
    "bytes": 15290,
    "rows": 62,
-   "sha256": "72d3c5b58c4d8e826f759ce988eac5dfd9fdee8870fa1a9e708e959f102d5dfd"
+   "sha256": "fefe8313a74da49657c5d5fbd762c6b6f5087151264ea6cb4f3b2b449b50e193"
   },
   {
    "file": "KXNBAPRA-26DEC16LALMIN-LALQGRIMES5-20.jsonl",
    "bytes": 1297,
    "rows": 4,
-   "sha256": "9b21ae729ff0a00b0ce1d224bbf5674cfaaafedb6a2364ec4a980fb23bfcaa95"
+   "sha256": "0293d5b77621a55dbbf67c2b2a5a5e15914e9afcd89399549a14a619eb279f66"
   },
   {
    "file": "KXNBAPRA-26DEC16LALMIN-LALWKESSLER14-25.jsonl",
    "bytes": 13601,
    "rows": 55,
-   "sha256": "a1a4d8c458ad4327edfa832673d607070eabd398ee4d9c41561332605d7f7582"
+   "sha256": "6193fb96715ca8412b786534ad53cb60b9fbc0425539ea81a54b1466400ea63c"
   },
   {
    "file": "KXNBAPRA-26DEC16LALMIN-LALZWILLIAMS11-10.jsonl",
    "bytes": 14575,
    "rows": 59,
-   "sha256": "e81a38a62401635b3b490492ea938a42b427027423083180967f6382c27178b6"
+   "sha256": "fea44013e6e66083ab299400902d78e5fe3b9716e822d88be898eaebb22cc286"
   },
   {
    "file": "KXNBAPRA-26DEC16MIAMEM-MEMKMURRAY24-20.jsonl",
    "bytes": 1782,
    "rows": 6,
-   "sha256": "f0cdfdd2232fc816da1634e2db93b7360bea14caf094e6a086095853030eaf44"
+   "sha256": "4bb5f03b2e1fbe6cdb1015c2300e8442430e1be6d0a8ffd19c5961ef6b5d1fdb"
   },
   {
    "file": "KXNBAPRA-26DEC16WASBOS-BOSBSCHEIERMAN55-25.jsonl",
    "bytes": 820,
    "rows": 2,
-   "sha256": "199269b5ac1d87969ef844a0dc4b25a0fb511c353eb3475df0f5bd223f7ccbd0"
+   "sha256": "d5a8d1d517a95fef8e84a796d484e4680f78db441f7509739daedcf28a263a25"
   },
   {
    "file": "KXNBAPRA-26DEC17ATLDEN-ATLLDORT0-20.jsonl",
    "bytes": 28332,
    "rows": 116,
-   "sha256": "6282a36e8dd10442677f53410dfe33a9814554c8f838b77f4f715c25931d7e36"
+   "sha256": "14ffa6563712159ba3bb8852732434a8a9496b133d1f1e09b6b9f1a239543ed1"
   },
   {
    "file": "KXNBAPRA-26DEC17ATLDEN-DENTBRAZILE7-15.jsonl",
    "bytes": 32166,
    "rows": 132,
-   "sha256": "5488d77d08df916a40890c1ca8946ce1cc3d8da4d53b1573017c58aaf793b742"
+   "sha256": "dd88b49bddcee12bfd84f8385d2c6cbe10dd48495e0fd5732a161dab037ad5a1"
   },
   {
    "file": "KXNBAPRA-26DEC17ATLDEN-DENTBRAZILE7-20.jsonl",
    "bytes": 3228,
    "rows": 12,
-   "sha256": "d5bd50d6d22b01621018f6fdf337594a7092201a422488571446414eb7cad14c"
+   "sha256": "fe7b3ce1005a088daf155b6b2538fc7c596aa8eca4f35d0edbbe072b20c90074"
   },
   {
    "file": "KXNBAPRA-26DEC17DALPHI-DALCFLAGG32-40.jsonl",
    "bytes": 22763,
    "rows": 93,
-   "sha256": "0feab9a5f5132699e9404fa8c0b681b7563a5ab798914afb9cf830085aedabdd"
+   "sha256": "af037bd46e917f79bdd74ecf0d983b921326bdfda39459e191dc8998b3174c94"
   },
   {
    "file": "KXNBAPRA-26DEC17DALPHI-PHIVEDGECOMBE77-20.jsonl",
    "bytes": 25183,
    "rows": 103,
-   "sha256": "f479a8d6bf6c6b53606b7723f9e41c9c524e6ad1eb9178b1456f51fb8eebb4a5"
+   "sha256": "798586646a0ee158df219f78efc372bb7e1b37a257edbbec2ec63d2a0973875e"
   },
   {
    "file": "KXNBAPRA-26DEC17PORIND-INDANESMITH23-20.jsonl",
    "bytes": 37956,
    "rows": 156,
-   "sha256": "0e49f31549e352559bbca20e02b6150a898d530e30e13d43659bf24abf4f6902"
+   "sha256": "eb8e0e7ceae89f245a4f735e7dfbea7ae66e69f808ff95f8a6842da168f204b2"
   },
   {
    "file": "KXNBAPRA-26DEC17PORIND-PORJMORANT1-30.jsonl",
    "bytes": 43261,
    "rows": 178,
-   "sha256": "1287b1aca5ee297a54870f85134c1a56c8ce2cbf0294423bb358ebb34c4d2c32"
+   "sha256": "c1e6ebbd54d84b6e01f8c34b03664c6a5654d6f62de34f0023ebc55f9acfdc9c"
   },
   {
    "file": "KXNBAPTS-26DEC16CLEORL-CLEEMOBLEY4-30.jsonl",
    "bytes": 573,
    "rows": 1,
-   "sha256": "83fc348aba776bad314d01124c487d82e84aa373a74df535cf96e127f9130752"
+   "sha256": "e9f96222b8583a931ba2d17ae824c6383b2e33e2026f2da7a00c22a47b2c43b4"
   },
   {
    "file": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-30.jsonl",
    "bytes": 816,
    "rows": 2,
-   "sha256": "47174fef8c6eae32bde84d35934d13bc7e3ef863fb9ad9b733d23fde6fa7e12d"
+   "sha256": "8dfab8a12e11af3c8a081673fecd891e271f20663b30959fb94a27cb09b60b5c"
   },
   {
    "file": "KXNBAPTS-26DEC16CLEORL-CLEJHARDEN1-35.jsonl",
    "bytes": 573,
    "rows": 1,
-   "sha256": "917c2ab00a92af1ea3f349c8251256c51a61735d59c11a04ae443103873dd570"
+   "sha256": "1e85a084633e7b9639f85e5226eee1161bb17dfe8226f27f902ea1369c8a81f3"
   },
   {
    "file": "KXNBAPTS-26DEC16CLEORL-ORLKPORTER7-25.jsonl",
    "bytes": 816,
    "rows": 2,
-   "sha256": "4d7109473f9c734aa0d3d3271adc01a91b4a25e18d3c4120ef2b6a4719261a63"
+   "sha256": "8184bcc2542bb148e7e351e51c5a00516c9a71a35e489e4728c3eb3127cec618"
   },
   {
    "file": "KXNBAPTS-26DEC16GSWIND-GSWBPODZIEMSKI2-30.jsonl",
    "bytes": 5156,
    "rows": 20,
-   "sha256": "9b52b74dbe997adea2f2c68fb6d064f40f0061053ae45b441e7792541e20a7c1"
+   "sha256": "3e60fbf9d20306a40d5ff4cf6ca9b164195b6ff137af1c4462898679b8de307a"
   },
   {
    "file": "KXNBAPTS-26DEC16GSWIND-INDKOUBRE10-30.jsonl",
    "bytes": 5152,
    "rows": 20,
-   "sha256": "c671b98bb387f839208657d093a0c1ae635747c9ec9a74d73eeaa6a5bf6f6321"
+   "sha256": "0ec460ebfe4ac6df2071ab3e72340e33a40d3089acbba12d61201a0f0d3475e2"
   },
   {
    "file": "KXNBAPTS-26DEC16GSWIND-INDKOUBRE10-35.jsonl",
    "bytes": 5152,
    "rows": 20,
-   "sha256": "e93287e43771072e6824e96675d8090f9464d1b46ba021cf58679d99650d32dc"
+   "sha256": "e59bf84e5d4b8181a06038be5bc67efadfc722d45e9a8901792fc16779ac2778"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALAREAVES15-15.jsonl",
    "bytes": 19032,
    "rows": 77,
-   "sha256": "6bc25146d7270417fb01c4f51fde6fc9a70c9d0f156214f12aa35ffb4463f980"
+   "sha256": "436ec31011f556b2ccdcbd86c2f74fe60d03e9ff977eeca371ecc8db064f729b"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-45.jsonl",
    "bytes": 17394,
    "rows": 70,
-   "sha256": "d419a462ddc0d81cd3ddfc15c2276f02127679fc029ac201855c12c5f5a1722f"
+   "sha256": "252ef2a39e0fe3e5b07bc1ffdea789355e7960a85d55e1a315b2a9e83a5687f9"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-50.jsonl",
    "bytes": 23938,
    "rows": 97,
-   "sha256": "04f41210583c95d8f687199c168dcb4a6882e0d75fded04ff438c98c99d7ebf3"
+   "sha256": "82218c2512c3ff08846a321b3c46207066efc3e441553f336ee07d1eaec620e3"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-55.jsonl",
    "bytes": 24191,
    "rows": 98,
-   "sha256": "fbda517d681c77b9a6c7d9ce8be8ec4cc1bee65cedd91d498c0dfa6bbc9a45dd"
+   "sha256": "4bd55de3b699a458cc9e049492b7682a36c0d3b2eb240b927d09d644c89a2bff"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-60.jsonl",
    "bytes": 24193,
    "rows": 98,
-   "sha256": "f078a9c72b09e108dc1fba8a192ec572aa69bdcb2976b47439e5b4916013da54"
+   "sha256": "e0e80695dac41bf3760ae97891ba83eee5f43bae155a72d3bf241cf95d5c96cf"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-65.jsonl",
    "bytes": 24193,
    "rows": 98,
-   "sha256": "e6b2698f4e4d277c60aa9665f1127d649ec1651138d8d00fdb23fedbf597392b"
+   "sha256": "1821ef4cf011050f57e21265658e2ada0aa5ae403810090d9b2442a4138fef3a"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-10.jsonl",
    "bytes": 46429,
    "rows": 190,
-   "sha256": "ba61832211e05376a5560c15bc392da73286641eebb3dc5c59fd76d6966bc5e5"
+   "sha256": "d0ca858db599a978b1bc188b1c56089c786570271f565028abc84e44a90f28fb"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-15.jsonl",
    "bytes": 38756,
    "rows": 158,
-   "sha256": "3e8f5c332f9923d938ec524b5aa24b863579ec4c8fcc49c7cb0d04b3bd015262"
+   "sha256": "c3b9a4c8fe706c3e3c526dc1d6b7210eaa8c688451512fc00b8bc9541fd38103"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-20.jsonl",
    "bytes": 39736,
    "rows": 162,
-   "sha256": "d117e13b7c67c7b3585d74bdfabb746ea6f5d7b501ccd60cbe00a4e13d133d60"
+   "sha256": "90ec1fd30d5ecbd6ed6e099babfc9bfed3b58d62ab128e1e7f6bf65bd5e846b3"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALQGRIMES5-5.jsonl",
    "bytes": 35848,
    "rows": 146,
-   "sha256": "58aca46d8b31575290c35a6941aef13b4b08aac8cea8b1fc2aac20abc08ec5ae"
+   "sha256": "6171cd59a7587695b2a4b67473676e95228c35ca10f241bdec6c8e40e06bc221"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-10.jsonl",
    "bytes": 50102,
    "rows": 205,
-   "sha256": "2efab6cb0dafe923f57bf21ddc083d6862187133143f3569ac945ecc7542c879"
+   "sha256": "73568a5796dc932b2d42efc8b47942a25058a078ac3d8c557e801ea36399ee09"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-15.jsonl",
    "bytes": 44354,
    "rows": 181,
-   "sha256": "0fefb56f8cf16e7d93e4bdb38f475a23ab7dae123a69e3c53ad9f04195e44971"
+   "sha256": "ec3c627f96741026747601501f5bb4eeb1345d1099e4bfbbccdfac03b7f37bbc"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-LALZWILLIAMS11-5.jsonl",
    "bytes": 41165,
    "rows": 168,
-   "sha256": "e7001d08f2324d70a4ae8b69e879d3ffa5371964fc16c285c8b799efce0c12db"
+   "sha256": "e962b10b44a243285405360225c1672efd19aa58d134ef89b0e789cb0f8742e9"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-MINADOSUNMU13-30.jsonl",
    "bytes": 17387,
    "rows": 70,
-   "sha256": "593f0f6a0e9c6e3a2fdf7f57cc7381c06f918971d3f5aeee0a72287c8de2bd67"
+   "sha256": "179cf91076a8510916dca01da65d7cc5401404df940c2ab0cd7f2415188f07e0"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-MINLBALL1-30.jsonl",
    "bytes": 40664,
    "rows": 166,
-   "sha256": "49901fe8a00446f217121b21be61dd69a423aa6fba8bf9b7b857f15b5b172f3b"
+   "sha256": "a270e4f0c5f54a8d32ffc056c8ff9a5549f1a164462d7ae6e4ae1a48222d1ccb"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-10.jsonl",
    "bytes": 44792,
    "rows": 183,
-   "sha256": "182bef398a10e3fe00b4a88d6c66768d6885284a1d898787b09ef5344dcfbdd0"
+   "sha256": "d93033e7a8127f4db661779b0cb7e2967fbd0e9541b4356140c0ab79a5e6ea20"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-15.jsonl",
    "bytes": 44293,
    "rows": 181,
-   "sha256": "4e077bf4671a92e3cae22cfcdda6784a497a3fa4eb5b5bf5123edaef1a752b21"
+   "sha256": "2e246d1003b8e74c4b95fbffd59cb0c14182753692f0a7bfcc0d84a54f4052e5"
   },
   {
    "file": "KXNBAPTS-26DEC16LALMIN-MINTLYLES41-5.jsonl",
    "bytes": 41887,
    "rows": 171,
-   "sha256": "c98cea711281b906432a3370e5049a21a9b0af3bf0f9e2e040ed60c769c4ab13"
+   "sha256": "63cb74d4e25244a3487a65ecc074588b909059a34dc387d919b209052434410b"
   },
   {
    "file": "KXNBAPTS-26DEC16PHXDET-PHXKMALUACH10-20.jsonl",
    "bytes": 5155,
    "rows": 20,
-   "sha256": "58ecb1bd091aeb2d880d3a06793e64f3e0d1735c765c7100a60783a427cf4fcf"
+   "sha256": "44ea2e0ea00966882032e469cadad1ceb610a7a3cbcca3c328ee10fcce75e539"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-BOSBSCHEIERMAN55-20.jsonl",
    "bytes": 31346,
    "rows": 128,
-   "sha256": "243038dde9b7d32f6ce15deef86395223f04e78ef8add9f91f9899de298c0f29"
+   "sha256": "f18d100d9f0aaf0a9e2d7fb16ca86b92b8940f02dcb323f4d451b02da336528a"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-40.jsonl",
    "bytes": 21209,
    "rows": 86,
-   "sha256": "81375d77edec079a50ff1feb1ad7abd59b55447d2697e80af84b78a320e40d5d"
+   "sha256": "939c04541172194847abef8c01231a4b72d7a9cdeee03fbd2aaa5a8f5ff40a06"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-BOSJTATUM0-45.jsonl",
    "bytes": 21707,
    "rows": 88,
-   "sha256": "692bcb6907023dc46152a2aa7ef98a514fa6b1ee999934ae8a6909238e51666f"
+   "sha256": "330801eb9f41d7ac2fe331765321588bdf24e4e8108bdf1e0fc1b682f79bb074"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-15.jsonl",
    "bytes": 50698,
    "rows": 208,
-   "sha256": "420270f6e660fa14a604515739cfc159ed38799effc6bcb038e018cd226f4938"
+   "sha256": "00d712b2d74acdea79c3f000e63a2a4433b92aa6975362d53806c225f47f9835"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-BOSJWALSH27-20.jsonl",
    "bytes": 8836,
    "rows": 35,
-   "sha256": "2562f9e7baeb6e6991eea4dfa700e409db4b4fecaac2900de7ab9ba88b4a6b0c"
+   "sha256": "5a785655b643bbf53173d0e847de72f5496634e064d89bea8b31bdc5c73ec771"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-BOSSHAUSER30-20.jsonl",
    "bytes": 21464,
    "rows": 87,
-   "sha256": "1536608158c9121332742113c0d4320a8b3e91c04b86a1148761dacdb569c881"
+   "sha256": "1213127a18411b759b1dbee0379ed4b26e116205fff3969a055823ed2e7d9781"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASADAVIS23-35.jsonl",
    "bytes": 9355,
    "rows": 37,
-   "sha256": "fb523c6a22f45b064d2aac894706a0221500d620ff83e9c2c8ac632962db04b7"
+   "sha256": "70e850ea6baf311db9c1e01718df3b393fc45472df8c39b1e4791959f700417d"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-30.jsonl",
    "bytes": 8825,
    "rows": 35,
-   "sha256": "a37c2614daec6e8341fba4afe6ccb4e66cd253b40ff6f462bd21438039518835"
+   "sha256": "7a85bd7e800e01da984c74234b7aa09ba1ce6294581c8b9521bfc2da30385491"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASASARR20-10.jsonl",
    "bytes": 47070,
    "rows": 193,
-   "sha256": "f4e064933667152aeaad2fad6de70558dbb5ca9466751d629a62d16fc67d81db"
+   "sha256": "589763b4491d00f15a8e5598bbadf89c42bd8a3c5dfdfdc5359240946d2beb48"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASASARR20-15.jsonl",
    "bytes": 43227,
    "rows": 177,
-   "sha256": "2caebb887f4e5be636016af7df27829a6a94394e8319c5127cdbbb2774d1623c"
+   "sha256": "f22e55aa98934335af0e657723f12ef5a326d524baad18dca805d1b9259884a9"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASASARR20-5.jsonl",
    "bytes": 39346,
    "rows": 161,
-   "sha256": "63c68f651069a07a5587cd4847682567ae2ff343ff97686dd5ab77f6631cb096"
+   "sha256": "a8a42ae4fd1c08f34ce21baf817e4125dcf7910edeb634a7160e9c4052d05101"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-10.jsonl",
    "bytes": 48773,
    "rows": 200,
-   "sha256": "37a430a6d2e00edb1a11ef6bef0e46568ac399f03d6866930fa97bef62a9fad4"
+   "sha256": "a18e464b4be442875f04e31d47dcd54de9ce5f7a89759f1ddca64cf627660d2c"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASTJOHNSON12-5.jsonl",
    "bytes": 48522,
    "rows": 199,
-   "sha256": "2eb999c5991cb4dabdabbe5bd3a87232fd7c6de45e9260998d319fd786dba449"
+   "sha256": "4c0fd9ebf72ba9cf969eeb448618a8b8c3b521ef0550e0b7f513fda4f0e60937"
   },
   {
    "file": "KXNBAPTS-26DEC16WASBOS-WASTYOUNG3-30.jsonl",
    "bytes": 21451,
    "rows": 87,
-   "sha256": "30dfd350a4be20f0b904ec81ef63ecc4d5da4e018979c6f24dcd45a055373846"
+   "sha256": "8ef1a604d187c1eb71e402a55bc1a3d8e535ad3022ac3989d0d4ecf9b38dea36"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-ATLCKISPERT24-15.jsonl",
    "bytes": 33601,
    "rows": 137,
-   "sha256": "a0ee131816481fc84f3fea76fb012fdf49ee8557727fb73e5e4f88ba3b250a94"
+   "sha256": "b87117520d6ef1f0038d2eab9baf2a34a3ab7bb90566370b3b8464412fa6f546"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-ATLCKISPERT24-20.jsonl",
    "bytes": 36248,
    "rows": 148,
-   "sha256": "5dcf569e51d30f23bdcbbf5c0275dced6cd3d260f5756715ed80ace0e8fea2b9"
+   "sha256": "871ad722f42e2a1c1937f40e75440a20b9975067d443876c4bc6cb88043f68b5"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-ATLCKISPERT24-25.jsonl",
    "bytes": 17637,
    "rows": 71,
-   "sha256": "74e397ca7db71372326c540eb6314a333c81efc3a04278bbf14815495e9209a4"
+   "sha256": "cde0579df6ce69051423c5c4c66bc9a5aefc0a5d3d0bb2ec3eac98e72869c30a"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-ATLZEJIOFOR20-10.jsonl",
    "bytes": 33355,
    "rows": 136,
-   "sha256": "68f7451e59e1c43c34022e3e256b9f5a121ef41b027272b3b5daea52148972e4"
+   "sha256": "1f92eff951ddacb397068a92269e866d4e4ee0b1a3208fc06ca5a7a1f64e8fbf"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-ATLZEJIOFOR20-15.jsonl",
    "bytes": 34103,
    "rows": 139,
-   "sha256": "0506e68b65e5cb77db5a10a3a8455c85c88342d44cabbfea338620e11744d6c2"
+   "sha256": "1f55df9b7a377ce69b8bbf4cdb91909522b606be8af5105fffc3ae7eb084129f"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-ATLZEJIOFOR20-5.jsonl",
    "bytes": 35299,
    "rows": 144,
-   "sha256": "03dc8f4c969e526fbb2efb091112a05dcb1b62d2b882cecb5283f6081099c6a3"
+   "sha256": "ca99e5bd9e85a0761cc4732571d0a367e682913bf34102c6b8e51d8943969db9"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-DENNJOKIC15-40.jsonl",
    "bytes": 17626,
    "rows": 71,
-   "sha256": "01bff47fa0d06ec8db4d5a2fc6f2572bc2071e44dd560fdceaeb93ca5b0045ae"
+   "sha256": "dd253b224921cb5f63fd51bb7c3ee2fe78539056f6df43847ff7c96bc1cc5dc5"
   },
   {
    "file": "KXNBAPTS-26DEC17ATLDEN-DENTBRAZILE7-20.jsonl",
    "bytes": 17642,
    "rows": 71,
-   "sha256": "b2b55b7f7bf6c2400e6c6274f6782def88eda3a4e1cbb3e8118f5e3ed9b7e198"
+   "sha256": "cae118c7343fbf54042a9fbfa7a83e203ff6bd6c1cd412f1323f25fb363c18f7"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-10.jsonl",
    "bytes": 24720,
    "rows": 100,
-   "sha256": "6df74d2f452b1db6663b4c1eb0aa31646f86561b930a1ca603daed76c52d1436"
+   "sha256": "84ec25463be39d2c9fe6d0edb76234cf322d1ff281853a14410260df2a65d0e2"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-15.jsonl",
    "bytes": 24728,
    "rows": 100,
-   "sha256": "a17ada8ae3fbc90ae276d17a5f958fed5ec94c6921616a13b32f250afcd965be"
+   "sha256": "7b3d23f7ac47d2769a64d72ac2f781e0dba857e1baca512079ae7ed97d382833"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-DALMCHRISTIE0-5.jsonl",
    "bytes": 24696,
    "rows": 100,
-   "sha256": "f6214948878bc1ea6d0cbf60c9c3b61acc2d9c925ad1963b884616944066ec94"
+   "sha256": "328b516195564f7e14dfe95b1fb7adf18253e9abd1c4d651f6d9fbd3a4ba7fbe"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-15.jsonl",
    "bytes": 48854,
    "rows": 200,
-   "sha256": "27ca78716e740fa0f2f2897ad5bcb02638e3b2d1b6fa977f841c55587a76c6e2"
+   "sha256": "81846a6d5f8a200e218124a9e86020cb731d73eca75495cb41e1adbfbbb43eaf"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-25.jsonl",
    "bytes": 8621,
    "rows": 34,
-   "sha256": "3b2a217871686d2dc42722c4ca1d7989701962526b825eaca186d88ddc01eea2"
+   "sha256": "d0e03a000e7f8a2d6d25de83eb23bc70086246953aa59227ee04291268529763"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-DALSALDAMA34-5.jsonl",
    "bytes": 13872,
    "rows": 56,
-   "sha256": "402ed15c4940d16e99ffbd720a46af3fc98be5e20094dcaccc8c55548171b7b2"
+   "sha256": "dd7d78a813a2f6c8ed5da05b8d9d43cb76d270ef7d2d202fccddc119c437f78f"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-PHIJEMBIID21-35.jsonl",
    "bytes": 8623,
    "rows": 34,
-   "sha256": "9cb3f83fe923a508c0f59b9b3d4ff8be05a8112e33cba23b75b5adfe67fde213"
+   "sha256": "1b328e4cbf70f841adea3caaaa09e7eadba7f31b8468d1e872464f9a63dddd01"
   },
   {
    "file": "KXNBAPTS-26DEC17DALPHI-PHITMAXEY0-20.jsonl",
    "bytes": 36542,
    "rows": 149,
-   "sha256": "d846b915921ef78dac47bd72d702eca99a71964aa6b2c93d64bb1693f302a7e8"
+   "sha256": "c6efa1b0c174c6d1fefbf319e813d6fee37cc16f2dbffe13ec6dc77edaa7a28c"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-INDANESMITH23-10.jsonl",
    "bytes": 19920,
    "rows": 81,
-   "sha256": "af1b3ce6ce6c0f98a6775a63e7947e0fa9a5a764c6e4ee5e010ae2bc2e7e1f1f"
+   "sha256": "197ff4761cd2591b0da85fe4cca5a140c5eb7f7be21add4c5b1bbc3f25011f6a"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-INDANESMITH23-15.jsonl",
    "bytes": 92718,
    "rows": 383,
-   "sha256": "be4671f137e506d632547268f890e5e7e9ba2b21de4c3679831998492b0bc4b9"
+   "sha256": "4b347b83a0d2b338e4e0f4ac50ea1991146c2237178386e1f84019749ec294ca"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-INDIZUBAC40-10.jsonl",
    "bytes": 11213,
    "rows": 45,
-   "sha256": "4d323f61ed4e9938954065c76c29e219c357564fde00052b127a5ff3c4d31d1d"
+   "sha256": "1e28cd20ecf9e0c4b7e14a07922e5fa0aa891b1d4f7f772c6bb039424223afeb"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-15.jsonl",
    "bytes": 29828,
    "rows": 122,
-   "sha256": "c7dccf2ec60547a01aaf7e13093e267fdb17ef042ba291e2a5762f86346bc154"
+   "sha256": "2d8205ca3386c9bce8cad3933898fa6f429d5f69b8440eab4ad4b6065f193cf9"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-10.jsonl",
    "bytes": 1059,
    "rows": 3,
-   "sha256": "086a172e09192ffac858ada042cf6b157cac7ef3fffe89995239566764855638"
+   "sha256": "a938e2f051a5893f42242e9a439658dde34ec515f433c57ad982d3586e1c0e16"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-PORJMORANT1-15.jsonl",
    "bytes": 1300,
    "rows": 4,
-   "sha256": "81d8a0ca01c50c7a63f73670f0440139732e19d19c4b4868339b05afd81ff080"
+   "sha256": "ab7f14b88fa5f80f24a3f85ecaa55107681f8e4e10db13f4ac9c65e0754c8f1c"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-PORRWILLIAMS35-5.jsonl",
    "bytes": 3965,
    "rows": 15,
-   "sha256": "f24392010f6fc235def2dd6f551a1ecc467e64ca5d2adf1d977490c8060aab73"
+   "sha256": "31cc20b2c2f9f576d5c35658e817588e629760aac6017560591aed40318748b9"
   },
   {
    "file": "KXNBAPTS-26DEC17PORIND-PORTCAMARA33-10.jsonl",
    "bytes": 1303,
    "rows": 4,
-   "sha256": "e93385774b2b29e5e3eb42a70b27aa81ba4e63e1019065e2de5e354f23a0bffa"
+   "sha256": "2f664abc4fea03340fadff595497aeb09f0829e4e4703871fc346327504e86d0"
   },
   {
    "file": "KXNBAREB-26DEC16LALMIN-LALAREAVES15-10.jsonl",
    "bytes": 817,
    "rows": 2,
-   "sha256": "40eecb5248a30266905d6567cf592504cdb2e62cfce1b63afc4ec616c1df7832"
+   "sha256": "54f626f156b58851ddea0ab7f6d523e59b88b2ac31fe63595626e8031f5a5788"
   },
   {
    "file": "KXNBAREB-26DEC16LALMIN-MINADOSUNMU13-10.jsonl",
    "bytes": 1785,
    "rows": 6,
-   "sha256": "edce1756532f87f1d2942e37ac7cff2ec0d3d433fa6117b178ce911def199f13"
+   "sha256": "97a131fd6a99a2d535b572dca062a6250389ee3dd8f2e9f50dde5699903cb69d"
   },
   {
    "file": "KXNBAREB-26DEC16LALMIN-MINJMCDANIELS3-10.jsonl",
    "bytes": 23081,
    "rows": 94,
-   "sha256": "e1c38f79b31ee43c88e7cee55f46e988957571b888987ccb8d26adbf4f142942"
+   "sha256": "b54909b6899539b877416d59d0ddee0ddb239b0ab2a79199582855947c6b5e1f"
   },
   {
    "file": "KXNBAREB-26DEC17ATLDEN-ATLCKISPERT24-4.jsonl",
    "bytes": 1786,
    "rows": 6,
-   "sha256": "065ad216977ca47532628535ecb88b5751ca64fbbf26a83559e2dd35a72d52ae"
+   "sha256": "f6facb96466011d26bfab59d72f0c39f39a40277085eb640ab82f81fafd58765"
   },
   {
    "file": "KXNBAREB-26DEC17ATLDEN-ATLCKISPERT24-6.jsonl",
    "bytes": 1303,
    "rows": 4,
-   "sha256": "65fc9fb3412495e02c553b657c4422120c4fda83540a11af3e7c4b9eda602ee4"
+   "sha256": "9fcee3eca2b20076511f55d5aac8922db5ca395d2f2da7cf770cf8b0b042a712"
   },
   {
    "file": "KXNBAREB-26DEC17DALPHI-DALCFLAGG32-6.jsonl",
    "bytes": 12886,
    "rows": 52,
-   "sha256": "b6d5e6f9f878531168ba31a033037736de7b34e9d6ecb9383bf17af91f1487e2"
+   "sha256": "979ac44ad6382ad3f2411c91dd2a60151c6ff9002a822071dacdf0bfb41f7b22"
   },
   {
    "file": "KXNBAREB-26DEC17DALPHI-DALCFLAGG32-8.jsonl",
    "bytes": 24481,
    "rows": 100,
-   "sha256": "bd8989b0206c870ce5c9106957197b5b8dc6c3860e69dc7e3d05944e2300f60f"
+   "sha256": "d02b161c1d5c8ccfc0f1bcc4cbda31d352dd205d9a3d48821c5b1e848619a267"
   },
   {
    "file": "KXNBAREB-26DEC17DALPHI-DALSALDAMA34-2.jsonl",
    "bytes": 2985,
    "rows": 11,
-   "sha256": "288e39cce3a821a15356bb829540dde54857ad374dd03121740d611a1e435ca7"
+   "sha256": "d8208f372468f882c0e5b07418e575e1918be14b40c41639a534b7f9ef80188a"
   },
   {
    "file": "KXNBAREB-26DEC17PORIND-PORRWILLIAMS35-4.jsonl",
    "bytes": 2270,
    "rows": 8,
-   "sha256": "47c99efcad862b7883f5e63e818e0f573a62b7701b37430bb9a6404c76c777dc"
+   "sha256": "13d0a4f16d9f0be0096897960da6ac2f5449d698bb67afa5a1bfc46a36ffd771"
   },
   {
    "file": "KXNBATOTAL-26DEC16LALMIN-254.jsonl",
    "bytes": 815,
    "rows": 2,
-   "sha256": "7dfaae16d7d115785f48883779129e51e821cd71d5aa1d718c32485a8dea4b78"
+   "sha256": "ca85d037b4e2df5b3b6de32fdd1419596bbdef089864cee01eb99e588eae7703"
   },
   {
    "file": "KXNCAAFGAME-26DEC18CONNFAU-CONN.jsonl",
    "bytes": 7708,
    "rows": 30,
-   "sha256": "3ee9dd7b5ec30f247932ee5206f0ee392fd644b2447576f9ccf6f184d68d5ff4"
+   "sha256": "d9e676ef6deea772a2f708c2902998af84c4f38f6de9fba5006dfecc7c079f0d"
   },
   {
    "file": "KXNCAAFGAME-26DEC18CONNFAU-FAU.jsonl",
    "bytes": 330563,
    "rows": 1354,
-   "sha256": "a0691513f0c5a63b1401c02126da8b9b22c1cf04ead1697ce9037096cfb52d48"
+   "sha256": "60a6ef025fe5fa67c2dcfc1ce91d32b89fbd5319cdd4e9cde8bb965e5c1479f9"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN24.jsonl",
    "bytes": 35648,
    "rows": 145,
-   "sha256": "82a0641b553752d6841b2bac90617a9dbe84c925720aa15eabcb16b534d5d543"
+   "sha256": "eadde1eec42aa448e2b9a01d28036623ecd420902398d3675450d8b35c2beb0a"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN27.jsonl",
    "bytes": 36155,
    "rows": 147,
-   "sha256": "68f24092e80303883bf1975f8c386c33509133065c2a9be60e281804960051ce"
+   "sha256": "1bfb9391821883c23500b4e6e58fafb1bdf8599777901a23e6287397a1088dae"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN30.jsonl",
    "bytes": 35664,
    "rows": 145,
-   "sha256": "24da707d62b240d9fca77b3281fec83eef72098d068828211158786ca3551b97"
+   "sha256": "ae6ab0adece7fddd47ec6f74c0e4189d44e7cdfbca979979e7a9dc47df32569d"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN33.jsonl",
    "bytes": 19572,
    "rows": 79,
-   "sha256": "2e6f0cb446bb00ec8328c1d4490bdaad61eaaef2eb2ec0754dfeb82db5597896"
+   "sha256": "f8c975e1ac2955be308e799d62d64542dac0977da42ba2c154e74fa634770dea"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN36.jsonl",
    "bytes": 1064,
    "rows": 3,
-   "sha256": "a1baeb967769161b2cbc52b116aab1e351d89db2c7aa772acb3967abf9a9be02"
+   "sha256": "30889511c81c5a24bfcf714fe5737a5931a9bbbd2c6f7d57b4d6eee1b55d6e5a"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN39.jsonl",
    "bytes": 1065,
    "rows": 3,
-   "sha256": "b789ced026f31283598193864d55de6a871b23025f6257a32453b37f4f73f000"
+   "sha256": "30ca290a3102bf178b90eab5395c7074e5be183fd51e5490ba691f82a5e21f34"
   },
   {
    "file": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN42.jsonl",
    "bytes": 1064,
    "rows": 3,
-   "sha256": "f1f650f502cb833d16b959e7ba7e4cc3fd7d687d5597951e92f353aaf674bb16"
+   "sha256": "e0c719c44a7a5eb4f22b30a2476b1a32ec3f36bf128ba58bbb3b6298b05fd548"
   },
   {
    "file": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE2.jsonl",
    "bytes": 1061,
    "rows": 3,
-   "sha256": "86f4ac14b0a1a6f3088aab0a7a6cc3c8d105477b96748b0348dc7cd5ea4289e1"
+   "sha256": "5f5a5b4b60ef48e85ab116c5ccd66de1f1d1423edf147ba3ab841cb581f4111b"
   },
   {
    "file": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE4.jsonl",
    "bytes": 1061,
    "rows": 3,
-   "sha256": "7b3fe619f8dbe9e068535f04695dec39bbae0baaf404df16df5727efd4be826a"
+   "sha256": "52aac678a6fc255d8ab9de4310f69e61c9a5d49609e137d289b23f3a905faf68"
   },
   {
    "file": "KXNCAAMBSPREAD-26DEC16SOUORE-ORE54.jsonl",
    "bytes": 32148,
    "rows": 131,
-   "sha256": "23bbaf643a3f29e94df70b5ae21038bbc31ee242b307e5bbcc272f6b6025b498"
+   "sha256": "0656bc216f621ec46285154c1fe9e0fe33ac697c4968d8424c0a76f1050835f8"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16MEMTEX-135.jsonl",
    "bytes": 10060,
    "rows": 40,
-   "sha256": "029ad99bb13b4d54441e9e5041b52b2502ac43fb55523b4649d0e353ef2de1c2"
+   "sha256": "24d5b9ec11532d019ead04ea1c0a057f4d90907113f5253f65285edad5513382"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-128.jsonl",
    "bytes": 15198,
    "rows": 61,
-   "sha256": "839e3982353b3a19284b879e2e08ec076a2303965e3a9fb33b799d3ad68f1583"
+   "sha256": "87b12e3b615e904bea112d3e501c5b03d89970ccba0add00e4fc383e3ffcf564"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-129.jsonl",
    "bytes": 15686,
    "rows": 63,
-   "sha256": "4aa4219f4266a49e60c99fea2bf35a3efb713d293ddf1392332c14f8a405e57e"
+   "sha256": "3e0bbfa8cdc6bab5bdc6135d97781c7675d3457df0f23382e0e766f418bf9da7"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-133.jsonl",
    "bytes": 15204,
    "rows": 61,
-   "sha256": "0e5e281ff74d833ccab41f0c5f927ec3dd2d5da54690898368f8addea2b3fadc"
+   "sha256": "6396a223ef8486672825cca6de1e868dc5feba7822cc516a8275c1e84de443ae"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-179.jsonl",
    "bytes": 27279,
    "rows": 111,
-   "sha256": "16dde2813dde448e17037a8cef17162cb0a51810effc317a3f45839d378e2022"
+   "sha256": "fb2c13b17067cbf2187a09a9a5ae1800ec2eb85e4635e3d16578cc6ca10507d2"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-183.jsonl",
    "bytes": 8352,
    "rows": 33,
-   "sha256": "fa013aca1e4764787373e20e63e3b14c7a6e18cbaf89a9e747ee48c6cc5879d6"
+   "sha256": "c01993a26a8dfe91fa79738156e06c205f631e6a7f56b9383edbea89f8d4e76f"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-187.jsonl",
    "bytes": 8109,
    "rows": 32,
-   "sha256": "b5745f39f7598b0fa70a3765779cbc4b07508a3f039925d860b48f41f63c94f6"
+   "sha256": "8f1c81af01d25e77f20ee639c1384c4e1d1b46ef66cea51d28b20dfa81c07f90"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-191.jsonl",
    "bytes": 8109,
    "rows": 32,
-   "sha256": "d6794b705d7425bda2c582f3b8a98c60f01a86357b1354c9fa0ccb06462c46f3"
+   "sha256": "34d561997b32bad681f96032ce654251aab4f83313a009de4dd204f68b3d8a71"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC16SOUORE-195.jsonl",
    "bytes": 8113,
    "rows": 32,
-   "sha256": "44a9d0cc30eab99662100dd2ce6585108f7f93386b119fa3eac39f01bf2285e4"
+   "sha256": "111490d38d8d80b32dc1fd11eccc3934c3fc43c6a458abdf3efee71a5b06dc65"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC18CHARUIC-114.jsonl",
    "bytes": 569,
    "rows": 1,
-   "sha256": "42f2eccd7a45347c55b1ee9f4821434ae1d302665a27c0ebb9b810f07a27032c"
+   "sha256": "6a3b94fff32b73a8fd59c272185f89e18f6cec9fb6b4f8de0f7c3bd4c568f3af"
   },
   {
    "file": "KXNCAAMBTOTAL-26DEC18CHARUIC-119.jsonl",
    "bytes": 1058,
    "rows": 3,
-   "sha256": "f2f13c40198435e659645082c1faf38ba6a9e9f2474d88db97614f7b0bcbe96e"
+   "sha256": "ae496195ee8ece0077a7b57be22d1ed5bc26f2b8a46054bbeb748337a0858b91"
   },
   {
    "file": "KXNCAAWBGAME-26DEC16MIAUSC-MIA.jsonl",
    "bytes": 813,
    "rows": 2,
-   "sha256": "7d0ed4bd1e010e2902a4cecd7c02bf36431f9aeb2280d0e4b97c96aafe4edab3"
+   "sha256": "8311486ab4c5cc1e2ae8e2f120f176a24deb9ba2479f408d2302b2def5ef883e"
   },
   {
    "file": "KXNCAAWBGAME-26DEC16MIAUSC-USC.jsonl",
    "bytes": 2022,
    "rows": 7,
-   "sha256": "3299baacc54883308ff2b22fd0a399d0f082b7f26171d9a7096ff06f3a4d9097"
+   "sha256": "5251840e880d15d66d9aa582348ff60f831f09ba4bdf428b9b667b19d8737648"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17CAMPECU-CAMP.jsonl",
    "bytes": 2270,
    "rows": 8,
-   "sha256": "d4a7ef3b99454bd313e9c01a33850c72a12ec03034c8c3451473a5bd31e37054"
+   "sha256": "cc439a15ec96560ee678a31fce2f53245c609f0fbf571f0b901e8fcf28644f9b"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17CAMPECU-ECU.jsonl",
    "bytes": 14165,
    "rows": 57,
-   "sha256": "7630e26cf9384ffadef980cc8bdffe414fcb41b835b138e4669bda674fcf4c31"
+   "sha256": "677e9cba9920d83edaad8e3e05f0bfceeb4b5a4851b3eea03c0cd8870cc52fda"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17DELSTON-DEL.jsonl",
    "bytes": 41410,
    "rows": 169,
-   "sha256": "efe940e780df1a4fbf970d9170b1d8cde44fa85654ec90c6252c969c916035e3"
+   "sha256": "b4194b281ce980f5ba94bb0d6272fdfcee3529c612fa9f0e6741687485abb1e5"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17DELSTON-STON.jsonl",
    "bytes": 41647,
    "rows": 170,
-   "sha256": "2951d4c39c35b2defa4ca83fbc557c59ca3c11883666caadf22eb6ca92058572"
+   "sha256": "be8aa16cce4801adc909739c5c3ad660bd1b0ce9ab13873e1d3f2da16f1c1fdb"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17EIUDEP-DEP.jsonl",
    "bytes": 19831,
    "rows": 80,
-   "sha256": "0f609ce3d40917cdaa7266e2ff86321063ffcdb3f00734740e4cddb8d0d4f037"
+   "sha256": "36f12ae0b6312d5a6e6d10a5821a6d8a399f277d3ef87c0157b2f6835866ce47"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17EIUDEP-EIU.jsonl",
    "bytes": 21054,
    "rows": 85,
-   "sha256": "b13708a8b4b9770e759257f5e8c1157657f0465379bd3de4162873615a800179"
+   "sha256": "2093801df576d0d6b7b795a199f3654b5042d8f0a82c2e0b5103a2e4d8137e6b"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17GTUNC-UNC.jsonl",
    "bytes": 1047,
    "rows": 3,
-   "sha256": "791ec5ecb1a6c78c26fce4f00c37f155055db42a182f9f78d210c2aeef2aacdb"
+   "sha256": "2e76c154eb4ddf20feeea031592e1176f961d34fc3ca3ebf36644da63040e7e7"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17JACUGA-JAC.jsonl",
    "bytes": 25155,
    "rows": 102,
-   "sha256": "6b856bb12e678281724548a803ffc7735016927590fba73a2d687b63e6a9ac6f"
+   "sha256": "60237a2b978c7ee1e938cb578251d66a41664880a700771fb70faa3cc51944fe"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17JACUGA-UGA.jsonl",
    "bytes": 19579,
    "rows": 79,
-   "sha256": "322818cb0d0aaa1411044ca57ab62cd16c90bc88c1783f67728459cc5d3cb95a"
+   "sha256": "e9be00f80d739dcf7337f23123653f281932b5c507dc1802618ecef34494bce6"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17NORFFLA-FLA.jsonl",
    "bytes": 6117,
    "rows": 24,
-   "sha256": "85209da83116dbac15f662636603fe1238bd8f1f836a574e36d1b3a6d269eb1e"
+   "sha256": "4ad5ff7f23fd9fa70a352c924ace2a334675b2a326c0522b472cfaecf1ed4a9c"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17SHSUTXAM-SHSU.jsonl",
    "bytes": 2520,
    "rows": 9,
-   "sha256": "3af04a5d5093c12f38542f81ce7a8145e33dcd7ee5d5b88cbf03f70037ea69d4"
+   "sha256": "5be2e8dcc994f7dbb4dc523decde4341688aa38a291ab3a3f1c25a3cf5053658"
   },
   {
    "file": "KXNCAAWBGAME-26DEC17SHSUTXAM-TXAM.jsonl",
    "bytes": 1063,
    "rows": 3,
-   "sha256": "bfe0a25ae58db02eb771cc1ba6239f9f506efee3f0c46dd4847c2e4a25ade20c"
+   "sha256": "e4d924efb2ac441b3a72beb7aa05378e9ca597cb1eefd4862643765d93f0afdf"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18BUCKSYR-BUCK.jsonl",
    "bytes": 814,
    "rows": 2,
-   "sha256": "380f29ad75238d7b441d38cd73847adcc9e010dd8d3601243dcd19bf8be67c7c"
+   "sha256": "d0a44a9e4ab0887569a03b3a45f438cb3dee31237a26cfd07a5172b354a38b29"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18BUCKSYR-SYR.jsonl",
    "bytes": 567,
    "rows": 1,
-   "sha256": "507e3925b62fb3f1cddc9459bb5f5ca1cbf0ab5f6a7ba68feb85c28709f62cf2"
+   "sha256": "f57d59d457bd0e9a2a7888b8390248acb09c2cb114106a367c5861090d8c4a9a"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18GWNW-GW.jsonl",
    "bytes": 17023,
    "rows": 69,
-   "sha256": "bace3703a22685cd74024475e5989b4adf84939aa4359143a6b309614d474566"
+   "sha256": "8a46d8c6ad96c42878a86549704345dc78c91a7974fefe68c6dc3c953b47271c"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18GWNW-NW.jsonl",
    "bytes": 11457,
    "rows": 46,
-   "sha256": "6e4ab1a594ca4fc3c538af568c4e91f5d4fac3f6986a4900f97610a0b15e98da"
+   "sha256": "e706b25c96057efed421cb0331136fad8f522425490023c1c0ffd020741d33dd"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18HAMPNCCU-HAMP.jsonl",
    "bytes": 22973,
    "rows": 93,
-   "sha256": "24ec8f3a7b9b3a1d7c2fd58914ec5d2522bf43f3d04725b0274b1fd3a53824d7"
+   "sha256": "d6cde213a2b1e18f34707253c87d5ba5eb767aaea459ee9db4f9b097823a7ccf"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18HAMPNCCU-NCCU.jsonl",
    "bytes": 23212,
    "rows": 94,
-   "sha256": "afbb8fef66a0dab81ffdf0dfb5b36d8e6bf41f7c5dc3fe1e88415a14594decfb"
+   "sha256": "9f7b3fdb2c8ff98ecb7bfec57a01cf41ed4fe70af6aa58c1ddd602d1d4b4860b"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18MORGFIU-FIU.jsonl",
    "bytes": 4439,
    "rows": 17,
-   "sha256": "ce7fb90175fd32333f2e58a45cc6aaff38c2df4db64148735c109171dc61ff2a"
+   "sha256": "9ffd71666998ade936000081623131c991adde4c184d4fedd2f37c59719fa614"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18MORGFIU-MORG.jsonl",
    "bytes": 27430,
    "rows": 112,
-   "sha256": "684edba52005b7deca9758ec2f15ada8662eeab4f4c24580ababd9cbb3a30f42"
+   "sha256": "098ff997a43beef315bb0939dc0ffcc5807f71d6221295612637b5e3a524341e"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18WMPENN-PENN.jsonl",
    "bytes": 9033,
    "rows": 36,
-   "sha256": "d837854530c910390da71197bd335daee80b1e916087c08fc84bcc454587b7f4"
+   "sha256": "9c10e4f4f7c5a381a10ac56863abd88a0da0845306d8584e1f2aef43b301e887"
   },
   {
    "file": "KXNCAAWBGAME-26DEC18WMPENN-WM.jsonl",
    "bytes": 1293,
    "rows": 4,
-   "sha256": "547788a202edcb8306970c191ade4f92cda1b75a3320e175442dbd654974d801"
+   "sha256": "6f0053334d18729dc8ba62efd1b98e4bd189afca4c399bfee12a43b6df920f4a"
   },
   {
    "file": "KXNCAAWBTOTAL-26DEC16RADCHAT-101.jsonl",
    "bytes": 816,
    "rows": 2,
-   "sha256": "eae04f722e0a4fa5c435e1f09c0473222117079e07edfa9be581795d6ee82c01"
+   "sha256": "4b587bccb816164fad8cb2d3bdb80e24a57d24e6aa04dcc6d9d658b43b5d7c49"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-150.jsonl",
    "bytes": 1563,
    "rows": 5,
-   "sha256": "92b0323b6ad36744c2cc9d6d1bbc3d786a57355bcc513d68b0294cee550aeb5e"
+   "sha256": "99170f494d833fafb60833fab753c742a0bcafe89e067fd057e0760646b9b94a"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-175.jsonl",
    "bytes": 1805,
    "rows": 6,
-   "sha256": "5777d7d902b86095150e8aef5eabb4e5e1885042d3e82750d1a4c7843194e5dd"
+   "sha256": "d54a7da8753001ff5276d5833be66e2ce8bef2cd1c2bb5487e6051bbcffb6988"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-200.jsonl",
    "bytes": 2049,
    "rows": 7,
-   "sha256": "c70c7aa4de3f4a711cd2e89bc4293f8c071eb767c4c0dfc7e6a1f997a3495baf"
+   "sha256": "3dbf1b8bbbc0be3528765a8825815f8b9e64487dfaad761b235f129e6caf60d5"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-225.jsonl",
    "bytes": 45753,
    "rows": 187,
-   "sha256": "9ff96f9abe0380586d1cefc33951c71cacbfd1daa0a1dd9f056c244d5f4fd1a5"
+   "sha256": "280eec2d45ef551dcf638406b7b13a8f29d067afbed86c17cc2f804cdcc64b63"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-250.jsonl",
    "bytes": 47249,
    "rows": 193,
-   "sha256": "62ff5691b6f6191b131c14109e2e6f5e29597ef36fd67ccbc3255af56f97d943"
+   "sha256": "dd98854290e3aedc28d1dacd282117acbc8824988ea143d23a1b178a605ad054"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-275.jsonl",
    "bytes": 46118,
    "rows": 188,
-   "sha256": "b2810f6246dbaefb7d764265ad544f9e9b6c7ef80ece8ad4ccf7ef371baec08f"
+   "sha256": "e7d9df91059b57dbc35e0d1c59e97ca736c00be3eb5a48c0f55a9b1addb12181"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-300.jsonl",
    "bytes": 48276,
    "rows": 197,
-   "sha256": "66f390e6907d05ec7a0f6f37d2153da62607ade6235962ab0c63d80c3cc9612a"
+   "sha256": "7bb87c90b8d5e51882784e9233c0afd9a0d024bd3b4b3a52f1ff7c73d37c09b6"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-325.jsonl",
    "bytes": 49725,
    "rows": 203,
-   "sha256": "8d594568eb385462ba9fde829d07e1c0e49caf8820e9732e4a4d75fd65fd39d5"
+   "sha256": "3db637b290eec8dd2a5c6d817eed62b2e3b3c6b694e4eac7e9be600db234289d"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-LACJHERBERT10-350.jsonl",
    "bytes": 47578,
    "rows": 194,
-   "sha256": "1fa071bc73ea7d107563ecc3bcbdb94581d60e9d6e966f7bb3a17ee8b4723234"
+   "sha256": "c1ba21d6d0d0387d68bc18db26a7aa307cf6640992a95563690a4bd1efc8006b"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-175.jsonl",
    "bytes": 21256,
    "rows": 86,
-   "sha256": "76883dc66ff139b2ee21839516d123399474c404a295bd359cdee0c3e3971cce"
+   "sha256": "991af9d00f87376d9c6945c67e1cc3bc263244b1834b388b650a3781679a9a39"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-200.jsonl",
    "bytes": 20529,
    "rows": 83,
-   "sha256": "1bf7c1e036d241b5419a5847a36067d3798c86d9e4999b739d985d31da3f1e55"
+   "sha256": "74acf263e146effd96cdf7bd0ca3e30e3e203c23a2a95911cd8bbbc0c0c2649d"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-225.jsonl",
    "bytes": 28017,
    "rows": 114,
-   "sha256": "83278956cda0a3bc4f5affb520ddc24ba121d06b0f167ba5b6ffac81ed017c70"
+   "sha256": "78af1a9fe3f1b4a1eef53def6aff098f897c35cebebf89d4763433f0657afd23"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-250.jsonl",
    "bytes": 21743,
    "rows": 88,
-   "sha256": "9bd92c7a9e79f503be4eebe0c55f7c9ff406fa8bf827660de7a4f3335a0431df"
+   "sha256": "517edf972a91f936ae144af0e749a3b5cb2d09be749ed4745d2accbd15611a62"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-275.jsonl",
    "bytes": 48042,
    "rows": 196,
-   "sha256": "88f2e697ca80f89b10133d3f01db07327e3ef1a8f7a56816ea85f5ae1ce514ea"
+   "sha256": "a21063e2676b7ec3024899f3a1035b63972ef0cec4ba6c91fea1001ee94f164e"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-300.jsonl",
    "bytes": 47076,
    "rows": 192,
-   "sha256": "7a6307d950a8f251ebfdfec9fa8bad4027e69a076e2e88d8df2ae0457d959313"
+   "sha256": "249ab33d37eb9f452b2a7d416b2136e4b4574b8258bc5cf5502ba4bfca7af4ff"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-325.jsonl",
    "bytes": 47784,
    "rows": 195,
-   "sha256": "a1f88ffbf6ef042963a38b2592138104777d79b9ddedaea445dd99a8ef9d2998"
+   "sha256": "4af000bdd572c3a09765757710006bbae1caddf5a21117c1725a5da6b71250f8"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-350.jsonl",
    "bytes": 47791,
    "rows": 195,
-   "sha256": "451804d058b264683b5b292568bcba3c4f516107cf7774557232c534bcad44f6"
+   "sha256": "1bc321d05146c183cbd582ad11e8ee33b62860b364b16aaac672204da67be009"
   },
   {
    "file": "KXNFLPASSYDS-26DEC17SFLAC-SFBPURDY13-400.jsonl",
    "bytes": 50230,
    "rows": 205,
-   "sha256": "a2457f0dc2700dea107b9a759c600f87708b44d3ce3dd758744f224ef0de6585"
+   "sha256": "824f210465572c913dec48f3d2c1568afa0b040b90a05ecd8bf40bf8c42a9497"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-1.jsonl",
    "bytes": 26380,
    "rows": 107,
-   "sha256": "bfedbe5e158e68cd5a767e4d330eb9e3d5647dbda12776fed0a1d082c2993355"
+   "sha256": "31f4357be8254277f3fb15a7b3eb2d66ff42df761d12deafb0912ef8ffe4cda5"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-2.jsonl",
    "bytes": 26399,
    "rows": 107,
-   "sha256": "0d417b89758c9e0415bb6c33fd498069e987ab316815967fb3d51b95bf2e1aa1"
+   "sha256": "a3bb5260464d5ffc2decb54858683649cf3428c24677c51195bc32253b09a04a"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-3.jsonl",
    "bytes": 37546,
    "rows": 153,
-   "sha256": "3e4a8daccc715da08a38c42e91494de8223d055ced0cd5f894c58fc62add9f6a"
+   "sha256": "c3e0b0fa400992ba7df8ca8a47ef9eed0b8b97dd4ad6f2fe0b654f82734bee5d"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-4.jsonl",
    "bytes": 37579,
    "rows": 153,
-   "sha256": "9ba5c944f1054b1057c489d82d6cb267af4687970cfcb4e8d82da46a250655fb"
+   "sha256": "58cad1ff5c159a24a6315040134d5addb15f1b7f2644baf0bb137beeae3a7827"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-LACDDAVIS12-5.jsonl",
    "bytes": 37638,
    "rows": 153,
-   "sha256": "8a3af39c48cf9c2b949ef100687dd9ed78dd5a04aa9da988dbf8408c2b161a98"
+   "sha256": "775397096945a3745e47a4ec18244dd71c6cede01fc4c9fb512eac9490320738"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-LACOHAMPTON8-1.jsonl",
    "bytes": 26375,
    "rows": 107,
-   "sha256": "d1117682d90d248c676af0f485dba5e23fa8d4911d27dff157b49b18a1f360ea"
+   "sha256": "d03433e54a5ec0e30819eb2155e2dcb60c2f252dd36fdea8c4680a3637b1653c"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-3.jsonl",
    "bytes": 26388,
    "rows": 107,
-   "sha256": "7dcf440103effeebef82f6e7ea738d4b3cd57582a59c2f0be9694bc8fe17a232"
+   "sha256": "1d23faf08f75c1e2e2d6788093b09e781cd61e859485831b8006f81e81a4885b"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-4.jsonl",
    "bytes": 37608,
    "rows": 153,
-   "sha256": "c505158bdc70ebeea060754af05278213f8ab055d24514ed1e5214dd75f9c635"
+   "sha256": "c0829edc6e3f7998338a4c401edc0d96ea858d8d3f51cbe1a7f3233301fddd42"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-5.jsonl",
    "bytes": 37636,
    "rows": 153,
-   "sha256": "c7f6f911d280d61499fc1785761fcb5ad9c8322fc6421ebd3819399cd6b20af6"
+   "sha256": "941321971f4fea4e249002c9a0de838e1edc472e6e3eaa8a1761e23f8d5b14a6"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-6.jsonl",
    "bytes": 37646,
    "rows": 153,
-   "sha256": "b6f5bf913665d23c880f04ced059c97be3fd8008ed20e0e6816de7a0b5bde63a"
+   "sha256": "c41f07b26adc3ea94601b46efa92364107d33faf3f337a127806c278b6fcd37d"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-7.jsonl",
    "bytes": 37646,
    "rows": 153,
-   "sha256": "cdb850b6ad0ce85468d6c54c25f48d7e43deca5ce67bdacb4f09b8864fd0595b"
+   "sha256": "af81ec70e532265403710f1a318907d43cd227b25ab53f3047dbb271831b3bb0"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-8.jsonl",
    "bytes": 37523,
    "rows": 153,
-   "sha256": "53fa5ccce2aef1c5438c75dcee2a6d5513e013f3db3e9da95a5c7084628e728a"
+   "sha256": "af13ad93d34a6a66690f4c9e55926154d1e1b93de14e1de083f93000a8e2dfc4"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFDSAMUEL19-9.jsonl",
    "bytes": 15678,
    "rows": 63,
-   "sha256": "e09bdf681cce6d4b6b0a3d4820e9d2154756f8e8707923679969d6037bf61ed0"
+   "sha256": "d0bff3c6ab17f2509eaa5b2993d4bb9985a92c8d14594e39c4511642b283e53e"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-4.jsonl",
    "bytes": 15910,
    "rows": 64,
-   "sha256": "6e87947ebc0150231970aec4f204088da5d6741afb25681b9898e00eaf098385"
+   "sha256": "50fe2366fd6d8062e116f8903a6edd804504bb3fec4ce253b987d1e90a896372"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-5.jsonl",
    "bytes": 15672,
    "rows": 63,
-   "sha256": "ad442d965af040443116a954bf3ca835195362676310d26e7ce38f04c4a546f9"
+   "sha256": "d4d1f2636c418f62d1acc171c212daac222f7693fb9181584f8689007fb9df6d"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-6.jsonl",
    "bytes": 37886,
    "rows": 154,
-   "sha256": "58263a0a5da625badf02c9ea1a092b23646009d2f01c80efb4e0dc93696a8cb8"
+   "sha256": "f4f3098d9bbf5d90124885db2802fe7859f62c481a63736cd8800e3cd40f284e"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-7.jsonl",
    "bytes": 37851,
    "rows": 154,
-   "sha256": "e731a11bfa2a030be5b8d2ba8d9af23ef93f3cf515faae2898abc6d97ccd32a5"
+   "sha256": "dc4179201e69276cc50e55ab563f0f27188177d7c7c73df5224cb21c03088b83"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-8.jsonl",
    "bytes": 37887,
    "rows": 154,
-   "sha256": "5046d471e81b8d0bd0d490624b14e5531827e7852dfa47ccff78193264d8cb4f"
+   "sha256": "b815f9cfcf14fdbf800f618ea043cc7bf07ef094ef1d06369c8e24b62fdca9ce"
   },
   {
    "file": "KXNFLREC-26DEC17SFLAC-SFMEVANS5-9.jsonl",
    "bytes": 37891,
    "rows": 154,
-   "sha256": "4dc3d56c0265217a4f3cd604c0f580b51d9b77b846e4606481773bc0882714e5"
+   "sha256": "4a04b602a77bea6d109368ac0378ca59351111dd445521f14f737e447b9fc663"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-10.jsonl",
    "bytes": 38753,
    "rows": 158,
-   "sha256": "801fb5e7fddc7165f07f742ebd2141348c783d3991c03ce2cb6b63ad24cfba3e"
+   "sha256": "ef85d0d29659e165c11773c3e70b9609d172a917de9327feb24876a7e57fc075"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-15.jsonl",
    "bytes": 38601,
    "rows": 157,
-   "sha256": "e787e13b7465fe64550c9a4a00e58aa07a41056413fd8ca6f7b54a451c72f22d"
+   "sha256": "261ba2350aafa6647bfc37cc2e7419575f2835f314e36c5f2c03dde2bcabbf93"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-20.jsonl",
    "bytes": 38765,
    "rows": 158,
-   "sha256": "2f56c4ab45bb6709208ad140752bfd12f691842bbcec03ca7de2a80ab49d05de"
+   "sha256": "7822978d65049f8160dcfba80005338800eafee41d106d5ec6a1b3e0cb00c249"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-25.jsonl",
    "bytes": 38856,
    "rows": 158,
-   "sha256": "04923b18da0dfe18736e21128551f4b66cc016e72d4b7f76c101d0008ed56a1e"
+   "sha256": "b2fe533f67ff559047c51ba4559e4099a9a29d0a8964018f7287ec0cca85ae21"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-30.jsonl",
    "bytes": 38800,
    "rows": 158,
-   "sha256": "9f274eb8cf38fde062eedcd867421908af93ba555bf82e6deb6c7fab48b42193"
+   "sha256": "c1c986e50ff477b2e4a2465355dffad07e21472165cc3b1bf1ce6ec86e604549"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-40.jsonl",
    "bytes": 37887,
    "rows": 154,
-   "sha256": "93d8ce83a1b10480c8d65c6055805d428376c85f050f5db143a73c9883251add"
+   "sha256": "fa52869a7f08ed3d93c9d124440928678d2627b543efe0dac9063362f078c41c"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-5.jsonl",
    "bytes": 17882,
    "rows": 72,
-   "sha256": "c2d0689a5161faef3962bf546785ae70930a680b7d284ce13ad2d83e8cef8c2e"
+   "sha256": "97a3400e48d8784a085a3f478df56e74b2d9a4b2a26a313d4f3804b55fdf4b6c"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-50.jsonl",
    "bytes": 38840,
    "rows": 158,
-   "sha256": "e112efa835bf9bf04f9b8188db85387b81b215fbf111ef917aa7489852461884"
+   "sha256": "8e466e99209509f1dadb3751d437acfe51d245b23a4c739d0980175f93ff3490"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-60.jsonl",
    "bytes": 38863,
    "rows": 158,
-   "sha256": "ccfe48c89187f104ec1901942c5d9ebfcdf9abda9f891a49e721a4896b9b4a76"
+   "sha256": "92143241740240291ace7e7b7a7caca7584ae3df31285de65e31a94eeff81956"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACDDAVIS12-70.jsonl",
    "bytes": 38856,
    "rows": 158,
-   "sha256": "3cf4489c32ad5b01478ee0ded75a50fb9be150d14657934ed5fe0814bde2e322"
+   "sha256": "b76122c5cd11e404e0f3108243d139d6f6cc0a913ede2667465546c4a76d8589"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACLMCCONKEY15-15.jsonl",
    "bytes": 8825,
    "rows": 35,
-   "sha256": "6cc42f55d00d7c6afce0d403c1d659577fb3dd3c46b3e9968f4e3f63157afa0e"
+   "sha256": "f5e524dfa9dda3a2b787080a9b8fc07ab08b54c6d8e6785e137a65b0d066f354"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACLMCCONKEY15-20.jsonl",
    "bytes": 8824,
    "rows": 35,
-   "sha256": "a2b408808bd344107cb8e6b6914da7383fe7584e675c9cafe6dbc6beb4382f4a"
+   "sha256": "e8f7d73b7828dbea4336e74919247f2bac8ee576bbc5249f7b1f36bac242ef6c"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-20.jsonl",
    "bytes": 78334,
    "rows": 320,
-   "sha256": "dac09656eca9453412274b762b8ec6b755b33c8bdd8a2500cc2c5bc58f808e04"
+   "sha256": "be138e11a01c786665212a4fb84622ebfe12ab2c3520329b8cf68e4eaed0482a"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-25.jsonl",
    "bytes": 81482,
    "rows": 333,
-   "sha256": "871c8d53c61838121e1a68ee3f8bc67f10095829bc5700c0d3c2fae1ae5e3da6"
+   "sha256": "58f08c15802dcf1f955008ebbe53be3863c22215038b630f1c3dd67dc621ab83"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-30.jsonl",
    "bytes": 80629,
    "rows": 330,
-   "sha256": "75683e830ba5fea55e33701aa43409f09526e88b469ca2b728ea92423b4c7fa9"
+   "sha256": "d069d60ae1cc11660e7e69298d842b5fdb695e376e6f226c9053aea65dca31a9"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-40.jsonl",
    "bytes": 92187,
    "rows": 377,
-   "sha256": "38a7e3a5f919688bd68efc46ee05effb369e4a3c56e789c15874f58ba8607a7f"
+   "sha256": "799771249f100faf3cf427b77196eff3a2d1b158ede23534926cd1b29f395849"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACOGADSDEN86-50.jsonl",
    "bytes": 106228,
    "rows": 435,
-   "sha256": "aa68e9b0ff8ce2df225ca904f38412f3d9fc1853e03ac6b9a9b7c4f9200eb3ad"
+   "sha256": "b9bb6ee431377f6d0d5d14aa9b50191d2ea913fd5263a38ff11e56b6e0dd8c4d"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-LACOHAMPTON8-5.jsonl",
    "bytes": 38850,
    "rows": 158,
-   "sha256": "49107a43d8de1428bd0e109d984391ee36da345c48728e0df9b6f7a92df0bc67"
+   "sha256": "292e948eae114f024e30ce8a685443a0989acf7f8f4b796a643da5a02f2b17bd"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-SFCMCCAFFREY23-105.jsonl",
    "bytes": 17640,
    "rows": 71,
-   "sha256": "329ce8378cf515877f3c09cde0f74f24d465208f1761f6a6b23ac18a11f1d68f"
+   "sha256": "fd32fb91066494d0fe94da5b225bf827a4be8ecbdb88ff52e2906d932aff138d"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-SFCMCCAFFREY23-110.jsonl",
    "bytes": 17649,
    "rows": 71,
-   "sha256": "dff9f6bfe23dab406634b5bd6d455d916100891fa42ae6d67bc6d9ab1f1e9149"
+   "sha256": "919a8b8bb0880a74ce29da662c5efc19f3e65a2eb5313d7192f4c9bb3ae25612"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-SFCMCCAFFREY23-115.jsonl",
    "bytes": 17641,
    "rows": 71,
-   "sha256": "fb1d2c16cf0e73b71c2d007b5de0cd0566e26c63c1bc601951813dcef7b4d3aa"
+   "sha256": "f654b3ed297a6236a3d68b3c59f41ba773bf62dd8d36c969f1762702fe292520"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-SFCMCCAFFREY23-120.jsonl",
    "bytes": 17651,
    "rows": 71,
-   "sha256": "e2ce9d943ed2da31cf6cea4a31e6cf470569980d0c1fcc7d44b18dbfe527c6bb"
+   "sha256": "1d79751f5084c4a5f8d7d237c458e38c9eb40a7026481a8e7fe10f7f7f0f3853"
   },
   {
    "file": "KXNFLRECYDS-26DEC17SFLAC-SFKALLEN10-5.jsonl",
    "bytes": 8815,
    "rows": 35,
-   "sha256": "c0182e44c3e31ce2d28805290ee670dd6d21539c40d7ff33edfe24eef8fe48f7"
+   "sha256": "32174d87005020c7f68a6a6d2267c5663cbd101e0f9a9fbdff4f10fc6071e7e0"
   },
   {
    "file": "KXNFLRSHYDS-26DEC17SFLAC-LACKMITCHELL34-5.jsonl",
    "bytes": 38533,
    "rows": 157,
-   "sha256": "c541040f48f972719ad6f1aa9fc0d22b93b8847089a5c1c5c07ce165fa8378e8"
+   "sha256": "6b38ed201206d0881d97334ad9f2b47944110015dc7026a6fdc0bd4637bcbb04"
   },
   {
    "file": "KXNFLRSHYDS-26DEC17SFLAC-SFBPURDY13-5.jsonl",
    "bytes": 1070,
    "rows": 3,
-   "sha256": "7ab585a2a5cd76ab08f4fa6ba46b27fde8836117193594b280d5f202660bdd32"
+   "sha256": "8513e45736922b88a56ea2ccc844931e5fbe1d3186898e3dd4e7909220014574"
   },
   {
    "file": "KXNFLRSHYDS-26DEC17SFLAC-SFDSAMUEL19-5.jsonl",
    "bytes": 1072,
    "rows": 3,
-   "sha256": "76dbd9111842b8c110210f4e3b34711011d360f9f618bb5513ef814573344d8d"
+   "sha256": "0466544aff73e21e987346199e7d811f58e807d8352e55c73077cdba92e417aa"
   },
   {
    "file": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF46.jsonl",
    "bytes": 1066,
    "rows": 3,
-   "sha256": "db82bc5e84bf7eb5ddbe7792ae3f70f829f2c69b6d2f3e091884e64d84192180"
+   "sha256": "bea26e46de8218a198527a518f49f342f92b4f160d4b3ce94b3b1fc5a9a3d4ac"
   },
   {
    "file": "KXNFLTEAMTOTAL-26DEC17SFLAC-SF49.jsonl",
    "bytes": 1066,
    "rows": 3,
-   "sha256": "a3c33fb43410c8e97823f6b3af2a9e80a461e82e6f4a19803a8646df934015ef"
+   "sha256": "190bf4dd84b4a9ea2c824291f8cf05fed4f91cc97218d8b49a007a4aff894202"
   },
   {
    "file": "KXNHLGOAL-26DEC16SJVGK-VGKJLAUZON5-2.jsonl",
    "bytes": 1064,
    "rows": 3,
-   "sha256": "8d4fc3cfc67ced8f918f788e9cf92efa0cb32ec805753f4fe634a3bd05a01e03"
+   "sha256": "635db54deceef4851daf30f6f9756854ffc76e12e83d734a8af1ac48eaffa8f7"
   },
   {
    "file": "KXNHLGOAL-26DEC16SJVGK-VGKJRONDBJERG46-1.jsonl",
    "bytes": 42744,
    "rows": 175,
-   "sha256": "0ee54939441e1f8878904fce2fb18b458102e5691b2d73f018c0390c8681d208"
+   "sha256": "620ef255007ea5769603ee297f9c1786cd53b01abbd5c1d6f2c611b100163586"
   },
   {
    "file": "KXNHLGOAL-26DEC16SJVGK-VGKMGATCOMB17-2.jsonl",
    "bytes": 47357,
    "rows": 194,
-   "sha256": "c8ca9985c093f2b58b48f07ab0e00e647de35bfe8c4abb131f3ce865b3a51e35"
+   "sha256": "9156131908c930d23093bc5dac945295d13ba20a146f8674f4f50c3b6ae2bc89"
   },
   {
    "file": "KXNHLGOAL-26DEC16SJVGK-VGKTCONNELLY24-3.jsonl",
    "bytes": 27757,
    "rows": 113,
-   "sha256": "e370236fca1266aa6f3c38cba95f63e75bef22d7eeb541077a0328e0afbe7421"
+   "sha256": "32ceb6ccfa59d3c8473cfa3b407ce9e9d128c907587779e021c34713d5cd0f91"
   },
   {
    "file": "KXNHLSPREAD-26DEC16NYICOL-COL4.jsonl",
    "bytes": 31986,
    "rows": 130,
-   "sha256": "242b389ab662edd49dcf6136d308058d5108369d183d7b2d4950918a158615ed"
+   "sha256": "16f81e76fb0a5c2fe630780513dec0542606358f4db10af32bac8dca7947c86e"
   },
   {
    "file": "KXNHLSPREAD-26DEC16NYICOL-COL5.jsonl",
    "bytes": 32238,
    "rows": 131,
-   "sha256": "6c2ae98f67101ed1ecc023dfb44fb6dcc0349f6d798fb7cbcfc6666a7ede8dba"
+   "sha256": "bc411bd7889749f3e3a2ca121b6bcc0b19bb061d0a4e4c43bb45dcdfc1fda914"
   },
   {
    "file": "KXNHLSPREAD-26DEC16SJVGK-VGK4.jsonl",
    "bytes": 812,
    "rows": 2,
-   "sha256": "b0fc7bff062383c3d0be30f583e56d93342e968d74b1551d42510d5326661c36"
+   "sha256": "e8132a8877174c3583db9a8e505fd4cd92069082fb64effbcbebfcdcd03bf817"
   },
   {
    "file": "KXNHLSPREAD-26DEC16SJVGK-VGK5.jsonl",
    "bytes": 813,
    "rows": 2,
-   "sha256": "ea0c2a24ae7f08c9b3927d276c2f9f7120e5eaa663b2144fba1ad4fc851ded54"
+   "sha256": "7dbb354a17a570cbd5b0ba224126a315d9d36fff249853633d88cb946079c25a"
   },
   {
    "file": "KXNHLTOTAL-26DEC16SJVGK-11.jsonl",
    "bytes": 813,
    "rows": 2,
-   "sha256": "dcf8644ee22fa29443aa1757164923c543c0968b3b395992060d32ce4a4a99ea"
+   "sha256": "830c2f81de92dfcd67d1c9de93e9f7e02be5987abf931b7a22670d7f9af19fcd"
   },
   {
    "file": "KXNHLTOTAL-26DEC16SJVGK-12.jsonl",
    "bytes": 813,
    "rows": 2,
-   "sha256": "702629df2ee624d16dc1717b0d4b40525e240f22bf3aed6a5f5788b0de5bd61c"
+   "sha256": "8031eb96dd1144cb5f799c0dd4e5b7b7c924daee728427080d31da1a7abe3fbf"
   },
   {
    "file": "KXSAUDIPLTOTAL-26DEC17HILABH-7.jsonl",
    "bytes": 1058,
    "rows": 3,
-   "sha256": "e76964b2134d3fa3582618ee28c3638f2e14937194c1aab1cd49808c248f5591"
+   "sha256": "6b8683c7990feabef96c4233bf20c7ff92dcadf3bd154b51974c1a376f170813"
   },
   {
    "file": "KXSERIEATOTAL-26DEC18FROLAZ-7.jsonl",
    "bytes": 565,
    "rows": 1,
-   "sha256": "a08f89e3f36d440b46b14293cc9bff18a76ae4c53753b9beca9c03556d18396d"
+   "sha256": "36b44c954b46094771997aec5b4b4b0dec3ad4529f9963dc09332bf0210b807a"
   },
   {
    "file": "KXTACAPORTSPREAD-26DEC17BENTON-BEN5.jsonl",
    "bytes": 820,
    "rows": 2,
-   "sha256": "f4fe91d7aa85b989cea1ccfd63f1f0f748215beb95398afa0f89b0bc91cfa4ba"
+   "sha256": "2bf65e6d302bded50ce37badf97dedd8355e3fd7992d415686ee2567adc0334d"
   },
   {
    "file": "KXTACAPORTTOTAL-26DEC17BENTON-7.jsonl",
    "bytes": 817,
    "rows": 2,
-   "sha256": "8fd3e9ecb684d9913dec41275cba8b019e5475cb9c3b8bf789b726e5fa6cb3fb"
+   "sha256": "53b32bd73725982f47dc71b66fe3d67c357d5e08aed6d98ccfdc0cacf9bc9d39"
   },
   {
    "file": "KXTACAPORTTOTAL-26DEC17BENTON-8.jsonl",
    "bytes": 571,
    "rows": 1,
-   "sha256": "9e4dcb8c78e52c7254eb0b147b308076e47c9449117dc5612e9c324f743499c6"
+   "sha256": "464413e18a957c116c5e2e55fb036c4bd7b94a73260a39177eb78c61b8c64544"
   }
  ],
  "errors": [

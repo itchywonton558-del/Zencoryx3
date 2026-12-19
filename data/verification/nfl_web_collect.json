@@ -2,7 +2,7 @@
  "collector": "pipeline/collectors/nfl_web.py",
  "counts": {
   "agreement_failures": 0,
-  "final_candidates": 1,
+  "final_candidates": 0,
   "flags_this_run": 0,
   "games_seen": 16,
   "new_verified_this_run": 0,
@@ -13,10 +13,10 @@
   "upcoming": 0,
   "weeks_fetched": 2
  },
- "generated_at": "2026-12-18T17:50:48Z",
+ "generated_at": "2026-12-19T00:00:14Z",
  "mode": "collect",
  "window": {
-  "end": "2026-12-18",
-  "start": "2026-12-17"
+  "end": "2026-12-19",
+  "start": "2026-12-18"
  }
 }
