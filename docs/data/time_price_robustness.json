@@ -1,7 +1,7 @@
 {
  "data_class": "RECORDED-OBSERVATION",
  "version": "1.0.0",
- "generated_at": "2026-12-18T23:27:56Z",
+ "generated_at": "2026-12-19T00:13:43Z",
  "note": "RECORDED-OBSERVATION: descriptive statistics over recorded Kalshi demo top-of-book snapshots plus the exchange's own finalized results. No order was placed, nothing is imputed, and no causal or predictive claim is made. Not a track record and not betting advice.",
  "method": {
   "question": "How do spread, price extremity, price movement per unit time and jump frequency vary with time-to-close and time-of-day, and how does the last observed price before close relate to the official result?",
@@ -58,8 +58,8 @@
  "inputs": {
   "ticks": {
    "path": "data/site/kalshi/ticks.jsonl",
-   "sha256": "f4f11bbb751e925fee5605432bca37c6116384d1a460fe6b119741f281996c27",
-   "rows": 19728,
+   "sha256": "9c8edcb5c2ab011a3cf9559959def736426db84a787f64bee1b85f660b9bdb6e",
+   "rows": 20066,
    "captured_from": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
   },
   "resolutions": {
@@ -70,38 +70,38 @@
   }
  },
  "coverage": {
-  "capture_waves": 25,
+  "capture_waves": 26,
   "first_observation_utc": "2026-12-17T00:25:08Z",
-  "last_observation_utc": "2026-12-18T22:59:17Z",
-  "observations": 19728,
-  "distinct_markets": 12623,
-  "markets_observed_once": 8596,
-  "median_wave_gap_min": 62.28,
+  "last_observation_utc": "2026-12-18T23:46:40Z",
+  "observations": 20066,
+  "distinct_markets": 12794,
+  "markets_observed_once": 8642,
+  "median_wave_gap_min": 57.83,
   "max_wave_gap_min": 436.98,
-  "consecutive_pairs": 4266,
-  "pairs_gap_le_65min": 2129,
-  "rows_with_both_sides_of_book": 12218,
-  "rows_missing_yes_bid": 7510,
+  "consecutive_pairs": 4386,
+  "pairs_gap_le_65min": 2191,
+  "rows_with_both_sides_of_book": 12463,
+  "rows_missing_yes_bid": 7603,
   "rows_missing_close_time": 0,
   "no_ask_size_populated": 0,
-  "yes_ask_size_present": 19728,
-  "yes_ask_size_non_integer": 6360,
+  "yes_ask_size_present": 20066,
+  "yes_ask_size_non_integer": 6449,
   "liquidity_field_verified": false,
   "missing_field_counts": {
-   "yes_bid_null": 7510
+   "yes_bid_null": 7603
   }
  },
  "cuts": {
   "all": {
    "prefixes": null,
-   "n_observations": 19728,
-   "n_markets": 12623,
-   "n_pairs": 4266,
+   "n_observations": 20066,
+   "n_markets": 12794,
+   "n_pairs": 4386,
    "time_to_close": [
     {
      "time_to_close": "0-10 min",
-     "n_observations": 336,
-     "n_markets": 335,
+     "n_observations": 338,
+     "n_markets": 337,
      "n_pairs": 1,
      "n_pairs_short_gap": 1,
      "median_spread_c": 99.0,
@@ -109,9 +109,9 @@
      "spread_p75_c": 99.0,
      "median_extremity_c": 0.5,
      "median_yes_ask_size": 0.0,
-     "n_with_book": 299,
-     "n_with_size": 336,
-     "book_missing_share": 0.1101,
+     "n_with_book": 301,
+     "n_with_size": 338,
+     "book_missing_share": 0.1095,
      "median_abs_delta_c": 0.0,
      "median_rate_c_per_hour": 0.0,
      "jump_rate": 0.0,
@@ -120,7 +120,7 @@
      "top_topics": [
       {
        "topic": "KXQUICKSETTLE",
-       "n_observations": 45
+       "n_observations": 47
       },
       {
        "topic": "KXUSDTHBAH",
@@ -131,12 +131,12 @@
        "n_observations": 13
       }
      ],
-     "degenerate_book_share": 0.806
+     "degenerate_book_share": 0.8007
     },
     {
      "time_to_close": "10-60 min",
-     "n_observations": 2892,
-     "n_markets": 2877,
+     "n_observations": 2893,
+     "n_markets": 2878,
      "n_pairs": 23,
      "n_pairs_short_gap": 23,
      "median_spread_c": 99.0,
@@ -144,9 +144,9 @@
      "spread_p75_c": 99.0,
      "median_extremity_c": 0.5,
      "median_yes_ask_size": 0.0,
-     "n_with_book": 2764,
-     "n_with_size": 2892,
-     "book_missing_share": 0.0443,
+     "n_with_book": 2765,
+     "n_with_size": 2893,
+     "book_missing_share": 0.0442,
      "median_abs_delta_c": 6.5,
      "median_rate_c_per_hour": 31.304,
      "jump_rate": 0.1304,
@@ -166,7 +166,7 @@
        "n_observations": 282
       }
      ],
-     "degenerate_book_share": 0.9732
+     "degenerate_book_share": 0.9729
     },
     {
      "time_to_close": "1-4 h",
@@ -205,18 +205,18 @@
     },
     {
      "time_to_close": "4-24 h",
-     "n_observations": 1874,
-     "n_markets": 955,
+     "n_observations": 1910,
+     "n_markets": 991,
      "n_pairs": 398,
      "n_pairs_short_gap": 207,
      "median_spread_c": 97.0,
      "spread_p25_c": 96.0,
      "spread_p75_c": 98.0,
      "median_extremity_c": 0.5,
-     "median_yes_ask_size": 713.08,
-     "n_with_book": 978,
-     "n_with_size": 1874,
-     "book_missing_share": 0.4781,
+     "median_yes_ask_size": 504.54,
+     "n_with_book": 1014,
+     "n_with_size": 1910,
+     "book_missing_share": 0.4691,
      "median_abs_delta_c": 0.5,
      "median_rate_c_per_hour": 0.21,
      "jump_rate": 0.103,
@@ -229,34 +229,34 @@
       },
       {
        "topic": "KXCRYPTOLEAD15M",
-       "n_observations": 212
+       "n_observations": 248
       },
       {
        "topic": "KXUSDCNYAD",
        "n_observations": 60
       }
      ],
-     "degenerate_book_share": 0.8088
+     "degenerate_book_share": 0.8156
     },
     {
      "time_to_close": ">24 h",
-     "n_observations": 14375,
-     "n_markets": 8432,
-     "n_pairs": 3790,
-     "n_pairs_short_gap": 1898,
+     "n_observations": 14674,
+     "n_markets": 8564,
+     "n_pairs": 3910,
+     "n_pairs_short_gap": 1960,
      "median_spread_c": 4.0,
      "spread_p25_c": 2.0,
-     "spread_p75_c": 21.0,
-     "median_extremity_c": 23.0,
-     "median_yes_ask_size": 16.74,
-     "n_with_book": 8055,
-     "n_with_size": 14375,
-     "book_missing_share": 0.4397,
+     "spread_p75_c": 26.0,
+     "median_extremity_c": 22.5,
+     "median_yes_ask_size": 16.0,
+     "n_with_book": 8261,
+     "n_with_size": 14674,
+     "book_missing_share": 0.437,
      "median_abs_delta_c": 0.5,
      "median_rate_c_per_hour": 0.574,
-     "jump_rate": 0.0456,
-     "jump_rate_short_gap": 0.0638,
-     "median_gap_min": 59.46,
+     "jump_rate": 0.0455,
+     "jump_rate_short_gap": 0.0643,
+     "median_gap_min": 57.83,
      "top_topics": [
       {
        "topic": "KXNBASPREAD",
@@ -268,10 +268,10 @@
       },
       {
        "topic": "KXINXU",
-       "n_observations": 820
+       "n_observations": 864
       }
      ],
-     "degenerate_book_share": 0.2006
+     "degenerate_book_share": 0.207
     },
     {
      "time_to_close": "post-close",
@@ -300,8 +300,8 @@
     {
      "relationship": "time_to_close_min vs spread_c",
      "unit": "observation",
-     "rho": -0.487,
-     "n": 12218,
+     "rho": -0.4812,
+     "n": 12463,
      "p_two_sided": 0.0,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
@@ -310,8 +310,8 @@
     {
      "relationship": "time_to_close_min vs extremity_c",
      "unit": "observation",
-     "rho": 0.3975,
-     "n": 12218,
+     "rho": 0.3959,
+     "n": 12463,
      "p_two_sided": 0.0,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
@@ -320,54 +320,54 @@
     {
      "relationship": "time_to_close_min vs yes_ask_size",
      "unit": "observation",
-     "rho": 0.2291,
-     "n": 19728,
-     "p_two_sided": 2.51345e-233,
+     "rho": 0.2305,
+     "n": 20066,
+     "p_two_sided": 2.80473e-240,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs rate_c_per_hour",
      "unit": "pair",
-     "rho": -0.2972,
-     "n": 4266,
-     "p_two_sided": 9.79815e-88,
+     "rho": -0.2815,
+     "n": 4386,
+     "p_two_sided": 1.1191e-80,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs jump_indicator",
      "unit": "pair",
-     "rho": -0.1723,
-     "n": 4266,
-     "p_two_sided": 8.45405e-30,
+     "rho": -0.1686,
+     "n": 4386,
+     "p_two_sided": 2.52643e-29,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "hour_utc vs spread_c",
      "unit": "observation",
-     "rho": 0.2398,
-     "n": 12218,
-     "p_two_sided": 2.39221e-159,
+     "rho": 0.2428,
+     "n": 12463,
+     "p_two_sided": 1.18973e-166,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs spread_c [sensitivity: spread < 95c only]",
      "unit": "observation",
-     "rho": 0.0564,
-     "n": 6815,
-     "p_two_sided": 3.16857e-06,
+     "rho": 0.0677,
+     "n": 6930,
+     "p_two_sided": 1.68754e-08,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "wave_median_time_to_close_min vs wave_median_spread_c",
      "unit": "capture_wave",
-     "rho": -0.4809,
-     "n": 25,
-     "p_two_sided": 0.0149594,
+     "rho": -0.4632,
+     "n": 26,
+     "p_two_sided": 0.0171805,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     }
@@ -381,9 +381,9 @@
     "KXNCAAMB",
     "KXNCAAWB"
    ],
-   "n_observations": 7346,
-   "n_markets": 3935,
-   "n_pairs": 2849,
+   "n_observations": 7486,
+   "n_markets": 4001,
+   "n_pairs": 2903,
    "time_to_close": [
     {
      "time_to_close": "0-10 min",
@@ -480,22 +480,22 @@
     },
     {
      "time_to_close": ">24 h",
-     "n_observations": 7345,
-     "n_markets": 3934,
-     "n_pairs": 2849,
-     "n_pairs_short_gap": 1675,
+     "n_observations": 7485,
+     "n_markets": 4000,
+     "n_pairs": 2903,
+     "n_pairs_short_gap": 1687,
      "median_spread_c": 2.0,
      "spread_p25_c": 1.0,
      "spread_p75_c": 3.0,
      "median_extremity_c": 28.5,
-     "median_yes_ask_size": 309.74,
-     "n_with_book": 4672,
-     "n_with_size": 7345,
-     "book_missing_share": 0.3639,
+     "median_yes_ask_size": 308.15,
+     "n_with_book": 4762,
+     "n_with_size": 7485,
+     "book_missing_share": 0.3638,
      "median_abs_delta_c": 0.5,
      "median_rate_c_per_hour": 0.647,
-     "jump_rate": 0.0397,
-     "jump_rate_short_gap": 0.0609,
+     "jump_rate": 0.0393,
+     "jump_rate_short_gap": 0.0611,
      "median_gap_min": 52.23,
      "top_topics": [
       {
@@ -508,10 +508,10 @@
       },
       {
        "topic": "KXNBA3PT",
-       "n_observations": 526
+       "n_observations": 536
       }
      ],
-     "degenerate_book_share": 0.0107
+     "degenerate_book_share": 0.0136
     },
     {
      "time_to_close": "post-close",
@@ -540,26 +540,26 @@
     {
      "relationship": "time_to_close_min vs spread_c",
      "unit": "observation",
-     "rho": 0.0098,
-     "n": 4672,
-     "p_two_sided": 0.50412,
+     "rho": 0.0207,
+     "n": 4762,
+     "p_two_sided": 0.153924,
      "significant_at_0.05": false,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs extremity_c",
      "unit": "observation",
-     "rho": -0.1271,
-     "n": 4672,
-     "p_two_sided": 2.73658e-18,
+     "rho": -0.1221,
+     "n": 4762,
+     "p_two_sided": 2.77929e-17,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs yes_ask_size",
      "unit": "observation",
-     "rho": 0.4742,
-     "n": 7346,
+     "rho": 0.478,
+     "n": 7486,
      "p_two_sided": 0.0,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
@@ -568,45 +568,45 @@
     {
      "relationship": "time_to_close_min vs rate_c_per_hour",
      "unit": "pair",
-     "rho": -0.2449,
-     "n": 2849,
-     "p_two_sided": 3.48911e-40,
+     "rho": -0.2459,
+     "n": 2903,
+     "p_two_sided": 3.14439e-41,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs jump_indicator",
      "unit": "pair",
-     "rho": -0.284,
-     "n": 2849,
-     "p_two_sided": 5.29142e-54,
+     "rho": -0.2835,
+     "n": 2903,
+     "p_two_sided": 8.84881e-55,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "hour_utc vs spread_c",
      "unit": "observation",
-     "rho": 0.082,
-     "n": 4672,
-     "p_two_sided": 2.02774e-08,
+     "rho": 0.1147,
+     "n": 4762,
+     "p_two_sided": 2.03699e-15,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "time_to_close_min vs spread_c [sensitivity: spread < 95c only]",
      "unit": "observation",
-     "rho": 0.014,
-     "n": 4622,
-     "p_two_sided": 0.341802,
-     "significant_at_0.05": false,
+     "rho": 0.0329,
+     "n": 4697,
+     "p_two_sided": 0.0240676,
+     "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     },
     {
      "relationship": "wave_median_time_to_close_min vs wave_median_spread_c",
      "unit": "capture_wave",
-     "rho": -0.4809,
-     "n": 25,
-     "p_two_sided": 0.0149617,
+     "rho": -0.4995,
+     "n": 26,
+     "p_two_sided": 0.00937379,
      "significant_at_0.05": true,
      "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
     }
@@ -817,15 +817,15 @@
    "n_observations": 2704,
    "median_spread_c": 7.0,
    "n_with_book": 1584,
-   "n_pairs": 385,
-   "jump_rate": 0.0364,
+   "n_pairs": 505,
+   "jump_rate": 0.0376,
    "median_rate_c_per_hour": 0.184
   },
   {
    "hour_utc": 23,
-   "n_observations": 0,
-   "median_spread_c": null,
-   "n_with_book": 0,
+   "n_observations": 338,
+   "median_spread_c": 96.0,
+   "n_with_book": 245,
    "n_pairs": 0,
    "jump_rate": null,
    "median_rate_c_per_hour": null
@@ -835,8 +835,8 @@
   {
    "relationship": "time_to_close_min vs spread_c",
    "unit": "observation",
-   "rho": -0.487,
-   "n": 12218,
+   "rho": -0.4812,
+   "n": 12463,
    "p_two_sided": 0.0,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
@@ -845,8 +845,8 @@
   {
    "relationship": "time_to_close_min vs extremity_c",
    "unit": "observation",
-   "rho": 0.3975,
-   "n": 12218,
+   "rho": 0.3959,
+   "n": 12463,
    "p_two_sided": 0.0,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)",
@@ -855,67 +855,67 @@
   {
    "relationship": "time_to_close_min vs yes_ask_size",
    "unit": "observation",
-   "rho": 0.2291,
-   "n": 19728,
-   "p_two_sided": 2.51345e-233,
+   "rho": 0.2305,
+   "n": 20066,
+   "p_two_sided": 2.80473e-240,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
   },
   {
    "relationship": "time_to_close_min vs rate_c_per_hour",
    "unit": "pair",
-   "rho": -0.2972,
-   "n": 4266,
-   "p_two_sided": 9.79815e-88,
+   "rho": -0.2815,
+   "n": 4386,
+   "p_two_sided": 1.1191e-80,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
   },
   {
    "relationship": "time_to_close_min vs jump_indicator",
    "unit": "pair",
-   "rho": -0.1723,
-   "n": 4266,
-   "p_two_sided": 8.45405e-30,
+   "rho": -0.1686,
+   "n": 4386,
+   "p_two_sided": 2.52643e-29,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
   },
   {
    "relationship": "hour_utc vs spread_c",
    "unit": "observation",
-   "rho": 0.2398,
-   "n": 12218,
-   "p_two_sided": 2.39221e-159,
+   "rho": 0.2428,
+   "n": 12463,
+   "p_two_sided": 1.18973e-166,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
   },
   {
    "relationship": "time_to_close_min vs spread_c [sensitivity: spread < 95c only]",
    "unit": "observation",
-   "rho": 0.0564,
-   "n": 6815,
-   "p_two_sided": 3.16857e-06,
+   "rho": 0.0677,
+   "n": 6930,
+   "p_two_sided": 1.68754e-08,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
   },
   {
    "relationship": "wave_median_time_to_close_min vs wave_median_spread_c",
    "unit": "capture_wave",
-   "rho": -0.4809,
-   "n": 25,
-   "p_two_sided": 0.0149594,
+   "rho": -0.4632,
+   "n": 26,
+   "p_two_sided": 0.0171805,
    "significant_at_0.05": true,
    "p_method": "two-sided t-approximation via regularized incomplete beta (cross-checked against scipy.stats.t.sf during development)"
   }
  ],
  "confounds_and_robustness": {
   "why": "time-to-close is NOT randomly assigned across topics: which contracts are observed near close depends on which markets the capture wave happened to sample, so an all-topic correlation mixes a topic effect with a time effect",
-  "observations_within_60min_of_close": 3228,
+  "observations_within_60min_of_close": 3231,
   "within_60min_non_sports_share": 1.0,
-  "within_60min_degenerate_book_share": 0.9569,
-  "sports_cut_observations": 7346,
+  "within_60min_degenerate_book_share": 0.956,
+  "sports_cut_observations": 7486,
   "sports_cut_buckets": {
    "4-24 h": 1,
-   ">24 h": 7345
+   ">24 h": 7485
   },
   "sports_cut_observations_within_24h_of_close": 1,
   "reading": [
@@ -1019,7 +1019,7 @@
    "league_hint": null,
    "league_hint_source": null,
    "example_title": "Will the S&P 500 be above 7119.9999 on Dec 17, 2026 at 10am EST?",
-   "n_observations": 2360,
+   "n_observations": 2404,
    "n_markets": 1180,
    "median_spread_c": 97.0
   },
@@ -1046,17 +1046,17 @@
    "league_hint": "NBA",
    "league_hint_source": "ticker-prefix rule of this study; example title below",
    "example_title": "Tre Johnson: 5+ threes",
-   "n_observations": 526,
-   "n_markets": 372,
-   "median_spread_c": 11.5
+   "n_observations": 536,
+   "n_markets": 379,
+   "median_spread_c": 12.0
   },
   {
    "topic": "KXNBAREB",
    "league_hint": "NBA",
    "league_hint_source": "ticker-prefix rule of this study; example title below",
    "example_title": "Ivica Zubac: 6+ rebounds",
-   "n_observations": 489,
-   "n_markets": 351,
+   "n_observations": 494,
+   "n_markets": 355,
    "median_spread_c": 15.0
   },
   {
@@ -1064,8 +1064,8 @@
    "league_hint": "NBA",
    "league_hint_source": "ticker-prefix rule of this study; example title below",
    "example_title": "Tre Johnson: 5+ points",
-   "n_observations": 457,
-   "n_markets": 260,
+   "n_observations": 463,
+   "n_markets": 265,
    "median_spread_c": 3.0
   },
   {
@@ -1073,7 +1073,7 @@
    "league_hint": null,
    "league_hint_source": null,
    "example_title": "Game ends in a tie",
-   "n_observations": 433,
+   "n_observations": 440,
    "n_markets": 411,
    "median_spread_c": 99.0
   },
@@ -1082,8 +1082,8 @@
    "league_hint": null,
    "league_hint_source": null,
    "example_title": "Margaux Rouvroy wins",
-   "n_observations": 393,
-   "n_markets": 187,
+   "n_observations": 404,
+   "n_markets": 188,
    "median_spread_c": 5.0
   },
   {
@@ -1091,8 +1091,8 @@
    "league_hint": "NBA",
    "league_hint_source": "ticker-prefix rule of this study; example title below",
    "example_title": "Rui Hachimura: 6+ assists",
-   "n_observations": 392,
-   "n_markets": 305,
+   "n_observations": 397,
+   "n_markets": 309,
    "median_spread_c": 6.0
   },
   {
@@ -1100,8 +1100,8 @@
    "league_hint": null,
    "league_hint_source": null,
    "example_title": "Archie Stewart wins",
-   "n_observations": 366,
-   "n_markets": 185,
+   "n_observations": 377,
+   "n_markets": 187,
    "median_spread_c": 7.0
   },
   {
@@ -1145,8 +1145,8 @@
    "league_hint": "NBA",
    "league_hint_source": "ticker-prefix rule of this study; example title below",
    "example_title": "De'Anthony Melton: 3+ steals",
-   "n_observations": 266,
-   "n_markets": 249,
+   "n_observations": 269,
+   "n_markets": 251,
    "median_spread_c": 91.0
   },
   {
@@ -1154,7 +1154,7 @@
    "league_hint": null,
    "league_hint_source": null,
    "example_title": "Final score Draw 3-3?",
-   "n_observations": 265,
+   "n_observations": 268,
    "n_markets": 143,
    "median_spread_c": 6.0
   },
