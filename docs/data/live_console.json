@@ -1,6 +1,6 @@
 {
  "schema": "live_console/1",
- "generated_at": "2026-12-19T06:54:03Z",
+ "generated_at": "2026-12-19T07:48:20Z",
  "capture_generated_at": "2026-12-19T06:53:10Z",
  "capture_data_class": "LIVE",
  "capture_environment": "demo",
@@ -16,19 +16,19 @@
   {
    "label": "demo_summary",
    "file": "data/demo/summary.json",
-   "sha256": "96113396478aaa9df246f56d3d1b5f8b43aab792a8e227cfb94858712ba70386",
+   "sha256": "1863226a9c9dfe5fc58bf30dbc99434bf51c2f7573fb258808abc25c1371408f",
    "present": true
   },
   {
    "label": "demo_trades",
    "file": "data/demo/trades.jsonl",
-   "sha256": "f31f5f1f382602840637ac9d1884a43ae9a8c671db3f76cbdcdd5f41e093c544",
+   "sha256": "09c3b27bc53664775ee557956d52365ab0eca0364a067af94ede3516455754c3",
    "present": true
   },
   {
    "label": "props_board",
    "file": "docs/data/props_board.json",
-   "sha256": "c9f5e55eb9f7bdf13c0a49aeaaf0081d973cadc4b76f9e332b5faadce51238f6",
+   "sha256": "76d7b72f1298f7b3ac89fdd11651fcfa9d5b9213b85965c3f988047d7687ed73",
    "present": true
   }
  ],
@@ -73245,7 +73245,7 @@
  ],
  "demo": {
   "data_class": "OBSERVED",
-  "generated_at": "2026-12-19T00:54:26Z",
+  "generated_at": "2026-12-19T06:59:26Z",
   "net_pnl_usd_settled": 0.39,
   "fees_usd": 0.16,
   "settled_total": 6,
@@ -73280,21 +73280,21 @@
   },
   "disclaimer": "Real orders on the KALSHI DEMO exchange with observed market data; demo funds only. Small sample — not evidence of profitability.",
   "ledger": {
-   "entries": 172,
-   "head": "0ba3a50bbecea9093124ca782226d6e7527038bc9fbff36dfc17380327df6b86",
+   "entries": 173,
+   "head": "ee1534ec6c97ddc8d8381e0298bdc4ba883e39a75d107206d4aa92ae90d2a853",
    "verifies": true
   },
   "strategies": [
    {
     "strategy_id": "kalshi_jump_reversion_v2",
     "trade_rows": 88,
-    "settled_rows_with_pnl": 62,
+    "settled_rows_with_pnl": 63,
     "pnl_usd_sum_nonnull": 0.39,
     "status_counts": {
      "filled": 4,
-     "no_fill": 56,
+     "no_fill": 57,
      "rejected": 12,
-     "resting": 10,
+     "resting": 9,
      "settled": 6
     },
     "topics": {
@@ -73325,7 +73325,7 @@
   "trade_rows_total": 88
  },
  "props_gate": {
-  "generated_at": "2026-12-19T06:53:56Z",
+  "generated_at": "2026-12-19T07:48:18Z",
   "publishable_as_bet": false,
   "counts": {
    "prop_markets": 29,
